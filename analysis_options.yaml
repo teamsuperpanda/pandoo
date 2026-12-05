@@ -26,3 +26,6 @@ linter:
     avoid_types_on_closure_parameters: false
     sort_pub_dependencies: false
     avoid_positional_boolean_parameters: false
+    # very_good_analysis 11.1.0 flags every material.dart import. Opt out
+    # until the material_ui migration is planned.
+    migrate_design_widgets: false
