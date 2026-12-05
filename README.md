@@ -73,13 +73,13 @@ Requirements: Flutter 3.9 or newer with Dart 3.9.
 git clone https://github.com/teamsuperpanda/pandoo.git
 cd pandoo
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
 flutter run
 ```
 
-Hive adapters (`*.g.dart`) are gitignored, so run the code-generation step
-above before building; the localization output (`lib/l10n/app_localizations*`)
-is committed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup.
+Hive adapters (`*.g.dart`) and the localization output are committed, so no
+code-generation step is needed for a normal build. If you change a Hive model
+field, update the matching `*.g.dart` adapter by hand (see CONTRIBUTING).
 
 ### Tests
 
@@ -97,8 +97,7 @@ new images.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), then look for
 [good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
-The roadmap lives in [ROADMAP.md](ROADMAP.md). Security reports go through
-[SECURITY.md](SECURITY.md), never a public issue.
+Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ---
 
