@@ -21,6 +21,19 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 
+## License headers
+
+Every new file must declare its licence so `reuse lint` passes. Either add an
+SPDX header:
+
+```dart
+// SPDX-FileCopyrightText: 2026 Team Super Panda
+// SPDX-License-Identifier: MIT
+```
+
+or add the file to the matching `[[annotations]]` block in `REUSE.toml`.
+Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1.
+
 ## Localization gate
 
 `flutter gen-l10n` writes `lib/l10n/untranslated.json`. CI runs
@@ -74,4 +87,3 @@ is binding for the official app.
 Follow [DEPENDENCIES.md](DEPENDENCIES.md) before adding or upgrading a
 package. A new runtime dependency needs a justification in the PR and must not
 add network access, telemetry or an account.
->>>>>>> origin/main
