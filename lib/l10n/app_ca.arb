@@ -2,11 +2,11 @@
     "appTitle": "Pandoo",
     "renameList": "Canviar Nom de la Llista",
     "listName": "Nom de la Llista",
-    "cancel": "Cancel\u00b7lar",
+    "cancel": "Cancel·lar",
     "rename": "Canviar Nom",
     "delete": "Eliminar",
     "deleteList": "Eliminar Llista",
-    "deleteConfirmation": "Est\u00e0s segur que vols eliminar \"{listTitle}\"?",
+    "deleteConfirmation": "Estàs segur que vols eliminar \"{listTitle}\"?",
     "@deleteConfirmation": {
         "placeholders": {
             "listTitle": {}
@@ -15,13 +15,7 @@
     "cleanCompleted": "Netejar Elements Completats",
     "cleanConfirmation": "Eliminar tots els elements completats d'aquesta llista?",
     "clean": "Netejar",
-    "itemsCount": "{count} elements",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "settings": "Configuraci\u00f3",
+    "settings": "Configuració",
     "theme": "Tema",
     "system": "Sistema",
     "light": "Clar",
