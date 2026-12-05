@@ -15,12 +15,6 @@
     "cleanCompleted": "Osatutako Elementuak Garbitu",
     "cleanConfirmation": "Zerrenda honetatik osatutako elementu guztiak kendu?",
     "clean": "Garbitu",
-    "itemsCount": "{count} elementu",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
     "settings": "Ezarpenak",
     "theme": "Gaia",
     "system": "Sistema",

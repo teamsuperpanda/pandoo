@@ -5,11 +5,13 @@ class AddInputBar extends StatefulWidget {
   const AddInputBar({
     required this.hintText,
     required this.onSubmit,
+    this.maxLength = 500,
     super.key,
   });
 
   final String hintText;
   final Future<void> Function(String text) onSubmit;
+  final int maxLength;
 
   @override
   State<AddInputBar> createState() => _AddInputBarState();
@@ -27,7 +29,12 @@ class _AddInputBarState extends State<AddInputBar> {
   Future<void> _handleSubmit({bool clearFocus = false}) async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
-    await widget.onSubmit(text);
+    try {
+      await widget.onSubmit(text);
+    } on Object {
+      // The caller surfaces the failure. Keep the text so the user can retry.
+      return;
+    }
     if (!mounted) return;
     _controller.clear();
     if (clearFocus) {
@@ -56,6 +63,14 @@ class _AddInputBarState extends State<AddInputBar> {
           Expanded(
             child: TextField(
               controller: _controller,
+              maxLength: widget.maxLength,
+              buildCounter:
+                  (
+                    context, {
+                    required currentLength,
+                    required isFocused,
+                    required maxLength,
+                  }) => null,
               decoration: InputDecoration(hintText: widget.hintText),
               onSubmitted: (_) => _handleSubmit(clearFocus: true),
             ),

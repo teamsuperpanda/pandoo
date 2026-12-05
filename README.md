@@ -73,13 +73,13 @@ Requirements: Flutter 3.9 or newer with Dart 3.9.
 git clone https://github.com/teamsuperpanda/pandoo.git
 cd pandoo
 flutter pub get
-flutter gen-l10n
+dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
 
-Hive adapters (`*.g.dart`) and the localization output are committed, so no
-code-generation step is needed for a normal build. If you change a Hive model,
-regenerate its adapter with `build_runner` (see CONTRIBUTING).
+Hive adapters (`*.g.dart`) are gitignored, so run the code-generation step
+above before building; the localization output (`lib/l10n/app_localizations*`)
+is committed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup.
 
 ### Tests
 
@@ -105,7 +105,8 @@ The roadmap lives in [ROADMAP.md](ROADMAP.md). Security reports go through
 ## License
 
 The code is [MIT licensed](LICENSE), copyright 2021-2026 Team Super Panda.
-Bundled artwork is CC BY 4.0 (see [ASSETS-LICENSE.md](ASSETS-LICENSE.md)).
-Third-party components and their licenses are listed in
-[THIRD_PARTY.md](THIRD_PARTY.md). The Pandoo name and panda mark are covered by
-the [trademark and brand policy](TRADEMARKS.md).
+Bundled artwork is copyright 2026 Team Super Panda and licensed under
+CC BY 4.0 (see [ASSETS-LICENSE.md](ASSETS-LICENSE.md)). Third-party components
+and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The Pandoo
+name and panda mark are covered by the
+[trademark and brand policy](TRADEMARKS.md).
