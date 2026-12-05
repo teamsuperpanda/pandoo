@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
@@ -22,16 +23,9 @@ class _SettingsDialogState extends State<SettingsDialog> {
     super.initState();
     final service = SettingsService();
     _themeMode = service.getThemeMode();
-    _languageCode = _currentLanguageTag(service.getLocale());
+    final locale = service.getLocale();
+    _languageCode = locale == null ? 'system' : tagFromLocale(locale);
     _fabAnimation = service.getFabAnimation();
-  }
-
-  static String _currentLanguageTag(Locale? locale) {
-    if (locale == null) return 'system';
-    final country = locale.countryCode;
-    return country == null || country.isEmpty
-        ? locale.languageCode
-        : '${locale.languageCode}-$country';
   }
 
   /// Applies the change, writes it, and reverts the control plus shows an
@@ -71,12 +65,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     final previous = _languageCode;
     final locale = languageCode == 'system'
         ? null
-        : Locale(
-            languageCode.split('-').first,
-            languageCode.split('-').length > 1
-                ? languageCode.split('-')[1]
-                : null,
-          );
+        : localeFromTag(languageCode);
     setState(() => _languageCode = languageCode);
     unawaited(
       _persist(
@@ -96,71 +85,6 @@ class _SettingsDialogState extends State<SettingsDialog> {
       ),
     );
   }
-
-  static const Map<String, String> _supportedLanguages = {
-    'system': 'System',
-    'af': 'Afrikaans',
-    'am': 'አማርኛ',
-    'ar': 'العربية',
-    'az': 'Azərbaycan',
-    'be': 'Беларуская',
-    'bg': 'Български',
-    'bn': 'বাংলা',
-    'ca': 'Català',
-    'cs': 'Čeština',
-    'da': 'Dansk',
-    'de': 'Deutsch',
-    'el': 'Ελληνικά',
-    'en': 'English',
-    'es': 'Español',
-    'et': 'Eesti',
-    'eu': 'Euskara',
-    'fa': 'فارسی',
-    'fi': 'Suomi',
-    'fil': 'Filipino',
-    'fr': 'Français',
-    'gl': 'Galego',
-    'gu': 'ગુજરાતી',
-    'he': 'עברית',
-    'hi': 'हिन्दी',
-    'hr': 'Hrvatski',
-    'hu': 'Magyar',
-    'hy': 'Հայերեն',
-    'id': 'Indonesia',
-    'it': 'Italiano',
-    'ja': '日本語',
-    'ka': 'ქართული',
-    'kk': 'Қазақ',
-    'kn': 'ಕನ್ನಡ',
-    'ko': '한국어',
-    'lt': 'Lietuvių',
-    'lv': 'Latviešu',
-    'mk': 'Македонски',
-    'ml': 'മലയാളം',
-    'mn': 'Монгол',
-    'mr': 'मराठी',
-    'ms': 'Bahasa Melayu',
-    'my': 'မြန်မာဘာသာ',
-    'nb': 'Norsk Bokmål',
-    'nl': 'Nederlands',
-    'pl': 'Polski',
-    'pt': 'Português',
-    'ro': 'Română',
-    'ru': 'Русский',
-    'sk': 'Slovenčina',
-    'sl': 'Slovenščina',
-    'sq': 'Shqip',
-    'sr': 'Српски',
-    'sv': 'Svenska',
-    'ta': 'தமிழ்',
-    'te': 'తెలుగు',
-    'th': 'ไทย',
-    'tr': 'Türkçe',
-    'uk': 'Українська',
-    'ur': 'اردو',
-    'vi': 'Tiếng Việt',
-    'zh': '中文',
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -237,7 +161,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
                     vertical: 12,
                   ),
                 ),
-                items: _supportedLanguages.entries.map((entry) {
+                items: languageOptions.entries.map((entry) {
                   return DropdownMenuItem<String>(
                     value: entry.key,
                     child: Text(
