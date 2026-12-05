@@ -220,6 +220,24 @@ void main() {
     expect(storage.getList('New'), isNull);
   });
 
+  test('toggle keeps every field except completion', () async {
+    await mockBox.put(
+      'Test',
+      ListModel(
+        name: 'Test',
+        order: 0,
+        items: [TodoItem(text: 'Milk', id: 'keep-me')],
+      ),
+    );
+
+    await storage.toggleItemCompletion('Test', 'keep-me');
+
+    final item = storage.getList('Test')!.items.single;
+    expect(item.id, 'keep-me');
+    expect(item.text, 'Milk');
+    expect(item.isCompleted, isTrue);
+  });
+
   test('List names longer than the limit are rejected', () async {
     expect(await storage.addList('a' * ListModel.maxNameLength), isTrue);
     expect(await storage.addList('b' * (ListModel.maxNameLength + 1)), isFalse);

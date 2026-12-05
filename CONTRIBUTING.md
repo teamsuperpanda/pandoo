@@ -21,6 +21,19 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 
+## Manual adapter workflow
+
+`build_runner` and `hive_generator` are not dependencies; the `*.g.dart`
+adapters are committed and edited by hand. When a Hive model changes:
+
+1. Add the field with a new `@HiveField` index; never reuse or reorder one.
+2. Update the matching `*.g.dart` adapter's field count, read map and write map.
+3. Run the schema migration rules in ARCHITECTURE.md (bump the version, add a
+   migration, add a fixture test).
+4. Use `copyWith` at mutation sites; never rebuild a model by hand and drop a
+   field that was just added.
+5. Run `flutter analyze` and the storage tests.
+
 ## Release signing
 
 Release builds need a keystore. Create `android/key.properties` (gitignored) or
