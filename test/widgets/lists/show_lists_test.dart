@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/lists/list_card.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 
 import '../../helpers/widget_wrapper.dart';
@@ -51,6 +52,124 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2 items'), findsOneWidget);
+    });
+
+    testWidgets('reorders unpinned lists from a drag callback', (tester) async {
+      await mockBox.put('One', MockBox.createMockList('One', 0));
+      await mockBox.put('Two', MockBox.createMockList('Two', 1));
+      await mockBox.put('Three', MockBox.createMockList('Three', 2));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final list = tester.widget<ReorderableListView>(
+        find.byType(ReorderableListView),
+      );
+      list.onReorderItem!(0, 2);
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getAllLists().map((l) => l.name), [
+        'Two',
+        'One',
+        'Three',
+      ]);
+      expect(StorageService().getAllLists().map((l) => l.order), [0, 1, 2]);
+    });
+
+    testWidgets('rejects a drag across the pinned boundary with feedback', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Pinned',
+        MockBox.createMockList('Pinned', 0, pinned: true),
+      );
+      await mockBox.put('One', MockBox.createMockList('One', 0));
+      await mockBox.put('Two', MockBox.createMockList('Two', 1));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final list = tester.widget<ReorderableListView>(
+        find.byType(ReorderableListView),
+      );
+
+      // Unpinned dropped into the pinned section.
+      list.onReorderItem!(2, 0);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Pinned lists stay at the top. Use the menu to pin or unpin.',
+        ),
+        findsOneWidget,
+      );
+
+      // Pinned dragged down into the unpinned section.
+      list.onReorderItem!(0, 2);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Pinned lists stay at the top. Use the menu to pin or unpin.',
+        ),
+        findsOneWidget,
+      );
+
+      expect(StorageService().getAllLists().map((l) => l.name), [
+        'Pinned',
+        'One',
+        'Two',
+      ]);
+    });
+
+    testWidgets('deleting a list offers undo and restores it fully', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          pinned: true,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final card = tester.widget<ListCard>(find.byType(ListCard));
+      card.onDelete();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsNothing);
+      expect(find.text('List deleted'), findsOneWidget);
+
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      final restored = StorageService().getList('Shopping')!;
+      expect(restored.pinned, isTrue);
+      expect(restored.items.map((item) => item.text), ['Milk', 'Bread']);
+      expect(find.text('Shopping'), findsOneWidget);
+    });
+
+    testWidgets('first launch with an empty box renders no cards', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListCard), findsNothing);
+      expect(find.byType(ReorderableListView), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }
