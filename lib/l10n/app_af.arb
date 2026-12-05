@@ -15,12 +15,6 @@
     "cleanCompleted": "Verwyder Voltooide Items",
     "cleanConfirmation": "Verwyder alle voltooide items van hierdie lys?",
     "clean": "Verwyder",
-    "itemsCount": "{count} items",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
     "settings": "Instellings",
     "theme": "Tema",
     "system": "Stelsel",
