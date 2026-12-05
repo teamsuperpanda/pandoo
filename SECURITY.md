@@ -59,6 +59,22 @@ Pandoo is designed so there is very little to attack:
 - Vulnerabilities in a fork or a modified build.
 - Missing hardening that the platform already provides.
 
+## OS backups
+
+Decision: **exclude Pandoo data from operating-system backups** and rely on the
+in-app export.
+
+- Android: `android:allowBackup="false"` and `android:fullBackupContent="false"`
+  in `AndroidManifest.xml`, so Hive boxes are not included in Google auto-backup
+  or device-to-device transfer.
+- iOS: `AppDelegate` sets `isExcludedFromBackup` on the Documents directory,
+  so Hive boxes are not included in iCloud or computer backups.
+
+This makes the claim in the README and store listing true: data does not leave
+the device unless the user explicitly exports it. Consequence: reinstalling the
+app or moving to a new device without an export loses the data. The export and
+import work is tracked in #42 and #44.
+
 ## Dependency security
 
 `flutter pub get` resolves from `pubspec.lock`. Dependabot opens weekly update

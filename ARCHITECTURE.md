@@ -200,6 +200,9 @@ platform integrations are `path_provider` (storage location) and
 
 - **Data at rest:** Hive files in the app documents directory, not encrypted.
 - **Network:** no network calls, no telemetry, no analytics, no accounts.
+- **OS backups:** excluded. Android uses `allowBackup="false"` and
+  `fullBackupContent="false"`; iOS excludes the Documents directory from backup
+  in `AppDelegate.swift`.
 - **Accessibility:** semantic labels for lists, items and actions; localized
   screen-reader strings.
 

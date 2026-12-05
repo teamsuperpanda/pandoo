@@ -61,7 +61,8 @@ type leaves the device.
 | Fonts | Inter (bundled, no network calls) |
 | Tests | `flutter_test`, golden screenshots |
 
-No backend. No sync. No app data leaves your device.
+No backend. No sync. No app data leaves your device, and Pandoo data is
+excluded from Android auto-backup and iCloud backups (see [SECURITY.md](SECURITY.md)).
 
 ---
 
