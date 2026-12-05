@@ -15,12 +15,6 @@
     "cleanCompleted": "Clean Completed Items",
     "cleanConfirmation": "Remove all completed items from this list?",
     "clean": "Clean",
-    "itemsCount": "{count} items",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
     "settings": "Settings",
     "theme": "Theme",
     "system": "System",
