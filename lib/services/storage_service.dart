@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:pandoo/core/list_order.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/schema_migration.dart';
 
 class _AsyncLock {
   Future<void>? _last;
@@ -26,10 +28,15 @@ class StorageService {
   static StorageService _instance = StorageService._internal();
 
   static const String listsBoxName = 'lists';
+  static const String metaBoxName = 'meta';
   late Box<ListModel> _listsBox;
+  late Box<dynamic> _metaBox;
   final _lock = _AsyncLock();
 
-  Future<void> init({String? testPath}) async {
+  Future<void> init({
+    String? testPath,
+    @visibleForTesting Future<void> Function()? failOpen,
+  }) async {
     try {
       if (testPath != null) {
         Hive.init(testPath);
@@ -43,12 +50,32 @@ class StorageService {
       if (!Hive.isAdapterRegistered(1)) {
         Hive.registerAdapter(TodoItemAdapter());
       }
+      if (failOpen != null) {
+        await failOpen();
+      }
       _listsBox = await Hive.openBox<ListModel>(listsBoxName);
+      _metaBox = await Hive.openBox<dynamic>(metaBoxName);
+      await _runMigrations();
     } catch (e) {
       debugPrint('StorageService.init error: $e');
       rethrow;
     }
   }
+
+  Future<void> _runMigrations() async {
+    final stored = _metaBox.get('schema_version') as int? ?? 0;
+    final reached = await runSchemaMigrations(
+      fromVersion: stored,
+      targetVersion: currentSchemaVersion,
+      migrations: schemaMigrations,
+      persistVersion: (version) => _metaBox.put('schema_version', version),
+    );
+    debugPrint('Schema version: $reached');
+  }
+
+  /// Reads the schema version written at first launch. Test-only.
+  @visibleForTesting
+  int? get schemaVersion => _metaBox.get('schema_version') as int?;
 
   Future<bool> addList(String name) {
     final trimmed = name.trim();
@@ -70,14 +97,7 @@ class StorageService {
 
   List<ListModel> getAllLists() {
     if (!_listsBox.isOpen) return [];
-    final allLists = _listsBox.values.toList();
-    final pinnedLists = allLists.where((list) => list.pinned).toList();
-    final unpinnedLists = allLists.where((list) => !list.pinned).toList();
-
-    pinnedLists.sort((a, b) => a.name.compareTo(b.name));
-    unpinnedLists.sort((a, b) => a.order.compareTo(b.order));
-
-    return [...pinnedLists, ...unpinnedLists];
+    return orderedLists(_listsBox.values);
   }
 
   Future<void> addItemToList(String listName, String item) {
@@ -99,28 +119,15 @@ class StorageService {
     return _lock.synchronized(() async {
       try {
         final lists = getAllLists();
-        final pinned = lists.where((l) => l.pinned).toList();
-        final unpinned = lists.where((l) => !l.pinned).toList();
-
-        final adjustedOld = oldIndex - pinned.length;
-        final adjustedNew = newIndex - pinned.length;
-
-        if (adjustedOld < 0 || adjustedOld >= unpinned.length) return;
-
-        if (adjustedOld < adjustedNew) {
-          final adjustedNew2 = adjustedNew - 1;
-          final item = unpinned.removeAt(adjustedOld);
-          unpinned.insert(adjustedNew2, item);
-        } else {
-          final item = unpinned.removeAt(adjustedOld);
-          unpinned.insert(adjustedNew, item);
-        }
+        final pinnedCount = lists.where((list) => list.pinned).length;
+        final adjustedOld = oldIndex - pinnedCount;
+        final adjustedNew = newIndex - pinnedCount;
+        final moved = moveUnpinned(lists, adjustedOld, adjustedNew);
 
         final updates = <dynamic, ListModel>{
-          for (var i = 0; i < unpinned.length; i++)
-            unpinned[i].name: unpinned[i].copyWith(order: i),
+          for (final list in normalizedUnpinned(moved)) list.name: list,
         };
-        await _listsBox.putAll(updates);
+        await _putAllIfNotEmpty(updates);
       } catch (e) {
         debugPrint('StorageService.reorderLists error: $e');
         rethrow;
@@ -292,6 +299,25 @@ class StorageService {
     });
   }
 
+  /// Restores [item] into the underlying list at [index].
+  ///
+  /// Used by undo. The index is clamped so a concurrent change cannot throw.
+  Future<void> restoreItem(String listName, TodoItem item, int index) {
+    return _lock.synchronized(() async {
+      try {
+        final list = _listsBox.get(listName);
+        if (list == null) return;
+        final items = [...list.items]
+          ..removeWhere((candidate) => candidate.id == item.id);
+        items.insert(index.clamp(0, items.length), item);
+        await _listsBox.put(listName, list.copyWith(items: items));
+      } catch (e) {
+        debugPrint('StorageService.restoreItem error: $e');
+        rethrow;
+      }
+    });
+  }
+
   Future<void> removeCompletedItems(String listName) {
     return _lock.synchronized(() async {
       try {
@@ -319,15 +345,9 @@ class StorageService {
   Map<dynamic, ListModel> _normalizedUnpinnedUpdates(
     Iterable<ListModel> unpinnedLists,
   ) {
-    final updates = <dynamic, ListModel>{};
-    var order = 0;
-    for (final list in unpinnedLists) {
-      if (list.pinned || list.order != order) {
-        updates[list.name] = list.copyWith(pinned: false, order: order);
-      }
-      order++;
-    }
-    return updates;
+    return {
+      for (final list in normalizedUnpinned(unpinnedLists)) list.name: list,
+    };
   }
 
   Future<void> _putAllIfNotEmpty(Map<dynamic, ListModel> updates) async {

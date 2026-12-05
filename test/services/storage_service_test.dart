@@ -265,4 +265,21 @@ void main() {
     await mockBox.put('X', ListModel(name: 'X', order: 0));
     expect(calls, 1);
   });
+
+  test('restoreItem puts the item back at its original position', () async {
+    await storage.addList('Test');
+    await storage.addItemToList('Test', 'A');
+    await storage.addItemToList('Test', 'B');
+    await storage.addItemToList('Test', 'C');
+
+    final removed = storage.getList('Test')!.items[1];
+    await storage.deleteItemFromList('Test', removed.id);
+    await storage.restoreItem('Test', removed, 1);
+
+    expect(storage.getList('Test')!.items.map((item) => item.text), [
+      'A',
+      'B',
+      'C',
+    ]);
+  });
 }

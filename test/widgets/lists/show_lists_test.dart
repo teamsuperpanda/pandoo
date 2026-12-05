@@ -90,5 +90,16 @@ void main() {
       expect(restored.items.map((item) => item.text), ['Milk', 'Bread']);
       expect(find.text('Shopping'), findsOneWidget);
     });
+
+    testWidgets('first launch with an empty box renders no cards', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListCard), findsNothing);
+      expect(find.byType(ReorderableListView), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

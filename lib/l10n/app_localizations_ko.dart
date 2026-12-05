@@ -44,8 +44,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get clean => '정리';
 
   @override
-  String itemsCount(Object count) {
-    return '항목 $count개';
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -134,4 +141,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
 }

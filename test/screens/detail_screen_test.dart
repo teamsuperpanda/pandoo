@@ -109,6 +109,32 @@ void main() {
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
+    testWidgets('adding an item clears an active search so it is visible', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'zzz');
+      await tester.pumpAndSettle();
+      expect(find.text('Milk'), findsNothing);
+
+      final addField = find.byType(TextField).last;
+      await tester.enterText(addField, 'Bread');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bread'), findsOneWidget);
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
     testWidgets('shows cleanup button when completed items exist', (
       tester,
     ) async {
@@ -270,6 +296,83 @@ void main() {
         'Done two',
       ]);
       expect(find.text('Done one'), findsOneWidget);
+    });
+
+    testWidgets('swipe delete offers undo and restores the item', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.drag(find.text('Milk'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+      expect(find.text('Item deleted'), findsOneWidget);
+
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
+        'Milk',
+        'Bread',
+      ]);
+      expect(find.text('Milk'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.map((item) => item.text),
+        ['Milk', 'Bread'],
+      );
+    });
+
+    testWidgets('undo works while a search filter is active', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'Milk');
+      await tester.pumpAndSettle();
+      expect(find.text('Bread'), findsNothing);
+
+      final milkTile = find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Milk'),
+      );
+      await tester.drag(milkTile, const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
+        findsOneWidget,
+      );
     });
   });
 }
