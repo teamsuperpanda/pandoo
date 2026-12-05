@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -125,6 +124,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get moreOptions => 'More options';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
 
   @override
   String get startupErrorTitle => 'Local storage could not be opened';
