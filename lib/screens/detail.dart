@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
@@ -162,7 +160,21 @@ class _DetailScreenState extends State<DetailScreen> {
         _searchQuery = '';
       });
     }
-    await _storage.addItemToList(_currentListTitle, text);
+    try {
+      await _storage.addItemToList(_currentListTitle, text);
+    } on Object {
+      if (!mounted) return;
+      _showStorageError();
+      rethrow;
+    }
+  }
+
+  void _showStorageError() {
+    showErrorSnackBar(
+      context,
+      title: context.l10n.storageErrorTitle,
+      message: context.l10n.storageErrorMessage,
+    );
   }
 
   Future<void> _showCleanDialog(
@@ -237,7 +249,19 @@ class _DetailScreenState extends State<DetailScreen> {
     );
 
     if (newName != null && newName != _currentListTitle && context.mounted) {
-      final success = await _storage.renameList(_currentListTitle, newName);
+      bool success;
+      try {
+        success = await _storage.renameList(_currentListTitle, newName);
+      } on Object {
+        if (context.mounted) {
+          showErrorSnackBar(
+            context,
+            title: context.l10n.storageErrorTitle,
+            message: context.l10n.storageErrorMessage,
+          );
+        }
+        return;
+      }
       if (!context.mounted) return;
       if (!success) {
         showErrorSnackBar(
@@ -310,10 +334,18 @@ class _TodoListViewState extends State<_TodoListView> {
               storage: widget.storage,
               onDelete: () => _deleteItem(context, list, item, originalIndex),
               onToggle: (bool? value) async {
-                if (value != null) {
+                if (value == null) return;
+                try {
                   await widget.storage.toggleItemCompletion(
                     widget.listTitle,
                     item.id,
+                  );
+                } on Object {
+                  if (!context.mounted) return;
+                  showErrorSnackBar(
+                    context,
+                    title: context.l10n.storageErrorTitle,
+                    message: context.l10n.storageErrorMessage,
                   );
                 }
               },
@@ -324,7 +356,7 @@ class _TodoListViewState extends State<_TodoListView> {
     );
   }
 
-  Future<void> _deleteItem(
+  Future<bool> _deleteItem(
     BuildContext context,
     ListModel list,
     TodoItem item,
@@ -340,9 +372,9 @@ class _TodoListViewState extends State<_TodoListView> {
           message: context.l10n.storageErrorMessage,
         );
       }
-      return;
+      return false;
     }
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -374,6 +406,7 @@ class _TodoListViewState extends State<_TodoListView> {
           ),
         ),
       );
+    return true;
   }
 }
 
@@ -394,7 +427,7 @@ class _TodoItemTile extends StatelessWidget {
   final String listTitle;
   final StorageService storage;
   final ValueChanged<bool?> onToggle;
-  final Future<void> Function() onDelete;
+  final Future<bool> Function() onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -408,9 +441,7 @@ class _TodoItemTile extends StatelessWidget {
         decoration: BoxDecoration(color: theme.colorScheme.error.withAlpha(26)),
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
-      onDismissed: (_) {
-        unawaited(onDelete());
-      },
+      confirmDismiss: (_) => onDelete(),
       child: Semantics(
         button: true,
         label: isCompleted
