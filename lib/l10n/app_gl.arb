@@ -6,7 +6,7 @@
     "rename": "Renomear",
     "delete": "Eliminar",
     "deleteList": "Eliminar Lista",
-    "deleteConfirmation": "Est\u00e1s seguro de que queres eliminar \"{listTitle}\"?",
+    "deleteConfirmation": "Estás seguro de que queres eliminar \"{listTitle}\"?",
     "@deleteConfirmation": {
         "placeholders": {
             "listTitle": {}
@@ -15,13 +15,7 @@
     "cleanCompleted": "Limpar Elementos Completados",
     "cleanConfirmation": "Eliminar todos os elementos completados desta lista?",
     "clean": "Limpar",
-    "itemsCount": "{count} elementos",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "settings": "Configuraci\u00f3n",
+    "settings": "Configuración",
     "theme": "Tema",
     "system": "Sistema",
     "light": "Claro",
