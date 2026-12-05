@@ -95,8 +95,8 @@ new images.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then look for
-[good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](ROADMAP.md), then look
+for [good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
 Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ---

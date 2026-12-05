@@ -21,54 +21,10 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 
-## Code quality
+## Roadmap and labels
 
-- `flutter gen-l10n` if you changed an ARB file.
-- `dart format lib/ test/`.
-- `flutter analyze` must print `No issues found!`.
-- `flutter test --coverage` must pass.
-- Add or update tests for behavior changes; UI changes need a widget test and,
-  when the layout is intentional, updated goldens (`flutter test --update-goldens`).
-- Never use `// ignore:` to silence a lint.
+Milestones, the label taxonomy and triage rules are in [ROADMAP.md](ROADMAP.md).
+New work targets the current milestone; unlabelled issues default to `medium`.
+Check the roadmap before proposing a feature, and note that the out-of-scope list
+is binding for the official app.
 
-## Localization
-
-Every user-facing string belongs in the ARB files. Add new keys to
-`lib/l10n/app_en.arb` (the template), translate them in the other ARB files or
-rely on the documented English fallback, then run `flutter gen-l10n`. Locales
-that do not yet define a key fall back to English at runtime; this is documented
-in `lib/l10n/README.md`. Do not hardcode English in widgets. Issue #31 completes
-the translations and adds a CI gate for missing keys.
-
-## Assets and branding
-
-Bundled artwork is CC BY 4.0 and the code is MIT. The Pandoo name, panda mark
-and store records are not licensed for reuse; see `TRADEMARKS.md`.
-
-## Licenses
-
-Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1 (see
-`LICENSES/OFL-1.1.txt`, `ASSETS-LICENSE.md` and `THIRD_PARTY.md`).
-
-## Release signing
-
-Release builds need a keystore. Create `android/key.properties` (gitignored) or
-set the environment variables:
-
-```
-storeFile=/absolute/path/to/upload-keystore.jks
-storePassword=...
-keyAlias=upload
-keyPassword=...
-```
-
-The Gradle build fails rather than fall back to the debug key. Never commit a
-keystore or its passwords.
-
-## Pull requests
-
-1. Create a feature branch from the active development branch.
-2. Make your changes.
-3. Ensure `flutter analyze` and `flutter test` pass.
-4. Update tests if you add functionality.
-5. Submit a PR with a clear description of the change.
