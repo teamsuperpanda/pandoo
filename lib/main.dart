@@ -5,6 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/core/startup.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
+import 'package:pandoo/l10n/locale_resolution.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/screens/startup_error_screen.dart';
@@ -100,6 +101,7 @@ class MyApp extends StatelessWidget {
         darkTheme: _darkTheme,
         themeMode: settings.theme,
         locale: settings.locale,
+        localeListResolutionCallback: resolveAppLocale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const HomeScreen(),

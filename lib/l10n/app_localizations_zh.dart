@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -44,8 +45,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clean => '清除';
 
   @override
-  String itemsCount(Object count) {
-    return '$count 个项目';
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -184,11 +192,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
-  String itemsCount(Object count) {
-    return '$count个项目';
-  }
-
-  @override
   String get settings => '设置';
 
   @override
@@ -289,11 +292,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
-  String itemsCount(Object count) {
-    return '$count 個項目';
-  }
-
-  @override
   String get settings => '設定';
 
   @override
@@ -392,11 +390,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get clean => '清除';
-
-  @override
-  String itemsCount(Object count) {
-    return '$count個項目';
-  }
 
   @override
   String get settings => '設定';
