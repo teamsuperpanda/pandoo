@@ -61,6 +61,8 @@
     "reorderList": "Reorder list",
     "pinnedList": "Pinned list",
     "moreOptions": "More options",
+    "settingsErrorTitle": "Could not save setting",
+    "settingsErrorMessage": "The change was reverted. Try again.",
     "undo": "Undo",
     "itemDeleted": "Item deleted",
     "completedItemsRemoved": "Completed items removed",

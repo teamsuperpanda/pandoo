@@ -428,6 +428,18 @@ abstract class AppLocalizations {
   /// **'More options'**
   String get moreOptions;
 
+  /// No description provided for @settingsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save setting'**
+  String get settingsErrorTitle;
+
+  /// No description provided for @settingsErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The change was reverted. Try again.'**
+  String get settingsErrorMessage;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:
