@@ -2,7 +2,7 @@
 
 Pandoo is a local-first todo app with no accounts, no sync and no telemetry.
 The v3 line makes that promise explicit, trustworthy and easy to contribute to.
-Each milestone is a GitHub milestone with linked issues.
+Each milestone is tracked by an epic issue with linked issues.
 
 ## v3.0 - Open source launch
 
@@ -68,8 +68,7 @@ A fork may add them; the official app will not.
 
 1. Data-safety and launch blockers first.
 2. Then the milestone order above.
-3. Within a milestone: `p1`, then `p2`, then unlabelled (treated as `p2`),
-   then `p3`.
+3. Within a milestone: `priority`, then `high`, then `medium`, then `low`.
 4. Dependencies are respected: licensing and release plumbing before features;
    schema migration and stable IDs before due dates, archive, tags or stats.
 
@@ -105,16 +104,22 @@ Area and audience:
 | `good first issue` | Scoped and safe for a new contributor |
 | `help wanted` | Maintainer would welcome outside help |
 
-Priority: `p0` (critical, blocks launch or risks data loss), `p1` (high),
-`p2` (medium, the default for unlabelled issues), `p3` (low).
+Priority: `priority` (do next, ahead of everything), `high`, `medium` (the
+default for an unlabelled issue) and `low`.
+
+Triage state: `triaged` (reviewed, real, in scope, codeable as one PR),
+`needs-attention` (blocked on a decision or a split) and `needs-info` (waiting
+on the reporter).
 
 ## Triage rules
 
-- Every new issue starts unlabelled. A maintainer adds `needs-triage`, then a
-  type, an area and a priority, and either a milestone or a `blocked` note.
-- Accepted means the issue has a milestone and a clear acceptance list.
+- Every new issue starts untriaged. A maintainer checks it against the code and
+  the existing issues, then either adds `triaged` with a type, an area and a
+  priority, or closes it as a duplicate or reports `needs-info` /
+  `needs-attention`.
+- Accepted means the issue is real, in scope and has a clear acceptance list.
 - Claim an issue by commenting on it. One contributor per issue at a time.
 - Duplicates are closed with a link to the issue that carries the work.
 - Security reports never go in a public issue; see `SECURITY.md`.
-- Stale policy: an issue with no activity for 180 days and no milestone is
+- Stale policy: an issue with no activity for 180 days and no milestone epic is
   closed as stale, with a note that it can be reopened.
