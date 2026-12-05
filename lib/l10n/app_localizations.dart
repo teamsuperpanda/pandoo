@@ -428,6 +428,12 @@ abstract class AppLocalizations {
   /// **'More options'**
   String get moreOptions;
 
+  /// No description provided for @pinnedBoundaryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned lists stay at the top. Use the menu to pin or unpin.'**
+  String get pinnedBoundaryMessage;
+
   /// No description provided for @about.
   ///
   /// In en, this message translates to:

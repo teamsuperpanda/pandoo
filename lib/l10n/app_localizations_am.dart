@@ -125,6 +125,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get moreOptions => 'More options';
 
   @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
   String get about => 'About';
 
   @override
