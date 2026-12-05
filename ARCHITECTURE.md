@@ -1,7 +1,7 @@
 # Architecture Overview
 
-This document describes the codebase as it exists on the `v3` branch. Update it
-when the tree changes.
+This document describes the codebase as it exists on `main`. Update it when the
+tree changes.
 
 ## 1. Project Structure
 
@@ -10,6 +10,8 @@ pandoo/
 ├── lib/                    # Application source
 │   ├── main.dart           # Entry point, service init, splash screen, MaterialApp
 │   ├── core/
+│   │   ├── list_order.dart        # List ordering normalization
+│   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
@@ -27,11 +29,14 @@ pandoo/
 │   │   ├── locale_adapter.dart      # TypeAdapter<Locale> (typeId 101)
 │   │   └── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
 │   ├── screens/
-│   │   ├── home_screen.dart  # List overview, settings entry, FAB
-│   │   └── detail.dart       # Todo items for one list, search, add item
+│   │   ├── home_screen.dart         # List overview, settings entry, FAB
+│   │   ├── detail.dart              # Todo items for one list, search, add item
+│   │   ├── about_screen.dart        # Version, licenses and source links
+│   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
-│   │   ├── storage_service.dart   # CRUD for the Hive lists box (async-locked mutations)
-│   │   └── settings_service.dart  # Settings box CRUD (queued mutations)
+│   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
+│   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
+│   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
 │       │   ├── show_lists.dart     # ReorderableListView of ListCards
@@ -39,12 +44,14 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # Unit, widget and golden tests (21 Dart files)
+├── test/                   # Unit, widget and golden tests (27 Dart files)
 │   ├── helpers/            # Hive init and MaterialApp l10n wrapper
+│   ├── core/               # List ordering and startup tests
 │   ├── dialog/             # Per-dialog tests
+│   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
 │   ├── screens/            # Screen-level widget tests
-│   ├── services/           # Service CRUD tests
+│   ├── services/           # Service CRUD and migration tests
 │   ├── widgets/            # Widget tests and the mock box
 │   ├── pandoo_golden_test.dart  # Store screenshots, 5 devices x light/dark
 │   └── store_frame.dart         # Store screenshot frame
@@ -53,14 +60,20 @@ pandoo/
 │   └── images/             # Icons, launch screen art, GitHub banner
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
+├── docs/decisions/         # Architecture decision records
+├── .github/                # CI workflow, issue and PR templates, dependabot
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── l10n.yaml
 ├── README.md
 ├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── RELEASE_CHECKLIST.md
 ├── ASSETS-LICENSE.md
 ├── THIRD_PARTY.md
 ├── TRADEMARKS.md
+├── LICENSE
 └── ARCHITECTURE.md
 ```
 
@@ -134,7 +147,8 @@ No state management package. Widgets subscribe to Hive through
 - `dialog/` - modal dialogs; may read and write settings.
 - `services/` - singleton Hive access, exposing `ValueListenable`.
 - `models/` - Hive models and adapters, no app-layer dependencies.
-- `core/` - cross-cutting theme and spacing tokens.
+- `core/` - cross-cutting theme and spacing tokens, list ordering and startup
+  recovery helpers.
 
 ## 5. Data Stores
 
@@ -142,13 +156,34 @@ No state management package. Widgets subscribe to Hive through
 
 - `lists` - one `ListModel` per list, currently keyed by list name.
 - `settings_db` - one `Settings` under `app_settings`.
+- `meta` - the integer `schema_version` used by the migrations in 5.2.
 
-Both live in the app documents directory via `path_provider` (through
+All three live in the app documents directory via `path_provider` (through
 `hive_flutter`). Data at rest is unencrypted.
 
-## 6. External Integrations
+### 5.2. Schema migrations
 
-None. No HTTP client, no accounts, no telemetry, no crash reporting. The only
+The `meta` box stores an integer `schema_version`. `StorageService.init` opens
+`lists` and `meta`, then runs the ordered migrations in
+`lib/services/schema_migration.dart` before any read.
+
+Rules for changing a model:
+
+1. Add the new Hive field with a new `@HiveField` index. Never reuse or reorder
+   an existing index.
+2. Bump `currentSchemaVersion` and add an entry to `schemaMigrations` for the
+   new version.
+3. The migration must be idempotent and must not throw on data it already
+   converted.
+4. Add a test that starts from the previous version and walks forward, using a
+   real box fixture.
+5. A migration only advances the stored version after it completes, so a
+   failure is retryable and never leaves a half-version.
+
+## 6. External Integrations / APIs
+
+None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
+dependencies. Fonts are bundled as assets, never fetched at runtime. The only
 platform integrations are `path_provider` (storage location) and
 `flutter_native_splash` (launch screen configuration).
 
@@ -159,6 +194,7 @@ platform integrations are `path_provider` (storage location) and
 - **Platforms:** Android and iOS.
 - **Code generation:** Hive adapters are committed and edited in place.
 - **Distribution:** Google Play and the Apple App Store.
+- **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
 
@@ -169,9 +205,9 @@ platform integrations are `path_provider` (storage location) and
 
 ## 9. Development & Testing
 
-- **Tests:** 21 Dart test files covering models, adapters, services, dialogs,
-  widgets and screens, plus golden screenshots for five devices in light and
-  dark.
+- **Tests:** 27 Dart test files covering core, models, adapters, services,
+  schema migrations, localization, dialogs, widgets and screens, plus golden
+  screenshots for five devices in light and dark.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
 - **Injection for tests:** `StorageService.setTestInstance()` and
@@ -180,15 +216,15 @@ platform integrations are `path_provider` (storage location) and
 
 ## 10. Future Considerations
 
-See `ROADMAP.md`. Named routes, a migration framework, stable list IDs and
-backup/export are tracked as v3 work rather than implemented here.
+Named routes, stable list IDs and backup/export are tracked as v3 work rather
+than implemented here. Schema migrations are already in place (see 5.2).
 
 ## 11. Project Identification
 
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-11-07
+- **Last updated:** 2026-12-05
 
 ## 12. Glossary
 

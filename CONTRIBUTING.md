@@ -17,10 +17,9 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 
 ## Branches and pull requests
 
-- `main` is the released code. New work targets the active development branch
-  (`v3` while v3 is in progress).
-- Branch from that branch, keep the change focused, and open the PR against it.
-- Do not push to `main`.
+- `main` is the active development branch; v3.0 is being built there.
+- Branch from `main`, keep the change focused, and open the PR against it.
+- Do not push directly to `main`; merges go through CI.
 
 ## Code quality
 
@@ -35,27 +34,21 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 ## Localization
 
 Every user-facing string belongs in the ARB files. Add new keys to
-`lib/l10n/app_en.arb`, translate them in the other ARB files or use the
-documented English fallback, then run `flutter gen-l10n`. Do not hardcode
-English in widgets.
+`lib/l10n/app_en.arb` (the template), translate them in the other ARB files or
+rely on the documented English fallback, then run `flutter gen-l10n`. Locales
+that do not yet define a key fall back to English at runtime; this is documented
+in `lib/l10n/README.md`. Do not hardcode English in widgets. Issue #31 completes
+the translations and adds a CI gate for missing keys.
 
-## Assets
+## Assets and branding
 
 Bundled artwork is CC BY 4.0 and the code is MIT. The Pandoo name, panda mark
 and store records are not licensed for reuse; see `TRADEMARKS.md`.
 
-## License headers
+## Licenses
 
-Every new file must declare its license so `reuse lint` passes. Either add an
-SPDX header:
-
-```dart
-// SPDX-FileCopyrightText: 2026 Team Super Panda
-// SPDX-License-Identifier: MIT
-```
-
-or add the file to the matching `[[annotations]]` block in `REUSE.toml`.
-Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1.
+Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1 (see
+`LICENSES/OFL-1.1.txt`, `ASSETS-LICENSE.md` and `THIRD_PARTY.md`).
 
 ## Release signing
 
@@ -71,3 +64,11 @@ keyPassword=...
 
 The Gradle build fails rather than fall back to the debug key. Never commit a
 keystore or its passwords.
+
+## Pull requests
+
+1. Create a feature branch from the active development branch.
+2. Make your changes.
+3. Ensure `flutter analyze` and `flutter test` pass.
+4. Update tests if you add functionality.
+5. Submit a PR with a clear description of the change.
