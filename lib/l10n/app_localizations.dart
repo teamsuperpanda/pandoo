@@ -428,17 +428,29 @@ abstract class AppLocalizations {
   /// **'More options'**
   String get moreOptions;
 
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
   /// No description provided for @itemDeleted.
   ///
   /// In en, this message translates to:
   /// **'Item deleted'**
   String get itemDeleted;
 
-  /// No description provided for @undo.
+  /// No description provided for @completedItemsRemoved.
   ///
   /// In en, this message translates to:
-  /// **'Undo'**
-  String get undo;
+  /// **'Completed items removed'**
+  String get completedItemsRemoved;
+
+  /// No description provided for @listDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'List deleted'**
+  String get listDeleted;
 
   /// No description provided for @storageErrorTitle.
   ///

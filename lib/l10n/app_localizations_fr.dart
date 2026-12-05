@@ -126,10 +126,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moreOptions => 'More options';
 
   @override
+  String get undo => 'Undo';
+
+  @override
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get undo => 'Undo';
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
 
   @override
   String get storageErrorTitle => 'Could not save';
