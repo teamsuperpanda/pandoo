@@ -21,6 +21,17 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 
+## Localization gate
+
+`flutter gen-l10n` writes `lib/l10n/untranslated.json`. CI runs
+`dart run tool/check_l10n.dart`, which fails when a key is missing in a locale
+and is not already recorded in `tool/l10n_baseline.json`.
+
+- Add new keys to `app_en.arb` and translate them in the ARB files.
+- If you cannot translate yet, add the pair to the baseline in the same PR and
+  say why in the PR body. Do not expand the baseline silently.
+- Removing entries from the baseline is always welcome.
+
 ## Manual adapter workflow
 
 `build_runner` and `hive_generator` are not dependencies; the `*.g.dart`
@@ -63,3 +74,4 @@ is binding for the official app.
 Follow [DEPENDENCIES.md](DEPENDENCIES.md) before adding or upgrading a
 package. A new runtime dependency needs a justification in the PR and must not
 add network access, telemetry or an account.
+>>>>>>> origin/main
