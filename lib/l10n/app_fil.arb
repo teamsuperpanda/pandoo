@@ -15,12 +15,6 @@
     "cleanCompleted": "Linisin ang mga Nakumpletong Item",
     "cleanConfirmation": "Alisin lahat ng nakumpletong item mula sa listahang ito?",
     "clean": "Linisin",
-    "itemsCount": "{count} na item",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {}
-        }
-    },
     "settings": "Mga Setting",
     "theme": "Tema",
     "system": "System",

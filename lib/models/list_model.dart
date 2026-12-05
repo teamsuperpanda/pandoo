@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_equals_and_hash_code_on_mutable_classes -- Hive model with mutable test mock
 
+import 'dart:math';
+
 import 'package:hive/hive.dart';
 
 part 'list_model.g.dart';
@@ -12,6 +14,9 @@ class ListModel {
     List<TodoItem>? items,
     this.pinned = false,
   }) : items = items ?? [];
+
+  /// Maximum length of a list name after trimming.
+  static const int maxNameLength = 80;
 
   @HiveField(0)
   final String name;
@@ -40,10 +45,29 @@ class ListModel {
   }
 }
 
+/// Generates a collision-resistant item id.
+///
+/// The timestamp keeps ids roughly sortable, the monotonic counter makes two
+/// adds in the same microsecond distinct, and the random suffix protects
+/// against collisions across app restarts and devices. Existing ids are plain
+/// strings and remain valid.
+String newItemId() {
+  _itemIdCounter++;
+  final random = _random.nextInt(0xFFFFFF).toRadixString(16).padLeft(6, '0');
+  return 'item_${DateTime.now().microsecondsSinceEpoch}_'
+      '${_itemIdCounter.toRadixString(36)}_$random';
+}
+
+final Random _random = Random.secure();
+int _itemIdCounter = 0;
+
 @HiveType(typeId: 1)
 class TodoItem {
   TodoItem({required this.text, this.isCompleted = false, String? id})
-    : id = id ?? 'item_${DateTime.now().microsecondsSinceEpoch}';
+    : id = id ?? newItemId();
+
+  /// Maximum length of todo item text after trimming.
+  static const int maxTextLength = 500;
 
   @HiveField(0)
   final String text;
