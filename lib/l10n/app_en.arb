@@ -15,10 +15,12 @@
     "cleanCompleted": "Clean Completed Items",
     "cleanConfirmation": "Remove all completed items from this list?",
     "clean": "Clean",
-    "itemsCount": "{count} items",
+    "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
     "@itemsCount": {
         "placeholders": {
-            "count": {}
+            "count": {
+                "type": "int"
+            }
         }
     },
     "settings": "Settings",
@@ -59,6 +61,20 @@
     "reorderList": "Reorder list",
     "pinnedList": "Pinned list",
     "moreOptions": "More options",
+    "settingsErrorTitle": "Could not save setting",
+    "settingsErrorMessage": "The change was reverted. Try again.",
+    "undo": "Undo",
+    "itemDeleted": "Item deleted",
+    "completedItemsRemoved": "Completed items removed",
+    "listDeleted": "List deleted",
     "storageErrorTitle": "Could not save",
-    "storageErrorMessage": "The change could not be saved. Try again."
+    "storageErrorMessage": "The change could not be saved. Try again.",
+    "startupErrorTitle": "Local storage could not be opened",
+    "startupErrorMessage": "Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.",
+    "retry": "Retry",
+    "copyDiagnostics": "Copy diagnostics",
+    "diagnosticsCopied": "Diagnostics copied",
+    "resetLocalData": "Reset local data",
+    "resetConfirmTitle": "Reset local data?",
+    "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data."
 }

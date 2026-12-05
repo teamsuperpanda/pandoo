@@ -44,8 +44,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clean => '清除';
 
   @override
-  String itemsCount(Object count) {
-    return '$count 个项目';
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -118,10 +125,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moreOptions => 'More options';
 
   @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
   String get storageErrorTitle => 'Could not save';
 
   @override
   String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -162,11 +213,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get clean => '清除';
-
-  @override
-  String itemsCount(Object count) {
-    return '$count个项目';
-  }
 
   @override
   String get settings => '设置';
@@ -269,11 +315,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
-  String itemsCount(Object count) {
-    return '$count 個項目';
-  }
-
-  @override
   String get settings => '設定';
 
   @override
@@ -372,11 +413,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get clean => '清除';
-
-  @override
-  String itemsCount(Object count) {
-    return '$count個項目';
-  }
 
   @override
   String get settings => '設定';
