@@ -21,6 +21,23 @@ field, update the matching `*.g.dart` adapter by hand to keep it in sync
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 
+## Release signing
+
+Release builds need a keystore. Create `android/key.properties` (gitignored) or
+set environment variables, then the Gradle build signs with the upload key:
+
+```
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+The same keys can be set as uppercased environment variables (`STOREFILE`,
+`STOREPASSWORD`, `KEYALIAS`, `KEYPASSWORD`), with `KEYSTORE_PATH` accepted as an
+alias for `storeFile`. The release build fails with a clear message rather than
+fall back to the debug key. Never commit a keystore or its passwords.
+
 ## Roadmap and labels
 
 Milestones, the label taxonomy and triage rules are in [ROADMAP.md](ROADMAP.md).
