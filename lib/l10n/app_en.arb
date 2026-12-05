@@ -90,5 +90,6 @@
     "diagnosticsCopied": "Diagnostics copied",
     "resetLocalData": "Reset local data",
     "resetConfirmTitle": "Reset local data?",
-    "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data."
+    "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.",
+    "nameTooLong": "Name must be 80 characters or fewer"
 }

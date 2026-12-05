@@ -27,10 +27,10 @@ Contributions are welcome! Please follow these guidelines.
 
 ### English fallback
 
-Every key goes into `lib/l10n/app_en.arb` (the template). Locales that do not
-yet define a key fall back to English at runtime; this is documented in
-`lib/l10n/README.md`. Never hardcode a string in a widget. Issue #31 completes
-the translations and adds a CI gate for missing keys.
+Every key goes into `lib/l10n/app_en.arb` (the template) and `flutter gen-l10n`
+is run after. Locales that do not yet define a key fall back to English at
+runtime; this is documented in `lib/l10n/README.md`. Never hardcode a string in
+a widget. Issue #31 completes the translations and adds a CI gate for missing keys.
 
 ## Branding
 

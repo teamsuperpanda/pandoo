@@ -204,6 +204,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get resetConfirmMessage =>
       'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

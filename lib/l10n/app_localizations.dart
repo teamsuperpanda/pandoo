@@ -577,6 +577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.'**
   String get resetConfirmMessage;
+
+  /// No description provided for @nameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 80 characters or fewer'**
+  String get nameTooLong;
 }
 
 class _AppLocalizationsDelegate
