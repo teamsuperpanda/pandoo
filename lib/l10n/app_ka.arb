@@ -15,14 +15,6 @@
     "cleanCompleted": "დასრულებული ელემენტების გასუფთავება",
     "cleanConfirmation": "წავშალოთ ყველა დასრულებული ელემენტი ამ სიიდან?",
     "clean": "გასუფთავება",
-    "itemsCount": "{count} ელემენტი",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "პარამეტრები",
     "theme": "თემა",
     "system": "სისტემა",

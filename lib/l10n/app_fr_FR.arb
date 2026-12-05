@@ -15,14 +15,6 @@
     "cleanCompleted": "Nettoyer les Éléments Terminés",
     "cleanConfirmation": "Supprimer tous les éléments terminés de cette liste?",
     "clean": "Nettoyer",
-    "itemsCount": "{count} éléments",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Paramètres",
     "theme": "Thème",
     "system": "Système",

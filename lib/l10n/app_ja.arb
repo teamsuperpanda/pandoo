@@ -15,14 +15,6 @@
     "cleanCompleted": "完了したアイテムを削除",
     "cleanConfirmation": "このリストから完了したアイテムをすべて削除しますか？",
     "clean": "削除",
-    "itemsCount": "{count}個のアイテム",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "設定",
     "theme": "テーマ",
     "system": "システム",

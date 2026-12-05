@@ -15,14 +15,6 @@
     "cleanCompleted": "Аяқталған Элементтерді Тазалау",
     "cleanConfirmation": "Осы тізімнен барлық аяқталған элементтерді жою керек пе?",
     "clean": "Тазалау",
-    "itemsCount": "{count} элемент",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Параметрлер",
     "theme": "Тақырып",
     "system": "Жүйе",

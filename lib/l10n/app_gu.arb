@@ -15,14 +15,6 @@
     "cleanCompleted": "પૂર્ણ થયેલી વસ્તુઓ સાફ કરો",
     "cleanConfirmation": "આ યાદીમાંથી બધી પૂર્ણ થયેલી વસ્તુઓ દૂર કરવી છે?",
     "clean": "સાફ કરો",
-    "itemsCount": "{count} વસ્તુઓ",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "સેટિંગ્સ",
     "theme": "થીમ",
     "system": "સિસ્ટમ",

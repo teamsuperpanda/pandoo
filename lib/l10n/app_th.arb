@@ -15,14 +15,6 @@
     "cleanCompleted": "ล้างรายการที่เสร็จสิ้น",
     "cleanConfirmation": "ลบรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?",
     "clean": "ล้าง",
-    "itemsCount": "{count} รายการ",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "การตั้งค่า",
     "theme": "ธีม",
     "system": "ระบบ",

@@ -15,14 +15,6 @@
     "cleanCompleted": "완료된 항목 정리",
     "cleanConfirmation": "이 목록에서 모든 완료된 항목을 제거하시겠습니까?",
     "clean": "정리",
-    "itemsCount": "항목 {count}개",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "설정",
     "theme": "테마",
     "system": "시스템",

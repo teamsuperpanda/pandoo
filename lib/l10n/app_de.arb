@@ -15,14 +15,6 @@
     "cleanCompleted": "Erledigte Einträge Entfernen",
     "cleanConfirmation": "Alle erledigten Einträge aus dieser Liste entfernen?",
     "clean": "Entfernen",
-    "itemsCount": "{count} Einträge",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Einstellungen",
     "theme": "Design",
     "system": "System",

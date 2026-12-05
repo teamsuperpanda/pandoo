@@ -15,14 +15,6 @@
     "cleanCompleted": "Curăță Elementele Completate",
     "cleanConfirmation": "Eliminați toate elementele completate din această listă?",
     "clean": "Curăță",
-    "itemsCount": "{count} elemente",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Setări",
     "theme": "Temă",
     "system": "Sistem",

@@ -15,14 +15,6 @@
     "cleanCompleted": "முடிந்த உருப்படிகளை அழி",
     "cleanConfirmation": "இந்த பட்டியலில் உள்ள அனைத்து முடிந்த உருப்படிகளையும் நீக்கவா?",
     "clean": "அழி",
-    "itemsCount": "{count} உருப்படிகள்",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "அமைப்புகள்",
     "theme": "தீம்",
     "system": "சிஸ்டம்",

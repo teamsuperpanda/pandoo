@@ -15,14 +15,6 @@
     "cleanCompleted": "Bersihkan Item Selesai",
     "cleanConfirmation": "Buang semua item yang telah selesai dari senarai ini?",
     "clean": "Bersihkan",
-    "itemsCount": "{count} item",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Tetapan",
     "theme": "Tema",
     "system": "Sistem",

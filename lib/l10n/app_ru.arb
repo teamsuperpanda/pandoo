@@ -15,14 +15,6 @@
     "cleanCompleted": "Очистить Завершенные Элементы",
     "cleanConfirmation": "Удалить все завершенные элементы из этого списка?",
     "clean": "Очистить",
-    "itemsCount": "{count} элементов",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Настройки",
     "theme": "Тема",
     "system": "Система",

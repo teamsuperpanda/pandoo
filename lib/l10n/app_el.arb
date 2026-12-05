@@ -15,14 +15,6 @@
     "cleanCompleted": "Εκκαθάριση Ολοκληρωμένων Στοιχείων",
     "cleanConfirmation": "Αφαίρεση όλων των ολοκληρωμένων στοιχείων από αυτή τη λίστα;",
     "clean": "Εκκαθάριση",
-    "itemsCount": "{count} στοιχεία",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Ρυθμίσεις",
     "theme": "Θέμα",
     "system": "Σύστημα",

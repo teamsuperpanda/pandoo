@@ -15,14 +15,6 @@
     "cleanCompleted": "مکمل شدہ آئٹمز صاف کریں",
     "cleanConfirmation": "اس فہرست سے تمام مکمل شدہ آئٹمز کو ہٹا دیں؟",
     "clean": "صاف کریں",
-    "itemsCount": "{count} آئٹمز",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "ترتیبات",
     "theme": "تھیم",
     "system": "سسٹم",

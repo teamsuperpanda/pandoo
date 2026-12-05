@@ -15,14 +15,6 @@
     "cleanCompleted": "Մաքրել Ավարտված Տարրերը",
     "cleanConfirmation": "Հեռացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:",
     "clean": "Մաքրել",
-    "itemsCount": "{count} տարր",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Կարգավորումներ",
     "theme": "Թեմա",
     "system": "Համակարգ",

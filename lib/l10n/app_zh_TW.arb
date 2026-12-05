@@ -15,14 +15,6 @@
     "cleanCompleted": "清除已完成項目",
     "cleanConfirmation": "從此清單中移除所有已完成的項目？",
     "clean": "清除",
-    "itemsCount": "{count}個項目",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "設定",
     "theme": "主題",
     "system": "系統",

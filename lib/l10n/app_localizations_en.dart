@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -165,11 +166,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
-
-  @override
   String get settings => 'Settings';
 
   @override
@@ -268,11 +264,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
-
-  @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
 
   @override
   String get settings => 'Settings';
@@ -375,11 +366,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
-
-  @override
   String get settings => 'Settings';
 
   @override
@@ -478,11 +464,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
-
-  @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
 
   @override
   String get settings => 'Settings';
@@ -585,11 +566,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
-
-  @override
   String get settings => 'Settings';
 
   @override
@@ -688,11 +664,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
-
-  @override
-  String itemsCount(int count) {
-    return '$count items';
-  }
 
   @override
   String get settings => 'Settings';

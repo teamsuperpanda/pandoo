@@ -15,14 +15,6 @@
     "cleanCompleted": "पूर्ण झालेल्या आयटम्स साफ करा",
     "cleanConfirmation": "या यादीतून सर्व पूर्ण झालेले आयटम्स काढून टाकायचे?",
     "clean": "साफ करा",
-    "itemsCount": "{count} आयटम्स",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "सेटिंग्ज",
     "theme": "थीम",
     "system": "सिस्टम",

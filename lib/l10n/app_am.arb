@@ -15,14 +15,6 @@
     "cleanCompleted": "የተጠናቀቁ ንጥሎችን አጽዳ",
     "cleanConfirmation": "ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን ማስወገድ?",
     "clean": "አጽዳ",
-    "itemsCount": "{count} ንጥሎች",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "ቅንብሮች",
     "theme": "ገጽታ",
     "system": "ሲስተም",

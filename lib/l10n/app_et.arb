@@ -15,14 +15,6 @@
     "cleanCompleted": "Puhasta Lõpetatud Üksused",
     "cleanConfirmation": "Kas eemaldada kõik lõpetatud üksused sellest loendist?",
     "clean": "Puhasta",
-    "itemsCount": "{count} üksust",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Seaded",
     "theme": "Teema",
     "system": "Süsteem",

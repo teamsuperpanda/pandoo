@@ -15,14 +15,6 @@
     "cleanCompleted": "Notīrīt Pabeigtos Vienumus",
     "cleanConfirmation": "Noņemt visus pabeigtos vienumus no šī saraksta?",
     "clean": "Notīrīt",
-    "itemsCount": "{count} vienumi",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Iestatījumi",
     "theme": "Tēma",
     "system": "Sistēma",

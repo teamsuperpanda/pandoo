@@ -15,14 +15,6 @@
     "cleanCompleted": "ပြီးဆုံးသွားသောအရာများကို ရှင်းလင်းရန်",
     "cleanConfirmation": "ဤစာရင်းမှ ပြီးဆုံးသွားသောအရာအားလုံးကို ဖယ်ရှားမလား?",
     "clean": "ရှင်းလင်းရန်",
-    "itemsCount": "အရာ {count} ခု",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "ဆက်တင်များ",
     "theme": "အပြင်အဆင်",
     "system": "စနစ်",

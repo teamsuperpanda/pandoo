@@ -15,14 +15,6 @@
     "cleanCompleted": "Xóa Mục Đã Hoàn Thành",
     "cleanConfirmation": "Xóa tất cả các mục đã hoàn thành khỏi danh sách này?",
     "clean": "Xóa",
-    "itemsCount": "{count} mục",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Cài Đặt",
     "theme": "Giao Diện",
     "system": "Hệ Thống",

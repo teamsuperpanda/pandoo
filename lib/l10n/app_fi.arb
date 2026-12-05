@@ -15,14 +15,6 @@
     "cleanCompleted": "Tyhjennä Valmiit Kohteet",
     "cleanConfirmation": "Poistetaanko kaikki valmiit kohteet tästä listasta?",
     "clean": "Tyhjennä",
-    "itemsCount": "{count} kohdetta",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Asetukset",
     "theme": "Teema",
     "system": "Järjestelmä",

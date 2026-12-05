@@ -15,14 +15,6 @@
     "cleanCompleted": "Vyčistit Dokončené Položky",
     "cleanConfirmation": "Odstranit všechny dokončené položky z tohoto seznamu?",
     "clean": "Vyčistit",
-    "itemsCount": "{count} položek",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Nastavení",
     "theme": "Motiv",
     "system": "Systém",

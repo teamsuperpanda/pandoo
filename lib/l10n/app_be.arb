@@ -15,14 +15,6 @@
     "cleanCompleted": "Ачысціць Выкананыя Элементы",
     "cleanConfirmation": "Выдаліць усе выкананыя элементы з гэтага спіса?",
     "clean": "Ачысціць",
-    "itemsCount": "{count} элементаў",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Налады",
     "theme": "Тэма",
     "system": "Сістэма",

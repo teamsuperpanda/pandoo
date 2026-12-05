@@ -15,14 +15,6 @@
     "cleanCompleted": "Ryd Færdige Elementer",
     "cleanConfirmation": "Fjern alle færdige elementer fra denne liste?",
     "clean": "Ryd",
-    "itemsCount": "{count} elementer",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Indstillinger",
     "theme": "Tema",
     "system": "System",

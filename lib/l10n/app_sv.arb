@@ -15,14 +15,6 @@
     "cleanCompleted": "Rensa Färdiga Objekt",
     "cleanConfirmation": "Ta bort alla färdiga objekt från denna lista?",
     "clean": "Rensa",
-    "itemsCount": "{count} objekt",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Inställningar",
     "theme": "Tema",
     "system": "System",

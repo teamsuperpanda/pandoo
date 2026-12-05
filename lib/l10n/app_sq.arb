@@ -15,14 +15,6 @@
     "cleanCompleted": "Pastro Artikujt e Përfunduar",
     "cleanConfirmation": "Të hiqen të gjithë artikujt e përfunduar nga kjo listë?",
     "clean": "Pastro",
-    "itemsCount": "{count} artikuj",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Cilësimet",
     "theme": "Tema",
     "system": "Sistemi",

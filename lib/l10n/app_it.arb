@@ -15,14 +15,6 @@
     "cleanCompleted": "Pulisci Elementi Completati",
     "cleanConfirmation": "Rimuovere tutti gli elementi completati da questa lista?",
     "clean": "Pulisci",
-    "itemsCount": "{count} elementi",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Impostazioni",
     "theme": "Tema",
     "system": "Sistema",

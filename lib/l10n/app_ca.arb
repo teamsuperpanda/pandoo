@@ -15,14 +15,6 @@
     "cleanCompleted": "Netejar Elements Completats",
     "cleanConfirmation": "Eliminar tots els elements completats d'aquesta llista?",
     "clean": "Netejar",
-    "itemsCount": "{count} elements",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Configuració",
     "theme": "Tema",
     "system": "Sistema",

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -46,7 +47,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String itemsCount(int count) {
-    return '$count éléments';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -160,11 +168,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get clean => 'Nettoyer';
 
   @override
-  String itemsCount(int count) {
-    return '$count éléments';
-  }
-
-  @override
   String get settings => 'Paramètres';
 
   @override
@@ -264,11 +267,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get clean => 'Nettoyer';
-
-  @override
-  String itemsCount(int count) {
-    return '$count éléments';
-  }
 
   @override
   String get settings => 'Paramètres';

@@ -15,14 +15,6 @@
     "cleanCompleted": "Tamamlanmış Elementləri Təmizlə",
     "cleanConfirmation": "Bu siyahıdan bütün tamamlanmış elementlər silinsin?",
     "clean": "Təmizlə",
-    "itemsCount": "{count} element",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Parametrlər",
     "theme": "Mövzu",
     "system": "Sistem",

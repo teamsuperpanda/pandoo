@@ -15,14 +15,6 @@
     "cleanCompleted": "ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ",
     "cleanConfirmation": "ಈ ಪಟ್ಟಿಯಿಂದ ಎಲ್ಲಾ ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?",
     "clean": "ತೆರವುಗೊಳಿಸಿ",
-    "itemsCount": "{count} ಐಟಂಗಳು",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
     "theme": "ಥೀಮ್",
     "system": "ಸಿಸ್ಟಮ್",

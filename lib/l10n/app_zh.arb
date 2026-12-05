@@ -15,14 +15,6 @@
     "cleanCompleted": "清除已完成项目",
     "cleanConfirmation": "是否删除此列表中的所有已完成项目？",
     "clean": "清除",
-    "itemsCount": "{count} 个项目",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "设置",
     "theme": "主题",
     "system": "系统",

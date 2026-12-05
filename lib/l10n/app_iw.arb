@@ -15,14 +15,6 @@
     "cleanCompleted": "נקה פריטים שהושלמו",
     "cleanConfirmation": "להסיר את כל הפריטים שהושלמו מרשימה זו?",
     "clean": "נקה",
-    "itemsCount": "{count} פריטים",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "הגדרות",
     "theme": "ערכת נושא",
     "system": "מערכת",

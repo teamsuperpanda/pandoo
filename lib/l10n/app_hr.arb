@@ -15,14 +15,6 @@
     "cleanCompleted": "Očisti Završene Stavke",
     "cleanConfirmation": "Ukloniti sve završene stavke s ove liste?",
     "clean": "Očisti",
-    "itemsCount": "{count} stavki",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Postavke",
     "theme": "Tema",
     "system": "Sustav",

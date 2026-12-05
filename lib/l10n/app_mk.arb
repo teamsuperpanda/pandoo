@@ -15,14 +15,6 @@
     "cleanCompleted": "Исчисти Завршени Ставки",
     "cleanConfirmation": "Отстрани ги сите завршени ставки од оваа листа?",
     "clean": "Исчисти",
-    "itemsCount": "{count} ставки",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Поставки",
     "theme": "Тема",
     "system": "Систем",

@@ -15,14 +15,6 @@
     "cleanCompleted": "Wyczyść Ukończone Elementy",
     "cleanConfirmation": "Usunąć wszystkie ukończone elementy z tej listy?",
     "clean": "Wyczyść",
-    "itemsCount": "{count} elementów",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Ustawienia",
     "theme": "Motyw",
     "system": "System",

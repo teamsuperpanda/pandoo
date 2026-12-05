@@ -15,14 +15,6 @@
     "cleanCompleted": "Počisti Končane Elemente",
     "cleanConfirmation": "Odstrani vse končane elemente s tega seznama?",
     "clean": "Počisti",
-    "itemsCount": "{count} elementov",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Nastavitve",
     "theme": "Tema",
     "system": "Sistem",

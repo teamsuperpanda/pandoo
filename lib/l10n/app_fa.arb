@@ -15,14 +15,6 @@
     "cleanCompleted": "پاک کردن موارد تکمیل شده",
     "cleanConfirmation": "همه موارد تکمیل شده از این لیست حذف شوند؟",
     "clean": "پاک کردن",
-    "itemsCount": "{count} مورد",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "تنظیمات",
     "theme": "تم",
     "system": "سیستم",

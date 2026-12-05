@@ -15,14 +15,6 @@
     "cleanCompleted": "Voltooide Items Opschonen",
     "cleanConfirmation": "Alle voltooide items uit deze lijst verwijderen?",
     "clean": "Opschonen",
-    "itemsCount": "{count} items",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Instellingen",
     "theme": "Thema",
     "system": "Systeem",

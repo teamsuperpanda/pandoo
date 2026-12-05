@@ -15,14 +15,6 @@
     "cleanCompleted": "تنظيف العناصر المكتملة",
     "cleanConfirmation": "إزالة جميع العناصر المكتملة من هذه القائمة؟",
     "clean": "تنظيف",
-    "itemsCount": "{count} عنصر",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "الإعدادات",
     "theme": "المظهر",
     "system": "النظام",

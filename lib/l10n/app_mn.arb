@@ -15,14 +15,6 @@
     "cleanCompleted": "Дууссан Зүйлсийг Цэвэрлэх",
     "cleanConfirmation": "Энэ жагсаалтаас бүх дууссан зүйлсийг хасах уу?",
     "clean": "Цэвэрлэх",
-    "itemsCount": "{count} зүйл",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Тохиргоо",
     "theme": "Загвар",
     "system": "Систем",

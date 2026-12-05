@@ -15,14 +15,6 @@
     "cleanCompleted": "Befejezett Elemek Törlése",
     "cleanConfirmation": "Törli az összes befejezett elemet ebből a listából?",
     "clean": "Törlés",
-    "itemsCount": "{count} elem",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Beállítások",
     "theme": "Téma",
     "system": "Rendszer",

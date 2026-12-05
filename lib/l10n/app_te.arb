@@ -15,14 +15,6 @@
     "cleanCompleted": "పూర్తయిన అంశాలను తొలగించు",
     "cleanConfirmation": "ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను తొలగించాలా?",
     "clean": "శుభ్రం చేయి",
-    "itemsCount": "{count} అంశాలు",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "సెట్టింగ్‌లు",
     "theme": "థీమ్",
     "system": "సిస్టమ్",

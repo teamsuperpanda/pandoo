@@ -15,14 +15,6 @@
     "cleanCompleted": "সম্পন্ন আইটেমগুলি পরিষ্কার করুন",
     "cleanConfirmation": "এই তালিকা থেকে সমস্ত সম্পন্ন আইটেম সরাবেন?",
     "clean": "পরিষ্কার",
-    "itemsCount": "{count}টি আইটেম",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "সেটিংস",
     "theme": "থিম",
     "system": "সিস্টেম",

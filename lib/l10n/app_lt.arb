@@ -15,14 +15,6 @@
     "cleanCompleted": "Išvalyti Baigtus Elementus",
     "cleanConfirmation": "Pašalinti visus baigtus elementus iš šio sąrašo?",
     "clean": "Išvalyti",
-    "itemsCount": "{count} elementai",
-    "@itemsCount": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "settings": "Nustatymai",
     "theme": "Tema",
     "system": "Sistema",
