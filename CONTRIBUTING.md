@@ -31,3 +31,8 @@ Every key goes into `lib/l10n/app_en.arb` (the template). Locales that do not
 yet define a key fall back to English at runtime; this is documented in
 `lib/l10n/README.md`. Never hardcode a string in a widget. Issue #31 completes
 the translations and adds a CI gate for missing keys.
+
+## Branding
+
+Contributions are MIT licensed and artwork is CC BY 4.0. The Pandoo name, panda
+mark and store records are not licensed for reuse; see [TRADEMARKS.md](TRADEMARKS.md).
