@@ -28,3 +28,8 @@ New work targets the current milestone; unlabelled issues default to `medium`.
 Check the roadmap before proposing a feature, and note that the out-of-scope list
 is binding for the official app.
 
+## Dependencies
+
+Follow [DEPENDENCIES.md](DEPENDENCIES.md) before adding or upgrading a
+package. A new runtime dependency needs a justification in the PR and must not
+add network access, telemetry or an account.
