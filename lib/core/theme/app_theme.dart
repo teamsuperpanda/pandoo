@@ -32,7 +32,7 @@ class AppTheme {
       scaffoldBackground: _pandaWhite,
       appBarBackground: _pandaBlack,
       appBarForeground: _pandaWhite,
-      iconColor: _pandaWhite,
+      iconColor: colorScheme.onSurface,
     );
   }
 
