@@ -237,4 +237,92 @@ void main() {
     expect(item.text, 'Milk');
     expect(item.isCompleted, isTrue);
   });
+
+  test('List names longer than the limit are rejected', () async {
+    expect(await storage.addList('a' * ListModel.maxNameLength), isTrue);
+    expect(await storage.addList('b' * (ListModel.maxNameLength + 1)), isFalse);
+  });
+
+  test('Rename to an over-long name is rejected', () async {
+    await storage.addList('Test');
+    final result = await storage.renameList(
+      'Test',
+      'b' * (ListModel.maxNameLength + 1),
+    );
+    expect(result, isFalse);
+    expect(storage.getList('Test'), isNotNull);
+  });
+
+  test('Item text is trimmed and over-long items are ignored', () async {
+    await storage.addList('Test');
+    await storage.addItemToList('Test', '  padded  ');
+    await storage.addItemToList('Test', 'x' * (TodoItem.maxTextLength + 1));
+
+    final items = storage.getList('Test')!.items;
+    expect(items, hasLength(1));
+    expect(items.single.text, 'padded');
+  });
+
+  test('restoreList brings back a deleted list with its items', () async {
+    await storage.addList('Test');
+    await storage.addItemToList('Test', 'Milk');
+    final snapshot = storage.getList('Test')!;
+
+    await storage.deleteList('Test');
+    expect(storage.getList('Test'), isNull);
+
+    await storage.restoreList(snapshot);
+    expect(storage.getList('Test')!.items.single.text, 'Milk');
+  });
+
+  test('restoreItemsAt puts cleaned items back at their indices', () async {
+    await mockBox.put(
+      'Test',
+      ListModel(
+        name: 'Test',
+        order: 0,
+        items: [
+          TodoItem(text: 'Done one', isCompleted: true),
+          TodoItem(text: 'Keep'),
+          TodoItem(text: 'Done two', isCompleted: true),
+        ],
+      ),
+    );
+    final list = storage.getList('Test')!;
+    final entries = <(int, TodoItem)>[(0, list.items[0]), (2, list.items[2])];
+
+    await storage.removeCompletedItems('Test');
+    expect(storage.getList('Test')!.items.map((item) => item.text), ['Keep']);
+
+    await storage.restoreItemsAt('Test', entries);
+    expect(storage.getList('Test')!.items.map((item) => item.text), [
+      'Done one',
+      'Keep',
+      'Done two',
+    ]);
+  });
+
+  test('mock box notifies its listeners on put', () async {
+    var calls = 0;
+    mockBox.listenable().addListener(() => calls++);
+    await mockBox.put('X', ListModel(name: 'X', order: 0));
+    expect(calls, 1);
+  });
+
+  test('restoreItem puts the item back at its original position', () async {
+    await storage.addList('Test');
+    await storage.addItemToList('Test', 'A');
+    await storage.addItemToList('Test', 'B');
+    await storage.addItemToList('Test', 'C');
+
+    final removed = storage.getList('Test')!.items[1];
+    await storage.deleteItemFromList('Test', removed.id);
+    await storage.restoreItem('Test', removed, 1);
+
+    expect(storage.getList('Test')!.items.map((item) => item.text), [
+      'A',
+      'B',
+      'C',
+    ]);
+  });
 }
