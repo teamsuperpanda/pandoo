@@ -1,31 +1,65 @@
 # Contributing
 
-Contributions are welcome! Please follow these guidelines.
+Contributions are welcome. This project is MIT licensed and ships without
+network access, accounts or telemetry; keep it that way.
 
-## Getting Started
+## Getting started
 
-1. Fork the repository
-2. Clone your fork: `git clone https://github.com/teamsuperpanda/pandoo.git`
-3. Install dependencies: `flutter pub get`
-4. Run code generation: `dart run build_runner build --delete-conflicting-outputs`
-   > `*.g.dart` files are gitignored — you must run this step before building.
-5. Verify setup: `flutter analyze && flutter test`
+1. Fork the repository and clone your fork.
+2. Install dependencies: `flutter pub get`.
+3. Generate the localization code: `flutter gen-l10n`.
+4. Check your setup: `flutter analyze && flutter test`.
 
-## Code Quality
+`*.g.dart` Hive adapters and the `lib/l10n/app_localizations*.dart` output are
+committed. A normal build needs no code generation. If you change a Hive model
+field, update the matching `*.g.dart` adapter by hand to keep it in sync
+(`build_runner` is not currently a dependency; see #58).
 
-- Run `flutter analyze` before committing — zero issues required
-- Run `flutter test` — all tests must pass
-- Follow the existing code style (see `analysis_options.yaml`)
+## Branches and pull requests
 
-## Pull Request Process
+- `main` is the active development branch; v3.0 is being built there.
+- Branch from `main`, keep the change focused, and open the PR against it.
+- Do not push directly to `main`; merges go through CI.
 
-1. Create a feature branch from `main`
-2. Make your changes
-3. Ensure `flutter analyze` and `flutter test` pass
-4. Update tests if adding functionality
-5. Submit a PR with a clear description of changes
+## Manual adapter workflow
 
-## Branding
+`build_runner` and `hive_generator` are not dependencies; the `*.g.dart`
+adapters are committed and edited by hand. When a Hive model changes:
 
-Contributions are MIT licensed and artwork is CC BY 4.0. The Pandoo name, panda
-mark and store records are not licensed for reuse; see [TRADEMARKS.md](TRADEMARKS.md).
+1. Add the field with a new `@HiveField` index; never reuse or reorder one.
+2. Update the matching `*.g.dart` adapter's field count, read map and write map.
+3. Run the schema migration rules in ARCHITECTURE.md (bump the version, add a
+   migration, add a fixture test).
+4. Use `copyWith` at mutation sites; never rebuild a model by hand and drop a
+   field that was just added.
+5. Run `flutter analyze` and the storage tests.
+
+## Release signing
+
+Release builds need a keystore. Create `android/key.properties` (gitignored) or
+set environment variables, then the Gradle build signs with the upload key:
+
+```
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+The same keys can be set as uppercased environment variables (`STOREFILE`,
+`STOREPASSWORD`, `KEYALIAS`, `KEYPASSWORD`), with `KEYSTORE_PATH` accepted as an
+alias for `storeFile`. The release build fails with a clear message rather than
+fall back to the debug key. Never commit a keystore or its passwords.
+
+## Roadmap and labels
+
+Milestones, the label taxonomy and triage rules are in [ROADMAP.md](ROADMAP.md).
+New work targets the current milestone; unlabelled issues default to `medium`.
+Check the roadmap before proposing a feature, and note that the out-of-scope list
+is binding for the official app.
+
+## Dependencies
+
+Follow [DEPENDENCIES.md](DEPENDENCIES.md) before adding or upgrading a
+package. A new runtime dependency needs a justification in the PR and must not
+add network access, telemetry or an account.
