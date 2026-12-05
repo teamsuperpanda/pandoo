@@ -17,6 +17,14 @@ class ShowLists extends StatefulWidget {
 class ShowListsState extends State<ShowLists> {
   final StorageService _storage = StorageService();
 
+  void _showPinnedBoundaryMessage() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(context.l10n.pinnedBoundaryMessage)),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<Box<ListModel>>(
@@ -29,7 +37,10 @@ class ShowListsState extends State<ShowLists> {
           buildDefaultDragHandles: false,
           itemCount: lists.length,
           onReorderItem: (oldIndex, newIndex) async {
-            if (oldIndex < pinnedCount || newIndex < pinnedCount) return;
+            if (oldIndex < pinnedCount || newIndex < pinnedCount) {
+              _showPinnedBoundaryMessage();
+              return;
+            }
             await _storage.reorderLists(oldIndex, newIndex);
           },
           itemBuilder: (context, index) {
@@ -50,11 +61,61 @@ class ShowListsState extends State<ShowLists> {
                 );
               },
               onDelete: () async {
-                await _storage.deleteList(list.name);
+                final removed = _storage.getList(list.name);
+                try {
+                  await _storage.deleteList(list.name);
+                } on Object {
+                  if (!mounted) return;
+                  showErrorSnackBar(
+                    this.context,
+                    title: this.context.l10n.storageErrorTitle,
+                    message: this.context.l10n.storageErrorMessage,
+                  );
+                  return;
+                }
+                if (!mounted || removed == null) return;
+                setState(() {});
+                final l10n = this.context.l10n;
+                ScaffoldMessenger.of(this.context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      duration: const Duration(seconds: 5),
+                      content: Text(l10n.listDeleted),
+                      action: SnackBarAction(
+                        label: l10n.undo,
+                        onPressed: () async {
+                          try {
+                            await _storage.restoreList(removed);
+                            if (mounted) setState(() {});
+                          } on Object {
+                            if (!mounted) return;
+                            showErrorSnackBar(
+                              this.context,
+                              title: this.context.l10n.storageErrorTitle,
+                              message: this.context.l10n.storageErrorMessage,
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                  );
               },
               onRename: (newName) async {
                 final l10n = context.l10n;
-                final success = await _storage.renameList(list.name, newName);
+                bool success;
+                try {
+                  success = await _storage.renameList(list.name, newName);
+                } on Object {
+                  if (mounted) {
+                    showErrorSnackBar(
+                      this.context,
+                      title: l10n.storageErrorTitle,
+                      message: l10n.storageErrorMessage,
+                    );
+                  }
+                  return;
+                }
                 if (!success && mounted) {
                   showErrorSnackBar(
                     this.context,
