@@ -25,6 +25,19 @@ class ShowListsState extends State<ShowLists> {
       );
   }
 
+  Future<void> _move(int oldIndex, int newIndex) async {
+    try {
+      await _storage.reorderLists(oldIndex, newIndex);
+    } on Object {
+      if (!mounted) return;
+      showErrorSnackBar(
+        context,
+        title: context.l10n.storageErrorTitle,
+        message: context.l10n.storageErrorMessage,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<Box<ListModel>>(
@@ -45,12 +58,18 @@ class ShowListsState extends State<ShowLists> {
           },
           itemBuilder: (context, index) {
             final list = lists[index];
+            // Pinned lists are sorted first, so a non-pinned card can move up
+            // only while the card above it is unpinned too.
+            final canMoveUp = !list.pinned && index > pinnedCount;
+            final canMoveDown = !list.pinned && index < lists.length - 1;
             return ListCard(
               key: ValueKey(list.name),
               title: list.name,
               itemCount: list.items.length,
               index: index,
               pinned: list.pinned,
+              onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
+              onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,
               onTap: () {
                 Navigator.push(
                   context,

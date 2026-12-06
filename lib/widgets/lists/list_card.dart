@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:pandoo/dialog/delete_list_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -16,6 +17,8 @@ class ListCard extends StatelessWidget {
     required this.onRename,
     required this.index,
     required this.pinned,
+    this.onMoveUp,
+    this.onMoveDown,
     super.key,
   });
 
@@ -26,6 +29,11 @@ class ListCard extends StatelessWidget {
   final void Function(String) onRename;
   final int index;
   final bool pinned;
+
+  /// Reorders this list one slot up or down in the unpinned block. Null when
+  /// the list cannot move that way, so the handle never announces a dead action.
+  final VoidCallback? onMoveUp;
+  final VoidCallback? onMoveDown;
 
   Future<bool> _confirmDelete(BuildContext context) async {
     return await showDialog<bool>(
@@ -53,6 +61,40 @@ class ListCard extends StatelessWidget {
           onRename(newName);
         }
       }),
+    );
+  }
+
+  Widget _buildReorderHandle(BuildContext context) {
+    final theme = Theme.of(context);
+    final localizations = WidgetsLocalizations.of(context);
+    final actions = <CustomSemanticsAction, VoidCallback>{
+      CustomSemanticsAction(label: localizations.reorderItemUp): ?onMoveUp,
+      CustomSemanticsAction(label: localizations.reorderItemDown): ?onMoveDown,
+    };
+
+    final handle = ReorderableDragStartListener(
+      index: index,
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Center(
+          child: Icon(
+            Icons.drag_indicator,
+            color: theme.colorScheme.onSurface.withAlpha(128),
+          ),
+        ),
+      ),
+    );
+
+    // Drag is pointer-only, so without a move action the handle would be a
+    // focus stop that does nothing. Hide it instead of announcing a dead stop.
+    if (actions.isEmpty) return ExcludeSemantics(child: handle);
+
+    return Semantics(
+      container: true,
+      label: context.l10n.reorderList,
+      customSemanticsActions: actions,
+      child: handle,
     );
   }
 
@@ -107,6 +149,7 @@ class ListCard extends StatelessWidget {
         color: theme.colorScheme.surface,
         child: Semantics(
           container: true,
+          header: true,
           label: '$title. ${context.l10n.itemsCount(itemCount)}',
           child: InkWell(
             onTap: onTap,
@@ -115,24 +158,7 @@ class ListCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  if (!pinned)
-                    Semantics(
-                      container: true,
-                      label: '${context.l10n.reorderList}: $title',
-                      child: ReorderableDragStartListener(
-                        index: index,
-                        child: SizedBox(
-                          width: 48,
-                          height: 48,
-                          child: Center(
-                            child: Icon(
-                              Icons.drag_indicator,
-                              color: theme.colorScheme.onSurface.withAlpha(128),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  if (!pinned) _buildReorderHandle(context),
                   if (pinned)
                     Semantics(
                       label: context.l10n.pinnedList,
@@ -148,8 +174,7 @@ class ListCard extends StatelessWidget {
                       children: [
                         Semantics(
                           button: true,
-                          header: true,
-                          label: '${context.l10n.renameList}: $title',
+                          label: context.l10n.renameList,
                           excludeSemantics: true,
                           onTap: () => _startRename(context),
                           child: GestureDetector(

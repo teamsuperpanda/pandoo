@@ -179,7 +179,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               return;
             }
           },
-          child: const Icon(Icons.add),
+          child: Semantics(
+            label: context.l10n.addNewList,
+            child: const Icon(Icons.add),
+          ),
         ),
       ),
     );

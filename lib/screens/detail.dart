@@ -54,6 +54,7 @@ class _DetailScreenState extends State<DetailScreen> {
         centerTitle: theme.appBarTheme.centerTitle,
         title: Semantics(
           button: true,
+          header: true,
           label: '${context.l10n.renameList}: $_currentListTitle',
           excludeSemantics: true,
           onTap: () => _showRenameDialog(context),
@@ -329,8 +330,7 @@ class _TodoListViewState extends State<_TodoListView> {
               listTitle: widget.listTitle,
               storage: widget.storage,
               onDelete: () => _deleteItem(context, list, item, originalIndex),
-              onToggle: (bool? value) async {
-                if (value == null) return;
+              onToggle: () async {
                 try {
                   await widget.storage.toggleItemCompletion(
                     widget.listTitle,
@@ -422,8 +422,40 @@ class _TodoItemTile extends StatelessWidget {
   final String itemId;
   final String listTitle;
   final StorageService storage;
-  final ValueChanged<bool?> onToggle;
+  final VoidCallback onToggle;
   final Future<bool> Function() onDelete;
+
+  /// Long-press deletes only after a confirmation, because a held finger on a
+  /// row (or a screen-reader long-press) is easy to trigger by accident.
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Semantics(header: true, child: Text(context.l10n.delete)),
+            content: Text(
+              context.l10n.deleteConfirmation(title),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.l10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                ),
+                child: Text(context.l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (confirmed) await onDelete();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -443,15 +475,15 @@ class _TodoItemTile extends StatelessWidget {
             ? context.l10n.completedItemLabel(title)
             : context.l10n.incompleteItemLabel(title),
         checked: isCompleted,
-        onTap: () => onToggle(!isCompleted),
-        onLongPress: () => unawaited(onDelete()),
+        onTap: onToggle,
+        onLongPress: () => unawaited(_confirmDelete(context)),
         excludeSemantics: true,
         child: Material(
           type: MaterialType.transparency,
           child: ListTile(
-            onTap: () => onToggle(!isCompleted),
-            onLongPress: () => unawaited(onDelete()),
-            leading: Checkbox(value: isCompleted, onChanged: onToggle),
+            onTap: onToggle,
+            onLongPress: () => unawaited(_confirmDelete(context)),
+            leading: Checkbox(value: isCompleted, onChanged: (_) => onToggle()),
             title: Text(
               title,
               style: TextStyle(

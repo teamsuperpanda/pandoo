@@ -80,7 +80,68 @@ void main() {
       expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
     });
 
-    testWidgets('exposes a labelled reorder handle of at least 48dp', (
+    testWidgets('exposes an operable reorder handle of at least 48dp', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      var movedUp = 0;
+      var movedDown = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 1,
+              pinned: false,
+              onMoveUp: () => movedUp++,
+              onMoveDown: () => movedDown++,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final handleFinder = find.bySemanticsLabel('Reorder list');
+      expect(handleFinder, findsOneWidget);
+
+      final size = tester.getSize(handleFinder);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+
+      final node = tester.getSemantics(handleFinder);
+      expect(
+        node.getSemanticsData().hasAction(SemanticsAction.customAction),
+        isTrue,
+      );
+      final semanticsOwner = tester.binding.pipelineOwner.semanticsOwner!;
+      semanticsOwner.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Move up'),
+        ),
+      );
+      await tester.pump();
+      semanticsOwner.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Move down'),
+        ),
+      );
+      await tester.pump();
+
+      expect(movedUp, 1);
+      expect(movedDown, 1);
+      handle.dispose();
+    });
+
+    testWidgets('hides the reorder handle when the list cannot move', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -102,12 +163,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final handleFinder = find.bySemanticsLabel('Reorder list: Shopping');
-      expect(handleFinder, findsOneWidget);
-
-      final size = tester.getSize(handleFinder);
-      expect(size.width, greaterThanOrEqualTo(48));
-      expect(size.height, greaterThanOrEqualTo(48));
+      expect(find.bySemanticsLabel('Reorder list'), findsNothing);
+      expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
       handle.dispose();
     });
 
@@ -134,19 +191,28 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final renameFinder = find.bySemanticsLabel('Rename List: Shopping');
+      final renameFinder = find.bySemanticsLabel('Rename List');
       expect(renameFinder, findsOneWidget);
       expect(
         tester.getSemantics(renameFinder).hasFlag(SemanticsFlag.isButton),
         isTrue,
       );
-      expect(find.bySemanticsLabel('Shopping. 3 items'), findsOneWidget);
+      final openFinder = find.bySemanticsLabel('Shopping. 3 items');
+      expect(openFinder, findsOneWidget);
+      expect(
+        tester
+            .getSemantics(openFinder)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
+        isTrue,
+      );
+      expect(find.bySemanticsLabel('Rename List: Shopping'), findsNothing);
 
-      await tester.tap(find.text('3 items'));
+      await tester.tap(renameFinder);
       await tester.pumpAndSettle();
 
-      expect(opened, isTrue);
-      expect(find.text('Rename List'), findsNothing);
+      expect(opened, isFalse);
+      expect(find.text('Rename List'), findsOneWidget);
       handle.dispose();
     });
 

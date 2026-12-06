@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/models/locale_adapter.dart';
@@ -102,8 +103,13 @@ void main() {
       expect(fab.tooltip, 'Add new list...');
       expect(find.byTooltip('Add new list...'), findsOneWidget);
 
-      final node = tester.getSemantics(find.byTooltip('Add new list...'));
-      expect(node.getSemanticsData().tooltip, 'Add new list...');
+      final node = tester.getSemantics(
+        find.bySemanticsLabel('Add new list...'),
+      );
+      final data = node.getSemanticsData();
+      expect(data.label, 'Add new list...');
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+      expect(data.hasFlag(SemanticsFlag.isButton), isTrue);
       handle.dispose();
     });
   });

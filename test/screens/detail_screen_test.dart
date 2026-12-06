@@ -28,6 +28,24 @@ void main() {
       expect(find.text('Shopping'), findsOneWidget);
     });
 
+    testWidgets('announces the list name as the screen heading', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final title = tester.getSemantics(
+        find.bySemanticsLabel('Rename List: Shopping'),
+      );
+      expect(title.hasFlag(SemanticsFlag.isHeader), isTrue);
+      handle.dispose();
+    });
+
     testWidgets('shows back button', (tester) async {
       await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
 
@@ -512,9 +530,7 @@ void main() {
       );
     });
 
-    testWidgets('long press deletes an item as an alternative to swipe', (
-      tester,
-    ) async {
+    testWidgets('long press asks before deleting an item', (tester) async {
       await mockBox.put(
         'Shopping',
         MockBox.createMockList(
@@ -533,6 +549,21 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Are you sure you want to delete "Milk"?'),
+        findsOneWidget,
+      );
+      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(find.text('Item deleted'), findsOneWidget);
