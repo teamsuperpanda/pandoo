@@ -115,5 +115,30 @@
             "path": {}
         }
     },
-    "backupFailedMessage": "The backup could not be written. Try again."
+    "backupFailedMessage": "The backup could not be written. Try again.",
+    "importBackup": "Import backup",
+    "importPreviewTitle": "Import backup",
+    "importPreviewMessage": "This backup has {lists} lists and {items} items.\n{newLists} lists are new and {replacedLists} already exist.\n{newItems} items are new and {replacedItems} already exist.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Replace deletes every current list. A backup is saved first.",
+    "importMerge": "Merge",
+    "importReplace": "Replace all",
+    "importCompleteTitle": "Import complete",
+    "importCompleteMessage": "Imported {lists} lists and {items} items.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import failed"
 }

@@ -242,4 +242,43 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }

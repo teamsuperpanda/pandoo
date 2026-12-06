@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/settings_model.dart';
+import 'package:pandoo/services/storage_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -170,23 +172,23 @@ class BackupSnapshot {
 BackupSnapshot parseBackup(String source) {
   final decoded = jsonDecode(source);
   if (decoded is! Map<String, Object?>) {
-    throw const FormatException('Backup root must be a JSON object');
+    throw const FormatException('Backup file must contain a JSON object');
   }
 
   final schemaVersion = decoded['schemaVersion'];
   if (schemaVersion is! int) {
-    throw const FormatException('Backup schemaVersion must be a number');
+    throw const FormatException('Backup is missing the schemaVersion field');
   }
   if (schemaVersion < 1) {
-    throw FormatException(
-      'Backup schema version $schemaVersion is unknown; the oldest supported '
-      'version is 1',
+    throw const FormatException(
+      'Backup schema version 0 or lower is not supported; this app reads '
+      'version 1 and later',
     );
   }
   if (schemaVersion > backupSchemaVersion) {
     throw FormatException(
       'Backup schema version $schemaVersion is newer than this app supports '
-      '($backupSchemaVersion)',
+      '(reads up to $backupSchemaVersion). Update the app to import it.',
     );
   }
 
@@ -198,6 +200,9 @@ BackupSnapshot parseBackup(String source) {
   }
 
   final exportedAtRaw = decoded['exportedAt'];
+  if (exportedAtRaw == null) {
+    throw const FormatException('Backup is missing the exportedAt field');
+  }
   if (exportedAtRaw is! String) {
     throw const FormatException('Backup exportedAt must be a string');
   }
@@ -207,6 +212,9 @@ BackupSnapshot parseBackup(String source) {
   }
 
   final listsRaw = decoded['lists'];
+  if (listsRaw == null) {
+    throw const FormatException('Backup is missing the lists field');
+  }
   if (listsRaw is! List) {
     throw const FormatException('Backup lists must be a list');
   }
@@ -232,7 +240,9 @@ Settings _settingsFromJson(Object? value) {
     throw const FormatException('Backup settings.fabAnimation must be a bool');
   }
   return Settings(
-    locale: localeRaw == null ? null : localeFromTag(_asString(localeRaw)),
+    locale: localeRaw == null
+        ? null
+        : localeFromTag(_asString(localeRaw, 'settings.locale')),
     theme:
         ThemeMode.values.asNameMap()[themeRaw] ??
         (throw FormatException('Unknown backup theme: $themeRaw')),
@@ -254,7 +264,7 @@ ListModel _listFromJson(Map<String, Object?> json) {
     throw const FormatException('Backup list items must be a list');
   }
   return ListModel(
-    name: _asString(json['name']),
+    name: _asString(json['name'], 'list name'),
     order: order,
     pinned: pinned,
     items: [for (final entry in itemsRaw) _itemFromJson(_asMap(entry, 'item'))],
@@ -267,22 +277,158 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
     throw const FormatException('Backup item isCompleted must be a bool');
   }
   return TodoItem(
-    id: _asString(json['id']),
-    text: _asString(json['text']),
+    id: _asString(json['id'], 'item id'),
+    text: _asString(json['text'], 'item text'),
     isCompleted: isCompleted,
   );
 }
 
 Map<String, Object?> _asMap(Object? value, String what) {
+  if (value == null) {
+    throw FormatException('Backup is missing the $what field');
+  }
   if (value is! Map<String, Object?>) {
     throw FormatException('Backup $what must be an object');
   }
   return value;
 }
 
-String _asString(Object? value) {
+String _asString(Object? value, String field) {
   if (value is! String) {
-    throw const FormatException('Backup string field is missing or not text');
+    throw FormatException('Backup $field must be text');
   }
   return value;
+}
+
+/// A user-facing import error that already names the offending file.
+class BackupImportException implements Exception {
+  const BackupImportException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// A backup file the user chose, read as text.
+class PickedBackup {
+  const PickedBackup({required this.name, required this.contents});
+
+  final String name;
+  final String contents;
+}
+
+/// Opens the platform file picker and reads the chosen backup.
+///
+/// Returns null when the user cancels. Any read failure is reported as a
+/// [BackupImportException] so the dialog can name the file.
+Future<PickedBackup?> pickBackupFile() async {
+  final file = await FilePicker.pickFile(
+    type: FileType.custom,
+    allowedExtensions: const ['json'],
+  );
+  if (file == null) return null;
+  try {
+    final contents = utf8.decode(await file.readAsBytes());
+    return PickedBackup(name: file.name, contents: contents);
+  } on Object catch (error) {
+    throw BackupImportException('${file.name} could not be read: $error');
+  }
+}
+
+/// Parses [source], prefixing any validation error with [fileName].
+BackupSnapshot parseBackupFile(String fileName, String source) {
+  try {
+    return parseBackup(source);
+  } on FormatException catch (error) {
+    throw BackupImportException('$fileName: ${error.message}');
+  }
+}
+
+/// How an imported backup is applied to the current library.
+enum BackupImportMode { merge, replace }
+
+/// Counts of what importing a backup would add or replace.
+class BackupImportPreview {
+  const BackupImportPreview({
+    required this.snapshot,
+    required this.newLists,
+    required this.replacedLists,
+    required this.newItems,
+    required this.replacedItems,
+  });
+
+  final BackupSnapshot snapshot;
+  final int newLists;
+  final int replacedLists;
+  final int newItems;
+  final int replacedItems;
+}
+
+/// Compares [snapshot] against the [current] lists and counts the changes.
+BackupImportPreview previewBackup(
+  BackupSnapshot snapshot,
+  List<ListModel> current,
+) {
+  final byName = {for (final list in current) list.name: list};
+  var newLists = 0;
+  var replacedLists = 0;
+  var newItems = 0;
+  var replacedItems = 0;
+  for (final list in snapshot.lists) {
+    final existing = byName[list.name];
+    if (existing == null) {
+      newLists++;
+      newItems += list.items.length;
+      continue;
+    }
+    replacedLists++;
+    final ids = {for (final item in existing.items) item.id};
+    for (final item in list.items) {
+      if (ids.contains(item.id)) {
+        replacedItems++;
+      } else {
+        newItems++;
+      }
+    }
+  }
+  return BackupImportPreview(
+    snapshot: snapshot,
+    newLists: newLists,
+    replacedLists: replacedLists,
+    newItems: newItems,
+    replacedItems: replacedItems,
+  );
+}
+
+/// Validates [picked] and writes it to [storage].
+///
+/// Replace mode first writes a pre-import backup of the current lists and
+/// settings, so the previous library is recoverable if the user changes their
+/// mind. [StorageService.importLists] rolls back on a partial write.
+Future<BackupImportPreview> importBackup({
+  required PickedBackup picked,
+  required StorageService storage,
+  required Settings settings,
+  BackupImportMode mode = BackupImportMode.merge,
+  Directory? backupDirectory,
+  DateTime? now,
+}) async {
+  final snapshot = parseBackupFile(picked.name, picked.contents);
+  final current = storage.getAllLists();
+  final preview = previewBackup(snapshot, current);
+  if (mode == BackupImportMode.replace) {
+    await exportBackup(
+      lists: current,
+      settings: settings,
+      directory: backupDirectory,
+      now: now,
+      hiveSchemaVersion: storage.schemaVersion ?? 0,
+    );
+  }
+  await storage.importLists(
+    snapshot.lists,
+    replace: mode == BackupImportMode.replace,
+  );
+  return preview;
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,9 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pandoo/dialog/settings.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
+import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 
 import '../helpers/test_helpers.dart';
@@ -57,6 +60,7 @@ void main() {
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
       expect(find.text('Export backup'), findsOneWidget);
+      expect(find.text('Import backup'), findsOneWidget);
     });
 
     testWidgets('tapping Export backup shares the file and shows success', (
@@ -185,6 +189,95 @@ void main() {
 
       expect(find.text('Could not save setting'), findsOneWidget);
       expect(SettingsService().getThemeMode(), ThemeMode.system);
+    });
+
+    testWidgets('importing previews counts and applies the chosen mode', (
+      tester,
+    ) async {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Groceries',
+            order: 0,
+            items: [
+              TodoItem(id: 'a', text: 'A'),
+              TodoItem(id: 'b', text: 'B'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 0,
+      );
+      BackupImportMode? applied;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(document),
+              ),
+              importBackup: (picked, mode) async {
+                applied = mode;
+                return previewBackup(parseBackup(picked.contents), const []);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.textContaining('1 lists are new'), findsOneWidget);
+      expect(find.text('Replace all'), findsOneWidget);
+
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(applied, BackupImportMode.merge);
+      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.textContaining('1 lists and 2 items'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a malformed backup shows an actionable file-name error', (
+      tester,
+    ) async {
+      var imported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async =>
+                  const PickedBackup(name: 'broken.json', contents: '{'),
+              importBackup: (picked, mode) async {
+                imported = true;
+                return previewBackup(parseBackup(picked.contents), const []);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(imported, isFalse);
+      expect(find.textContaining('broken.json'), findsOneWidget);
+      expect(find.text('Import failed'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
     });
   });
 }
