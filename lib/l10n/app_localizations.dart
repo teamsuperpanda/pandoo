@@ -608,17 +608,11 @@ abstract class AppLocalizations {
   /// **'Export raw data'**
   String get exportRawData;
 
-  /// No description provided for @rawDataCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Raw data copied'**
-  String get rawDataCopied;
-
   /// No description provided for @rawDataSaved.
   ///
   /// In en, this message translates to:
-  /// **'Raw data saved'**
-  String get rawDataSaved;
+  /// **'Raw data saved to {path}'**
+  String rawDataSaved(String path);
 
   /// No description provided for @rawDataExportFailed.
   ///

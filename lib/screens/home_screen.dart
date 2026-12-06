@@ -207,18 +207,23 @@ class _UnreadableRecordsBanner extends StatefulWidget {
 }
 
 class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
+  bool _exporting = false;
+
   Future<void> _export() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
     try {
       final path = await StorageService().exportUnreadableRawData();
       if (path == null) return;
+      await StorageService().markUnreadableExported();
+      if (!mounted) return;
+      _showMessage(context.l10n.rawDataSaved(path));
     } on Object catch (_) {
       if (!mounted) return;
       _showMessage(context.l10n.rawDataExportFailed);
-      return;
+    } finally {
+      if (mounted) setState(() => _exporting = false);
     }
-    await StorageService().markUnreadableExported();
-    if (!mounted) return;
-    _showMessage(context.l10n.rawDataSaved);
   }
 
   void _showMessage(String message) {
@@ -252,7 +257,7 @@ class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
                   ),
                 ),
                 TextButton(
-                  onPressed: _export,
+                  onPressed: _exporting ? null : _export,
                   child: Text(context.l10n.exportRawData),
                 ),
               ],

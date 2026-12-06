@@ -103,8 +103,14 @@
     },
     "unreadableBox": "The whole data file could not be read",
     "exportRawData": "Export raw data",
-    "rawDataCopied": "Raw data copied",
-    "rawDataSaved": "Raw data saved",
+    "rawDataSaved": "Raw data saved to {path}",
+    "@rawDataSaved": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
     "rawDataExportFailed": "Could not save the raw data. Try again.",
     "deepLinkNotFoundTitle": "Could not open link",
     "deepLinkListNotFound": "No list named \"{name}\"",

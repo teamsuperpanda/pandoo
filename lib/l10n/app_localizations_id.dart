@@ -230,10 +230,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get exportRawData => 'Export raw data';
 
   @override
-  String get rawDataCopied => 'Raw data copied';
-
-  @override
-  String get rawDataSaved => 'Raw data saved';
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
 
   @override
   String get rawDataExportFailed => 'Could not save the raw data. Try again.';

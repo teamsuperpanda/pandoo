@@ -91,10 +91,29 @@ void main() {
       String.fromCharCodes(exported!.readAsBytesSync()),
       contains('raw-export-marker'),
     );
-    expect(find.text('Raw data saved'), findsOneWidget);
+    expect(find.textContaining('Raw data saved to'), findsOneWidget);
+    expect(find.textContaining(hiveDir.path), findsOneWidget);
     expect(find.text('1 item could not be read'), findsNothing);
     // The quarantined plaintext copy is deleted once the export succeeds.
     expect(quarantineCopies(), isEmpty);
+  });
+
+  testWidgets('a second export tap while the first is pending is ignored', (
+    tester,
+  ) async {
+    await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+    await tester.pump();
+
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Export raw data'));
+      await tester.tap(find.text('Export raw data'));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.textContaining('Raw data saved to'), findsOneWidget);
+    expect(find.text('Could not save the raw data. Try again.'), findsNothing);
   });
 
   testWidgets(
