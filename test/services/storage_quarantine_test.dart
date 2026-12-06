@@ -247,7 +247,8 @@ void main() {
       final storage = StorageService();
       await storage.init(testPath: hiveDir.path);
 
-      expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+      // B and C are unreachable, so the banner reports both, not one.
+      expect(storage.unreadableRecordCount, 2);
       expect(quarantineCopies(), hasLength(1));
       expect(quarantineCopies().single.readAsBytesSync(), equals(bytes));
       expect(storage.getAllLists().map((list) => list.name), ['A']);
@@ -338,7 +339,6 @@ void main() {
       await box.close();
 
       await StorageService().init(testPath: hiveDir.path);
-      final firstBytes = quarantineCopies().single.readAsBytesSync();
       await StorageService().close();
 
       // A second corruption after the first repair, still before any export.
@@ -349,11 +349,34 @@ void main() {
       final restarted = StorageService();
       await restarted.init(testPath: hiveDir.path);
 
-      // The newest copy and the never-exported one the meta box points at.
+      // Both copies survive, and the raw data chains the never-exported first
+      // copy with the newest one so neither corruption is unreachable.
       expect(quarantineCopies(), hasLength(2));
-      expect(restarted.unreadableRawData, equals(firstBytes));
+      final raw = latin1.decode(restarted.unreadableRawData!);
+      expect(raw, contains('corrupt-record-payload'));
+      expect(raw, contains('second-corrupt'));
     },
   );
+
+  test('reset deletes the exported raw copy', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.putAll({
+      'Good': ListModel(name: 'Good', order: 0),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
+    });
+    await box.close();
+
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
+    final exportPath = await storage.exportUnreadableRawData();
+    expect(exportPath, isNotNull);
+    expect(File(exportPath!).existsSync(), isTrue);
+
+    await storage.deleteQuarantineCopies();
+
+    expect(File(exportPath).existsSync(), isFalse);
+    expect(quarantineCopies(), isEmpty);
+  });
 
   test('older quarantine copies are pruned to the newest', () async {
     final orphan = File('${hiveDir.path}/lists.hive.quarantine-1');
