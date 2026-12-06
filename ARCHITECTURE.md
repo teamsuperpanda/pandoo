@@ -224,11 +224,11 @@ platform integrations are `path_provider` (storage location, through
 
 ## 9. Development & Testing
 
-- **Tests:** 34 Dart files under `test/`: 30 `*_test.dart` suites covering
+- **Tests:** 35 Dart files under `test/`: 31 `*_test.dart` suites covering
   core, models, adapters, services, schema migrations, localization, dialogs,
-  widgets, screens and bootstrap, plus 4 support files (the Hive and l10n
-  helpers, the mock box and the store frame). Golden screenshots cover five
-  devices in light and dark.
+  widgets, screens, bootstrap and the large-library benchmark, plus 4 support
+  files (the Hive and l10n helpers, the mock box and the store frame). Golden
+  screenshots cover five devices in light and dark.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   `tool/check_l10n.dart` fails on a new untranslated key that is not in
@@ -247,14 +247,20 @@ platform integrations are `path_provider` (storage location, through
 | Cold read: open the `lists` box and read every list and item | 2000 ms |
 | Single add (median of 20 samples after a warmup) | 100 ms |
 | Single toggle (median of 20 samples after a warmup) | 100 ms |
-| Home list first build, 50 cards (widget harness, build and layout only) | 2000 ms |
-| Detail rebuild after a toggle, 200 items (write plus rebuild) | 2000 ms |
+| Home list first frame of the 50-list home, visible cards only (widget harness, build and layout only) | 750 ms |
+| Detail rebuild after a toggle, 200 items (write plus rebuild) | 300 ms |
 
 `flutter test test/benchmark` enforces them; the normal CI test job runs
 `flutter test --coverage`, which includes this directory, so a regression over
 budget fails CI. Each run prints its measured values as `[benchmark]` lines.
 These are ceilings with headroom for a shared runner, not targets. Change the
 constants in the test and this table together.
+
+The write budgets assume `flutter test` may run other suites in parallel on the
+same runner, so the median is measured under CPU contention.
+
+Not measured: dropped frames and rasterisation. The widget harness has no raster
+thread, so the frame rows time build and layout only.
 
 Not measured: search. #85 is still open, so the only filtering today is the
 inline `where` in `screens/detail.dart`, not a benchmarkable API. Add a search

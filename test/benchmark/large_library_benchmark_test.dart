@@ -3,11 +3,13 @@
 // threshold has headroom for a shared GitHub runner.
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/lists/list_card.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 
 import '../helpers/widget_wrapper.dart';
@@ -19,12 +21,18 @@ const int _totalItems = _listCount * _itemsPerList;
 /// Opening the box and reading every list and item, cold.
 const _coldReadBudget = Duration(milliseconds: 2000);
 
-/// A single add or toggle is a read-modify-write of one list.
+/// A single add or toggle is a read-modify-write of one list. Kept wide
+/// because `flutter test` runs other suites in parallel on a shared runner,
+/// so the median is measured under CPU contention.
 const _writeBudget = Duration(milliseconds: 100);
 
-/// One build pass of the biggest screen in the widget harness. The test
-/// harness has no raster thread, so this measures build and layout only.
-const _frameBudget = Duration(milliseconds: 2000);
+/// First frame of the 50-list home (visible cards only). The harness has no
+/// raster thread, so this measures build and layout only. ~3x the local
+/// measurement, enough headroom for a loaded shared runner.
+const _homeBuildBudget = Duration(milliseconds: 750);
+
+/// One rebuild of a 200-item list after a toggle (write plus rebuild).
+const _detailRebuildBudget = Duration(milliseconds: 300);
 
 void main() {
   late Directory hiveDir;
@@ -114,44 +122,65 @@ void main() {
   });
 
   group('frame build', () {
+    late StorageService storage;
+
     setUp(() async {
-      await openStorage();
+      storage = await openStorage();
     });
 
     testWidgets('home list builds 50 cards', (tester) async {
+      // Warm the l10n and binding caches so the timed frame measures the
+      // list build, not one-time process setup.
+      await tester.pumpWidget(wrapWithMaterialApp(const SizedBox()));
       final watch = Stopwatch()..start();
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pump();
       watch.stop();
-      _report('home list build: $_listCount cards', watch.elapsed);
+      final built = find.byType(ListCard).evaluate().length;
+      _report('home list build: $built of $_listCount cards', watch.elapsed);
 
       expect(find.text('List 0'), findsOneWidget);
-      expect(watch.elapsed, lessThan(_frameBudget));
+      expect(built, greaterThan(0));
+      expect(built, lessThanOrEqualTo(_listCount));
+      expect(watch.elapsed, lessThan(_homeBuildBudget));
     });
 
     testWidgets('detail list builds and rebuilds after a toggle', (
       tester,
     ) async {
-      final storage = await openStorage();
+      // List 1 is untouched by the other tests, so it still holds exactly
+      // _itemsPerList items and its first item starts uncompleted.
+      const listTitle = 'List 1';
       await tester.pumpWidget(
-        wrapWithMaterialApp(const DetailScreen(listTitle: 'List 0')),
+        wrapWithMaterialApp(const DetailScreen(listTitle: listTitle)),
       );
       await tester.pump();
 
-      final itemId = storage.getList('List 0')!.items.first.id;
+      final before = storage.getList(listTitle)!;
+      final itemCount = before.items.length;
+      final beforeCompleted = before.items.first.isCompleted;
+      final itemId = before.items.first.id;
+      expect(beforeCompleted, isFalse);
       final watch = Stopwatch()..start();
       // Hive's file I/O needs the real event loop inside a widget test.
       await tester.runAsync(
-        () => storage.toggleItemCompletion('List 0', itemId),
+        () => storage.toggleItemCompletion(listTitle, itemId),
       );
       await tester.pump();
       watch.stop();
       _report(
-        'detail toggle: write and rebuild ($_itemsPerList items)',
+        'detail toggle: write and rebuild ($itemCount items)',
         watch.elapsed,
       );
 
-      expect(watch.elapsed, lessThan(_frameBudget));
+      final toggled = storage
+          .getList(listTitle)!
+          .items
+          .firstWhere((item) => item.id == itemId);
+      expect(toggled.isCompleted, isTrue);
+      expect(find.byType(ListTile), findsWidgets);
+      expect(find.text('Item 1-1'), findsOneWidget);
+      expect(watch.elapsed, lessThan(_detailRebuildBudget));
     });
   });
 }
