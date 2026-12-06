@@ -242,4 +242,10 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV નિકાસ કરો';
+
+  @override
+  String get csvFailedMessage => 'ફાઇલ લખી શકાઈ નહીં. ફરી પ્રયાસ કરો.';
 }

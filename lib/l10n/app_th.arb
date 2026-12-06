@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "ส่งออก CSV",
+    "csvFailedMessage": "ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง"
 }

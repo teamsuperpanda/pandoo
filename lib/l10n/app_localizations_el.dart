@@ -242,4 +242,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Εξαγωγή CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά.';
 }

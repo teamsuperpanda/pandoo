@@ -241,4 +241,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV 내보내기';
+
+  @override
+  String get csvFailedMessage => '파일을 쓸 수 없습니다. 다시 시도하세요.';
 }

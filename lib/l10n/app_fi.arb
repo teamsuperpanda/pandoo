@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Vie CSV",
+    "csvFailedMessage": "Tiedostoa ei voitu kirjoittaa. Yritä uudelleen."
 }

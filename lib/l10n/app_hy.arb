@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Արտահանել CSV",
+    "csvFailedMessage": "Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։"
 }

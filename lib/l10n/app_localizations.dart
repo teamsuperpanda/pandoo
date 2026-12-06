@@ -637,6 +637,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The backup could not be written. Try again.'**
   String get backupFailedMessage;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @csvFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be written. Try again.'**
+  String get csvFailedMessage;
 }
 
 class _AppLocalizationsDelegate

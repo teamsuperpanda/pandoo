@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Esportatu CSV",
+    "csvFailedMessage": "Ezin izan da fitxategia idatzi. Saiatu berriro."
 }

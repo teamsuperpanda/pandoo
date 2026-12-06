@@ -242,4 +242,10 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV-ის ექსპორტი';
+
+  @override
+  String get csvFailedMessage => 'ფაილის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.';
 }

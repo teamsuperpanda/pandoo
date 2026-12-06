@@ -242,4 +242,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exportă CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Fișierul nu a putut fi scris. Încearcă din nou.';
 }

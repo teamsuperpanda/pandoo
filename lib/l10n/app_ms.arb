@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Eksport CSV",
+    "csvFailedMessage": "Fail tidak dapat ditulis. Cuba lagi."
 }

@@ -242,4 +242,10 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV ஏற்றுமதி செய்';
+
+  @override
+  String get csvFailedMessage => 'கோப்பை எழுத முடியவில்லை. மீண்டும் முயல்க.';
 }

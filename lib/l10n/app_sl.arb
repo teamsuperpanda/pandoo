@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Izvozi CSV",
+    "csvFailedMessage": "Datoteke ni bilo mogoče zapisati. Poskusite znova."
 }

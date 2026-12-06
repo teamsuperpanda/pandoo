@@ -242,4 +242,11 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exportovať CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Súbor sa nepodarilo zapísať. Skúste to znova.';
 }

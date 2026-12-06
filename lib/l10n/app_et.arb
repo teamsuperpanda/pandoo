@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Ekspordi CSV",
+    "csvFailedMessage": "Faili kirjutamine ebaõnnestus. Proovi uuesti."
 }

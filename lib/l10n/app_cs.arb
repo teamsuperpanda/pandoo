@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Exportovat CSV",
+    "csvFailedMessage": "Soubor se nepodařilo zapsat. Zkuste to znovu."
 }

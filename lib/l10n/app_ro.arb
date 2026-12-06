@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Exportă CSV",
+    "csvFailedMessage": "Fișierul nu a putut fi scris. Încearcă din nou."
 }

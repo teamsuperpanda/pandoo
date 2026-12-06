@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Xuất CSV",
+    "csvFailedMessage": "Không thể ghi tệp. Thử lại."
 }

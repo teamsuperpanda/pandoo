@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Eksportuoti CSV",
+    "csvFailedMessage": "Nepavyko įrašyti failo. Bandykite dar kartą."
 }

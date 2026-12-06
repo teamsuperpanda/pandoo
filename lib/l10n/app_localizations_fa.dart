@@ -241,4 +241,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'خروجی CSV';
+
+  @override
+  String get csvFailedMessage => 'نوشتن فایل ممکن نشد. دوباره تلاش کنید.';
 }

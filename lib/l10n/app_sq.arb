@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Eksporto CSV",
+    "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri."
 }

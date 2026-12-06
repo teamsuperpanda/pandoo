@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Εξαγωγή CSV",
+    "csvFailedMessage": "Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά."
 }

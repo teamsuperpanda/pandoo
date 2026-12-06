@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Извези CSV",
+    "csvFailedMessage": "Није могуће сачувати датотеку. Покушајте поново."
 }

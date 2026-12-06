@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -6,14 +7,28 @@ import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/csv_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class DetailScreen extends StatefulWidget {
-  const DetailScreen({required this.listTitle, super.key});
+  const DetailScreen({
+    required this.listTitle,
+    this.exportCsv,
+    this.shareCsv,
+    super.key,
+  });
 
   final String listTitle;
+
+  /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no
+  /// file is written.
+  final Future<File> Function(ListModel list)? exportCsv;
+
+  /// Hands the written file to the OS. Defaults to [shareCsvFile]; tests inject
+  /// a spy so no platform channel is touched.
+  final Future<void> Function(File file)? shareCsv;
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -98,6 +113,19 @@ class _DetailScreenState extends State<DetailScreen> {
               );
             },
           ),
+          PopupMenuButton<String>(
+            icon: Icon(
+              Icons.more_vert,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.moreOptions,
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'csv', child: Text(context.l10n.exportCsv)),
+            ],
+            onSelected: (value) {
+              if (value == 'csv') unawaited(_exportCsv());
+            },
+          ),
         ],
       ),
       body: SafeArea(
@@ -172,6 +200,31 @@ class _DetailScreenState extends State<DetailScreen> {
       title: context.l10n.storageErrorTitle,
       message: context.l10n.storageErrorMessage,
     );
+  }
+
+  Future<void> _exportCsv() async {
+    final list = _storage.getList(_currentListTitle);
+    if (list == null) return;
+    try {
+      final file =
+          await (widget.exportCsv ??
+              (ListModel list) => exportListCsv(list: list))(list);
+      await (widget.shareCsv ?? shareCsvFile)(file);
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        title: context.l10n.exportCsv,
+        message: context.l10n.backupSavedMessage(file.path),
+      );
+    } on Object catch (error) {
+      debugPrint('DetailScreen failed to export CSV: $error');
+      if (!mounted) return;
+      showErrorSnackBar(
+        context,
+        title: context.l10n.exportCsv,
+        message: context.l10n.csvFailedMessage,
+      );
+    }
   }
 
   Future<void> _showCleanDialog(

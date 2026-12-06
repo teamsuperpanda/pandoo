@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV exportálása",
+    "csvFailedMessage": "A fájl nem írható. Próbálja újra."
 }

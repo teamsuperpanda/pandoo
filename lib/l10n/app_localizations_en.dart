@@ -241,6 +241,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).

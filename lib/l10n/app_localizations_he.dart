@@ -241,4 +241,10 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'ייצוא CSV';
+
+  @override
+  String get csvFailedMessage => 'לא ניתן היה לכתוב את הקובץ. נסה שוב.';
 }

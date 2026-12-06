@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "匯出 CSV",
+    "csvFailedMessage": "無法寫入檔案。請再試一次。"
 }

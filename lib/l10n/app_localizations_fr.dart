@@ -242,6 +242,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -343,6 +350,13 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -444,4 +458,11 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
 }

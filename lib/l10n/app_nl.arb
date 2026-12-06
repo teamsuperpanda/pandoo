@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV exporteren",
+    "csvFailedMessage": "Het bestand kon niet worden geschreven. Probeer het opnieuw."
 }

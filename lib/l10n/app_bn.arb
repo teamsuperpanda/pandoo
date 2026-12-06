@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV এক্সপোর্ট করুন",
+    "csvFailedMessage": "ফাইলটি লেখা যায়নি। আবার চেষ্টা করুন।"
 }

@@ -115,5 +115,7 @@
             "path": {}
         }
     },
-    "backupFailedMessage": "The backup could not be written. Try again."
+    "backupFailedMessage": "The backup could not be written. Try again.",
+    "exportCsv": "Export CSV",
+    "csvFailedMessage": "The file could not be written. Try again."
 }

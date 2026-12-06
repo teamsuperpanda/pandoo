@@ -242,4 +242,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV ఎగుమతి చేయి';
+
+  @override
+  String get csvFailedMessage => 'ఫైల్ రాయలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
 }

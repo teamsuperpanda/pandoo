@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV ixrac et",
+    "csvFailedMessage": "Fayl yazıla bilmədi. Yenidən cəhd edin."
 }

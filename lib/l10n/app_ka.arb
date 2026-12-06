@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV-ის ექსპორტი",
+    "csvFailedMessage": "ფაილის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა."
 }

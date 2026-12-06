@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Ekspor CSV",
+    "csvFailedMessage": "File tidak dapat ditulis. Coba lagi."
 }

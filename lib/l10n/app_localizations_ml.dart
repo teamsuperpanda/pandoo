@@ -242,4 +242,10 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV എക്‌സ്‌പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get csvFailedMessage => 'ഫയൽ എഴുതാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
 }

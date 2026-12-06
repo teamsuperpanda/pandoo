@@ -242,4 +242,10 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV ರಫ್ತು ಮಾಡಿ';
+
+  @override
+  String get csvFailedMessage => 'ಫೈಲ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 }

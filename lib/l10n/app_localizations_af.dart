@@ -242,4 +242,11 @@ class AppLocalizationsAf extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Voer CSV uit';
+
+  @override
+  String get csvFailedMessage =>
+      'Die lêer kon nie geskryf word nie. Probeer weer.';
 }

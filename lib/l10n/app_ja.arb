@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV をエクスポート",
+    "csvFailedMessage": "ファイルを書き込めませんでした。もう一度お試しください。"
 }

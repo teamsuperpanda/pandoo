@@ -48,5 +48,7 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Извези CSV",
+    "csvFailedMessage": "Датотеката не може да се запише. Обидете се повторно."
 }

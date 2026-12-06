@@ -242,4 +242,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV ixrac et';
+
+  @override
+  String get csvFailedMessage => 'Fayl yazıla bilmədi. Yenidən cəhd edin.';
 }
