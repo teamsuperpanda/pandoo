@@ -101,9 +101,11 @@
             }
         }
     },
+    "unreadableBox": "The whole data file could not be read",
     "exportRawData": "Export raw data",
     "rawDataCopied": "Raw data copied",
-    "rawDataExportFailed": "Could not copy the raw data. Try again.",
+    "rawDataSaved": "Raw data saved",
+    "rawDataExportFailed": "Could not save the raw data. Try again.",
     "deepLinkNotFoundTitle": "Could not open link",
     "deepLinkListNotFound": "No list named \"{name}\"",
     "@deepLinkListNotFound": {

@@ -1,7 +1,5 @@
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -58,18 +56,22 @@ void main() {
     hiveDir.deleteSync(recursive: true);
   });
 
+  File? exportFile() {
+    for (final file in hiveDir.listSync().whereType<File>()) {
+      if (file.uri.pathSegments.last == 'pandoo-unreadable.hive') return file;
+    }
+    return null;
+  }
+
+  List<File> quarantineCopies() => hiveDir
+      .listSync()
+      .whereType<File>()
+      .where((file) => file.path.contains('lists.hive.quarantine-'))
+      .toList();
+
   testWidgets('shows the unreadable count and exports the raw bytes', (
     tester,
   ) async {
-    final messenger = tester.binding.defaultBinaryMessenger;
-    String? clipboard;
-    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') {
-        clipboard = (call.arguments as Map)['text'] as String;
-      }
-      return null;
-    });
-
     await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
     await tester.pump();
 
@@ -83,38 +85,40 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(clipboard, isNotNull);
+    final exported = exportFile();
+    expect(exported, isNotNull);
     expect(
-      latin1.decode(base64Decode(clipboard!)),
+      String.fromCharCodes(exported!.readAsBytesSync()),
       contains('raw-export-marker'),
     );
-    expect(find.text('Raw data copied'), findsOneWidget);
+    expect(find.text('Raw data saved'), findsOneWidget);
     expect(find.text('1 item could not be read'), findsNothing);
+    // The quarantined plaintext copy is deleted once the export succeeds.
+    expect(quarantineCopies(), isEmpty);
   });
 
   testWidgets(
     'shows a failure snackbar and keeps the banner when export fails',
     (tester) async {
-      final messenger = tester.binding.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-        if (call.method == 'Clipboard.setData') {
-          throw PlatformException(code: 'too-large');
-        }
-        return null;
-      });
+      // The quarantine file disappearing between renders makes the read throw.
+      quarantineCopies().forEach((file) => file.deleteSync());
 
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pump();
 
-      await tester.tap(find.text('Export raw data'));
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Export raw data'));
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
       await tester.pump();
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(
-        find.text('Could not copy the raw data. Try again.'),
+        find.text('Could not save the raw data. Try again.'),
         findsOneWidget,
       );
       expect(find.text('1 item could not be read'), findsOneWidget);
+      expect(exportFile(), isNull);
     },
   );
 }

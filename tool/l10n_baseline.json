@@ -38,7 +38,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "am": [
@@ -80,7 +82,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ar": [
@@ -122,7 +126,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "az": [
@@ -164,7 +170,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "be": [
@@ -206,7 +214,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "bg": [
@@ -248,7 +258,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "bn": [
@@ -290,7 +302,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ca": [
@@ -332,7 +346,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "cs": [
@@ -374,7 +390,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "da": [
@@ -416,7 +434,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "de": [
@@ -458,7 +478,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "el": [
@@ -500,7 +522,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "es": [
@@ -542,7 +566,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "es_419": [
@@ -584,7 +610,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "et": [
@@ -626,7 +654,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "eu": [
@@ -668,7 +698,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fa": [
@@ -710,7 +742,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fi": [
@@ -752,7 +786,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fil": [
@@ -794,7 +830,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr": [
@@ -836,7 +874,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr_CA": [
@@ -878,7 +918,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr_FR": [
@@ -920,7 +962,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "gl": [
@@ -962,7 +1006,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "gu": [
@@ -1004,7 +1050,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "he": [
@@ -1046,7 +1094,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hi": [
@@ -1088,7 +1138,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hr": [
@@ -1130,7 +1182,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hu": [
@@ -1172,7 +1226,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hy": [
@@ -1214,7 +1270,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "id": [
@@ -1256,7 +1314,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "it": [
@@ -1298,7 +1358,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ja": [
@@ -1340,7 +1402,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ka": [
@@ -1382,7 +1446,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "kk": [
@@ -1424,7 +1490,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "kn": [
@@ -1466,7 +1534,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ko": [
@@ -1508,7 +1578,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "lt": [
@@ -1550,7 +1622,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "lv": [
@@ -1592,7 +1666,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mk": [
@@ -1634,7 +1710,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ml": [
@@ -1676,7 +1754,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mn": [
@@ -1718,7 +1798,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mr": [
@@ -1760,7 +1842,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ms": [
@@ -1802,7 +1886,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "my": [
@@ -1844,7 +1930,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "nb": [
@@ -1886,7 +1974,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "nl": [
@@ -1928,7 +2018,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pl": [
@@ -1970,7 +2062,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt": [
@@ -2012,7 +2106,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt_BR": [
@@ -2054,7 +2150,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt_PT": [
@@ -2096,7 +2194,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ro": [
@@ -2138,7 +2238,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ru": [
@@ -2180,7 +2282,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sk": [
@@ -2222,7 +2326,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sl": [
@@ -2264,7 +2370,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sq": [
@@ -2306,7 +2414,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sr": [
@@ -2348,7 +2458,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sv": [
@@ -2390,7 +2502,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ta": [
@@ -2432,7 +2546,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "te": [
@@ -2474,7 +2590,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "th": [
@@ -2516,7 +2634,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "tr": [
@@ -2558,7 +2678,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "uk": [
@@ -2600,7 +2722,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ur": [
@@ -2642,7 +2766,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "vi": [
@@ -2684,7 +2810,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh": [
@@ -2726,7 +2854,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_CN": [
@@ -2768,7 +2898,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_HK": [
@@ -2810,7 +2942,9 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_TW": [
@@ -2852,6 +2986,8 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ]
 }

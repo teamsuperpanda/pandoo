@@ -51,12 +51,10 @@ void main() {
       .toList();
 
   /// Offset of the second frame, derived from the first frame's little-endian
-  /// length header.
-  int secondFrameOffset(List<int> bytes) =>
-      4 +
-      ByteData.sublistView(
-        Uint8List.fromList(bytes),
-      ).getUint32(0, Endian.little);
+  /// length header (the length includes the four-byte header itself).
+  int secondFrameOffset(List<int> bytes) => ByteData.sublistView(
+    Uint8List.fromList(bytes),
+  ).getUint32(0, Endian.little);
 
   test('a corrupt record no longer blocks startup', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
@@ -145,7 +143,7 @@ void main() {
   );
 
   test(
-    'a probe that cannot open quarantines instead of failing startup',
+    'a probe that cannot open reports the whole box, not a record count',
     () async {
       final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
       await box.put('Good', ListModel(name: 'Good', order: 0));
@@ -158,10 +156,32 @@ void main() {
         failProbe: () async => throw const FileSystemException('probe failed'),
       );
 
-      expect(storage.unreadableRecordCount, 1);
+      expect(storage.entireBoxUnreadable, isTrue);
+      expect(storage.unreadableRecordCount, 0);
+      expect(storage.unreadableRecords.value, -1);
       expect(quarantineCopies(), hasLength(1));
       expect(quarantineCopies().single.readAsBytesSync(), equals(rawBefore));
       expect(storage.getAllLists(), isEmpty);
+    },
+  );
+
+  test(
+    'a scratch copy that cannot be made falls back to opening the box',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('A', ListModel(name: 'A', order: 0));
+      await box.close();
+
+      final storage = StorageService();
+      await storage.init(
+        testPath: hiveDir.path,
+        failCopy: () async => throw const FileSystemException('no space'),
+      );
+
+      expect(storage.getAllLists().map((list) => list.name), ['A']);
+      expect(storage.unreadableRecordCount, 0);
+      expect(quarantineCopies(), isEmpty);
+      expect(probeCopies(), isEmpty);
     },
   );
 
@@ -205,6 +225,35 @@ void main() {
     expect(probeCopies(), isEmpty);
   });
 
+  test(
+    'a mid-file checksum failure is quarantined instead of trimmed',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('A', ListModel(name: 'A', order: 0));
+      await box.put('B', ListModel(name: 'B', order: 0));
+      await box.put('C', ListModel(name: 'C', order: 0));
+      await box.close();
+
+      final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+      final offset = secondFrameOffset(bytes);
+      final frameLength = ByteData.sublistView(
+        bytes,
+      ).getUint32(offset, Endian.little);
+      // Corrupt the CRC of the middle frame. Hive's recovery offset lands here
+      // even though a whole frame follows, which must not truncate C away.
+      bytes[offset + frameLength - 4] ^= 0xFF;
+      listsFile().writeAsBytesSync(bytes);
+
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+      expect(quarantineCopies(), hasLength(1));
+      expect(quarantineCopies().single.readAsBytesSync(), equals(bytes));
+      expect(storage.getAllLists().map((list) => list.name), ['A']);
+    },
+  );
+
   test('a failed rebuild restores the original bytes', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
     await box.putAll({
@@ -226,6 +275,8 @@ void main() {
 
     expect(listsFile().readAsBytesSync(), equals(rawBefore));
     expect(quarantineCopies(), isEmpty);
+    expect(storage.unreadableRecordCount, 0);
+    expect(storage.unreadableRawData, isNull);
   });
 
   test('the pending export survives a restart until exported', () async {
@@ -247,7 +298,62 @@ void main() {
     await restarted.markUnreadableExported();
     expect(restarted.unreadableRecordCount, 0);
     expect(restarted.unreadableRawData, isNull);
+    // Export deletes the quarantined plaintext copy.
+    expect(quarantineCopies(), isEmpty);
   });
+
+  test('the pending export follows the hive directory across a move', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.putAll({
+      'Good': ListModel(name: 'Good', order: 0),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
+    });
+    await box.close();
+
+    await StorageService().init(testPath: hiveDir.path);
+    await Hive.close();
+
+    // App-container paths change on update or reinstall. The stored file name
+    // must resolve against the new directory, not a stale absolute path.
+    final moved = Directory(
+      '${hiveDir.parent.path}/pandoo_moved_${hiveDir.path.hashCode}',
+    );
+    hiveDir.renameSync(moved.path);
+    hiveDir = moved;
+
+    final restarted = StorageService();
+    await restarted.init(testPath: hiveDir.path);
+    expect(restarted.unreadableRecordCount, 1);
+    expect(restarted.unreadableRawData, isNotNull);
+  });
+
+  test(
+    'a later quarantine keeps the unexported copy the meta points at',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.putAll({
+        'Good': ListModel(name: 'Good', order: 0),
+        'Broken': const CorruptRecord('corrupt-record-payload'),
+      });
+      await box.close();
+
+      await StorageService().init(testPath: hiveDir.path);
+      final firstBytes = quarantineCopies().single.readAsBytesSync();
+      await StorageService().close();
+
+      // A second corruption after the first repair, still before any export.
+      final reopened = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await reopened.put('Broken2', const CorruptRecord('second-corrupt'));
+      await reopened.close();
+
+      final restarted = StorageService();
+      await restarted.init(testPath: hiveDir.path);
+
+      // The newest copy and the never-exported one the meta box points at.
+      expect(quarantineCopies(), hasLength(2));
+      expect(restarted.unreadableRawData, equals(firstBytes));
+    },
+  );
 
   test('older quarantine copies are pruned to the newest', () async {
     final orphan = File('${hiveDir.path}/lists.hive.quarantine-1');

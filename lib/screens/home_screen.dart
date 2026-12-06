@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -210,55 +208,58 @@ class _UnreadableRecordsBanner extends StatefulWidget {
 
 class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
   Future<void> _export() async {
-    final raw = StorageService().unreadableRawData;
-    if (raw == null) return;
     try {
-      // shortcut: the raw box bytes go to the clipboard; switch to a file
-      // export once the app carries a documents-directory dependency.
-      await Clipboard.setData(ClipboardData(text: base64Encode(raw)));
+      final path = await StorageService().exportUnreadableRawData();
+      if (path == null) return;
     } on Object catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(context.l10n.rawDataExportFailed)),
-        );
+      _showMessage(context.l10n.rawDataExportFailed);
       return;
     }
     await StorageService().markUnreadableExported();
     if (!mounted) return;
-    setState(() {});
+    _showMessage(context.l10n.rawDataSaved);
+  }
+
+  void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.l10n.rawDataCopied)));
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final count = StorageService().unreadableRecordCount;
-    if (count == 0) return const SizedBox.shrink();
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.errorContainer,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.l10n.unreadableRecords(count),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onErrorContainer,
+    return ValueListenableBuilder<int>(
+      valueListenable: StorageService().unreadableRecords,
+      builder: (context, state, _) {
+        if (state == 0) return const SizedBox.shrink();
+        final theme = Theme.of(context);
+        final message = state < 0
+            ? context.l10n.unreadableBox
+            : context.l10n.unreadableRecords(state);
+        return Material(
+          color: theme.colorScheme.errorContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    message,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                    ),
+                  ),
                 ),
-              ),
+                TextButton(
+                  onPressed: _export,
+                  child: Text(context.l10n.exportRawData),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: _export,
-              child: Text(context.l10n.exportRawData),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
