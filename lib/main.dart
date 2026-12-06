@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -9,6 +11,7 @@ import 'package:pandoo/l10n/locale_resolution.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/screens/startup_error_screen.dart';
+import 'package:pandoo/services/deep_link_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -84,19 +87,50 @@ class StartupErrorApp extends StatelessWidget {
   }
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({this.linkStream, super.key});
 
+  /// Overrides the platform `pandoo://` stream in tests.
+  final Stream<Uri>? linkStream;
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   static final ThemeData _lightTheme = AppTheme.light();
   static final ThemeData _darkTheme = AppTheme.dark();
 
+  late final StreamSubscription<Uri> _linkSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    final links = DeepLinkService();
+    _linkSubscription = links.links.listen(
+      (uri) => unawaited(links.handleUri(uri)),
+    );
+    // Start after the first frame so a cold-start link finds a navigator.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) links.start(linkStream: widget.linkStream);
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_linkSubscription.cancel());
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final links = DeepLinkService();
     return ValueListenableBuilder<Settings>(
       valueListenable: SettingsService().notifier,
       builder: (context, settings, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Pandoo',
+        navigatorKey: links.navigatorKey,
         theme: _lightTheme,
         darkTheme: _darkTheme,
         themeMode: settings.theme,

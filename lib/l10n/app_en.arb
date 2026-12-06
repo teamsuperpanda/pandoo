@@ -92,5 +92,19 @@
     "resetLocalData": "Reset local data",
     "resetConfirmTitle": "Reset local data?",
     "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.",
-    "nameTooLong": "Name must be 80 characters or fewer"
+    "nameTooLong": "Name must be 80 characters or fewer",
+    "deepLinkNotFoundTitle": "Could not open link",
+    "deepLinkListNotFound": "No list named \"{name}\"",
+    "@deepLinkListNotFound": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "deepLinkItemNotFound": "That item is no longer in \"{name}\"",
+    "@deepLinkItemNotFound": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "deepLinkInvalid": "That is not a Pandoo link"
 }

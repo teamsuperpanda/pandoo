@@ -51,6 +51,43 @@ type leaves the device.
 
 ---
 
+## Deep links
+
+Pandoo registers the `pandoo://` URL scheme on Android and iOS. Every link goes
+through one handler, so notifications, home-screen widgets, Siri Shortcuts,
+Tasker and any other app that can open a URL land in the same place. Links work
+when Pandoo is closed (cold start) and when it is already running.
+
+| Link | Opens |
+|---|---|
+| `pandoo://list/<name>` | The list called `<name>` |
+| `pandoo://list/<name>/item/<itemId>` | The list that contains that item |
+| `pandoo://list/<name>/add?text=<item>` | Adds `<item>` to the list, then opens it |
+| `pandoo://today` | The list called `Today` |
+
+Lists are keyed by name, so a link's id is the list name. Percent-encode
+anything that is not URL-safe: a space is `%20`.
+
+```text
+pandoo://list/Shopping
+pandoo://list/Work/add?text=Send%20the%20report
+pandoo://list/Shopping/item/item_1730000000000_1_ab12cd
+pandoo://today
+```
+
+If the list or item is gone, Pandoo opens normally and shows a short message
+instead of failing.
+
+**iOS Shortcuts:** add an "Open URLs" action with a `pandoo://` link.
+**Tasker:** use "Browse URL" (or an intent with action `VIEW` and data set to
+the link). On Android, test from a shell with:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "pandoo://list/Shopping"
+```
+
+---
+
 ## Tech
 
 | Layer | Choice |
