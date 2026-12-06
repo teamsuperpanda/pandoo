@@ -99,7 +99,7 @@ adb shell am start -a android.intent.action.VIEW -d "pandoo://list/Shopping"
 | Tests | `flutter_test`, golden screenshots |
 
 No backend. No sync. No app data leaves your device, and Pandoo data is
-excluded from Android auto-backup and iCloud backups (see [SECURITY.md](SECURITY.md)).
+excluded from Android auto-backup and iCloud backups.
 
 ---
 
@@ -133,17 +133,11 @@ new images.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](ROADMAP.md), then look
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then look
 for [good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
-Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ---
 
 ## License
 
 The code is [MIT licensed](LICENSE), copyright 2021-2026 Team Super Panda.
-Bundled artwork is copyright 2026 Team Super Panda and licensed under
-CC BY 4.0 (see [ASSETS-LICENSE.md](ASSETS-LICENSE.md)). Third-party components
-and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The Pandoo
-name and panda mark are covered by the
-[trademark and brand policy](TRADEMARKS.md).

@@ -62,19 +62,12 @@ pandoo/
 │   └── images/             # Icons, launch screen art, GitHub banner
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
-├── docs/decisions/         # Architecture decision records
 ├── .github/                # CI workflow, issue and PR templates, dependabot
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── l10n.yaml
 ├── README.md
 ├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── RELEASE_CHECKLIST.md
-├── ASSETS-LICENSE.md
-├── THIRD_PARTY.md
-├── TRADEMARKS.md
 ├── LICENSE
 └── ARCHITECTURE.md
 ```

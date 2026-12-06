@@ -75,15 +75,11 @@ The same keys can be set as uppercased environment variables (`STOREFILE`,
 alias for `storeFile`. The release build fails with a clear message rather than
 fall back to the debug key. Never commit a keystore or its passwords.
 
-## Roadmap and labels
+## Labels
 
-Milestones, the label taxonomy and triage rules are in [ROADMAP.md](ROADMAP.md).
-New work targets the current milestone; unlabelled issues default to `medium`.
-Check the roadmap before proposing a feature, and note that the out-of-scope list
-is binding for the official app.
+Unlabelled issues default to `medium`. New work targets the current milestone.
 
 ## Dependencies
 
-Follow [DEPENDENCIES.md](DEPENDENCIES.md) before adding or upgrading a
-package. A new runtime dependency needs a justification in the PR and must not
-add network access, telemetry or an account.
+A new runtime dependency needs a justification in the PR and must not add
+network access, telemetry or an account.
