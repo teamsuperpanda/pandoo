@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
@@ -53,6 +55,8 @@ class _DetailScreenState extends State<DetailScreen> {
         title: Semantics(
           button: true,
           label: '${context.l10n.renameList}: $_currentListTitle',
+          excludeSemantics: true,
+          onTap: () => _showRenameDialog(context),
           child: GestureDetector(
             onTap: () => _showRenameDialog(context),
             child: Text(
@@ -61,17 +65,13 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
         ),
-        leading: Semantics(
-          button: true,
-          label: MaterialLocalizations.of(context).backButtonTooltip,
-          child: IconButton(
-            icon: Icon(
-              Icons.arrow_back,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: () => Navigator.pop(context),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: theme.appBarTheme.foregroundColor,
           ),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.pop(context),
         ),
         actions: [
           ValueListenableBuilder<Box<ListModel>>(
@@ -81,23 +81,19 @@ class _DetailScreenState extends State<DetailScreen> {
               final hasCompletedItems =
                   list?.items.any((item) => item.isCompleted) ?? false;
 
-              return Semantics(
-                button: true,
-                label: context.l10n.cleanCompleted,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.cleaning_services_rounded,
-                    color: hasCompletedItems
-                        ? theme.appBarTheme.foregroundColor
-                        : theme.appBarTheme.foregroundColor?.withAlpha(
-                            (255 * 0.38).round(),
-                          ),
-                  ),
-                  tooltip: context.l10n.cleanCompleted,
-                  onPressed: hasCompletedItems
-                      ? () => _showCleanDialog(context, _storage)
-                      : null,
+              return IconButton(
+                icon: Icon(
+                  Icons.cleaning_services_rounded,
+                  color: hasCompletedItems
+                      ? theme.appBarTheme.foregroundColor
+                      : theme.appBarTheme.foregroundColor?.withAlpha(
+                          (255 * 0.38).round(),
+                        ),
                 ),
+                tooltip: context.l10n.cleanCompleted,
+                onPressed: hasCompletedItems
+                    ? () => _showCleanDialog(context, _storage)
+                    : null,
               );
             },
           ),
@@ -443,17 +439,25 @@ class _TodoItemTile extends StatelessWidget {
       ),
       confirmDismiss: (_) => onDelete(),
       child: Semantics(
-        button: true,
         label: isCompleted
             ? context.l10n.completedItemLabel(title)
             : context.l10n.incompleteItemLabel(title),
-        child: ListTile(
-          leading: Checkbox(value: isCompleted, onChanged: onToggle),
-          title: Text(
-            title,
-            style: TextStyle(
-              color: theme.colorScheme.onSurface,
-              decoration: isCompleted ? TextDecoration.lineThrough : null,
+        checked: isCompleted,
+        onTap: () => onToggle(!isCompleted),
+        onLongPress: () => unawaited(onDelete()),
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            onTap: () => onToggle(!isCompleted),
+            onLongPress: () => unawaited(onDelete()),
+            leading: Checkbox(value: isCompleted, onChanged: onToggle),
+            title: Text(
+              title,
+              style: TextStyle(
+                color: theme.colorScheme.onSurface,
+                decoration: isCompleted ? TextDecoration.lineThrough : null,
+              ),
             ),
           ),
         ),

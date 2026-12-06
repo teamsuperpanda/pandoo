@@ -87,6 +87,25 @@ void main() {
 
       expect(after, before);
     });
+
+    testWidgets('the add FAB exposes a tooltip and semantic label', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pump();
+
+      final fab = tester.widget<FloatingActionButton>(
+        find.byType(FloatingActionButton),
+      );
+      expect(fab.tooltip, 'Add new list...');
+      expect(find.byTooltip('Add new list...'), findsOneWidget);
+
+      final node = tester.getSemantics(find.byTooltip('Add new list...'));
+      expect(node.getSemanticsData().tooltip, 'Add new list...');
+      handle.dispose();
+    });
   });
 }
 

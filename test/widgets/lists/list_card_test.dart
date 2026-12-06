@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
@@ -77,6 +78,107 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
+    });
+
+    testWidgets('exposes a labelled reorder handle of at least 48dp', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final handleFinder = find.bySemanticsLabel('Reorder list: Shopping');
+      expect(handleFinder, findsOneWidget);
+
+      final size = tester.getSize(handleFinder);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+      handle.dispose();
+    });
+
+    testWidgets('rename is its own labelled target, separate from open', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      var opened = false;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 3,
+              onTap: () => opened = true,
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final renameFinder = find.bySemanticsLabel('Rename List: Shopping');
+      expect(renameFinder, findsOneWidget);
+      expect(
+        tester.getSemantics(renameFinder).hasFlag(SemanticsFlag.isButton),
+        isTrue,
+      );
+      expect(find.bySemanticsLabel('Shopping. 3 items'), findsOneWidget);
+
+      await tester.tap(find.text('3 items'));
+      await tester.pumpAndSettle();
+
+      expect(opened, isTrue);
+      expect(find.text('Rename List'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('the more options menu keeps its semantic label', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('More options'), findsOneWidget);
+      final data = tester
+          .getSemantics(find.byTooltip('More options'))
+          .getSemanticsData();
+      expect(data.tooltip, 'More options');
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+      handle.dispose();
     });
 
     testWidgets('shows no drag indicator when pinned', (tester) async {

@@ -46,6 +46,16 @@ class ListCard extends StatelessWidget {
     );
   }
 
+  void _startRename(BuildContext context) {
+    unawaited(
+      _showRenameDialog(context).then((newName) {
+        if (newName != null && newName != title) {
+          onRename(newName);
+        }
+      }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -95,53 +105,55 @@ class ListCard extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         color: theme.colorScheme.surface,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                if (!pinned)
-                  Semantics(
-                    button: true,
-                    label: context.l10n.reorderList,
-                    child: ReorderableDragStartListener(
-                      index: index,
-                      child: Icon(
-                        Icons.drag_indicator,
-                        color: theme.colorScheme.onSurface.withAlpha(128),
+        child: Semantics(
+          container: true,
+          label: '$title. ${context.l10n.itemsCount(itemCount)}',
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  if (!pinned)
+                    Semantics(
+                      container: true,
+                      label: '${context.l10n.reorderList}: $title',
+                      child: ReorderableDragStartListener(
+                        index: index,
+                        child: SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: Center(
+                            child: Icon(
+                              Icons.drag_indicator,
+                              color: theme.colorScheme.onSurface.withAlpha(128),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                if (pinned)
-                  Semantics(
-                    label: context.l10n.pinnedList,
-                    child: Icon(
-                      Icons.push_pin,
-                      color: theme.colorScheme.primary,
+                  if (pinned)
+                    Semantics(
+                      label: context.l10n.pinnedList,
+                      child: Icon(
+                        Icons.push_pin,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
-                  ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    label: context.l10n.renameList,
+                  const SizedBox(width: 12),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Semantics(
+                          button: true,
                           header: true,
+                          label: '${context.l10n.renameList}: $title',
+                          excludeSemantics: true,
+                          onTap: () => _startRename(context),
                           child: GestureDetector(
-                            onTap: () {
-                              unawaited(
-                                _showRenameDialog(context).then((newName) {
-                                  if (newName != null && newName != title) {
-                                    onRename(newName);
-                                  }
-                                }),
-                              );
-                            },
+                            onTap: () => _startRename(context),
                             child: Text(
                               title,
                               style: const TextStyle(
@@ -152,32 +164,30 @@ class ListCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            context.l10n.itemsCount(itemCount),
-                            style: TextStyle(
-                              color: theme.colorScheme.onPrimary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                        ExcludeSemantics(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              context.l10n.itemsCount(itemCount),
+                              style: TextStyle(
+                                color: theme.colorScheme.onPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-                Semantics(
-                  button: true,
-                  label: context.l10n.moreOptions,
-                  child: PopupMenuButton<String>(
+                  PopupMenuButton<String>(
                     icon: Icon(
                       Icons.more_vert,
                       color: theme.colorScheme.onSurface.withAlpha(128),
@@ -211,8 +221,8 @@ class ListCard extends StatelessWidget {
                       }
                     },
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

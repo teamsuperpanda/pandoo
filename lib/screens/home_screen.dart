@@ -126,19 +126,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         actions: [
-          Semantics(
-            button: true,
-            label: context.l10n.settings,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: IconButton(
-                icon: Icon(
-                  Icons.settings,
-                  color: theme.appBarTheme.foregroundColor,
-                ),
-                tooltip: context.l10n.settings,
-                onPressed: () => _openSettings(context),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              icon: Icon(
+                Icons.settings,
+                color: theme.appBarTheme.foregroundColor,
               ),
+              tooltip: context.l10n.settings,
+              onPressed: () => _openSettings(context),
             ),
           ),
         ],
@@ -149,6 +145,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         builder: (context, child) =>
             Transform.rotate(angle: _fabAnimation.value, child: child),
         child: FloatingActionButton(
+          tooltip: context.l10n.addNewList,
           onPressed: () async {
             final l10n = context.l10n;
             final name = await showDialog<String>(

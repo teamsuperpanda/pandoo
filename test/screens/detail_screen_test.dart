@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
@@ -431,6 +432,113 @@ void main() {
         find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('exposes completion as a checked control, not a button', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread', isCompleted: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final incomplete = tester.getSemantics(
+        find.bySemanticsLabel('Incomplete: Milk'),
+      );
+      expect(incomplete.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
+      expect(incomplete.hasFlag(SemanticsFlag.isChecked), isFalse);
+      expect(incomplete.hasFlag(SemanticsFlag.isButton), isFalse);
+
+      final completed = tester.getSemantics(
+        find.bySemanticsLabel('Completed: Bread'),
+      );
+      expect(completed.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
+      expect(completed.hasFlag(SemanticsFlag.isChecked), isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('tapping a row toggles completion', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(ListTile));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+    });
+
+    testWidgets('tapping the checkbox still toggles completion', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+    });
+
+    testWidgets('long press deletes an item as an alternative to swipe', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Item deleted'), findsOneWidget);
+      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
+        'Bread',
+      ]);
     });
   });
 }
