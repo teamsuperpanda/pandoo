@@ -49,7 +49,8 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # 34 Dart files: 30 test suites, 4 support files
+├── test/                   # 35 Dart files: 31 test suites, 4 support files
+│   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── helpers/            # Hive init and MaterialApp l10n wrapper
 │   ├── core/               # List ordering, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
@@ -235,6 +236,29 @@ platform integrations are `path_provider` (storage location, through
 - **Injection for tests:** `StorageService.setTestInstance()` and
   `SettingsService.setTestInstance()` swap in test boxes.
 - **Mock box:** `test/widgets/helpers/mock_box.dart`.
+
+### 9.1. Performance budgets
+
+`test/benchmark/large_library_benchmark_test.dart` seeds 10,000 items across
+50 lists in a real Hive box in a temporary directory, then measures:
+
+| Measurement | Budget |
+| --- | --- |
+| Cold read: open the `lists` box and read every list and item | 2000 ms |
+| Single add (median of 20 samples after a warmup) | 100 ms |
+| Single toggle (median of 20 samples after a warmup) | 100 ms |
+| Home list first build, 50 cards (widget harness, build and layout only) | 2000 ms |
+| Detail rebuild after a toggle, 200 items (write plus rebuild) | 2000 ms |
+
+`flutter test test/benchmark` enforces them; the normal CI test job runs
+`flutter test --coverage`, which includes this directory, so a regression over
+budget fails CI. Each run prints its measured values as `[benchmark]` lines.
+These are ceilings with headroom for a shared runner, not targets. Change the
+constants in the test and this table together.
+
+Not measured: search. #85 is still open, so the only filtering today is the
+inline `where` in `screens/detail.dart`, not a benchmarkable API. Add a search
+row here when that feature lands.
 
 ## 10. Future Considerations
 
