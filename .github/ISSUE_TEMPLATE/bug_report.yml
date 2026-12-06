@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. For a security problem use the private reporting
-        link in SECURITY.md instead of a public issue.
+        Thanks for the report. For a security problem use the repository's
+        private vulnerability reporting instead of a public issue.
   - type: input
     id: version
     attributes:
@@ -75,5 +75,5 @@ body:
       options:
         - label: I searched existing issues and this is not a duplicate
           required: true
-        - label: This is not a security issue (those go through SECURITY.md)
+        - label: This is not a security issue (those go through private reporting)
           required: true

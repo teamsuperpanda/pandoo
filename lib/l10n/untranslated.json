@@ -34,7 +34,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "am": [
@@ -72,7 +76,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ar": [
@@ -110,7 +118,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "az": [
@@ -148,7 +160,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "be": [
@@ -186,7 +202,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "bg": [
@@ -224,7 +244,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "bn": [
@@ -262,7 +286,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ca": [
@@ -300,7 +328,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "cs": [
@@ -338,7 +370,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "da": [
@@ -376,7 +412,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "de": [
@@ -414,7 +454,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "el": [
@@ -452,7 +496,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "es": [
@@ -490,7 +538,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "es_419": [
@@ -528,7 +580,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "et": [
@@ -566,7 +622,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "eu": [
@@ -604,7 +664,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fa": [
@@ -642,7 +706,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fi": [
@@ -680,7 +748,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fil": [
@@ -718,7 +790,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fr": [
@@ -756,7 +832,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fr_CA": [
@@ -794,7 +874,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "fr_FR": [
@@ -832,7 +916,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "gl": [
@@ -870,7 +958,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "gu": [
@@ -908,7 +1000,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "he": [
@@ -946,7 +1042,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "hi": [
@@ -984,7 +1084,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "hr": [
@@ -1022,7 +1126,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "hu": [
@@ -1060,7 +1168,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "hy": [
@@ -1098,7 +1210,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "id": [
@@ -1136,7 +1252,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "it": [
@@ -1174,7 +1294,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ja": [
@@ -1212,7 +1336,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ka": [
@@ -1250,7 +1378,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "kk": [
@@ -1288,7 +1420,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "kn": [
@@ -1326,7 +1462,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ko": [
@@ -1364,7 +1504,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "lt": [
@@ -1402,7 +1546,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "lv": [
@@ -1440,7 +1588,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "mk": [
@@ -1478,7 +1630,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ml": [
@@ -1516,7 +1672,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "mn": [
@@ -1554,7 +1714,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "mr": [
@@ -1592,7 +1756,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ms": [
@@ -1630,7 +1798,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "my": [
@@ -1668,7 +1840,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "nb": [
@@ -1706,7 +1882,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "nl": [
@@ -1744,7 +1924,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "pl": [
@@ -1782,7 +1966,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "pt": [
@@ -1820,7 +2008,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "pt_BR": [
@@ -1858,7 +2050,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "pt_PT": [
@@ -1896,7 +2092,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ro": [
@@ -1934,7 +2134,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ru": [
@@ -1972,7 +2176,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "sk": [
@@ -2010,7 +2218,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "sl": [
@@ -2048,7 +2260,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "sq": [
@@ -2086,7 +2302,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "sr": [
@@ -2124,7 +2344,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "sv": [
@@ -2162,7 +2386,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ta": [
@@ -2200,7 +2428,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "te": [
@@ -2238,7 +2470,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "th": [
@@ -2276,7 +2512,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "tr": [
@@ -2314,7 +2554,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "uk": [
@@ -2352,7 +2596,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "ur": [
@@ -2390,7 +2638,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "vi": [
@@ -2428,7 +2680,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "zh": [
@@ -2466,7 +2722,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "zh_CN": [
@@ -2504,7 +2764,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "zh_HK": [
@@ -2542,7 +2806,11 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ],
 
   "zh_TW": [
@@ -2580,6 +2848,10 @@
     "unreadableRecords",
     "exportRawData",
     "rawDataCopied",
-    "rawDataExportFailed"
+    "rawDataExportFailed",
+    "deepLinkNotFoundTitle",
+    "deepLinkListNotFound",
+    "deepLinkItemNotFound",
+    "deepLinkInvalid"
   ]
 }

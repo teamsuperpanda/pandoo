@@ -5,8 +5,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License"></a>
-  <img src="https://img.shields.io/badge/Dart-3.9+-blue?logo=dart" alt="Dart">
-  <img src="https://img.shields.io/badge/Flutter-3.9+-blue?logo=flutter" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-3.12+-blue?logo=dart" alt="Dart">
+  <img src="https://img.shields.io/badge/Flutter-3.44+-blue?logo=flutter" alt="Flutter">
   <img src="https://img.shields.io/github/last-commit/teamsuperpanda/pandoo" alt="Last commit">
 </p>
 
@@ -51,6 +51,43 @@ type leaves the device.
 
 ---
 
+## Deep links
+
+Pandoo registers the `pandoo://` URL scheme on Android and iOS. Every link goes
+through one handler, so notifications, home-screen widgets, Siri Shortcuts,
+Tasker and any other app that can open a URL land in the same place. Links work
+when Pandoo is closed (cold start) and when it is already running.
+
+| Link | Opens |
+|---|---|
+| `pandoo://list/<name>` | The list called `<name>` |
+| `pandoo://list/<name>/item/<itemId>` | The list that contains that item |
+| `pandoo://list/<name>/add?text=<item>` | Adds `<item>` to the list, then opens it |
+| `pandoo://today` | The list called `Today` |
+
+Lists are keyed by name, so a link's id is the list name. Percent-encode
+anything that is not URL-safe: a space is `%20`.
+
+```text
+pandoo://list/Shopping
+pandoo://list/Work/add?text=Send%20the%20report
+pandoo://list/Shopping/item/item_1730000000000_1_ab12cd
+pandoo://today
+```
+
+If the list or item is gone, Pandoo opens normally and shows a short message
+instead of failing.
+
+**iOS Shortcuts:** add an "Open URLs" action with a `pandoo://` link.
+**Tasker:** use "Browse URL" (or an intent with action `VIEW` and data set to
+the link). On Android, test from a shell with:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "pandoo://list/Shopping"
+```
+
+---
+
 ## Tech
 
 | Layer | Choice |
@@ -62,13 +99,13 @@ type leaves the device.
 | Tests | `flutter_test`, golden screenshots |
 
 No backend. No sync. No app data leaves your device, and Pandoo data is
-excluded from Android auto-backup and iCloud backups (see [SECURITY.md](SECURITY.md)).
+excluded from Android auto-backup and iCloud backups.
 
 ---
 
 ## Run it
 
-Requirements: Flutter 3.9 or newer with Dart 3.9.
+Requirements: Flutter 3.44 or newer with Dart 3.12.
 
 ```bash
 git clone https://github.com/teamsuperpanda/pandoo.git
@@ -96,17 +133,11 @@ new images.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](ROADMAP.md), then look
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then look
 for [good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
-Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ---
 
 ## License
 
 The code is [MIT licensed](LICENSE), copyright 2021-2026 Team Super Panda.
-Bundled artwork is copyright 2026 Team Super Panda and licensed under
-CC BY 4.0 (see [ASSETS-LICENSE.md](ASSETS-LICENSE.md)). Third-party components
-and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md). The Pandoo
-name and panda mark are covered by the
-[trademark and brand policy](TRADEMARKS.md).
