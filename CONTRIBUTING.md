@@ -13,11 +13,12 @@ network access, accounts or telemetry; keep it that way.
 `*.g.dart` Hive adapters and the `lib/l10n/app_localizations*.dart` output are
 committed. A normal build needs no code generation. If you change a Hive model
 field, update the matching `*.g.dart` adapter by hand to keep it in sync
-(`build_runner` is not currently a dependency; see #58).
+(`build_runner` is not a dependency).
 
 ## Branches and pull requests
 
-- `main` is the active development branch; v3.0 is being built there.
+- `main` is the development branch and holds the unreleased 3.0.0; releases
+  are tagged from it.
 - Branch from `main`, keep the change focused, and open the PR against it.
 - Do not push directly to `main`; merges go through CI.
 

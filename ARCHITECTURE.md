@@ -21,7 +21,10 @@ pandoo/
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
 │   │   └── settings.dart            # Settings dialog (theme, language, FAB animation)
-│   ├── l10n/               # 75 ARB files and the committed generated code
+│   ├── l10n/               # 75 ARB files, the committed generated
+│   │                       # app_localizations*.dart, plus l10n.dart,
+│   │                       # language_options.dart, locale_resolution.dart
+│   │                       # and the generated untranslated.json
 │   ├── models/
 │   │   ├── list_model.dart          # ListModel + TodoItem Hive objects
 │   │   ├── list_model.g.dart        # Committed Hive adapter (typeIds 0 and 1)
@@ -46,15 +49,17 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # Unit, widget and golden tests (27 Dart files)
+├── test/                   # 34 Dart files: 30 test suites, 4 support files
 │   ├── helpers/            # Hive init and MaterialApp l10n wrapper
-│   ├── core/               # List ordering and startup tests
+│   ├── core/               # List ordering, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
 │   ├── screens/            # Screen-level widget tests
-│   ├── services/           # Service CRUD and migration tests
-│   ├── widgets/            # Widget tests and the mock box
+│   ├── services/           # Service CRUD, migration and schema version tests
+│   ├── widgets/            # Widget tests, popup menu theme test and mock box
+│   ├── golden/             # Committed screenshots, 5 devices x raw/store
+│   ├── main_test.dart      # App bootstrap test
 │   ├── pandoo_golden_test.dart  # Store screenshots, 5 devices x light/dark
 │   └── store_frame.dart         # Store screenshot frame
 ├── assets/
@@ -62,7 +67,7 @@ pandoo/
 │   └── images/             # Icons, launch screen art, GitHub banner
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
-├── .github/                # CI workflow, issue and PR templates, dependabot
+├── .github/                # CI and release workflows, templates, dependabot
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── l10n.yaml
@@ -94,7 +99,8 @@ is no HTTP client dependency, no analytics SDK and no account system.
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; light and dark themes; 75 locales; an optional FAB animation.
 
-**Technologies:** Flutter, Dart 3.9+, Hive, Material 3, the bundled Inter font.
+**Technologies:** Flutter 3.44+, Dart 3.12+, Hive, Material 3, the bundled Inter
+font.
 
 ### 3.2. Data Layer
 
@@ -150,8 +156,8 @@ No state management package. Widgets subscribe to Hive through
 - `dialog/` - modal dialogs; may read and write settings.
 - `services/` - singleton Hive access, exposing `ValueListenable`.
 - `models/` - Hive models and adapters, no app-layer dependencies.
-- `core/` - cross-cutting theme and spacing tokens, list ordering and startup
-  recovery helpers.
+- `core/` - cross-cutting theme and spacing tokens, list ordering, deep link
+  parsing and startup recovery helpers.
 
 ## 5. Data Stores
 
@@ -187,17 +193,22 @@ Rules for changing a model:
 
 None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
 dependencies. Fonts are bundled as assets, never fetched at runtime. The only
-platform integrations are `path_provider` (storage location),
-`flutter_native_splash` (launch screen configuration) and `app_links`
-(`pandoo://` links, no network access).
+platform integrations are `path_provider` (storage location, through
+`hive_flutter`), `flutter_native_splash` (launch screen configuration),
+`app_links` (`pandoo://` links, no network access) and `package_info_plus`
+(version shown on the About screen). All of them run locally.
 
 ## 7. Deployment & Infrastructure
 
-- **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, a
-  format check, `flutter analyze` and `flutter test --coverage`.
+- **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, the
+  `check_l10n` gate, a format check, `flutter analyze` and
+  `flutter test --coverage`; a separate `reuse` job runs `reuse lint`.
+- **Release:** `.github/workflows/release.yml` builds a signed Android AAB and
+  APK on `v*` tags. iOS release builds are not automated there.
 - **Platforms:** Android and iOS.
 - **Code generation:** Hive adapters are committed and edited in place.
-- **Distribution:** Google Play and the Apple App Store.
+- **Distribution:** Google Play, from the signed AAB the release workflow
+  builds. The iOS build is produced locally.
 - **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
@@ -212,11 +223,15 @@ platform integrations are `path_provider` (storage location),
 
 ## 9. Development & Testing
 
-- **Tests:** 27 Dart test files covering core, models, adapters, services,
-  schema migrations, localization, dialogs, widgets and screens, plus golden
-  screenshots for five devices in light and dark.
+- **Tests:** 34 Dart files under `test/`: 30 `*_test.dart` suites covering
+  core, models, adapters, services, schema migrations, localization, dialogs,
+  widgets, screens and bootstrap, plus 4 support files (the Hive and l10n
+  helpers, the mock box and the store frame). Golden screenshots cover five
+  devices in light and dark.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
+  `tool/check_l10n.dart` fails on a new untranslated key that is not in
+  `tool/l10n_baseline.json`.
 - **Injection for tests:** `StorageService.setTestInstance()` and
   `SettingsService.setTestInstance()` swap in test boxes.
 - **Mock box:** `test/widgets/helpers/mock_box.dart`.
@@ -231,7 +246,7 @@ than implemented here. Schema migrations are already in place (see 5.2).
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-05
+- **Last updated:** 2026-12-06
 
 ## 12. Glossary
 
