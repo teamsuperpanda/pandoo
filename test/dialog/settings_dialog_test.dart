@@ -55,6 +55,7 @@ void main() {
       expect(find.text('Animation'), findsAtLeast(1));
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
+      expect(find.text('Export backup'), findsOneWidget);
     });
 
     testWidgets('close button pops dialog', (tester) async {

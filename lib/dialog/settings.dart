@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/l10n/language_options.dart';
+import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/about_screen.dart';
+import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
+import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class SettingsDialog extends StatefulWidget {
@@ -18,6 +21,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late ThemeMode _themeMode;
   late String _languageCode;
   late bool _fabAnimation;
+  bool _exporting = false;
 
   @override
   void initState() {
@@ -85,6 +89,39 @@ class _SettingsDialogState extends State<SettingsDialog> {
         revert: () => setState(() => _fabAnimation = previous),
       ),
     );
+  }
+
+  Future<void> _exportBackup() async {
+    if (_exporting) return;
+    final l10n = context.l10n;
+    setState(() => _exporting = true);
+    try {
+      final settings = SettingsService();
+      final file = await exportBackup(
+        lists: StorageService().getAllLists(),
+        settings: Settings(
+          locale: settings.getLocale(),
+          theme: settings.getThemeMode(),
+          fabAnimation: settings.getFabAnimation(),
+        ),
+      );
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        title: l10n.backupSavedTitle,
+        message: l10n.backupSavedMessage(file.path),
+      );
+    } on Object catch (error) {
+      debugPrint('SettingsDialog failed to export backup: $error');
+      if (!mounted) return;
+      showErrorSnackBar(
+        context,
+        title: l10n.settingsErrorTitle,
+        message: l10n.backupFailedMessage,
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
   }
 
   @override
@@ -174,6 +211,17 @@ class _SettingsDialogState extends State<SettingsDialog> {
               ),
             ),
             const SizedBox(height: 24),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: _exporting
+                  ? const SizedBox.square(
+                      dimension: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.save_alt),
+              title: Text(context.l10n.exportBackup),
+              onTap: _exporting ? null : _exportBackup,
+            ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.info_outline),

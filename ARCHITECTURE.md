@@ -20,7 +20,7 @@ pandoo/
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
-│   │   └── settings.dart            # Settings dialog (theme, language, FAB animation)
+│   │   └── settings.dart            # Settings dialog (theme, language, FAB animation, backup export)
 │   ├── l10n/               # 75 ARB files, the committed generated
 │   │                       # app_localizations*.dart, plus l10n.dart,
 │   │                       # language_options.dart, locale_resolution.dart
@@ -41,6 +41,7 @@ pandoo/
 │   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
+│   │   ├── backup_service.dart      # Versioned JSON backup export and parser
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
@@ -49,7 +50,7 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # 35 Dart files: 31 test suites, 4 support files
+├── test/                   # 36 Dart files: 32 test suites, 4 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── helpers/            # Hive init and MaterialApp l10n wrapper
 │   ├── core/               # List ordering, deep link, startup and theme tests
@@ -57,7 +58,7 @@ pandoo/
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
 │   ├── screens/            # Screen-level widget tests
-│   ├── services/           # Service CRUD, migration and schema version tests
+│   ├── services/           # Service CRUD, migration, backup and schema version tests
 │   ├── widgets/            # Widget tests, popup menu theme test and mock box
 │   ├── golden/             # Committed screenshots, 5 devices x raw/store
 │   ├── main_test.dart      # App bootstrap test
@@ -123,6 +124,14 @@ adapters are committed, so `build_runner` is not part of the build.
 - `ListModel` - `name`, `items` (`List<TodoItem>`), `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`
 - `Settings` - `locale`, `theme`, `fabAnimation`
+
+**Backups:** `services/backup_service.dart` builds a versioned JSON document
+(`schemaVersion`, `exportedAt`, `settings`, and every list with `name`, `order`,
+`pinned` and its items' `id`, `text`, `isCompleted`), encodes it with `compute`
+off the UI thread and writes `pandoo-backup-YYYY-MM-DD.json` to the documents
+directory. The settings dialog exposes it as "Export backup" and shows the file
+path in a snackbar. `parseBackup` reads the document back; it powers the
+round-trip test and is the base for import.
 
 ### 3.3. Theme Engine
 
@@ -194,10 +203,10 @@ Rules for changing a model:
 
 None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
 dependencies. Fonts are bundled as assets, never fetched at runtime. The only
-platform integrations are `path_provider` (storage location, through
-`hive_flutter`), `flutter_native_splash` (launch screen configuration),
-`app_links` (`pandoo://` links, no network access) and `package_info_plus`
-(version shown on the About screen). All of them run locally.
+platform integrations are `path_provider` (storage and backup file location),
+`flutter_native_splash` (launch screen configuration), `app_links`
+(`pandoo://` links, no network access) and `package_info_plus` (version shown
+on the About screen). All of them run locally.
 
 ## 7. Deployment & Infrastructure
 
@@ -224,8 +233,8 @@ platform integrations are `path_provider` (storage location, through
 
 ## 9. Development & Testing
 
-- **Tests:** 35 Dart files under `test/`: 31 `*_test.dart` suites covering
-  core, models, adapters, services, schema migrations, localization, dialogs,
+- **Tests:** 36 Dart files under `test/`: 32 `*_test.dart` suites covering
+  core, models, adapters, services, schema migrations, backups, localization, dialogs,
   widgets, screens, bootstrap and the large-library benchmark, plus 4 support
   files (the Hive and l10n helpers, the mock box and the store frame). Golden
   screenshots cover five devices in light and dark.
@@ -268,8 +277,11 @@ row here when that feature lands.
 
 ## 10. Future Considerations
 
-Named routes, stable list IDs and backup/export are tracked as v3 work rather
-than implemented here. Schema migrations are already in place (see 5.2).
+Named routes and stable list IDs are tracked as v3 work rather than implemented
+here. Schema migrations are already in place (see 5.2).
+
+Backup export ships from the settings dialog (see 3.2). Import and the in-app
+restore flow are future work.
 
 ## 11. Project Identification
 
