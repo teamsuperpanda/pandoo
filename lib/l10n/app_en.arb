@@ -92,5 +92,15 @@
     "resetLocalData": "Reset local data",
     "resetConfirmTitle": "Reset local data?",
     "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.",
-    "nameTooLong": "Name must be 80 characters or fewer"
+    "nameTooLong": "Name must be 80 characters or fewer",
+    "unreadableRecords": "{count, plural, =1{1 item could not be read} other{{count} items could not be read}}",
+    "@unreadableRecords": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "exportRawData": "Export raw data",
+    "rawDataCopied": "Raw data copied"
 }

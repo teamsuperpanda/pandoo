@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -143,7 +145,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ],
       ),
-      body: const SafeArea(child: ShowLists()),
+      body: const SafeArea(
+        child: Column(
+          children: [
+            _UnreadableRecordsBanner(),
+            Expanded(child: ShowLists()),
+          ],
+        ),
+      ),
       floatingActionButton: AnimatedBuilder(
         animation: _fabAnimation,
         builder: (context, child) =>
@@ -183,6 +192,53 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             }
           },
           child: const Icon(Icons.add),
+        ),
+      ),
+    );
+  }
+}
+
+/// Tells the user some records could not be read and lets them save the raw
+/// bytes before anything repairs the data.
+class _UnreadableRecordsBanner extends StatelessWidget {
+  const _UnreadableRecordsBanner();
+
+  Future<void> _export(BuildContext context) async {
+    final raw = StorageService().unreadableRawData;
+    if (raw == null) return;
+    // shortcut: the raw box bytes go to the clipboard; switch to a file export
+    // once the app carries a documents-directory dependency.
+    await Clipboard.setData(ClipboardData(text: base64Encode(raw)));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.l10n.rawDataCopied)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final count = StorageService().unreadableCount;
+    if (count == 0) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                context.l10n.unreadableRecords(count),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onErrorContainer,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: () => _export(context),
+              child: Text(context.l10n.exportRawData),
+            ),
+          ],
         ),
       ),
     );

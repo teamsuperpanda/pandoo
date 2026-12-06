@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -32,11 +33,21 @@ class StorageService {
   late Box<ListModel> _listsBox;
   late Box<dynamic> _metaBox;
   final _lock = _AsyncLock();
+  int _unreadableCount = 0;
+  Uint8List? _unreadableRawData;
+
+  /// Number of stored records this session could not decode.
+  int get unreadableCount => _unreadableCount;
+
+  /// Raw box file captured before any repair, or null when nothing was unreadable.
+  Uint8List? get unreadableRawData => _unreadableRawData;
 
   Future<void> init({
     String? testPath,
     @visibleForTesting Future<void> Function()? failOpen,
   }) async {
+    _unreadableCount = 0;
+    _unreadableRawData = null;
     try {
       if (testPath != null) {
         Hive.init(testPath);
@@ -53,13 +64,77 @@ class StorageService {
       if (failOpen != null) {
         await failOpen();
       }
-      _listsBox = await Hive.openBox<ListModel>(listsBoxName);
       _metaBox = await Hive.openBox<dynamic>(metaBoxName);
+      _listsBox = await _openListsBox();
       await _runMigrations();
     } catch (e) {
       debugPrint('StorageService.init error: $e');
       rethrow;
     }
+  }
+
+  /// Opens the lists box, quarantining it when a record cannot be decoded.
+  ///
+  /// The scan runs on a scratch copy as a lazy box, so Hive's crash recovery
+  /// can only ever truncate the copy. Opening the real file first is not an
+  /// option: Hive leaves an unhandled async error behind when `openBox` fails.
+  Future<Box<ListModel>> _openListsBox() async {
+    final boxFile = File(_boxPath(listsBoxName));
+    if (!boxFile.existsSync()) {
+      return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
+    }
+
+    final scratch = 'lists_probe_${DateTime.now().microsecondsSinceEpoch}';
+    final scratchFile = File(_boxPath(scratch));
+    await scratchFile.writeAsBytes(await boxFile.readAsBytes());
+    final fullLength = await scratchFile.length();
+
+    final salvaged = <String, ListModel>{};
+    var failures = 0;
+    final lazy = await Hive.openLazyBox<ListModel>(scratch);
+    try {
+      for (final key in lazy.keys) {
+        try {
+          final value = await lazy.get(key);
+          if (value != null) salvaged[key.toString()] = value;
+        } on Object catch (e) {
+          debugPrint('StorageService: skipped unreadable record $key: $e');
+          failures++;
+        }
+      }
+      // A checksum break truncates the scratch copy mid-file. The records after
+      // it cannot be counted here, so this flags at least one lost record.
+      if (await scratchFile.length() < fullLength) failures++;
+    } finally {
+      await lazy.close();
+    }
+    await Hive.deleteBoxFromDisk(scratch);
+
+    if (failures == 0) {
+      return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
+    }
+
+    // Keep the raw file before repairing so nothing derived from a failed
+    // decode can overwrite it.
+    _unreadableCount = failures;
+    _unreadableRawData = await boxFile.readAsBytes();
+    await boxFile.rename(
+      '${boxFile.path}.quarantine-${DateTime.now().millisecondsSinceEpoch}',
+    );
+    final box = await Hive.openBox<ListModel>(
+      listsBoxName,
+      crashRecovery: false,
+    );
+    if (salvaged.isNotEmpty) await box.putAll(salvaged);
+    return box;
+  }
+
+  String _boxPath(String name) {
+    final metaPath = _metaBox.path;
+    final directory = metaPath == null
+        ? Directory.current.path
+        : File(metaPath).parent.path;
+    return '$directory/$name.hive';
   }
 
   Future<void> _runMigrations() async {
@@ -99,7 +174,12 @@ class StorageService {
 
   List<ListModel> getAllLists() {
     if (!_listsBox.isOpen) return [];
-    return orderedLists(_listsBox.values);
+    final lists = <ListModel>[];
+    for (final key in _listsBox.keys) {
+      final list = _listAt(key);
+      if (list != null) lists.add(list);
+    }
+    return orderedLists(lists);
   }
 
   Future<void> addItemToList(String listName, String item) {
@@ -226,7 +306,18 @@ class StorageService {
   }
 
   ListModel? getList(String name) {
-    return _listsBox.get(name);
+    return _listAt(name);
+  }
+
+  /// A decode failure returns null, so a corrupt record is skipped and never
+  /// written back.
+  ListModel? _listAt(dynamic key) {
+    try {
+      return _listsBox.get(key);
+    } on Object catch (e) {
+      debugPrint('StorageService: skipped unreadable record $key: $e');
+      return null;
+    }
   }
 
   Future<void> toggleItemCompletion(String listName, String itemId) {

@@ -589,6 +589,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name must be 80 characters or fewer'**
   String get nameTooLong;
+
+  /// No description provided for @unreadableRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item could not be read} other{{count} items could not be read}}'**
+  String unreadableRecords(int count);
+
+  /// No description provided for @exportRawData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export raw data'**
+  String get exportRawData;
+
+  /// No description provided for @rawDataCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw data copied'**
+  String get rawDataCopied;
 }
 
 class _AppLocalizationsDelegate
