@@ -607,6 +607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raw data copied'**
   String get rawDataCopied;
+
+  /// No description provided for @rawDataExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy the raw data. Try again.'**
+  String get rawDataExportFailed;
 }
 
 class _AppLocalizationsDelegate

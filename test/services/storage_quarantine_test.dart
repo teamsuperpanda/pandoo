@@ -1,52 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
 
-/// A record whose adapter decodes fine but yields the wrong type for the box.
-class _ForeignRecord {
-  const _ForeignRecord(this.payload);
-
-  final String payload;
-}
-
-class _ForeignRecordAdapter extends TypeAdapter<_ForeignRecord> {
-  @override
-  final int typeId = 60;
-
-  @override
-  _ForeignRecord read(BinaryReader reader) =>
-      _ForeignRecord(reader.read() as String);
-
-  @override
-  void write(BinaryWriter writer, _ForeignRecord obj) {
-    writer.write(obj.payload);
-  }
-}
-
-/// A record that throws while decoding, breaking `Hive.openBox`.
-class _CorruptRecord {
-  const _CorruptRecord(this.payload);
-
-  final String payload;
-}
-
-class _CorruptRecordAdapter extends TypeAdapter<_CorruptRecord> {
-  @override
-  final int typeId = 61;
-
-  @override
-  _CorruptRecord read(BinaryReader reader) =>
-      throw HiveError('deliberately corrupt record');
-
-  @override
-  void write(BinaryWriter writer, _CorruptRecord obj) {
-    writer.write(obj.payload);
-  }
-}
+import '../helpers/hive_fixtures.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,10 +24,10 @@ void main() {
       Hive.registerAdapter(TodoItemAdapter());
     }
     if (!Hive.isAdapterRegistered(60)) {
-      Hive.registerAdapter(_ForeignRecordAdapter());
+      Hive.registerAdapter(ForeignRecordAdapter());
     }
     if (!Hive.isAdapterRegistered(61)) {
-      Hive.registerAdapter(_CorruptRecordAdapter());
+      Hive.registerAdapter(CorruptRecordAdapter());
     }
   });
 
@@ -83,11 +44,25 @@ void main() {
       .where((file) => file.path.contains('lists.hive.quarantine-'))
       .toList();
 
+  List<File> probeCopies() => hiveDir
+      .listSync()
+      .whereType<File>()
+      .where((file) => file.path.contains('lists_probe_'))
+      .toList();
+
+  /// Offset of the second frame, derived from the first frame's little-endian
+  /// length header.
+  int secondFrameOffset(List<int> bytes) =>
+      4 +
+      ByteData.sublistView(
+        Uint8List.fromList(bytes),
+      ).getUint32(0, Endian.little);
+
   test('a corrupt record no longer blocks startup', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
     await box.putAll({
       'Good': ListModel(name: 'Good', order: 0),
-      'Broken': const _CorruptRecord('corrupt-record-payload'),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
     });
     await box.close();
 
@@ -107,7 +82,7 @@ void main() {
           order: 0,
           items: [TodoItem(text: 'Milk')],
         ),
-        'Broken': const _CorruptRecord('corrupt-record-payload'),
+        'Broken': const CorruptRecord('corrupt-record-payload'),
       });
       await box.close();
       final rawBefore = listsFile().readAsBytesSync();
@@ -116,7 +91,7 @@ void main() {
       await storage.init(testPath: hiveDir.path);
 
       // The app opened instead of failing startup.
-      expect(storage.unreadableCount, 1);
+      expect(storage.unreadableRecordCount, 1);
       final lists = storage.getAllLists();
       expect(lists.map((list) => list.name), ['Good']);
       expect(lists.single.items.single.text, 'Milk');
@@ -144,7 +119,7 @@ void main() {
       final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
       await box.putAll({
         'Good': ListModel(name: 'Good', order: 0),
-        'Foreign': const _ForeignRecord('readable-but-wrong-type'),
+        'Foreign': const ForeignRecord('readable-but-wrong-type'),
       });
       await box.close();
       final rawBefore = listsFile().readAsBytesSync();
@@ -152,7 +127,7 @@ void main() {
       final storage = StorageService();
       await storage.init(testPath: hiveDir.path);
 
-      expect(storage.unreadableCount, 1);
+      expect(storage.unreadableRecordCount, 1);
       expect(storage.getAllLists().map((list) => list.name), ['Good']);
       expect(storage.getList('Foreign'), isNull);
       expect(storage.unreadableRawData, equals(rawBefore));
@@ -168,4 +143,126 @@ void main() {
       expect(quarantineCopies().single.readAsBytesSync(), equals(rawBefore));
     },
   );
+
+  test(
+    'a probe that cannot open quarantines instead of failing startup',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('Good', ListModel(name: 'Good', order: 0));
+      await box.close();
+      final rawBefore = listsFile().readAsBytesSync();
+
+      final storage = StorageService();
+      await storage.init(
+        testPath: hiveDir.path,
+        failProbe: () async => throw const FileSystemException('probe failed'),
+      );
+
+      expect(storage.unreadableRecordCount, 1);
+      expect(quarantineCopies(), hasLength(1));
+      expect(quarantineCopies().single.readAsBytesSync(), equals(rawBefore));
+      expect(storage.getAllLists(), isEmpty);
+    },
+  );
+
+  test('a corrupted frame length does not block startup', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.put('A', ListModel(name: 'A', order: 0));
+    await box.put('B', ListModel(name: 'B', order: 0));
+    await box.close();
+
+    final bytes = listsFile().readAsBytesSync();
+    final offset = secondFrameOffset(bytes);
+    // A length larger than the file cannot be satisfied; whether Hive throws
+    // or recovers, startup must not depend on it.
+    final corrupted = List<int>.from(bytes);
+    corrupted.setRange(offset, offset + 4, [0xFF, 0xFF, 0xFF, 0x7F]);
+    listsFile().writeAsBytesSync(corrupted);
+
+    final storage = StorageService();
+    await expectLater(storage.init(testPath: hiveDir.path), completes);
+    expect(storage.getAllLists, returnsNormally);
+    expect(probeCopies(), isEmpty);
+  });
+
+  test('a truncated trailing frame is not quarantined', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.put('A', ListModel(name: 'A', order: 0));
+    await box.put('B', ListModel(name: 'B', order: 0));
+    await box.close();
+
+    final bytes = listsFile().readAsBytesSync();
+    // A process killed mid-write leaves the last frame short; nothing fully
+    // written is lost.
+    listsFile().writeAsBytesSync(bytes.sublist(0, bytes.length - 3));
+
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
+
+    expect(storage.unreadableRecordCount, 0);
+    expect(quarantineCopies(), isEmpty);
+    expect(storage.getList('A'), isNotNull);
+    expect(probeCopies(), isEmpty);
+  });
+
+  test('a failed rebuild restores the original bytes', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.putAll({
+      'Good': ListModel(name: 'Good', order: 0),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
+    });
+    await box.close();
+    final rawBefore = listsFile().readAsBytesSync();
+
+    final storage = StorageService();
+    await expectLater(
+      storage.init(
+        testPath: hiveDir.path,
+        failRebuild: () async =>
+            throw StateError('rebuilt box could not be committed'),
+      ),
+      throwsA(isA<StateError>()),
+    );
+
+    expect(listsFile().readAsBytesSync(), equals(rawBefore));
+    expect(quarantineCopies(), isEmpty);
+  });
+
+  test('the pending export survives a restart until exported', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.putAll({
+      'Good': ListModel(name: 'Good', order: 0),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
+    });
+    await box.close();
+
+    await StorageService().init(testPath: hiveDir.path);
+    await StorageService().close();
+
+    final restarted = StorageService();
+    await restarted.init(testPath: hiveDir.path);
+    expect(restarted.unreadableRecordCount, 1);
+    expect(restarted.unreadableRawData, isNotNull);
+
+    await restarted.markUnreadableExported();
+    expect(restarted.unreadableRecordCount, 0);
+    expect(restarted.unreadableRawData, isNull);
+  });
+
+  test('older quarantine copies are pruned to the newest', () async {
+    final orphan = File('${hiveDir.path}/lists.hive.quarantine-1');
+    orphan.writeAsBytesSync([1, 2, 3]);
+
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.putAll({
+      'Good': ListModel(name: 'Good', order: 0),
+      'Broken': const CorruptRecord('corrupt-record-payload'),
+    });
+    await box.close();
+
+    await StorageService().init(testPath: hiveDir.path);
+
+    expect(quarantineCopies(), hasLength(1));
+    expect(orphan.existsSync(), isFalse);
+  });
 }

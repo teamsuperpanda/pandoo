@@ -227,6 +227,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rawDataCopied => 'Raw data copied';
+
+  @override
+  String get rawDataExportFailed => 'Could not copy the raw data. Try again.';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).

@@ -228,4 +228,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get rawDataCopied => 'Raw data copied';
+
+  @override
+  String get rawDataExportFailed => 'Could not copy the raw data. Try again.';
 }
