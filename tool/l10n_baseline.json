@@ -31,10 +31,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "am": [
@@ -69,10 +75,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ar": [
@@ -107,10 +119,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "az": [
@@ -145,10 +163,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "be": [
@@ -183,10 +207,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "bg": [
@@ -221,10 +251,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "bn": [
@@ -259,10 +295,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ca": [
@@ -297,10 +339,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "cs": [
@@ -335,10 +383,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "da": [
@@ -373,10 +427,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "de": [
@@ -411,10 +471,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "el": [
@@ -449,10 +515,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "es": [
@@ -487,10 +559,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "es_419": [
@@ -525,10 +603,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "et": [
@@ -563,10 +647,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "eu": [
@@ -601,10 +691,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fa": [
@@ -639,10 +735,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fi": [
@@ -677,10 +779,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fil": [
@@ -715,10 +823,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr": [
@@ -753,10 +867,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr_CA": [
@@ -791,10 +911,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "fr_FR": [
@@ -829,10 +955,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "gl": [
@@ -867,10 +999,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "gu": [
@@ -905,10 +1043,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "he": [
@@ -943,10 +1087,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hi": [
@@ -981,10 +1131,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hr": [
@@ -1019,10 +1175,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hu": [
@@ -1057,10 +1219,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "hy": [
@@ -1095,10 +1263,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "id": [
@@ -1133,10 +1307,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "it": [
@@ -1171,10 +1351,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ja": [
@@ -1209,10 +1395,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ka": [
@@ -1247,10 +1439,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "kk": [
@@ -1285,10 +1483,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "kn": [
@@ -1323,10 +1527,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ko": [
@@ -1361,10 +1571,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "lt": [
@@ -1399,10 +1615,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "lv": [
@@ -1437,10 +1659,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mk": [
@@ -1475,10 +1703,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ml": [
@@ -1513,10 +1747,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mn": [
@@ -1551,10 +1791,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "mr": [
@@ -1589,10 +1835,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ms": [
@@ -1627,10 +1879,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "my": [
@@ -1665,10 +1923,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "nb": [
@@ -1703,10 +1967,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "nl": [
@@ -1741,10 +2011,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pl": [
@@ -1779,10 +2055,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt": [
@@ -1817,10 +2099,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt_BR": [
@@ -1855,10 +2143,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "pt_PT": [
@@ -1893,10 +2187,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ro": [
@@ -1931,10 +2231,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ru": [
@@ -1969,10 +2275,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sk": [
@@ -2007,10 +2319,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sl": [
@@ -2045,10 +2363,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sq": [
@@ -2083,10 +2407,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sr": [
@@ -2121,10 +2451,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "sv": [
@@ -2159,10 +2495,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ta": [
@@ -2197,10 +2539,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "te": [
@@ -2235,10 +2583,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "th": [
@@ -2273,10 +2627,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "tr": [
@@ -2311,10 +2671,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "uk": [
@@ -2349,10 +2715,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "ur": [
@@ -2387,10 +2759,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "vi": [
@@ -2425,10 +2803,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh": [
@@ -2463,10 +2847,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_CN": [
@@ -2501,10 +2891,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_HK": [
@@ -2539,10 +2935,16 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ],
 
   "zh_TW": [
@@ -2577,9 +2979,15 @@
     "resetConfirmTitle",
     "resetConfirmMessage",
     "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied",
+    "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "unreadableBox",
+    "rawDataSaved"
   ]
 }

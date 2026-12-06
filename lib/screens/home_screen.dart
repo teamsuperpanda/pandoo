@@ -139,7 +139,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ],
       ),
-      body: const SafeArea(child: ShowLists()),
+      body: const SafeArea(
+        child: Column(
+          children: [
+            _UnreadableRecordsBanner(),
+            Expanded(child: ShowLists()),
+          ],
+        ),
+      ),
       floatingActionButton: AnimatedBuilder(
         animation: _fabAnimation,
         builder: (context, child) =>
@@ -185,6 +192,79 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Tells the user some records could not be read and lets them save the raw
+/// bytes before anything repairs the data.
+class _UnreadableRecordsBanner extends StatefulWidget {
+  const _UnreadableRecordsBanner();
+
+  @override
+  State<_UnreadableRecordsBanner> createState() =>
+      _UnreadableRecordsBannerState();
+}
+
+class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
+  bool _exporting = false;
+
+  Future<void> _export() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final path = await StorageService().exportUnreadableRawData();
+      if (path == null) return;
+      await StorageService().markUnreadableExported();
+      if (!mounted) return;
+      _showMessage(context.l10n.rawDataSaved(path));
+    } on Object catch (_) {
+      if (!mounted) return;
+      _showMessage(context.l10n.rawDataExportFailed);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: StorageService().unreadableRecords,
+      builder: (context, state, _) {
+        if (state == 0) return const SizedBox.shrink();
+        final theme = Theme.of(context);
+        final message = state < 0
+            ? context.l10n.unreadableBox
+            : context.l10n.unreadableRecords(state);
+        return Material(
+          color: theme.colorScheme.errorContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    message,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _exporting ? null : _export,
+                  child: Text(context.l10n.exportRawData),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

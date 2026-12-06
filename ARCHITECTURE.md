@@ -115,6 +115,12 @@ Two Hive boxes accessed through singleton services:
 Both expose a `ValueListenable` so widgets rebuild when data changes:
 `StorageService().getBoxNotifier()` and `SettingsService().notifier`.
 
+`StorageService.init` scans the `lists` box on a scratch copy before opening it.
+Records that fail to decode are counted, the raw box file is moved to
+`lists.hive.quarantine-<timestamp>` and read from disk on demand for export, and
+only the salvaged records are written into a fresh box. The home screen shows
+"N items could not be read" with an export action when the count is non-zero.
+
 **Adapters:** `ListModel` (0), `TodoItem` (1), `Settings` (2),
 `ThemeModeAdapter` (100), `LocaleAdapter` (101). The generated `*.g.dart`
 adapters are committed, so `build_runner` is not part of the build.

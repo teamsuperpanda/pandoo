@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -29,14 +32,101 @@ class StorageService {
 
   static const String listsBoxName = 'lists';
   static const String metaBoxName = 'meta';
+  static const String _quarantinePathKey = 'quarantine_path';
+  static const String _quarantineCountKey = 'quarantine_count';
+  static const String _exportFileName = 'pandoo-unreadable.hive';
   late Box<ListModel> _listsBox;
   late Box<dynamic> _metaBox;
   final _lock = _AsyncLock();
+  int _unreadableRecordCount = 0;
+  bool _entireBoxUnreadable = false;
+  // Every unexported quarantine copy, oldest first. More than one builds up when
+  // a new corruption is quarantined before the previous one was exported.
+  final List<String> _quarantinePaths = [];
+
+  /// Banner state: 0 when clean, -1 when the whole box could not be read, and
+  /// otherwise the number of records that could not be decoded. Notifies when a
+  /// lazy decode fails after init, so the banner reflects it.
+  final ValueNotifier<int> unreadableRecords = ValueNotifier<int>(0);
+
+  /// Records that could not be decoded. Stays 0 when the whole box could not be
+  /// read; use [entireBoxUnreadable] for that case.
+  int get unreadableRecordCount => _unreadableRecordCount;
+
+  /// True when the probe could not open the box, so no record could be salvaged
+  /// and a record count would be meaningless.
+  bool get entireBoxUnreadable => _entireBoxUnreadable;
+
+  /// Raw bytes of every pending quarantine copy, or null when nothing was
+  /// quarantined. Copies are concatenated in the order they were quarantined.
+  Uint8List? get unreadableRawData {
+    final chunks = <int>[];
+    for (final path in _quarantinePaths) {
+      final file = File(path);
+      if (file.existsSync()) chunks.addAll(file.readAsBytesSync());
+    }
+    return chunks.isEmpty ? null : Uint8List.fromList(chunks);
+  }
+
+  /// Writes a copy of the quarantined bytes to a stable file and returns its
+  /// path, or null when nothing is quarantined.
+  ///
+  /// A copy avoids the platform clipboard size limit and survives the pruning
+  /// that follows export. Every pending copy is chained into the export, so
+  /// bytes from an earlier corruption are not lost behind the newest one. A
+  /// missing quarantine file throws so the caller can report the failure.
+  Future<String?> exportUnreadableRawData() async {
+    if (_quarantinePaths.isEmpty) return null;
+    final directory = _hiveDirectory();
+    if (directory == null) return null;
+    final bytes = <int>[];
+    for (final path in _quarantinePaths) {
+      bytes.addAll(await File(path).readAsBytes());
+    }
+    final export = File('${directory.path}/$_exportFileName');
+    await export.writeAsBytes(bytes, flush: true);
+    return export.path;
+  }
+
+  /// Clears the pending-export banner and deletes every quarantined copy now
+  /// that the raw bytes reached the user.
+  Future<void> markUnreadableExported() async {
+    final paths = List<String>.of(_quarantinePaths);
+    _unreadableRecordCount = 0;
+    _entireBoxUnreadable = false;
+    _quarantinePaths.clear();
+    _publishUnreadable();
+    for (final path in paths) {
+      _tryDelete(File(path));
+    }
+    try {
+      await _metaBox.delete(_quarantinePathKey);
+      await _metaBox.delete(_quarantineCountKey);
+    } on Object catch (_) {}
+  }
+
+  /// Deletes quarantine, probe and export copies. Used by reset so the plaintext
+  /// copy does not outlive the data it came from.
+  Future<void> deleteQuarantineCopies() async {
+    final directory = _hiveDirectory();
+    if (directory != null && directory.existsSync()) {
+      _ownedCopies(directory).forEach(_tryDelete);
+      _tryDelete(File('${directory.path}/$_exportFileName'));
+    }
+    await markUnreadableExported();
+  }
 
   Future<void> init({
     String? testPath,
     @visibleForTesting Future<void> Function()? failOpen,
+    @visibleForTesting Future<void> Function()? failProbe,
+    @visibleForTesting Future<void> Function()? failRebuild,
+    @visibleForTesting Future<void> Function()? failCopy,
   }) async {
+    _unreadableRecordCount = 0;
+    _entireBoxUnreadable = false;
+    _quarantinePaths.clear();
+    _publishUnreadable();
     try {
       if (testPath != null) {
         Hive.init(testPath);
@@ -53,13 +143,335 @@ class StorageService {
       if (failOpen != null) {
         await failOpen();
       }
-      _listsBox = await Hive.openBox<ListModel>(listsBoxName);
       _metaBox = await Hive.openBox<dynamic>(metaBoxName);
+      _loadQuarantineState();
+      // Before the probe reads the box, so a migration that must run before the
+      // first read is not defeated.
       await _runMigrations();
+      _listsBox = await _openListsBox(
+        failProbe: failProbe,
+        failRebuild: failRebuild,
+        failCopy: failCopy,
+      );
+      _pruneCopies();
     } catch (e) {
       debugPrint('StorageService.init error: $e');
       rethrow;
     }
+  }
+
+  /// Opens the lists box, quarantining it when a record cannot be decoded.
+  ///
+  /// The scan runs on a scratch copy as a lazy box, so Hive's crash recovery
+  /// can only ever truncate the copy. Opening the real file first is not an
+  /// option: Hive leaves an unhandled async error behind when `openBox` fails.
+  Future<Box<ListModel>> _openListsBox({
+    @visibleForTesting Future<void> Function()? failProbe,
+    @visibleForTesting Future<void> Function()? failRebuild,
+    @visibleForTesting Future<void> Function()? failCopy,
+  }) async {
+    final boxFile = File(_boxPath(listsBoxName));
+    if (!boxFile.existsSync()) {
+      return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
+    }
+
+    final scratch = 'lists_probe_${DateTime.now().microsecondsSinceEpoch}';
+    final scratchFile = File(_boxPath(scratch));
+    Uint8List originalBytes;
+    try {
+      if (failCopy != null) await failCopy();
+      originalBytes = await boxFile.readAsBytes();
+      await scratchFile.writeAsBytes(originalBytes);
+    } on Object catch (e) {
+      // A full or unwritable hive directory must not turn a readable box into
+      // a startup error: without a scratch copy, open the real box directly.
+      debugPrint('StorageService: probe copy failed: $e');
+      _tryDelete(scratchFile);
+      return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
+    }
+    final fullLength = originalBytes.length;
+
+    final salvaged = <String, ListModel>{};
+    var unreadable = 0;
+    var wholeBox = false;
+    var truncated = false;
+    var unsafeTrim = false;
+    var recoveryOffset = fullLength;
+    try {
+      LazyBox<ListModel>? lazy;
+      try {
+        if (failProbe != null) await failProbe();
+        lazy = await Hive.openLazyBox<ListModel>(scratch);
+      } on Object catch (e) {
+        // A corrupted frame length can throw (a huge allocation or a range
+        // error) while parsing the probe. That must not reach StartupErrorApp:
+        // quarantine the whole box instead of reporting a record count.
+        debugPrint('StorageService: probe open failed: $e');
+        wholeBox = true;
+      }
+      if (lazy != null) {
+        for (final key in lazy.keys) {
+          try {
+            final value = await lazy.get(key);
+            if (value != null) salvaged[key.toString()] = value;
+          } on Object catch (e) {
+            debugPrint('StorageService: skipped unreadable record $key: $e');
+            unreadable++;
+          }
+        }
+        // Crash recovery cuts an incomplete trailing frame, which is normal
+        // after an OS-killed write. A middle frame with a bad CRC or length
+        // also produces a recovery offset, but there the trim would delete
+        // every later record, so only a tail too short to hold a whole frame
+        // is treated as harmless.
+        final recoveredLength = await scratchFile.length();
+        recoveryOffset = recoveredLength;
+        truncated = recoveredLength < fullLength;
+        if (truncated) {
+          unsafeTrim = !_tailCannotHoldWholeFrame(
+            originalBytes,
+            recoveredLength,
+          );
+          debugPrint(
+            unsafeTrim
+                ? 'StorageService: recovery discarded a corrupt frame'
+                : 'StorageService: trimmed a truncated trailing record',
+          );
+        }
+        await lazy.close();
+      }
+    } on Object catch (e) {
+      // An I/O hiccup after a successful scan (length, close) falls through to
+      // the normal open instead of becoming a startup error.
+      debugPrint('StorageService: probe failed, opening the box directly: $e');
+    } finally {
+      try {
+        await Hive.deleteBoxFromDisk(scratch);
+      } on Object catch (_) {
+        // A probe that failed to open may still hold its lock; the init sweep
+        // removes the leftover copy.
+      }
+    }
+
+    if (!wholeBox && !unsafeTrim && unreadable == 0) {
+      return await Hive.openBox<ListModel>(
+        listsBoxName,
+        crashRecovery: truncated,
+      );
+    }
+    if (unsafeTrim && unreadable == 0) {
+      // The unreadable frame could not be counted by the probe, but every
+      // frame from the recovery offset onward is unreachable. Count them so the
+      // banner does not claim one when several lists were dropped.
+      unreadable = math.max(1, _framesFrom(originalBytes, recoveryOffset));
+    }
+
+    // Keep the raw file reachable before repairing so nothing derived from a
+    // failed decode can overwrite it.
+    final quarantinePath =
+        '${boxFile.path}.quarantine-${DateTime.now().millisecondsSinceEpoch}';
+    // Keep any earlier unexported copy and the new bytes, and report the larger
+    // of the two counts so a corruption this run is never hidden behind the
+    // previous one.
+    final previousPaths = List<String>.of(_quarantinePaths);
+    final previousCount = _unreadableRecordCount;
+    final previousWhole = _entireBoxUnreadable;
+    _quarantinePaths.add(quarantinePath);
+    _entireBoxUnreadable = previousWhole || wholeBox;
+    _unreadableRecordCount = _entireBoxUnreadable
+        ? 0
+        : math.max(previousCount, unreadable);
+    _publishUnreadable();
+    // Persist before the rename so a process death in between cannot strand the
+    // data under the quarantine name with no banner and no export path. The
+    // names resolve against the current hive directory on load because
+    // app-container paths change across updates.
+    await _persistQuarantine();
+    try {
+      await boxFile.rename(quarantinePath);
+    } on Object {
+      _quarantinePaths
+        ..clear()
+        ..addAll(previousPaths);
+      _unreadableRecordCount = previousCount;
+      _entireBoxUnreadable = previousWhole;
+      _publishUnreadable();
+      await _persistQuarantine();
+      rethrow;
+    }
+    final quarantineFile = File(quarantinePath);
+    try {
+      if (failRebuild != null) await failRebuild();
+      final box = await Hive.openBox<ListModel>(
+        listsBoxName,
+        crashRecovery: false,
+      );
+      if (salvaged.isNotEmpty) await box.putAll(salvaged);
+      return box;
+    } on Object {
+      // The rebuilt box never committed, so put the only copy of the original
+      // bytes back instead of stranding them under a quarantine name.
+      try {
+        await Hive.deleteBoxFromDisk(listsBoxName);
+      } on Object catch (_) {}
+      await quarantineFile.rename(boxFile.path);
+      _quarantinePaths
+        ..clear()
+        ..addAll(previousPaths);
+      _unreadableRecordCount = previousCount;
+      _entireBoxUnreadable = previousWhole;
+      _publishUnreadable();
+      await _persistQuarantine();
+      _loadQuarantineState();
+      rethrow;
+    }
+  }
+
+  /// Best-effort count of whole frames from [offset] to the end of [bytes].
+  int _framesFrom(Uint8List bytes, int offset) {
+    final data = ByteData.sublistView(bytes);
+    var cursor = offset;
+    var frames = 0;
+    while (cursor + 4 <= bytes.length) {
+      final length = data.getUint32(cursor, Endian.little);
+      if (length < 8 || cursor + length > bytes.length) break;
+      frames++;
+      cursor += length;
+    }
+    return frames;
+  }
+
+  /// Persists the pending quarantine names and the banner count.
+  Future<void> _persistQuarantine() async {
+    try {
+      if (_quarantinePaths.isEmpty) {
+        await _metaBox.delete(_quarantinePathKey);
+        await _metaBox.delete(_quarantineCountKey);
+        return;
+      }
+      final names = [
+        for (final path in _quarantinePaths) File(path).uri.pathSegments.last,
+      ];
+      await _metaBox.put(_quarantinePathKey, jsonEncode(names));
+      await _metaBox.put(
+        _quarantineCountKey,
+        _entireBoxUnreadable ? -1 : _unreadableRecordCount,
+      );
+    } on Object catch (e) {
+      debugPrint('StorageService: could not persist quarantine state: $e');
+    }
+  }
+
+  /// True when the bytes from [offset] cannot hold a whole frame, so Hive's
+  /// recovery trim only dropped an incomplete trailing write.
+  bool _tailCannotHoldWholeFrame(Uint8List bytes, int offset) {
+    final remaining = bytes.length - offset;
+    // Fewer than four bytes cannot even hold a frame length header.
+    if (remaining < 4) return true;
+    final frameLength = ByteData.sublistView(
+      bytes,
+    ).getUint32(offset, Endian.little);
+    // A real frame is at least eight bytes; a shorter length is corruption.
+    if (frameLength < 8) return false;
+    return remaining < frameLength;
+  }
+
+  void _publishUnreadable() {
+    final state = _entireBoxUnreadable ? -1 : _unreadableRecordCount;
+    if (unreadableRecords.value != state) unreadableRecords.value = state;
+  }
+
+  void _bumpUnreadable() {
+    _unreadableRecordCount++;
+    final state = _entireBoxUnreadable ? -1 : _unreadableRecordCount;
+    // A lazy decode can fail while a list is building; publish after the frame
+    // so the banner rebuilds without a setState-during-build.
+    scheduleMicrotask(() {
+      if (unreadableRecords.value != state) unreadableRecords.value = state;
+    });
+  }
+
+  void _loadQuarantineState() {
+    final stored = _metaBox.get(_quarantinePathKey) as String?;
+    if (stored == null) return;
+    final directory = _hiveDirectory();
+    for (final name in _decodeNames(stored)) {
+      final path = File(name).isAbsolute || directory == null
+          ? name
+          : '${directory.path}/$name';
+      if (File(path).existsSync()) _quarantinePaths.add(path);
+    }
+    if (_quarantinePaths.isEmpty) return;
+    final count = _metaBox.get(_quarantineCountKey);
+    if (count is int && count < 0) {
+      _entireBoxUnreadable = true;
+      _unreadableRecordCount = 0;
+    } else {
+      _entireBoxUnreadable = false;
+      _unreadableRecordCount = count is int ? count : 1;
+    }
+    _publishUnreadable();
+  }
+
+  /// Names as a JSON array, with a single plain name accepted from an older
+  /// install.
+  List<String> _decodeNames(String stored) {
+    if (stored.trimLeft().startsWith('[')) {
+      try {
+        final decoded = jsonDecode(stored);
+        if (decoded is List) {
+          return [for (final item in decoded) item.toString()];
+        }
+      } on FormatException catch (_) {}
+    }
+    return [stored];
+  }
+
+  /// Removes leftover probe copies and any quarantine copy that is neither a
+  /// pending export nor the newest one, so an unexported copy whose meta write
+  /// failed still survives.
+  void _pruneCopies() {
+    final directory = _hiveDirectory();
+    if (directory == null || !directory.existsSync()) return;
+    final owned = _ownedCopies(directory).toList();
+    final quarantine =
+        owned
+            .where(
+              (file) => !file.uri.pathSegments.last.startsWith('lists_probe_'),
+            )
+            .toList()
+          ..sort((a, b) => b.path.compareTo(a.path));
+    final newest = quarantine.isEmpty ? null : quarantine.first.path;
+    final pending = _quarantinePaths.toSet();
+    for (final file in owned) {
+      final keep =
+          !file.uri.pathSegments.last.startsWith('lists_probe_') &&
+          (file.path == newest || pending.contains(file.path));
+      if (!keep) _tryDelete(file);
+    }
+  }
+
+  Iterable<File> _ownedCopies(Directory directory) =>
+      directory.listSync().whereType<File>().where((file) {
+        final name = file.uri.pathSegments.last;
+        return name.startsWith('lists_probe_') ||
+            name.startsWith('$listsBoxName.hive.quarantine-');
+      });
+
+  void _tryDelete(File file) {
+    try {
+      file.deleteSync();
+    } on Object catch (_) {}
+  }
+
+  Directory? _hiveDirectory() {
+    final metaPath = _metaBox.path;
+    return metaPath == null ? null : File(metaPath).parent;
+  }
+
+  String _boxPath(String name) {
+    final directory = _hiveDirectory();
+    return '${directory?.path ?? Directory.current.path}/$name.hive';
   }
 
   Future<void> _runMigrations() async {
@@ -99,7 +511,12 @@ class StorageService {
 
   List<ListModel> getAllLists() {
     if (!_listsBox.isOpen) return [];
-    return orderedLists(_listsBox.values);
+    final lists = <ListModel>[];
+    for (final key in _listsBox.keys) {
+      final list = _listAt(key);
+      if (list != null) lists.add(list);
+    }
+    return orderedLists(lists);
   }
 
   Future<void> addItemToList(String listName, String item) {
@@ -226,7 +643,20 @@ class StorageService {
   }
 
   ListModel? getList(String name) {
-    return _listsBox.get(name);
+    return _listAt(name);
+  }
+
+  /// A decode failure returns null, so a corrupt record is skipped and never
+  /// written back. It also bumps the banner count, since a record can stop
+  /// decoding after init.
+  ListModel? _listAt(dynamic key) {
+    try {
+      return _listsBox.get(key);
+    } on Object catch (e) {
+      debugPrint('StorageService: skipped unreadable record $key: $e');
+      _bumpUnreadable();
+      return null;
+    }
   }
 
   Future<void> toggleItemCompletion(String listName, String itemId) {

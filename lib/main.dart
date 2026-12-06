@@ -49,6 +49,9 @@ Future<String?> _retryStartup() async {
 
 Future<void> _resetLocalData() async {
   try {
+    await StorageService().deleteQuarantineCopies();
+  } on Object catch (_) {}
+  try {
     await StorageService().close();
   } on Object catch (_) {}
   try {

@@ -590,6 +590,36 @@ abstract class AppLocalizations {
   /// **'Name must be 80 characters or fewer'**
   String get nameTooLong;
 
+  /// No description provided for @unreadableRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item could not be read} other{{count} items could not be read}}'**
+  String unreadableRecords(int count);
+
+  /// No description provided for @unreadableBox.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole data file could not be read'**
+  String get unreadableBox;
+
+  /// No description provided for @exportRawData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export raw data'**
+  String get exportRawData;
+
+  /// No description provided for @rawDataSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw data saved to {path}'**
+  String rawDataSaved(String path);
+
+  /// No description provided for @rawDataExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the raw data. Try again.'**
+  String get rawDataExportFailed;
+
   /// No description provided for @deepLinkNotFoundTitle.
   ///
   /// In en, this message translates to:
