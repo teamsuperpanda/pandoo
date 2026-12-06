@@ -325,4 +325,15 @@ void main() {
       'C',
     ]);
   });
+
+  test('a decode failure after init bumps the unreadable count', () async {
+    await mockBox.put('Broken', ListModel(name: 'Broken', order: 0));
+    mockBox.getError = StateError('late decode failure');
+
+    expect(storage.getAllLists(), isEmpty);
+    expect(storage.unreadableRecordCount, 1);
+
+    await Future<void>.delayed(Duration.zero);
+    expect(storage.unreadableRecords.value, 1);
+  });
 }

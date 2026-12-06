@@ -596,6 +596,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 item could not be read} other{{count} items could not be read}}'**
   String unreadableRecords(int count);
 
+  /// No description provided for @unreadableBox.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole data file could not be read'**
+  String get unreadableBox;
+
   /// No description provided for @exportRawData.
   ///
   /// In en, this message translates to:
@@ -608,10 +614,16 @@ abstract class AppLocalizations {
   /// **'Raw data copied'**
   String get rawDataCopied;
 
+  /// No description provided for @rawDataSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw data saved'**
+  String get rawDataSaved;
+
   /// No description provided for @rawDataExportFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not copy the raw data. Try again.'**
+  /// **'Could not save the raw data. Try again.'**
   String get rawDataExportFailed;
 
   /// No description provided for @deepLinkNotFoundTitle.

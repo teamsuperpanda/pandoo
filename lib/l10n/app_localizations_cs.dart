@@ -224,13 +224,19 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
   String get exportRawData => 'Export raw data';
 
   @override
   String get rawDataCopied => 'Raw data copied';
 
   @override
-  String get rawDataExportFailed => 'Could not copy the raw data. Try again.';
+  String get rawDataSaved => 'Raw data saved';
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
 
   @override
   String get deepLinkNotFoundTitle => 'Could not open link';
