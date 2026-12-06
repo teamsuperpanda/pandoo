@@ -30,7 +30,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "am": [
@@ -64,7 +67,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ar": [
@@ -98,7 +104,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "az": [
@@ -132,7 +141,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "be": [
@@ -166,7 +178,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "bg": [
@@ -200,7 +215,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "bn": [
@@ -234,7 +252,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ca": [
@@ -268,7 +289,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "cs": [
@@ -302,7 +326,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "da": [
@@ -336,7 +363,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "de": [
@@ -370,7 +400,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "el": [
@@ -404,7 +437,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "es": [
@@ -438,7 +474,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "es_419": [
@@ -472,7 +511,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "et": [
@@ -506,7 +548,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "eu": [
@@ -540,7 +585,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fa": [
@@ -574,7 +622,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fi": [
@@ -608,7 +659,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fil": [
@@ -642,7 +696,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fr": [
@@ -676,7 +733,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fr_CA": [
@@ -710,7 +770,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "fr_FR": [
@@ -744,7 +807,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "gl": [
@@ -778,7 +844,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "gu": [
@@ -812,7 +881,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "he": [
@@ -846,7 +918,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "hi": [
@@ -880,7 +955,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "hr": [
@@ -914,7 +992,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "hu": [
@@ -948,7 +1029,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "hy": [
@@ -982,7 +1066,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "id": [
@@ -1016,7 +1103,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "it": [
@@ -1050,7 +1140,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ja": [
@@ -1084,7 +1177,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ka": [
@@ -1118,7 +1214,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "kk": [
@@ -1152,7 +1251,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "kn": [
@@ -1186,7 +1288,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ko": [
@@ -1220,7 +1325,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "lt": [
@@ -1254,7 +1362,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "lv": [
@@ -1288,7 +1399,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "mk": [
@@ -1322,7 +1436,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ml": [
@@ -1356,7 +1473,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "mn": [
@@ -1390,7 +1510,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "mr": [
@@ -1424,7 +1547,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ms": [
@@ -1458,7 +1584,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "my": [
@@ -1492,7 +1621,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "nb": [
@@ -1526,7 +1658,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "nl": [
@@ -1560,7 +1695,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "pl": [
@@ -1594,7 +1732,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "pt": [
@@ -1628,7 +1769,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "pt_BR": [
@@ -1662,7 +1806,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "pt_PT": [
@@ -1696,7 +1843,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ro": [
@@ -1730,7 +1880,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ru": [
@@ -1764,7 +1917,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "sk": [
@@ -1798,7 +1954,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "sl": [
@@ -1832,7 +1991,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "sq": [
@@ -1866,7 +2028,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "sr": [
@@ -1900,7 +2065,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "sv": [
@@ -1934,7 +2102,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ta": [
@@ -1968,7 +2139,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "te": [
@@ -2002,7 +2176,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "th": [
@@ -2036,7 +2213,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "tr": [
@@ -2070,7 +2250,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "uk": [
@@ -2104,7 +2287,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "ur": [
@@ -2138,7 +2324,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "vi": [
@@ -2172,7 +2361,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "zh": [
@@ -2206,7 +2398,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "zh_CN": [
@@ -2240,7 +2435,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "zh_HK": [
@@ -2274,7 +2472,10 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ],
 
   "zh_TW": [
@@ -2308,6 +2509,9 @@
     "resetLocalData",
     "resetConfirmTitle",
     "resetConfirmMessage",
-    "nameTooLong"
+    "nameTooLong",
+    "unreadableRecords",
+    "exportRawData",
+    "rawDataCopied"
   ]
 }

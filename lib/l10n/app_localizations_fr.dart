@@ -211,6 +211,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String get rawDataCopied => 'Raw data copied';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).

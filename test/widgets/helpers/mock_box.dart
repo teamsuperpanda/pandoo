@@ -48,6 +48,9 @@ class MockBox extends Fake implements Box<ListModel> {
   Iterable<ListModel> get values => _store.values;
 
   @override
+  Iterable<dynamic> get keys => _store.keys;
+
+  @override
   Future<int> clear() async {
     final count = _store.length;
     _store.clear();
