@@ -73,8 +73,8 @@ class StorageService {
     debugPrint('Schema version: $reached');
   }
 
-  /// Reads the schema version written at first launch. Test-only.
-  @visibleForTesting
+  /// The schema version persisted in the meta box, or null before the first
+  /// launch has run the migrations.
   int? get schemaVersion => _metaBox.get('schema_version') as int?;
 
   Future<bool> addList(String name) {

@@ -40,6 +40,11 @@ void main() {
     });
 
     setUp(() async {
+      // Start every test with an empty backup directory so an earlier test's
+      // file can never satisfy `existsSync()`.
+      for (final entity in backupDir.listSync()) {
+        entity.deleteSync(recursive: true);
+      }
       await Hive.close();
       await Hive.deleteBoxFromDisk(StorageService.listsBoxName);
       await Hive.deleteBoxFromDisk(StorageService.metaBoxName);
@@ -99,12 +104,17 @@ void main() {
         ),
         directory: backupDir,
         now: DateTime(2026, 12, 6, 9, 30),
+        hiveSchemaVersion: storage.schemaVersion ?? 0,
       );
     }
 
     test('round-trips lists, items, order, pin state and settings', () async {
       final exported = await exportFromAppState();
       final sourceLists = StorageService().getAllLists();
+      // Guard the round trip below: an unopened box would make it loop zero
+      // times and pass without comparing anything.
+      expect(sourceLists, hasLength(3));
+      final hiveVersion = StorageService().schemaVersion;
       final file = File('${backupDir.path}/pandoo-backup-2026-12-06.json');
       expect(exported.path, file.path);
       expect(file.existsSync(), isTrue);
@@ -117,6 +127,7 @@ void main() {
       final snapshot = parseBackup(await file.readAsString());
 
       expect(snapshot.schemaVersion, backupSchemaVersion);
+      expect(snapshot.hiveSchemaVersion, hiveVersion);
       expect(snapshot.lists, hasLength(sourceLists.length));
       for (var i = 0; i < sourceLists.length; i++) {
         final expected = sourceLists[i];
@@ -137,8 +148,12 @@ void main() {
           jsonDecode(await file.readAsString()) as Map<String, Object?>;
 
       expect(document['schemaVersion'], backupSchemaVersion);
+      expect(document['hiveSchemaVersion'], StorageService().schemaVersion);
       expect(DateTime.parse(document['exportedAt']! as String), isNotNull);
-      expect(document.keys, containsAll(['schemaVersion', 'exportedAt']));
+      expect(
+        document.keys,
+        containsAll(['schemaVersion', 'hiveSchemaVersion', 'exportedAt']),
+      );
 
       final settings = document['settings']! as Map<String, Object?>;
       expect(settings.keys, containsAll(['locale', 'theme', 'fabAnimation']));
@@ -155,16 +170,47 @@ void main() {
       }
     }, timeout: const Timeout(Duration(seconds: 30)));
 
-    test('backupFileName includes the export date', () {
-      expect(
-        backupFileName(DateTime(2026, 1, 5, 23, 59)),
-        'pandoo-backup-2026-01-05.json',
-      );
-    });
+    test(
+      'backupFileName includes the export date and an optional sequence',
+      () {
+        expect(
+          backupFileName(DateTime(2026, 1, 5, 23, 59)),
+          'pandoo-backup-2026-01-05.json',
+        );
+        expect(
+          backupFileName(DateTime(2026, 1, 5, 23, 59), sequence: 2),
+          'pandoo-backup-2026-01-05-2.json',
+        );
+      },
+    );
 
-    test('parseBackup rejects malformed and newer documents', () {
+    test(
+      'a second export on the same day does not overwrite the first',
+      () async {
+        final first = await exportFromAppState();
+        final second = await exportFromAppState();
+
+        expect(first.path, endsWith('/pandoo-backup-2026-12-06.json'));
+        expect(second.path, endsWith('/pandoo-backup-2026-12-06-2.json'));
+        expect(second.path, isNot(first.path));
+        expect(first.existsSync(), isTrue);
+        expect(second.existsSync(), isTrue);
+      },
+      timeout: const Timeout(Duration(seconds: 30)),
+    );
+
+    test('parseBackup rejects malformed, older and newer documents', () {
       expect(
         () => parseBackup('{"lists": []}'),
+        throwsA(isA<FormatException>()),
+      );
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": 0, '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true}, "lists": []}',
+        ),
         throwsA(isA<FormatException>()),
       );
       expect(
@@ -177,5 +223,37 @@ void main() {
         throwsA(isA<FormatException>()),
       );
     });
+
+    test('exports a 10,000-item library within budget', () async {
+      final lists = [
+        for (var list = 0; list < 50; list++)
+          ListModel(
+            name: 'List $list',
+            order: list,
+            items: [
+              for (var item = 0; item < 200; item++)
+                TodoItem(text: 'Item $list-$item', id: 'item-$list-$item'),
+            ],
+          ),
+      ];
+
+      final watch = Stopwatch()..start();
+      final file = await exportBackup(
+        lists: lists,
+        settings: Settings(),
+        directory: backupDir,
+        now: DateTime(2026, 12, 7, 9, 30),
+        hiveSchemaVersion: 2,
+      );
+      watch.stop();
+
+      final snapshot = parseBackup(await file.readAsString());
+      expect(snapshot.lists, hasLength(50));
+      expect(
+        snapshot.lists.fold<int>(0, (total, list) => total + list.items.length),
+        10000,
+      );
+      expect(watch.elapsed, lessThan(const Duration(seconds: 10)));
+    }, timeout: const Timeout(Duration(seconds: 60)));
   });
 }

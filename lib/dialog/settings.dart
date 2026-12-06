@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -11,7 +12,23 @@ import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class SettingsDialog extends StatefulWidget {
-  const SettingsDialog({super.key});
+  const SettingsDialog({
+    super.key,
+    this.backupDirectory,
+    this.shareBackup,
+    this.exportBackup,
+  });
+
+  /// Destination for the backup file. Defaults to the documents directory.
+  final Directory? backupDirectory;
+
+  /// Hands the written file to the OS. Defaults to the share sheet; tests
+  /// inject a spy so no platform channel is touched.
+  final Future<void> Function(File file)? shareBackup;
+
+  /// Runs the export. Defaults to [exportBackup]; tests can replace it to skip
+  /// the isolate that [exportBackup] uses.
+  final Future<File> Function()? exportBackup;
 
   @override
   State<SettingsDialog> createState() => _SettingsDialogState();
@@ -91,20 +108,27 @@ class _SettingsDialogState extends State<SettingsDialog> {
     );
   }
 
+  Future<File> _runExport() {
+    final settings = SettingsService();
+    return exportBackup(
+      lists: StorageService().getAllLists(),
+      settings: Settings(
+        locale: settings.getLocale(),
+        theme: settings.getThemeMode(),
+        fabAnimation: settings.getFabAnimation(),
+      ),
+      directory: widget.backupDirectory,
+      hiveSchemaVersion: StorageService().schemaVersion ?? 0,
+    );
+  }
+
   Future<void> _exportBackup() async {
     if (_exporting) return;
     final l10n = context.l10n;
     setState(() => _exporting = true);
     try {
-      final settings = SettingsService();
-      final file = await exportBackup(
-        lists: StorageService().getAllLists(),
-        settings: Settings(
-          locale: settings.getLocale(),
-          theme: settings.getThemeMode(),
-          fabAnimation: settings.getFabAnimation(),
-        ),
-      );
+      final file = await (widget.exportBackup ?? _runExport)();
+      await (widget.shareBackup ?? shareBackupFile)(file);
       if (!mounted) return;
       showAppSnackBar(
         context,

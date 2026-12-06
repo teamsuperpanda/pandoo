@@ -7,6 +7,7 @@ import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Version of the backup document format, not of the Hive schema.
 ///
@@ -16,24 +17,30 @@ const int backupSchemaVersion = 1;
 
 /// File name for a backup taken on [date], for example
 /// `pandoo-backup-2026-12-06.json`.
-String backupFileName(DateTime date) {
+///
+/// A second export on the same day passes [sequence] 2 and gets
+/// `pandoo-backup-2026-12-06-2.json`, so an earlier backup is never replaced.
+String backupFileName(DateTime date, {int? sequence}) {
   final local = date.toLocal();
   final month = local.month.toString().padLeft(2, '0');
   final day = local.day.toString().padLeft(2, '0');
-  return 'pandoo-backup-${local.year}-$month-$day.json';
+  final suffix = sequence == null || sequence <= 1 ? '' : '-$sequence';
+  return 'pandoo-backup-${local.year}-$month-$day$suffix.json';
 }
 
 /// Builds the backup document for [lists] and [settings].
 ///
-/// The result holds only values that are JSON-encodable, so it can be sent to
-/// [encodeBackup] and encoded on a background isolate.
+/// [hiveSchemaVersion] records the schema version the data was stored under so
+/// an import can start its migrations from there instead of from 0.
 Map<String, Object?> buildBackupDocument({
   required List<ListModel> lists,
   required Settings settings,
   required DateTime exportedAt,
+  required int hiveSchemaVersion,
 }) {
   return <String, Object?>{
     'schemaVersion': backupSchemaVersion,
+    'hiveSchemaVersion': hiveSchemaVersion,
     'exportedAt': exportedAt.toUtc().toIso8601String(),
     'settings': <String, Object?>{
       'locale': settings.locale == null
@@ -61,50 +68,97 @@ Map<String, Object?> buildBackupDocument({
   };
 }
 
-/// Encodes [document] as pretty JSON on a background isolate.
+/// Builds and encodes the backup on a background isolate.
 ///
-/// The document is plain data, so a large library never blocks the UI thread.
-Future<String> encodeBackup(Map<String, Object?> document) {
-  return compute(_encodeDocument, document);
+/// Mapping the lists and items to JSON maps happens inside the isolate too, so
+/// a large library never blocks the UI thread.
+Future<String> encodeBackup({
+  required List<ListModel> lists,
+  required Settings settings,
+  required DateTime exportedAt,
+  required int hiveSchemaVersion,
+}) {
+  return compute(_buildAndEncode, <String, Object?>{
+    'lists': lists,
+    'settings': settings,
+    'exportedAt': exportedAt,
+    'hiveSchemaVersion': hiveSchemaVersion,
+  });
 }
 
-String _encodeDocument(Map<String, Object?> document) {
+String _buildAndEncode(Map<String, Object?> input) {
+  final document = buildBackupDocument(
+    lists: (input['lists']! as List).cast<ListModel>(),
+    settings: input['settings']! as Settings,
+    exportedAt: input['exportedAt']! as DateTime,
+    hiveSchemaVersion: input['hiveSchemaVersion']! as int,
+  );
   return const JsonEncoder.withIndent('  ').convert(document);
 }
 
 /// Writes a date-named backup of [lists] and [settings] and returns the file.
 ///
-/// [now] and [directory] exist for tests; in the app the file lands in the
-/// documents directory.
+/// A second export on the same day gets a `-2` (then `-3`, ...) suffix rather
+/// than overwriting the earlier backup. [now], [directory] and
+/// [hiveSchemaVersion] exist for tests; in the app the file lands in the
+/// documents directory under the storage schema version.
 Future<File> exportBackup({
   required List<ListModel> lists,
   required Settings settings,
   DateTime? now,
   Directory? directory,
+  int hiveSchemaVersion = 0,
 }) async {
   final exportedAt = now ?? DateTime.now();
-  final document = buildBackupDocument(
+  final json = await encodeBackup(
     lists: lists,
     settings: settings,
     exportedAt: exportedAt,
+    hiveSchemaVersion: hiveSchemaVersion,
   );
-  final json = await encodeBackup(document);
   final targetDirectory = directory ?? await getApplicationDocumentsDirectory();
-  final file = File('${targetDirectory.path}/${backupFileName(exportedAt)}');
+  final file = _unusedBackupFile(targetDirectory, exportedAt);
   await file.writeAsString(json, flush: true);
   return file;
+}
+
+File _unusedBackupFile(Directory directory, DateTime date) {
+  for (var sequence = 1; ; sequence++) {
+    final candidate = File(
+      '${directory.path}/${backupFileName(date, sequence: sequence)}',
+    );
+    if (!candidate.existsSync()) return candidate;
+  }
+}
+
+/// Hands [file] to the OS share sheet.
+///
+/// The settings dialog calls this after writing the backup, so the user can
+/// send the file somewhere they can reach it. Tests inject their own function
+/// in the dialog instead.
+Future<void> shareBackupFile(File file) async {
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile(file.path, mimeType: 'application/json')],
+      subject: file.uri.pathSegments.last,
+    ),
+  );
 }
 
 /// A parsed backup document.
 class BackupSnapshot {
   const BackupSnapshot({
     required this.schemaVersion,
+    required this.hiveSchemaVersion,
     required this.exportedAt,
     required this.settings,
     required this.lists,
   });
 
   final int schemaVersion;
+
+  /// Hive schema version the source data was stored under; 0 when absent.
+  final int hiveSchemaVersion;
   final DateTime exportedAt;
   final Settings settings;
   final List<ListModel> lists;
@@ -123,10 +177,23 @@ BackupSnapshot parseBackup(String source) {
   if (schemaVersion is! int) {
     throw const FormatException('Backup schemaVersion must be a number');
   }
+  if (schemaVersion < 1) {
+    throw FormatException(
+      'Backup schema version $schemaVersion is unknown; the oldest supported '
+      'version is 1',
+    );
+  }
   if (schemaVersion > backupSchemaVersion) {
     throw FormatException(
       'Backup schema version $schemaVersion is newer than this app supports '
       '($backupSchemaVersion)',
+    );
+  }
+
+  final hiveSchemaRaw = decoded['hiveSchemaVersion'];
+  if (hiveSchemaRaw != null && (hiveSchemaRaw is! int || hiveSchemaRaw < 0)) {
+    throw const FormatException(
+      'Backup hiveSchemaVersion must be a non-negative number',
     );
   }
 
@@ -146,6 +213,7 @@ BackupSnapshot parseBackup(String source) {
 
   return BackupSnapshot(
     schemaVersion: schemaVersion,
+    hiveSchemaVersion: hiveSchemaRaw as int? ?? 0,
     exportedAt: exportedAt,
     settings: _settingsFromJson(decoded['settings']),
     lists: [for (final entry in listsRaw) _listFromJson(_asMap(entry, 'list'))],

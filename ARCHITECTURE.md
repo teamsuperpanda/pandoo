@@ -126,12 +126,18 @@ adapters are committed, so `build_runner` is not part of the build.
 - `Settings` - `locale`, `theme`, `fabAnimation`
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
-(`schemaVersion`, `exportedAt`, `settings`, and every list with `name`, `order`,
-`pinned` and its items' `id`, `text`, `isCompleted`), encodes it with `compute`
-off the UI thread and writes `pandoo-backup-YYYY-MM-DD.json` to the documents
-directory. The settings dialog exposes it as "Export backup" and shows the file
-path in a snackbar. `parseBackup` reads the document back; it powers the
-round-trip test and is the base for import.
+(`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
+with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`) and
+encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
+thread. `hiveSchemaVersion` records the storage schema version the data was
+written under, so an import can run migrations from there instead of from 0.
+The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
+directory; a second export on the same day gets `-2`, then `-3`, and so on,
+so an earlier backup is never overwritten. The settings dialog exposes it as
+"Export backup", hands the file to the OS share sheet through `share_plus`,
+and shows the path in a snackbar (or an error snackbar if writing or sharing
+fails). `parseBackup` accepts only `schemaVersion` 1 and reads the document
+back; it powers the round-trip test and is the base for import.
 
 ### 3.3. Theme Engine
 
@@ -204,6 +210,8 @@ Rules for changing a model:
 None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
 dependencies. Fonts are bundled as assets, never fetched at runtime. The only
 platform integrations are `path_provider` (storage and backup file location),
+`share_plus` (hands the backup file to the OS share sheet, under the
+`applicationId.flutter.share_provider` FileProvider the plugin declares),
 `flutter_native_splash` (launch screen configuration), `app_links`
 (`pandoo://` links, no network access) and `package_info_plus` (version shown
 on the About screen). All of them run locally.
