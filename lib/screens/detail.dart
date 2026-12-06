@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
@@ -52,7 +54,10 @@ class _DetailScreenState extends State<DetailScreen> {
         centerTitle: theme.appBarTheme.centerTitle,
         title: Semantics(
           button: true,
+          header: true,
           label: '${context.l10n.renameList}: $_currentListTitle',
+          excludeSemantics: true,
+          onTap: () => _showRenameDialog(context),
           child: GestureDetector(
             onTap: () => _showRenameDialog(context),
             child: Text(
@@ -61,17 +66,13 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
         ),
-        leading: Semantics(
-          button: true,
-          label: MaterialLocalizations.of(context).backButtonTooltip,
-          child: IconButton(
-            icon: Icon(
-              Icons.arrow_back,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: () => Navigator.pop(context),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: theme.appBarTheme.foregroundColor,
           ),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.pop(context),
         ),
         actions: [
           ValueListenableBuilder<Box<ListModel>>(
@@ -81,23 +82,19 @@ class _DetailScreenState extends State<DetailScreen> {
               final hasCompletedItems =
                   list?.items.any((item) => item.isCompleted) ?? false;
 
-              return Semantics(
-                button: true,
-                label: context.l10n.cleanCompleted,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.cleaning_services_rounded,
-                    color: hasCompletedItems
-                        ? theme.appBarTheme.foregroundColor
-                        : theme.appBarTheme.foregroundColor?.withAlpha(
-                            (255 * 0.38).round(),
-                          ),
-                  ),
-                  tooltip: context.l10n.cleanCompleted,
-                  onPressed: hasCompletedItems
-                      ? () => _showCleanDialog(context, _storage)
-                      : null,
+              return IconButton(
+                icon: Icon(
+                  Icons.cleaning_services_rounded,
+                  color: hasCompletedItems
+                      ? theme.appBarTheme.foregroundColor
+                      : theme.appBarTheme.foregroundColor?.withAlpha(
+                          (255 * 0.38).round(),
+                        ),
                 ),
+                tooltip: context.l10n.cleanCompleted,
+                onPressed: hasCompletedItems
+                    ? () => _showCleanDialog(context, _storage)
+                    : null,
               );
             },
           ),
@@ -333,8 +330,7 @@ class _TodoListViewState extends State<_TodoListView> {
               listTitle: widget.listTitle,
               storage: widget.storage,
               onDelete: () => _deleteItem(context, list, item, originalIndex),
-              onToggle: (bool? value) async {
-                if (value == null) return;
+              onToggle: () async {
                 try {
                   await widget.storage.toggleItemCompletion(
                     widget.listTitle,
@@ -426,8 +422,40 @@ class _TodoItemTile extends StatelessWidget {
   final String itemId;
   final String listTitle;
   final StorageService storage;
-  final ValueChanged<bool?> onToggle;
+  final VoidCallback onToggle;
   final Future<bool> Function() onDelete;
+
+  /// Long-press deletes only after a confirmation, because a held finger on a
+  /// row (or a screen-reader long-press) is easy to trigger by accident.
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Semantics(header: true, child: Text(context.l10n.delete)),
+            content: Text(
+              context.l10n.deleteConfirmation(title),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.l10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                ),
+                child: Text(context.l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (confirmed) await onDelete();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -443,17 +471,25 @@ class _TodoItemTile extends StatelessWidget {
       ),
       confirmDismiss: (_) => onDelete(),
       child: Semantics(
-        button: true,
         label: isCompleted
             ? context.l10n.completedItemLabel(title)
             : context.l10n.incompleteItemLabel(title),
-        child: ListTile(
-          leading: Checkbox(value: isCompleted, onChanged: onToggle),
-          title: Text(
-            title,
-            style: TextStyle(
-              color: theme.colorScheme.onSurface,
-              decoration: isCompleted ? TextDecoration.lineThrough : null,
+        checked: isCompleted,
+        onTap: onToggle,
+        onLongPress: () => unawaited(_confirmDelete(context)),
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            onTap: onToggle,
+            onLongPress: () => unawaited(_confirmDelete(context)),
+            leading: Checkbox(value: isCompleted, onChanged: (_) => onToggle()),
+            title: Text(
+              title,
+              style: TextStyle(
+                color: theme.colorScheme.onSurface,
+                decoration: isCompleted ? TextDecoration.lineThrough : null,
+              ),
             ),
           ),
         ),
