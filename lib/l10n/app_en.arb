@@ -102,5 +102,6 @@
         }
     },
     "exportRawData": "Export raw data",
-    "rawDataCopied": "Raw data copied"
+    "rawDataCopied": "Raw data copied",
+    "rawDataExportFailed": "Could not copy the raw data. Try again."
 }

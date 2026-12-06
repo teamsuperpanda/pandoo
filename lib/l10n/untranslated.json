@@ -33,7 +33,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "am": [
@@ -70,7 +71,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ar": [
@@ -107,7 +109,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "az": [
@@ -144,7 +147,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "be": [
@@ -181,7 +185,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "bg": [
@@ -218,7 +223,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "bn": [
@@ -255,7 +261,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ca": [
@@ -292,7 +299,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "cs": [
@@ -329,7 +337,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "da": [
@@ -366,7 +375,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "de": [
@@ -403,7 +413,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "el": [
@@ -440,7 +451,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "es": [
@@ -477,7 +489,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "es_419": [
@@ -514,7 +527,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "et": [
@@ -551,7 +565,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "eu": [
@@ -588,7 +603,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fa": [
@@ -625,7 +641,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fi": [
@@ -662,7 +679,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fil": [
@@ -699,7 +717,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fr": [
@@ -736,7 +755,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fr_CA": [
@@ -773,7 +793,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "fr_FR": [
@@ -810,7 +831,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "gl": [
@@ -847,7 +869,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "gu": [
@@ -884,7 +907,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "he": [
@@ -921,7 +945,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "hi": [
@@ -958,7 +983,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "hr": [
@@ -995,7 +1021,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "hu": [
@@ -1032,7 +1059,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "hy": [
@@ -1069,7 +1097,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "id": [
@@ -1106,7 +1135,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "it": [
@@ -1143,7 +1173,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ja": [
@@ -1180,7 +1211,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ka": [
@@ -1217,7 +1249,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "kk": [
@@ -1254,7 +1287,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "kn": [
@@ -1291,7 +1325,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ko": [
@@ -1328,7 +1363,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "lt": [
@@ -1365,7 +1401,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "lv": [
@@ -1402,7 +1439,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "mk": [
@@ -1439,7 +1477,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ml": [
@@ -1476,7 +1515,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "mn": [
@@ -1513,7 +1553,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "mr": [
@@ -1550,7 +1591,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ms": [
@@ -1587,7 +1629,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "my": [
@@ -1624,7 +1667,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "nb": [
@@ -1661,7 +1705,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "nl": [
@@ -1698,7 +1743,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "pl": [
@@ -1735,7 +1781,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "pt": [
@@ -1772,7 +1819,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "pt_BR": [
@@ -1809,7 +1857,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "pt_PT": [
@@ -1846,7 +1895,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ro": [
@@ -1883,7 +1933,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ru": [
@@ -1920,7 +1971,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "sk": [
@@ -1957,7 +2009,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "sl": [
@@ -1994,7 +2047,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "sq": [
@@ -2031,7 +2085,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "sr": [
@@ -2068,7 +2123,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "sv": [
@@ -2105,7 +2161,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ta": [
@@ -2142,7 +2199,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "te": [
@@ -2179,7 +2237,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "th": [
@@ -2216,7 +2275,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "tr": [
@@ -2253,7 +2313,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "uk": [
@@ -2290,7 +2351,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "ur": [
@@ -2327,7 +2389,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "vi": [
@@ -2364,7 +2427,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "zh": [
@@ -2401,7 +2465,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "zh_CN": [
@@ -2438,7 +2503,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "zh_HK": [
@@ -2475,7 +2541,8 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ],
 
   "zh_TW": [
@@ -2512,6 +2579,7 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied"
+    "rawDataCopied",
+    "rawDataExportFailed"
   ]
 }

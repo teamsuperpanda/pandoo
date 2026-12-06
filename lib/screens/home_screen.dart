@@ -200,16 +200,34 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
 /// Tells the user some records could not be read and lets them save the raw
 /// bytes before anything repairs the data.
-class _UnreadableRecordsBanner extends StatelessWidget {
+class _UnreadableRecordsBanner extends StatefulWidget {
   const _UnreadableRecordsBanner();
 
-  Future<void> _export(BuildContext context) async {
+  @override
+  State<_UnreadableRecordsBanner> createState() =>
+      _UnreadableRecordsBannerState();
+}
+
+class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
+  Future<void> _export() async {
     final raw = StorageService().unreadableRawData;
     if (raw == null) return;
-    // shortcut: the raw box bytes go to the clipboard; switch to a file export
-    // once the app carries a documents-directory dependency.
-    await Clipboard.setData(ClipboardData(text: base64Encode(raw)));
-    if (!context.mounted) return;
+    try {
+      // shortcut: the raw box bytes go to the clipboard; switch to a file
+      // export once the app carries a documents-directory dependency.
+      await Clipboard.setData(ClipboardData(text: base64Encode(raw)));
+    } on Object catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(context.l10n.rawDataExportFailed)),
+        );
+      return;
+    }
+    await StorageService().markUnreadableExported();
+    if (!mounted) return;
+    setState(() {});
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(context.l10n.rawDataCopied)));
@@ -217,7 +235,7 @@ class _UnreadableRecordsBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = StorageService().unreadableCount;
+    final count = StorageService().unreadableRecordCount;
     if (count == 0) return const SizedBox.shrink();
     final theme = Theme.of(context);
     return Material(
@@ -235,7 +253,7 @@ class _UnreadableRecordsBanner extends StatelessWidget {
               ),
             ),
             TextButton(
-              onPressed: () => _export(context),
+              onPressed: _export,
               child: Text(context.l10n.exportRawData),
             ),
           ],

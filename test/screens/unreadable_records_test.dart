@@ -12,27 +12,8 @@ import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
+import '../helpers/hive_fixtures.dart';
 import '../helpers/widget_wrapper.dart';
-
-class _CorruptRecord {
-  const _CorruptRecord(this.payload);
-
-  final String payload;
-}
-
-class _CorruptRecordAdapter extends TypeAdapter<_CorruptRecord> {
-  @override
-  final int typeId = 61;
-
-  @override
-  _CorruptRecord read(BinaryReader reader) =>
-      throw HiveError('deliberately corrupt record');
-
-  @override
-  void write(BinaryWriter writer, _CorruptRecord obj) {
-    writer.write(obj.payload);
-  }
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -58,13 +39,13 @@ void main() {
       Hive.registerAdapter(LocaleAdapter());
     }
     if (!Hive.isAdapterRegistered(61)) {
-      Hive.registerAdapter(_CorruptRecordAdapter());
+      Hive.registerAdapter(CorruptRecordAdapter());
     }
 
     final lists = await Hive.openBox<dynamic>(StorageService.listsBoxName);
     await lists.putAll({
       'Good': ListModel(name: 'Good', order: 0),
-      'Broken': const _CorruptRecord('raw-export-marker'),
+      'Broken': const CorruptRecord('raw-export-marker'),
     });
     await lists.close();
 
@@ -95,8 +76,12 @@ void main() {
     expect(find.text('1 item could not be read'), findsOneWidget);
     expect(find.text('Good'), findsOneWidget);
 
-    await tester.tap(find.text('Export raw data'));
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Export raw data'));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(clipboard, isNotNull);
     expect(
@@ -104,5 +89,32 @@ void main() {
       contains('raw-export-marker'),
     );
     expect(find.text('Raw data copied'), findsOneWidget);
+    expect(find.text('1 item could not be read'), findsNothing);
   });
+
+  testWidgets(
+    'shows a failure snackbar and keeps the banner when export fails',
+    (tester) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          throw PlatformException(code: 'too-large');
+        }
+        return null;
+      });
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pump();
+
+      await tester.tap(find.text('Export raw data'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text('Could not copy the raw data. Try again.'),
+        findsOneWidget,
+      );
+      expect(find.text('1 item could not be read'), findsOneWidget);
+    },
+  );
 }
