@@ -103,5 +103,19 @@
     },
     "exportRawData": "Export raw data",
     "rawDataCopied": "Raw data copied",
-    "rawDataExportFailed": "Could not copy the raw data. Try again."
+    "rawDataExportFailed": "Could not copy the raw data. Try again.",
+    "deepLinkNotFoundTitle": "Could not open link",
+    "deepLinkListNotFound": "No list named \"{name}\"",
+    "@deepLinkListNotFound": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "deepLinkItemNotFound": "That item is no longer in \"{name}\"",
+    "@deepLinkItemNotFound": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "deepLinkInvalid": "That is not a Pandoo link"
 }

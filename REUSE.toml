@@ -25,9 +25,9 @@ precedence = "override"
 SPDX-FileCopyrightText = "2016 The Inter Project Authors"
 SPDX-License-Identifier = "OFL-1.1"
 
-# Root license and policy documents.
+# Root license.
 [[annotations]]
-path = ["LICENSE", "ASSETS-LICENSE.md", "THIRD_PARTY.md", "TRADEMARKS.md"]
+path = ["LICENSE"]
 precedence = "override"
 SPDX-FileCopyrightText = "2021-2026 Team Super Panda"
 SPDX-License-Identifier = "MIT"

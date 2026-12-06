@@ -231,4 +231,20 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get rawDataExportFailed => 'Could not copy the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
 }
