@@ -11,6 +11,7 @@ pandoo/
 │   ├── main.dart           # Entry point, service init, splash screen, MaterialApp
 │   ├── core/
 │   │   ├── list_order.dart        # List ordering normalization
+│   │   ├── deep_link.dart         # Parses pandoo:// links into routes
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
@@ -36,6 +37,7 @@ pandoo/
 │   ├── services/
 │   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
+│   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
@@ -134,6 +136,14 @@ No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Settings open as an `AlertDialog` via
 `showDialog`, not a bottom sheet.
 
+`pandoo://` links are the one navigation entry point for notifications,
+widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a
+URI into a route, and `DeepLinkService.handleUri` in
+`services/deep_link_service.dart` resolves it against storage, pushes the
+detail screen through the app-level navigator key, or shows a snackbar when the
+target is gone. The scheme is registered in `AndroidManifest.xml` and
+`Info.plist`; the routes are documented in the README.
+
 ### 3.5. State Management
 
 No state management package. Widgets subscribe to Hive through
@@ -184,8 +194,9 @@ Rules for changing a model:
 
 None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
 dependencies. Fonts are bundled as assets, never fetched at runtime. The only
-platform integrations are `path_provider` (storage location) and
-`flutter_native_splash` (launch screen configuration).
+platform integrations are `path_provider` (storage location),
+`flutter_native_splash` (launch screen configuration) and `app_links`
+(`pandoo://` links, no network access).
 
 ## 7. Deployment & Infrastructure
 

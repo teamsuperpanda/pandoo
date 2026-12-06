@@ -211,4 +211,20 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
 }

@@ -589,6 +589,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name must be 80 characters or fewer'**
   String get nameTooLong;
+
+  /// No description provided for @deepLinkNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open link'**
+  String get deepLinkNotFoundTitle;
+
+  /// No description provided for @deepLinkListNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No list named \"{name}\"'**
+  String deepLinkListNotFound(Object name);
+
+  /// No description provided for @deepLinkItemNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That item is no longer in \"{name}\"'**
+  String deepLinkItemNotFound(Object name);
+
+  /// No description provided for @deepLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a Pandoo link'**
+  String get deepLinkInvalid;
 }
 
 class _AppLocalizationsDelegate
