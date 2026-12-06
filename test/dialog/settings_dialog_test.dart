@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -55,6 +56,83 @@ void main() {
       expect(find.text('Animation'), findsAtLeast(1));
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
+      expect(find.text('Export backup'), findsOneWidget);
+    });
+
+    testWidgets('tapping Export backup shares the file and shows success', (
+      tester,
+    ) async {
+      final file = File('${hiveDir!.path}/pandoo-backup-test.json');
+      final exported = Completer<File>();
+      File? shared;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: () => exported.future,
+              shareBackup: (file) async {
+                shared = file;
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pump();
+      // While the export runs the tile is disabled and shows a spinner.
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(
+        tester.widget<ListTile>(find.byType(ListTile).first).onTap,
+        isNull,
+      );
+
+      exported.complete(file);
+      await tester.pump();
+      await tester.pump();
+
+      expect(shared?.path, file.path);
+      expect(find.text('Backup saved'), findsOneWidget);
+      expect(find.textContaining('Saved to'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      // Let the snackbar timer elapse so no timer survives the test.
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('tapping Export backup shows an error when it fails', (
+      tester,
+    ) async {
+      var shared = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: () async => throw StateError('boom'),
+              shareBackup: (file) async {
+                shared = true;
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(shared, isFalse);
+      expect(
+        find.text('The backup could not be written. Try again.'),
+        findsOneWidget,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      await tester.pump(const Duration(seconds: 5));
     });
 
     testWidgets('close button pops dialog', (tester) async {

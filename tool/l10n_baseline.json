@@ -34,7 +34,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "am": [
@@ -72,7 +76,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ar": [
@@ -110,7 +118,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "az": [
@@ -148,7 +160,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "be": [
@@ -186,7 +202,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "bg": [
@@ -224,7 +244,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "bn": [
@@ -262,7 +286,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ca": [
@@ -300,7 +328,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "cs": [
@@ -338,7 +370,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "da": [
@@ -376,7 +412,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "de": [
@@ -414,7 +454,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "el": [
@@ -452,7 +496,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "es": [
@@ -490,7 +538,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "es_419": [
@@ -528,7 +580,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "et": [
@@ -566,7 +622,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "eu": [
@@ -604,7 +664,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fa": [
@@ -642,7 +706,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fi": [
@@ -680,7 +748,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fil": [
@@ -718,7 +790,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr": [
@@ -756,7 +832,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr_CA": [
@@ -794,7 +874,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr_FR": [
@@ -832,7 +916,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "gl": [
@@ -870,7 +958,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "gu": [
@@ -908,7 +1000,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "he": [
@@ -946,7 +1042,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hi": [
@@ -984,7 +1084,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hr": [
@@ -1022,7 +1126,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hu": [
@@ -1060,7 +1168,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hy": [
@@ -1098,7 +1210,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "id": [
@@ -1136,7 +1252,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "it": [
@@ -1174,7 +1294,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ja": [
@@ -1212,7 +1336,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ka": [
@@ -1250,7 +1378,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "kk": [
@@ -1288,7 +1420,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "kn": [
@@ -1326,7 +1462,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ko": [
@@ -1364,7 +1504,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "lt": [
@@ -1402,7 +1546,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "lv": [
@@ -1440,7 +1588,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mk": [
@@ -1478,7 +1630,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ml": [
@@ -1516,7 +1672,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mn": [
@@ -1554,7 +1714,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mr": [
@@ -1592,7 +1756,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ms": [
@@ -1630,7 +1798,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "my": [
@@ -1668,7 +1840,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "nb": [
@@ -1706,7 +1882,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "nl": [
@@ -1744,7 +1924,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pl": [
@@ -1782,7 +1966,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt": [
@@ -1820,7 +2008,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt_BR": [
@@ -1858,7 +2050,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt_PT": [
@@ -1896,7 +2092,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ro": [
@@ -1934,7 +2134,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ru": [
@@ -1972,7 +2176,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sk": [
@@ -2010,7 +2218,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sl": [
@@ -2048,7 +2260,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sq": [
@@ -2086,7 +2302,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sr": [
@@ -2124,7 +2344,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sv": [
@@ -2162,7 +2386,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ta": [
@@ -2200,7 +2428,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "te": [
@@ -2238,7 +2470,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "th": [
@@ -2276,7 +2512,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "tr": [
@@ -2314,7 +2554,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "uk": [
@@ -2352,7 +2596,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ur": [
@@ -2390,7 +2638,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "vi": [
@@ -2428,7 +2680,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh": [
@@ -2466,7 +2722,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_CN": [
@@ -2504,7 +2764,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_HK": [
@@ -2542,7 +2806,11 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_TW": [
@@ -2580,6 +2848,10 @@
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
-    "deepLinkInvalid"
+    "deepLinkInvalid",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ]
 }

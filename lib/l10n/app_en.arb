@@ -106,5 +106,14 @@
             "name": {}
         }
     },
-    "deepLinkInvalid": "That is not a Pandoo link"
+    "deepLinkInvalid": "That is not a Pandoo link",
+    "exportBackup": "Export backup",
+    "backupSavedTitle": "Backup saved",
+    "backupSavedMessage": "Saved to {path}",
+    "@backupSavedMessage": {
+        "placeholders": {
+            "path": {}
+        }
+    },
+    "backupFailedMessage": "The backup could not be written. Try again."
 }

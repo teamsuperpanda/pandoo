@@ -613,6 +613,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That is not a Pandoo link'**
   String get deepLinkInvalid;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get exportBackup;
+
+  /// No description provided for @backupSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSavedTitle;
+
+  /// No description provided for @backupSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String backupSavedMessage(Object path);
+
+  /// No description provided for @backupFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be written. Try again.'**
+  String get backupFailedMessage;
 }
 
 class _AppLocalizationsDelegate
