@@ -77,5 +77,10 @@
     "importFailedMessage": "Varmuuskopiota ei voitu tuoda. Luettelojasi ei muutettu. Yritä uudelleen.",
     "importRestoreFailedMessage": "Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.",    "exportCsv": "Vie CSV",
     "csvFailedMessage": "Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.",
-    "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen."
+    "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen.",
+    "archive": "Arkisto",
+    "archiveEmpty": "Ei arkistoituja kohteita",
+    "restore": "Palauta",
+    "permanentDelete": "Poista pysyvästi",
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota."
 }

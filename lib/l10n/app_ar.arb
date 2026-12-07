@@ -77,5 +77,10 @@
     "importFailedMessage": "تعذّر استيراد النسخة الاحتياطية. لم يتم تغيير قوائمك. حاول مرة أخرى.",
     "importRestoreFailedMessage": "فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.",    "exportCsv": "تصدير CSV",
     "csvFailedMessage": "تعذّرت كتابة الملف. حاول مرة أخرى.",
-    "csvShareFailedMessage": "تعذّرت مشاركة الملف. حاول مرة أخرى."
+    "csvShareFailedMessage": "تعذّرت مشاركة الملف. حاول مرة أخرى.",
+    "archive": "أرشيف",
+    "archiveEmpty": "لا توجد عناصر مؤرشفة",
+    "restore": "استعادة",
+    "permanentDelete": "حذف نهائي",
+    "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك."
 }

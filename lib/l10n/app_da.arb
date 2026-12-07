@@ -77,5 +77,10 @@
     "importFailedMessage": "Sikkerhedskopien kunne ikke importeres. Dine lister er ikke ændret. Prøv igen.",
     "importRestoreFailedMessage": "Importen mislykkedes, og dine tidligere lister kunne ikke gendannes. Importér den sikkerhedskopi, som Pandoo gemte før denne import.",    "exportCsv": "Eksporter CSV",
     "csvFailedMessage": "Filen kunne ikke skrives. Prøv igen.",
-    "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igen."
+    "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igen.",
+    "archive": "Arkiv",
+    "archiveEmpty": "Ingen arkiverede elementer",
+    "restore": "Gendan",
+    "permanentDelete": "Slet permanent",
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes."
 }

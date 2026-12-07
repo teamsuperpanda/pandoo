@@ -295,4 +295,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => '파일을 공유할 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get archive => '보관함';
+
+  @override
+  String get archiveEmpty => '보관된 항목이 없습니다';
+
+  @override
+  String get restore => '복원';
+
+  @override
+  String get permanentDelete => '영구 삭제';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
+  }
 }

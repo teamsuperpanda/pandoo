@@ -299,4 +299,21 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Datoteku nije moguće podijeliti. Pokušajte ponovno.';
+
+  @override
+  String get archive => 'Arhiva';
+
+  @override
+  String get archiveEmpty => 'Nema arhiviranih stavki';
+
+  @override
+  String get restore => 'Vrati';
+
+  @override
+  String get permanentDelete => 'Trajno izbriši';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trajno izbrisati \"$listTitle\"? To se ne može poništiti.';
+  }
 }

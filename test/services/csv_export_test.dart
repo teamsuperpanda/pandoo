@@ -35,6 +35,19 @@ void main() {
         'text,completed\r\n',
       );
     });
+
+    test('skips archived items', () {
+      final list = ListModel(
+        name: 'Mixed',
+        order: 0,
+        items: [
+          TodoItem(text: 'live'),
+          TodoItem(text: 'archived', isArchived: true),
+        ],
+      );
+
+      expect(buildListCsv(list), 'text,completed\r\nlive,false\r\n');
+    });
   });
 
   group('exportListCsv', () {

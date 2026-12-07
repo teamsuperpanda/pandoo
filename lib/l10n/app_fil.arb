@@ -77,5 +77,10 @@
     "importFailedMessage": "Hindi ma-import ang backup. Hindi nabago ang iyong mga listahan. Subukan muli.",
     "importRestoreFailedMessage": "Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.",    "exportCsv": "I-export ang CSV",
     "csvFailedMessage": "Hindi maisulat ang file. Subukan ulit.",
-    "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit."
+    "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit.",
+    "archive": "Archive",
+    "archiveEmpty": "Walang naka-archive na item",
+    "restore": "Ibalik",
+    "permanentDelete": "Permanent na tanggalin",
+    "permanentDeleteConfirmation": "Permanent na tanggalin ang \"{listTitle}\"? Hindi na ito maibabalik."
 }

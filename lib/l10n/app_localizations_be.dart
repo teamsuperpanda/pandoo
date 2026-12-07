@@ -300,4 +300,21 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не ўдалося абагуліць файл. Паспрабуйце яшчэ раз.';
+
+  @override
+  String get archive => 'Архіў';
+
+  @override
+  String get archiveEmpty => 'Няма архіўных элементаў';
+
+  @override
+  String get restore => 'Аднавіць';
+
+  @override
+  String get permanentDelete => 'Выдаліць назаўсёды';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Выдаліць \"$listTitle\" назаўсёды? Гэта нельга адмяніць.';
+  }
 }

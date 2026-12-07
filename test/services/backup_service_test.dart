@@ -69,7 +69,19 @@ void main() {
           pinned: true,
           items: [TodoItem(id: 'item-report', text: 'Write report')],
         ),
-        'Travel': ListModel(name: 'Travel', order: 0),
+        'Travel': ListModel(
+          name: 'Travel',
+          order: 0,
+          items: [
+            TodoItem(
+              id: 'item-old',
+              text: 'Old trip',
+              isCompleted: true,
+              isArchived: true,
+              completedAt: DateTime.utc(2026, 12, 2),
+            ),
+          ],
+        ),
       });
       await listsBox.close();
 
@@ -331,6 +343,46 @@ void main() {
             (error) => error.message,
             'message',
             allOf(contains('schemaVersion'), contains('number')),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects invalid archive fields on an item', () {
+      Map<String, Object?> withItem(Map<String, Object?> item) => {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': '2026-12-06T00:00:00.000Z',
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'A',
+            'order': 0,
+            'pinned': false,
+            'items': [item],
+          },
+        ],
+      };
+      final base = {'id': 'i', 'text': 'Milk', 'isCompleted': false};
+
+      expect(
+        () => parseBackup(jsonEncode(withItem({...base, 'isArchived': 'yes'}))),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('isArchived'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          jsonEncode(withItem({...base, 'completedAt': 'not a date'})),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('completedAt'),
           ),
         ),
       );

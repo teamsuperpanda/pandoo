@@ -77,5 +77,10 @@
     "importFailedMessage": "No s'ha pogut importar la còpia de seguretat. Les teves llistes no s'han modificat. Torna-ho a provar.",
     "importRestoreFailedMessage": "La importació ha fallat i no s'han pogut restaurar les llistes anteriors. Importa la còpia de seguretat que Pandoo va desar abans d'aquesta importació.",    "exportCsv": "Exporta CSV",
     "csvFailedMessage": "No s'ha pogut escriure el fitxer. Torna-ho a provar.",
-    "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar."
+    "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar.",
+    "archive": "Arxiu",
+    "archiveEmpty": "No hi ha elements arxivats",
+    "restore": "Restaura",
+    "permanentDelete": "Suprimeix permanentment",
+    "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer."
 }

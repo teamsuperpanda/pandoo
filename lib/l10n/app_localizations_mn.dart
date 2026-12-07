@@ -299,4 +299,21 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Архивласан зүйл байхгүй';
+
+  @override
+  String get restore => 'Сэргээх';
+
+  @override
+  String get permanentDelete => 'Бүрмөсөн устгах';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.';
+  }
 }

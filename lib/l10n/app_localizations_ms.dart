@@ -298,4 +298,21 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Fail tidak dapat dikongsi. Cuba lagi.';
+
+  @override
+  String get archive => 'Arkib';
+
+  @override
+  String get archiveEmpty => 'Tiada item diarkibkan';
+
+  @override
+  String get restore => 'Pulihkan';
+
+  @override
+  String get permanentDelete => 'Padam secara kekal';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Padam \"$listTitle\" secara kekal? Tindakan ini tidak boleh dibatalkan.';
+  }
 }

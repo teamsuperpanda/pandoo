@@ -299,4 +299,21 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.';
+
+  @override
+  String get archive => 'காப்பகம்';
+
+  @override
+  String get archiveEmpty => 'காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை';
+
+  @override
+  String get restore => 'மீட்டமை';
+
+  @override
+  String get permanentDelete => 'நிரந்தரமாக நீக்கு';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.';
+  }
 }

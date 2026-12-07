@@ -298,4 +298,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
+
+  @override
+  String get archive => 'Lưu trữ';
+
+  @override
+  String get archiveEmpty => 'Không có mục nào được lưu trữ';
+
+  @override
+  String get restore => 'Khôi phục';
+
+  @override
+  String get permanentDelete => 'Xóa vĩnh viễn';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Xóa vĩnh viễn \"$listTitle\"? Không thể hoàn tác thao tác này.';
+  }
 }

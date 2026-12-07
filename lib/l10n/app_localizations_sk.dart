@@ -300,4 +300,21 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Súbor sa nepodarilo zdieľať. Skúste to znova.';
+
+  @override
+  String get archive => 'Archív';
+
+  @override
+  String get archiveEmpty => 'Žiadne archivované položky';
+
+  @override
+  String get restore => 'Obnoviť';
+
+  @override
+  String get permanentDelete => 'Trvalo odstrániť';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Odstrániť \"$listTitle\" natrvalo? Túto akciu nie je možné vrátiť.';
+  }
 }

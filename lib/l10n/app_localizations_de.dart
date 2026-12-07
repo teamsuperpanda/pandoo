@@ -300,4 +300,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Die Datei konnte nicht geteilt werden. Versuche es erneut.';
+
+  @override
+  String get archive => 'Archiv';
+
+  @override
+  String get archiveEmpty => 'Keine archivierten Einträge';
+
+  @override
+  String get restore => 'Wiederherstellen';
+
+  @override
+  String get permanentDelete => 'Endgültig löschen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" endgültig löschen? Das kann nicht rückgängig gemacht werden.';
+  }
 }

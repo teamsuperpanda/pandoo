@@ -298,4 +298,21 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get archive => 'မော်ကွန်း';
+
+  @override
+  String get archiveEmpty => 'မော်ကွန်းတင်ထားသော အရာများ မရှိပါ';
+
+  @override
+  String get restore => 'ပြန်လည်ရယူရန်';
+
+  @override
+  String get permanentDelete => 'အပြီးအပိုင် ဖျက်ပါ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။';
+  }
 }

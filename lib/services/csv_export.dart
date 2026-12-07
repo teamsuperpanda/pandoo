@@ -10,10 +10,10 @@ import 'package:share_plus/share_plus.dart';
 /// RFC 4180 CSV for a single list, one way out to a spreadsheet or another app.
 ///
 /// The JSON backup exists for restore; this is the leaving format, so it
-/// carries no ids and nothing the model does not have.
+/// carries no ids or timestamps and skips archived items.
 
-/// Columns written by [buildListCsv]. There are no due dates or timestamps
-/// because [TodoItem] stores none.
+/// Columns written by [buildListCsv]: the text and whether it is completed.
+/// `completedAt` is not exported; this format has no timestamps.
 const List<String> csvHeader = ['text', 'completed'];
 
 /// Byte order mark so Excel detects UTF-8 instead of the local codepage.
@@ -23,7 +23,8 @@ const String csvBom = '\uFEFF';
 String buildListCsv(ListModel list) {
   final rows = <List<String>>[
     csvHeader,
-    for (final item in list.items) [item.text, '${item.isCompleted}'],
+    for (final item in list.items)
+      if (!item.isArchived) [item.text, '${item.isCompleted}'],
   ];
   return '${rows.map((row) => row.map(_quoteField).join(',')).join('\r\n')}\r\n';
 }

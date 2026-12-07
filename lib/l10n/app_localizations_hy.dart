@@ -298,4 +298,21 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։';
+
+  @override
+  String get archive => 'Արխիվ';
+
+  @override
+  String get archiveEmpty => 'Արխիվացված տարրեր չկան';
+
+  @override
+  String get restore => 'Վերականգնել';
+
+  @override
+  String get permanentDelete => 'Ընդմիշտ ջնջել';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ջնջե՞լ \"$listTitle\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։';
+  }
 }

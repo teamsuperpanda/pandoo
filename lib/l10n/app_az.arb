@@ -77,5 +77,10 @@
     "importFailedMessage": "Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.",
     "importRestoreFailedMessage": "İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.",    "exportCsv": "CSV ixrac et",
     "csvFailedMessage": "Fayl yazıla bilmədi. Yenidən cəhd edin.",
-    "csvShareFailedMessage": "Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin."
+    "csvShareFailedMessage": "Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.",
+    "archive": "Arxiv",
+    "archiveEmpty": "Arxivlənmiş element yoxdur",
+    "restore": "Bərpa et",
+    "permanentDelete": "Birdəfəlik sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz."
 }

@@ -275,31 +275,93 @@ void main() {
     expect(storage.getList('Test')!.items.single.text, 'Milk');
   });
 
-  test('restoreItemsAt puts cleaned items back at their indices', () async {
+  test(
+    'archiveCompletedItems archives completed items without deleting',
+    () async {
+      await mockBox.put(
+        'Test',
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [
+            TodoItem(text: 'Done one', isCompleted: true),
+            TodoItem(text: 'Keep'),
+            TodoItem(text: 'Done two', isCompleted: true),
+          ],
+        ),
+      );
+
+      await storage.archiveCompletedItems('Test');
+
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.text), ['Done one', 'Keep', 'Done two']);
+      expect(items.where((item) => item.isArchived).map((item) => item.text), [
+        'Done one',
+        'Done two',
+      ]);
+      expect(
+        items
+            .where((item) => item.isArchived)
+            .every((item) => item.completedAt != null),
+        isTrue,
+      );
+    },
+  );
+
+  test('setItemArchived restores an archived item to the list', () async {
+    final item = TodoItem(
+      text: 'Done',
+      isCompleted: true,
+      isArchived: true,
+      completedAt: DateTime(2026, 12, 2),
+    );
+    await mockBox.put('Test', ListModel(name: 'Test', order: 0, items: [item]));
+
+    await storage.setItemArchived('Test', item.id, archived: false);
+
+    final restored = storage.getList('Test')!.items.single;
+    expect(restored.isArchived, isFalse);
+    expect(restored.isCompleted, isTrue);
+    expect(restored.completedAt, item.completedAt);
+  });
+
+  test('deleting an archived item removes it permanently', () async {
+    final archived = TodoItem(
+      text: 'Done',
+      isCompleted: true,
+      isArchived: true,
+    );
     await mockBox.put(
       'Test',
       ListModel(
         name: 'Test',
         order: 0,
         items: [
-          TodoItem(text: 'Done one', isCompleted: true),
+          archived,
           TodoItem(text: 'Keep'),
-          TodoItem(text: 'Done two', isCompleted: true),
         ],
       ),
     );
-    final list = storage.getList('Test')!;
-    final entries = <(int, TodoItem)>[(0, list.items[0]), (2, list.items[2])];
 
-    await storage.removeCompletedItems('Test');
+    await storage.deleteItemFromList('Test', archived.id);
+
     expect(storage.getList('Test')!.items.map((item) => item.text), ['Keep']);
+  });
 
-    await storage.restoreItemsAt('Test', entries);
-    expect(storage.getList('Test')!.items.map((item) => item.text), [
-      'Done one',
-      'Keep',
-      'Done two',
-    ]);
+  test('toggleItemCompletion records then clears completedAt', () async {
+    await storage.addList('Test');
+    await storage.addItemToList('Test', 'Milk');
+    final id = storage.getList('Test')!.items.single.id;
+
+    await storage.toggleItemCompletion('Test', id);
+    final completed = storage.getList('Test')!.items.single;
+    expect(completed.isCompleted, isTrue);
+    expect(completed.completedAt, isNotNull);
+
+    await storage.toggleItemCompletion('Test', id);
+    final reopened = storage.getList('Test')!.items.single;
+    expect(reopened.isCompleted, isFalse);
+    expect(reopened.completedAt, isNull);
   });
 
   test('mock box notifies its listeners on put', () async {

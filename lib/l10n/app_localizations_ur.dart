@@ -298,4 +298,21 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get archive => 'محفوظ شدہ';
+
+  @override
+  String get archiveEmpty => 'کوئی محفوظ شدہ آئٹم نہیں';
+
+  @override
+  String get restore => 'بحال کریں';
+
+  @override
+  String get permanentDelete => 'مستقل طور پر حذف کریں';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔';
+  }
 }

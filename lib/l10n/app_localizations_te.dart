@@ -299,4 +299,21 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get archive => 'ఆర్కైవ్';
+
+  @override
+  String get archiveEmpty => 'ఆర్కైవ్ చేసిన అంశాలు లేవు';
+
+  @override
+  String get restore => 'పునరుద్ధరించు';
+
+  @override
+  String get permanentDelete => 'శాశ్వతంగా తొలగించు';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.';
+  }
 }

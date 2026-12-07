@@ -300,4 +300,21 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get archive => 'Мұрағат';
+
+  @override
+  String get archiveEmpty => 'Мұрағатталған элементтер жоқ';
+
+  @override
+  String get restore => 'Қалпына келтіру';
+
+  @override
+  String get permanentDelete => 'Біржола жою';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" біржола жойылсын ба? Бұны қайтару мүмкін емес.';
+  }
 }

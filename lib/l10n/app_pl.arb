@@ -77,5 +77,10 @@
     "importFailedMessage": "Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.",
     "importRestoreFailedMessage": "Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.",    "exportCsv": "Eksportuj CSV",
     "csvFailedMessage": "Nie udało się zapisać pliku. Spróbuj ponownie.",
-    "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie."
+    "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie.",
+    "archive": "Archiwum",
+    "archiveEmpty": "Brak zarchiwizowanych elementów",
+    "restore": "Przywróć",
+    "permanentDelete": "Usuń trwale",
+    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć."
 }

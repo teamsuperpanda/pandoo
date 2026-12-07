@@ -77,5 +77,10 @@
     "importFailedMessage": "Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.",
     "importRestoreFailedMessage": "İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.",    "exportCsv": "CSV dışa aktar",
     "csvFailedMessage": "Dosya yazılamadı. Tekrar deneyin.",
-    "csvShareFailedMessage": "Dosya paylaşılamadı. Tekrar deneyin."
+    "csvShareFailedMessage": "Dosya paylaşılamadı. Tekrar deneyin.",
+    "archive": "Arşiv",
+    "archiveEmpty": "Arşivlenmiş öğe yok",
+    "restore": "Geri yükle",
+    "permanentDelete": "Kalıcı olarak sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
 }

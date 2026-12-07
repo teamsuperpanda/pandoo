@@ -77,5 +77,10 @@
     "importFailedMessage": "Impossibile importare il backup. Le tue liste non sono state modificate. Riprova.",
     "importRestoreFailedMessage": "L'importazione non è riuscita e non è stato possibile ripristinare le liste precedenti. Importa il backup salvato da Pandoo prima di questa importazione.",    "exportCsv": "Esporta CSV",
     "csvFailedMessage": "Impossibile scrivere il file. Riprova.",
-    "csvShareFailedMessage": "Impossibile condividere il file. Riprova."
+    "csvShareFailedMessage": "Impossibile condividere il file. Riprova.",
+    "archive": "Archivio",
+    "archiveEmpty": "Nessun elemento archiviato",
+    "restore": "Ripristina",
+    "permanentDelete": "Elimina definitivamente",
+    "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata."
 }

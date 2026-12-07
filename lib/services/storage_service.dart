@@ -248,7 +248,12 @@ class StorageService {
 
         final updatedItems = list.items.map((item) {
           if (item.id == itemId) {
-            return item.copyWith(isCompleted: !item.isCompleted);
+            final completed = !item.isCompleted;
+            return item.copyWith(
+              isCompleted: completed,
+              completedAt: completed ? DateTime.now() : null,
+              clearCompletedAt: !completed,
+            );
           }
           return item;
         }).toList();
@@ -294,26 +299,6 @@ class StorageService {
     });
   }
 
-  /// Restores items removed by clean-completed at their original indices.
-  Future<void> restoreItemsAt(String listName, List<(int, TodoItem)> entries) {
-    return _lock.synchronized(() async {
-      try {
-        final list = _listsBox.get(listName);
-        if (list == null || entries.isEmpty) return;
-        final items = [...list.items];
-        final ordered = [...entries]..sort((a, b) => a.$1.compareTo(b.$1));
-        for (final entry in ordered) {
-          items.removeWhere((candidate) => candidate.id == entry.$2.id);
-          items.insert(entry.$1.clamp(0, items.length), entry.$2);
-        }
-        await _listsBox.put(listName, list.copyWith(items: items));
-      } catch (e) {
-        debugPrint('StorageService.restoreItemsAt error: $e');
-        rethrow;
-      }
-    });
-  }
-
   /// Restores [item] into the underlying list at [index].
   ///
   /// Used by undo. The index is clamped so a concurrent change cannot throw.
@@ -333,19 +318,46 @@ class StorageService {
     });
   }
 
-  Future<void> removeCompletedItems(String listName) {
+  /// Moves every completed item in [listName] to the archive.
+  Future<void> archiveCompletedItems(String listName) {
     return _lock.synchronized(() async {
       try {
         final list = _listsBox.get(listName);
         if (list == null) return;
 
-        final updatedItems = list.items
-            .where((item) => !item.isCompleted)
-            .toList();
+        final now = DateTime.now();
+        final updatedItems = list.items.map((item) {
+          if (!item.isCompleted || item.isArchived) return item;
+          return item.copyWith(
+            isArchived: true,
+            completedAt: item.completedAt ?? now,
+          );
+        }).toList();
 
         await _listsBox.put(listName, list.copyWith(items: updatedItems));
       } catch (e) {
-        debugPrint('StorageService.removeCompletedItems error: $e');
+        debugPrint('StorageService.archiveCompletedItems error: $e');
+        rethrow;
+      }
+    });
+  }
+
+  Future<void> setItemArchived(
+    String listName,
+    String itemId, {
+    required bool archived,
+  }) {
+    return _lock.synchronized(() async {
+      try {
+        final list = _listsBox.get(listName);
+        if (list == null) return;
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(isArchived: archived);
+        }).toList();
+        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+      } catch (e) {
+        debugPrint('StorageService.setItemArchived error: $e');
         rethrow;
       }
     });

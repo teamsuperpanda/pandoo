@@ -77,5 +77,10 @@
     "importFailedMessage": "Zálohu sa nepodarilo importovať. Vaše zoznamy neboli zmenené. Skúste to znova.",
     "importRestoreFailedMessage": "Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom.",    "exportCsv": "Exportovať CSV",
     "csvFailedMessage": "Súbor sa nepodarilo zapísať. Skúste to znova.",
-    "csvShareFailedMessage": "Súbor sa nepodarilo zdieľať. Skúste to znova."
+    "csvShareFailedMessage": "Súbor sa nepodarilo zdieľať. Skúste to znova.",
+    "archive": "Archív",
+    "archiveEmpty": "Žiadne archivované položky",
+    "restore": "Obnoviť",
+    "permanentDelete": "Trvalo odstrániť",
+    "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť."
 }

@@ -299,4 +299,21 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.';
+
+  @override
+  String get archive => 'Arxiv';
+
+  @override
+  String get archiveEmpty => 'Arxivlənmiş element yoxdur';
+
+  @override
+  String get restore => 'Bərpa et';
+
+  @override
+  String get permanentDelete => 'Birdəfəlik sil';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.';
+  }
 }

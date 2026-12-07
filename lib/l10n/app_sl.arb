@@ -77,5 +77,10 @@
     "importFailedMessage": "Varnostne kopije ni bilo mogoče uvoziti. Tvoji seznami niso bili spremenjeni. Poskusi znova.",
     "importRestoreFailedMessage": "Uvoz ni uspel in prejšnjih seznamov ni bilo mogoče obnoviti. Uvozi varnostno kopijo, ki jo je Pandoo shranil pred tem uvozom.",    "exportCsv": "Izvozi CSV",
     "csvFailedMessage": "Datoteke ni bilo mogoče zapisati. Poskusite znova.",
-    "csvShareFailedMessage": "Datoteke ni bilo mogoče deliti. Poskusite znova."
+    "csvShareFailedMessage": "Datoteke ni bilo mogoče deliti. Poskusite znova.",
+    "archive": "Arhiv",
+    "archiveEmpty": "Ni arhiviranih elementov",
+    "restore": "Obnovi",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti."
 }

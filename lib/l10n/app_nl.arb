@@ -77,5 +77,10 @@
     "importFailedMessage": "De back-up kon niet worden geïmporteerd. Je lijsten zijn niet gewijzigd. Probeer het opnieuw.",
     "importRestoreFailedMessage": "De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.",    "exportCsv": "CSV exporteren",
     "csvFailedMessage": "Het bestand kon niet worden geschreven. Probeer het opnieuw.",
-    "csvShareFailedMessage": "Het bestand kon niet worden gedeeld. Probeer het opnieuw."
+    "csvShareFailedMessage": "Het bestand kon niet worden gedeeld. Probeer het opnieuw.",
+    "archive": "Archief",
+    "archiveEmpty": "Geen gearchiveerde items",
+    "restore": "Herstellen",
+    "permanentDelete": "Permanent verwijderen",
+    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt."
 }

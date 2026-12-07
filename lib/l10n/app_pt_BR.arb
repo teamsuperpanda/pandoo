@@ -77,5 +77,10 @@
     "importFailedMessage": "Não foi possível importar o backup. Suas listas não foram alteradas. Tente novamente.",
     "importRestoreFailedMessage": "A importação falhou e não foi possível restaurar suas listas anteriores. Importe o backup que o Pandoo salvou antes desta importação.",    "exportCsv": "Exportar CSV",
     "csvFailedMessage": "Não foi possível escrever o arquivo. Tente novamente.",
-    "csvShareFailedMessage": "Não foi possível compartilhar o arquivo. Tente novamente."
+    "csvShareFailedMessage": "Não foi possível compartilhar o arquivo. Tente novamente.",
+    "archive": "Arquivo",
+    "archiveEmpty": "Nenhum item arquivado",
+    "restore": "Restaurar",
+    "permanentDelete": "Excluir permanentemente",
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isso não pode ser desfeito."
 }

@@ -300,4 +300,21 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.';
+
+  @override
+  String get archive => 'Αρχείο';
+
+  @override
+  String get archiveEmpty => 'Δεν υπάρχουν αρχειοθετημένα στοιχεία';
+
+  @override
+  String get restore => 'Επαναφορά';
+
+  @override
+  String get permanentDelete => 'Οριστική διαγραφή';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Να διαγραφεί οριστικά το \"$listTitle\"; Αυτό δεν μπορεί να αναιρεθεί.';
+  }
 }

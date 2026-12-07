@@ -298,4 +298,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'A fájl nem osztható meg. Próbálja újra.';
+
+  @override
+  String get archive => 'Archívum';
+
+  @override
+  String get archiveEmpty => 'Nincsenek archivált elemek';
+
+  @override
+  String get restore => 'Visszaállítás';
+
+  @override
+  String get permanentDelete => 'Végleges törlés';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
+  }
 }

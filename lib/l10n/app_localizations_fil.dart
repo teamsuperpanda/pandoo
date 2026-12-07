@@ -298,4 +298,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Hindi maibahagi ang file. Subukan ulit.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'Walang naka-archive na item';
+
+  @override
+  String get restore => 'Ibalik';
+
+  @override
+  String get permanentDelete => 'Permanent na tanggalin';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanent na tanggalin ang \"$listTitle\"? Hindi na ito maibabalik.';
+  }
 }

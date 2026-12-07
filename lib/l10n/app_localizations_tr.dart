@@ -297,4 +297,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Dosya paylaşılamadı. Tekrar deneyin.';
+
+  @override
+  String get archive => 'Arşiv';
+
+  @override
+  String get archiveEmpty => 'Arşivlenmiş öğe yok';
+
+  @override
+  String get restore => 'Geri yükle';
+
+  @override
+  String get permanentDelete => 'Kalıcı olarak sil';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.';
+  }
 }

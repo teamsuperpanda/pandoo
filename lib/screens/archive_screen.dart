@@ -1,0 +1,119 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/shared/app_snackbar.dart';
+
+/// Archived items of one list, with restore and permanent delete.
+class ArchiveScreen extends StatelessWidget {
+  const ArchiveScreen({required this.listTitle, super.key});
+
+  final String listTitle;
+
+  StorageService get _storage => StorageService();
+
+  Future<void> _restore(BuildContext context, TodoItem item) async {
+    try {
+      await _storage.setItemArchived(listTitle, item.id, archived: false);
+    } on Object {
+      if (context.mounted) _showStorageError(context);
+    }
+  }
+
+  Future<void> _delete(BuildContext context, TodoItem item) async {
+    final l10n = context.l10n;
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Semantics(header: true, child: Text(l10n.permanentDelete)),
+            content: Text(
+              l10n.permanentDeleteConfirmation(item.text),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                ),
+                child: Text(l10n.permanentDelete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed || !context.mounted) return;
+    try {
+      await _storage.deleteItemFromList(listTitle, item.id);
+    } on Object {
+      if (context.mounted) _showStorageError(context);
+    }
+  }
+
+  void _showStorageError(BuildContext context) {
+    showErrorSnackBar(
+      context,
+      title: context.l10n.storageErrorTitle,
+      message: context.l10n.storageErrorMessage,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.l10n.archive)),
+      body: SafeArea(
+        child: ValueListenableBuilder<Box<ListModel>>(
+          valueListenable: _storage.getBoxNotifier(),
+          builder: (context, box, _) {
+            final list = box.get(listTitle);
+            final archived =
+                list?.items.where((item) => item.isArchived).toList() ??
+                const <TodoItem>[];
+            if (archived.isEmpty) {
+              return Center(child: Text(context.l10n.archiveEmpty));
+            }
+            return ListView.builder(
+              itemCount: archived.length,
+              itemBuilder: (context, index) {
+                final item = archived.elementAt(index);
+                return ListTile(
+                  title: Text(
+                    item.text,
+                    style: const TextStyle(
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.unarchive_outlined),
+                        tooltip: context.l10n.restore,
+                        onPressed: () => unawaited(_restore(context, item)),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline),
+                        tooltip: context.l10n.delete,
+                        onPressed: () => unawaited(_delete(context, item)),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

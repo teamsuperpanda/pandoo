@@ -298,4 +298,21 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igjen.';
+
+  @override
+  String get archive => 'Arkiv';
+
+  @override
+  String get archiveEmpty => 'Ingen arkiverte elementer';
+
+  @override
+  String get restore => 'Gjenopprett';
+
+  @override
+  String get permanentDelete => 'Slett permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke angres.';
+  }
 }

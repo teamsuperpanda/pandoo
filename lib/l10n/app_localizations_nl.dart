@@ -300,4 +300,21 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Het bestand kon niet worden gedeeld. Probeer het opnieuw.';
+
+  @override
+  String get archive => 'Archief';
+
+  @override
+  String get archiveEmpty => 'Geen gearchiveerde items';
+
+  @override
+  String get restore => 'Herstellen';
+
+  @override
+  String get permanentDelete => 'Permanent verwijderen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.';
+  }
 }

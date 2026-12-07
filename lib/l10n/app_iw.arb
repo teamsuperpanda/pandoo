@@ -77,5 +77,10 @@
     "importFailedMessage": "לא ניתן היה לייבא את הגיבוי. הרשימות שלך לא שונו. נסה שוב.",
     "importRestoreFailedMessage": "הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.",    "exportCsv": "ייצוא CSV",
     "csvFailedMessage": "לא ניתן היה לכתוב את הקובץ. נסה שוב.",
-    "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב."
+    "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב.",
+    "archive": "ארכיון",
+    "archiveEmpty": "אין פריטים בארכיון",
+    "restore": "שחזר",
+    "permanentDelete": "מחיקה לצמיתות",
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו."
 }

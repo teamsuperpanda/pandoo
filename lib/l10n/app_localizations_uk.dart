@@ -299,4 +299,21 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не вдалося поділитися файлом. Спробуйте ще раз.';
+
+  @override
+  String get archive => 'Архів';
+
+  @override
+  String get archiveEmpty => 'Немає архівованих елементів';
+
+  @override
+  String get restore => 'Відновити';
+
+  @override
+  String get permanentDelete => 'Видалити назавжди';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Видалити \"$listTitle\" назавжди? Це неможливо скасувати.';
+  }
 }

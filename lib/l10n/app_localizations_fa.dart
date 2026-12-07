@@ -298,4 +298,21 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get archive => 'بایگانی';
+
+  @override
+  String get archiveEmpty => 'هیچ مورد بایگانی‌شده‌ای وجود ندارد';
+
+  @override
+  String get restore => 'بازیابی';
+
+  @override
+  String get permanentDelete => 'حذف دائمی';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.';
+  }
 }
