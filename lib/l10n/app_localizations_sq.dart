@@ -244,6 +244,53 @@ class AppLocalizationsSq extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importo kopje rezervë';
+
+  @override
+  String get importPreviewTitle => 'Importo kopje rezervë';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Kjo kopje rezervë ka $lists lista dhe $items artikuj.\n$newLists lista janë të reja dhe $replacedLists ekzistojnë tashmë.\n$newItems artikuj janë të re dhe $replacedItems ekzistojnë tashmë.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Zëvendësimi fshin të gjitha listat aktuale. Së pari ruhet një kopje rezervë.';
+
+  @override
+  String get importMerge => 'Bashko';
+
+  @override
+  String get importReplace => 'Zëvendëso të gjitha';
+
+  @override
+  String get importCompleteTitle => 'Importimi përfundoi';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'U importuan $lists lista dhe $items artikuj.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importimi dështoi';
+
+  @override
+  String get importFailedMessage =>
+      'Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
+
+  @override
   String get exportCsv => 'Eksporto CSV';
 
   @override

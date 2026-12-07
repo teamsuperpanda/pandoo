@@ -244,6 +244,53 @@ class AppLocalizationsEt extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Impordi varukoopia';
+
+  @override
+  String get importPreviewTitle => 'Impordi varukoopia';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Selles varukoopias on $lists loendit ja $items üksust.\n$newLists loendit on uued ja $replacedLists on juba olemas.\n$newItems üksust on uued ja $replacedItems on juba olemas.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Asendamine kustutab kõik praegused loendid. Kõigepealt salvestatakse varukoopia.';
+
+  @override
+  String get importMerge => 'Ühenda';
+
+  @override
+  String get importReplace => 'Asenda kõik';
+
+  @override
+  String get importCompleteTitle => 'Import lõpetatud';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imporditi $lists loendit ja $items üksust.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import ebaõnnestus';
+
+  @override
+  String get importFailedMessage =>
+      'Varukoopiat ei saanud importida. Sinu loendid jäid muutmata. Proovi uuesti.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
+
+  @override
   String get exportCsv => 'Ekspordi CSV';
 
   @override

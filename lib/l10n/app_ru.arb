@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Экспорт CSV",
+    "importBackup": "Импортировать резервную копию",
+    "importPreviewTitle": "Импортировать резервную копию",
+    "importPreviewMessage": "В этой резервной копии {lists} списков и {items} элементов.\n{newLists} списков новые, а {replacedLists} уже существуют.\n{newItems} элементов новые, а {replacedItems} уже существуют.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена удаляет все текущие списки. Сначала сохраняется резервная копия.",
+    "importMerge": "Объединить",
+    "importReplace": "Заменить всё",
+    "importCompleteTitle": "Импорт завершён",
+    "importCompleteMessage": "Импортировано {lists} списков и {items} элементов.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не удалось импортировать",
+    "importFailedMessage": "Не удалось импортировать резервную копию. Ваши списки не изменены. Повторите попытку.",
+    "importRestoreFailedMessage": "Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.",    "exportCsv": "Экспорт CSV",
     "csvFailedMessage": "Не удалось записать файл. Попробуйте ещё раз.",
     "csvShareFailedMessage": "Не удалось поделиться файлом. Попробуйте ещё раз."
 }

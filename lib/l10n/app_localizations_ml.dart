@@ -244,6 +244,53 @@ class AppLocalizationsMl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
+
+  @override
+  String get importPreviewTitle => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ഈ ബാക്കപ്പിൽ $lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഉണ്ട്.\n$newLists ലിസ്റ്റുകൾ പുതിയതാണ്, $replacedLists ഇതിനകം ഉണ്ട്.\n$newItems ഇനങ്ങൾ പുതിയതാണ്, $replacedItems ഇതിനകം ഉണ്ട്.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'മാറ്റിസ്ഥാപിക്കുന്നത് നിലവിലുള്ള എല്ലാ ലിസ്റ്റുകളും ഇല്ലാതാക്കും. ആദ്യം ഒരു ബാക്കപ്പ് സേവ് ചെയ്യും.';
+
+  @override
+  String get importMerge => 'ലയിപ്പിക്കുക';
+
+  @override
+  String get importReplace => 'എല്ലാം മാറ്റിസ്ഥാപിക്കുക';
+
+  @override
+  String get importCompleteTitle => 'ഇറക്കുമതി പൂർത്തിയായി';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഇറക്കുമതി ചെയ്തു.';
+  }
+
+  @override
+  String get importFailedTitle => 'ഇറക്കുമതി പരാജയപ്പെട്ടു';
+
+  @override
+  String get importFailedMessage =>
+      'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യാനായില്ല. നിങ്ങളുടെ ലിസ്റ്റുകൾ മാറ്റിയിട്ടില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ഇറക്കുമതി പരാജയപ്പെട്ടു, മുൻ ലിസ്റ്റുകൾ പുനഃസ്ഥാപിക്കാനായില്ല. ഈ ഇറക്കുമതിക്ക് മുമ്പ് Pandoo സംരക്ഷിച്ച ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക.';
+
+  @override
   String get exportCsv => 'CSV എക്‌സ്‌പോർട്ട് ചെയ്യുക';
 
   @override

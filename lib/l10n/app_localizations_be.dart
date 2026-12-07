@@ -244,6 +244,53 @@ class AppLocalizationsBe extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Імпартаваць рэзервовую копію';
+
+  @override
+  String get importPreviewTitle => 'Імпартаваць рэзервовую копію';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Гэтая рэзервовая копія змяшчае $lists спісаў і $items элементаў.\n$newLists спісаў новыя, а $replacedLists ужо існуюць.\n$newItems элементаў новыя, а $replacedItems ужо існуюць.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Замена выдаляе ўсе бягучыя спісы. Спачатку ствараецца рэзервовая копія.';
+
+  @override
+  String get importMerge => 'Аб\'яднаць';
+
+  @override
+  String get importReplace => 'Замяніць усё';
+
+  @override
+  String get importCompleteTitle => 'Імпарт завершаны';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Імпартавана $lists спісаў і $items элементаў.';
+  }
+
+  @override
+  String get importFailedTitle => 'Не ўдалося імпартаваць';
+
+  @override
+  String get importFailedMessage =>
+      'Не ўдалося імпартаваць рэзервовую копію. Вашыя спісы не зменены. Паспрабуйце яшчэ раз.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Імпарт не ўдаўся, і папярэднія спісы не ўдалося аднавіць. Імпартуйце рэзервовую копію, якую Pandoo захаваў перад гэтым імпартам.';
+
+  @override
   String get exportCsv => 'Экспарт CSV';
 
   @override

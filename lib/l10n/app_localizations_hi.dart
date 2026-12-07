@@ -243,6 +243,53 @@ class AppLocalizationsHi extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'बैकअप आयात करें';
+
+  @override
+  String get importPreviewTitle => 'बैकअप आयात करें';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'इस बैकअप में $lists सूचियाँ और $items आइटम हैं।\n$newLists सूचियाँ नई हैं और $replacedLists पहले से मौजूद हैं।\n$newItems आइटम नए हैं और $replacedItems पहले से मौजूद हैं।';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'बदलने पर सभी मौजूदा सूचियाँ हट जाती हैं। पहले एक बैकअप सहेजा जाता है।';
+
+  @override
+  String get importMerge => 'मिलाएँ';
+
+  @override
+  String get importReplace => 'सभी बदलें';
+
+  @override
+  String get importCompleteTitle => 'आयात पूर्ण';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists सूचियाँ और $items आइटम आयात किए गए।';
+  }
+
+  @override
+  String get importFailedTitle => 'आयात विफल';
+
+  @override
+  String get importFailedMessage =>
+      'बैकअप आयात नहीं हो सका। आपकी सूचियाँ नहीं बदली गईं। फिर से प्रयास करें।';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'आयात विफल रहा और आपकी पिछली सूचियाँ पुनर्स्थापित नहीं हो सकीं। इस आयात से पहले Pandoo द्वारा सहेजा गया बैकअप आयात करें।';
+
+  @override
   String get exportCsv => 'CSV निर्यात करें';
 
   @override

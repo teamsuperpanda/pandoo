@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV निर्यात करा",
+    "importBackup": "बॅकअप आयात करा",
+    "importPreviewTitle": "बॅकअप आयात करा",
+    "importPreviewMessage": "या बॅकअपमध्ये {lists} याद्या आणि {items} आयटम आहेत.\n{newLists} याद्या नवीन आहेत आणि {replacedLists} आधीपासून आहेत.\n{newItems} आयटम नवीन आहेत आणि {replacedItems} आधीपासून आहेत.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "बदलल्यास सर्व सध्याच्या याद्या हटवल्या जातील. आधी बॅकअप जतन केला जातो.",
+    "importMerge": "विलीन करा",
+    "importReplace": "सर्व बदला",
+    "importCompleteTitle": "आयात पूर्ण",
+    "importCompleteMessage": "{lists} याद्या आणि {items} आयटम आयात केले.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "आयात अयशस्वी",
+    "importFailedMessage": "बॅकअप आयात करता आला नाही. तुमच्या याद्या बदलल्या नाहीत. पुन्हा प्रयत्न करा.",
+    "importRestoreFailedMessage": "आयात अयशस्वी झाले आणि तुमच्या आधीच्या याद्या पुनर्संचयित करता आल्या नाहीत. या आयातीपूर्वी Pandoo ने जतन केलेला बॅकअप आयात करा.",    "exportCsv": "CSV निर्यात करा",
     "csvFailedMessage": "फाइल लिहिता आली नाही. पुन्हा प्रयत्न करा.",
     "csvShareFailedMessage": "फाइल शेअर करता आली नाही. पुन्हा प्रयत्न करा."
 }

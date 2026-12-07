@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Експорт на CSV",
+    "importBackup": "Импортиране на резервно копие",
+    "importPreviewTitle": "Импортиране на резервно копие",
+    "importPreviewMessage": "Това резервно копие има {lists} списъка и {items} елемента.\n{newLists} списъка са нови, а {replacedLists} вече съществуват.\n{newItems} елемента са нови, а {replacedItems} вече съществуват.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Заместването изтрива всички текущи списъци. Първо се запазва резервно копие.",
+    "importMerge": "Обединяване",
+    "importReplace": "Замести всички",
+    "importCompleteTitle": "Импортирането е завършено",
+    "importCompleteMessage": "Импортирани {lists} списъка и {items} елемента.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Импортирането не бе успешно",
+    "importFailedMessage": "Резервното копие не можа да бъде импортирано. Списъците ви не са променени. Опитайте отново.",
+    "importRestoreFailedMessage": "Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.",    "exportCsv": "Експорт на CSV",
     "csvFailedMessage": "Файлът не можа да бъде записан. Опитайте отново.",
     "csvShareFailedMessage": "Файлът не можа да бъде споделен. Опитайте отново."
 }

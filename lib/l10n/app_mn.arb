@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV экспортлох",
+    "importBackup": "Нөөц хуулбарыг импортлох",
+    "importPreviewTitle": "Нөөц хуулбарыг импортлох",
+    "importPreviewMessage": "Энэ нөөц хуулбарт {lists} жагсаалт, {items} зүйл байна.\n{newLists} жагсаалт шинэ, {replacedLists} аль хэдийн байна.\n{newItems} зүйл шинэ, {replacedItems} аль хэдийн байна.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Орлуулах нь одоогийн бүх жагсаалтыг устгана. Эхлээд нөөц хуулбар хадгалагдана.",
+    "importMerge": "Нэгтгэх",
+    "importReplace": "Бүгдийг орлуулах",
+    "importCompleteTitle": "Импорт дууссан",
+    "importCompleteMessage": "{lists} жагсаалт, {items} зүйл импортлогдлоо.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Импорт амжилтгүй боллоо",
+    "importFailedMessage": "Нөөц хуулбарыг импортлож чадсангүй. Таны жагсаалтууд өөрчлөгдөөгүй. Дахин оролдоно уу.",
+    "importRestoreFailedMessage": "Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.",    "exportCsv": "CSV экспортлох",
     "csvFailedMessage": "Файлыг бичиж чадсангүй. Дахин оролдоно уу.",
     "csvShareFailedMessage": "Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу."
 }

@@ -244,6 +244,53 @@ class AppLocalizationsMn extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Нөөц хуулбарыг импортлох';
+
+  @override
+  String get importPreviewTitle => 'Нөөц хуулбарыг импортлох';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Энэ нөөц хуулбарт $lists жагсаалт, $items зүйл байна.\n$newLists жагсаалт шинэ, $replacedLists аль хэдийн байна.\n$newItems зүйл шинэ, $replacedItems аль хэдийн байна.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Орлуулах нь одоогийн бүх жагсаалтыг устгана. Эхлээд нөөц хуулбар хадгалагдана.';
+
+  @override
+  String get importMerge => 'Нэгтгэх';
+
+  @override
+  String get importReplace => 'Бүгдийг орлуулах';
+
+  @override
+  String get importCompleteTitle => 'Импорт дууссан';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists жагсаалт, $items зүйл импортлогдлоо.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импорт амжилтгүй боллоо';
+
+  @override
+  String get importFailedMessage =>
+      'Нөөц хуулбарыг импортлож чадсангүй. Таны жагсаалтууд өөрчлөгдөөгүй. Дахин оролдоно уу.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
+
+  @override
   String get exportCsv => 'CSV экспортлох';
 
   @override

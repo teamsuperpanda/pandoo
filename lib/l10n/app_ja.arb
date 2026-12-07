@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV をエクスポート",
+    "importBackup": "バックアップをインポート",
+    "importPreviewTitle": "バックアップをインポート",
+    "importPreviewMessage": "このバックアップには{lists}件のリストと{items}件の項目があります。\n{newLists}件のリストが新規、{replacedLists}件は既存です。\n{newItems}件の項目が新規、{replacedItems}件は既存です。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "置き換えると現在のすべてのリストが削除されます。先にバックアップが保存されます。",
+    "importMerge": "結合",
+    "importReplace": "すべて置き換え",
+    "importCompleteTitle": "インポート完了",
+    "importCompleteMessage": "{lists}件のリストと{items}件の項目をインポートしました。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "インポートに失敗しました",
+    "importFailedMessage": "バックアップを読み込めませんでした。リストは変更されていません。もう一度お試しください。",
+    "importRestoreFailedMessage": "読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。",    "exportCsv": "CSV をエクスポート",
     "csvFailedMessage": "ファイルを書き込めませんでした。もう一度お試しください。",
     "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。"
 }

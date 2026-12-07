@@ -244,6 +244,53 @@ class AppLocalizationsId extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Impor cadangan';
+
+  @override
+  String get importPreviewTitle => 'Impor cadangan';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cadangan ini memiliki $lists daftar dan $items item.\n$newLists daftar baru dan $replacedLists sudah ada.\n$newItems item baru dan $replacedItems sudah ada.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ganti menghapus semua daftar saat ini. Cadangan disimpan terlebih dahulu.';
+
+  @override
+  String get importMerge => 'Gabung';
+
+  @override
+  String get importReplace => 'Ganti semua';
+
+  @override
+  String get importCompleteTitle => 'Impor selesai';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists daftar dan $items item diimpor.';
+  }
+
+  @override
+  String get importFailedTitle => 'Impor gagal';
+
+  @override
+  String get importFailedMessage =>
+      'Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.';
+
+  @override
   String get exportCsv => 'Ekspor CSV';
 
   @override

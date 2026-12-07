@@ -243,6 +243,53 @@ class AppLocalizationsSr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Увези резервну копију';
+
+  @override
+  String get importPreviewTitle => 'Увези резервну копију';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ова резервна копија има $lists листа и $items ставки.\n$newLists листа су нова, а $replacedLists већ постоје.\n$newItems ставки су нове, а $replacedItems већ постоје.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Замена брише све тренутне листе. Прво се чува резервна копија.';
+
+  @override
+  String get importMerge => 'Споји';
+
+  @override
+  String get importReplace => 'Замени све';
+
+  @override
+  String get importCompleteTitle => 'Увоз је завршен';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Увезено $lists листа и $items ставки.';
+  }
+
+  @override
+  String get importFailedTitle => 'Увоз није успео';
+
+  @override
+  String get importFailedMessage =>
+      'Резервну копију није било могуће увести. Ваше листе нису промењене. Покушајте поново.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Увоз није успео и претходне листе није било могуће вратити. Увезите резервну копију коју је Pandoo сачувао пре овог увоза.';
+
+  @override
   String get exportCsv => 'Извези CSV';
 
   @override

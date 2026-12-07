@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Exportera CSV",
+    "importBackup": "Importera säkerhetskopia",
+    "importPreviewTitle": "Importera säkerhetskopia",
+    "importPreviewMessage": "Den här säkerhetskopian har {lists} listor och {items} objekt.\n{newLists} listor är nya och {replacedLists} finns redan.\n{newItems} objekt är nya och {replacedItems} finns redan.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ersättning tar bort alla nuvarande listor. En säkerhetskopia sparas först.",
+    "importMerge": "Slå samman",
+    "importReplace": "Ersätt alla",
+    "importCompleteTitle": "Import klar",
+    "importCompleteMessage": "Importerade {lists} listor och {items} objekt.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importen misslyckades",
+    "importFailedMessage": "Säkerhetskopian kunde inte importeras. Dina listor ändrades inte. Försök igen.",
+    "importRestoreFailedMessage": "Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.",    "exportCsv": "Exportera CSV",
     "csvFailedMessage": "Filen kunde inte skrivas. Försök igen.",
     "csvShareFailedMessage": "Filen kunde inte delas. Försök igen."
 }

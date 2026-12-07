@@ -243,6 +243,53 @@ class AppLocalizationsBn extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'ব্যাকআপ আমদানি করুন';
+
+  @override
+  String get importPreviewTitle => 'ব্যাকআপ আমদানি করুন';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'এই ব্যাকআপে $listsটি তালিকা এবং $itemsটি আইটেম আছে।\n$newListsটি তালিকা নতুন এবং $replacedListsটি আগে থেকেই আছে।\n$newItemsটি আইটেম নতুন এবং $replacedItemsটি আগে থেকেই আছে।';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'প্রতিস্থাপন সব বর্তমান তালিকা মুছে ফেলে। আগে একটি ব্যাকআপ সংরক্ষণ করা হয়।';
+
+  @override
+  String get importMerge => 'একত্র করুন';
+
+  @override
+  String get importReplace => 'সব প্রতিস্থাপন করুন';
+
+  @override
+  String get importCompleteTitle => 'আমদানি সম্পন্ন';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$listsটি তালিকা এবং $itemsটি আইটেম আমদানি করা হয়েছে।';
+  }
+
+  @override
+  String get importFailedTitle => 'আমদানি ব্যর্থ হয়েছে';
+
+  @override
+  String get importFailedMessage =>
+      'ব্যাকআপটি আমদানি করা যায়নি। আপনার তালিকাগুলি পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
+
+  @override
   String get exportCsv => 'CSV এক্সপোর্ট করুন';
 
   @override

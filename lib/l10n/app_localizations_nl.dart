@@ -244,6 +244,53 @@ class AppLocalizationsNl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Back-up importeren';
+
+  @override
+  String get importPreviewTitle => 'Back-up importeren';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Deze back-up heeft $lists lijsten en $items items.\n$newLists lijsten zijn nieuw en $replacedLists bestaan al.\n$newItems items zijn nieuw en $replacedItems bestaan al.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Vervangen verwijdert alle huidige lijsten. Eerst wordt een back-up opgeslagen.';
+
+  @override
+  String get importMerge => 'Samenvoegen';
+
+  @override
+  String get importReplace => 'Alles vervangen';
+
+  @override
+  String get importCompleteTitle => 'Import voltooid';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists lijsten en $items items geïmporteerd.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import mislukt';
+
+  @override
+  String get importFailedMessage =>
+      'De back-up kon niet worden geïmporteerd. Je lijsten zijn niet gewijzigd. Probeer het opnieuw.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.';
+
+  @override
   String get exportCsv => 'CSV exporteren';
 
   @override

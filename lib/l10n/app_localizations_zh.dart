@@ -243,6 +243,51 @@ class AppLocalizationsZh extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => '导入备份';
+
+  @override
+  String get importPreviewTitle => '导入备份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此备份包含 $lists 个列表和 $items 个项目。\n$newLists 个列表是新的，$replacedLists 个已存在。\n$newItems 个项目是新的，$replacedItems 个已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '替换会删除所有当前列表。系统会先保存一份备份。';
+
+  @override
+  String get importMerge => '合并';
+
+  @override
+  String get importReplace => '全部替换';
+
+  @override
+  String get importCompleteTitle => '导入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已导入 $lists 个列表和 $items 个项目。';
+  }
+
+  @override
+  String get importFailedTitle => '导入失败';
+
+  @override
+  String get importFailedMessage => '无法导入备份。你的列表未被更改。请重试。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
+
+  @override
   String get exportCsv => '导出 CSV';
 
   @override
@@ -350,6 +395,51 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => '导入备份';
+
+  @override
+  String get importPreviewTitle => '导入备份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此备份包含 $lists 个列表和 $items 个项目。\n$newLists 个列表是新的，$replacedLists 个已存在。\n$newItems 个项目是新的，$replacedItems 个已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '替换会删除所有当前列表。系统会先保存一份备份。';
+
+  @override
+  String get importMerge => '合并';
+
+  @override
+  String get importReplace => '全部替换';
+
+  @override
+  String get importCompleteTitle => '导入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已导入 $lists 个列表和 $items 个项目。';
+  }
+
+  @override
+  String get importFailedTitle => '导入失败';
+
+  @override
+  String get importFailedMessage => '无法导入备份。你的列表未被更改。请重试。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 
   @override
   String get exportCsv => '导出 CSV';
@@ -461,6 +551,51 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
+  String get importBackup => '匯入備份';
+
+  @override
+  String get importPreviewTitle => '匯入備份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此備份包含 $lists 個清單和 $items 個項目。\n$newLists 個清單是新的，$replacedLists 個已存在。\n$newItems 個項目是新的，$replacedItems 個已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '取代會刪除所有目前清單。系統會先儲存一份備份。';
+
+  @override
+  String get importMerge => '合併';
+
+  @override
+  String get importReplace => '全部取代';
+
+  @override
+  String get importCompleteTitle => '匯入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已匯入 $lists 個清單和 $items 個項目。';
+  }
+
+  @override
+  String get importFailedTitle => '匯入失敗';
+
+  @override
+  String get importFailedMessage => '無法匯入備份。你的清單未被變更。請再試一次。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
+
+  @override
   String get exportCsv => '匯出 CSV';
 
   @override
@@ -568,6 +703,51 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => '匯入備份';
+
+  @override
+  String get importPreviewTitle => '匯入備份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此備份包含 $lists 個清單和 $items 個項目。\n$newLists 個清單是新的，$replacedLists 個已存在。\n$newItems 個項目是新的，$replacedItems 個已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '取代會刪除所有目前清單。系統會先儲存一份備份。';
+
+  @override
+  String get importMerge => '合併';
+
+  @override
+  String get importReplace => '全部取代';
+
+  @override
+  String get importCompleteTitle => '匯入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已匯入 $lists 個清單和 $items 個項目。';
+  }
+
+  @override
+  String get importFailedTitle => '匯入失敗';
+
+  @override
+  String get importFailedMessage => '無法匯入備份。你的清單未被變更。請再試一次。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 
   @override
   String get exportCsv => '匯出 CSV';

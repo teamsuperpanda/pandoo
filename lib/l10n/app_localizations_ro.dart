@@ -244,6 +244,53 @@ class AppLocalizationsRo extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importă copie de siguranță';
+
+  @override
+  String get importPreviewTitle => 'Importă copie de siguranță';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Această copie de siguranță are $lists liste și $items elemente.\n$newLists liste sunt noi și $replacedLists există deja.\n$newItems elemente sunt noi și $replacedItems există deja.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Înlocuirea șterge toate listele curente. Mai întâi se salvează o copie de siguranță.';
+
+  @override
+  String get importMerge => 'Îmbină';
+
+  @override
+  String get importReplace => 'Înlocuiește tot';
+
+  @override
+  String get importCompleteTitle => 'Import finalizat';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'S-au importat $lists liste și $items elemente.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importul a eșuat';
+
+  @override
+  String get importFailedMessage =>
+      'Copia de siguranță nu a putut fi importată. Listele tale nu au fost modificate. Încearcă din nou.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
+
+  @override
   String get exportCsv => 'Exportă CSV';
 
   @override

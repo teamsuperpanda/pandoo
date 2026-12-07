@@ -244,6 +244,53 @@ class AppLocalizationsEu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Inportatu babeskopia';
+
+  @override
+  String get importPreviewTitle => 'Inportatu babeskopia';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Babeskopia honek $lists zerrenda eta $items elementu ditu.\n$newLists zerrenda berriak dira eta $replacedLists jada badaude.\n$newItems elementu berriak dira eta $replacedItems jada badaude.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ordezkatzeak uneko zerrenda guztiak ezabatzen ditu. Lehenengo babeskopia bat gordetzen da.';
+
+  @override
+  String get importMerge => 'Batu';
+
+  @override
+  String get importReplace => 'Ordeztu guztiak';
+
+  @override
+  String get importCompleteTitle => 'Inportazioa osatu da';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists zerrenda eta $items elementu inportatu dira.';
+  }
+
+  @override
+  String get importFailedTitle => 'Inportazioak huts egin du';
+
+  @override
+  String get importFailedMessage =>
+      'Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
+
+  @override
   String get exportCsv => 'Esportatu CSV';
 
   @override

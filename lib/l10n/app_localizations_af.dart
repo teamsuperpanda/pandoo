@@ -244,6 +244,53 @@ class AppLocalizationsAf extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Voer rugsteun in';
+
+  @override
+  String get importPreviewTitle => 'Voer rugsteun in';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Hierdie rugsteun het $lists lyste en $items items.\n$newLists lyste is nuut en $replacedLists bestaan reeds.\n$newItems items is nuut en $replacedItems bestaan reeds.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Vervang verwyder elke huidige lys. \'n Rugsteun word eers gestoor.';
+
+  @override
+  String get importMerge => 'Saamvoeg';
+
+  @override
+  String get importReplace => 'Vervang alles';
+
+  @override
+  String get importCompleteTitle => 'Invoer voltooi';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Het $lists lyste en $items items ingevoer.';
+  }
+
+  @override
+  String get importFailedTitle => 'Invoer het misluk';
+
+  @override
+  String get importFailedMessage =>
+      'Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
+
+  @override
   String get exportCsv => 'Voer CSV uit';
 
   @override

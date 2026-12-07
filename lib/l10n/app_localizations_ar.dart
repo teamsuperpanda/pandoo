@@ -243,6 +243,53 @@ class AppLocalizationsAr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'استيراد نسخة احتياطية';
+
+  @override
+  String get importPreviewTitle => 'استيراد نسخة احتياطية';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'تحتوي هذه النسخة الاحتياطية على $lists قوائم و$items عناصر.\n$newLists قوائم جديدة و$replacedLists موجودة بالفعل.\n$newItems عناصر جديدة و$replacedItems موجودة بالفعل.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'الاستبدال يحذف كل القوائم الحالية. يتم حفظ نسخة احتياطية أولاً.';
+
+  @override
+  String get importMerge => 'دمج';
+
+  @override
+  String get importReplace => 'استبدال الكل';
+
+  @override
+  String get importCompleteTitle => 'اكتمل الاستيراد';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'تم استيراد $lists قوائم و$items عناصر.';
+  }
+
+  @override
+  String get importFailedTitle => 'فشل الاستيراد';
+
+  @override
+  String get importFailedMessage =>
+      'تعذّر استيراد النسخة الاحتياطية. لم يتم تغيير قوائمك. حاول مرة أخرى.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
+
+  @override
   String get exportCsv => 'تصدير CSV';
 
   @override

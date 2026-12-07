@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV ixrac et",
+    "importBackup": "Ehtiyat nüsxəni idxal et",
+    "importPreviewTitle": "Ehtiyat nüsxəni idxal et",
+    "importPreviewMessage": "Bu ehtiyat nüsxədə {lists} siyahı və {items} element var.\n{newLists} siyahı yenidir və {replacedLists} artıq mövcuddur.\n{newItems} element yenidir və {replacedItems} artıq mövcuddur.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Dəyişdirmə bütün mövcud siyahıları silir. Əvvəlcə ehtiyat nüsxə saxlanılır.",
+    "importMerge": "Birləşdir",
+    "importReplace": "Hamısını dəyişdir",
+    "importCompleteTitle": "İdxal tamamlandı",
+    "importCompleteMessage": "{lists} siyahı və {items} element idxal edildi.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "İdxal alınmadı",
+    "importFailedMessage": "Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.",
+    "importRestoreFailedMessage": "İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.",    "exportCsv": "CSV ixrac et",
     "csvFailedMessage": "Fayl yazıla bilmədi. Yenidən cəhd edin.",
     "csvShareFailedMessage": "Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin."
 }

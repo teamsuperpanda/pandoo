@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV ರಫ್ತು ಮಾಡಿ",
+    "importBackup": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ",
+    "importPreviewTitle": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ",
+    "importPreviewMessage": "ಈ ಬ್ಯಾಕಪ್ನಲ್ಲಿ {lists} ಪಟ್ಟಿಗಳು ಮತ್ತು {items} ಐಟಂಗಳು ಇವೆ.\n{newLists} ಪಟ್ಟಿಗಳು ಹೊಸದು ಮತ್ತು {replacedLists} ಈಗಾಗಲೇ ಇವೆ.\n{newItems} ಐಟಂಗಳು ಹೊಸದು ಮತ್ತು {replacedItems} ಈಗಾಗಲೇ ಇವೆ.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "ಬದಲಾಯಿಸುವುದು ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+    "importMerge": "ವಿಲೀನ ಮಾಡಿ",
+    "importReplace": "ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ",
+    "importCompleteTitle": "ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "importCompleteMessage": "{lists} ಪಟ್ಟಿಗಳು ಮತ್ತು {items} ಐಟಂಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "ಆಮದು ವಿಫಲವಾಗಿದೆ",
+    "importFailedMessage": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "importRestoreFailedMessage": "ಆಮದು ವಿಫಲವಾಯಿತು ಮತ್ತು ನಿಮ್ಮ ಹಿಂದಿನ ಪಟ್ಟಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಆಮದಿಗೆ ಮೊದಲು Pandoo ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಿ.",    "exportCsv": "CSV ರಫ್ತು ಮಾಡಿ",
     "csvFailedMessage": "ಫೈಲ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "csvShareFailedMessage": "ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 }

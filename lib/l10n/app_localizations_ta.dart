@@ -244,6 +244,53 @@ class AppLocalizationsTa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'காப்புப்பிரதியை இறக்குமதி செய்';
+
+  @override
+  String get importPreviewTitle => 'காப்புப்பிரதியை இறக்குமதி செய்';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'இந்த காப்புப்பிரதியில் $lists பட்டியல்களும் $items உருப்படிகளும் உள்ளன.\n$newLists பட்டியல்கள் புதியவை, $replacedLists ஏற்கனவே உள்ளன.\n$newItems உருப்படிகள் புதியவை, $replacedItems ஏற்கனவே உள்ளன.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'மாற்றீடு தற்போதைய அனைத்து பட்டியல்களையும் நீக்கும். முதலில் ஒரு காப்புப்பிரதி சேமிக்கப்படும்.';
+
+  @override
+  String get importMerge => 'இணை';
+
+  @override
+  String get importReplace => 'அனைத்தையும் மாற்று';
+
+  @override
+  String get importCompleteTitle => 'இறக்குமதி முடிந்தது';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists பட்டியல்களும் $items உருப்படிகளும் இறக்குமதி செய்யப்பட்டன.';
+  }
+
+  @override
+  String get importFailedTitle => 'இறக்குமதி தோல்வியடைந்தது';
+
+  @override
+  String get importFailedMessage =>
+      'காப்புப்பிரதியை இறக்குமதி செய்ய முடியவில்லை. உங்கள் பட்டியல்கள் மாற்றப்படவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.';
+
+  @override
   String get exportCsv => 'CSV ஏற்றுமதி செய்';
 
   @override

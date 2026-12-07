@@ -244,6 +244,53 @@ class AppLocalizationsMy extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'အရန်မိတ္တူ တင်သွင်းရန်';
+
+  @override
+  String get importPreviewTitle => 'အရန်မိတ္တူ တင်သွင်းရန်';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ဤအရန်မိတ္တူတွင် စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခု ရှိသည်။\nစာရင်း $newLists ခုသည် အသစ်ဖြစ်ပြီး $replacedLists ခု ရှိပြီးဖြစ်သည်။\nပစ္စည်း $newItems ခုသည် အသစ်ဖြစ်ပြီး $replacedItems ခု ရှိပြီးဖြစ်သည်။';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'အစားထိုးခြင်းသည် လက်ရှိစာရင်းအားလုံးကို ဖျက်ပစ်သည်။ ဦးစွာ အရန်မိတ္တူကို သိမ်းဆည်းသည်။';
+
+  @override
+  String get importMerge => 'ပေါင်းစည်းရန်';
+
+  @override
+  String get importReplace => 'အားလုံး အစားထိုးရန်';
+
+  @override
+  String get importCompleteTitle => 'တင်သွင်းမှု ပြီးစီးသည်';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခုကို တင်သွင်းပြီးပါပြီ။';
+  }
+
+  @override
+  String get importFailedTitle => 'တင်သွင်းမှု မအောင်မြင်ပါ';
+
+  @override
+  String get importFailedMessage =>
+      'အရန်ကူးချက်ကို တင်သွင်း၍ မရပါ။ သင့်စာရင်းများ မပြောင်းလဲပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
+
+  @override
   String get exportCsv => 'CSV တင်ပို့ရန်';
 
   @override

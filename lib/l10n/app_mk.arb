@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Извези CSV",
+    "importBackup": "Увези резервна копија",
+    "importPreviewTitle": "Увези резервна копија",
+    "importPreviewMessage": "Оваа резервна копија има {lists} списоци и {items} ставки.\n{newLists} списоци се нови, а {replacedLists} веќе постојат.\n{newItems} ставки се нови, а {replacedItems} веќе постојат.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замената ги брише сите тековни списоци. Прво се зачувува резервна копија.",
+    "importMerge": "Спој",
+    "importReplace": "Замени сè",
+    "importCompleteTitle": "Увозот е завршен",
+    "importCompleteMessage": "Увезени {lists} списоци и {items} ставки.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Увозот не успеа",
+    "importFailedMessage": "Резервната копија не можеше да се увезе. Вашите списоци не се променети. Обидете се повторно.",
+    "importRestoreFailedMessage": "Увозот не успеа и претходните списоци не можеа да се вратат. Увезете ја резервната копија што Pandoo ја зачува пред овој увоз.",    "exportCsv": "Извези CSV",
     "csvFailedMessage": "Датотеката не може да се запише. Обидете се повторно.",
     "csvShareFailedMessage": "Датотеката не може да се сподели. Обидете се повторно."
 }

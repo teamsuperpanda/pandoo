@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV exporteren",
+    "importBackup": "Back-up importeren",
+    "importPreviewTitle": "Back-up importeren",
+    "importPreviewMessage": "Deze back-up heeft {lists} lijsten en {items} items.\n{newLists} lijsten zijn nieuw en {replacedLists} bestaan al.\n{newItems} items zijn nieuw en {replacedItems} bestaan al.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Vervangen verwijdert alle huidige lijsten. Eerst wordt een back-up opgeslagen.",
+    "importMerge": "Samenvoegen",
+    "importReplace": "Alles vervangen",
+    "importCompleteTitle": "Import voltooid",
+    "importCompleteMessage": "{lists} lijsten en {items} items geïmporteerd.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import mislukt",
+    "importFailedMessage": "De back-up kon niet worden geïmporteerd. Je lijsten zijn niet gewijzigd. Probeer het opnieuw.",
+    "importRestoreFailedMessage": "De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.",    "exportCsv": "CSV exporteren",
     "csvFailedMessage": "Het bestand kon niet worden geschreven. Probeer het opnieuw.",
     "csvShareFailedMessage": "Het bestand kon niet worden gedeeld. Probeer het opnieuw."
 }

@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Εξαγωγή CSV",
+    "importBackup": "Εισαγωγή αντιγράφου ασφαλείας",
+    "importPreviewTitle": "Εισαγωγή αντιγράφου ασφαλείας",
+    "importPreviewMessage": "Αυτό το αντίγραφο ασφαλείας έχει {lists} λίστες και {items} στοιχεία.\n{newLists} λίστες είναι νέες και {replacedLists} υπάρχουν ήδη.\n{newItems} στοιχεία είναι νέα και {replacedItems} υπάρχουν ήδη.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Η αντικατάσταση διαγράφει όλες τις τρέχουσες λίστες. Πρώτα αποθηκεύεται ένα αντίγραφο ασφαλείας.",
+    "importMerge": "Συγχώνευση",
+    "importReplace": "Αντικατάσταση όλων",
+    "importCompleteTitle": "Η εισαγωγή ολοκληρώθηκε",
+    "importCompleteMessage": "Εισήχθησαν {lists} λίστες και {items} στοιχεία.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Η εισαγωγή απέτυχε",
+    "importFailedMessage": "Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας. Οι λίστες σας δεν άλλαξαν. Δοκιμάστε ξανά.",
+    "importRestoreFailedMessage": "Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.",    "exportCsv": "Εξαγωγή CSV",
     "csvFailedMessage": "Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά.",
     "csvShareFailedMessage": "Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά."
 }

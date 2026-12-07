@@ -244,6 +244,53 @@ class AppLocalizationsDa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importér sikkerhedskopi';
+
+  @override
+  String get importPreviewTitle => 'Importér sikkerhedskopi';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Denne sikkerhedskopi har $lists lister og $items elementer.\n$newLists lister er nye, og $replacedLists findes allerede.\n$newItems elementer er nye, og $replacedItems findes allerede.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Erstatning sletter alle nuværende lister. Der gemmes først en sikkerhedskopi.';
+
+  @override
+  String get importMerge => 'Flet';
+
+  @override
+  String get importReplace => 'Erstat alle';
+
+  @override
+  String get importCompleteTitle => 'Import fuldført';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importerede $lists lister og $items elementer.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import mislykkedes';
+
+  @override
+  String get importFailedMessage =>
+      'Sikkerhedskopien kunne ikke importeres. Dine lister er ikke ændret. Prøv igen.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importen mislykkedes, og dine tidligere lister kunne ikke gendannes. Importér den sikkerhedskopi, som Pandoo gemte før denne import.';
+
+  @override
   String get exportCsv => 'Eksporter CSV';
 
   @override

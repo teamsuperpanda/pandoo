@@ -244,6 +244,53 @@ class AppLocalizationsMs extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Import sandaran';
+
+  @override
+  String get importPreviewTitle => 'Import sandaran';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Sandaran ini mempunyai $lists senarai dan $items item.\n$newLists senarai baharu dan $replacedLists sudah wujud.\n$newItems item baharu dan $replacedItems sudah wujud.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ganti memadam semua senarai semasa. Sandaran disimpan terlebih dahulu.';
+
+  @override
+  String get importMerge => 'Gabung';
+
+  @override
+  String get importReplace => 'Ganti semua';
+
+  @override
+  String get importCompleteTitle => 'Import selesai';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists senarai dan $items item diimport.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import gagal';
+
+  @override
+  String get importFailedMessage =>
+      'Sandaran tidak dapat diimport. Senarai anda tidak diubah. Cuba lagi.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import gagal dan senarai terdahulu anda tidak dapat dipulihkan. Import sandaran yang disimpan Pandoo sebelum import ini.';
+
+  @override
   String get exportCsv => 'Eksport CSV';
 
   @override

@@ -244,6 +244,53 @@ class AppLocalizationsCa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importa una còpia de seguretat';
+
+  @override
+  String get importPreviewTitle => 'Importa una còpia de seguretat';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Aquesta còpia de seguretat té $lists llistes i $items elements.\n$newLists llistes són noves i $replacedLists ja existeixen.\n$newItems elements són nous i $replacedItems ja existeixen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Substituir elimina totes les llistes actuals. Primer es desa una còpia de seguretat.';
+
+  @override
+  String get importMerge => 'Combina';
+
+  @override
+  String get importReplace => 'Substitueix-ho tot';
+
+  @override
+  String get importCompleteTitle => 'Importació completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'S\'han importat $lists llistes i $items elements.';
+  }
+
+  @override
+  String get importFailedTitle => 'La importació ha fallat';
+
+  @override
+  String get importFailedMessage =>
+      'No s\'ha pogut importar la còpia de seguretat. Les teves llistes no s\'han modificat. Torna-ho a provar.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importació ha fallat i no s\'han pogut restaurar les llistes anteriors. Importa la còpia de seguretat que Pandoo va desar abans d\'aquesta importació.';
+
+  @override
   String get exportCsv => 'Exporta CSV';
 
   @override

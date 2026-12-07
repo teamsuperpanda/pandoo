@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV નિકાસ કરો",
+    "importBackup": "બેકઅપ આયાત કરો",
+    "importPreviewTitle": "બેકઅપ આયાત કરો",
+    "importPreviewMessage": "આ બેકઅપમાં {lists} યાદીઓ અને {items} આઇટમ્સ છે.\n{newLists} યાદીઓ નવી છે અને {replacedLists} પહેલેથી અસ્તિત્વમાં છે.\n{newItems} આઇટમ્સ નવી છે અને {replacedItems} પહેલેથી અસ્તિત્વમાં છે.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "બદલવું બધી વર્તમાન યાદીઓને કાઢી નાખે છે. પહેલા બેકઅપ સાચવવામાં આવે છે.",
+    "importMerge": "મર્જ કરો",
+    "importReplace": "બધું બદલો",
+    "importCompleteTitle": "આયાત પૂર્ણ થઈ",
+    "importCompleteMessage": "{lists} યાદીઓ અને {items} આઇટમ્સ આયાત કરવામાં આવી.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "આયાત નિષ્ફળ થઈ",
+    "importFailedMessage": "બેકઅપ આયાત કરી શકાયો નહીં. તમારી સૂચિઓ બદલાઈ નથી. ફરી પ્રયાસ કરો.",
+    "importRestoreFailedMessage": "આયાત નિષ્ફળ ગઈ અને તમારી અગાઉની સૂચિઓ પુનઃસ્થાપિત કરી શકાઈ નહીં. આ આયાત પહેલાં Pandoo એ સાચવેલો બેકઅપ આયાત કરો.",    "exportCsv": "CSV નિકાસ કરો",
     "csvFailedMessage": "ફાઇલ લખી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
     "csvShareFailedMessage": "ફાઇલ શેર કરી શકાઈ નહીં. ફરી પ્રયાસ કરો."
 }

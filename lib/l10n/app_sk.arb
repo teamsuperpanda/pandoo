@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Exportovať CSV",
+    "importBackup": "Importovať zálohu",
+    "importPreviewTitle": "Importovať zálohu",
+    "importPreviewMessage": "Táto záloha obsahuje {lists} zoznamov a {items} položiek.\n{newLists} zoznamov je nových a {replacedLists} už existuje.\n{newItems} položiek je nových a {replacedItems} už existuje.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Nahradenie vymaže všetky aktuálne zoznamy. Najprv sa uloží záloha.",
+    "importMerge": "Zlúčiť",
+    "importReplace": "Nahradiť všetko",
+    "importCompleteTitle": "Import dokončený",
+    "importCompleteMessage": "Importovaných {lists} zoznamov a {items} položiek.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import zlyhal",
+    "importFailedMessage": "Zálohu sa nepodarilo importovať. Vaše zoznamy neboli zmenené. Skúste to znova.",
+    "importRestoreFailedMessage": "Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom.",    "exportCsv": "Exportovať CSV",
     "csvFailedMessage": "Súbor sa nepodarilo zapísať. Skúste to znova.",
     "csvShareFailedMessage": "Súbor sa nepodarilo zdieľať. Skúste to znova."
 }

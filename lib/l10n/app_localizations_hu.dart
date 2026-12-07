@@ -244,6 +244,53 @@ class AppLocalizationsHu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Biztonsági másolat importálása';
+
+  @override
+  String get importPreviewTitle => 'Biztonsági másolat importálása';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ez a biztonsági másolat $lists listát és $items elemet tartalmaz.\n$newLists lista új, és $replacedLists már létezik.\n$newItems elem új, és $replacedItems már létezik.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.';
+
+  @override
+  String get importMerge => 'Összefésülés';
+
+  @override
+  String get importReplace => 'Összes cseréje';
+
+  @override
+  String get importCompleteTitle => 'Importálás kész';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists lista és $items elem importálva.';
+  }
+
+  @override
+  String get importFailedTitle => 'Az importálás sikertelen';
+
+  @override
+  String get importFailedMessage =>
+      'Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
+
+  @override
   String get exportCsv => 'CSV exportálása';
 
   @override

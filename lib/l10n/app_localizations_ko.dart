@@ -243,6 +243,51 @@ class AppLocalizationsKo extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => '백업 가져오기';
+
+  @override
+  String get importPreviewTitle => '백업 가져오기';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '이 백업에는 목록 $lists개와 항목 $items개가 있습니다.\n목록 $newLists개는 새 것이고 $replacedLists개는 이미 있습니다.\n항목 $newItems개는 새 것이고 $replacedItems개는 이미 있습니다.';
+  }
+
+  @override
+  String get importReplaceHint => '바꾸면 현재 목록이 모두 삭제됩니다. 먼저 백업이 저장됩니다.';
+
+  @override
+  String get importMerge => '병합';
+
+  @override
+  String get importReplace => '모두 바꾸기';
+
+  @override
+  String get importCompleteTitle => '가져오기 완료';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '목록 $lists개와 항목 $items개를 가져왔습니다.';
+  }
+
+  @override
+  String get importFailedTitle => '가져오기 실패';
+
+  @override
+  String get importFailedMessage => '백업을 가져올 수 없습니다. 목록은 변경되지 않았습니다. 다시 시도하세요.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
+
+  @override
   String get exportCsv => 'CSV 내보내기';
 
   @override

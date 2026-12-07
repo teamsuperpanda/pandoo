@@ -244,6 +244,53 @@ class AppLocalizationsTe extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'బ్యాకప్ను దిగుమతి చేయి';
+
+  @override
+  String get importPreviewTitle => 'బ్యాకప్ను దిగుమతి చేయి';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ఈ బ్యాకప్లో $lists జాబితాలు మరియు $items అంశాలు ఉన్నాయి.\n$newLists జాబితాలు కొత్తవి మరియు $replacedLists ఇప్పటికే ఉన్నాయి.\n$newItems అంశాలు కొత్తవి మరియు $replacedItems ఇప్పటికే ఉన్నాయి.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'భర్తీ చేయడం ప్రస్తుత జాబితాలన్నింటినీ తొలగిస్తుంది. ముందుగా బ్యాకప్ సేవ్ చేయబడుతుంది.';
+
+  @override
+  String get importMerge => 'విలీనం చేయి';
+
+  @override
+  String get importReplace => 'అన్నీ భర్తీ చేయి';
+
+  @override
+  String get importCompleteTitle => 'దిగుమతి పూర్తయింది';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists జాబితాలు మరియు $items అంశాలు దిగుమతి చేయబడ్డాయి.';
+  }
+
+  @override
+  String get importFailedTitle => 'దిగుమతి విఫలమైంది';
+
+  @override
+  String get importFailedMessage =>
+      'బ్యాకప్ దిగుమతి చేయలేకపోయాము. మీ జాబితాలు మారలేదు. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.';
+
+  @override
   String get exportCsv => 'CSV ఎగుమతి చేయి';
 
   @override

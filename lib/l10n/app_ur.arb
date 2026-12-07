@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV برآمد کریں",
+    "importBackup": "بیک اپ درآمد کریں",
+    "importPreviewTitle": "بیک اپ درآمد کریں",
+    "importPreviewMessage": "اس بیک اپ میں {lists} فہرستیں اور {items} آئٹمز ہیں۔\n{newLists} فہرستیں نئی ہیں اور {replacedLists} پہلے سے موجود ہیں۔\n{newItems} آئٹمز نئے ہیں اور {replacedItems} پہلے سے موجود ہیں۔",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "تبدیل کرنا تمام موجودہ فہرستیں حذف کر دیتا ہے۔ پہلے ایک بیک اپ محفوظ کیا جاتا ہے۔",
+    "importMerge": "ضم کریں",
+    "importReplace": "سب تبدیل کریں",
+    "importCompleteTitle": "درآمد مکمل",
+    "importCompleteMessage": "{lists} فہرستیں اور {items} آئٹمز درآمد کیے گئے۔",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "درآمد ناکام",
+    "importFailedMessage": "بیک اپ درآمد نہیں ہو سکا۔ آپ کی فہرستیں تبدیل نہیں ہوئیں۔ دوبارہ کوشش کریں۔",
+    "importRestoreFailedMessage": "درآمد ناکام ہو گئی اور آپ کی پچھلی فہرستیں بحال نہیں ہو سکیں۔ وہ بیک اپ درآمد کریں جو Pandoo نے اس درآمد سے پہلے محفوظ کیا تھا۔",    "exportCsv": "CSV برآمد کریں",
     "csvFailedMessage": "فائل لکھی نہیں جا سکی۔ دوبارہ کوشش کریں۔",
     "csvShareFailedMessage": "فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔"
 }

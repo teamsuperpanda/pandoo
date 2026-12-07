@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Xuất CSV",
+    "importBackup": "Nhập bản sao lưu",
+    "importPreviewTitle": "Nhập bản sao lưu",
+    "importPreviewMessage": "Bản sao lưu này có {lists} danh sách và {items} mục.\n{newLists} danh sách là mới và {replacedLists} đã tồn tại.\n{newItems} mục là mới và {replacedItems} đã tồn tại.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Thay thế sẽ xóa mọi danh sách hiện tại. Một bản sao lưu được lưu trước.",
+    "importMerge": "Hợp nhất",
+    "importReplace": "Thay thế tất cả",
+    "importCompleteTitle": "Nhập hoàn tất",
+    "importCompleteMessage": "Đã nhập {lists} danh sách và {items} mục.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Nhập thất bại",
+    "importFailedMessage": "Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.",
+    "importRestoreFailedMessage": "Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.",    "exportCsv": "Xuất CSV",
     "csvFailedMessage": "Không thể ghi tệp. Thử lại.",
     "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại."
 }

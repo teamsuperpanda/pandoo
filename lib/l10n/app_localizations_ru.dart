@@ -244,6 +244,53 @@ class AppLocalizationsRu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Импортировать резервную копию';
+
+  @override
+  String get importPreviewTitle => 'Импортировать резервную копию';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'В этой резервной копии $lists списков и $items элементов.\n$newLists списков новые, а $replacedLists уже существуют.\n$newItems элементов новые, а $replacedItems уже существуют.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Замена удаляет все текущие списки. Сначала сохраняется резервная копия.';
+
+  @override
+  String get importMerge => 'Объединить';
+
+  @override
+  String get importReplace => 'Заменить всё';
+
+  @override
+  String get importCompleteTitle => 'Импорт завершён';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Импортировано $lists списков и $items элементов.';
+  }
+
+  @override
+  String get importFailedTitle => 'Не удалось импортировать';
+
+  @override
+  String get importFailedMessage =>
+      'Не удалось импортировать резервную копию. Ваши списки не изменены. Повторите попытку.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.';
+
+  @override
   String get exportCsv => 'Экспорт CSV';
 
   @override

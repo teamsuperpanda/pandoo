@@ -244,6 +244,53 @@ class AppLocalizationsPl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importuj kopię zapasową';
+
+  @override
+  String get importPreviewTitle => 'Importuj kopię zapasową';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ta kopia zapasowa zawiera $lists list i $items elementów.\n$newLists list jest nowych, a $replacedLists już istnieje.\n$newItems elementów jest nowych, a $replacedItems już istnieje.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Zamiana usuwa wszystkie bieżące listy. Najpierw zostanie zapisana kopia zapasowa.';
+
+  @override
+  String get importMerge => 'Scal';
+
+  @override
+  String get importReplace => 'Zamień wszystko';
+
+  @override
+  String get importCompleteTitle => 'Import zakończony';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Zaimportowano $lists list i $items elementów.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import nie powiódł się';
+
+  @override
+  String get importFailedMessage =>
+      'Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.';
+
+  @override
   String get exportCsv => 'Eksportuj CSV';
 
   @override

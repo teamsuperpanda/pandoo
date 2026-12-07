@@ -48,5 +48,32 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Import backup",
+    "importPreviewTitle": "Import backup",
+    "importPreviewMessage": "This backup has {lists} lists and {items} items.\n{newLists} lists are new and {replacedLists} already exist.\n{newItems} items are new and {replacedItems} already exist.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Replace deletes every current list. A backup is saved first.",
+    "importMerge": "Merge",
+    "importReplace": "Replace all",
+    "importCompleteTitle": "Import complete",
+    "importCompleteMessage": "Imported {lists} lists and {items} items.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import failed",
+    "importFailedMessage": "The backup could not be imported. Your lists were not changed. Try again.",
+    "importRestoreFailedMessage": "The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import."
 }

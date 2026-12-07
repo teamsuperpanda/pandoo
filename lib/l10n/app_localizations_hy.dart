@@ -244,6 +244,53 @@ class AppLocalizationsHy extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Ներմուծել պահուստային պատճեն';
+
+  @override
+  String get importPreviewTitle => 'Ներմուծել պահուստային պատճեն';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Այս պահուստային պատճենն ունի $lists ցանկ և $items տարր։\n$newLists ցանկ նոր է, իսկ $replacedLists արդեն գոյություն ունի։\n$newItems տարր նոր է, իսկ $replacedItems արդեն գոյություն ունի։';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Փոխարինելը ջնջում է բոլոր ընթացիկ ցանկերը։ Նախ պահվում է պահուստային պատճեն։';
+
+  @override
+  String get importMerge => 'Միավորել';
+
+  @override
+  String get importReplace => 'Փոխարինել բոլորը';
+
+  @override
+  String get importCompleteTitle => 'Ներմուծումն ավարտված է';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Ներմուծվեց $lists ցանկ և $items տարր։';
+  }
+
+  @override
+  String get importFailedTitle => 'Ներմուծումը ձախողվեց';
+
+  @override
+  String get importFailedMessage =>
+      'Պահուստային պատճենը չհաջողվեց ներմուծել։ Ձեր ցանկերը չեն փոխվել։ Կրկին փորձեք։';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
+
+  @override
   String get exportCsv => 'Արտահանել CSV';
 
   @override

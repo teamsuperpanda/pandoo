@@ -244,6 +244,53 @@ class AppLocalizationsKn extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
+
+  @override
+  String get importPreviewTitle => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ಈ ಬ್ಯಾಕಪ್ನಲ್ಲಿ $lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳು ಇವೆ.\n$newLists ಪಟ್ಟಿಗಳು ಹೊಸದು ಮತ್ತು $replacedLists ಈಗಾಗಲೇ ಇವೆ.\n$newItems ಐಟಂಗಳು ಹೊಸದು ಮತ್ತು $replacedItems ಈಗಾಗಲೇ ಇವೆ.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'ಬದಲಾಯಿಸುವುದು ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get importMerge => 'ವಿಲೀನ ಮಾಡಿ';
+
+  @override
+  String get importReplace => 'ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ';
+
+  @override
+  String get importCompleteTitle => 'ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get importFailedTitle => 'ಆಮದು ವಿಫಲವಾಗಿದೆ';
+
+  @override
+  String get importFailedMessage =>
+      'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ಆಮದು ವಿಫಲವಾಯಿತು ಮತ್ತು ನಿಮ್ಮ ಹಿಂದಿನ ಪಟ್ಟಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಆಮದಿಗೆ ಮೊದಲು Pandoo ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಿ.';
+
+  @override
   String get exportCsv => 'CSV ರಫ್ತು ಮಾಡಿ';
 
   @override

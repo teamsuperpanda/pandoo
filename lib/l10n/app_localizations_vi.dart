@@ -244,6 +244,53 @@ class AppLocalizationsVi extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Nhập bản sao lưu';
+
+  @override
+  String get importPreviewTitle => 'Nhập bản sao lưu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bản sao lưu này có $lists danh sách và $items mục.\n$newLists danh sách là mới và $replacedLists đã tồn tại.\n$newItems mục là mới và $replacedItems đã tồn tại.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Thay thế sẽ xóa mọi danh sách hiện tại. Một bản sao lưu được lưu trước.';
+
+  @override
+  String get importMerge => 'Hợp nhất';
+
+  @override
+  String get importReplace => 'Thay thế tất cả';
+
+  @override
+  String get importCompleteTitle => 'Nhập hoàn tất';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Đã nhập $lists danh sách và $items mục.';
+  }
+
+  @override
+  String get importFailedTitle => 'Nhập thất bại';
+
+  @override
+  String get importFailedMessage =>
+      'Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
+
+  @override
   String get exportCsv => 'Xuất CSV';
 
   @override

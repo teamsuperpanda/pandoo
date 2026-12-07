@@ -244,6 +244,53 @@ class AppLocalizationsLv extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importēt dublējumu';
+
+  @override
+  String get importPreviewTitle => 'Importēt dublējumu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Šajā dublējumā ir $lists saraksti un $items vienumi.\n$newLists saraksti ir jauni, un $replacedLists jau pastāv.\n$newItems vienumi ir jauni, un $replacedItems jau pastāv.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.';
+
+  @override
+  String get importMerge => 'Apvienot';
+
+  @override
+  String get importReplace => 'Aizstāt visu';
+
+  @override
+  String get importCompleteTitle => 'Imports pabeigts';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importēti $lists saraksti un $items vienumi.';
+  }
+
+  @override
+  String get importFailedTitle => 'Imports neizdevās';
+
+  @override
+  String get importFailedMessage =>
+      'Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
+
+  @override
   String get exportCsv => 'Eksportēt CSV';
 
   @override

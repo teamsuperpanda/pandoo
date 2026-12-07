@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Voer CSV uit",
+    "importBackup": "Voer rugsteun in",
+    "importPreviewTitle": "Voer rugsteun in",
+    "importPreviewMessage": "Hierdie rugsteun het {lists} lyste en {items} items.\n{newLists} lyste is nuut en {replacedLists} bestaan reeds.\n{newItems} items is nuut en {replacedItems} bestaan reeds.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Vervang verwyder elke huidige lys. 'n Rugsteun word eers gestoor.",
+    "importMerge": "Saamvoeg",
+    "importReplace": "Vervang alles",
+    "importCompleteTitle": "Invoer voltooi",
+    "importCompleteMessage": "Het {lists} lyste en {items} items ingevoer.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Invoer het misluk",
+    "importFailedMessage": "Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.",
+    "importRestoreFailedMessage": "Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.",    "exportCsv": "Voer CSV uit",
     "csvFailedMessage": "Die lêer kon nie geskryf word nie. Probeer weer.",
     "csvShareFailedMessage": "Die lêer kon nie gedeel word nie. Probeer weer."
 }

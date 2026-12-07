@@ -243,6 +243,53 @@ class AppLocalizationsHe extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'ייבא גיבוי';
+
+  @override
+  String get importPreviewTitle => 'ייבא גיבוי';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'לגיבוי הזה יש $lists רשימות ו־$items פריטים.\n$newLists רשימות חדשות ו־$replacedLists כבר קיימות.\n$newItems פריטים חדשים ו־$replacedItems כבר קיימים.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'החלפה מוחקת את כל הרשימות הנוכחיות. קודם נשמר גיבוי.';
+
+  @override
+  String get importMerge => 'מזג';
+
+  @override
+  String get importReplace => 'החלף הכול';
+
+  @override
+  String get importCompleteTitle => 'הייבוא הושלם';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'יובאו $lists רשימות ו־$items פריטים.';
+  }
+
+  @override
+  String get importFailedTitle => 'הייבוא נכשל';
+
+  @override
+  String get importFailedMessage =>
+      'לא ניתן היה לייבא את הגיבוי. הרשימות שלך לא שונו. נסה שוב.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.';
+
+  @override
   String get exportCsv => 'ייצוא CSV';
 
   @override

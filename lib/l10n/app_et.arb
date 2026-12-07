@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Ekspordi CSV",
+    "importBackup": "Impordi varukoopia",
+    "importPreviewTitle": "Impordi varukoopia",
+    "importPreviewMessage": "Selles varukoopias on {lists} loendit ja {items} üksust.\n{newLists} loendit on uued ja {replacedLists} on juba olemas.\n{newItems} üksust on uued ja {replacedItems} on juba olemas.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Asendamine kustutab kõik praegused loendid. Kõigepealt salvestatakse varukoopia.",
+    "importMerge": "Ühenda",
+    "importReplace": "Asenda kõik",
+    "importCompleteTitle": "Import lõpetatud",
+    "importCompleteMessage": "Imporditi {lists} loendit ja {items} üksust.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import ebaõnnestus",
+    "importFailedMessage": "Varukoopiat ei saanud importida. Sinu loendid jäid muutmata. Proovi uuesti.",
+    "importRestoreFailedMessage": "Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.",    "exportCsv": "Ekspordi CSV",
     "csvFailedMessage": "Faili kirjutamine ebaõnnestus. Proovi uuesti.",
     "csvShareFailedMessage": "Faili jagamine ebaõnnestus. Proovi uuesti."
 }

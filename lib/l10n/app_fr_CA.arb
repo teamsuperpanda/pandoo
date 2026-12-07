@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Exporter en CSV",
+    "importBackup": "Importer une sauvegarde",
+    "importPreviewTitle": "Importer une sauvegarde",
+    "importPreviewMessage": "Cette sauvegarde contient {lists} listes et {items} éléments.\n{newLists} listes sont nouvelles et {replacedLists} existent déjà.\n{newItems} éléments sont nouveaux et {replacedItems} existent déjà.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Remplacer supprime toutes les listes actuelles. Une sauvegarde est d'abord enregistrée.",
+    "importMerge": "Fusionner",
+    "importReplace": "Tout remplacer",
+    "importCompleteTitle": "Importation terminée",
+    "importCompleteMessage": "{lists} listes et {items} éléments importés.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Échec de l'importation",
+    "importFailedMessage": "La sauvegarde n'a pas pu être importée. Vos listes n'ont pas été modifiées. Réessayez.",
+    "importRestoreFailedMessage": "L'importation a échoué et vos listes précédentes n'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.",    "exportCsv": "Exporter en CSV",
     "csvFailedMessage": "Le fichier n'a pas pu être écrit. Réessayez.",
     "csvShareFailedMessage": "Le fichier n'a pas pu être partagé. Réessayez."
 }

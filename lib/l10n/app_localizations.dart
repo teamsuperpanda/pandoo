@@ -638,6 +638,79 @@ abstract class AppLocalizations {
   /// **'The backup could not be written. Try again.'**
   String get backupFailedMessage;
 
+  /// No description provided for @importBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importBackup;
+
+  /// No description provided for @importPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importPreviewTitle;
+
+  /// No description provided for @importPreviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup has {lists} lists and {items} items.\n{newLists} lists are new and {replacedLists} already exist.\n{newItems} items are new and {replacedItems} already exist.'**
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  );
+
+  /// No description provided for @importReplaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace deletes every current list. A backup is saved first.'**
+  String get importReplaceHint;
+
+  /// No description provided for @importMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get importMerge;
+
+  /// No description provided for @importReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all'**
+  String get importReplace;
+
+  /// No description provided for @importCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importCompleteTitle;
+
+  /// No description provided for @importCompleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {lists} lists and {items} items.'**
+  String importCompleteMessage(Object lists, Object items);
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get importFailedTitle;
+
+  /// No description provided for @importFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be imported. Your lists were not changed. Try again.'**
+  String get importFailedMessage;
+
+  /// No description provided for @importRestoreFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
+  String get importRestoreFailedMessage;
+
   /// No description provided for @exportCsv.
   ///
   /// In en, this message translates to:

@@ -244,6 +244,53 @@ class AppLocalizationsBg extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Импортиране на резервно копие';
+
+  @override
+  String get importPreviewTitle => 'Импортиране на резервно копие';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Това резервно копие има $lists списъка и $items елемента.\n$newLists списъка са нови, а $replacedLists вече съществуват.\n$newItems елемента са нови, а $replacedItems вече съществуват.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Заместването изтрива всички текущи списъци. Първо се запазва резервно копие.';
+
+  @override
+  String get importMerge => 'Обединяване';
+
+  @override
+  String get importReplace => 'Замести всички';
+
+  @override
+  String get importCompleteTitle => 'Импортирането е завършено';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Импортирани $lists списъка и $items елемента.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импортирането не бе успешно';
+
+  @override
+  String get importFailedMessage =>
+      'Резервното копие не можа да бъде импортирано. Списъците ви не са променени. Опитайте отново.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.';
+
+  @override
   String get exportCsv => 'Експорт на CSV';
 
   @override

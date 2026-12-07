@@ -244,6 +244,53 @@ class AppLocalizationsEs extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importar copia de seguridad';
+
+  @override
+  String get importPreviewTitle => 'Importar copia de seguridad';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Esta copia de seguridad tiene $lists listas y $items elementos.\n$newLists listas son nuevas y $replacedLists ya existen.\n$newItems elementos son nuevos y $replacedItems ya existen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Reemplazar elimina todas las listas actuales. Primero se guarda una copia de seguridad.';
+
+  @override
+  String get importMerge => 'Combinar';
+
+  @override
+  String get importReplace => 'Reemplazar todo';
+
+  @override
+  String get importCompleteTitle => 'Importación completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Se importaron $lists listas y $items elementos.';
+  }
+
+  @override
+  String get importFailedTitle => 'Error al importar';
+
+  @override
+  String get importFailedMessage =>
+      'No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
+
+  @override
   String get exportCsv => 'Exportar CSV';
 
   @override
@@ -354,6 +401,53 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importar copia de seguridad';
+
+  @override
+  String get importPreviewTitle => 'Importar copia de seguridad';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Esta copia de seguridad tiene $lists listas y $items elementos.\n$newLists listas son nuevas y $replacedLists ya existen.\n$newItems elementos son nuevos y $replacedItems ya existen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Reemplazar elimina todas las listas actuales. Primero se guarda una copia de seguridad.';
+
+  @override
+  String get importMerge => 'Combinar';
+
+  @override
+  String get importReplace => 'Reemplazar todo';
+
+  @override
+  String get importCompleteTitle => 'Importación completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Se importaron $lists listas y $items elementos.';
+  }
+
+  @override
+  String get importFailedTitle => 'Error al importar';
+
+  @override
+  String get importFailedMessage =>
+      'No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 
   @override
   String get exportCsv => 'Exportar CSV';

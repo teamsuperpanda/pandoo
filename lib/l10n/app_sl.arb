@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Izvozi CSV",
+    "importBackup": "Uvozi varnostno kopijo",
+    "importPreviewTitle": "Uvozi varnostno kopijo",
+    "importPreviewMessage": "Ta varnostna kopija ima {lists} seznamov in {items} elementov.\n{newLists} seznamov je novih in {replacedLists} že obstaja.\n{newItems} elementov je novih in {replacedItems} že obstaja.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamenjava izbriše vse trenutne sezname. Najprej se shrani varnostna kopija.",
+    "importMerge": "Združi",
+    "importReplace": "Zamenjaj vse",
+    "importCompleteTitle": "Uvoz končan",
+    "importCompleteMessage": "Uvoženih {lists} seznamov in {items} elementov.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Uvoz ni uspel",
+    "importFailedMessage": "Varnostne kopije ni bilo mogoče uvoziti. Tvoji seznami niso bili spremenjeni. Poskusi znova.",
+    "importRestoreFailedMessage": "Uvoz ni uspel in prejšnjih seznamov ni bilo mogoče obnoviti. Uvozi varnostno kopijo, ki jo je Pandoo shranil pred tem uvozom.",    "exportCsv": "Izvozi CSV",
     "csvFailedMessage": "Datoteke ni bilo mogoče zapisati. Poskusite znova.",
     "csvShareFailedMessage": "Datoteke ni bilo mogoče deliti. Poskusite znova."
 }

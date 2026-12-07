@@ -244,6 +244,53 @@ class AppLocalizationsFil extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Mag-import ng backup';
+
+  @override
+  String get importPreviewTitle => 'Mag-import ng backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'May $lists listahan at $items item ang backup na ito.\n$newLists listahan ang bago at $replacedLists ang mayroon na.\n$newItems item ang bago at $replacedItems ang mayroon na.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Binubura ng palitan ang lahat ng kasalukuyang listahan. May sine-save na backup muna.';
+
+  @override
+  String get importMerge => 'Pagsamahin';
+
+  @override
+  String get importReplace => 'Palitan lahat';
+
+  @override
+  String get importCompleteTitle => 'Kumpleto ang pag-import';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Na-import ang $lists listahan at $items item.';
+  }
+
+  @override
+  String get importFailedTitle => 'Nabigo ang pag-import';
+
+  @override
+  String get importFailedMessage =>
+      'Hindi ma-import ang backup. Hindi nabago ang iyong mga listahan. Subukan muli.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.';
+
+  @override
   String get exportCsv => 'I-export ang CSV';
 
   @override

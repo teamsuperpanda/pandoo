@@ -244,6 +244,53 @@ class AppLocalizationsAz extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Ehtiyat nüsxəni idxal et';
+
+  @override
+  String get importPreviewTitle => 'Ehtiyat nüsxəni idxal et';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bu ehtiyat nüsxədə $lists siyahı və $items element var.\n$newLists siyahı yenidir və $replacedLists artıq mövcuddur.\n$newItems element yenidir və $replacedItems artıq mövcuddur.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Dəyişdirmə bütün mövcud siyahıları silir. Əvvəlcə ehtiyat nüsxə saxlanılır.';
+
+  @override
+  String get importMerge => 'Birləşdir';
+
+  @override
+  String get importReplace => 'Hamısını dəyişdir';
+
+  @override
+  String get importCompleteTitle => 'İdxal tamamlandı';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists siyahı və $items element idxal edildi.';
+  }
+
+  @override
+  String get importFailedTitle => 'İdxal alınmadı';
+
+  @override
+  String get importFailedMessage =>
+      'Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
+
+  @override
   String get exportCsv => 'CSV ixrac et';
 
   @override

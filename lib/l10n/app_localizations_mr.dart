@@ -244,6 +244,53 @@ class AppLocalizationsMr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'बॅकअप आयात करा';
+
+  @override
+  String get importPreviewTitle => 'बॅकअप आयात करा';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'या बॅकअपमध्ये $lists याद्या आणि $items आयटम आहेत.\n$newLists याद्या नवीन आहेत आणि $replacedLists आधीपासून आहेत.\n$newItems आयटम नवीन आहेत आणि $replacedItems आधीपासून आहेत.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'बदलल्यास सर्व सध्याच्या याद्या हटवल्या जातील. आधी बॅकअप जतन केला जातो.';
+
+  @override
+  String get importMerge => 'विलीन करा';
+
+  @override
+  String get importReplace => 'सर्व बदला';
+
+  @override
+  String get importCompleteTitle => 'आयात पूर्ण';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists याद्या आणि $items आयटम आयात केले.';
+  }
+
+  @override
+  String get importFailedTitle => 'आयात अयशस्वी';
+
+  @override
+  String get importFailedMessage =>
+      'बॅकअप आयात करता आला नाही. तुमच्या याद्या बदलल्या नाहीत. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'आयात अयशस्वी झाले आणि तुमच्या आधीच्या याद्या पुनर्संचयित करता आल्या नाहीत. या आयातीपूर्वी Pandoo ने जतन केलेला बॅकअप आयात करा.';
+
+  @override
   String get exportCsv => 'CSV निर्यात करा';
 
   @override

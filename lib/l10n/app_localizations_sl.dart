@@ -244,6 +244,53 @@ class AppLocalizationsSl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Uvozi varnostno kopijo';
+
+  @override
+  String get importPreviewTitle => 'Uvozi varnostno kopijo';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ta varnostna kopija ima $lists seznamov in $items elementov.\n$newLists seznamov je novih in $replacedLists že obstaja.\n$newItems elementov je novih in $replacedItems že obstaja.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Zamenjava izbriše vse trenutne sezname. Najprej se shrani varnostna kopija.';
+
+  @override
+  String get importMerge => 'Združi';
+
+  @override
+  String get importReplace => 'Zamenjaj vse';
+
+  @override
+  String get importCompleteTitle => 'Uvoz končan';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Uvoženih $lists seznamov in $items elementov.';
+  }
+
+  @override
+  String get importFailedTitle => 'Uvoz ni uspel';
+
+  @override
+  String get importFailedMessage =>
+      'Varnostne kopije ni bilo mogoče uvoziti. Tvoji seznami niso bili spremenjeni. Poskusi znova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Uvoz ni uspel in prejšnjih seznamov ni bilo mogoče obnoviti. Uvozi varnostno kopijo, ki jo je Pandoo shranil pred tem uvozom.';
+
+  @override
   String get exportCsv => 'Izvozi CSV';
 
   @override

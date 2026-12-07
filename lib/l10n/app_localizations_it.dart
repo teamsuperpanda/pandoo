@@ -244,6 +244,53 @@ class AppLocalizationsIt extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importa backup';
+
+  @override
+  String get importPreviewTitle => 'Importa backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Questo backup ha $lists liste e $items elementi.\n$newLists liste sono nuove e $replacedLists esistono già.\n$newItems elementi sono nuovi e $replacedItems esistono già.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Sostituisci elimina tutte le liste attuali. Prima viene salvato un backup.';
+
+  @override
+  String get importMerge => 'Unisci';
+
+  @override
+  String get importReplace => 'Sostituisci tutto';
+
+  @override
+  String get importCompleteTitle => 'Importazione completata';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importate $lists liste e $items elementi.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importazione non riuscita';
+
+  @override
+  String get importFailedMessage =>
+      'Impossibile importare il backup. Le tue liste non sono state modificate. Riprova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importazione non è riuscita e non è stato possibile ripristinare le liste precedenti. Importa il backup salvato da Pandoo prima di questa importazione.';
+
+  @override
   String get exportCsv => 'Esporta CSV';
 
   @override

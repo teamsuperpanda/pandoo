@@ -244,6 +244,53 @@ class AppLocalizationsGu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'બેકઅપ આયાત કરો';
+
+  @override
+  String get importPreviewTitle => 'બેકઅપ આયાત કરો';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'આ બેકઅપમાં $lists યાદીઓ અને $items આઇટમ્સ છે.\n$newLists યાદીઓ નવી છે અને $replacedLists પહેલેથી અસ્તિત્વમાં છે.\n$newItems આઇટમ્સ નવી છે અને $replacedItems પહેલેથી અસ્તિત્વમાં છે.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'બદલવું બધી વર્તમાન યાદીઓને કાઢી નાખે છે. પહેલા બેકઅપ સાચવવામાં આવે છે.';
+
+  @override
+  String get importMerge => 'મર્જ કરો';
+
+  @override
+  String get importReplace => 'બધું બદલો';
+
+  @override
+  String get importCompleteTitle => 'આયાત પૂર્ણ થઈ';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists યાદીઓ અને $items આઇટમ્સ આયાત કરવામાં આવી.';
+  }
+
+  @override
+  String get importFailedTitle => 'આયાત નિષ્ફળ થઈ';
+
+  @override
+  String get importFailedMessage =>
+      'બેકઅપ આયાત કરી શકાયો નહીં. તમારી સૂચિઓ બદલાઈ નથી. ફરી પ્રયાસ કરો.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'આયાત નિષ્ફળ ગઈ અને તમારી અગાઉની સૂચિઓ પુનઃસ્થાપિત કરી શકાઈ નહીં. આ આયાત પહેલાં Pandoo એ સાચવેલો બેકઅપ આયાત કરો.';
+
+  @override
   String get exportCsv => 'CSV નિકાસ કરો';
 
   @override

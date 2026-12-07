@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "ส่งออก CSV",
+    "importBackup": "นำเข้าข้อมูลสำรอง",
+    "importPreviewTitle": "นำเข้าข้อมูลสำรอง",
+    "importPreviewMessage": "ข้อมูลสำรองนี้มี {lists} รายการ และ {items} รายการย่อย\n{newLists} รายการเป็นรายการใหม่ และ {replacedLists} มีอยู่แล้ว\n{newItems} รายการย่อยเป็นรายการใหม่ และ {replacedItems} มีอยู่แล้ว",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "การแทนที่จะลบรายการปัจจุบันทั้งหมด ระบบจะบันทึกข้อมูลสำรองก่อน",
+    "importMerge": "รวม",
+    "importReplace": "แทนที่ทั้งหมด",
+    "importCompleteTitle": "นำเข้าเสร็จสิ้น",
+    "importCompleteMessage": "นำเข้า {lists} รายการ และ {items} รายการย่อยแล้ว",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "การนำเข้าล้มเหลว",
+    "importFailedMessage": "นำเข้าข้อมูลสำรองไม่สำเร็จ รายการของคุณไม่ถูกเปลี่ยนแปลง ลองอีกครั้ง",
+    "importRestoreFailedMessage": "การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้",    "exportCsv": "ส่งออก CSV",
     "csvFailedMessage": "ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง",
     "csvShareFailedMessage": "ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง"
 }

@@ -243,6 +243,53 @@ class AppLocalizationsFa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'وارد کردن نسخه پشتیبان';
+
+  @override
+  String get importPreviewTitle => 'وارد کردن نسخه پشتیبان';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'این نسخه پشتیبان $lists فهرست و $items مورد دارد.\n$newLists فهرست جدید است و $replacedLists از قبل وجود دارد.\n$newItems مورد جدید است و $replacedItems از قبل وجود دارد.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'جایگزینی همه فهرست‌های فعلی را حذف می‌کند. ابتدا یک نسخه پشتیبان ذخیره می‌شود.';
+
+  @override
+  String get importMerge => 'ادغام';
+
+  @override
+  String get importReplace => 'جایگزینی همه';
+
+  @override
+  String get importCompleteTitle => 'وارد کردن کامل شد';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists فهرست و $items مورد وارد شد.';
+  }
+
+  @override
+  String get importFailedTitle => 'وارد کردن ناموفق بود';
+
+  @override
+  String get importFailedMessage =>
+      'پشتیبانگیری وارد نشد. فهرستهای شما تغییر نکردهاند. دوباره تلاش کنید.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
+
+  @override
   String get exportCsv => 'خروجی CSV';
 
   @override

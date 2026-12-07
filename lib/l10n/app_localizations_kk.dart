@@ -244,6 +244,53 @@ class AppLocalizationsKk extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Сақтық көшірмені импорттау';
+
+  @override
+  String get importPreviewTitle => 'Сақтық көшірмені импорттау';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Бұл сақтық көшірмеде $lists тізім және $items элемент бар.\n$newLists тізім жаңа, ал $replacedLists бұрыннан бар.\n$newItems элемент жаңа, ал $replacedItems бұрыннан бар.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ауыстыру барлық ағымдағы тізімді жояды. Алдымен сақтық көшірме сақталады.';
+
+  @override
+  String get importMerge => 'Біріктіру';
+
+  @override
+  String get importReplace => 'Барлығын ауыстыру';
+
+  @override
+  String get importCompleteTitle => 'Импорт аяқталды';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists тізім және $items элемент импортталды.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импорт сәтсіз аяқталды';
+
+  @override
+  String get importFailedMessage =>
+      'Сақтық көшірмені импорттау мүмкін болмады. Тізімдеріңіз өзгерген жоқ. Қайталап көріңіз.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
+
+  @override
   String get exportCsv => 'CSV экспорты';
 
   @override

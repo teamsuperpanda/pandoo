@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Eksport CSV",
+    "importBackup": "Import sandaran",
+    "importPreviewTitle": "Import sandaran",
+    "importPreviewMessage": "Sandaran ini mempunyai {lists} senarai dan {items} item.\n{newLists} senarai baharu dan {replacedLists} sudah wujud.\n{newItems} item baharu dan {replacedItems} sudah wujud.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ganti memadam semua senarai semasa. Sandaran disimpan terlebih dahulu.",
+    "importMerge": "Gabung",
+    "importReplace": "Ganti semua",
+    "importCompleteTitle": "Import selesai",
+    "importCompleteMessage": "{lists} senarai dan {items} item diimport.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import gagal",
+    "importFailedMessage": "Sandaran tidak dapat diimport. Senarai anda tidak diubah. Cuba lagi.",
+    "importRestoreFailedMessage": "Import gagal dan senarai terdahulu anda tidak dapat dipulihkan. Import sandaran yang disimpan Pandoo sebelum import ini.",    "exportCsv": "Eksport CSV",
     "csvFailedMessage": "Fail tidak dapat ditulis. Cuba lagi.",
     "csvShareFailedMessage": "Fail tidak dapat dikongsi. Cuba lagi."
 }

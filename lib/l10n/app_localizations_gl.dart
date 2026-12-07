@@ -244,6 +244,53 @@ class AppLocalizationsGl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importar copia de seguridade';
+
+  @override
+  String get importPreviewTitle => 'Importar copia de seguridade';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Esta copia de seguridade ten $lists listas e $items elementos.\n$newLists listas son novas e $replacedLists xa existen.\n$newItems elementos son novos e $replacedItems xa existen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Substituír elimina todas as listas actuais. Primeiro gárdase unha copia de seguridade.';
+
+  @override
+  String get importMerge => 'Combinar';
+
+  @override
+  String get importReplace => 'Substituír todo';
+
+  @override
+  String get importCompleteTitle => 'Importación completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importáronse $lists listas e $items elementos.';
+  }
+
+  @override
+  String get importFailedTitle => 'Produciuse un erro na importación';
+
+  @override
+  String get importFailedMessage =>
+      'Non se puido importar a copia de seguridade. As túas listas non cambiaron. Téntao de novo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'A importación fallou e non se puideron restaurar as listas anteriores. Importa a copia de seguridade que Pandoo gardou antes desta importación.';
+
+  @override
   String get exportCsv => 'Exportar CSV';
 
   @override

@@ -243,6 +243,53 @@ class AppLocalizationsUr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'بیک اپ درآمد کریں';
+
+  @override
+  String get importPreviewTitle => 'بیک اپ درآمد کریں';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'اس بیک اپ میں $lists فہرستیں اور $items آئٹمز ہیں۔\n$newLists فہرستیں نئی ہیں اور $replacedLists پہلے سے موجود ہیں۔\n$newItems آئٹمز نئے ہیں اور $replacedItems پہلے سے موجود ہیں۔';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'تبدیل کرنا تمام موجودہ فہرستیں حذف کر دیتا ہے۔ پہلے ایک بیک اپ محفوظ کیا جاتا ہے۔';
+
+  @override
+  String get importMerge => 'ضم کریں';
+
+  @override
+  String get importReplace => 'سب تبدیل کریں';
+
+  @override
+  String get importCompleteTitle => 'درآمد مکمل';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists فہرستیں اور $items آئٹمز درآمد کیے گئے۔';
+  }
+
+  @override
+  String get importFailedTitle => 'درآمد ناکام';
+
+  @override
+  String get importFailedMessage =>
+      'بیک اپ درآمد نہیں ہو سکا۔ آپ کی فہرستیں تبدیل نہیں ہوئیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'درآمد ناکام ہو گئی اور آپ کی پچھلی فہرستیں بحال نہیں ہو سکیں۔ وہ بیک اپ درآمد کریں جو Pandoo نے اس درآمد سے پہلے محفوظ کیا تھا۔';
+
+  @override
   String get exportCsv => 'CSV برآمد کریں';
 
   @override

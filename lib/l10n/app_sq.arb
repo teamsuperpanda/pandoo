@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Eksporto CSV",
+    "importBackup": "Importo kopje rezervë",
+    "importPreviewTitle": "Importo kopje rezervë",
+    "importPreviewMessage": "Kjo kopje rezervë ka {lists} lista dhe {items} artikuj.\n{newLists} lista janë të reja dhe {replacedLists} ekzistojnë tashmë.\n{newItems} artikuj janë të re dhe {replacedItems} ekzistojnë tashmë.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zëvendësimi fshin të gjitha listat aktuale. Së pari ruhet një kopje rezervë.",
+    "importMerge": "Bashko",
+    "importReplace": "Zëvendëso të gjitha",
+    "importCompleteTitle": "Importimi përfundoi",
+    "importCompleteMessage": "U importuan {lists} lista dhe {items} artikuj.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importimi dështoi",
+    "importFailedMessage": "Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.",
+    "importRestoreFailedMessage": "Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.",    "exportCsv": "Eksporto CSV",
     "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri.",
     "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri."
 }

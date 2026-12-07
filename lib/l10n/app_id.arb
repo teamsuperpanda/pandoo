@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Ekspor CSV",
+    "importBackup": "Impor cadangan",
+    "importPreviewTitle": "Impor cadangan",
+    "importPreviewMessage": "Cadangan ini memiliki {lists} daftar dan {items} item.\n{newLists} daftar baru dan {replacedLists} sudah ada.\n{newItems} item baru dan {replacedItems} sudah ada.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ganti menghapus semua daftar saat ini. Cadangan disimpan terlebih dahulu.",
+    "importMerge": "Gabung",
+    "importReplace": "Ganti semua",
+    "importCompleteTitle": "Impor selesai",
+    "importCompleteMessage": "{lists} daftar dan {items} item diimpor.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Impor gagal",
+    "importFailedMessage": "Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.",
+    "importRestoreFailedMessage": "Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.",    "exportCsv": "Ekspor CSV",
     "csvFailedMessage": "File tidak dapat ditulis. Coba lagi.",
     "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi."
 }

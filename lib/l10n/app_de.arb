@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV exportieren",
+    "importBackup": "Sicherung importieren",
+    "importPreviewTitle": "Sicherung importieren",
+    "importPreviewMessage": "Diese Sicherung enthält {lists} Listen und {items} Einträge.\n{newLists} Listen sind neu und {replacedLists} existieren bereits.\n{newItems} Einträge sind neu und {replacedItems} existieren bereits.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ersetzen löscht alle aktuellen Listen. Zuerst wird eine Sicherung gespeichert.",
+    "importMerge": "Zusammenführen",
+    "importReplace": "Alle ersetzen",
+    "importCompleteTitle": "Import abgeschlossen",
+    "importCompleteMessage": "{lists} Listen und {items} Einträge importiert.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import fehlgeschlagen",
+    "importFailedMessage": "Das Backup konnte nicht importiert werden. Deine Listen wurden nicht geändert. Versuche es erneut.",
+    "importRestoreFailedMessage": "Der Import ist fehlgeschlagen und deine bisherigen Listen konnten nicht wiederhergestellt werden. Importiere das Backup, das Pandoo vor diesem Import gespeichert hat.",    "exportCsv": "CSV exportieren",
     "csvFailedMessage": "Die Datei konnte nicht geschrieben werden. Versuche es erneut.",
     "csvShareFailedMessage": "Die Datei konnte nicht geteilt werden. Versuche es erneut."
 }

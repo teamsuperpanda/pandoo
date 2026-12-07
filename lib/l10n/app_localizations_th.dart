@@ -243,6 +243,53 @@ class AppLocalizationsTh extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'นำเข้าข้อมูลสำรอง';
+
+  @override
+  String get importPreviewTitle => 'นำเข้าข้อมูลสำรอง';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ข้อมูลสำรองนี้มี $lists รายการ และ $items รายการย่อย\n$newLists รายการเป็นรายการใหม่ และ $replacedLists มีอยู่แล้ว\n$newItems รายการย่อยเป็นรายการใหม่ และ $replacedItems มีอยู่แล้ว';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'การแทนที่จะลบรายการปัจจุบันทั้งหมด ระบบจะบันทึกข้อมูลสำรองก่อน';
+
+  @override
+  String get importMerge => 'รวม';
+
+  @override
+  String get importReplace => 'แทนที่ทั้งหมด';
+
+  @override
+  String get importCompleteTitle => 'นำเข้าเสร็จสิ้น';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'นำเข้า $lists รายการ และ $items รายการย่อยแล้ว';
+  }
+
+  @override
+  String get importFailedTitle => 'การนำเข้าล้มเหลว';
+
+  @override
+  String get importFailedMessage =>
+      'นำเข้าข้อมูลสำรองไม่สำเร็จ รายการของคุณไม่ถูกเปลี่ยนแปลง ลองอีกครั้ง';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้';
+
+  @override
   String get exportCsv => 'ส่งออก CSV';
 
   @override

@@ -243,6 +243,53 @@ class AppLocalizationsAm extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'ምትኬ አስገባ';
+
+  @override
+  String get importPreviewTitle => 'ምትኬ አስገባ';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ይህ ምትኬ $lists ዝርዝሮች እና $items ንጥሎች አሉት።\n$newLists ዝርዝሮች አዲስ ናቸው እና $replacedLists አስቀድመው አሉ።\n$newItems ንጥሎች አዲስ ናቸው እና $replacedItems አስቀድመው አሉ።';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'መተካት ሁሉንም አሁን ያሉ ዝርዝሮች ይሰርዛል። መጀመሪያ ምትኬ ይቀመጣል።';
+
+  @override
+  String get importMerge => 'አዋህድ';
+
+  @override
+  String get importReplace => 'ሁሉንም ተካ';
+
+  @override
+  String get importCompleteTitle => 'ማስገባት ተጠናቅቋል';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ዝርዝሮች እና $items ንጥሎች ገብተዋል።';
+  }
+
+  @override
+  String get importFailedTitle => 'ማስገባት አልተሳካም';
+
+  @override
+  String get importFailedMessage =>
+      'ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
+
+  @override
   String get exportCsv => 'CSV ላክ';
 
   @override

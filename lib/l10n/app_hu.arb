@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV exportálása",
+    "importBackup": "Biztonsági másolat importálása",
+    "importPreviewTitle": "Biztonsági másolat importálása",
+    "importPreviewMessage": "Ez a biztonsági másolat {lists} listát és {items} elemet tartalmaz.\n{newLists} lista új, és {replacedLists} már létezik.\n{newItems} elem új, és {replacedItems} már létezik.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.",
+    "importMerge": "Összefésülés",
+    "importReplace": "Összes cseréje",
+    "importCompleteTitle": "Importálás kész",
+    "importCompleteMessage": "{lists} lista és {items} elem importálva.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Az importálás sikertelen",
+    "importFailedMessage": "Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.",
+    "importRestoreFailedMessage": "Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.",    "exportCsv": "CSV exportálása",
     "csvFailedMessage": "A fájl nem írható. Próbálja újra.",
     "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra."
 }

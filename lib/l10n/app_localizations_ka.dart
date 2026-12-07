@@ -244,6 +244,53 @@ class AppLocalizationsKa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'სარეზერვო ასლის იმპორტი';
+
+  @override
+  String get importPreviewTitle => 'სარეზერვო ასლის იმპორტი';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ამ სარეზერვო ასლშია $lists სია და $items ერთეული.\n$newLists სია ახალია და $replacedLists უკვე არსებობს.\n$newItems ერთეული ახალია და $replacedItems უკვე არსებობს.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'ჩანაცვლება შლის ყველა მიმდინარე სიას. ჯერ ინახება სარეზერვო ასლი.';
+
+  @override
+  String get importMerge => 'გაერთიანება';
+
+  @override
+  String get importReplace => 'ყველას ჩანაცვლება';
+
+  @override
+  String get importCompleteTitle => 'იმპორტი დასრულდა';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'იმპორტირებულია $lists სია და $items ერთეული.';
+  }
+
+  @override
+  String get importFailedTitle => 'იმპორტი ვერ მოხერხდა';
+
+  @override
+  String get importFailedMessage =>
+      'სარეზერვო ასლის იმპორტი ვერ მოხერხდა. თქვენი სიები არ შეცვლილა. სცადეთ ხელახლა.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
+
+  @override
   String get exportCsv => 'CSV-ის ექსპორტი';
 
   @override

@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "CSV ላክ",
+    "importBackup": "ምትኬ አስገባ",
+    "importPreviewTitle": "ምትኬ አስገባ",
+    "importPreviewMessage": "ይህ ምትኬ {lists} ዝርዝሮች እና {items} ንጥሎች አሉት።\n{newLists} ዝርዝሮች አዲስ ናቸው እና {replacedLists} አስቀድመው አሉ።\n{newItems} ንጥሎች አዲስ ናቸው እና {replacedItems} አስቀድመው አሉ።",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "መተካት ሁሉንም አሁን ያሉ ዝርዝሮች ይሰርዛል። መጀመሪያ ምትኬ ይቀመጣል።",
+    "importMerge": "አዋህድ",
+    "importReplace": "ሁሉንም ተካ",
+    "importCompleteTitle": "ማስገባት ተጠናቅቋል",
+    "importCompleteMessage": "{lists} ዝርዝሮች እና {items} ንጥሎች ገብተዋል።",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "ማስገባት አልተሳካም",
+    "importFailedMessage": "ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።",
+    "importRestoreFailedMessage": "ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።",    "exportCsv": "CSV ላክ",
     "csvFailedMessage": "ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
     "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።"
 }

@@ -243,6 +243,52 @@ class AppLocalizationsJa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'バックアップをインポート';
+
+  @override
+  String get importPreviewTitle => 'バックアップをインポート';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'このバックアップには$lists件のリストと$items件の項目があります。\n$newLists件のリストが新規、$replacedLists件は既存です。\n$newItems件の項目が新規、$replacedItems件は既存です。';
+  }
+
+  @override
+  String get importReplaceHint => '置き換えると現在のすべてのリストが削除されます。先にバックアップが保存されます。';
+
+  @override
+  String get importMerge => '結合';
+
+  @override
+  String get importReplace => 'すべて置き換え';
+
+  @override
+  String get importCompleteTitle => 'インポート完了';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists件のリストと$items件の項目をインポートしました。';
+  }
+
+  @override
+  String get importFailedTitle => 'インポートに失敗しました';
+
+  @override
+  String get importFailedMessage =>
+      'バックアップを読み込めませんでした。リストは変更されていません。もう一度お試しください。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。';
+
+  @override
   String get exportCsv => 'CSV をエクスポート';
 
   @override

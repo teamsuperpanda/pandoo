@@ -22,6 +22,17 @@ class _AsyncLock {
   }
 }
 
+/// Thrown when an import fails and the previous library cannot be restored,
+/// so the caller must tell the user to recover from a saved backup.
+class LibraryRestoreException implements Exception {
+  const LibraryRestoreException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 class StorageService {
   factory StorageService() => _instance;
   StorageService._internal();
@@ -343,6 +354,75 @@ class StorageService {
   Future<void> close() async {
     if (_listsBox.isOpen) {
       await _listsBox.close();
+    }
+  }
+
+  /// Replaces every list with [lists], or merges them by list name and item id.
+  ///
+  /// Refuses a replace with no lists: deleting the whole library is not what
+  /// an empty import means. The box is captured first and restored if any
+  /// write fails, so a partial import never leaves the library half replaced.
+  /// A failed restore throws [LibraryRestoreException] for the caller to
+  /// report.
+  Future<void> importLists(List<ListModel> lists, {required bool replace}) {
+    return _lock.synchronized(() async {
+      if (replace && lists.isEmpty) {
+        throw StateError(
+          'Refusing to replace the library with an empty import',
+        );
+      }
+      final before = Map<String, ListModel>.from(_listsBox.toMap());
+      try {
+        if (replace) {
+          final incomingNames = {for (final list in lists) list.name};
+          await _listsBox.deleteAll(
+            before.keys.where((name) => !incomingNames.contains(name)).toList(),
+          );
+          await _listsBox.putAll({for (final list in lists) list.name: list});
+        } else {
+          final merged = Map<String, ListModel>.from(before);
+          for (final incoming in lists) {
+            final existing = merged[incoming.name];
+            merged[incoming.name] = existing == null
+                ? incoming
+                : existing.copyWith(
+                    items: _mergeItems(existing.items, incoming.items),
+                  );
+          }
+          await _listsBox.putAll(merged);
+        }
+      } on Object catch (e) {
+        debugPrint('StorageService.importLists error: $e; restoring');
+        await _restoreLists(before);
+        rethrow;
+      }
+    });
+  }
+
+  List<TodoItem> _mergeItems(List<TodoItem> existing, List<TodoItem> incoming) {
+    final merged = [...existing];
+    final indexById = {for (var i = 0; i < merged.length; i++) merged[i].id: i};
+    for (final item in incoming) {
+      final index = indexById[item.id];
+      if (index == null) {
+        indexById[item.id] = merged.length;
+        merged.add(item);
+      } else {
+        merged[index] = item;
+      }
+    }
+    return merged;
+  }
+
+  Future<void> _restoreLists(Map<String, ListModel> snapshot) async {
+    try {
+      await _listsBox.deleteAll(_listsBox.keys.toList());
+      await _listsBox.putAll(snapshot);
+    } on Object catch (e) {
+      debugPrint('StorageService.importLists rollback failed: $e');
+      throw LibraryRestoreException(
+        'The import failed and the previous lists could not be restored: $e',
+      );
     }
   }
 

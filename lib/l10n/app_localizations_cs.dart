@@ -244,6 +244,53 @@ class AppLocalizationsCs extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importovat zálohu';
+
+  @override
+  String get importPreviewTitle => 'Importovat zálohu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Tato záloha obsahuje $lists seznamů a $items položek.\n$newLists seznamů je nových a $replacedLists už existuje.\n$newItems položek je nových a $replacedItems už existuje.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Nahrazení smaže všechny současné seznamy. Nejprve se uloží záloha.';
+
+  @override
+  String get importMerge => 'Sloučit';
+
+  @override
+  String get importReplace => 'Nahradit vše';
+
+  @override
+  String get importCompleteTitle => 'Import dokončen';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importováno $lists seznamů a $items položek.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import se nezdařil';
+
+  @override
+  String get importFailedMessage =>
+      'Zálohu se nepodařilo importovat. Vaše seznamy nebyly změněny. Zkuste to znovu.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.';
+
+  @override
   String get exportCsv => 'Exportovat CSV';
 
   @override

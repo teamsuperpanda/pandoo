@@ -244,6 +244,53 @@ class AppLocalizationsLt extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Importuoti atsarginę kopiją';
+
+  @override
+  String get importPreviewTitle => 'Importuoti atsarginę kopiją';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Šioje atsarginėje kopijoje yra $lists sąrašų ir $items elementų.\n$newLists sąrašų yra nauji, o $replacedLists jau egzistuoja.\n$newItems elementų yra nauji, o $replacedItems jau egzistuoja.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Pakeitimas ištrina visus dabartinius sąrašus. Pirmiausia išsaugoma atsarginė kopija.';
+
+  @override
+  String get importMerge => 'Sujungti';
+
+  @override
+  String get importReplace => 'Pakeisti viską';
+
+  @override
+  String get importCompleteTitle => 'Importas baigtas';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importuota $lists sąrašų ir $items elementų.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importuoti nepavyko';
+
+  @override
+  String get importFailedMessage =>
+      'Nepavyko importuoti atsarginės kopijos. Jūsų sąrašai nepakeisti. Bandykite dar kartą.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.';
+
+  @override
   String get exportCsv => 'Eksportuoti CSV';
 
   @override

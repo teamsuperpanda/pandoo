@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Eksporter CSV",
+    "importBackup": "Importer sikkerhetskopi",
+    "importPreviewTitle": "Importer sikkerhetskopi",
+    "importPreviewMessage": "Denne sikkerhetskopien har {lists} lister og {items} elementer.\n{newLists} lister er nye, og {replacedLists} finnes allerede.\n{newItems} elementer er nye, og {replacedItems} finnes allerede.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Erstatning sletter alle gjeldende lister. En sikkerhetskopi lagres først.",
+    "importMerge": "Slå sammen",
+    "importReplace": "Erstatt alle",
+    "importCompleteTitle": "Import fullført",
+    "importCompleteMessage": "Importerte {lists} lister og {items} elementer.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importen mislyktes",
+    "importFailedMessage": "Sikkerhetskopien kunne ikke importeres. Listene dine er ikke endret. Prøv igjen.",
+    "importRestoreFailedMessage": "Importen mislyktes, og de tidligere listene kunne ikke gjenopprettes. Importer sikkerhetskopien Pandoo lagret før denne importen.",    "exportCsv": "Eksporter CSV",
     "csvFailedMessage": "Filen kunne ikke skrives. Prøv igjen.",
     "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igjen."
 }

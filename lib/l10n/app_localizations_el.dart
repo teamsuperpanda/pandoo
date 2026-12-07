@@ -244,6 +244,53 @@ class AppLocalizationsEl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Εισαγωγή αντιγράφου ασφαλείας';
+
+  @override
+  String get importPreviewTitle => 'Εισαγωγή αντιγράφου ασφαλείας';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Αυτό το αντίγραφο ασφαλείας έχει $lists λίστες και $items στοιχεία.\n$newLists λίστες είναι νέες και $replacedLists υπάρχουν ήδη.\n$newItems στοιχεία είναι νέα και $replacedItems υπάρχουν ήδη.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Η αντικατάσταση διαγράφει όλες τις τρέχουσες λίστες. Πρώτα αποθηκεύεται ένα αντίγραφο ασφαλείας.';
+
+  @override
+  String get importMerge => 'Συγχώνευση';
+
+  @override
+  String get importReplace => 'Αντικατάσταση όλων';
+
+  @override
+  String get importCompleteTitle => 'Η εισαγωγή ολοκληρώθηκε';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Εισήχθησαν $lists λίστες και $items στοιχεία.';
+  }
+
+  @override
+  String get importFailedTitle => 'Η εισαγωγή απέτυχε';
+
+  @override
+  String get importFailedMessage =>
+      'Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας. Οι λίστες σας δεν άλλαξαν. Δοκιμάστε ξανά.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.';
+
+  @override
   String get exportCsv => 'Εξαγωγή CSV';
 
   @override

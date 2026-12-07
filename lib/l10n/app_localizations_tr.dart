@@ -243,6 +243,53 @@ class AppLocalizationsTr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
+  String get importBackup => 'Yedeği içe aktar';
+
+  @override
+  String get importPreviewTitle => 'Yedeği içe aktar';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bu yedekte $lists liste ve $items öğe var.\n$newLists liste yeni ve $replacedLists zaten mevcut.\n$newItems öğe yeni ve $replacedItems zaten mevcut.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Değiştirme tüm mevcut listeleri siler. Önce bir yedek kaydedilir.';
+
+  @override
+  String get importMerge => 'Birleştir';
+
+  @override
+  String get importReplace => 'Tümünü değiştir';
+
+  @override
+  String get importCompleteTitle => 'İçe aktarma tamamlandı';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists liste ve $items öğe içe aktarıldı.';
+  }
+
+  @override
+  String get importFailedTitle => 'İçe aktarma başarısız';
+
+  @override
+  String get importFailedMessage =>
+      'Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo\'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.';
+
+  @override
   String get exportCsv => 'CSV dışa aktar';
 
   @override

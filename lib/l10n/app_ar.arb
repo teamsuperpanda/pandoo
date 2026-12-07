@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "تصدير CSV",
+    "importBackup": "استيراد نسخة احتياطية",
+    "importPreviewTitle": "استيراد نسخة احتياطية",
+    "importPreviewMessage": "تحتوي هذه النسخة الاحتياطية على {lists} قوائم و{items} عناصر.\n{newLists} قوائم جديدة و{replacedLists} موجودة بالفعل.\n{newItems} عناصر جديدة و{replacedItems} موجودة بالفعل.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "الاستبدال يحذف كل القوائم الحالية. يتم حفظ نسخة احتياطية أولاً.",
+    "importMerge": "دمج",
+    "importReplace": "استبدال الكل",
+    "importCompleteTitle": "اكتمل الاستيراد",
+    "importCompleteMessage": "تم استيراد {lists} قوائم و{items} عناصر.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "فشل الاستيراد",
+    "importFailedMessage": "تعذّر استيراد النسخة الاحتياطية. لم يتم تغيير قوائمك. حاول مرة أخرى.",
+    "importRestoreFailedMessage": "فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.",    "exportCsv": "تصدير CSV",
     "csvFailedMessage": "تعذّرت كتابة الملف. حاول مرة أخرى.",
     "csvShareFailedMessage": "تعذّرت مشاركة الملف. حاول مرة أخرى."
 }

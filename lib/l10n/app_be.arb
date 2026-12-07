@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Экспарт CSV",
+    "importBackup": "Імпартаваць рэзервовую копію",
+    "importPreviewTitle": "Імпартаваць рэзервовую копію",
+    "importPreviewMessage": "Гэтая рэзервовая копія змяшчае {lists} спісаў і {items} элементаў.\n{newLists} спісаў новыя, а {replacedLists} ужо існуюць.\n{newItems} элементаў новыя, а {replacedItems} ужо існуюць.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена выдаляе ўсе бягучыя спісы. Спачатку ствараецца рэзервовая копія.",
+    "importMerge": "Аб'яднаць",
+    "importReplace": "Замяніць усё",
+    "importCompleteTitle": "Імпарт завершаны",
+    "importCompleteMessage": "Імпартавана {lists} спісаў і {items} элементаў.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не ўдалося імпартаваць",
+    "importFailedMessage": "Не ўдалося імпартаваць рэзервовую копію. Вашыя спісы не зменены. Паспрабуйце яшчэ раз.",
+    "importRestoreFailedMessage": "Імпарт не ўдаўся, і папярэднія спісы не ўдалося аднавіць. Імпартуйце рэзервовую копію, якую Pandoo захаваў перад гэтым імпартам.",    "exportCsv": "Экспарт CSV",
     "csvFailedMessage": "Не ўдалося запісаць файл. Паспрабуйце яшчэ раз.",
     "csvShareFailedMessage": "Не ўдалося абагуліць файл. Паспрабуйце яшчэ раз."
 }

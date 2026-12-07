@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Eksportēt CSV",
+    "importBackup": "Importēt dublējumu",
+    "importPreviewTitle": "Importēt dublējumu",
+    "importPreviewMessage": "Šajā dublējumā ir {lists} saraksti un {items} vienumi.\n{newLists} saraksti ir jauni, un {replacedLists} jau pastāv.\n{newItems} vienumi ir jauni, un {replacedItems} jau pastāv.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.",
+    "importMerge": "Apvienot",
+    "importReplace": "Aizstāt visu",
+    "importCompleteTitle": "Imports pabeigts",
+    "importCompleteMessage": "Importēti {lists} saraksti un {items} vienumi.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Imports neizdevās",
+    "importFailedMessage": "Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.",
+    "importRestoreFailedMessage": "Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.",    "exportCsv": "Eksportēt CSV",
     "csvFailedMessage": "Neizdevās ierakstīt failu. Mēģiniet vēlreiz.",
     "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz."
 }

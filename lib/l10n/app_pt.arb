@@ -49,7 +49,33 @@
             "title": {}
         }
     },
-    "exportCsv": "Exportar CSV",
+    "importBackup": "Importar cópia de segurança",
+    "importPreviewTitle": "Importar cópia de segurança",
+    "importPreviewMessage": "Esta cópia de segurança tem {lists} listas e {items} itens.\n{newLists} listas são novas e {replacedLists} já existem.\n{newItems} itens são novos e {replacedItems} já existem.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituir elimina todas as listas atuais. Primeiro é guardada uma cópia de segurança.",
+    "importMerge": "Combinar",
+    "importReplace": "Substituir tudo",
+    "importCompleteTitle": "Importação concluída",
+    "importCompleteMessage": "Importadas {lists} listas e {items} itens.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Falha na importação",
+    "importFailedMessage": "Não foi possível importar a cópia de segurança. As suas listas não foram alteradas. Tente novamente.",
+    "importRestoreFailedMessage": "A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.",    "exportCsv": "Exportar CSV",
     "csvFailedMessage": "Não foi possível escrever o ficheiro. Tente novamente.",
     "csvShareFailedMessage": "Não foi possível partilhar o ficheiro. Tente novamente."
 }
