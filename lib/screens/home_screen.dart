@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
@@ -243,23 +245,30 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ],
       ),
       body: SafeArea(
-        child: ListenableBuilder(
-          listenable: SettingsService().notifier,
-          builder: (context, _) => ValueListenableBuilder(
-            valueListenable: StorageService().getBoxNotifier(),
-            builder: (context, _, _) {
-              final showFirstRun =
-                  StorageService().getAllLists().isEmpty &&
-                  !SettingsService().getOnboardingDismissed();
-              return showFirstRun
-                  ? FirstRunView(
-                      onCreateList: _createList,
-                      onStartSample: _startSampleList,
-                      onSkip: _skipOnboarding,
-                    )
-                  : const ShowLists();
-            },
-          ),
+        child: Column(
+          children: [
+            const _UnreadableRecordsBanner(),
+            Expanded(
+              child: ListenableBuilder(
+                listenable: SettingsService().notifier,
+                builder: (context, _) => ValueListenableBuilder(
+                  valueListenable: StorageService().getBoxNotifier(),
+                  builder: (context, _, _) {
+                    final showFirstRun =
+                        StorageService().getAllLists().isEmpty &&
+                        !SettingsService().getOnboardingDismissed();
+                    return showFirstRun
+                        ? FirstRunView(
+                            onCreateList: _createList,
+                            onStartSample: _startSampleList,
+                            onSkip: _skipOnboarding,
+                          )
+                        : const ShowLists();
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       floatingActionButton: AnimatedBuilder(
@@ -275,6 +284,84 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Tells the user some records could not be read and lets them save the raw
+/// bytes before anything repairs the data.
+class _UnreadableRecordsBanner extends StatefulWidget {
+  const _UnreadableRecordsBanner();
+
+  @override
+  State<_UnreadableRecordsBanner> createState() =>
+      _UnreadableRecordsBannerState();
+}
+
+class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
+  bool _exporting = false;
+
+  Future<void> _export() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final path = await StorageService().exportUnreadableRawData();
+      if (path == null) return;
+      await StorageService().markUnreadableExported();
+      if (!mounted) return;
+      // Sharing is best effort: the copy stays on disk either way.
+      try {
+        await shareRawDataFile(File(path));
+      } on Object catch (_) {}
+      if (!mounted) return;
+      _showMessage(context.l10n.rawDataSaved(path));
+    } on Object catch (_) {
+      if (!mounted) return;
+      _showMessage(context.l10n.rawDataExportFailed);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: StorageService().unreadableRecords,
+      builder: (context, state, _) {
+        if (state == 0) return const SizedBox.shrink();
+        final theme = Theme.of(context);
+        final message = state < 0
+            ? context.l10n.unreadableBox
+            : context.l10n.unreadableRecords(state);
+        return Material(
+          color: theme.colorScheme.errorContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    message,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _exporting ? null : _export,
+                  child: Text(context.l10n.exportRawData),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

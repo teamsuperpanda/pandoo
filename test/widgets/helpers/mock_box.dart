@@ -18,8 +18,9 @@ class MockBox extends Fake implements Box<ListModel> {
   dynamic deleteErrorKey;
 
   @override
-  ListModel? get(dynamic key, {ListModel? defaultValue}) =>
-      _store[key] ?? defaultValue;
+  ListModel? get(dynamic key, {ListModel? defaultValue}) {
+    return _store[key] ?? defaultValue;
+  }
 
   @override
   Future<void> put(dynamic key, ListModel value) async {
@@ -46,6 +47,9 @@ class MockBox extends Fake implements Box<ListModel> {
 
   @override
   Iterable<ListModel> get values => _store.values;
+
+  @override
+  Iterable<dynamic> get keys => _store.keys;
 
   @override
   Future<int> clear() async {

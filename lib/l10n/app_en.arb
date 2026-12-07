@@ -93,6 +93,25 @@
     "resetConfirmTitle": "Reset local data?",
     "resetConfirmMessage": "This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.",
     "nameTooLong": "Name must be 80 characters or fewer",
+    "unreadableRecords": "{count, plural, =1{1 item could not be read} other{{count} items could not be read}}",
+    "@unreadableRecords": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "unreadableBox": "The whole data file could not be read",
+    "exportRawData": "Export raw data",
+    "rawDataSaved": "Raw data saved to {path}",
+    "@rawDataSaved": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "rawDataExportFailed": "Could not save the raw data. Try again.",
     "deepLinkNotFoundTitle": "Could not open link",
     "deepLinkListNotFound": "No list named \"{name}\"",
     "@deepLinkListNotFound": {

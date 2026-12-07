@@ -295,6 +295,17 @@ Future<void> shareBackupFile(File file) async {
   );
 }
 
+/// Hands the exported raw bytes to the OS share sheet, so the user can move
+/// them off the device instead of hunting for a sandbox path.
+Future<void> shareRawDataFile(File file) async {
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile(file.path, mimeType: 'application/octet-stream')],
+      subject: file.uri.pathSegments.last,
+    ),
+  );
+}
+
 /// A parsed backup document.
 class BackupSnapshot {
   const BackupSnapshot({

@@ -213,6 +213,31 @@ class AppLocalizationsTa extends AppLocalizations {
   String get nameTooLong => 'Name must be 80 characters or fewer';
 
   @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
   String get deepLinkNotFoundTitle => 'Could not open link';
 
   @override
