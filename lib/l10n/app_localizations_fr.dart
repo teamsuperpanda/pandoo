@@ -344,7 +344,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
 
   @override
   String get firstRunCreateList => 'Créer votre première liste';
@@ -363,6 +363,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -566,7 +569,7 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get firstRunBody =>
-      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
 
   @override
   String get firstRunCreateList => 'Créer votre première liste';
@@ -585,6 +588,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -788,7 +794,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get firstRunBody =>
-      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
 
   @override
   String get firstRunCreateList => 'Créer votre première liste';
@@ -807,4 +813,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }

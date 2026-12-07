@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",
     "listProgress": "{completed} از {total} تکمیل شده",
     "firstRunHeadline": "به Pandoo خوش آمدید",
-    "firstRunBody": "اولین فهرست خود را بسازید یا برای دیدن نحوه کار با یک فهرست نمونه شروع کنید.",
+    "firstRunBody": "فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.",
     "firstRunCreateList": "اولین فهرست خود را بسازید",
     "firstRunSample": "با یک فهرست نمونه شروع کنید",
     "sampleListName": "خرید",
     "sampleItemMilk": "شیر",
     "sampleItemEggs": "تخم‌مرغ",
-    "sampleItemBread": "نان"
+    "sampleItemBread": "نان",
+    "firstRunSkip": "رد کردن"
 }

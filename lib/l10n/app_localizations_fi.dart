@@ -344,7 +344,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Luo ensimmäinen listasi tai aloita esimerkkilistalla nähdäksesi, miten se toimii.';
+      'Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.';
 
   @override
   String get firstRunCreateList => 'Luo ensimmäinen listasi';
@@ -363,4 +363,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Leipä';
+
+  @override
+  String get firstRunSkip => 'Ohita';
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible.",
     "listProgress": "{completed} sur {total} terminés",
     "firstRunHeadline": "Bienvenue dans Pandoo",
-    "firstRunBody": "Créez votre première liste ou commencez avec une liste d'exemple pour voir comment ça marche.",
+    "firstRunBody": "Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.",
     "firstRunCreateList": "Créer votre première liste",
     "firstRunSample": "Commencer avec une liste d'exemple",
     "sampleListName": "Courses",
     "sampleItemMilk": "Lait",
     "sampleItemEggs": "Œufs",
-    "sampleItemBread": "Pain"
+    "sampleItemBread": "Pain",
+    "firstRunSkip": "Ignorer"
 }

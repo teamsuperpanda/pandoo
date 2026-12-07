@@ -343,7 +343,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'మీ మొదటి జాబితాను సృష్టించండి లేదా అది ఎలా పనిచేస్తుందో చూడటానికి నమూనా జాబితాతో ప్రారంభించండి.';
+      'మీ జాబితాలు ఈ పరికరంలోనే ఉంటాయి. క్రింద ఒకటి సృష్టించి, ఆపై దాని మెనూ నుండి పిన్ చేయండి, పేరు మార్చండి లేదా తొలగించండి.';
 
   @override
   String get firstRunCreateList => 'మీ మొదటి జాబితాను సృష్టించండి';
@@ -362,4 +362,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'బ్రెడ్';
+
+  @override
+  String get firstRunSkip => 'దాటవేయి';
 }

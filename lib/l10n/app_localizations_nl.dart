@@ -344,7 +344,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Maak je eerste lijst of begin met een voorbeeldlijst om te zien hoe het werkt.';
+      'Je lijsten blijven op dit apparaat. Maak er hieronder een en pin, hernoem of verwijder hem daarna via het menu.';
 
   @override
   String get firstRunCreateList => 'Maak je eerste lijst';
@@ -363,4 +363,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Overslaan';
 }

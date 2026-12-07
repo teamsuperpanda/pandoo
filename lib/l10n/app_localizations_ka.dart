@@ -343,7 +343,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'შექმენით თქვენი პირველი სია ან დაიწყეთ სანიმუშო სიით, რომ ნახოთ როგორ მუშაობს.';
+      'თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.';
 
   @override
   String get firstRunCreateList => 'პირველი სიის შექმნა';
@@ -362,4 +362,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'პური';
+
+  @override
+  String get firstRunSkip => 'გამოტოვება';
 }

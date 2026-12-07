@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "listProgress": "{completed} van {total} voltooid",
     "firstRunHeadline": "Welkom bij Pandoo",
-    "firstRunBody": "Maak je eerste lijst of begin met een voorbeeldlijst om te zien hoe het werkt.",
+    "firstRunBody": "Je lijsten blijven op dit apparaat. Maak er hieronder een en pin, hernoem of verwijder hem daarna via het menu.",
     "firstRunCreateList": "Maak je eerste lijst",
     "firstRunSample": "Begin met een voorbeeldlijst",
     "sampleListName": "Boodschappen",
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eieren",
-    "sampleItemBread": "Brood"
+    "sampleItemBread": "Brood",
+    "firstRunSkip": "Overslaan"
 }

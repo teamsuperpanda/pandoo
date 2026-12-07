@@ -343,7 +343,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'உங்கள் முதல் பட்டியலை உருவாக்குங்கள், அல்லது அது எப்படி வேலை செய்கிறது என்பதைப் பார்க்க மாதிரி பட்டியலுடன் தொடங்குங்கள்.';
+      'உங்கள் பட்டியல்கள் இந்தச் சாதனத்திலேயே இருக்கும். கீழே ஒன்றை உருவாக்கி, பிறகு அதன் மெனுவிலிருந்து பின் செய்யவும், மறுபெயரிடவும் அல்லது நீக்கவும்.';
 
   @override
   String get firstRunCreateList => 'உங்கள் முதல் பட்டியலை உருவாக்கு';
@@ -362,4 +362,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ரொட்டி';
+
+  @override
+  String get firstRunSkip => 'தவிர்';
 }

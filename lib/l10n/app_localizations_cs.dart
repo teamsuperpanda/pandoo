@@ -344,7 +344,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Vytvořte svůj první seznam nebo začněte s ukázkovým seznamem, abyste viděli, jak to funguje.';
+      'Vaše seznamy zůstávají v tomto zařízení. Vytvořte jeden níže a poté jej připněte, přejmenujte nebo smažte z jeho nabídky.';
 
   @override
   String get firstRunCreateList => 'Vytvořit první seznam';
@@ -363,4 +363,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Chléb';
+
+  @override
+  String get firstRunSkip => 'Přeskočit';
 }

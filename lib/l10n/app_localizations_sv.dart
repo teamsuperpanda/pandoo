@@ -342,7 +342,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Skapa din första lista eller börja med en exempellista för att se hur det fungerar.';
+      'Dina listor stannar på den här enheten. Skapa en nedan och fäst, byt namn på eller ta bort den sedan från dess meny.';
 
   @override
   String get firstRunCreateList => 'Skapa din första lista';
@@ -361,4 +361,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Bröd';
+
+  @override
+  String get firstRunSkip => 'Hoppa över';
 }

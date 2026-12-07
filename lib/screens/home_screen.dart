@@ -26,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late Animation<double> _fabAnimation;
   bool _isRotatingForward = true;
   bool _reduceMotion = false;
+  bool _creatingSample = false;
 
   bool get _shouldAnimateFab =>
       !_reduceMotion && SettingsService().getFabAnimation();
@@ -47,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       end: 0.05,
     ).animate(CurvedAnimation(parent: _fabController, curve: Curves.easeInOut));
     SettingsService().notifier.addListener(_onSettingsChanged);
+    unawaited(_dismissIfLibraryNotEmpty());
   }
 
   @override
@@ -131,16 +133,34 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Future<void> _startSampleList() async {
+    if (_creatingSample) return;
+    _creatingSample = true;
     final l10n = context.l10n;
     try {
-      await StorageService().addList(l10n.sampleListName);
-      for (final item in [
-        l10n.sampleItemMilk,
-        l10n.sampleItemEggs,
-        l10n.sampleItemBread,
-      ]) {
-        await StorageService().addItemToList(l10n.sampleListName, item);
+      final created = await StorageService().addList(
+        l10n.sampleListName,
+        items: [l10n.sampleItemMilk, l10n.sampleItemEggs, l10n.sampleItemBread],
+      );
+      if (!created) {
+        if (mounted) {
+          showErrorSnackBar(
+            context,
+            title: l10n.listExists,
+            message: l10n.listExistsMessage(l10n.sampleListName),
+          );
+        }
+        return;
       }
+      await _dismissOnboarding();
+      if (!mounted) return;
+      unawaited(HapticFeedback.lightImpact());
+      await Navigator.push(
+        context,
+        MaterialPageRoute<DetailScreen>(
+          builder: (context) => DetailScreen(listTitle: l10n.sampleListName),
+          settings: RouteSettings(name: '/detail/${l10n.sampleListName}'),
+        ),
+      );
     } on Object {
       if (mounted) {
         showErrorSnackBar(
@@ -149,18 +169,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           message: l10n.storageErrorMessage,
         );
       }
-      return;
+    } finally {
+      _creatingSample = false;
     }
+  }
+
+  /// Upgrading users already have lists, so they should never see the first-run
+  /// screen later, even if they delete every list.
+  Future<void> _dismissIfLibraryNotEmpty() async {
+    if (SettingsService().getOnboardingDismissed()) return;
+    if (StorageService().getAllLists().isEmpty) return;
     await _dismissOnboarding();
-    if (!mounted) return;
-    unawaited(HapticFeedback.lightImpact());
-    await Navigator.push(
-      context,
-      MaterialPageRoute<DetailScreen>(
-        builder: (context) => DetailScreen(listTitle: l10n.sampleListName),
-        settings: RouteSettings(name: '/detail/${l10n.sampleListName}'),
-      ),
-    );
+  }
+
+  Future<void> _skipOnboarding() async {
+    await _dismissOnboarding();
   }
 
   Future<void> _dismissOnboarding() async {
@@ -220,19 +243,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ],
       ),
       body: SafeArea(
-        child: ValueListenableBuilder(
-          valueListenable: StorageService().getBoxNotifier(),
-          builder: (context, _, _) {
-            final showFirstRun =
-                StorageService().getAllLists().isEmpty &&
-                !SettingsService().getOnboardingDismissed();
-            return showFirstRun
-                ? FirstRunView(
-                    onCreateList: _createList,
-                    onStartSample: _startSampleList,
-                  )
-                : const ShowLists();
-          },
+        child: ListenableBuilder(
+          listenable: SettingsService().notifier,
+          builder: (context, _) => ValueListenableBuilder(
+            valueListenable: StorageService().getBoxNotifier(),
+            builder: (context, _, _) {
+              final showFirstRun =
+                  StorageService().getAllLists().isEmpty &&
+                  !SettingsService().getOnboardingDismissed();
+              return showFirstRun
+                  ? FirstRunView(
+                      onCreateList: _createList,
+                      onStartSample: _startSampleList,
+                      onSkip: _skipOnboarding,
+                    )
+                  : const ShowLists();
+            },
+          ),
         ),
       ),
       floatingActionButton: AnimatedBuilder(

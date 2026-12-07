@@ -338,7 +338,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
 
   @override
-  String get firstRunBody => '첫 목록을 만들거나 샘플 목록으로 사용 방법을 확인해 보세요.';
+  String get firstRunBody =>
+      '목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.';
 
   @override
   String get firstRunCreateList => '첫 목록 만들기';
@@ -357,4 +358,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sampleItemBread => '빵';
+
+  @override
+  String get firstRunSkip => '건너뛰기';
 }

@@ -6,11 +6,13 @@ class FirstRunView extends StatelessWidget {
   const FirstRunView({
     required this.onCreateList,
     required this.onStartSample,
+    required this.onSkip,
     super.key,
   });
 
   final VoidCallback onCreateList;
   final VoidCallback onStartSample;
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +57,12 @@ class FirstRunView extends StatelessWidget {
               style: TextButton.styleFrom(minimumSize: buttonSize),
               onPressed: onStartSample,
               child: Text(context.l10n.firstRunSample),
+            ),
+            const SizedBox(height: AppSpacing.gapXs),
+            TextButton(
+              style: TextButton.styleFrom(minimumSize: buttonSize),
+              onPressed: onSkip,
+              child: Text(context.l10n.firstRunSkip),
             ),
           ],
         ),

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.",
     "listProgress": "{completed} van {total} voltooi",
     "firstRunHeadline": "Welkom by Pandoo",
-    "firstRunBody": "Skep jou eerste lys, of begin met 'n voorbeeld om te sien hoe dit werk.",
+    "firstRunBody": "Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.",
     "firstRunCreateList": "Skep jou eerste lys",
     "firstRunSample": "Begin met 'n voorbeeldlys",
     "sampleListName": "Kruideniersware",
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eiers",
-    "sampleItemBread": "Brood"
+    "sampleItemBread": "Brood",
+    "firstRunSkip": "Slaan oor"
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Да се избрише \"{listTitle}\" трајно? Ова не може да се поврати.",
     "listProgress": "Завршени {completed} од {total}",
     "firstRunHeadline": "Добредојдовте во Pandoo",
-    "firstRunBody": "Создајте ја вашата прва листа или започнете со пример-листа за да видите како функционира.",
+    "firstRunBody": "Вашите листи остануваат на овој уред. Создајте една подолу, потоа закачете ја, преименувајте ја или избришете ја од нејзиното мени.",
     "firstRunCreateList": "Создај прва листа",
     "firstRunSample": "Започни со пример-листа",
     "sampleListName": "Намирници",
     "sampleItemMilk": "Млеко",
     "sampleItemEggs": "Јајца",
-    "sampleItemBread": "Леб"
+    "sampleItemBread": "Леб",
+    "firstRunSkip": "Прескокни"
 }

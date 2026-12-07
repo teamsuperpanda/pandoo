@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta.",
     "listProgress": "{completed}/{total} tehtud",
     "firstRunHeadline": "Tere tulemast Pandoosse",
-    "firstRunBody": "Looge oma esimene nimekiri või alustage näidisnimekirjaga, et näha, kuidas see töötab.",
+    "firstRunBody": "Sinu loendid jäävad sellesse seadmesse. Looge allpool loend ja seejärel kinnitage, nimetage ümber või kustutage see menüüst.",
     "firstRunCreateList": "Looge oma esimene nimekiri",
     "firstRunSample": "Alustage näidisnimekirjaga",
     "sampleListName": "Toidukaubad",
     "sampleItemMilk": "Piim",
     "sampleItemEggs": "Munad",
-    "sampleItemBread": "Leib"
+    "sampleItemBread": "Leib",
+    "firstRunSkip": "Jäta vahele"
 }

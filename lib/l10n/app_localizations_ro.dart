@@ -344,7 +344,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Creați prima listă sau începeți cu o listă exemplu pentru a vedea cum funcționează.';
+      'Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.';
 
   @override
   String get firstRunCreateList => 'Creați prima listă';
@@ -363,4 +363,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Pâine';
+
+  @override
+  String get firstRunSkip => 'Omite';
 }

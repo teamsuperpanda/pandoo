@@ -343,7 +343,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Izradite svoj prvi popis ili započnite s primjerom popisa da vidite kako radi.';
+      'Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.';
 
   @override
   String get firstRunCreateList => 'Izradi svoj prvi popis';
@@ -362,4 +362,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Kruh';
+
+  @override
+  String get firstRunSkip => 'Preskoči';
 }

@@ -342,7 +342,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -361,6 +361,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -552,7 +555,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -571,6 +574,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -762,7 +768,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -781,6 +787,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -972,7 +981,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -991,6 +1000,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1182,7 +1194,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -1201,6 +1213,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1392,7 +1407,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -1411,6 +1426,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1602,7 +1620,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get firstRunBody =>
-      'Create your first list, or start with a sample to see how it works.';
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
 
   @override
   String get firstRunCreateList => 'Create your first list';
@@ -1621,4 +1639,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }

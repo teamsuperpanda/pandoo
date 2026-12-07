@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke angres.",
     "listProgress": "{completed} av {total} fullført",
     "firstRunHeadline": "Velkommen til Pandoo",
-    "firstRunBody": "Opprett din første liste, eller start med en eksempelliste for å se hvordan det fungerer.",
+    "firstRunBody": "Listene dine blir på denne enheten. Opprett en nedenfor, og fest, gi nytt navn eller slett den deretter fra menyen.",
     "firstRunCreateList": "Opprett din første liste",
     "firstRunSample": "Start med en eksempelliste",
     "sampleListName": "Dagligvarer",
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Egg",
-    "sampleItemBread": "Brød"
+    "sampleItemBread": "Brød",
+    "firstRunSkip": "Hopp over"
 }

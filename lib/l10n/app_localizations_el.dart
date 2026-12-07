@@ -344,7 +344,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Δημιουργήστε την πρώτη σας λίστα ή ξεκινήστε με μια λίστα δείγμα για να δείτε πώς λειτουργεί.';
+      'Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.';
 
   @override
   String get firstRunCreateList => 'Δημιουργήστε την πρώτη σας λίστα';
@@ -363,4 +363,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Ψωμί';
+
+  @override
+  String get firstRunSkip => 'Παράλειψη';
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес.",
     "listProgress": "{total} ішінен {completed} орындалды",
     "firstRunHeadline": "Pandoo-ға қош келдіңіз",
-    "firstRunBody": "Бірінші тізіміңізді жасаңыз немесе оның қалай жұмыс істейтінін көру үшін үлгі тізімнен бастаңыз.",
+    "firstRunBody": "Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.",
     "firstRunCreateList": "Бірінші тізімді жасау",
     "firstRunSample": "Үлгі тізімнен бастау",
     "sampleListName": "Азық-түлік",
     "sampleItemMilk": "Сүт",
     "sampleItemEggs": "Жұмыртқа",
-    "sampleItemBread": "Нан"
+    "sampleItemBread": "Нан",
+    "firstRunSkip": "Өткізіп жіберу"
 }

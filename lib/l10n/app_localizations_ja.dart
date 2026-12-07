@@ -339,7 +339,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstRunHeadline => 'Pandoo へようこそ';
 
   @override
-  String get firstRunBody => '最初のリストを作成するか、サンプルリストで使い方をお試しください。';
+  String get firstRunBody =>
+      'リストはこの端末に保存されます。下でリストを作成し、メニューからピン留め、名前の変更、削除ができます。';
 
   @override
   String get firstRunCreateList => '最初のリストを作成';
@@ -358,4 +359,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'パン';
+
+  @override
+  String get firstRunSkip => 'スキップ';
 }

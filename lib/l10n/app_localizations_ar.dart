@@ -341,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'أنشئ قائمتك الأولى، أو ابدأ بقائمة نموذجية لترى كيف تعمل.';
+      'تبقى قوائمك على هذا الجهاز. أنشئ قائمة أدناه، ثم ثبّتها أو أعد تسميتها أو احذفها من قائمتها.';
 
   @override
   String get firstRunCreateList => 'أنشئ قائمتك الأولى';
@@ -360,4 +360,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'خبز';
+
+  @override
+  String get firstRunSkip => 'تخطٍّ';
 }

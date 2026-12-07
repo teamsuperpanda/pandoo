@@ -342,7 +342,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Gumawa ng iyong unang listahan, o magsimula sa isang halimbawang listahan para makita kung paano ito gumagana.';
+      'Nananatili sa device na ito ang iyong mga listahan. Gumawa ng isa sa ibaba, pagkatapos i-pin, palitan ang pangalan o tanggalin ito mula sa menu nito.';
 
   @override
   String get firstRunCreateList => 'Gumawa ng iyong unang listahan';
@@ -361,4 +361,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Tinapay';
+
+  @override
+  String get firstRunSkip => 'Laktawan';
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
     "listProgress": "{completed} dari {total} selesai",
     "firstRunHeadline": "Selamat datang di Pandoo",
-    "firstRunBody": "Buat daftar pertama Anda, atau mulai dengan daftar contoh untuk melihat cara kerjanya.",
+    "firstRunBody": "Daftar Anda tetap di perangkat ini. Buat satu di bawah, lalu sematkan, ganti nama, atau hapus dari menunya.",
     "firstRunCreateList": "Buat daftar pertama Anda",
     "firstRunSample": "Mulai dengan daftar contoh",
     "sampleListName": "Belanja",
     "sampleItemMilk": "Susu",
     "sampleItemEggs": "Telur",
-    "sampleItemBread": "Roti"
+    "sampleItemBread": "Roti",
+    "firstRunSkip": "Lewati"
 }

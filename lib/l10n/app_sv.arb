@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras.",
     "listProgress": "{completed} av {total} slutförda",
     "firstRunHeadline": "Välkommen till Pandoo",
-    "firstRunBody": "Skapa din första lista eller börja med en exempellista för att se hur det fungerar.",
+    "firstRunBody": "Dina listor stannar på den här enheten. Skapa en nedan och fäst, byt namn på eller ta bort den sedan från dess meny.",
     "firstRunCreateList": "Skapa din första lista",
     "firstRunSample": "Börja med en exempellista",
     "sampleListName": "Livsmedel",
     "sampleItemMilk": "Mjölk",
     "sampleItemEggs": "Ägg",
-    "sampleItemBread": "Bröd"
+    "sampleItemBread": "Bröd",
+    "firstRunSkip": "Hoppa över"
 }

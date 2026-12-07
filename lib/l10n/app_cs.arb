@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět.",
     "listProgress": "Dokončeno {completed} z {total}",
     "firstRunHeadline": "Vítejte v Pandoo",
-    "firstRunBody": "Vytvořte svůj první seznam nebo začněte s ukázkovým seznamem, abyste viděli, jak to funguje.",
+    "firstRunBody": "Vaše seznamy zůstávají v tomto zařízení. Vytvořte jeden níže a poté jej připněte, přejmenujte nebo smažte z jeho nabídky.",
     "firstRunCreateList": "Vytvořit první seznam",
     "firstRunSample": "Začít s ukázkovým seznamem",
     "sampleListName": "Potraviny",
     "sampleItemMilk": "Mléko",
     "sampleItemEggs": "Vejce",
-    "sampleItemBread": "Chléb"
+    "sampleItemBread": "Chléb",
+    "firstRunSkip": "Přeskočit"
 }

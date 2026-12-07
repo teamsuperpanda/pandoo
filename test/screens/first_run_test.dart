@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -61,6 +62,7 @@ void main() {
 
       expect(find.byType(FirstRunView), findsNothing);
       expect(find.byType(ShowLists), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
 
     testWidgets('is hidden when the setting was dismissed', (tester) async {
@@ -76,10 +78,6 @@ void main() {
     testWidgets('the sample action creates a Groceries list and opens it', (
       tester,
     ) async {
-      // A fresh service inside the test zone so its mutation queue is driven
-      // by the test's fake clock.
-      useSettings(Settings(fabAnimation: false));
-
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
@@ -96,6 +94,37 @@ void main() {
       );
       expect(SettingsService().getOnboardingDismissed(), isTrue);
       expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('skip dismisses the first-run screen and persists the flag', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FirstRunView), findsNothing);
+      expect(find.byType(ShowLists), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
+    });
+
+    testWidgets('creating a list dismisses the first-run screen', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Create your first list'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'Mine');
+      await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Mine'), isNotNull);
+      expect(find.byType(FirstRunView), findsNothing);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
   });
 }

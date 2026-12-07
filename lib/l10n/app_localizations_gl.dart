@@ -344,7 +344,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Crea a túa primeira lista ou comeza cunha lista de exemplo para ver como funciona.';
+      'As túas listas quedan neste dispositivo. Crea unha abaixo e despois fixa, renomea ou elimina desde o seu menú.';
 
   @override
   String get firstRunCreateList => 'Crear a túa primeira lista';
@@ -363,4 +363,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Pan';
+
+  @override
+  String get firstRunSkip => 'Omitir';
 }

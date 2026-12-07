@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza.",
     "listProgress": "{completed}/{total} kész",
     "firstRunHeadline": "Üdvözöljük a Pandoo-ban",
-    "firstRunBody": "Hozza létre az első listáját, vagy kezdjen egy mintalistával, hogy lássa, hogyan működik.",
+    "firstRunBody": "A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.",
     "firstRunCreateList": "Első lista létrehozása",
     "firstRunSample": "Kezdés mintalistával",
     "sampleListName": "Élelmiszer",
     "sampleItemMilk": "Tej",
     "sampleItemEggs": "Tojás",
-    "sampleItemBread": "Kenyér"
+    "sampleItemBread": "Kenyér",
+    "firstRunSkip": "Kihagyás"
 }

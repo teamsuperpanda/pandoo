@@ -343,7 +343,7 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Эхний жагсаалтаа үүсгэх эсвэл хэрхэн ажилладагийг харахын тулд жишээ жагсаалтаар эхлээрэй.';
+      'Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ. Доор нэгийг үүсгээд, дараа нь цэснээс нь бэхлэх, нэр солих эсвэл устгах боломжтой.';
 
   @override
   String get firstRunCreateList => 'Эхний жагсаалт үүсгэх';
@@ -362,4 +362,7 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Талх';
+
+  @override
+  String get firstRunSkip => 'Алгасах';
 }

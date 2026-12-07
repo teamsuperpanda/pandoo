@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
     "listProgress": "{completed} από {total} ολοκληρωμένα",
     "firstRunHeadline": "Καλώς ήρθατε στο Pandoo",
-    "firstRunBody": "Δημιουργήστε την πρώτη σας λίστα ή ξεκινήστε με μια λίστα δείγμα για να δείτε πώς λειτουργεί.",
+    "firstRunBody": "Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.",
     "firstRunCreateList": "Δημιουργήστε την πρώτη σας λίστα",
     "firstRunSample": "Ξεκινήστε με μια λίστα δείγμα",
     "sampleListName": "Παντοπωλείο",
     "sampleItemMilk": "Γάλα",
     "sampleItemEggs": "Αυγά",
-    "sampleItemBread": "Ψωμί"
+    "sampleItemBread": "Ψωμί",
+    "firstRunSkip": "Παράλειψη"
 }

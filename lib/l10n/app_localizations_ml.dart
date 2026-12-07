@@ -342,7 +342,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'നിങ്ങളുടെ ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക, അല്ലെങ്കിൽ അത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് കാണാൻ ഒരു മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക.';
+      'നിങ്ങളുടെ ലിസ്റ്റുകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും. താഴെ ഒന്ന് സൃഷ്ടിച്ച ശേഷം അതിന്റെ മെനുവിൽ നിന്ന് പിൻ ചെയ്യുക, പേരുമാറ്റുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക.';
 
   @override
   String get firstRunCreateList => 'ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക';
@@ -361,4 +361,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ബ്രെഡ്';
+
+  @override
+  String get firstRunSkip => 'ഒഴിവാക്കുക';
 }

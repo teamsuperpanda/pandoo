@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。",
     "listProgress": "{total}件中{completed}件完了",
     "firstRunHeadline": "Pandoo へようこそ",
-    "firstRunBody": "最初のリストを作成するか、サンプルリストで使い方をお試しください。",
+    "firstRunBody": "リストはこの端末に保存されます。下でリストを作成し、メニューからピン留め、名前の変更、削除ができます。",
     "firstRunCreateList": "最初のリストを作成",
     "firstRunSample": "サンプルリストで始める",
     "sampleListName": "食料品",
     "sampleItemMilk": "牛乳",
     "sampleItemEggs": "卵",
-    "sampleItemBread": "パン"
+    "sampleItemBread": "パン",
+    "firstRunSkip": "スキップ"
 }

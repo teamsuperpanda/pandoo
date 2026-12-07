@@ -343,7 +343,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Krijoni listën tuaj të parë ose filloni me një listë shembull për të parë si funksionon.';
+      'Listat tuaja mbeten në këtë pajisje. Krijoni një më poshtë, më pas fiksojeni, riemërtojeni ose fshijeni nga menyja e tij.';
 
   @override
   String get firstRunCreateList => 'Krijo listën tuaj të parë';
@@ -362,4 +362,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Bukë';
+
+  @override
+  String get firstRunSkip => 'Kalo';
 }

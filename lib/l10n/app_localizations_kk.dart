@@ -344,7 +344,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Бірінші тізіміңізді жасаңыз немесе оның қалай жұмыс істейтінін көру үшін үлгі тізімнен бастаңыз.';
+      'Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.';
 
   @override
   String get firstRunCreateList => 'Бірінші тізімді жасау';
@@ -363,4 +363,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Нан';
+
+  @override
+  String get firstRunSkip => 'Өткізіп жіберу';
 }

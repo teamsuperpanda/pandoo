@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",
     "listProgress": "{completed}-ը {total}-ից ավարտված",
     "firstRunHeadline": "Բարի գալուստ Pandoo",
-    "firstRunBody": "Ստեղծեք ձեր առաջին ցանկը կամ սկսեք նմուշային ցանկով՝ տեսնելու, թե ինչպես է այն աշխատում:",
+    "firstRunBody": "Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:",
     "firstRunCreateList": "Ստեղծել առաջին ցանկը",
     "firstRunSample": "Սկսել նմուշային ցանկով",
     "sampleListName": "Մթերք",
     "sampleItemMilk": "Կաթ",
     "sampleItemEggs": "Ձու",
-    "sampleItemBread": "Հաց"
+    "sampleItemBread": "Հաց",
+    "firstRunSkip": "Բաց թողնել"
 }

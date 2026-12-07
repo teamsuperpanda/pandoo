@@ -342,7 +342,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Cipta senarai pertama anda, atau mulakan dengan senarai contoh untuk melihat cara ia berfungsi.';
+      'Senarai anda kekal pada peranti ini. Cipta satu di bawah, kemudian pin, namakan semula atau padamkannya daripada menunya.';
 
   @override
   String get firstRunCreateList => 'Cipta senarai pertama anda';
@@ -361,4 +361,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Roti';
+
+  @override
+  String get firstRunSkip => 'Langkau';
 }

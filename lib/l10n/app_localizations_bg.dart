@@ -344,7 +344,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Създайте първия си списък или започнете с примерен, за да видите как работи.';
+      'Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.';
 
   @override
   String get firstRunCreateList => 'Създайте първия си списък';
@@ -363,4 +363,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Хляб';
+
+  @override
+  String get firstRunSkip => 'Пропусни';
 }

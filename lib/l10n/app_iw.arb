@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
     "listProgress": "הושלמו {completed} מתוך {total}",
     "firstRunHeadline": "ברוכים הבאים ל-Pandoo",
-    "firstRunBody": "צרו את הרשימה הראשונה שלכם או התחילו עם רשימת דוגמה כדי לראות איך זה עובד.",
+    "firstRunBody": "הרשימות שלך נשארות במכשיר הזה. צרו אחת למטה, ואז הצמידו, שנו את השם או מחקו אותה מהתפריט שלה.",
     "firstRunCreateList": "צור את הרשימה הראשונה שלך",
     "firstRunSample": "התחל עם רשימת דוגמה",
     "sampleListName": "קניות",
     "sampleItemMilk": "חלב",
     "sampleItemEggs": "ביצים",
-    "sampleItemBread": "לחם"
+    "sampleItemBread": "לחם",
+    "firstRunSkip": "דלג"
 }

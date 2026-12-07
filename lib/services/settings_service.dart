@@ -14,7 +14,7 @@ class SettingsService {
 
   late Box<Settings> _box;
   Settings? _cached;
-  Future<void> _mutationQueue = Future<void>.value();
+  Future<void>? _mutationQueue;
   final ValueNotifier<Settings> notifier = ValueNotifier<Settings>(Settings());
 
   Future<void> init() async {
@@ -92,7 +92,7 @@ class SettingsService {
     String operationName,
     Settings Function(Settings settings) update,
   ) {
-    final operation = _mutationQueue.then((_) async {
+    final operation = (_mutationQueue ?? Future<void>.value()).then((_) async {
       try {
         final newSettings = update(_settings);
         await _box.put(_settingsKey, newSettings);

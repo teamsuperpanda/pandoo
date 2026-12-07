@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
     "listProgress": "{total}-аас {completed} дууссан",
     "firstRunHeadline": "Pandoo-д тавтай морил",
-    "firstRunBody": "Эхний жагсаалтаа үүсгэх эсвэл хэрхэн ажилладагийг харахын тулд жишээ жагсаалтаар эхлээрэй.",
+    "firstRunBody": "Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ. Доор нэгийг үүсгээд, дараа нь цэснээс нь бэхлэх, нэр солих эсвэл устгах боломжтой.",
     "firstRunCreateList": "Эхний жагсаалт үүсгэх",
     "firstRunSample": "Жишээ жагсаалтаар эхлэх",
     "sampleListName": "Хүнсний бүтээгдэхүүн",
     "sampleItemMilk": "Сүү",
     "sampleItemEggs": "Өндөг",
-    "sampleItemBread": "Талх"
+    "sampleItemBread": "Талх",
+    "firstRunSkip": "Алгасах"
 }

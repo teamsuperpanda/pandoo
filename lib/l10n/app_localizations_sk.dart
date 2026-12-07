@@ -344,7 +344,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Vytvorte svoj prvý zoznam alebo začnite s ukážkovým zoznamom, aby ste videli, ako to funguje.';
+      'Vaše zoznamy zostávajú v tomto zariadení. Vytvorte jeden nižšie a potom ho pripnite, premenujte alebo vymažte z jeho ponuky.';
 
   @override
   String get firstRunCreateList => 'Vytvoriť prvý zoznam';
@@ -363,4 +363,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Chlieb';
+
+  @override
+  String get firstRunSkip => 'Preskočiť';
 }

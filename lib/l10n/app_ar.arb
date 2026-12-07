@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",
     "listProgress": "تم إكمال {completed} من {total}",
     "firstRunHeadline": "مرحبًا بك في Pandoo",
-    "firstRunBody": "أنشئ قائمتك الأولى، أو ابدأ بقائمة نموذجية لترى كيف تعمل.",
+    "firstRunBody": "تبقى قوائمك على هذا الجهاز. أنشئ قائمة أدناه، ثم ثبّتها أو أعد تسميتها أو احذفها من قائمتها.",
     "firstRunCreateList": "أنشئ قائمتك الأولى",
     "firstRunSample": "ابدأ بقائمة نموذجية",
     "sampleListName": "البقالة",
     "sampleItemMilk": "حليب",
     "sampleItemEggs": "بيض",
-    "sampleItemBread": "خبز"
+    "sampleItemBread": "خبز",
+    "firstRunSkip": "تخطٍّ"
 }

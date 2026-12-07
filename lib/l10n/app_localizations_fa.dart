@@ -342,7 +342,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'اولین فهرست خود را بسازید یا برای دیدن نحوه کار با یک فهرست نمونه شروع کنید.';
+      'فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.';
 
   @override
   String get firstRunCreateList => 'اولین فهرست خود را بسازید';
@@ -361,4 +361,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'نان';
+
+  @override
+  String get firstRunSkip => 'رد کردن';
 }

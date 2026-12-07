@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
     "listProgress": "Завършени {completed} от {total}",
     "firstRunHeadline": "Добре дошли в Pandoo",
-    "firstRunBody": "Създайте първия си списък или започнете с примерен, за да видите как работи.",
+    "firstRunBody": "Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.",
     "firstRunCreateList": "Създайте първия си списък",
     "firstRunSample": "Започнете с примерен списък",
     "sampleListName": "Хранителни стоки",
     "sampleItemMilk": "Мляко",
     "sampleItemEggs": "Яйца",
-    "sampleItemBread": "Хляб"
+    "sampleItemBread": "Хляб",
+    "firstRunSkip": "Пропусни"
 }

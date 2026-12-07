@@ -344,7 +344,7 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Skep jou eerste lys, of begin met \'n voorbeeld om te sien hoe dit werk.';
+      'Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.';
 
   @override
   String get firstRunCreateList => 'Skep jou eerste lys';
@@ -363,4 +363,7 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Slaan oor';
 }

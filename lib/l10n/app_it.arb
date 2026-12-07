@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata.",
     "listProgress": "{completed} di {total} completati",
     "firstRunHeadline": "Benvenuto in Pandoo",
-    "firstRunBody": "Crea la tua prima lista o inizia con una lista di esempio per vedere come funziona.",
+    "firstRunBody": "Le tue liste restano su questo dispositivo. Creane una qui sotto, poi fissala, rinominala o eliminala dal suo menu.",
     "firstRunCreateList": "Crea la tua prima lista",
     "firstRunSample": "Inizia con una lista di esempio",
     "sampleListName": "Spesa",
     "sampleItemMilk": "Latte",
     "sampleItemEggs": "Uova",
-    "sampleItemBread": "Pane"
+    "sampleItemBread": "Pane",
+    "firstRunSkip": "Salta"
 }

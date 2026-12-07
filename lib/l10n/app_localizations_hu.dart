@@ -342,7 +342,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Hozza létre az első listáját, vagy kezdjen egy mintalistával, hogy lássa, hogyan működik.';
+      'A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.';
 
   @override
   String get firstRunCreateList => 'Első lista létrehozása';
@@ -361,4 +361,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Kenyér';
+
+  @override
+  String get firstRunSkip => 'Kihagyás';
 }

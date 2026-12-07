@@ -344,7 +344,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Crea tu primera lista o empieza con una lista de ejemplo para ver cómo funciona.';
+      'Tus listas se quedan en este dispositivo. Crea una abajo y luego fíjala, cámbiale el nombre o bórrala desde su menú.';
 
   @override
   String get firstRunCreateList => 'Crear tu primera lista';
@@ -363,6 +363,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Pan';
+
+  @override
+  String get firstRunSkip => 'Omitir';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -566,7 +569,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get firstRunBody =>
-      'Crea tu primera lista o empieza con una lista de ejemplo para ver cómo funciona.';
+      'Tus listas se quedan en este dispositivo. Crea una abajo y luego fíjala, cámbiale el nombre o bórrala desde su menú.';
 
   @override
   String get firstRunCreateList => 'Crear tu primera lista';
@@ -585,4 +588,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get sampleItemBread => 'Pan';
+
+  @override
+  String get firstRunSkip => 'Omitir';
 }

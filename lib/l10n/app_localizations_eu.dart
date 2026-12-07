@@ -344,7 +344,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Sortu zure lehen zerrenda edo hasi adibide-zerrenda batekin nola funtzionatzen duen ikusteko.';
+      'Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.';
 
   @override
   String get firstRunCreateList => 'Sortu zure lehen zerrenda';
@@ -363,4 +363,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Ogia';
+
+  @override
+  String get firstRunSkip => 'Saltatu';
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć.",
     "listProgress": "Ukończono {completed} z {total}",
     "firstRunHeadline": "Witamy w Pandoo",
-    "firstRunBody": "Utwórz swoją pierwszą listę lub zacznij od listy przykładowej, aby zobaczyć, jak to działa.",
+    "firstRunBody": "Twoje listy pozostają na tym urządzeniu. Utwórz listę poniżej, a następnie przypnij, zmień nazwę lub usuń ją z jej menu.",
     "firstRunCreateList": "Utwórz pierwszą listę",
     "firstRunSample": "Zacznij od listy przykładowej",
     "sampleListName": "Zakupy",
     "sampleItemMilk": "Mleko",
     "sampleItemEggs": "Jajka",
-    "sampleItemBread": "Chleb"
+    "sampleItemBread": "Chleb",
+    "firstRunSkip": "Pomiń"
 }

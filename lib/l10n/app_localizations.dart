@@ -804,7 +804,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstRunBody.
   ///
   /// In en, this message translates to:
-  /// **'Create your first list, or start with a sample to see how it works.'**
+  /// **'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.'**
   String get firstRunBody;
 
   /// No description provided for @firstRunCreateList.
@@ -842,6 +842,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bread'**
   String get sampleItemBread;
+
+  /// No description provided for @firstRunSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get firstRunSkip;
 }
 
 class _AppLocalizationsDelegate

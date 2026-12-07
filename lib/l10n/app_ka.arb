@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",
     "listProgress": "{total}-დან {completed} დასრულებულია",
     "firstRunHeadline": "კეთილი იყოს თქვენი მობრძანება Pandoo-ში",
-    "firstRunBody": "შექმენით თქვენი პირველი სია ან დაიწყეთ სანიმუშო სიით, რომ ნახოთ როგორ მუშაობს.",
+    "firstRunBody": "თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.",
     "firstRunCreateList": "პირველი სიის შექმნა",
     "firstRunSample": "სანიმუშო სიით დაწყება",
     "sampleListName": "სასურსათო",
     "sampleItemMilk": "რძე",
     "sampleItemEggs": "კვერცხი",
-    "sampleItemBread": "პური"
+    "sampleItemBread": "პური",
+    "firstRunSkip": "გამოტოვება"
 }

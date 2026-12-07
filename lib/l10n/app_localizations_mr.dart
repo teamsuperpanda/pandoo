@@ -343,7 +343,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'तुमची पहिली यादी तयार करा, किंवा ते कसे कार्य करते हे पाहण्यासाठी नमुना यादीसह प्रारंभ करा.';
+      'तुमच्या याद्या याच डिव्हाइसवर राहतात. खाली एक तयार करा, नंतर तिच्या मेनूमधून पिन करा, नाव बदला किंवा हटवा.';
 
   @override
   String get firstRunCreateList => 'पहिली यादी तयार करा';
@@ -362,4 +362,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ब्रेड';
+
+  @override
+  String get firstRunSkip => 'वगळा';
 }

@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
     "listProgress": "{total} öğeden {completed} tamamlandı",
     "firstRunHeadline": "Pandoo'ya hoş geldiniz",
-    "firstRunBody": "İlk listenizi oluşturun veya nasıl çalıştığını görmek için örnek bir listeyle başlayın.",
+    "firstRunBody": "Listeleriniz bu cihazda kalır. Aşağıda bir liste oluşturun, ardından menüsünden sabitleyin, yeniden adlandırın veya silin.",
     "firstRunCreateList": "İlk listenizi oluşturun",
     "firstRunSample": "Örnek bir listeyle başlayın",
     "sampleListName": "Market",
     "sampleItemMilk": "Süt",
     "sampleItemEggs": "Yumurta",
-    "sampleItemBread": "Ekmek"
+    "sampleItemBread": "Ekmek",
+    "firstRunSkip": "Atla"
 }

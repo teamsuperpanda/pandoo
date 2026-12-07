@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.",
     "listProgress": "{total} पैकी {completed} पूर्ण",
     "firstRunHeadline": "Pandoo मध्ये आपले स्वागत आहे",
-    "firstRunBody": "तुमची पहिली यादी तयार करा, किंवा ते कसे कार्य करते हे पाहण्यासाठी नमुना यादीसह प्रारंभ करा.",
+    "firstRunBody": "तुमच्या याद्या याच डिव्हाइसवर राहतात. खाली एक तयार करा, नंतर तिच्या मेनूमधून पिन करा, नाव बदला किंवा हटवा.",
     "firstRunCreateList": "पहिली यादी तयार करा",
     "firstRunSample": "नमुना यादीसह प्रारंभ करा",
     "sampleListName": "किराणा",
     "sampleItemMilk": "दूध",
     "sampleItemEggs": "अंडी",
-    "sampleItemBread": "ब्रेड"
+    "sampleItemBread": "ब्रेड",
+    "firstRunSkip": "वगळा"
 }

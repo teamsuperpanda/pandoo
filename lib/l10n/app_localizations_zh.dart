@@ -337,7 +337,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstRunHeadline => '欢迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '创建你的第一个列表，或从示例列表开始了解它的用法。';
+  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
 
   @override
   String get firstRunCreateList => '创建你的第一个列表';
@@ -356,6 +356,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sampleItemBread => '面包';
+
+  @override
+  String get firstRunSkip => '跳过';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -552,7 +555,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get firstRunHeadline => '欢迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '创建你的第一个列表，或从示例列表开始了解它的用法。';
+  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
 
   @override
   String get firstRunCreateList => '创建你的第一个列表';
@@ -571,6 +574,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get sampleItemBread => '面包';
+
+  @override
+  String get firstRunSkip => '跳过';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -767,7 +773,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get firstRunHeadline => '歡迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '建立你的第一個清單，或從範例清單開始了解它的用法。';
+  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
 
   @override
   String get firstRunCreateList => '建立你的第一個清單';
@@ -786,6 +792,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get sampleItemBread => '麵包';
+
+  @override
+  String get firstRunSkip => '略過';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -982,7 +991,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get firstRunHeadline => '歡迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '建立你的第一個清單，或從範例清單開始了解它的用法。';
+  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
 
   @override
   String get firstRunCreateList => '建立你的第一個清單';
@@ -1001,4 +1010,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sampleItemBread => '麵包';
+
+  @override
+  String get firstRunSkip => '略過';
 }

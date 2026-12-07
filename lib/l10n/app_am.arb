@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።",
     "listProgress": "{completed} ከ{total} ተጠናቋል",
     "firstRunHeadline": "ወደ Pandoo እንኳን በደህና መጡ",
-    "firstRunBody": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ ወይም እንዴት እንደሚሰራ ለማየት በናሙና ይጀምሩ።",
+    "firstRunBody": "ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ከታች አንዱን ይፍጠሩ፣ ከዚያ ከምናሌው ውስጥ ይሰኩት፣ ይሰይሙት ወይም ይሰርዙት።",
     "firstRunCreateList": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ",
     "firstRunSample": "በናሙና ዝርዝር ይጀምሩ",
     "sampleListName": "የግዢ ዝርዝር",
     "sampleItemMilk": "ወተት",
     "sampleItemEggs": "እንቁላል",
-    "sampleItemBread": "ዳቦ"
+    "sampleItemBread": "ዳቦ",
+    "firstRunSkip": "ዝለል"
 }

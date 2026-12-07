@@ -341,7 +341,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'צרו את הרשימה הראשונה שלכם או התחילו עם רשימת דוגמה כדי לראות איך זה עובד.';
+      'הרשימות שלך נשארות במכשיר הזה. צרו אחת למטה, ואז הצמידו, שנו את השם או מחקו אותה מהתפריט שלה.';
 
   @override
   String get firstRunCreateList => 'צור את הרשימה הראשונה שלך';
@@ -360,4 +360,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'לחם';
+
+  @override
+  String get firstRunSkip => 'דלג';
 }

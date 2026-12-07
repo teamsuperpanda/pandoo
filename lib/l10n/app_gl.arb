@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer.",
     "listProgress": "{completed} de {total} completados",
     "firstRunHeadline": "Benvido a Pandoo",
-    "firstRunBody": "Crea a túa primeira lista ou comeza cunha lista de exemplo para ver como funciona.",
+    "firstRunBody": "As túas listas quedan neste dispositivo. Crea unha abaixo e despois fixa, renomea ou elimina desde o seu menú.",
     "firstRunCreateList": "Crear a túa primeira lista",
     "firstRunSample": "Comezar cunha lista de exemplo",
     "sampleListName": "Compra",
     "sampleItemMilk": "Leite",
     "sampleItemEggs": "Ovos",
-    "sampleItemBread": "Pan"
+    "sampleItemBread": "Pan",
+    "firstRunSkip": "Omitir"
 }

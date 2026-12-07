@@ -343,7 +343,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Izveidojiet savu pirmo sarakstu vai sāciet ar parauga sarakstu, lai redzētu, kā tas darbojas.';
+      'Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.';
 
   @override
   String get firstRunCreateList => 'Izveidot pirmo sarakstu';
@@ -362,4 +362,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Maize';
+
+  @override
+  String get firstRunSkip => 'Izlaist';
 }

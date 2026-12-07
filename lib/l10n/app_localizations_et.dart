@@ -344,7 +344,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Looge oma esimene nimekiri või alustage näidisnimekirjaga, et näha, kuidas see töötab.';
+      'Sinu loendid jäävad sellesse seadmesse. Looge allpool loend ja seejärel kinnitage, nimetage ümber või kustutage see menüüst.';
 
   @override
   String get firstRunCreateList => 'Looge oma esimene nimekiri';
@@ -363,4 +363,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Leib';
+
+  @override
+  String get firstRunSkip => 'Jäta vahele';
 }

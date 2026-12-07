@@ -341,7 +341,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'የመጀመሪያ ዝርዝርዎን ይፍጠሩ ወይም እንዴት እንደሚሰራ ለማየት በናሙና ይጀምሩ።';
+      'ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ከታች አንዱን ይፍጠሩ፣ ከዚያ ከምናሌው ውስጥ ይሰኩት፣ ይሰይሙት ወይም ይሰርዙት።';
 
   @override
   String get firstRunCreateList => 'የመጀመሪያ ዝርዝርዎን ይፍጠሩ';
@@ -360,4 +360,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ዳቦ';
+
+  @override
+  String get firstRunSkip => 'ዝለል';
 }

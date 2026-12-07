@@ -343,7 +343,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿಯನ್ನು ರಚಿಸಿ, ಅಥವಾ ಅದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ.';
+      'ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಕೆಳಗೆ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಅದರ ಮೆನುವಿನಿಂದ ಪಿನ್ ಮಾಡಿ, ಮರುನಾಮಕರಣ ಮಾಡಿ ಅಥವಾ ಅಳಿಸಿ.';
 
   @override
   String get firstRunCreateList => 'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ';
@@ -362,4 +362,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ಬ್ರೆಡ್';
+
+  @override
+  String get firstRunSkip => 'ಬಿಟ್ಟುಬಿಡಿ';
 }

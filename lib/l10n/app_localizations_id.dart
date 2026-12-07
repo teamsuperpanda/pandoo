@@ -342,7 +342,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Buat daftar pertama Anda, atau mulai dengan daftar contoh untuk melihat cara kerjanya.';
+      'Daftar Anda tetap di perangkat ini. Buat satu di bawah, lalu sematkan, ganti nama, atau hapus dari menunya.';
 
   @override
   String get firstRunCreateList => 'Buat daftar pertama Anda';
@@ -361,4 +361,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Roti';
+
+  @override
+  String get firstRunSkip => 'Lewati';
 }

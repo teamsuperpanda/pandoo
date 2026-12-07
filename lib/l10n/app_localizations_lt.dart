@@ -343,7 +343,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Sukurkite pirmąjį sąrašą arba pradėkite nuo pavyzdinio sąrašo, kad pamatytumėte, kaip tai veikia.';
+      'Jūsų sąrašai lieka šiame įrenginyje. Sukurkite sąrašą žemiau, tada prisekite, pervadinkite arba ištrinkite jį iš jo meniu.';
 
   @override
   String get firstRunCreateList => 'Sukurti pirmąjį sąrašą';
@@ -362,4 +362,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Duona';
+
+  @override
+  String get firstRunSkip => 'Praleisti';
 }

@@ -342,7 +342,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'اپنی پہلی فہرست بنائیں، یا یہ کیسے کام کرتی ہے یہ دیکھنے کے لیے نمونہ فہرست سے شروع کریں۔';
+      'آپ کی فہرستیں اسی ڈیوائس پر رہتی ہیں۔ نیچے ایک بنائیں، پھر اس کے مینو سے پن کریں، نام بدلیں یا حذف کریں۔';
 
   @override
   String get firstRunCreateList => 'اپنی پہلی فہرست بنائیں';
@@ -361,4 +361,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'روٹی';
+
+  @override
+  String get firstRunSkip => 'چھوڑیں';
 }

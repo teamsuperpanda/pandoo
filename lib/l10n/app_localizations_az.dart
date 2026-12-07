@@ -343,7 +343,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'İlk siyahınızı yaradın və ya necə işlədiyini görmək üçün nümunə ilə başlayın.';
+      'Siyahılarınız bu cihazda qalır. Aşağıda birini yaradın, sonra menyusundan bərkidin, adını dəyişin və ya silin.';
 
   @override
   String get firstRunCreateList => 'İlk siyahınızı yaradın';
@@ -362,4 +362,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Çörək';
+
+  @override
+  String get firstRunSkip => 'Keç';
 }

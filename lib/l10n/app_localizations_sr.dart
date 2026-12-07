@@ -343,7 +343,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Направите своју прву листу или почните са примером листе да видите како функционише.';
+      'Ваше листе остају на овом уређају. Направите једну испод, затим је закачите, преименујте или избришите из њеног менија.';
 
   @override
   String get firstRunCreateList => 'Направи прву листу';
@@ -362,4 +362,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Хлеб';
+
+  @override
+  String get firstRunSkip => 'Прескочи';
 }

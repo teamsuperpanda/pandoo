@@ -126,7 +126,7 @@ adapters are committed, so `build_runner` is not part of the build.
 **Schemas:**
 - `ListModel` - `name`, `items` (`List<TodoItem>`), `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
-- `Settings` - `locale`, `theme`, `fabAnimation`
+- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list

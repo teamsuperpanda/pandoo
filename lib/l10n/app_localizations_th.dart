@@ -341,7 +341,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'สร้างรายการแรกของคุณ หรือเริ่มด้วยรายการตัวอย่างเพื่อดูว่ามันทำงานอย่างไร';
+      'รายการของคุณจะอยู่ในอุปกรณ์นี้ สร้างรายการด้านล่าง แล้วปักหมุด เปลี่ยนชื่อ หรือลบได้จากเมนู';
 
   @override
   String get firstRunCreateList => 'สร้างรายการแรกของคุณ';
@@ -360,4 +360,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'ขนมปัง';
+
+  @override
+  String get firstRunSkip => 'ข้าม';
 }

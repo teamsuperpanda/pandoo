@@ -342,7 +342,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Ստեղծեք ձեր առաջին ցանկը կամ սկսեք նմուշային ցանկով՝ տեսնելու, թե ինչպես է այն աշխատում:';
+      'Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:';
 
   @override
   String get firstRunCreateList => 'Ստեղծել առաջին ցանկը';
@@ -361,4 +361,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Հաց';
+
+  @override
+  String get firstRunSkip => 'Բաց թողնել';
 }

@@ -342,7 +342,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Tạo danh sách đầu tiên của bạn hoặc bắt đầu với danh sách mẫu để xem cách hoạt động.';
+      'Danh sách của bạn ở lại trên thiết bị này. Tạo một danh sách bên dưới, sau đó ghim, đổi tên hoặc xóa từ menu của nó.';
 
   @override
   String get firstRunCreateList => 'Tạo danh sách đầu tiên của bạn';
@@ -361,4 +361,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Bánh mì';
+
+  @override
+  String get firstRunSkip => 'Bỏ qua';
 }

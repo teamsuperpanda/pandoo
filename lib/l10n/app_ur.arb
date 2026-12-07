@@ -90,11 +90,12 @@
     "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",
     "listProgress": "{total} میں سے {completed} مکمل",
     "firstRunHeadline": "Pandoo میں خوش آمدید",
-    "firstRunBody": "اپنی پہلی فہرست بنائیں، یا یہ کیسے کام کرتی ہے یہ دیکھنے کے لیے نمونہ فہرست سے شروع کریں۔",
+    "firstRunBody": "آپ کی فہرستیں اسی ڈیوائس پر رہتی ہیں۔ نیچے ایک بنائیں، پھر اس کے مینو سے پن کریں، نام بدلیں یا حذف کریں۔",
     "firstRunCreateList": "اپنی پہلی فہرست بنائیں",
     "firstRunSample": "نمونہ فہرست سے شروع کریں",
     "sampleListName": "گروسری",
     "sampleItemMilk": "دودھ",
     "sampleItemEggs": "انڈے",
-    "sampleItemBread": "روٹی"
+    "sampleItemBread": "روٹی",
+    "firstRunSkip": "چھوڑیں"
 }

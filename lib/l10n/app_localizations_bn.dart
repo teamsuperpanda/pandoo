@@ -342,7 +342,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'আপনার প্রথম তালিকা তৈরি করুন, অথবা এটি কীভাবে কাজ করে দেখতে একটি নমুনা তালিকা দিয়ে শুরু করুন।';
+      'আপনার তালিকাগুলো এই ডিভাইসেই থাকে। নিচে একটি তৈরি করুন, তারপর এর মেনু থেকে পিন, নাম বদল বা মুছে ফেলুন।';
 
   @override
   String get firstRunCreateList => 'আপনার প্রথম তালিকা তৈরি করুন';
@@ -361,4 +361,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'রুটি';
+
+  @override
+  String get firstRunSkip => 'এড়িয়ে যান';
 }

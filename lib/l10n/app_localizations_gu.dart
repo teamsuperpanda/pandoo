@@ -342,7 +342,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'તમારી પ્રથમ યાદી બનાવો, અથવા તે કેવી રીતે કાર્ય કરે છે તે જોવા માટે નમૂનાની યાદી સાથે પ્રારંભ કરો.';
+      'તમારી યાદીઓ આ ઉપકરણ પર જ રહે છે. નીચે એક બનાવો, પછી તેના મેનુમાંથી પિન કરો, નામ બદલો અથવા કાઢી નાખો.';
 
   @override
   String get firstRunCreateList => 'તમારી પ્રથમ યાદી બનાવો';
@@ -361,4 +361,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'બ્રેડ';
+
+  @override
+  String get firstRunSkip => 'છોડી દો';
 }

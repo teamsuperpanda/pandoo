@@ -344,7 +344,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'Crie a sua primeira lista ou comece com uma lista de exemplo para ver como funciona.';
+      'As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.';
 
   @override
   String get firstRunCreateList => 'Criar a sua primeira lista';
@@ -363,6 +363,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Ignorar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -566,7 +569,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get firstRunBody =>
-      'Crie sua primeira lista ou comece com uma lista de exemplo para ver como funciona.';
+      'Suas listas ficam neste dispositivo. Crie uma abaixo e depois fixe, renomeie ou exclua pelo menu dela.';
 
   @override
   String get firstRunCreateList => 'Criar sua primeira lista';
@@ -585,6 +588,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Pular';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -788,7 +794,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get firstRunBody =>
-      'Crie a sua primeira lista ou comece com uma lista de exemplo para ver como funciona.';
+      'As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.';
 
   @override
   String get firstRunCreateList => 'Criar a sua primeira lista';
@@ -807,4 +813,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Ignorar';
 }

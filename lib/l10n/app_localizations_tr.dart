@@ -341,7 +341,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get firstRunBody =>
-      'İlk listenizi oluşturun veya nasıl çalıştığını görmek için örnek bir listeyle başlayın.';
+      'Listeleriniz bu cihazda kalır. Aşağıda bir liste oluşturun, ardından menüsünden sabitleyin, yeniden adlandırın veya silin.';
 
   @override
   String get firstRunCreateList => 'İlk listenizi oluşturun';
@@ -360,4 +360,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sampleItemBread => 'Ekmek';
+
+  @override
+  String get firstRunSkip => 'Atla';
 }
