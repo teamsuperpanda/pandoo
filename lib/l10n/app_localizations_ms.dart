@@ -242,4 +242,13 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Eksport CSV';
+
+  @override
+  String get csvFailedMessage => 'Fail tidak dapat ditulis. Cuba lagi.';
+
+  @override
+  String get csvShareFailedMessage => 'Fail tidak dapat dikongsi. Cuba lagi.';
 }

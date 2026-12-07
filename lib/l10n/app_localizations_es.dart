@@ -242,6 +242,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No se pudo escribir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No se pudo compartir el archivo. Inténtalo de nuevo.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -343,4 +354,15 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No se pudo escribir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No se pudo compartir el archivo. Inténtalo de nuevo.';
 }

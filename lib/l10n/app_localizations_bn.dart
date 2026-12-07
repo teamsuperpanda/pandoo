@@ -241,4 +241,14 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV এক্সপোর্ট করুন';
+
+  @override
+  String get csvFailedMessage => 'ফাইলটি লেখা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
 }

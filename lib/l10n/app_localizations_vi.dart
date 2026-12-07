@@ -242,4 +242,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Xuất CSV';
+
+  @override
+  String get csvFailedMessage => 'Không thể ghi tệp. Thử lại.';
+
+  @override
+  String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
 }

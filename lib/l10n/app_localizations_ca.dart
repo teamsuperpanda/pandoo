@@ -242,4 +242,15 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exporta CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No s\'ha pogut escriure el fitxer. Torna-ho a provar.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No s\'ha pogut compartir el fitxer. Torna-ho a provar.';
 }

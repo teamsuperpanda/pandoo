@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Экспорт CSV",
+    "csvFailedMessage": "Не удалось записать файл. Попробуйте ещё раз.",
+    "csvShareFailedMessage": "Не удалось поделиться файлом. Попробуйте ещё раз."
 }

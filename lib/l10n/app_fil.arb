@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "I-export ang CSV",
+    "csvFailedMessage": "Hindi maisulat ang file. Subukan ulit.",
+    "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit."
 }

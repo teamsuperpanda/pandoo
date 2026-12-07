@@ -242,4 +242,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Экспорт CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Не удалось записать файл. Попробуйте ещё раз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Не удалось поделиться файлом. Попробуйте ещё раз.';
 }

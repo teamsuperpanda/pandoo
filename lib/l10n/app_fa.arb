@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "خروجی CSV",
+    "csvFailedMessage": "نوشتن فایل ممکن نشد. دوباره تلاش کنید.",
+    "csvShareFailedMessage": "اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید."
 }

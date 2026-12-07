@@ -242,6 +242,17 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o ficheiro. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível partilhar o ficheiro. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -343,6 +354,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o arquivo. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível compartilhar o arquivo. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -444,4 +466,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o ficheiro. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível partilhar o ficheiro. Tente novamente.';
 }

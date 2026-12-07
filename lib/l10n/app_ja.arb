@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV をエクスポート",
+    "csvFailedMessage": "ファイルを書き込めませんでした。もう一度お試しください。",
+    "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。"
 }

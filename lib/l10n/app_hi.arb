@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV निर्यात करें",
+    "csvFailedMessage": "फ़ाइल लिखी नहीं जा सकी। फिर से प्रयास करें।",
+    "csvShareFailedMessage": "फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।"
 }

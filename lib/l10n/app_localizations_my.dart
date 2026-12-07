@@ -242,4 +242,13 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'CSV တင်ပို့ရန်';
+
+  @override
+  String get csvFailedMessage => 'ဖိုင်ကို ရေးသား၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 }

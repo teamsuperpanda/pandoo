@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV નિકાસ કરો",
+    "csvFailedMessage": "ફાઇલ લખી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
+    "csvShareFailedMessage": "ફાઇલ શેર કરી શકાઈ નહીં. ફરી પ્રયાસ કરો."
 }

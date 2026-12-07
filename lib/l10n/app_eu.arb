@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Esportatu CSV",
+    "csvFailedMessage": "Ezin izan da fitxategia idatzi. Saiatu berriro.",
+    "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro."
 }

@@ -242,4 +242,15 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get backupFailedMessage =>
       'The backup could not be written. Try again.';
+
+  @override
+  String get exportCsv => 'Ekspordi CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Faili kirjutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faili jagamine ebaõnnestus. Proovi uuesti.';
 }

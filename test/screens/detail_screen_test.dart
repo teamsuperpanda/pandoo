@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -570,6 +572,102 @@ void main() {
       expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
         'Bread',
       ]);
+    });
+
+    testWidgets('exports the list as CSV from the overflow menu', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      final exported = <ListModel>[];
+      final shared = <File>[];
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async {
+              exported.add(list);
+              return File('/tmp/pandoo-Shopping.csv');
+            },
+            shareCsv: (file) async => shared.add(file),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(exported.single.items.single.text, 'Milk');
+      expect(shared.single.path, '/tmp/pandoo-Shopping.csv');
+      expect(find.textContaining('Saved to'), findsOneWidget);
+    });
+
+    testWidgets('reports a share failure without blaming the write', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => File('/tmp/pandoo-Shopping.csv'),
+            shareCsv: (file) async => throw StateError('share failed'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be shared. Try again.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsNothing,
+      );
+    });
+
+    testWidgets('reports a write failure', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => throw StateError('write failed'),
+            shareCsv: (file) async {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsOneWidget,
+      );
     });
   });
 }

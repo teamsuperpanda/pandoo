@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Експорт на CSV",
+    "csvFailedMessage": "Файлът не можа да бъде записан. Опитайте отново.",
+    "csvShareFailedMessage": "Файлът не можа да бъде споделен. Опитайте отново."
 }

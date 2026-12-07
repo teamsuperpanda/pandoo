@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV ஏற்றுமதி செய்",
+    "csvFailedMessage": "கோப்பை எழுத முடியவில்லை. மீண்டும் முயல்க.",
+    "csvShareFailedMessage": "கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க."
 }

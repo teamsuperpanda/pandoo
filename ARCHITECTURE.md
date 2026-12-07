@@ -42,6 +42,7 @@ pandoo/
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── backup_service.dart      # Versioned JSON backup export and parser
+│   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
@@ -138,6 +139,14 @@ so an earlier backup is never overwritten. The settings dialog exposes it as
 and shows the path in a snackbar (or an error snackbar if writing or sharing
 fails). `parseBackup` accepts only `schemaVersion` 1 and reads the document
 back; it powers the round-trip test and is the base for import.
+
+**CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
+(`text`, `completed`, CRLF line ends, fields quoted when they hold a comma,
+quote or line break) as UTF-8 with a BOM so Excel picks the right encoding. The
+file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents directory and goes to
+the share sheet from the detail screen's overflow menu. The JSON backup stays
+the restore format; CSV is the one-way exit and carries no ids, due dates or
+timestamps because `TodoItem` stores none.
 
 ### 3.3. Theme Engine
 

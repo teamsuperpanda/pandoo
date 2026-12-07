@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "Exportera CSV",
+    "csvFailedMessage": "Filen kunde inte skrivas. Försök igen.",
+    "csvShareFailedMessage": "Filen kunde inte delas. Försök igen."
 }

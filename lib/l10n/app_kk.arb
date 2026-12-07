@@ -48,5 +48,8 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "exportCsv": "CSV экспорты",
+    "csvFailedMessage": "Файлды жазу мүмкін болмады. Қайталап көріңіз.",
+    "csvShareFailedMessage": "Файлмен бөлісу мүмкін болмады. Қайталап көріңіз."
 }
