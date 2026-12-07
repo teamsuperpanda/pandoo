@@ -88,6 +88,7 @@
     "restore": "Atjaunot",
     "permanentDelete": "Dzēst neatgriezeniski",
     "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt.",
+    "listProgress": "Pabeigti {completed} no {total}",
     "firstRunHeadline": "Laipni lūdzam Pandoo",
     "firstRunBody": "Izveidojiet savu pirmo sarakstu vai sāciet ar parauga sarakstu, lai redzētu, kā tas darbojas.",
     "firstRunCreateList": "Izveidot pirmo sarakstu",

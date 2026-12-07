@@ -52,7 +52,27 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pumpAndSettle();
 
-      expect(find.text('2 items'), findsOneWidget);
+      expect(find.text('0 / 2'), findsOneWidget);
+    });
+
+    testWidgets('excludes archived items from progress', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', isCompleted: true),
+            TodoItem(text: 'Bread'),
+            TodoItem(text: 'Eggs', isCompleted: true, isArchived: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 / 2'), findsOneWidget);
     });
 
     testWidgets('the reorder handle moves an unpinned list', (tester) async {

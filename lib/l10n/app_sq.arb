@@ -88,6 +88,7 @@
     "restore": "Rikthe",
     "permanentDelete": "Fshi përgjithmonë",
     "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet.",
+    "listProgress": "{completed} nga {total} të përfunduara",
     "firstRunHeadline": "Mirë se vini në Pandoo",
     "firstRunBody": "Krijoni listën tuaj të parë ose filloni me një listë shembull për të parë si funksionon.",
     "firstRunCreateList": "Krijo listën tuaj të parë",

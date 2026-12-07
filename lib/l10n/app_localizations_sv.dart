@@ -333,6 +333,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed av $total slutförda';
+  }
+
+  @override
   String get firstRunHeadline => 'Välkommen till Pandoo';
 
   @override

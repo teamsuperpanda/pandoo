@@ -88,6 +88,7 @@
     "restore": "بازیابی",
     "permanentDelete": "حذف دائمی",
     "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",
+    "listProgress": "{completed} از {total} تکمیل شده",
     "firstRunHeadline": "به Pandoo خوش آمدید",
     "firstRunBody": "اولین فهرست خود را بسازید یا برای دیدن نحوه کار با یک فهرست نمونه شروع کنید.",
     "firstRunCreateList": "اولین فهرست خود را بسازید",

@@ -88,6 +88,7 @@
     "restore": "Herstellen",
     "permanentDelete": "Permanent verwijderen",
     "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "listProgress": "{completed} van {total} voltooid",
     "firstRunHeadline": "Welkom bij Pandoo",
     "firstRunBody": "Maak je eerste lijst of begin met een voorbeeldlijst om te zien hoe het werkt.",
     "firstRunCreateList": "Maak je eerste lijst",

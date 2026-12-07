@@ -88,6 +88,7 @@
     "restore": "மீட்டமை",
     "permanentDelete": "நிரந்தரமாக நீக்கு",
     "permanentDeleteConfirmation": "\"{listTitle}\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.",
+    "listProgress": "{total} இல் {completed} முடிந்தது",
     "firstRunHeadline": "Pandoo-க்கு வரவேற்கிறோம்",
     "firstRunBody": "உங்கள் முதல் பட்டியலை உருவாக்குங்கள், அல்லது அது எப்படி வேலை செய்கிறது என்பதைப் பார்க்க மாதிரி பட்டியலுடன் தொடங்குங்கள்.",
     "firstRunCreateList": "உங்கள் முதல் பட்டியலை உருவாக்கு",

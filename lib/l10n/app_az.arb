@@ -88,6 +88,7 @@
     "restore": "Bərpa et",
     "permanentDelete": "Birdəfəlik sil",
     "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",
+    "listProgress": "{total} işdən {completed} tamamlandı",
     "firstRunHeadline": "Pandoo-ya xoş gəlmisiniz",
     "firstRunBody": "İlk siyahınızı yaradın və ya necə işlədiyini görmək üçün nümunə ilə başlayın.",
     "firstRunCreateList": "İlk siyahınızı yaradın",

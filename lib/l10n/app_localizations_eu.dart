@@ -335,6 +335,11 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total osatuta';
+  }
+
+  @override
   String get firstRunHeadline => 'Ongi etorri Pandoo-ra';
 
   @override

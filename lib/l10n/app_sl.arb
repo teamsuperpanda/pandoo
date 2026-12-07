@@ -88,6 +88,7 @@
     "restore": "Obnovi",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti.",
+    "listProgress": "Opravljenih {completed} od {total}",
     "firstRunHeadline": "Dobrodošli v Pandoo",
     "firstRunBody": "Ustvarite svoj prvi seznam ali začnite s primerom seznama, da vidite, kako deluje.",
     "firstRunCreateList": "Ustvari prvi seznam",

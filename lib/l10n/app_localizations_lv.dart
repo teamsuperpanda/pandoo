@@ -334,6 +334,11 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return 'Pabeigti $completed no $total';
+  }
+
+  @override
   String get firstRunHeadline => 'Laipni lūdzam Pandoo';
 
   @override

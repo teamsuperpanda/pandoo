@@ -88,6 +88,7 @@
     "restore": "ပြန်လည်ရယူရန်",
     "permanentDelete": "အပြီးအပိုင် ဖျက်ပါ",
     "permanentDeleteConfirmation": "\"{listTitle}\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။",
+    "listProgress": "{total} ခုအနက် {completed} ခု ပြီးစီးပါပြီ",
     "firstRunHeadline": "Pandoo မှ ကြိုဆိုပါတယ်",
     "firstRunBody": "သင့်ပထမဆုံးစာရင်းကို ဖန်တီးပါ၊ သို့မဟုတ် ၎င်းမည်သို့အလုပ်လုပ်သည်ကို ကြည့်ရန် နမူနာစာရင်းဖြင့် စတင်ပါ။",
     "firstRunCreateList": "ပထမဆုံးစာရင်း ဖန်တီးပါ",

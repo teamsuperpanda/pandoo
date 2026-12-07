@@ -88,6 +88,7 @@
     "restore": "Restaura",
     "permanentDelete": "Suprimeix permanentment",
     "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer.",
+    "listProgress": "{completed} de {total} completats",
     "firstRunHeadline": "Benvingut a Pandoo",
     "firstRunBody": "Crea la teva primera llista o comença amb una llista d'exemple per veure com funciona.",
     "firstRunCreateList": "Crea la teva primera llista",

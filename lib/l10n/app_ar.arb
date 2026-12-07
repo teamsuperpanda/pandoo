@@ -88,6 +88,7 @@
     "restore": "استعادة",
     "permanentDelete": "حذف نهائي",
     "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",
+    "listProgress": "تم إكمال {completed} من {total}",
     "firstRunHeadline": "مرحبًا بك في Pandoo",
     "firstRunBody": "أنشئ قائمتك الأولى، أو ابدأ بقائمة نموذجية لترى كيف تعمل.",
     "firstRunCreateList": "أنشئ قائمتك الأولى",

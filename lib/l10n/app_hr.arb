@@ -88,6 +88,7 @@
     "restore": "Vrati",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",
+    "listProgress": "Dovršeno {completed} od {total}",
     "firstRunHeadline": "Dobro došli u Pandoo",
     "firstRunBody": "Izradite svoj prvi popis ili započnite s primjerom popisa da vidite kako radi.",
     "firstRunCreateList": "Izradi svoj prvi popis",

@@ -331,6 +331,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$total件中$completed件完了';
+  }
+
+  @override
   String get firstRunHeadline => 'Pandoo へようこそ';
 
   @override

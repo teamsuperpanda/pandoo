@@ -88,6 +88,7 @@
     "restore": "पुनर्स्थापित करें",
     "permanentDelete": "स्थायी रूप से हटाएं",
     "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
+    "listProgress": "{total} में से {completed} पूर्ण",
     "firstRunHeadline": "Pandoo में आपका स्वागत है",
     "firstRunBody": "अपनी पहली सूची बनाएं, या यह कैसे काम करता है यह देखने के लिए नमूना सूची से शुरुआत करें।",
     "firstRunCreateList": "अपनी पहली सूची बनाएं",

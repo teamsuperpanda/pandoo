@@ -88,6 +88,7 @@
     "restore": "Վերականգնել",
     "permanentDelete": "Ընդմիշտ ջնջել",
     "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",
+    "listProgress": "{completed}-ը {total}-ից ավարտված",
     "firstRunHeadline": "Բարի գալուստ Pandoo",
     "firstRunBody": "Ստեղծեք ձեր առաջին ցանկը կամ սկսեք նմուշային ցանկով՝ տեսնելու, թե ինչպես է այն աշխատում:",
     "firstRunCreateList": "Ստեղծել առաջին ցանկը",

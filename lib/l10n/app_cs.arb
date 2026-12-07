@@ -88,6 +88,7 @@
     "restore": "Obnovit",
     "permanentDelete": "Trvale smazat",
     "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět.",
+    "listProgress": "Dokončeno {completed} z {total}",
     "firstRunHeadline": "Vítejte v Pandoo",
     "firstRunBody": "Vytvořte svůj první seznam nebo začněte s ukázkovým seznamem, abyste viděli, jak to funguje.",
     "firstRunCreateList": "Vytvořit první seznam",

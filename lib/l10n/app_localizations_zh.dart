@@ -329,6 +329,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed/$total';
+  }
+
+  @override
   String get firstRunHeadline => '欢迎使用 Pandoo';
 
   @override
@@ -536,6 +541,11 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久删除“$listTitle”？此操作无法撤销。';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed/$total';
   }
 
   @override
@@ -749,6 +759,11 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed / $total';
+  }
+
+  @override
   String get firstRunHeadline => '歡迎使用 Pandoo';
 
   @override
@@ -956,6 +971,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久刪除「$listTitle」？此操作無法復原。';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed / $total';
   }
 
   @override

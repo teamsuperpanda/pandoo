@@ -88,6 +88,7 @@
     "restore": "აღდგენა",
     "permanentDelete": "სამუდამოდ წაშლა",
     "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",
+    "listProgress": "{total}-დან {completed} დასრულებულია",
     "firstRunHeadline": "კეთილი იყოს თქვენი მობრძანება Pandoo-ში",
     "firstRunBody": "შექმენით თქვენი პირველი სია ან დაიწყეთ სანიმუშო სიით, რომ ნახოთ როგორ მუშაობს.",
     "firstRunCreateList": "პირველი სიის შექმნა",

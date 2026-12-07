@@ -88,6 +88,7 @@
     "restore": "恢复",
     "permanentDelete": "永久删除",
     "permanentDeleteConfirmation": "永久删除“{listTitle}”？此操作无法撤销。",
+    "listProgress": "已完成 {completed}/{total}",
     "firstRunHeadline": "欢迎使用 Pandoo",
     "firstRunBody": "创建你的第一个列表，或从示例列表开始了解它的用法。",
     "firstRunCreateList": "创建你的第一个列表",

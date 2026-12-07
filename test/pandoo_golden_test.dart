@@ -78,7 +78,7 @@ Future<void> _populateHive() async {
       order: 0,
       pinned: true,
       items: [
-        TodoItem(text: 'Refactor auth'),
+        TodoItem(text: 'Refactor auth', isCompleted: true),
         TodoItem(text: 'Add unit tests'),
         TodoItem(text: 'Update API docs'),
       ],

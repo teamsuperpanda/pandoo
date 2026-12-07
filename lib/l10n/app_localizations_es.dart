@@ -335,6 +335,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completados';
+  }
+
+  @override
   String get firstRunHeadline => 'Te damos la bienvenida a Pandoo';
 
   @override
@@ -549,6 +554,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completados';
   }
 
   @override

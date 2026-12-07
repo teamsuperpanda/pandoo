@@ -335,6 +335,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total valmiina';
+  }
+
+  @override
   String get firstRunHeadline => 'Tervetuloa Pandooseen';
 
   @override

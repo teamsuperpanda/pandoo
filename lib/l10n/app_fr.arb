@@ -88,6 +88,7 @@
     "restore": "Restaurer",
     "permanentDelete": "Supprimer définitivement",
     "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible.",
+    "listProgress": "{completed} sur {total} terminés",
     "firstRunHeadline": "Bienvenue dans Pandoo",
     "firstRunBody": "Créez votre première liste ou commencez avec une liste d'exemple pour voir comment ça marche.",
     "firstRunCreateList": "Créer votre première liste",

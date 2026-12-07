@@ -88,6 +88,7 @@
     "restore": "पुनर्संचयित करा",
     "permanentDelete": "कायमचे हटवा",
     "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.",
+    "listProgress": "{total} पैकी {completed} पूर्ण",
     "firstRunHeadline": "Pandoo मध्ये आपले स्वागत आहे",
     "firstRunBody": "तुमची पहिली यादी तयार करा, किंवा ते कसे कार्य करते हे पाहण्यासाठी नमुना यादीसह प्रारंभ करा.",
     "firstRunCreateList": "पहिली यादी तयार करा",

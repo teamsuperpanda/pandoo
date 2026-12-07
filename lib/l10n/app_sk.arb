@@ -88,6 +88,7 @@
     "restore": "Obnoviť",
     "permanentDelete": "Trvalo odstrániť",
     "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť.",
+    "listProgress": "Dokončených {completed} z {total}",
     "firstRunHeadline": "Vitajte v Pandoo",
     "firstRunBody": "Vytvorte svoj prvý zoznam alebo začnite s ukážkovým zoznamom, aby ste videli, ako to funguje.",
     "firstRunCreateList": "Vytvoriť prvý zoznam",

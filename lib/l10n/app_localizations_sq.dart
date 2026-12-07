@@ -334,6 +334,11 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed nga $total të përfunduara';
+  }
+
+  @override
   String get firstRunHeadline => 'Mirë se vini në Pandoo';
 
   @override

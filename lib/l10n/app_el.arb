@@ -88,6 +88,7 @@
     "restore": "Επαναφορά",
     "permanentDelete": "Οριστική διαγραφή",
     "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
+    "listProgress": "{completed} από {total} ολοκληρωμένα",
     "firstRunHeadline": "Καλώς ήρθατε στο Pandoo",
     "firstRunBody": "Δημιουργήστε την πρώτη σας λίστα ή ξεκινήστε με μια λίστα δείγμα για να δείτε πώς λειτουργεί.",
     "firstRunCreateList": "Δημιουργήστε την πρώτη σας λίστα",

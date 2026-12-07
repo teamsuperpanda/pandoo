@@ -88,6 +88,7 @@
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
     "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати.",
+    "listProgress": "Завршено {completed} од {total}",
     "firstRunHeadline": "Добро дошли у Pandoo",
     "firstRunBody": "Направите своју прву листу или почните са примером листе да видите како функционише.",
     "firstRunCreateList": "Направи прву листу",

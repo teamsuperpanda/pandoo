@@ -335,6 +335,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return 'Dokončeno $completed z $total';
+  }
+
+  @override
   String get firstRunHeadline => 'Vítejte v Pandoo';
 
   @override

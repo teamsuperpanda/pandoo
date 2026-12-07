@@ -88,6 +88,7 @@
     "restore": "Gjenopprett",
     "permanentDelete": "Slett permanent",
     "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke angres.",
+    "listProgress": "{completed} av {total} fullført",
     "firstRunHeadline": "Velkommen til Pandoo",
     "firstRunBody": "Opprett din første liste, eller start med en eksempelliste for å se hvordan det fungerer.",
     "firstRunCreateList": "Opprett din første liste",

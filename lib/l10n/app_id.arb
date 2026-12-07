@@ -88,6 +88,7 @@
     "restore": "Pulihkan",
     "permanentDelete": "Hapus permanen",
     "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
+    "listProgress": "{completed} dari {total} selesai",
     "firstRunHeadline": "Selamat datang di Pandoo",
     "firstRunBody": "Buat daftar pertama Anda, atau mulai dengan daftar contoh untuk melihat cara kerjanya.",
     "firstRunCreateList": "Buat daftar pertama Anda",

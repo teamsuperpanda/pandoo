@@ -88,6 +88,7 @@
     "restore": "กู้คืน",
     "permanentDelete": "ลบถาวร",
     "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",
+    "listProgress": "เสร็จสิ้น {completed} จาก {total}",
     "firstRunHeadline": "ยินดีต้อนรับสู่ Pandoo",
     "firstRunBody": "สร้างรายการแรกของคุณ หรือเริ่มด้วยรายการตัวอย่างเพื่อดูว่ามันทำงานอย่างไร",
     "firstRunCreateList": "สร้างรายการแรกของคุณ",

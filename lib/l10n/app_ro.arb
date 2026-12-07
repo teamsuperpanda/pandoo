@@ -88,6 +88,7 @@
     "restore": "Restabilește",
     "permanentDelete": "Șterge definitiv",
     "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată.",
+    "listProgress": "{completed} din {total} finalizate",
     "firstRunHeadline": "Bine ați venit în Pandoo",
     "firstRunBody": "Creați prima listă sau începeți cu o listă exemplu pentru a vedea cum funcționează.",
     "firstRunCreateList": "Creați prima listă",

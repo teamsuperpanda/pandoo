@@ -86,6 +86,7 @@
     "restore": "Restore",
     "permanentDelete": "Permanently Delete",
     "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",
+    "listProgress": "{completed} of {total} completed",
     "firstRunHeadline": "Welcome to Pandoo",
     "firstRunBody": "Create your first list, or start with a sample to see how it works.",
     "firstRunCreateList": "Create your first list",

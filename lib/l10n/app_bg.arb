@@ -88,6 +88,7 @@
     "restore": "Възстанови",
     "permanentDelete": "Изтрий завинаги",
     "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
+    "listProgress": "Завършени {completed} от {total}",
     "firstRunHeadline": "Добре дошли в Pandoo",
     "firstRunBody": "Създайте първия си списък или започнете с примерен, за да видите как работи.",
     "firstRunCreateList": "Създайте първия си списък",

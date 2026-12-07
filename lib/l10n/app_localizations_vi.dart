@@ -333,6 +333,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return 'Đã hoàn thành $completed/$total';
+  }
+
+  @override
   String get firstRunHeadline => 'Chào mừng đến với Pandoo';
 
   @override

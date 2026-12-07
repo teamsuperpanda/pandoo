@@ -88,6 +88,7 @@
     "restore": "Geri yükle",
     "permanentDelete": "Kalıcı olarak sil",
     "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "listProgress": "{total} öğeden {completed} tamamlandı",
     "firstRunHeadline": "Pandoo'ya hoş geldiniz",
     "firstRunBody": "İlk listenizi oluşturun veya nasıl çalıştığını görmek için örnek bir listeyle başlayın.",
     "firstRunCreateList": "İlk listenizi oluşturun",

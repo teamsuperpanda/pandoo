@@ -88,6 +88,7 @@
     "restore": "ወደነበረበት መልስ",
     "permanentDelete": "እስከመጨረሻ ሰርዝ",
     "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።",
+    "listProgress": "{completed} ከ{total} ተጠናቋል",
     "firstRunHeadline": "ወደ Pandoo እንኳን በደህና መጡ",
     "firstRunBody": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ ወይም እንዴት እንደሚሰራ ለማየት በናሙና ይጀምሩ።",
     "firstRunCreateList": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ",

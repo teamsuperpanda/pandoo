@@ -88,6 +88,7 @@
     "restore": "Berreskuratu",
     "permanentDelete": "Ezabatu betirako",
     "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin.",
+    "listProgress": "{completed}/{total} osatuta",
     "firstRunHeadline": "Ongi etorri Pandoo-ra",
     "firstRunBody": "Sortu zure lehen zerrenda edo hasi adibide-zerrenda batekin nola funtzionatzen duen ikusteko.",
     "firstRunCreateList": "Sortu zure lehen zerrenda",

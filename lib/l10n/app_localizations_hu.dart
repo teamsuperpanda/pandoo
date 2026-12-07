@@ -333,6 +333,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total kész';
+  }
+
+  @override
   String get firstRunHeadline => 'Üdvözöljük a Pandoo-ban';
 
   @override

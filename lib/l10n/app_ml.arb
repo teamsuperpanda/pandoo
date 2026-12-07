@@ -88,6 +88,7 @@
     "restore": "പുനഃസ്ഥാപിക്കുക",
     "permanentDelete": "ശാശ്വതമായി ഇല്ലാതാക്കുക",
     "permanentDeleteConfirmation": "\"{listTitle}\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
+    "listProgress": "{total}-ൽ {completed} പൂർത്തിയായി",
     "firstRunHeadline": "Pandoo-ലേക്ക് സ്വാഗതം",
     "firstRunBody": "നിങ്ങളുടെ ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക, അല്ലെങ്കിൽ അത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് കാണാൻ ഒരു മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക.",
     "firstRunCreateList": "ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക",

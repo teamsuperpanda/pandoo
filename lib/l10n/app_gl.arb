@@ -88,6 +88,7 @@
     "restore": "Restaurar",
     "permanentDelete": "Eliminar permanentemente",
     "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer.",
+    "listProgress": "{completed} de {total} completados",
     "firstRunHeadline": "Benvido a Pandoo",
     "firstRunBody": "Crea a túa primeira lista ou comeza cunha lista de exemplo para ver como funciona.",
     "firstRunCreateList": "Crear a túa primeira lista",

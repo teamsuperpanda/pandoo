@@ -88,6 +88,7 @@
     "restore": "Palauta",
     "permanentDelete": "Poista pysyvästi",
     "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",
+    "listProgress": "{completed}/{total} valmiina",
     "firstRunHeadline": "Tervetuloa Pandooseen",
     "firstRunBody": "Luo ensimmäinen listasi tai aloita esimerkkilistalla nähdäksesi, miten se toimii.",
     "firstRunCreateList": "Luo ensimmäinen listasi",

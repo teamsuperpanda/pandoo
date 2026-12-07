@@ -333,6 +333,11 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed-ը $total-ից ավարտված';
+  }
+
+  @override
   String get firstRunHeadline => 'Բարի գալուստ Pandoo';
 
   @override

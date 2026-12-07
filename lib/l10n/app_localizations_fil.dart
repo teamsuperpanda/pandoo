@@ -333,6 +333,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed sa $total ang natapos';
+  }
+
+  @override
   String get firstRunHeadline => 'Maligayang pagdating sa Pandoo';
 
   @override

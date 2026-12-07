@@ -88,6 +88,7 @@
     "restore": "Khôi phục",
     "permanentDelete": "Xóa vĩnh viễn",
     "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này.",
+    "listProgress": "Đã hoàn thành {completed}/{total}",
     "firstRunHeadline": "Chào mừng đến với Pandoo",
     "firstRunBody": "Tạo danh sách đầu tiên của bạn hoặc bắt đầu với danh sách mẫu để xem cách hoạt động.",
     "firstRunCreateList": "Tạo danh sách đầu tiên của bạn",

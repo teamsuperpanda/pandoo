@@ -330,6 +330,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$total개 중 $completed개 완료';
+  }
+
+  @override
   String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
 
   @override

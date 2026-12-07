@@ -333,6 +333,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
+
+  @override
   String get firstRunHeadline => 'Welcome to Pandoo';
 
   @override
@@ -535,6 +540,11 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 
   @override
@@ -743,6 +753,11 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
+
+  @override
   String get firstRunHeadline => 'Welcome to Pandoo';
 
   @override
@@ -945,6 +960,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 
   @override
@@ -1153,6 +1173,11 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
+
+  @override
   String get firstRunHeadline => 'Welcome to Pandoo';
 
   @override
@@ -1358,6 +1383,11 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
+
+  @override
   String get firstRunHeadline => 'Welcome to Pandoo';
 
   @override
@@ -1560,6 +1590,11 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 
   @override

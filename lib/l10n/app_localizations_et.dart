@@ -335,6 +335,11 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total tehtud';
+  }
+
+  @override
   String get firstRunHeadline => 'Tere tulemast Pandoosse';
 
   @override

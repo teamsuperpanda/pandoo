@@ -335,6 +335,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
+  }
+
+  @override
   String get firstRunHeadline => 'Bem-vindo ao Pandoo';
 
   @override
@@ -552,6 +557,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
+  }
+
+  @override
   String get firstRunHeadline => 'Bem-vindo ao Pandoo';
 
   @override
@@ -766,6 +776,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Excluir \"$listTitle\" permanentemente? Isto não pode ser desfeito.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
   }
 
   @override

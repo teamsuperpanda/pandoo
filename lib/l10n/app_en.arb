@@ -160,6 +160,17 @@
             "listTitle": {}
         }
     },
+    "listProgress": "{completed} of {total} completed",
+    "@listProgress": {
+        "placeholders": {
+            "completed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
     "firstRunHeadline": "Welcome to Pandoo",
     "firstRunBody": "Create your first list, or start with a sample to see how it works.",
     "firstRunCreateList": "Create your first list",

@@ -334,6 +334,11 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return '$total पैकी $completed पूर्ण';
+  }
+
+  @override
   String get firstRunHeadline => 'Pandoo मध्ये आपले स्वागत आहे';
 
   @override

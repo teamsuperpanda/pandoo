@@ -88,6 +88,7 @@
     "restore": "Ripristina",
     "permanentDelete": "Elimina definitivamente",
     "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata.",
+    "listProgress": "{completed} di {total} completati",
     "firstRunHeadline": "Benvenuto in Pandoo",
     "firstRunBody": "Crea la tua prima lista o inizia con una lista di esempio per vedere come funziona.",
     "firstRunCreateList": "Crea la tua prima lista",

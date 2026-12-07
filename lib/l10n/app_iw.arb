@@ -88,6 +88,7 @@
     "restore": "שחזר",
     "permanentDelete": "מחיקה לצמיתות",
     "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
+    "listProgress": "הושלמו {completed} מתוך {total}",
     "firstRunHeadline": "ברוכים הבאים ל-Pandoo",
     "firstRunBody": "צרו את הרשימה הראשונה שלכם או התחילו עם רשימת דוגמה כדי לראות איך זה עובד.",
     "firstRunCreateList": "צור את הרשימה הראשונה שלך",

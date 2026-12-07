@@ -334,6 +334,11 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String listProgress(int completed, int total) {
+    return 'Atlikta $completed iš $total';
+  }
+
+  @override
   String get firstRunHeadline => 'Sveiki atvykę į Pandoo';
 
   @override

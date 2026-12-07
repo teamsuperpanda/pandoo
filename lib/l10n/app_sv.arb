@@ -88,6 +88,7 @@
     "restore": "Återställ",
     "permanentDelete": "Ta bort permanent",
     "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras.",
+    "listProgress": "{completed} av {total} slutförda",
     "firstRunHeadline": "Välkommen till Pandoo",
     "firstRunBody": "Skapa din första lista eller börja med en exempellista för att se hur det fungerar.",
     "firstRunCreateList": "Skapa din första lista",
