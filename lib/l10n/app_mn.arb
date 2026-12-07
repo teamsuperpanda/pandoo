@@ -87,5 +87,13 @@
     "archiveEmpty": "Архивласан зүйл байхгүй",
     "restore": "Сэргээх",
     "permanentDelete": "Бүрмөсөн устгах",
-    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй."
+    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
+    "firstRunHeadline": "Pandoo-д тавтай морил",
+    "firstRunBody": "Эхний жагсаалтаа үүсгэх эсвэл хэрхэн ажилладагийг харахын тулд жишээ жагсаалтаар эхлээрэй.",
+    "firstRunCreateList": "Эхний жагсаалт үүсгэх",
+    "firstRunSample": "Жишээ жагсаалтаар эхлэх",
+    "sampleListName": "Хүнсний бүтээгдэхүүн",
+    "sampleItemMilk": "Сүү",
+    "sampleItemEggs": "Өндөг",
+    "sampleItemBread": "Талх"
 }

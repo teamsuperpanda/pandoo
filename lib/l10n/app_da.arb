@@ -87,5 +87,13 @@
     "archiveEmpty": "Ingen arkiverede elementer",
     "restore": "Gendan",
     "permanentDelete": "Slet permanent",
-    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes."
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes.",
+    "firstRunHeadline": "Velkommen til Pandoo",
+    "firstRunBody": "Opret din første liste, eller start med en eksempelliste for at se, hvordan det virker.",
+    "firstRunCreateList": "Opret din første liste",
+    "firstRunSample": "Start med en eksempelliste",
+    "sampleListName": "Dagligvarer",
+    "sampleItemMilk": "Mælk",
+    "sampleItemEggs": "Æg",
+    "sampleItemBread": "Brød"
 }

@@ -333,4 +333,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Trwale usunąć \"$listTitle\"? Tej operacji nie można cofnąć.';
   }
+
+  @override
+  String get firstRunHeadline => 'Witamy w Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Utwórz swoją pierwszą listę lub zacznij od listy przykładowej, aby zobaczyć, jak to działa.';
+
+  @override
+  String get firstRunCreateList => 'Utwórz pierwszą listę';
+
+  @override
+  String get firstRunSample => 'Zacznij od listy przykładowej';
+
+  @override
+  String get sampleListName => 'Zakupy';
+
+  @override
+  String get sampleItemMilk => 'Mleko';
+
+  @override
+  String get sampleItemEggs => 'Jajka';
+
+  @override
+  String get sampleItemBread => 'Chleb';
 }

@@ -87,5 +87,13 @@
     "archiveEmpty": "Geen gearchiveerde items",
     "restore": "Herstellen",
     "permanentDelete": "Permanent verwijderen",
-    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt."
+    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "firstRunHeadline": "Welkom bij Pandoo",
+    "firstRunBody": "Maak je eerste lijst of begin met een voorbeeldlijst om te zien hoe het werkt.",
+    "firstRunCreateList": "Maak je eerste lijst",
+    "firstRunSample": "Begin met een voorbeeldlijst",
+    "sampleListName": "Boodschappen",
+    "sampleItemMilk": "Melk",
+    "sampleItemEggs": "Eieren",
+    "sampleItemBread": "Brood"
 }

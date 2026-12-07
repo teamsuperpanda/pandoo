@@ -331,4 +331,29 @@ class AppLocalizationsHu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
   }
+
+  @override
+  String get firstRunHeadline => 'Üdvözöljük a Pandoo-ban';
+
+  @override
+  String get firstRunBody =>
+      'Hozza létre az első listáját, vagy kezdjen egy mintalistával, hogy lássa, hogyan működik.';
+
+  @override
+  String get firstRunCreateList => 'Első lista létrehozása';
+
+  @override
+  String get firstRunSample => 'Kezdés mintalistával';
+
+  @override
+  String get sampleListName => 'Élelmiszer';
+
+  @override
+  String get sampleItemMilk => 'Tej';
+
+  @override
+  String get sampleItemEggs => 'Tojás';
+
+  @override
+  String get sampleItemBread => 'Kenyér';
 }

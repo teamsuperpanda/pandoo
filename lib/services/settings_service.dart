@@ -77,6 +77,17 @@ class SettingsService {
     );
   }
 
+  bool getOnboardingDismissed() {
+    return _settings.onboardingDismissed;
+  }
+
+  Future<void> setOnboardingDismissed(bool value) async {
+    await _mutateSettings(
+      'setOnboardingDismissed',
+      (settings) => settings.copyWith(onboardingDismissed: value),
+    );
+  }
+
   Future<void> _mutateSettings(
     String operationName,
     Settings Function(Settings settings) update,

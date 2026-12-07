@@ -328,4 +328,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
+
+  @override
+  String get firstRunBody => '첫 목록을 만들거나 샘플 목록으로 사용 방법을 확인해 보세요.';
+
+  @override
+  String get firstRunCreateList => '첫 목록 만들기';
+
+  @override
+  String get firstRunSample => '샘플 목록으로 시작';
+
+  @override
+  String get sampleListName => '식료품';
+
+  @override
+  String get sampleItemMilk => '우유';
+
+  @override
+  String get sampleItemEggs => '달걀';
+
+  @override
+  String get sampleItemBread => '빵';
 }

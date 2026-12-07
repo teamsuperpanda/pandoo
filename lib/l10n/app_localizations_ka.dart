@@ -332,4 +332,29 @@ class AppLocalizationsKa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'წაიშალოს \"$listTitle\" სამუდამოდ? ამის გაუქმება შეუძლებელია.';
   }
+
+  @override
+  String get firstRunHeadline => 'კეთილი იყოს თქვენი მობრძანება Pandoo-ში';
+
+  @override
+  String get firstRunBody =>
+      'შექმენით თქვენი პირველი სია ან დაიწყეთ სანიმუშო სიით, რომ ნახოთ როგორ მუშაობს.';
+
+  @override
+  String get firstRunCreateList => 'პირველი სიის შექმნა';
+
+  @override
+  String get firstRunSample => 'სანიმუშო სიით დაწყება';
+
+  @override
+  String get sampleListName => 'სასურსათო';
+
+  @override
+  String get sampleItemMilk => 'რძე';
+
+  @override
+  String get sampleItemEggs => 'კვერცხი';
+
+  @override
+  String get sampleItemBread => 'პური';
 }

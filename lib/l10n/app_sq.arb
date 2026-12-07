@@ -87,5 +87,13 @@
     "archiveEmpty": "Nuk ka artikuj të arkivuar",
     "restore": "Rikthe",
     "permanentDelete": "Fshi përgjithmonë",
-    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet."
+    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet.",
+    "firstRunHeadline": "Mirë se vini në Pandoo",
+    "firstRunBody": "Krijoni listën tuaj të parë ose filloni me një listë shembull për të parë si funksionon.",
+    "firstRunCreateList": "Krijo listën tuaj të parë",
+    "firstRunSample": "Fillo me një listë shembull",
+    "sampleListName": "Ushqimore",
+    "sampleItemMilk": "Qumësht",
+    "sampleItemEggs": "Vezë",
+    "sampleItemBread": "Bukë"
 }

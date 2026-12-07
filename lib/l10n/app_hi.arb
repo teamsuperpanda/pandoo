@@ -87,5 +87,13 @@
     "archiveEmpty": "कोई संग्रहीत आइटम नहीं",
     "restore": "पुनर्स्थापित करें",
     "permanentDelete": "स्थायी रूप से हटाएं",
-    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।"
+    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
+    "firstRunHeadline": "Pandoo में आपका स्वागत है",
+    "firstRunBody": "अपनी पहली सूची बनाएं, या यह कैसे काम करता है यह देखने के लिए नमूना सूची से शुरुआत करें।",
+    "firstRunCreateList": "अपनी पहली सूची बनाएं",
+    "firstRunSample": "नमूना सूची से शुरू करें",
+    "sampleListName": "किराना",
+    "sampleItemMilk": "दूध",
+    "sampleItemEggs": "अंडे",
+    "sampleItemBread": "ब्रेड"
 }

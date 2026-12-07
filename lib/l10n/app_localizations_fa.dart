@@ -331,4 +331,29 @@ class AppLocalizationsFa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.';
   }
+
+  @override
+  String get firstRunHeadline => 'به Pandoo خوش آمدید';
+
+  @override
+  String get firstRunBody =>
+      'اولین فهرست خود را بسازید یا برای دیدن نحوه کار با یک فهرست نمونه شروع کنید.';
+
+  @override
+  String get firstRunCreateList => 'اولین فهرست خود را بسازید';
+
+  @override
+  String get firstRunSample => 'با یک فهرست نمونه شروع کنید';
+
+  @override
+  String get sampleListName => 'خرید';
+
+  @override
+  String get sampleItemMilk => 'شیر';
+
+  @override
+  String get sampleItemEggs => 'تخم‌مرغ';
+
+  @override
+  String get sampleItemBread => 'نان';
 }

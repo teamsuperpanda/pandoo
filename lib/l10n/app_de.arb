@@ -87,5 +87,13 @@
     "archiveEmpty": "Keine archivierten Einträge",
     "restore": "Wiederherstellen",
     "permanentDelete": "Endgültig löschen",
-    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden."
+    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+    "firstRunHeadline": "Willkommen bei Pandoo",
+    "firstRunBody": "Erstelle deine erste Liste oder beginne mit einer Beispielliste, um zu sehen, wie es funktioniert.",
+    "firstRunCreateList": "Erste Liste erstellen",
+    "firstRunSample": "Mit einer Beispielliste beginnen",
+    "sampleListName": "Lebensmittel",
+    "sampleItemMilk": "Milch",
+    "sampleItemEggs": "Eier",
+    "sampleItemBread": "Brot"
 }

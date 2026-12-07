@@ -331,4 +331,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Xóa vĩnh viễn \"$listTitle\"? Không thể hoàn tác thao tác này.';
   }
+
+  @override
+  String get firstRunHeadline => 'Chào mừng đến với Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Tạo danh sách đầu tiên của bạn hoặc bắt đầu với danh sách mẫu để xem cách hoạt động.';
+
+  @override
+  String get firstRunCreateList => 'Tạo danh sách đầu tiên của bạn';
+
+  @override
+  String get firstRunSample => 'Bắt đầu với danh sách mẫu';
+
+  @override
+  String get sampleListName => 'Tạp hóa';
+
+  @override
+  String get sampleItemMilk => 'Sữa';
+
+  @override
+  String get sampleItemEggs => 'Trứng';
+
+  @override
+  String get sampleItemBread => 'Bánh mì';
 }

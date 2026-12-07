@@ -332,4 +332,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Eliminare definitivamente \"$listTitle\"? L\'operazione non può essere annullata.';
   }
+
+  @override
+  String get firstRunHeadline => 'Benvenuto in Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Crea la tua prima lista o inizia con una lista di esempio per vedere come funziona.';
+
+  @override
+  String get firstRunCreateList => 'Crea la tua prima lista';
+
+  @override
+  String get firstRunSample => 'Inizia con una lista di esempio';
+
+  @override
+  String get sampleListName => 'Spesa';
+
+  @override
+  String get sampleItemMilk => 'Latte';
+
+  @override
+  String get sampleItemEggs => 'Uova';
+
+  @override
+  String get sampleItemBread => 'Pane';
 }

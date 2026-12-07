@@ -332,4 +332,29 @@ class AppLocalizationsSq extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Të fshihet \"$listTitle\" përgjithmonë? Kjo nuk mund të zhbëhet.';
   }
+
+  @override
+  String get firstRunHeadline => 'Mirë se vini në Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Krijoni listën tuaj të parë ose filloni me një listë shembull për të parë si funksionon.';
+
+  @override
+  String get firstRunCreateList => 'Krijo listën tuaj të parë';
+
+  @override
+  String get firstRunSample => 'Fillo me një listë shembull';
+
+  @override
+  String get sampleListName => 'Ushqimore';
+
+  @override
+  String get sampleItemMilk => 'Qumësht';
+
+  @override
+  String get sampleItemEggs => 'Vezë';
+
+  @override
+  String get sampleItemBread => 'Bukë';
 }

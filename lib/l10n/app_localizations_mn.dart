@@ -332,4 +332,29 @@ class AppLocalizationsMn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-д тавтай морил';
+
+  @override
+  String get firstRunBody =>
+      'Эхний жагсаалтаа үүсгэх эсвэл хэрхэн ажилладагийг харахын тулд жишээ жагсаалтаар эхлээрэй.';
+
+  @override
+  String get firstRunCreateList => 'Эхний жагсаалт үүсгэх';
+
+  @override
+  String get firstRunSample => 'Жишээ жагсаалтаар эхлэх';
+
+  @override
+  String get sampleListName => 'Хүнсний бүтээгдэхүүн';
+
+  @override
+  String get sampleItemMilk => 'Сүү';
+
+  @override
+  String get sampleItemEggs => 'Өндөг';
+
+  @override
+  String get sampleItemBread => 'Талх';
 }

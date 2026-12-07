@@ -87,5 +87,13 @@
     "archiveEmpty": "Արխիվացված տարրեր չկան",
     "restore": "Վերականգնել",
     "permanentDelete": "Ընդմիշտ ջնջել",
-    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։"
+    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",
+    "firstRunHeadline": "Բարի գալուստ Pandoo",
+    "firstRunBody": "Ստեղծեք ձեր առաջին ցանկը կամ սկսեք նմուշային ցանկով՝ տեսնելու, թե ինչպես է այն աշխատում:",
+    "firstRunCreateList": "Ստեղծել առաջին ցանկը",
+    "firstRunSample": "Սկսել նմուշային ցանկով",
+    "sampleListName": "Մթերք",
+    "sampleItemMilk": "Կաթ",
+    "sampleItemEggs": "Ձու",
+    "sampleItemBread": "Հաց"
 }

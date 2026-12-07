@@ -333,4 +333,29 @@ class AppLocalizationsEt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Kas kustutada \"$listTitle\" jäädavalt? Seda ei saa tagasi võtta.';
   }
+
+  @override
+  String get firstRunHeadline => 'Tere tulemast Pandoosse';
+
+  @override
+  String get firstRunBody =>
+      'Looge oma esimene nimekiri või alustage näidisnimekirjaga, et näha, kuidas see töötab.';
+
+  @override
+  String get firstRunCreateList => 'Looge oma esimene nimekiri';
+
+  @override
+  String get firstRunSample => 'Alustage näidisnimekirjaga';
+
+  @override
+  String get sampleListName => 'Toidukaubad';
+
+  @override
+  String get sampleItemMilk => 'Piim';
+
+  @override
+  String get sampleItemEggs => 'Munad';
+
+  @override
+  String get sampleItemBread => 'Leib';
 }

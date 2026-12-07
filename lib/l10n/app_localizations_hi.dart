@@ -331,4 +331,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo में आपका स्वागत है';
+
+  @override
+  String get firstRunBody =>
+      'अपनी पहली सूची बनाएं, या यह कैसे काम करता है यह देखने के लिए नमूना सूची से शुरुआत करें।';
+
+  @override
+  String get firstRunCreateList => 'अपनी पहली सूची बनाएं';
+
+  @override
+  String get firstRunSample => 'नमूना सूची से शुरू करें';
+
+  @override
+  String get sampleListName => 'किराना';
+
+  @override
+  String get sampleItemMilk => 'दूध';
+
+  @override
+  String get sampleItemEggs => 'अंडे';
+
+  @override
+  String get sampleItemBread => 'ब्रेड';
 }

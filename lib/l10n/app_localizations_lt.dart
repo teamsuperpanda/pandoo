@@ -332,4 +332,29 @@ class AppLocalizationsLt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ištrinti \"$listTitle\" visam laikui? To atšaukti negalima.';
   }
+
+  @override
+  String get firstRunHeadline => 'Sveiki atvykę į Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Sukurkite pirmąjį sąrašą arba pradėkite nuo pavyzdinio sąrašo, kad pamatytumėte, kaip tai veikia.';
+
+  @override
+  String get firstRunCreateList => 'Sukurti pirmąjį sąrašą';
+
+  @override
+  String get firstRunSample => 'Pradėti nuo pavyzdinio sąrašo';
+
+  @override
+  String get sampleListName => 'Maisto produktai';
+
+  @override
+  String get sampleItemMilk => 'Pienas';
+
+  @override
+  String get sampleItemEggs => 'Kiaušiniai';
+
+  @override
+  String get sampleItemBread => 'Duona';
 }

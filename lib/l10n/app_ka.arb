@@ -87,5 +87,13 @@
     "archiveEmpty": "არქივში ელემენტები არ არის",
     "restore": "აღდგენა",
     "permanentDelete": "სამუდამოდ წაშლა",
-    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია."
+    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",
+    "firstRunHeadline": "კეთილი იყოს თქვენი მობრძანება Pandoo-ში",
+    "firstRunBody": "შექმენით თქვენი პირველი სია ან დაიწყეთ სანიმუშო სიით, რომ ნახოთ როგორ მუშაობს.",
+    "firstRunCreateList": "პირველი სიის შექმნა",
+    "firstRunSample": "სანიმუშო სიით დაწყება",
+    "sampleListName": "სასურსათო",
+    "sampleItemMilk": "რძე",
+    "sampleItemEggs": "კვერცხი",
+    "sampleItemBread": "პური"
 }

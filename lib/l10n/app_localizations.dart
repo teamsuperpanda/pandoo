@@ -788,6 +788,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permanently delete \"{listTitle}\"? This cannot be undone.'**
   String permanentDeleteConfirmation(Object listTitle);
+
+  /// No description provided for @firstRunHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Pandoo'**
+  String get firstRunHeadline;
+
+  /// No description provided for @firstRunBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first list, or start with a sample to see how it works.'**
+  String get firstRunBody;
+
+  /// No description provided for @firstRunCreateList.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first list'**
+  String get firstRunCreateList;
+
+  /// No description provided for @firstRunSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a sample list'**
+  String get firstRunSample;
+
+  /// No description provided for @sampleListName.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get sampleListName;
+
+  /// No description provided for @sampleItemMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get sampleItemMilk;
+
+  /// No description provided for @sampleItemEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get sampleItemEggs;
+
+  /// No description provided for @sampleItemBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get sampleItemBread;
 }
 
 class _AppLocalizationsDelegate

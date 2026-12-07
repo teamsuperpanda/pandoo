@@ -87,5 +87,13 @@
     "archiveEmpty": "Няма архивирани елементи",
     "restore": "Възстанови",
     "permanentDelete": "Изтрий завинаги",
-    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено."
+    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
+    "firstRunHeadline": "Добре дошли в Pandoo",
+    "firstRunBody": "Създайте първия си списък или започнете с примерен, за да видите как работи.",
+    "firstRunCreateList": "Създайте първия си списък",
+    "firstRunSample": "Започнете с примерен списък",
+    "sampleListName": "Хранителни стоки",
+    "sampleItemMilk": "Мляко",
+    "sampleItemEggs": "Яйца",
+    "sampleItemBread": "Хляб"
 }

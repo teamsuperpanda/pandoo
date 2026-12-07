@@ -333,4 +333,29 @@ class AppLocalizationsEu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" betirako ezabatu? Hau ezin da desegin.';
   }
+
+  @override
+  String get firstRunHeadline => 'Ongi etorri Pandoo-ra';
+
+  @override
+  String get firstRunBody =>
+      'Sortu zure lehen zerrenda edo hasi adibide-zerrenda batekin nola funtzionatzen duen ikusteko.';
+
+  @override
+  String get firstRunCreateList => 'Sortu zure lehen zerrenda';
+
+  @override
+  String get firstRunSample => 'Hasi adibide-zerrenda batekin';
+
+  @override
+  String get sampleListName => 'Elikagaiak';
+
+  @override
+  String get sampleItemMilk => 'Esnea';
+
+  @override
+  String get sampleItemEggs => 'Arrautzak';
+
+  @override
+  String get sampleItemBread => 'Ogia';
 }

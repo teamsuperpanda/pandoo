@@ -333,4 +333,29 @@ class AppLocalizationsRo extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ștergi definitiv \"$listTitle\"? Această acțiune nu poate fi anulată.';
   }
+
+  @override
+  String get firstRunHeadline => 'Bine ați venit în Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Creați prima listă sau începeți cu o listă exemplu pentru a vedea cum funcționează.';
+
+  @override
+  String get firstRunCreateList => 'Creați prima listă';
+
+  @override
+  String get firstRunSample => 'Începeți cu o listă exemplu';
+
+  @override
+  String get sampleListName => 'Cumpărături';
+
+  @override
+  String get sampleItemMilk => 'Lapte';
+
+  @override
+  String get sampleItemEggs => 'Ouă';
+
+  @override
+  String get sampleItemBread => 'Pâine';
 }

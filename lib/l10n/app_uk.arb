@@ -87,5 +87,13 @@
     "archiveEmpty": "Немає архівованих елементів",
     "restore": "Відновити",
     "permanentDelete": "Видалити назавжди",
-    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати."
+    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати.",
+    "firstRunHeadline": "Ласкаво просимо до Pandoo",
+    "firstRunBody": "Створіть свій перший список або почніть із прикладу, щоб побачити, як це працює.",
+    "firstRunCreateList": "Створити перший список",
+    "firstRunSample": "Почати з прикладу списку",
+    "sampleListName": "Продукти",
+    "sampleItemMilk": "Молоко",
+    "sampleItemEggs": "Яйця",
+    "sampleItemBread": "Хліб"
 }

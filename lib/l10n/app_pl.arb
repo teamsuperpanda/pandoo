@@ -87,5 +87,13 @@
     "archiveEmpty": "Brak zarchiwizowanych elementów",
     "restore": "Przywróć",
     "permanentDelete": "Usuń trwale",
-    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć."
+    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć.",
+    "firstRunHeadline": "Witamy w Pandoo",
+    "firstRunBody": "Utwórz swoją pierwszą listę lub zacznij od listy przykładowej, aby zobaczyć, jak to działa.",
+    "firstRunCreateList": "Utwórz pierwszą listę",
+    "firstRunSample": "Zacznij od listy przykładowej",
+    "sampleListName": "Zakupy",
+    "sampleItemMilk": "Mleko",
+    "sampleItemEggs": "Jajka",
+    "sampleItemBread": "Chleb"
 }

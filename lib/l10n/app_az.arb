@@ -87,5 +87,13 @@
     "archiveEmpty": "Arxivlənmiş element yoxdur",
     "restore": "Bərpa et",
     "permanentDelete": "Birdəfəlik sil",
-    "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz."
+    "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",
+    "firstRunHeadline": "Pandoo-ya xoş gəlmisiniz",
+    "firstRunBody": "İlk siyahınızı yaradın və ya necə işlədiyini görmək üçün nümunə ilə başlayın.",
+    "firstRunCreateList": "İlk siyahınızı yaradın",
+    "firstRunSample": "Nümunə siyahı ilə başlayın",
+    "sampleListName": "Ərzaq",
+    "sampleItemMilk": "Süd",
+    "sampleItemEggs": "Yumurta",
+    "sampleItemBread": "Çörək"
 }

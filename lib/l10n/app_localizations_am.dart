@@ -330,4 +330,29 @@ class AppLocalizationsAm extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።';
   }
+
+  @override
+  String get firstRunHeadline => 'ወደ Pandoo እንኳን በደህና መጡ';
+
+  @override
+  String get firstRunBody =>
+      'የመጀመሪያ ዝርዝርዎን ይፍጠሩ ወይም እንዴት እንደሚሰራ ለማየት በናሙና ይጀምሩ።';
+
+  @override
+  String get firstRunCreateList => 'የመጀመሪያ ዝርዝርዎን ይፍጠሩ';
+
+  @override
+  String get firstRunSample => 'በናሙና ዝርዝር ይጀምሩ';
+
+  @override
+  String get sampleListName => 'የግዢ ዝርዝር';
+
+  @override
+  String get sampleItemMilk => 'ወተት';
+
+  @override
+  String get sampleItemEggs => 'እንቁላል';
+
+  @override
+  String get sampleItemBread => 'ዳቦ';
 }

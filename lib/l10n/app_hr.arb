@@ -87,5 +87,13 @@
     "archiveEmpty": "Nema arhiviranih stavki",
     "restore": "Vrati",
     "permanentDelete": "Trajno izbriši",
-    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti."
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",
+    "firstRunHeadline": "Dobro došli u Pandoo",
+    "firstRunBody": "Izradite svoj prvi popis ili započnite s primjerom popisa da vidite kako radi.",
+    "firstRunCreateList": "Izradi svoj prvi popis",
+    "firstRunSample": "Započni s primjerom popisa",
+    "sampleListName": "Namirnice",
+    "sampleItemMilk": "Mlijeko",
+    "sampleItemEggs": "Jaja",
+    "sampleItemBread": "Kruh"
 }

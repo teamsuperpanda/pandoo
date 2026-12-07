@@ -87,5 +87,13 @@
     "archiveEmpty": "Нема архивирани ставки",
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
-    "permanentDeleteConfirmation": "Да се избрише \"{listTitle}\" трајно? Ова не може да се поврати."
+    "permanentDeleteConfirmation": "Да се избрише \"{listTitle}\" трајно? Ова не може да се поврати.",
+    "firstRunHeadline": "Добредојдовте во Pandoo",
+    "firstRunBody": "Создајте ја вашата прва листа или започнете со пример-листа за да видите како функционира.",
+    "firstRunCreateList": "Создај прва листа",
+    "firstRunSample": "Започни со пример-листа",
+    "sampleListName": "Намирници",
+    "sampleItemMilk": "Млеко",
+    "sampleItemEggs": "Јајца",
+    "sampleItemBread": "Леб"
 }

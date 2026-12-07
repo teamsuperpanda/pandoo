@@ -87,5 +87,13 @@
     "archiveEmpty": "Ei arkistoituja kohteita",
     "restore": "Palauta",
     "permanentDelete": "Poista pysyvästi",
-    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota."
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",
+    "firstRunHeadline": "Tervetuloa Pandooseen",
+    "firstRunBody": "Luo ensimmäinen listasi tai aloita esimerkkilistalla nähdäksesi, miten se toimii.",
+    "firstRunCreateList": "Luo ensimmäinen listasi",
+    "firstRunSample": "Aloita esimerkkilistalla",
+    "sampleListName": "Ruokaostokset",
+    "sampleItemMilk": "Maito",
+    "sampleItemEggs": "Munat",
+    "sampleItemBread": "Leipä"
 }

@@ -87,5 +87,13 @@
     "archiveEmpty": "Мұрағатталған элементтер жоқ",
     "restore": "Қалпына келтіру",
     "permanentDelete": "Біржола жою",
-    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес."
+    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес.",
+    "firstRunHeadline": "Pandoo-ға қош келдіңіз",
+    "firstRunBody": "Бірінші тізіміңізді жасаңыз немесе оның қалай жұмыс істейтінін көру үшін үлгі тізімнен бастаңыз.",
+    "firstRunCreateList": "Бірінші тізімді жасау",
+    "firstRunSample": "Үлгі тізімнен бастау",
+    "sampleListName": "Азық-түлік",
+    "sampleItemMilk": "Сүт",
+    "sampleItemEggs": "Жұмыртқа",
+    "sampleItemBread": "Нан"
 }

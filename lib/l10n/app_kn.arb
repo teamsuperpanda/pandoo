@@ -87,5 +87,13 @@
     "archiveEmpty": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ",
     "restore": "ಮರುಸ್ಥಾಪಿಸಿ",
     "permanentDelete": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
-    "permanentDeleteConfirmation": "\"{listTitle}\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    "permanentDeleteConfirmation": "\"{listTitle}\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "firstRunHeadline": "Pandoo ಗೆ ಸ್ವಾಗತ",
+    "firstRunBody": "ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿಯನ್ನು ರಚಿಸಿ, ಅಥವಾ ಅದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ.",
+    "firstRunCreateList": "ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ",
+    "firstRunSample": "ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ",
+    "sampleListName": "ದಿನಸಿ",
+    "sampleItemMilk": "ಹಾಲು",
+    "sampleItemEggs": "ಮೊಟ್ಟೆ",
+    "sampleItemBread": "ಬ್ರೆಡ್"
 }

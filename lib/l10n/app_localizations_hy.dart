@@ -331,4 +331,29 @@ class AppLocalizationsHy extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ջնջե՞լ \"$listTitle\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։';
   }
+
+  @override
+  String get firstRunHeadline => 'Բարի գալուստ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Ստեղծեք ձեր առաջին ցանկը կամ սկսեք նմուշային ցանկով՝ տեսնելու, թե ինչպես է այն աշխատում:';
+
+  @override
+  String get firstRunCreateList => 'Ստեղծել առաջին ցանկը';
+
+  @override
+  String get firstRunSample => 'Սկսել նմուշային ցանկով';
+
+  @override
+  String get sampleListName => 'Մթերք';
+
+  @override
+  String get sampleItemMilk => 'Կաթ';
+
+  @override
+  String get sampleItemEggs => 'Ձու';
+
+  @override
+  String get sampleItemBread => 'Հաց';
 }

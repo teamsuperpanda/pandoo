@@ -87,5 +87,13 @@
     "archiveEmpty": "Ni arhiviranih elementov",
     "restore": "Obnovi",
     "permanentDelete": "Trajno izbriši",
-    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti."
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti.",
+    "firstRunHeadline": "Dobrodošli v Pandoo",
+    "firstRunBody": "Ustvarite svoj prvi seznam ali začnite s primerom seznama, da vidite, kako deluje.",
+    "firstRunCreateList": "Ustvari prvi seznam",
+    "firstRunSample": "Začni s primerom seznama",
+    "sampleListName": "Živila",
+    "sampleItemMilk": "Mleko",
+    "sampleItemEggs": "Jajca",
+    "sampleItemBread": "Kruh"
 }

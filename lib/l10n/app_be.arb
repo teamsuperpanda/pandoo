@@ -87,5 +87,13 @@
     "archiveEmpty": "Няма архіўных элементаў",
     "restore": "Аднавіць",
     "permanentDelete": "Выдаліць назаўсёды",
-    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць."
+    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць.",
+    "firstRunHeadline": "Вітаем у Pandoo",
+    "firstRunBody": "Стварыце свой першы спіс або пачніце з прыкладу, каб убачыць, як гэта працуе.",
+    "firstRunCreateList": "Стварыць першы спіс",
+    "firstRunSample": "Пачаць з прыкладу спіса",
+    "sampleListName": "Прадукты",
+    "sampleItemMilk": "Малако",
+    "sampleItemEggs": "Яйкі",
+    "sampleItemBread": "Хлеб"
 }

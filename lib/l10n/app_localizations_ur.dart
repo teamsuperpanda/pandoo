@@ -331,4 +331,29 @@ class AppLocalizationsUr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo میں خوش آمدید';
+
+  @override
+  String get firstRunBody =>
+      'اپنی پہلی فہرست بنائیں، یا یہ کیسے کام کرتی ہے یہ دیکھنے کے لیے نمونہ فہرست سے شروع کریں۔';
+
+  @override
+  String get firstRunCreateList => 'اپنی پہلی فہرست بنائیں';
+
+  @override
+  String get firstRunSample => 'نمونہ فہرست سے شروع کریں';
+
+  @override
+  String get sampleListName => 'گروسری';
+
+  @override
+  String get sampleItemMilk => 'دودھ';
+
+  @override
+  String get sampleItemEggs => 'انڈے';
+
+  @override
+  String get sampleItemBread => 'روٹی';
 }

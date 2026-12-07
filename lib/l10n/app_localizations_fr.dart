@@ -333,6 +333,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
   }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -525,6 +550,31 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
   }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -717,4 +767,29 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
   }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Créez votre première liste ou commencez avec une liste d\'exemple pour voir comment ça marche.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
 }

@@ -87,5 +87,13 @@
     "archiveEmpty": "Nenhum item arquivado",
     "restore": "Restaurar",
     "permanentDelete": "Excluir permanentemente",
-    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito."
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito.",
+    "firstRunHeadline": "Bem-vindo ao Pandoo",
+    "firstRunBody": "Crie a sua primeira lista ou comece com uma lista de exemplo para ver como funciona.",
+    "firstRunCreateList": "Criar a sua primeira lista",
+    "firstRunSample": "Começar com uma lista de exemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leite",
+    "sampleItemEggs": "Ovos",
+    "sampleItemBread": "Pão"
 }

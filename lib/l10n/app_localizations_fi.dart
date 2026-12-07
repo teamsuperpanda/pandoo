@@ -333,4 +333,29 @@ class AppLocalizationsFi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Poistetaanko \"$listTitle\" pysyvästi? Tätä ei voi kumota.';
   }
+
+  @override
+  String get firstRunHeadline => 'Tervetuloa Pandooseen';
+
+  @override
+  String get firstRunBody =>
+      'Luo ensimmäinen listasi tai aloita esimerkkilistalla nähdäksesi, miten se toimii.';
+
+  @override
+  String get firstRunCreateList => 'Luo ensimmäinen listasi';
+
+  @override
+  String get firstRunSample => 'Aloita esimerkkilistalla';
+
+  @override
+  String get sampleListName => 'Ruokaostokset';
+
+  @override
+  String get sampleItemMilk => 'Maito';
+
+  @override
+  String get sampleItemEggs => 'Munat';
+
+  @override
+  String get sampleItemBread => 'Leipä';
 }

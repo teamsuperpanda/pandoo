@@ -333,4 +333,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Удалить \"$listTitle\" навсегда? Это нельзя отменить.';
   }
+
+  @override
+  String get firstRunHeadline => 'Добро пожаловать в Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Создайте свой первый список или начните с примера, чтобы увидеть, как это работает.';
+
+  @override
+  String get firstRunCreateList => 'Создать первый список';
+
+  @override
+  String get firstRunSample => 'Начать с примера списка';
+
+  @override
+  String get sampleListName => 'Продукты';
+
+  @override
+  String get sampleItemMilk => 'Молоко';
+
+  @override
+  String get sampleItemEggs => 'Яйца';
+
+  @override
+  String get sampleItemBread => 'Хлеб';
 }

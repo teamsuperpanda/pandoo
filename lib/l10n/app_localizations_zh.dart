@@ -327,6 +327,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久删除“$listTitle”？此操作无法撤销。';
   }
+
+  @override
+  String get firstRunHeadline => '欢迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '创建你的第一个列表，或从示例列表开始了解它的用法。';
+
+  @override
+  String get firstRunCreateList => '创建你的第一个列表';
+
+  @override
+  String get firstRunSample => '从示例列表开始';
+
+  @override
+  String get sampleListName => '杂货';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '鸡蛋';
+
+  @override
+  String get sampleItemBread => '面包';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -513,6 +537,30 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久删除“$listTitle”？此操作无法撤销。';
   }
+
+  @override
+  String get firstRunHeadline => '欢迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '创建你的第一个列表，或从示例列表开始了解它的用法。';
+
+  @override
+  String get firstRunCreateList => '创建你的第一个列表';
+
+  @override
+  String get firstRunSample => '从示例列表开始';
+
+  @override
+  String get sampleListName => '杂货';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '鸡蛋';
+
+  @override
+  String get sampleItemBread => '面包';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -699,6 +747,30 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久刪除「$listTitle」？此操作無法復原。';
   }
+
+  @override
+  String get firstRunHeadline => '歡迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '建立你的第一個清單，或從範例清單開始了解它的用法。';
+
+  @override
+  String get firstRunCreateList => '建立你的第一個清單';
+
+  @override
+  String get firstRunSample => '從範例清單開始';
+
+  @override
+  String get sampleListName => '雜貨';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '雞蛋';
+
+  @override
+  String get sampleItemBread => '麵包';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -885,4 +957,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久刪除「$listTitle」？此操作無法復原。';
   }
+
+  @override
+  String get firstRunHeadline => '歡迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '建立你的第一個清單，或從範例清單開始了解它的用法。';
+
+  @override
+  String get firstRunCreateList => '建立你的第一個清單';
+
+  @override
+  String get firstRunSample => '從範例清單開始';
+
+  @override
+  String get sampleListName => '雜貨';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '雞蛋';
+
+  @override
+  String get sampleItemBread => '麵包';
 }

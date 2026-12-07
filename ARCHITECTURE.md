@@ -33,7 +33,7 @@ pandoo/
 │   │   ├── locale_adapter.dart      # TypeAdapter<Locale> (typeId 101)
 │   │   └── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
 │   ├── screens/
-│   │   ├── home_screen.dart         # List overview, settings entry, FAB
+│   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search, add item
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
@@ -48,6 +48,8 @@ pandoo/
 │       ├── lists/
 │       │   ├── show_lists.dart     # ReorderableListView of ListCards
 │       │   └── list_card.dart      # List card: drag handle, pin, menu, swipe actions
+│       ├── onboarding/
+│       │   └── first_run_view.dart # Empty-library welcome, CTA and sample list
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper

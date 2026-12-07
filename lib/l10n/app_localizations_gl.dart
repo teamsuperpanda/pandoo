@@ -333,4 +333,29 @@ class AppLocalizationsGl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Isto non se pode desfacer.';
   }
+
+  @override
+  String get firstRunHeadline => 'Benvido a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Crea a túa primeira lista ou comeza cunha lista de exemplo para ver como funciona.';
+
+  @override
+  String get firstRunCreateList => 'Crear a túa primeira lista';
+
+  @override
+  String get firstRunSample => 'Comezar cunha lista de exemplo';
+
+  @override
+  String get sampleListName => 'Compra';
+
+  @override
+  String get sampleItemMilk => 'Leite';
+
+  @override
+  String get sampleItemEggs => 'Ovos';
+
+  @override
+  String get sampleItemBread => 'Pan';
 }

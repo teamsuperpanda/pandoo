@@ -333,6 +333,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
   }
+
+  @override
+  String get firstRunHeadline => 'Te damos la bienvenida a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Crea tu primera lista o empieza con una lista de ejemplo para ver cómo funciona.';
+
+  @override
+  String get firstRunCreateList => 'Crear tu primera lista';
+
+  @override
+  String get firstRunSample => 'Empezar con una lista de ejemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leche';
+
+  @override
+  String get sampleItemEggs => 'Huevos';
+
+  @override
+  String get sampleItemBread => 'Pan';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -525,4 +550,29 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
   }
+
+  @override
+  String get firstRunHeadline => 'Te damos la bienvenida a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Crea tu primera lista o empieza con una lista de ejemplo para ver cómo funciona.';
+
+  @override
+  String get firstRunCreateList => 'Crear tu primera lista';
+
+  @override
+  String get firstRunSample => 'Empezar con una lista de ejemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leche';
+
+  @override
+  String get sampleItemEggs => 'Huevos';
+
+  @override
+  String get sampleItemBread => 'Pan';
 }

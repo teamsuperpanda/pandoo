@@ -333,4 +333,29 @@ class AppLocalizationsKk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" біржола жойылсын ба? Бұны қайтару мүмкін емес.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ға қош келдіңіз';
+
+  @override
+  String get firstRunBody =>
+      'Бірінші тізіміңізді жасаңыз немесе оның қалай жұмыс істейтінін көру үшін үлгі тізімнен бастаңыз.';
+
+  @override
+  String get firstRunCreateList => 'Бірінші тізімді жасау';
+
+  @override
+  String get firstRunSample => 'Үлгі тізімнен бастау';
+
+  @override
+  String get sampleListName => 'Азық-түлік';
+
+  @override
+  String get sampleItemMilk => 'Сүт';
+
+  @override
+  String get sampleItemEggs => 'Жұмыртқа';
+
+  @override
+  String get sampleItemBread => 'Нан';
 }

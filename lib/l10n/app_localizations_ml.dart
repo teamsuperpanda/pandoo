@@ -331,4 +331,29 @@ class AppLocalizationsMl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ലേക്ക് സ്വാഗതം';
+
+  @override
+  String get firstRunBody =>
+      'നിങ്ങളുടെ ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക, അല്ലെങ്കിൽ അത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് കാണാൻ ഒരു മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക.';
+
+  @override
+  String get firstRunCreateList => 'ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക';
+
+  @override
+  String get firstRunSample => 'മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക';
+
+  @override
+  String get sampleListName => 'പലചരക്ക്';
+
+  @override
+  String get sampleItemMilk => 'പാൽ';
+
+  @override
+  String get sampleItemEggs => 'മുട്ട';
+
+  @override
+  String get sampleItemBread => 'ബ്രെഡ്';
 }

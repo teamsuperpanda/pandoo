@@ -87,5 +87,13 @@
     "archiveEmpty": "アーカイブされた項目はありません",
     "restore": "復元",
     "permanentDelete": "完全に削除",
-    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。"
+    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。",
+    "firstRunHeadline": "Pandoo へようこそ",
+    "firstRunBody": "最初のリストを作成するか、サンプルリストで使い方をお試しください。",
+    "firstRunCreateList": "最初のリストを作成",
+    "firstRunSample": "サンプルリストで始める",
+    "sampleListName": "食料品",
+    "sampleItemMilk": "牛乳",
+    "sampleItemEggs": "卵",
+    "sampleItemBread": "パン"
 }

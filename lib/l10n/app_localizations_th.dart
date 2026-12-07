@@ -330,4 +330,29 @@ class AppLocalizationsTh extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'ลบ \"$listTitle\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้';
   }
+
+  @override
+  String get firstRunHeadline => 'ยินดีต้อนรับสู่ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'สร้างรายการแรกของคุณ หรือเริ่มด้วยรายการตัวอย่างเพื่อดูว่ามันทำงานอย่างไร';
+
+  @override
+  String get firstRunCreateList => 'สร้างรายการแรกของคุณ';
+
+  @override
+  String get firstRunSample => 'เริ่มด้วยรายการตัวอย่าง';
+
+  @override
+  String get sampleListName => 'ของชำ';
+
+  @override
+  String get sampleItemMilk => 'นม';
+
+  @override
+  String get sampleItemEggs => 'ไข่';
+
+  @override
+  String get sampleItemBread => 'ขนมปัง';
 }

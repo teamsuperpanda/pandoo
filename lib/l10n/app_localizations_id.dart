@@ -331,4 +331,29 @@ class AppLocalizationsId extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Hapus \"$listTitle\" secara permanen? Tindakan ini tidak dapat dibatalkan.';
   }
+
+  @override
+  String get firstRunHeadline => 'Selamat datang di Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Buat daftar pertama Anda, atau mulai dengan daftar contoh untuk melihat cara kerjanya.';
+
+  @override
+  String get firstRunCreateList => 'Buat daftar pertama Anda';
+
+  @override
+  String get firstRunSample => 'Mulai dengan daftar contoh';
+
+  @override
+  String get sampleListName => 'Belanja';
+
+  @override
+  String get sampleItemMilk => 'Susu';
+
+  @override
+  String get sampleItemEggs => 'Telur';
+
+  @override
+  String get sampleItemBread => 'Roti';
 }

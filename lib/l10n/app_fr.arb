@@ -87,5 +87,13 @@
     "archiveEmpty": "Aucun élément archivé",
     "restore": "Restaurer",
     "permanentDelete": "Supprimer définitivement",
-    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible."
+    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible.",
+    "firstRunHeadline": "Bienvenue dans Pandoo",
+    "firstRunBody": "Créez votre première liste ou commencez avec une liste d'exemple pour voir comment ça marche.",
+    "firstRunCreateList": "Créer votre première liste",
+    "firstRunSample": "Commencer avec une liste d'exemple",
+    "sampleListName": "Courses",
+    "sampleItemMilk": "Lait",
+    "sampleItemEggs": "Œufs",
+    "sampleItemBread": "Pain"
 }

@@ -332,4 +332,29 @@ class AppLocalizationsLv extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Dzēst \"$listTitle\" neatgriezeniski? To nevar atsaukt.';
   }
+
+  @override
+  String get firstRunHeadline => 'Laipni lūdzam Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Izveidojiet savu pirmo sarakstu vai sāciet ar parauga sarakstu, lai redzētu, kā tas darbojas.';
+
+  @override
+  String get firstRunCreateList => 'Izveidot pirmo sarakstu';
+
+  @override
+  String get firstRunSample => 'Sākt ar parauga sarakstu';
+
+  @override
+  String get sampleListName => 'Pārtika';
+
+  @override
+  String get sampleItemMilk => 'Piens';
+
+  @override
+  String get sampleItemEggs => 'Olas';
+
+  @override
+  String get sampleItemBread => 'Maize';
 }

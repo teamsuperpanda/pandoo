@@ -87,5 +87,13 @@
     "archiveEmpty": "ምንም የተመዘገቡ ንጥሎች የሉም",
     "restore": "ወደነበረበት መልስ",
     "permanentDelete": "እስከመጨረሻ ሰርዝ",
-    "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።"
+    "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።",
+    "firstRunHeadline": "ወደ Pandoo እንኳን በደህና መጡ",
+    "firstRunBody": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ ወይም እንዴት እንደሚሰራ ለማየት በናሙና ይጀምሩ።",
+    "firstRunCreateList": "የመጀመሪያ ዝርዝርዎን ይፍጠሩ",
+    "firstRunSample": "በናሙና ዝርዝር ይጀምሩ",
+    "sampleListName": "የግዢ ዝርዝር",
+    "sampleItemMilk": "ወተት",
+    "sampleItemEggs": "እንቁላል",
+    "sampleItemBread": "ዳቦ"
 }

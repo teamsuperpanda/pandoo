@@ -330,4 +330,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'هل تريد حذف \"$listTitle\" نهائيًا؟ لا يمكن التراجع عن ذلك.';
   }
+
+  @override
+  String get firstRunHeadline => 'مرحبًا بك في Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'أنشئ قائمتك الأولى، أو ابدأ بقائمة نموذجية لترى كيف تعمل.';
+
+  @override
+  String get firstRunCreateList => 'أنشئ قائمتك الأولى';
+
+  @override
+  String get firstRunSample => 'ابدأ بقائمة نموذجية';
+
+  @override
+  String get sampleListName => 'البقالة';
+
+  @override
+  String get sampleItemMilk => 'حليب';
+
+  @override
+  String get sampleItemEggs => 'بيض';
+
+  @override
+  String get sampleItemBread => 'خبز';
 }

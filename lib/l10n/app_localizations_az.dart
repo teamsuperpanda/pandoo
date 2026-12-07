@@ -332,4 +332,29 @@ class AppLocalizationsAz extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ya xoş gəlmisiniz';
+
+  @override
+  String get firstRunBody =>
+      'İlk siyahınızı yaradın və ya necə işlədiyini görmək üçün nümunə ilə başlayın.';
+
+  @override
+  String get firstRunCreateList => 'İlk siyahınızı yaradın';
+
+  @override
+  String get firstRunSample => 'Nümunə siyahı ilə başlayın';
+
+  @override
+  String get sampleListName => 'Ərzaq';
+
+  @override
+  String get sampleItemMilk => 'Süd';
+
+  @override
+  String get sampleItemEggs => 'Yumurta';
+
+  @override
+  String get sampleItemBread => 'Çörək';
 }

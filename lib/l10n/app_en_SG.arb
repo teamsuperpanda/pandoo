@@ -85,5 +85,13 @@
     "archiveEmpty": "No archived items",
     "restore": "Restore",
     "permanentDelete": "Permanently Delete",
-    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone."
+    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",
+    "firstRunHeadline": "Welcome to Pandoo",
+    "firstRunBody": "Create your first list, or start with a sample to see how it works.",
+    "firstRunCreateList": "Create your first list",
+    "firstRunSample": "Start with a sample list",
+    "sampleListName": "Groceries",
+    "sampleItemMilk": "Milk",
+    "sampleItemEggs": "Eggs",
+    "sampleItemBread": "Bread"
 }

@@ -87,5 +87,13 @@
     "archiveEmpty": "Geen geargiveerde items nie",
     "restore": "Herstel",
     "permanentDelete": "Verwyder permanent",
-    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie."
+    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.",
+    "firstRunHeadline": "Welkom by Pandoo",
+    "firstRunBody": "Skep jou eerste lys, of begin met 'n voorbeeld om te sien hoe dit werk.",
+    "firstRunCreateList": "Skep jou eerste lys",
+    "firstRunSample": "Begin met 'n voorbeeldlys",
+    "sampleListName": "Kruideniersware",
+    "sampleItemMilk": "Melk",
+    "sampleItemEggs": "Eiers",
+    "sampleItemBread": "Brood"
 }

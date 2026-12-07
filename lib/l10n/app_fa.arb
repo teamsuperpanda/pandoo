@@ -87,5 +87,13 @@
     "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
     "restore": "بازیابی",
     "permanentDelete": "حذف دائمی",
-    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست."
+    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",
+    "firstRunHeadline": "به Pandoo خوش آمدید",
+    "firstRunBody": "اولین فهرست خود را بسازید یا برای دیدن نحوه کار با یک فهرست نمونه شروع کنید.",
+    "firstRunCreateList": "اولین فهرست خود را بسازید",
+    "firstRunSample": "با یک فهرست نمونه شروع کنید",
+    "sampleListName": "خرید",
+    "sampleItemMilk": "شیر",
+    "sampleItemEggs": "تخم‌مرغ",
+    "sampleItemBread": "نان"
 }

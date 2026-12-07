@@ -87,5 +87,13 @@
     "archiveEmpty": "ఆర్కైవ్ చేసిన అంశాలు లేవు",
     "restore": "పునరుద్ధరించు",
     "permanentDelete": "శాశ్వతంగా తొలగించు",
-    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు."
+    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.",
+    "firstRunHeadline": "Pandoo కు స్వాగతం",
+    "firstRunBody": "మీ మొదటి జాబితాను సృష్టించండి లేదా అది ఎలా పనిచేస్తుందో చూడటానికి నమూనా జాబితాతో ప్రారంభించండి.",
+    "firstRunCreateList": "మీ మొదటి జాబితాను సృష్టించండి",
+    "firstRunSample": "నమూనా జాబితాతో ప్రారంభించండి",
+    "sampleListName": "కిరాణా",
+    "sampleItemMilk": "పాలు",
+    "sampleItemEggs": "గుడ్లు",
+    "sampleItemBread": "బ్రెడ్"
 }

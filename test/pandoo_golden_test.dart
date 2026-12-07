@@ -189,6 +189,36 @@ void main() {
         );
       });
 
+      group('first_run', () {
+        setUp(() async {
+          await Hive.box<ListModel>(StorageService.listsBoxName).clear();
+        });
+
+        testWidgets('first_run', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run.png'),
+          );
+        });
+
+        testWidgets('first_run_dark', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run_dark.png'),
+          );
+        });
+      });
+
       testWidgets('detail', (tester) async {
         await setViewport(tester);
 

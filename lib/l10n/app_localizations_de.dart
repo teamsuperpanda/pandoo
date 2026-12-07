@@ -333,4 +333,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" endgültig löschen? Das kann nicht rückgängig gemacht werden.';
   }
+
+  @override
+  String get firstRunHeadline => 'Willkommen bei Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Erstelle deine erste Liste oder beginne mit einer Beispielliste, um zu sehen, wie es funktioniert.';
+
+  @override
+  String get firstRunCreateList => 'Erste Liste erstellen';
+
+  @override
+  String get firstRunSample => 'Mit einer Beispielliste beginnen';
+
+  @override
+  String get sampleListName => 'Lebensmittel';
+
+  @override
+  String get sampleItemMilk => 'Milch';
+
+  @override
+  String get sampleItemEggs => 'Eier';
+
+  @override
+  String get sampleItemBread => 'Brot';
 }

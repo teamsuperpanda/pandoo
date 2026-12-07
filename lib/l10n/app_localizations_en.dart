@@ -331,6 +331,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -511,6 +536,31 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -691,6 +741,31 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -871,6 +946,31 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1051,6 +1151,31 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1231,6 +1356,31 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1411,4 +1561,29 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Create your first list, or start with a sample to see how it works.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
 }

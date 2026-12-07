@@ -331,4 +331,29 @@ class AppLocalizationsDa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke fortrydes.';
   }
+
+  @override
+  String get firstRunHeadline => 'Velkommen til Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Opret din første liste, eller start med en eksempelliste for at se, hvordan det virker.';
+
+  @override
+  String get firstRunCreateList => 'Opret din første liste';
+
+  @override
+  String get firstRunSample => 'Start med en eksempelliste';
+
+  @override
+  String get sampleListName => 'Dagligvarer';
+
+  @override
+  String get sampleItemMilk => 'Mælk';
+
+  @override
+  String get sampleItemEggs => 'Æg';
+
+  @override
+  String get sampleItemBread => 'Brød';
 }

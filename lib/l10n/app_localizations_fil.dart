@@ -331,4 +331,29 @@ class AppLocalizationsFil extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanent na tanggalin ang \"$listTitle\"? Hindi na ito maibabalik.';
   }
+
+  @override
+  String get firstRunHeadline => 'Maligayang pagdating sa Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Gumawa ng iyong unang listahan, o magsimula sa isang halimbawang listahan para makita kung paano ito gumagana.';
+
+  @override
+  String get firstRunCreateList => 'Gumawa ng iyong unang listahan';
+
+  @override
+  String get firstRunSample => 'Magsimula sa isang halimbawang listahan';
+
+  @override
+  String get sampleListName => 'Groseri';
+
+  @override
+  String get sampleItemMilk => 'Gatas';
+
+  @override
+  String get sampleItemEggs => 'Itlog';
+
+  @override
+  String get sampleItemBread => 'Tinapay';
 }

@@ -87,5 +87,13 @@
     "archiveEmpty": "No hay elementos archivados",
     "restore": "Restaurar",
     "permanentDelete": "Eliminar permanentemente",
-    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Esto no se puede deshacer."
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Esto no se puede deshacer.",
+    "firstRunHeadline": "Te damos la bienvenida a Pandoo",
+    "firstRunBody": "Crea tu primera lista o empieza con una lista de ejemplo para ver cómo funciona.",
+    "firstRunCreateList": "Crear tu primera lista",
+    "firstRunSample": "Empezar con una lista de ejemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leche",
+    "sampleItemEggs": "Huevos",
+    "sampleItemBread": "Pan"
 }

@@ -330,4 +330,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo\'ya hoş geldiniz';
+
+  @override
+  String get firstRunBody =>
+      'İlk listenizi oluşturun veya nasıl çalıştığını görmek için örnek bir listeyle başlayın.';
+
+  @override
+  String get firstRunCreateList => 'İlk listenizi oluşturun';
+
+  @override
+  String get firstRunSample => 'Örnek bir listeyle başlayın';
+
+  @override
+  String get sampleListName => 'Market';
+
+  @override
+  String get sampleItemMilk => 'Süt';
+
+  @override
+  String get sampleItemEggs => 'Yumurta';
+
+  @override
+  String get sampleItemBread => 'Ekmek';
 }

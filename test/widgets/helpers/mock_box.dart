@@ -10,6 +10,8 @@ class MockBox extends Fake implements Box<ListModel> {
   }
 
   final Map<dynamic, ListModel> _store = {};
+  final StreamController<BoxEvent> _events =
+      StreamController<BoxEvent>.broadcast();
   bool _isOpen = true;
   late final _MockValueListenable _listenable;
   Error? putError;
@@ -25,14 +27,14 @@ class MockBox extends Fake implements Box<ListModel> {
   Future<void> put(dynamic key, ListModel value) async {
     _throwIfPutFails(key);
     _store[key] = value;
-    _listenable.notifyListeners();
+    _notify(key, value);
   }
 
   @override
   Future<void> putAll(Map<dynamic, ListModel> entries) async {
     entries.keys.forEach(_throwIfPutFails);
     _store.addAll(entries);
-    _listenable.notifyListeners();
+    entries.forEach(_notify);
   }
 
   void _throwIfPutFails(dynamic key) {
@@ -51,7 +53,7 @@ class MockBox extends Fake implements Box<ListModel> {
   Future<int> clear() async {
     final count = _store.length;
     _store.clear();
-    _listenable.notifyListeners();
+    _notify(null);
     return count;
   }
 
@@ -62,7 +64,7 @@ class MockBox extends Fake implements Box<ListModel> {
       throw deleteError!;
     }
     _store.remove(key);
-    _listenable.notifyListeners();
+    _notify(key);
   }
 
   @override
@@ -74,6 +76,12 @@ class MockBox extends Fake implements Box<ListModel> {
   @override
   Future<void> close() async {
     _isOpen = false;
+    await _events.close();
+  }
+
+  void _notify(dynamic key, [ListModel? value]) {
+    _listenable.notifyListeners();
+    if (!_events.isClosed) _events.add(BoxEvent(key, value, value == null));
   }
 
   ValueListenable<Box<ListModel>> listenable({List<dynamic>? keys}) {
@@ -82,7 +90,8 @@ class MockBox extends Fake implements Box<ListModel> {
 
   @override
   Stream<BoxEvent> watch({dynamic key}) {
-    return const Stream.empty();
+    if (key == null) return _events.stream;
+    return _events.stream.where((event) => event.key == key);
   }
 
   // Helper method for creating mock lists

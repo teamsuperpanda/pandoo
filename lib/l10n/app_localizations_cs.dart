@@ -333,4 +333,29 @@ class AppLocalizationsCs extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Smazat \"$listTitle\" trvale? Tuto akci nelze vrátit zpět.';
   }
+
+  @override
+  String get firstRunHeadline => 'Vítejte v Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vytvořte svůj první seznam nebo začněte s ukázkovým seznamem, abyste viděli, jak to funguje.';
+
+  @override
+  String get firstRunCreateList => 'Vytvořit první seznam';
+
+  @override
+  String get firstRunSample => 'Začít s ukázkovým seznamem';
+
+  @override
+  String get sampleListName => 'Potraviny';
+
+  @override
+  String get sampleItemMilk => 'Mléko';
+
+  @override
+  String get sampleItemEggs => 'Vejce';
+
+  @override
+  String get sampleItemBread => 'Chléb';
 }

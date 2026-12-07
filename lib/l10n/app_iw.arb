@@ -87,5 +87,13 @@
     "archiveEmpty": "אין פריטים בארכיון",
     "restore": "שחזר",
     "permanentDelete": "מחיקה לצמיתות",
-    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו."
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
+    "firstRunHeadline": "ברוכים הבאים ל-Pandoo",
+    "firstRunBody": "צרו את הרשימה הראשונה שלכם או התחילו עם רשימת דוגמה כדי לראות איך זה עובד.",
+    "firstRunCreateList": "צור את הרשימה הראשונה שלך",
+    "firstRunSample": "התחל עם רשימת דוגמה",
+    "sampleListName": "קניות",
+    "sampleItemMilk": "חלב",
+    "sampleItemEggs": "ביצים",
+    "sampleItemBread": "לחם"
 }

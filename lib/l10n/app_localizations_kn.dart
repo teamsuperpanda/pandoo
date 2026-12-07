@@ -332,4 +332,29 @@ class AppLocalizationsKn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo ಗೆ ಸ್ವಾಗತ';
+
+  @override
+  String get firstRunBody =>
+      'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿಯನ್ನು ರಚಿಸಿ, ಅಥವಾ ಅದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ.';
+
+  @override
+  String get firstRunCreateList => 'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ';
+
+  @override
+  String get firstRunSample => 'ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String get sampleListName => 'ದಿನಸಿ';
+
+  @override
+  String get sampleItemMilk => 'ಹಾಲು';
+
+  @override
+  String get sampleItemEggs => 'ಮೊಟ್ಟೆ';
+
+  @override
+  String get sampleItemBread => 'ಬ್ರೆಡ್';
 }

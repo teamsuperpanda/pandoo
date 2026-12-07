@@ -87,5 +87,13 @@
     "archiveEmpty": "Δεν υπάρχουν αρχειοθετημένα στοιχεία",
     "restore": "Επαναφορά",
     "permanentDelete": "Οριστική διαγραφή",
-    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί."
+    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
+    "firstRunHeadline": "Καλώς ήρθατε στο Pandoo",
+    "firstRunBody": "Δημιουργήστε την πρώτη σας λίστα ή ξεκινήστε με μια λίστα δείγμα για να δείτε πώς λειτουργεί.",
+    "firstRunCreateList": "Δημιουργήστε την πρώτη σας λίστα",
+    "firstRunSample": "Ξεκινήστε με μια λίστα δείγμα",
+    "sampleListName": "Παντοπωλείο",
+    "sampleItemMilk": "Γάλα",
+    "sampleItemEggs": "Αυγά",
+    "sampleItemBread": "Ψωμί"
 }

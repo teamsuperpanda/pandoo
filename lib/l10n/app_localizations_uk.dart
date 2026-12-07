@@ -332,4 +332,29 @@ class AppLocalizationsUk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Видалити \"$listTitle\" назавжди? Це неможливо скасувати.';
   }
+
+  @override
+  String get firstRunHeadline => 'Ласкаво просимо до Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Створіть свій перший список або почніть із прикладу, щоб побачити, як це працює.';
+
+  @override
+  String get firstRunCreateList => 'Створити перший список';
+
+  @override
+  String get firstRunSample => 'Почати з прикладу списку';
+
+  @override
+  String get sampleListName => 'Продукти';
+
+  @override
+  String get sampleItemMilk => 'Молоко';
+
+  @override
+  String get sampleItemEggs => 'Яйця';
+
+  @override
+  String get sampleItemBread => 'Хліб';
 }

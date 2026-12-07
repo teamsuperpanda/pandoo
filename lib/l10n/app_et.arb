@@ -87,5 +87,13 @@
     "archiveEmpty": "Arhiveeritud üksusi pole",
     "restore": "Taasta",
     "permanentDelete": "Kustuta jäädavalt",
-    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta."
+    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta.",
+    "firstRunHeadline": "Tere tulemast Pandoosse",
+    "firstRunBody": "Looge oma esimene nimekiri või alustage näidisnimekirjaga, et näha, kuidas see töötab.",
+    "firstRunCreateList": "Looge oma esimene nimekiri",
+    "firstRunSample": "Alustage näidisnimekirjaga",
+    "sampleListName": "Toidukaubad",
+    "sampleItemMilk": "Piim",
+    "sampleItemEggs": "Munad",
+    "sampleItemBread": "Leib"
 }

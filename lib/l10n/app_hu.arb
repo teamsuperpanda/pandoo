@@ -87,5 +87,13 @@
     "archiveEmpty": "Nincsenek archivált elemek",
     "restore": "Visszaállítás",
     "permanentDelete": "Végleges törlés",
-    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza."
+    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza.",
+    "firstRunHeadline": "Üdvözöljük a Pandoo-ban",
+    "firstRunBody": "Hozza létre az első listáját, vagy kezdjen egy mintalistával, hogy lássa, hogyan működik.",
+    "firstRunCreateList": "Első lista létrehozása",
+    "firstRunSample": "Kezdés mintalistával",
+    "sampleListName": "Élelmiszer",
+    "sampleItemMilk": "Tej",
+    "sampleItemEggs": "Tojás",
+    "sampleItemBread": "Kenyér"
 }

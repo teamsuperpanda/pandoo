@@ -87,5 +87,13 @@
     "archiveEmpty": "کوئی محفوظ شدہ آئٹم نہیں",
     "restore": "بحال کریں",
     "permanentDelete": "مستقل طور پر حذف کریں",
-    "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔"
+    "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",
+    "firstRunHeadline": "Pandoo میں خوش آمدید",
+    "firstRunBody": "اپنی پہلی فہرست بنائیں، یا یہ کیسے کام کرتی ہے یہ دیکھنے کے لیے نمونہ فہرست سے شروع کریں۔",
+    "firstRunCreateList": "اپنی پہلی فہرست بنائیں",
+    "firstRunSample": "نمونہ فہرست سے شروع کریں",
+    "sampleListName": "گروسری",
+    "sampleItemMilk": "دودھ",
+    "sampleItemEggs": "انڈے",
+    "sampleItemBread": "روٹی"
 }

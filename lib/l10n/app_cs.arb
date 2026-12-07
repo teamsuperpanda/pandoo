@@ -87,5 +87,13 @@
     "archiveEmpty": "Žádné archivované položky",
     "restore": "Obnovit",
     "permanentDelete": "Trvale smazat",
-    "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět."
+    "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět.",
+    "firstRunHeadline": "Vítejte v Pandoo",
+    "firstRunBody": "Vytvořte svůj první seznam nebo začněte s ukázkovým seznamem, abyste viděli, jak to funguje.",
+    "firstRunCreateList": "Vytvořit první seznam",
+    "firstRunSample": "Začít s ukázkovým seznamem",
+    "sampleListName": "Potraviny",
+    "sampleItemMilk": "Mléko",
+    "sampleItemEggs": "Vejce",
+    "sampleItemBread": "Chléb"
 }
