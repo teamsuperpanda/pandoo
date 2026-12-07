@@ -300,4 +300,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не удалось поделиться файлом. Попробуйте ещё раз.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Нет архивных элементов';
+
+  @override
+  String get restore => 'Восстановить';
 }

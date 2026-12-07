@@ -77,5 +77,8 @@
     "importFailedMessage": "Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.",
     "importRestoreFailedMessage": "Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.",    "exportCsv": "CSV exportálása",
     "csvFailedMessage": "A fájl nem írható. Próbálja újra.",
-    "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra."
+    "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra.",
+    "archive": "Archívum",
+    "archiveEmpty": "Nincsenek archivált elemek",
+    "restore": "Visszaállítás"
 }

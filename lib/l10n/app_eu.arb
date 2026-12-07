@@ -77,5 +77,8 @@
     "importFailedMessage": "Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.",
     "importRestoreFailedMessage": "Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.",    "exportCsv": "Esportatu CSV",
     "csvFailedMessage": "Ezin izan da fitxategia idatzi. Saiatu berriro.",
-    "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro."
+    "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro.",
+    "archive": "Artxiboa",
+    "archiveEmpty": "Ez dago elementu artxibaturik",
+    "restore": "Berreskuratu"
 }

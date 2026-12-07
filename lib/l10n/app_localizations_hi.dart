@@ -298,4 +298,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।';
+
+  @override
+  String get archive => 'संग्रह';
+
+  @override
+  String get archiveEmpty => 'कोई संग्रहीत आइटम नहीं';
+
+  @override
+  String get restore => 'पुनर्स्थापित करें';
 }

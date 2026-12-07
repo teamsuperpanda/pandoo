@@ -298,6 +298,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'The file could not be shared. Try again.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -445,6 +454,15 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -592,6 +610,15 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -739,6 +766,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -886,6 +922,15 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1033,6 +1078,15 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1180,4 +1234,13 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveEmpty => 'No archived items';
+
+  @override
+  String get restore => 'Restore';
 }

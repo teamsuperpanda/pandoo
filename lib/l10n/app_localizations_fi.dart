@@ -300,4 +300,13 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Tiedoston jakaminen ei onnistunut. Yritä uudelleen.';
+
+  @override
+  String get archive => 'Arkisto';
+
+  @override
+  String get archiveEmpty => 'Ei arkistoituja kohteita';
+
+  @override
+  String get restore => 'Palauta';
 }

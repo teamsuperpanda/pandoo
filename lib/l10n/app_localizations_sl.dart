@@ -300,4 +300,13 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Datoteke ni bilo mogoče deliti. Poskusite znova.';
+
+  @override
+  String get archive => 'Arhiv';
+
+  @override
+  String get archiveEmpty => 'Ni arhiviranih elementov';
+
+  @override
+  String get restore => 'Obnovi';
 }

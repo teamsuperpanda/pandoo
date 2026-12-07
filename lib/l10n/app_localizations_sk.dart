@@ -300,4 +300,13 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Súbor sa nepodarilo zdieľať. Skúste to znova.';
+
+  @override
+  String get archive => 'Archív';
+
+  @override
+  String get archiveEmpty => 'Žiadne archivované položky';
+
+  @override
+  String get restore => 'Obnoviť';
 }

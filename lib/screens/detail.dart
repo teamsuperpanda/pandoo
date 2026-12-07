@@ -7,6 +7,7 @@ import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
@@ -124,6 +125,10 @@ class _DetailScreenState extends State<DetailScreen> {
                 onTap: () => unawaited(_exportCsv()),
                 child: Text(context.l10n.exportCsv),
               ),
+              PopupMenuItem<void>(
+                onTap: () => unawaited(_openArchive()),
+                child: Text(context.l10n.archive),
+              ),
             ],
           ),
         ],
@@ -194,6 +199,15 @@ class _DetailScreenState extends State<DetailScreen> {
     }
   }
 
+  Future<void> _openArchive() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<ArchiveScreen>(
+        builder: (context) => ArchiveScreen(listTitle: _currentListTitle),
+      ),
+    );
+  }
+
   void _showStorageError() {
     showErrorSnackBar(
       context,
@@ -248,14 +262,14 @@ class _DetailScreenState extends State<DetailScreen> {
     if (!(confirmed ?? false)) return;
 
     final list = storage.getList(_currentListTitle);
-    final removed = <(int, TodoItem)>[
+    final archived = <TodoItem>[
       if (list != null)
-        for (var i = 0; i < list.items.length; i++)
-          if (list.items[i].isCompleted) (i, list.items[i]),
+        for (final item in list.items)
+          if (item.isCompleted && !item.isArchived) item,
     ];
 
     try {
-      await storage.removeCompletedItems(_currentListTitle);
+      await storage.archiveCompletedItems(_currentListTitle);
     } on Object {
       if (!context.mounted) return;
       showErrorSnackBar(
@@ -266,7 +280,7 @@ class _DetailScreenState extends State<DetailScreen> {
       return;
     }
     if (mounted) setState(() {});
-    if (!context.mounted || removed.isEmpty) return;
+    if (!context.mounted || archived.isEmpty) return;
 
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
@@ -279,7 +293,13 @@ class _DetailScreenState extends State<DetailScreen> {
             label: l10n.undo,
             onPressed: () async {
               try {
-                await storage.restoreItemsAt(_currentListTitle, removed);
+                for (final item in archived) {
+                  await storage.setItemArchived(
+                    _currentListTitle,
+                    item.id,
+                    archived: false,
+                  );
+                }
                 if (mounted) setState(() {});
               } on Object {
                 if (context.mounted) {
@@ -365,8 +385,8 @@ class _TodoListViewState extends State<_TodoListView> {
         if (list == null) return const SizedBox();
 
         var sortedItems = [
-          ...list.items.where((item) => !item.isCompleted),
-          ...list.items.where((item) => item.isCompleted),
+          ...list.items.where((item) => !item.isArchived && !item.isCompleted),
+          ...list.items.where((item) => !item.isArchived && item.isCompleted),
         ];
 
         if (widget.searchQuery.isNotEmpty) {

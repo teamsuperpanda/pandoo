@@ -299,4 +299,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не вдалося поділитися файлом. Спробуйте ще раз.';
+
+  @override
+  String get archive => 'Архів';
+
+  @override
+  String get archiveEmpty => 'Немає архівованих елементів';
+
+  @override
+  String get restore => 'Відновити';
 }

@@ -300,4 +300,13 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Nie udało się udostępnić pliku. Spróbuj ponownie.';
+
+  @override
+  String get archive => 'Archiwum';
+
+  @override
+  String get archiveEmpty => 'Brak zarchiwizowanych elementów';
+
+  @override
+  String get restore => 'Przywróć';
 }

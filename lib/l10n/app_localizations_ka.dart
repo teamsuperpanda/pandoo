@@ -299,4 +299,13 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get archive => 'არქივი';
+
+  @override
+  String get archiveEmpty => 'არქივში ელემენტები არ არის';
+
+  @override
+  String get restore => 'აღდგენა';
 }

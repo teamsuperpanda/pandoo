@@ -298,4 +298,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
+
+  @override
+  String get archive => 'Lưu trữ';
+
+  @override
+  String get archiveEmpty => 'Không có mục nào được lưu trữ';
+
+  @override
+  String get restore => 'Khôi phục';
 }

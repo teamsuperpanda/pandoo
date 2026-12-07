@@ -299,4 +299,13 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Nepavyko bendrinti failo. Bandykite dar kartą.';
+
+  @override
+  String get archive => 'Archyvas';
+
+  @override
+  String get archiveEmpty => 'Archyvuotų elementų nėra';
+
+  @override
+  String get restore => 'Atkurti';
 }

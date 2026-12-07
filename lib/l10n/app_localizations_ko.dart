@@ -295,4 +295,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => '파일을 공유할 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get archive => '보관함';
+
+  @override
+  String get archiveEmpty => '보관된 항목이 없습니다';
+
+  @override
+  String get restore => '복원';
 }

@@ -297,4 +297,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'לא ניתן היה לשתף את הקובץ. נסה שוב.';
+
+  @override
+  String get archive => 'ארכיון';
+
+  @override
+  String get archiveEmpty => 'אין פריטים בארכיון';
+
+  @override
+  String get restore => 'שחזר';
 }

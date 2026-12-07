@@ -299,4 +299,13 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'फाइल शेअर करता आली नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get archive => 'संग्रह';
+
+  @override
+  String get archiveEmpty => 'संग्रहित आयटम नाहीत';
+
+  @override
+  String get restore => 'पुनर्संचयित करा';
 }

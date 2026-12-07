@@ -299,4 +299,13 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get archive => 'ఆర్కైవ్';
+
+  @override
+  String get archiveEmpty => 'ఆర్కైవ్ చేసిన అంశాలు లేవు';
+
+  @override
+  String get restore => 'పునరుద్ధరించు';
 }

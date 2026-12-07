@@ -299,4 +299,13 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Skedari nuk mund të ndahej. Provo përsëri.';
+
+  @override
+  String get archive => 'Arkivi';
+
+  @override
+  String get archiveEmpty => 'Nuk ka artikuj të arkivuar';
+
+  @override
+  String get restore => 'Rikthe';
 }

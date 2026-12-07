@@ -300,6 +300,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'No se pudo compartir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get archive => 'Archivo';
+
+  @override
+  String get archiveEmpty => 'No hay elementos archivados';
+
+  @override
+  String get restore => 'Restaurar';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -459,4 +468,13 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get csvShareFailedMessage =>
       'No se pudo compartir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get archive => 'Archivo';
+
+  @override
+  String get archiveEmpty => 'No hay elementos archivados';
+
+  @override
+  String get restore => 'Restaurar';
 }

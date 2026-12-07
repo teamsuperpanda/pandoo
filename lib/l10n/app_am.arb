@@ -77,5 +77,8 @@
     "importFailedMessage": "ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።",
     "importRestoreFailedMessage": "ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።",    "exportCsv": "CSV ላክ",
     "csvFailedMessage": "ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
-    "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።"
+    "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።",
+    "archive": "መዝገብ",
+    "archiveEmpty": "ምንም የተመዘገቡ ንጥሎች የሉም",
+    "restore": "ወደነበረበት መልስ"
 }

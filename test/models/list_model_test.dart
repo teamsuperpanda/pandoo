@@ -1,7 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:mockito/mockito.dart';
 import 'package:pandoo/models/list_model.dart';
 
+class _MockBinaryReader extends Mock implements BinaryReader {
+  @override
+  int readByte() =>
+      super.noSuchMethod(Invocation.method(#readByte, []), returnValue: 0)
+          as int;
+}
+
 void main() {
+  test('TodoItemAdapter reads a record saved before the archive fields', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([3, 0, 1, 2]);
+    when(reader.read()).thenReturnInOrder(['Legacy item', true, 'legacy-id']);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.text, 'Legacy item');
+    expect(item.isCompleted, isTrue);
+    expect(item.id, 'legacy-id');
+    expect(item.completedAt, isNull);
+    expect(item.isArchived, isFalse);
+  });
+
   group('ListModel', () {
     test('creates list model with required parameters', () {
       final list = ListModel(name: 'Test List', order: 0);
@@ -87,6 +110,31 @@ void main() {
       expect(copy.isCompleted, isTrue);
       expect(copy.text, equals('Test'));
       expect(copy.id, equals(item.id));
+    });
+
+    test('copyWith sets, keeps and clears completedAt', () {
+      final item = TodoItem(text: 'Test');
+      final completed = item.copyWith(
+        isCompleted: true,
+        completedAt: DateTime(2026, 12, 2),
+      );
+      expect(completed.completedAt, DateTime(2026, 12, 2));
+
+      final reopened = completed.copyWith(
+        isCompleted: false,
+        clearCompletedAt: true,
+      );
+      expect(reopened.completedAt, isNull);
+      expect(
+        completed.copyWith(text: 'Renamed').completedAt,
+        DateTime(2026, 12, 2),
+      );
+    });
+
+    test('copyWith flips isArchived', () {
+      final item = TodoItem(text: 'Test');
+      expect(item.isArchived, isFalse);
+      expect(item.copyWith(isArchived: true).isArchived, isTrue);
     });
 
     test(

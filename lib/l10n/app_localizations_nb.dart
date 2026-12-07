@@ -298,4 +298,13 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igjen.';
+
+  @override
+  String get archive => 'Arkiv';
+
+  @override
+  String get archiveEmpty => 'Ingen arkiverte elementer';
+
+  @override
+  String get restore => 'Gjenopprett';
 }

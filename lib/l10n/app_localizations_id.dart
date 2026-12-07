@@ -298,4 +298,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'File tidak dapat dibagikan. Coba lagi.';
+
+  @override
+  String get archive => 'Arsip';
+
+  @override
+  String get archiveEmpty => 'Tidak ada item yang diarsipkan';
+
+  @override
+  String get restore => 'Pulihkan';
 }

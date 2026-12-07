@@ -300,4 +300,13 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get archive => 'Мұрағат';
+
+  @override
+  String get archiveEmpty => 'Мұрағатталған элементтер жоқ';
+
+  @override
+  String get restore => 'Қалпына келтіру';
 }

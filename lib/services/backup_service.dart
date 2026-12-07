@@ -15,7 +15,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 1;
+const int backupSchemaVersion = 2;
 
 /// File name for a backup taken on [date], for example
 /// `pandoo-backup-2026-12-06.json`.
@@ -63,6 +63,8 @@ Map<String, Object?> buildBackupDocument({
                 'id': item.id,
                 'text': item.text,
                 'isCompleted': item.isCompleted,
+                'isArchived': item.isArchived,
+                'completedAt': item.completedAt?.toUtc().toIso8601String(),
               },
           ],
         },
@@ -311,10 +313,15 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       'Backup item text is longer than ${TodoItem.maxTextLength} characters',
     );
   }
+  final completedAtRaw = json['completedAt'];
   return TodoItem(
     id: _asString(json['id'], 'item id'),
     text: text,
     isCompleted: isCompleted,
+    isArchived: json['isArchived'] as bool? ?? false,
+    completedAt: completedAtRaw is String
+        ? DateTime.tryParse(completedAtRaw)
+        : null,
   );
 }
 

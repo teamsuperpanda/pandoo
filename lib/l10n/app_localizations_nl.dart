@@ -300,4 +300,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Het bestand kon niet worden gedeeld. Probeer het opnieuw.';
+
+  @override
+  String get archive => 'Archief';
+
+  @override
+  String get archiveEmpty => 'Geen gearchiveerde items';
+
+  @override
+  String get restore => 'Herstellen';
 }

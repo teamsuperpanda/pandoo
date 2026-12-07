@@ -299,4 +299,13 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Није могуће поделити датотеку. Покушајте поново.';
+
+  @override
+  String get archive => 'Архива';
+
+  @override
+  String get archiveEmpty => 'Нема архивираних ставки';
+
+  @override
+  String get restore => 'Врати';
 }

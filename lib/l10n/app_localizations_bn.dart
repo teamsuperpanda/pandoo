@@ -298,4 +298,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get archive => 'আর্কাইভ';
+
+  @override
+  String get archiveEmpty => 'কোনো আর্কাইভ করা আইটেম নেই';
+
+  @override
+  String get restore => 'পুনরুদ্ধার করুন';
 }

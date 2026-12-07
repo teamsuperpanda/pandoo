@@ -298,4 +298,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Fail tidak dapat dikongsi. Cuba lagi.';
+
+  @override
+  String get archive => 'Arkib';
+
+  @override
+  String get archiveEmpty => 'Tiada item diarkibkan';
+
+  @override
+  String get restore => 'Pulihkan';
 }

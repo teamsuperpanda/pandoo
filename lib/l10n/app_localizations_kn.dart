@@ -299,4 +299,13 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get archive => 'ಆರ್ಕೈವ್';
+
+  @override
+  String get archiveEmpty => 'ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ';
+
+  @override
+  String get restore => 'ಮರುಸ್ಥಾಪಿಸಿ';
 }

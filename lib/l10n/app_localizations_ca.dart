@@ -300,4 +300,13 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'No s\'ha pogut compartir el fitxer. Torna-ho a provar.';
+
+  @override
+  String get archive => 'Arxiu';
+
+  @override
+  String get archiveEmpty => 'No hi ha elements arxivats';
+
+  @override
+  String get restore => 'Restaura';
 }

@@ -300,4 +300,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлът не можа да бъде споделен. Опитайте отново.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Няма архивирани елементи';
+
+  @override
+  String get restore => 'Възстанови';
 }

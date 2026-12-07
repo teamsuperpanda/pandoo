@@ -65,7 +65,7 @@ class ShowListsState extends State<ShowLists> {
             return ListCard(
               key: ValueKey(list.name),
               title: list.name,
-              itemCount: list.items.length,
+              itemCount: list.items.where((item) => !item.isArchived).length,
               index: index,
               pinned: list.pinned,
               onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,

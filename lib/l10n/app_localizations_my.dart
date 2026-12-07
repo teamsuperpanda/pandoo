@@ -298,4 +298,13 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get archive => 'မော်ကွန်း';
+
+  @override
+  String get archiveEmpty => 'မော်ကွန်းတင်ထားသော အရာများ မရှိပါ';
+
+  @override
+  String get restore => 'ပြန်လည်ရယူရန်';
 }

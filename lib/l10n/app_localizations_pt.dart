@@ -300,6 +300,15 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível partilhar o ficheiro. Tente novamente.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -459,6 +468,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível compartilhar o arquivo. Tente novamente.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -618,4 +636,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível partilhar o ficheiro. Tente novamente.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
 }
