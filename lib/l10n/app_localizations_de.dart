@@ -289,4 +289,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Der Import ist fehlgeschlagen und deine bisherigen Listen konnten nicht wiederhergestellt werden. Importiere das Backup, das Pandoo vor diesem Import gespeichert hat.';
+
+  @override
+  String get exportCsv => 'CSV exportieren';
+
+  @override
+  String get csvFailedMessage =>
+      'Die Datei konnte nicht geschrieben werden. Versuche es erneut.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Die Datei konnte nicht geteilt werden. Versuche es erneut.';
 }

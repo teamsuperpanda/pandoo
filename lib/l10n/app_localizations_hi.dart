@@ -288,4 +288,14 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'आयात विफल रहा और आपकी पिछली सूचियाँ पुनर्स्थापित नहीं हो सकीं। इस आयात से पहले Pandoo द्वारा सहेजा गया बैकअप आयात करें।';
+
+  @override
+  String get exportCsv => 'CSV निर्यात करें';
+
+  @override
+  String get csvFailedMessage => 'फ़ाइल लिखी नहीं जा सकी। फिर से प्रयास करें।';
+
+  @override
+  String get csvShareFailedMessage =>
+      'फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।';
 }

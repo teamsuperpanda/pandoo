@@ -289,4 +289,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.';
+
+  @override
+  String get exportCsv => 'Экспорт CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Не удалось записать файл. Попробуйте ещё раз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Не удалось поделиться файлом. Попробуйте ещё раз.';
 }

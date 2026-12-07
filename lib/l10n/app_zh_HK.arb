@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "匯入失敗",
     "importFailedMessage": "無法匯入備份。你的清單未被變更。請再試一次。",
-    "importRestoreFailedMessage": "匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。"
+    "importRestoreFailedMessage": "匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。",    "exportCsv": "匯出 CSV",
+    "csvFailedMessage": "無法寫入檔案。請再試一次。",
+    "csvShareFailedMessage": "無法分享檔案。請再試一次。"
 }

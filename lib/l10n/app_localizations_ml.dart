@@ -289,4 +289,13 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'ഇറക്കുമതി പരാജയപ്പെട്ടു, മുൻ ലിസ്റ്റുകൾ പുനഃസ്ഥാപിക്കാനായില്ല. ഈ ഇറക്കുമതിക്ക് മുമ്പ് Pandoo സംരക്ഷിച്ച ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക.';
+
+  @override
+  String get exportCsv => 'CSV എക്‌സ്‌പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get csvFailedMessage => 'ഫയൽ എഴുതാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get csvShareFailedMessage => 'ഫയൽ പങ്കിടാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
 }

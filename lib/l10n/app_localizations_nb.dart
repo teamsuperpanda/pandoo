@@ -289,4 +289,13 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Importen mislyktes, og de tidligere listene kunne ikke gjenopprettes. Importer sikkerhetskopien Pandoo lagret før denne importen.';
+
+  @override
+  String get exportCsv => 'Eksporter CSV';
+
+  @override
+  String get csvFailedMessage => 'Filen kunne ikke skrives. Prøv igjen.';
+
+  @override
+  String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igjen.';
 }

@@ -289,4 +289,15 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Імпарт не ўдаўся, і папярэднія спісы не ўдалося аднавіць. Імпартуйце рэзервовую копію, якую Pandoo захаваў перад гэтым імпартам.';
+
+  @override
+  String get exportCsv => 'Экспарт CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Не ўдалося запісаць файл. Паспрабуйце яшчэ раз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Не ўдалося абагуліць файл. Паспрабуйце яшчэ раз.';
 }

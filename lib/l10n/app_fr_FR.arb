@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Échec de l'importation",
     "importFailedMessage": "La sauvegarde n'a pas pu être importée. Vos listes n'ont pas été modifiées. Réessayez.",
-    "importRestoreFailedMessage": "L'importation a échoué et vos listes précédentes n'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation."
+    "importRestoreFailedMessage": "L'importation a échoué et vos listes précédentes n'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.",    "exportCsv": "Exporter en CSV",
+    "csvFailedMessage": "Le fichier n'a pas pu être écrit. Réessayez.",
+    "csvShareFailedMessage": "Le fichier n'a pas pu être partagé. Réessayez."
 }

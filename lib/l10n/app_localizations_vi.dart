@@ -289,4 +289,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
+
+  @override
+  String get exportCsv => 'Xuất CSV';
+
+  @override
+  String get csvFailedMessage => 'Không thể ghi tệp. Thử lại.';
+
+  @override
+  String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
 }

@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Nabigo ang pag-import",
     "importFailedMessage": "Hindi ma-import ang backup. Hindi nabago ang iyong mga listahan. Subukan muli.",
-    "importRestoreFailedMessage": "Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito."
+    "importRestoreFailedMessage": "Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.",    "exportCsv": "I-export ang CSV",
+    "csvFailedMessage": "Hindi maisulat ang file. Subukan ulit.",
+    "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit."
 }

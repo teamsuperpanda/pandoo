@@ -289,4 +289,15 @@ class AppLocalizationsGl extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'A importación fallou e non se puideron restaurar as listas anteriores. Importa a copia de seguridade que Pandoo gardou antes desta importación.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Non se puido escribir o ficheiro. Téntao de novo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Non se puido compartir o ficheiro. Téntao de novo.';
 }

@@ -289,6 +289,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No se pudo escribir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No se pudo compartir el archivo. Inténtalo de nuevo.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -437,4 +448,15 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get importRestoreFailedMessage =>
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No se pudo escribir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No se pudo compartir el archivo. Inténtalo de nuevo.';
 }

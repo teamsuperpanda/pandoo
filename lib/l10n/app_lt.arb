@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Importuoti nepavyko",
     "importFailedMessage": "Nepavyko importuoti atsarginės kopijos. Jūsų sąrašai nepakeisti. Bandykite dar kartą.",
-    "importRestoreFailedMessage": "Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą."
+    "importRestoreFailedMessage": "Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.",    "exportCsv": "Eksportuoti CSV",
+    "csvFailedMessage": "Nepavyko įrašyti failo. Bandykite dar kartą.",
+    "csvShareFailedMessage": "Nepavyko bendrinti failo. Bandykite dar kartą."
 }

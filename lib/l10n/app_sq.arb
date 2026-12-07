@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Importimi dështoi",
     "importFailedMessage": "Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.",
-    "importRestoreFailedMessage": "Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi."
+    "importRestoreFailedMessage": "Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.",    "exportCsv": "Eksporto CSV",
+    "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri.",
+    "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri."
 }

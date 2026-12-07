@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Importul a eșuat",
     "importFailedMessage": "Copia de siguranță nu a putut fi importată. Listele tale nu au fost modificate. Încearcă din nou.",
-    "importRestoreFailedMessage": "Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import."
+    "importRestoreFailedMessage": "Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.",    "exportCsv": "Exportă CSV",
+    "csvFailedMessage": "Fișierul nu a putut fi scris. Încearcă din nou.",
+    "csvShareFailedMessage": "Fișierul nu a putut fi partajat. Încearcă din nou."
 }

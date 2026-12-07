@@ -289,4 +289,15 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
+
+  @override
+  String get exportCsv => 'CSV экспорты';
+
+  @override
+  String get csvFailedMessage =>
+      'Файлды жазу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
 }

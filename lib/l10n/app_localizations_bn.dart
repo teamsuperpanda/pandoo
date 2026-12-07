@@ -288,4 +288,14 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
+
+  @override
+  String get exportCsv => 'CSV এক্সপোর্ট করুন';
+
+  @override
+  String get csvFailedMessage => 'ফাইলটি লেখা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
 }

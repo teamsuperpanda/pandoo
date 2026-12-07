@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Imports neizdevās",
     "importFailedMessage": "Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.",
-    "importRestoreFailedMessage": "Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa."
+    "importRestoreFailedMessage": "Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.",    "exportCsv": "Eksportēt CSV",
+    "csvFailedMessage": "Neizdevās ierakstīt failu. Mēģiniet vēlreiz.",
+    "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz."
 }

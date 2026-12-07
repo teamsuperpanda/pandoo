@@ -289,4 +289,15 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
+
+  @override
+  String get exportCsv => 'Exportă CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Fișierul nu a putut fi scris. Încearcă din nou.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Fișierul nu a putut fi partajat. Încearcă din nou.';
 }

@@ -288,4 +288,14 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
+
+  @override
+  String get exportCsv => 'خروجی CSV';
+
+  @override
+  String get csvFailedMessage => 'نوشتن فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
 }

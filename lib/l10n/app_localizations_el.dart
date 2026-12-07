@@ -289,4 +289,15 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.';
+
+  @override
+  String get exportCsv => 'Εξαγωγή CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.';
 }

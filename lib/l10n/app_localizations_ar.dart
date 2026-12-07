@@ -288,4 +288,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
+
+  @override
+  String get exportCsv => 'تصدير CSV';
+
+  @override
+  String get csvFailedMessage => 'تعذّرت كتابة الملف. حاول مرة أخرى.';
+
+  @override
+  String get csvShareFailedMessage => 'تعذّرت مشاركة الملف. حاول مرة أخرى.';
 }

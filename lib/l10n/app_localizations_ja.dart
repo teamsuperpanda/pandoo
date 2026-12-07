@@ -287,4 +287,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       '読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。';
+
+  @override
+  String get exportCsv => 'CSV をエクスポート';
+
+  @override
+  String get csvFailedMessage => 'ファイルを書き込めませんでした。もう一度お試しください。';
+
+  @override
+  String get csvShareFailedMessage => 'ファイルを共有できませんでした。もう一度お試しください。';
 }

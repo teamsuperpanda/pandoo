@@ -289,4 +289,13 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
+
+  @override
+  String get exportCsv => 'CSV တင်ပို့ရန်';
+
+  @override
+  String get csvFailedMessage => 'ဖိုင်ကို ရေးသား၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 }

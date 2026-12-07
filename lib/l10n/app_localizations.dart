@@ -710,6 +710,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
   String get importRestoreFailedMessage;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @csvFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be written. Try again.'**
+  String get csvFailedMessage;
+
+  /// No description provided for @csvShareFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be shared. Try again.'**
+  String get csvShareFailedMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -289,4 +289,15 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
+
+  @override
+  String get exportCsv => 'Esportatu CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Ezin izan da fitxategia idatzi. Saiatu berriro.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Ezin izan da fitxategia partekatu. Saiatu berriro.';
 }

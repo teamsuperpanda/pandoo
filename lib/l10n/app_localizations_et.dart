@@ -289,4 +289,15 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
+
+  @override
+  String get exportCsv => 'Ekspordi CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Faili kirjutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faili jagamine ebaõnnestus. Proovi uuesti.';
 }

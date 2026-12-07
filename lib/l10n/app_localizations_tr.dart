@@ -288,4 +288,13 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo\'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.';
+
+  @override
+  String get exportCsv => 'CSV dışa aktar';
+
+  @override
+  String get csvFailedMessage => 'Dosya yazılamadı. Tekrar deneyin.';
+
+  @override
+  String get csvShareFailedMessage => 'Dosya paylaşılamadı. Tekrar deneyin.';
 }

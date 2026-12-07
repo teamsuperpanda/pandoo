@@ -289,4 +289,15 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.';
+
+  @override
+  String get exportCsv => 'Exportovat CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Soubor se nepodařilo zapsat. Zkuste to znovu.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Soubor se nepodařilo sdílet. Zkuste to znovu.';
 }

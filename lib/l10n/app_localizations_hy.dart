@@ -289,4 +289,13 @@ class AppLocalizationsHy extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
+
+  @override
+  String get exportCsv => 'Արտահանել CSV';
+
+  @override
+  String get csvFailedMessage => 'Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։';
+
+  @override
+  String get csvShareFailedMessage => 'Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։';
 }

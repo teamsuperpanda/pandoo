@@ -289,4 +289,14 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
+
+  @override
+  String get exportCsv => 'CSV экспортлох';
+
+  @override
+  String get csvFailedMessage => 'Файлыг бичиж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
 }

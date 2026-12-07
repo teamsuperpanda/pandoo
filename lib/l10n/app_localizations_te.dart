@@ -289,4 +289,14 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.';
+
+  @override
+  String get exportCsv => 'CSV ఎగుమతి చేయి';
+
+  @override
+  String get csvFailedMessage => 'ఫైల్ రాయలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
 }

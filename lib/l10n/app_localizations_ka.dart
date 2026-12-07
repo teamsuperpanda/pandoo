@@ -289,4 +289,14 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
+
+  @override
+  String get exportCsv => 'CSV-ის ექსპორტი';
+
+  @override
+  String get csvFailedMessage => 'ფაილის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
 }

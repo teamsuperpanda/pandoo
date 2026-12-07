@@ -289,4 +289,14 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
+
+  @override
+  String get exportCsv => 'Eksportēt CSV';
+
+  @override
+  String get csvFailedMessage => 'Neizdevās ierakstīt failu. Mēģiniet vēlreiz.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Neizdevās kopīgot failu. Mēģiniet vēlreiz.';
 }

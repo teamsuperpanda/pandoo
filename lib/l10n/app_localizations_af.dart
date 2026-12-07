@@ -289,4 +289,15 @@ class AppLocalizationsAf extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
+
+  @override
+  String get exportCsv => 'Voer CSV uit';
+
+  @override
+  String get csvFailedMessage =>
+      'Die lêer kon nie geskryf word nie. Probeer weer.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Die lêer kon nie gedeel word nie. Probeer weer.';
 }

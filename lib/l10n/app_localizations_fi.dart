@@ -289,4 +289,15 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.';
+
+  @override
+  String get exportCsv => 'Vie CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Tiedoston jakaminen ei onnistunut. Yritä uudelleen.';
 }

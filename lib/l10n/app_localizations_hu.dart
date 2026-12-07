@@ -289,4 +289,13 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
+
+  @override
+  String get exportCsv => 'CSV exportálása';
+
+  @override
+  String get csvFailedMessage => 'A fájl nem írható. Próbálja újra.';
+
+  @override
+  String get csvShareFailedMessage => 'A fájl nem osztható meg. Próbálja újra.';
 }

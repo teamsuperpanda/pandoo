@@ -286,4 +286,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
+
+  @override
+  String get exportCsv => 'CSV 내보내기';
+
+  @override
+  String get csvFailedMessage => '파일을 쓸 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get csvShareFailedMessage => '파일을 공유할 수 없습니다. 다시 시도하세요.';
 }

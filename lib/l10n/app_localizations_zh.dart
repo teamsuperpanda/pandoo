@@ -286,6 +286,15 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
+
+  @override
+  String get exportCsv => '导出 CSV';
+
+  @override
+  String get csvFailedMessage => '无法写入文件。请重试。';
+
+  @override
+  String get csvShareFailedMessage => '无法分享文件。请重试。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -431,6 +440,15 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   @override
   String get importRestoreFailedMessage =>
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
+
+  @override
+  String get exportCsv => '导出 CSV';
+
+  @override
+  String get csvFailedMessage => '无法写入文件。请重试。';
+
+  @override
+  String get csvShareFailedMessage => '无法分享文件。请重试。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -576,6 +594,15 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   @override
   String get importRestoreFailedMessage =>
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
+
+  @override
+  String get exportCsv => '匯出 CSV';
+
+  @override
+  String get csvFailedMessage => '無法寫入檔案。請再試一次。';
+
+  @override
+  String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -721,4 +748,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get importRestoreFailedMessage =>
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
+
+  @override
+  String get exportCsv => '匯出 CSV';
+
+  @override
+  String get csvFailedMessage => '無法寫入檔案。請再試一次。';
+
+  @override
+  String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
 }

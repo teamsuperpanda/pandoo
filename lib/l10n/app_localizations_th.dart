@@ -288,4 +288,13 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้';
+
+  @override
+  String get exportCsv => 'ส่งออก CSV';
+
+  @override
+  String get csvFailedMessage => 'ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง';
+
+  @override
+  String get csvShareFailedMessage => 'ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง';
 }

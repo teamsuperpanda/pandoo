@@ -75,5 +75,7 @@
     },
     "importFailedTitle": "Importen misslyckades",
     "importFailedMessage": "Säkerhetskopian kunde inte importeras. Dina listor ändrades inte. Försök igen.",
-    "importRestoreFailedMessage": "Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen."
+    "importRestoreFailedMessage": "Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.",    "exportCsv": "Exportera CSV",
+    "csvFailedMessage": "Filen kunde inte skrivas. Försök igen.",
+    "csvShareFailedMessage": "Filen kunde inte delas. Försök igen."
 }

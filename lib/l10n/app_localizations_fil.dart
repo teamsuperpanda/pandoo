@@ -289,4 +289,13 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.';
+
+  @override
+  String get exportCsv => 'I-export ang CSV';
+
+  @override
+  String get csvFailedMessage => 'Hindi maisulat ang file. Subukan ulit.';
+
+  @override
+  String get csvShareFailedMessage => 'Hindi maibahagi ang file. Subukan ulit.';
 }

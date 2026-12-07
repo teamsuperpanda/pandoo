@@ -289,4 +289,14 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
+
+  @override
+  String get exportCsv => 'Eksporto CSV';
+
+  @override
+  String get csvFailedMessage => 'Skedari nuk mund të shkruhej. Provo përsëri.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Skedari nuk mund të ndahej. Provo përsëri.';
 }

@@ -288,4 +288,15 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'Увоз није успео и претходне листе није било могуће вратити. Увезите резервну копију коју је Pandoo сачувао пре овог увоза.';
+
+  @override
+  String get exportCsv => 'Извези CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Није могуће сачувати датотеку. Покушајте поново.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Није могуће поделити датотеку. Покушајте поново.';
 }

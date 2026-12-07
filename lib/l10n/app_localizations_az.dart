@@ -289,4 +289,14 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
+
+  @override
+  String get exportCsv => 'CSV ixrac et';
+
+  @override
+  String get csvFailedMessage => 'Fayl yazıla bilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.';
 }

@@ -289,6 +289,17 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get importRestoreFailedMessage =>
       'A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o ficheiro. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível partilhar o ficheiro. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -437,6 +448,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get importRestoreFailedMessage =>
       'A importação falhou e não foi possível restaurar suas listas anteriores. Importe o backup que o Pandoo salvou antes desta importação.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o arquivo. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível compartilhar o arquivo. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -585,4 +607,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get importRestoreFailedMessage =>
       'A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Não foi possível escrever o ficheiro. Tente novamente.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Não foi possível partilhar o ficheiro. Tente novamente.';
 }
