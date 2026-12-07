@@ -249,4 +249,8 @@ class AppLocalizationsAf extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Die lêer kon nie geskryf word nie. Probeer weer.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Die lêer kon nie gedeel word nie. Probeer weer.';
 }

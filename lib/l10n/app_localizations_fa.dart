@@ -247,4 +247,8 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'نوشتن فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
 }

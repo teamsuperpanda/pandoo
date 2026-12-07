@@ -248,4 +248,8 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Не вдалося записати файл. Спробуйте ще раз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Не вдалося поділитися файлом. Спробуйте ще раз.';
 }

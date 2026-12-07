@@ -249,4 +249,8 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Ezin izan da fitxategia idatzi. Saiatu berriro.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Ezin izan da fitxategia partekatu. Saiatu berriro.';
 }

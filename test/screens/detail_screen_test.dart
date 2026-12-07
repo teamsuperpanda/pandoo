@@ -607,5 +607,67 @@ void main() {
       expect(shared.single.path, '/tmp/pandoo-Shopping.csv');
       expect(find.textContaining('Saved to'), findsOneWidget);
     });
+
+    testWidgets('reports a share failure without blaming the write', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => File('/tmp/pandoo-Shopping.csv'),
+            shareCsv: (file) async => throw StateError('share failed'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be shared. Try again.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsNothing,
+      );
+    });
+
+    testWidgets('reports a write failure', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => throw StateError('write failed'),
+            shareCsv: (file) async {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsOneWidget,
+      );
+    });
   });
 }

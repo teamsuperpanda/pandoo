@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Eksportēt CSV",
-    "csvFailedMessage": "Neizdevās ierakstīt failu. Mēģiniet vēlreiz."
+    "csvFailedMessage": "Neizdevās ierakstīt failu. Mēģiniet vēlreiz.",
+    "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz."
 }

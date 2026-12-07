@@ -113,18 +113,18 @@ class _DetailScreenState extends State<DetailScreen> {
               );
             },
           ),
-          PopupMenuButton<String>(
+          PopupMenuButton<void>(
             icon: Icon(
               Icons.more_vert,
               color: theme.appBarTheme.foregroundColor,
             ),
             tooltip: context.l10n.moreOptions,
             itemBuilder: (context) => [
-              PopupMenuItem(value: 'csv', child: Text(context.l10n.exportCsv)),
+              PopupMenuItem<void>(
+                onTap: () => unawaited(_exportCsv()),
+                child: Text(context.l10n.exportCsv),
+              ),
             ],
-            onSelected: (value) {
-              if (value == 'csv') unawaited(_exportCsv());
-            },
           ),
         ],
       ),
@@ -203,28 +203,36 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Future<void> _exportCsv() async {
-    final list = _storage.getList(_currentListTitle);
-    if (list == null) return;
+    final l10n = context.l10n;
+    final File file;
     try {
-      final file =
+      final list = _storage.getList(_currentListTitle);
+      if (list == null) return;
+      file =
           await (widget.exportCsv ??
               (ListModel list) => exportListCsv(list: list))(list);
-      await (widget.shareCsv ?? shareCsvFile)(file);
-      if (!mounted) return;
-      showAppSnackBar(
-        context,
-        title: context.l10n.exportCsv,
-        message: context.l10n.backupSavedMessage(file.path),
-      );
     } on Object catch (error) {
       debugPrint('DetailScreen failed to export CSV: $error');
-      if (!mounted) return;
-      showErrorSnackBar(
-        context,
-        title: context.l10n.exportCsv,
-        message: context.l10n.csvFailedMessage,
-      );
+      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvFailedMessage);
+      return;
     }
+    try {
+      await (widget.shareCsv ?? shareCsvFile)(file);
+    } on Object catch (error) {
+      debugPrint('DetailScreen failed to share CSV: $error');
+      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvShareFailedMessage);
+      return;
+    }
+    if (!mounted) return;
+    showAppSnackBar(
+      context,
+      title: l10n.exportCsv,
+      message: l10n.backupSavedMessage(file.path),
+    );
+  }
+
+  void _showCsvError(String title, String message) {
+    showErrorSnackBar(context, title: title, message: message);
   }
 
   Future<void> _showCleanDialog(

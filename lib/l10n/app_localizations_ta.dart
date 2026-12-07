@@ -248,4 +248,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'கோப்பை எழுத முடியவில்லை. மீண்டும் முயல்க.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.';
 }

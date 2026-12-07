@@ -248,4 +248,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'A fájl nem írható. Próbálja újra.';
+
+  @override
+  String get csvShareFailedMessage => 'A fájl nem osztható meg. Próbálja újra.';
 }

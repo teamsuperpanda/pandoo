@@ -60,5 +60,35 @@ void main() {
         'text,completed\r\n"Milk, eggs",false\r\n',
       );
     });
+
+    test('keeps an earlier file when two names slug alike', () async {
+      final directory = Directory.systemTemp.createTempSync('pandoo_csv_');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final now = DateTime(2026, 12, 6);
+
+      final first = await exportListCsv(
+        list: ListModel(
+          name: 'Café',
+          order: 0,
+          items: [TodoItem(text: 'one')],
+        ),
+        now: now,
+        directory: directory,
+      );
+      final second = await exportListCsv(
+        list: ListModel(
+          name: 'Caf',
+          order: 0,
+          items: [TodoItem(text: 'two')],
+        ),
+        now: now,
+        directory: directory,
+      );
+
+      expect(first.path, endsWith('/pandoo-Caf-2026-12-06.csv'));
+      expect(second.path, endsWith('/pandoo-Caf-2026-12-06-2.csv'));
+      expect(first.readAsStringSync(), contains('one'));
+      expect(second.readAsStringSync(), contains('two'));
+    });
   });
 }

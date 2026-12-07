@@ -248,4 +248,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Filen kunde inte skrivas. Försök igen.';
+
+  @override
+  String get csvShareFailedMessage => 'Filen kunde inte delas. Försök igen.';
 }

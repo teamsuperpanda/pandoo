@@ -248,4 +248,8 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Skedari nuk mund të shkruhej. Provo përsëri.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Skedari nuk mund të ndahej. Provo përsëri.';
 }

@@ -247,6 +247,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).

@@ -247,4 +247,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'تعذّرت كتابة الملف. حاول مرة أخرى.';
+
+  @override
+  String get csvShareFailedMessage => 'تعذّرت مشاركة الملف. حاول مرة أخرى.';
 }

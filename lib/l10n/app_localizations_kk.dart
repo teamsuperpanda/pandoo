@@ -249,4 +249,8 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Файлды жазу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
 }

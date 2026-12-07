@@ -248,4 +248,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'File tidak dapat ditulis. Coba lagi.';
+
+  @override
+  String get csvShareFailedMessage => 'File tidak dapat dibagikan. Coba lagi.';
 }

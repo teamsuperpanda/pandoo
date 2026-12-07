@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Xuất CSV",
-    "csvFailedMessage": "Không thể ghi tệp. Thử lại."
+    "csvFailedMessage": "Không thể ghi tệp. Thử lại.",
+    "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại."
 }

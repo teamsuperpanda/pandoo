@@ -247,4 +247,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง';
+
+  @override
+  String get csvShareFailedMessage => 'ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง';
 }

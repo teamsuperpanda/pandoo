@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Vie CSV",
-    "csvFailedMessage": "Tiedostoa ei voitu kirjoittaa. Yritä uudelleen."
+    "csvFailedMessage": "Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.",
+    "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen."
 }

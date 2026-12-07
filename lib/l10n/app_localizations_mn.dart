@@ -248,4 +248,8 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Файлыг бичиж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
 }

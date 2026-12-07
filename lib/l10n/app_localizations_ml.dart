@@ -248,4 +248,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'ഫയൽ എഴുതാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get csvShareFailedMessage => 'ഫയൽ പങ്കിടാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
 }

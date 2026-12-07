@@ -248,4 +248,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Fail tidak dapat ditulis. Cuba lagi.';
+
+  @override
+  String get csvShareFailedMessage => 'Fail tidak dapat dikongsi. Cuba lagi.';
 }

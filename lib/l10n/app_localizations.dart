@@ -649,6 +649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file could not be written. Try again.'**
   String get csvFailedMessage;
+
+  /// No description provided for @csvShareFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be shared. Try again.'**
+  String get csvShareFailedMessage;
 }
 
 class _AppLocalizationsDelegate

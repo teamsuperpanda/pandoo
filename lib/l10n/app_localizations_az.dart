@@ -248,4 +248,8 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Fayl yazıla bilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.';
 }

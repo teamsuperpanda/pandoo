@@ -248,4 +248,8 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Neizdevās ierakstīt failu. Mēģiniet vēlreiz.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Neizdevās kopīgot failu. Mēģiniet vēlreiz.';
 }

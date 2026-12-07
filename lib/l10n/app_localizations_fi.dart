@@ -249,4 +249,8 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Tiedoston jakaminen ei onnistunut. Yritä uudelleen.';
 }

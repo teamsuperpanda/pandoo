@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "CSV dışa aktar",
-    "csvFailedMessage": "Dosya yazılamadı. Tekrar deneyin."
+    "csvFailedMessage": "Dosya yazılamadı. Tekrar deneyin.",
+    "csvShareFailedMessage": "Dosya paylaşılamadı. Tekrar deneyin."
 }

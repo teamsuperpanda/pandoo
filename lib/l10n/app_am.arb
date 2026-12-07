@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "CSV ላክ",
-    "csvFailedMessage": "ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።"
+    "csvFailedMessage": "ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
+    "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።"
 }

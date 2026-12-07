@@ -248,4 +248,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Hindi maisulat ang file. Subukan ulit.';
+
+  @override
+  String get csvShareFailedMessage => 'Hindi maibahagi ang file. Subukan ulit.';
 }

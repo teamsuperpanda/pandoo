@@ -249,4 +249,8 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Faili kirjutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faili jagamine ebaõnnestus. Proovi uuesti.';
 }

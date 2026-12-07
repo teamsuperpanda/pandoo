@@ -249,4 +249,8 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Soubor se nepodařilo zapsat. Zkuste to znovu.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Soubor se nepodařilo sdílet. Zkuste to znovu.';
 }

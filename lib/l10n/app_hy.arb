@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Արտահանել CSV",
-    "csvFailedMessage": "Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։"
+    "csvFailedMessage": "Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։",
+    "csvShareFailedMessage": "Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։"
 }

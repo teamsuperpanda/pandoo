@@ -249,4 +249,8 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Datoteke ni bilo mogoče zapisati. Poskusite znova.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Datoteke ni bilo mogoče deliti. Poskusite znova.';
 }

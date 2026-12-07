@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Exportovat CSV",
-    "csvFailedMessage": "Soubor se nepodařilo zapsat. Zkuste to znovu."
+    "csvFailedMessage": "Soubor se nepodařilo zapsat. Zkuste to znovu.",
+    "csvShareFailedMessage": "Soubor se nepodařilo sdílet. Zkuste to znovu."
 }

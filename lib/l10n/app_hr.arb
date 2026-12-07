@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Izvezi CSV",
-    "csvFailedMessage": "Datoteku nije moguće zapisati. Pokušajte ponovno."
+    "csvFailedMessage": "Datoteku nije moguće zapisati. Pokušajte ponovno.",
+    "csvShareFailedMessage": "Datoteku nije moguće podijeliti. Pokušajte ponovno."
 }

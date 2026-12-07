@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Eksporto CSV",
-    "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri."
+    "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri.",
+    "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri."
 }

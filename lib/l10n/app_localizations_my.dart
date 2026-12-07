@@ -248,4 +248,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'ဖိုင်ကို ရေးသား၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 }

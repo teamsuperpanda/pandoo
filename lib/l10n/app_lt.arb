@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Eksportuoti CSV",
-    "csvFailedMessage": "Nepavyko įrašyti failo. Bandykite dar kartą."
+    "csvFailedMessage": "Nepavyko įrašyti failo. Bandykite dar kartą.",
+    "csvShareFailedMessage": "Nepavyko bendrinti failo. Bandykite dar kartą."
 }

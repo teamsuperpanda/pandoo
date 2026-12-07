@@ -248,4 +248,8 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Datoteku nije moguće zapisati. Pokušajte ponovno.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Datoteku nije moguće podijeliti. Pokušajte ponovno.';
 }

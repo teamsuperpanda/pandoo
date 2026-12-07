@@ -25,20 +25,24 @@ String buildListCsv(ListModel list) {
     csvHeader,
     for (final item in list.items) [item.text, '${item.isCompleted}'],
   ];
-  return '${rows.map((row) => row.map(_field).join(',')).join('\r\n')}\r\n';
+  return '${rows.map((row) => row.map(_quoteField).join(',')).join('\r\n')}\r\n';
 }
 
-String _field(String value) {
+String _quoteField(String value) {
   if (!value.contains(RegExp('[",\r\n]'))) return value;
   return '"${value.replaceAll('"', '""')}"';
 }
 
 /// `pandoo-groceries-2026-12-06.csv`, from the list name and the export date.
-String csvFileName(String listName, DateTime date) {
+///
+/// Two names can slug alike ("Café" and "Caf"), so [sequence] adds `-2`, `-3`
+/// and so on rather than letting one export replace another.
+String csvFileName(String listName, DateTime date, {int? sequence}) {
   final local = date.toLocal();
   final month = local.month.toString().padLeft(2, '0');
   final day = local.day.toString().padLeft(2, '0');
-  return 'pandoo-${_slug(listName)}-${local.year}-$month-$day.csv';
+  final suffix = sequence == null || sequence <= 1 ? '' : '-$sequence';
+  return 'pandoo-${_slug(listName)}-${local.year}-$month-$day$suffix.csv';
 }
 
 String _slug(String name) {
@@ -60,9 +64,18 @@ Future<File> exportListCsv({
 }) async {
   final date = now ?? DateTime.now();
   final targetDirectory = directory ?? await getApplicationDocumentsDirectory();
-  final file = File('${targetDirectory.path}/${csvFileName(list.name, date)}');
+  final file = _unusedCsvFile(targetDirectory, list.name, date);
   await file.writeAsString('$csvBom${buildListCsv(list)}', flush: true);
   return file;
+}
+
+File _unusedCsvFile(Directory directory, String listName, DateTime date) {
+  for (var sequence = 1; ; sequence++) {
+    final candidate = File(
+      '${directory.path}/${csvFileName(listName, date, sequence: sequence)}',
+    );
+    if (!candidate.existsSync()) return candidate;
+  }
 }
 
 /// Hands [file] to the OS share sheet.

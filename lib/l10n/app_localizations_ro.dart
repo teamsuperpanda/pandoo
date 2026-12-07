@@ -249,4 +249,8 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Fișierul nu a putut fi scris. Încearcă din nou.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Fișierul nu a putut fi partajat. Încearcă din nou.';
 }

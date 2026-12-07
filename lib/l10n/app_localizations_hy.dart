@@ -248,4 +248,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։';
+
+  @override
+  String get csvShareFailedMessage => 'Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։';
 }

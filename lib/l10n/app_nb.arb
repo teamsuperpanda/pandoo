@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Eksporter CSV",
-    "csvFailedMessage": "Filen kunne ikke skrives. Prøv igjen."
+    "csvFailedMessage": "Filen kunne ikke skrives. Prøv igjen.",
+    "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igjen."
 }

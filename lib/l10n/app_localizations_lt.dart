@@ -248,4 +248,8 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'Nepavyko įrašyti failo. Bandykite dar kartą.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Nepavyko bendrinti failo. Bandykite dar kartą.';
 }

@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Voer CSV uit",
-    "csvFailedMessage": "Die lêer kon nie geskryf word nie. Probeer weer."
+    "csvFailedMessage": "Die lêer kon nie geskryf word nie. Probeer weer.",
+    "csvShareFailedMessage": "Die lêer kon nie gedeel word nie. Probeer weer."
 }

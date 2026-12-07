@@ -247,6 +247,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get csvFailedMessage => '无法写入文件。请重试。';
+
+  @override
+  String get csvShareFailedMessage => '无法分享文件。请重试。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -353,6 +356,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get csvFailedMessage => '无法写入文件。请重试。';
+
+  @override
+  String get csvShareFailedMessage => '无法分享文件。请重试。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -459,6 +465,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get csvFailedMessage => '無法寫入檔案。請再試一次。';
+
+  @override
+  String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -565,4 +574,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get csvFailedMessage => '無法寫入檔案。請再試一次。';
+
+  @override
+  String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
 }

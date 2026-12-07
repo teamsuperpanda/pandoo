@@ -248,4 +248,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'ફાઇલ લખી શકાઈ નહીં. ફરી પ્રયાસ કરો.';
+
+  @override
+  String get csvShareFailedMessage => 'ફાઇલ શેર કરી શકાઈ નહીં. ફરી પ્રયાસ કરો.';
 }

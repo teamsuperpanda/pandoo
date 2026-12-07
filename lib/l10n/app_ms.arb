@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "Eksport CSV",
-    "csvFailedMessage": "Fail tidak dapat ditulis. Cuba lagi."
+    "csvFailedMessage": "Fail tidak dapat ditulis. Cuba lagi.",
+    "csvShareFailedMessage": "Fail tidak dapat dikongsi. Cuba lagi."
 }

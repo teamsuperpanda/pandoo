@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "ייצוא CSV",
-    "csvFailedMessage": "לא ניתן היה לכתוב את הקובץ. נסה שוב."
+    "csvFailedMessage": "לא ניתן היה לכתוב את הקובץ. נסה שוב.",
+    "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב."
 }

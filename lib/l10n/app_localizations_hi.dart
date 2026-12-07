@@ -247,4 +247,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get csvFailedMessage => 'फ़ाइल लिखी नहीं जा सकी। फिर से प्रयास करें।';
+
+  @override
+  String get csvShareFailedMessage =>
+      'फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।';
 }

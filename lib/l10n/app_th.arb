@@ -50,5 +50,6 @@
         }
     },
     "exportCsv": "ส่งออก CSV",
-    "csvFailedMessage": "ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง"
+    "csvFailedMessage": "ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง",
+    "csvShareFailedMessage": "ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง"
 }

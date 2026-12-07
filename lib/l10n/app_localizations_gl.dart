@@ -249,4 +249,8 @@ class AppLocalizationsGl extends AppLocalizations {
   @override
   String get csvFailedMessage =>
       'Non se puido escribir o ficheiro. Téntao de novo.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Non se puido compartir o ficheiro. Téntao de novo.';
 }
