@@ -18,6 +18,7 @@ class ListCard extends StatelessWidget {
     required this.onRename,
     required this.index,
     required this.pinned,
+    this.completedCount = 0,
     this.onMoveUp,
     this.onMoveDown,
     super.key,
@@ -25,6 +26,7 @@ class ListCard extends StatelessWidget {
 
   final String title;
   final int itemCount;
+  final int completedCount;
   final VoidCallback onTap;
   final VoidCallback onDelete;
   final void Function(String) onRename;
@@ -153,7 +155,8 @@ class ListCard extends StatelessWidget {
         child: Semantics(
           container: true,
           header: true,
-          label: '$title. ${context.l10n.itemsCount(itemCount)}',
+          label:
+              '$title. ${context.l10n.listProgress(completedCount, itemCount)}',
           child: InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(16),
@@ -193,23 +196,40 @@ class ListCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         ExcludeSemantics(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primary,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              context.l10n.itemsCount(itemCount),
-                              style: TextStyle(
-                                color: theme.colorScheme.onPrimary,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.primary,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '$completedCount / $itemCount',
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
-                            ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: LinearProgressIndicator(
+                                  value: itemCount == 0
+                                      ? 0.0
+                                      : completedCount / itemCount,
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(3),
+                                  color: theme.colorScheme.primary,
+                                  backgroundColor:
+                                      theme.colorScheme.outlineVariant,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

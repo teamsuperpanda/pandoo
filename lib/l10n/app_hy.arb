@@ -87,5 +87,6 @@
     "archiveEmpty": "Արխիվացված տարրեր չկան",
     "restore": "Վերականգնել",
     "permanentDelete": "Ընդմիշտ ջնջել",
-    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։"
+    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",
+    "listProgress": "{completed}-ը {total}-ից ավարտված"
 }

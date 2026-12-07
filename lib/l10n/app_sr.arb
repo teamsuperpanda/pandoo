@@ -87,5 +87,6 @@
     "archiveEmpty": "Нема архивираних ставки",
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
-    "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати."
+    "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати.",
+    "listProgress": "Завршено {completed} од {total}"
 }

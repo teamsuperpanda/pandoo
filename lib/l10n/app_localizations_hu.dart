@@ -331,4 +331,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total kész';
+  }
 }

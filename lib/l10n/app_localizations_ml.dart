@@ -331,4 +331,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-ൽ $completed പൂർത്തിയായി';
+  }
 }

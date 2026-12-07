@@ -87,5 +87,6 @@
     "archiveEmpty": "Không có mục nào được lưu trữ",
     "restore": "Khôi phục",
     "permanentDelete": "Xóa vĩnh viễn",
-    "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này."
+    "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này.",
+    "listProgress": "Đã hoàn thành {completed}/{total}"
 }

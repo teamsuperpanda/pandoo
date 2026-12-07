@@ -331,4 +331,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke fortrydes.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed af $total fuldført';
+  }
 }

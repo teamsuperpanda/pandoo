@@ -87,5 +87,6 @@
     "archiveEmpty": "ምንም የተመዘገቡ ንጥሎች የሉም",
     "restore": "ወደነበረበት መልስ",
     "permanentDelete": "እስከመጨረሻ ሰርዝ",
-    "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።"
+    "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።",
+    "listProgress": "{completed} ከ{total} ተጠናቋል"
 }

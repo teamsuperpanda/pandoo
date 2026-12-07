@@ -87,5 +87,6 @@
     "archiveEmpty": "ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല",
     "restore": "പുനഃസ്ഥാപിക്കുക",
     "permanentDelete": "ശാശ്വതമായി ഇല്ലാതാക്കുക",
-    "permanentDeleteConfirmation": "\"{listTitle}\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല."
+    "permanentDeleteConfirmation": "\"{listTitle}\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
+    "listProgress": "{total}-ൽ {completed} പൂർത്തിയായി"
 }

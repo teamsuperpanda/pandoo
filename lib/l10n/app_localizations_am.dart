@@ -330,4 +330,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed ከ$total ተጠናቋል';
+  }
 }

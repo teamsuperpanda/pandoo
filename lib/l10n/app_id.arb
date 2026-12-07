@@ -87,5 +87,6 @@
     "archiveEmpty": "Tidak ada item yang diarsipkan",
     "restore": "Pulihkan",
     "permanentDelete": "Hapus permanen",
-    "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan."
+    "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
+    "listProgress": "{completed} dari {total} selesai"
 }

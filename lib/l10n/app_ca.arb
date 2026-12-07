@@ -87,5 +87,6 @@
     "archiveEmpty": "No hi ha elements arxivats",
     "restore": "Restaura",
     "permanentDelete": "Suprimeix permanentment",
-    "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer."
+    "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer.",
+    "listProgress": "{completed} de {total} completats"
 }

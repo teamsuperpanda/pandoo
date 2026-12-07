@@ -332,4 +332,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'წაიშალოს \"$listTitle\" სამუდამოდ? ამის გაუქმება შეუძლებელია.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-დან $completed დასრულებულია';
+  }
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ",
     "restore": "ಮರುಸ್ಥಾಪಿಸಿ",
     "permanentDelete": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
-    "permanentDeleteConfirmation": "\"{listTitle}\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    "permanentDeleteConfirmation": "\"{listTitle}\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "listProgress": "{total}ರಲ್ಲಿ {completed} ಪೂರ್ಣಗೊಂಡಿದೆ"
 }

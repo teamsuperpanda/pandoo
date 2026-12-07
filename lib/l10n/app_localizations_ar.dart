@@ -330,4 +330,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'هل تريد حذف \"$listTitle\" نهائيًا؟ لا يمكن التراجع عن ذلك.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'تم إكمال $completed من $total';
+  }
 }

@@ -333,4 +333,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Да се избрише \"$listTitle\" трајно? Ова не може да се поврати.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завршени $completed од $total';
+  }
 }

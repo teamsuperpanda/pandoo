@@ -329,4 +329,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '「$listTitle」を完全に削除しますか？この操作は元に戻せません。';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total件中$completed件完了';
+  }
 }

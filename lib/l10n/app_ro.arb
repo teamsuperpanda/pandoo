@@ -87,5 +87,6 @@
     "archiveEmpty": "Niciun element arhivat",
     "restore": "Restabilește",
     "permanentDelete": "Șterge definitiv",
-    "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată."
+    "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată.",
+    "listProgress": "{completed} din {total} finalizate"
 }

@@ -333,4 +333,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Trajno izbrisati \"$listTitle\"? Tega ni mogoče razveljaviti.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Opravljenih $completed od $total';
+  }
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "沒有已封存的項目",
     "restore": "還原",
     "permanentDelete": "永久刪除",
-    "permanentDeleteConfirmation": "永久刪除「{listTitle}」？此操作無法復原。"
+    "permanentDeleteConfirmation": "永久刪除「{listTitle}」？此操作無法復原。",
+    "listProgress": "已完成 {completed} / {total}"
 }

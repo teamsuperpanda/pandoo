@@ -788,6 +788,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permanently delete \"{listTitle}\"? This cannot be undone.'**
   String permanentDeleteConfirmation(Object listTitle);
+
+  /// No description provided for @listProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} completed'**
+  String listProgress(int completed, int total);
 }
 
 class _AppLocalizationsDelegate

@@ -87,5 +87,6 @@
     "archiveEmpty": "ఆర్కైవ్ చేసిన అంశాలు లేవు",
     "restore": "పునరుద్ధరించు",
     "permanentDelete": "శాశ్వతంగా తొలగించు",
-    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు."
+    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.",
+    "listProgress": "{total}లో {completed} పూర్తయింది"
 }

@@ -333,4 +333,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Να διαγραφεί οριστικά το \"$listTitle\"; Αυτό δεν μπορεί να αναιρεθεί.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed από $total ολοκληρωμένα';
+  }
 }

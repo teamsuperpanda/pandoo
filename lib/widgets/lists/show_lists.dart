@@ -61,6 +61,11 @@ class ShowListsState extends State<ShowLists> {
           },
           itemBuilder: (context, index) {
             final list = lists[index];
+            final visibleItems = list.items.where((item) => !item.isArchived);
+            final totalItems = visibleItems.length;
+            final completedItems = visibleItems
+                .where((item) => item.isCompleted)
+                .length;
             // Pinned lists are sorted first, so a non-pinned card can move up
             // only while the card above it is unpinned too.
             final canMoveUp = !list.pinned && index > pinnedCount;
@@ -68,7 +73,8 @@ class ShowListsState extends State<ShowLists> {
             return ListCard(
               key: ValueKey(list.name),
               title: list.name,
-              itemCount: list.items.where((item) => !item.isArchived).length,
+              itemCount: totalItems,
+              completedCount: completedItems,
               index: index,
               pinned: list.pinned,
               onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,

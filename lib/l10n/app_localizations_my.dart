@@ -331,4 +331,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total ခုအနက် $completed ခု ပြီးစီးပါပြီ';
+  }
 }

@@ -16,7 +16,7 @@ void main() {
       StorageService.setTestInstance(mockBox);
     });
 
-    testWidgets('renders list title and item count', (tester) async {
+    testWidgets('renders list title and progress', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
@@ -35,7 +35,41 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
-      expect(find.text('1 item'), findsOneWidget);
+      expect(find.text('0 / 1'), findsOneWidget);
+    });
+
+    testWidgets('shows completed / total and the progress fraction', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 7,
+              completedCount: 3,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('3 / 7'), findsOneWidget);
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, closeTo(3 / 7, 0.001));
+      expect(
+        find.bySemanticsLabel('Shopping. 3 of 7 completed'),
+        findsOneWidget,
+      );
+      handle.dispose();
     });
 
     testWidgets('shows pin icon when pinned', (tester) async {
@@ -197,7 +231,7 @@ void main() {
         tester.getSemantics(renameFinder).hasFlag(SemanticsFlag.isButton),
         isTrue,
       );
-      final openFinder = find.bySemanticsLabel('Shopping. 3 items');
+      final openFinder = find.bySemanticsLabel('Shopping. 0 of 3 completed');
       expect(openFinder, findsOneWidget);
       expect(
         tester
@@ -314,10 +348,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pinned'), findsOneWidget);
-      expect(find.text('1 item'), findsOneWidget);
+      expect(find.text('0 / 1'), findsOneWidget);
     });
 
-    testWidgets('renders a zero count without pluralising', (tester) async {
+    testWidgets('a zero-item list shows 0 / 0 with an empty bar', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           ListCard(
@@ -333,7 +369,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('No items'), findsOneWidget);
+      expect(find.text('0 / 0'), findsOneWidget);
+
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, 0);
     });
 
     testWidgets('swipe right pins the list', (tester) async {

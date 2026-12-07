@@ -87,5 +87,6 @@
     "archiveEmpty": "Ez dago elementu artxibaturik",
     "restore": "Berreskuratu",
     "permanentDelete": "Ezabatu betirako",
-    "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin."
+    "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin.",
+    "listProgress": "{completed}/{total} osatuta"
 }

@@ -333,4 +333,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Vols suprimir \"$listTitle\" permanentment? Això no es pot desfer.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completats';
+  }
 }

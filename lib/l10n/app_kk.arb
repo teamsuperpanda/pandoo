@@ -87,5 +87,6 @@
     "archiveEmpty": "Мұрағатталған элементтер жоқ",
     "restore": "Қалпына келтіру",
     "permanentDelete": "Біржола жою",
-    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес."
+    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес.",
+    "listProgress": "{total} ішінен {completed} орындалды"
 }

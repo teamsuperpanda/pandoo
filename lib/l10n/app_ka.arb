@@ -87,5 +87,6 @@
     "archiveEmpty": "არქივში ელემენტები არ არის",
     "restore": "აღდგენა",
     "permanentDelete": "სამუდამოდ წაშლა",
-    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია."
+    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",
+    "listProgress": "{total}-დან {completed} დასრულებულია"
 }

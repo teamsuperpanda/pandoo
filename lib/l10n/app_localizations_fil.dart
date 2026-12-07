@@ -331,4 +331,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanent na tanggalin ang \"$listTitle\"? Hindi na ito maibabalik.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sa $total ang natapos';
+  }
 }

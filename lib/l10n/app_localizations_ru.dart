@@ -333,4 +333,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Удалить \"$listTitle\" навсегда? Это нельзя отменить.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завершено $completed из $total';
+  }
 }

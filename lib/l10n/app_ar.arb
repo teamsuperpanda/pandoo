@@ -87,5 +87,6 @@
     "archiveEmpty": "لا توجد عناصر مؤرشفة",
     "restore": "استعادة",
     "permanentDelete": "حذف نهائي",
-    "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك."
+    "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",
+    "listProgress": "تم إكمال {completed} من {total}"
 }

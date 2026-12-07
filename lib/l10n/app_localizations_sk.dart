@@ -333,4 +333,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Odstrániť \"$listTitle\" natrvalo? Túto akciu nie je možné vrátiť.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Dokončených $completed z $total';
+  }
 }

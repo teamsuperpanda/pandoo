@@ -331,6 +331,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -510,6 +515,11 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 }
 
@@ -691,6 +701,11 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -870,6 +885,11 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 }
 
@@ -1051,6 +1071,11 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1231,6 +1256,11 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
+  }
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1410,5 +1440,10 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed of $total completed';
   }
 }

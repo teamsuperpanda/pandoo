@@ -87,5 +87,6 @@
     "archiveEmpty": "Nenhum item arquivado",
     "restore": "Restaurar",
     "permanentDelete": "Excluir permanentemente",
-    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito."
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito.",
+    "listProgress": "{completed} de {total} concluídos"
 }

@@ -332,4 +332,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalలో $completed పూర్తయింది';
+  }
 }

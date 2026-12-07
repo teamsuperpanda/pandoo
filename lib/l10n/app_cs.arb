@@ -87,5 +87,6 @@
     "archiveEmpty": "Žádné archivované položky",
     "restore": "Obnovit",
     "permanentDelete": "Trvale smazat",
-    "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět."
+    "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět.",
+    "listProgress": "Dokončeno {completed} z {total}"
 }

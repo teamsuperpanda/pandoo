@@ -333,4 +333,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" endgültig löschen? Das kann nicht rückgängig gemacht werden.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed von $total erledigt';
+  }
 }

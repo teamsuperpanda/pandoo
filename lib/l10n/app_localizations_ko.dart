@@ -328,4 +328,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total개 중 $completed개 완료';
+  }
 }

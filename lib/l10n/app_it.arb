@@ -87,5 +87,6 @@
     "archiveEmpty": "Nessun elemento archiviato",
     "restore": "Ripristina",
     "permanentDelete": "Elimina definitivamente",
-    "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata."
+    "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata.",
+    "listProgress": "{completed} di {total} completati"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "کوئی محفوظ شدہ آئٹم نہیں",
     "restore": "بحال کریں",
     "permanentDelete": "مستقل طور پر حذف کریں",
-    "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔"
+    "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",
+    "listProgress": "{total} میں سے {completed} مکمل"
 }

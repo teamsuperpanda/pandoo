@@ -331,4 +331,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ջնջե՞լ \"$listTitle\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed-ը $total-ից ավարտված';
+  }
 }

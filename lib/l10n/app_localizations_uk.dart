@@ -332,4 +332,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Видалити \"$listTitle\" назавжди? Це неможливо скасувати.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завершено $completed з $total';
+  }
 }

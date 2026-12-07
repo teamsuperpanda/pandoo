@@ -332,4 +332,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Dzēst \"$listTitle\" neatgriezeniski? To nevar atsaukt.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Pabeigti $completed no $total';
+  }
 }

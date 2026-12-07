@@ -87,5 +87,6 @@
     "archiveEmpty": "Žiadne archivované položky",
     "restore": "Obnoviť",
     "permanentDelete": "Trvalo odstrániť",
-    "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť."
+    "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť.",
+    "listProgress": "Dokončených {completed} z {total}"
 }

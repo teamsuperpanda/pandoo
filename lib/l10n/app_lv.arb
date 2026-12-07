@@ -87,5 +87,6 @@
     "archiveEmpty": "Nav arhivētu vienumu",
     "restore": "Atjaunot",
     "permanentDelete": "Dzēst neatgriezeniski",
-    "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt."
+    "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt.",
+    "listProgress": "Pabeigti {completed} no {total}"
 }

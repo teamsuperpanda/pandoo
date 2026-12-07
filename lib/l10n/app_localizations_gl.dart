@@ -333,4 +333,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Isto non se pode desfacer.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completados';
+  }
 }

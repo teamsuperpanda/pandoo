@@ -332,4 +332,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total இல் $completed முடிந்தது';
+  }
 }

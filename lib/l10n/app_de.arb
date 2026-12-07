@@ -87,5 +87,6 @@
     "archiveEmpty": "Keine archivierten Einträge",
     "restore": "Wiederherstellen",
     "permanentDelete": "Endgültig löschen",
-    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden."
+    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+    "listProgress": "{completed} von {total} erledigt"
 }

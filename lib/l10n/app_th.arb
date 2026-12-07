@@ -87,5 +87,6 @@
     "archiveEmpty": "ไม่มีรายการที่เก็บถาวร",
     "restore": "กู้คืน",
     "permanentDelete": "ลบถาวร",
-    "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้"
+    "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",
+    "listProgress": "เสร็จสิ้น {completed} จาก {total}"
 }

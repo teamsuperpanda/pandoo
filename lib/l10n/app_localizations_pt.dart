@@ -333,6 +333,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Excluir \"$listTitle\" permanentemente? Isso não pode ser desfeito.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -525,6 +530,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Excluir \"$listTitle\" permanentemente? Isso não pode ser desfeito.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -716,5 +726,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Excluir \"$listTitle\" permanentemente? Isto não pode ser desfeito.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total concluídos';
   }
 }

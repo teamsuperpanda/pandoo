@@ -333,4 +333,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ștergi definitiv \"$listTitle\"? Această acțiune nu poate fi anulată.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed din $total finalizate';
+  }
 }

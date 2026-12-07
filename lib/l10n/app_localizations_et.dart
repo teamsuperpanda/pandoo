@@ -333,4 +333,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Kas kustutada \"$listTitle\" jäädavalt? Seda ei saa tagasi võtta.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total tehtud';
+  }
 }

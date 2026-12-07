@@ -87,5 +87,6 @@
     "archiveEmpty": "Δεν υπάρχουν αρχειοθετημένα στοιχεία",
     "restore": "Επαναφορά",
     "permanentDelete": "Οριστική διαγραφή",
-    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί."
+    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
+    "listProgress": "{completed} από {total} ολοκληρωμένα"
 }

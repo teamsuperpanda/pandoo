@@ -87,5 +87,6 @@
     "archiveEmpty": "કોઈ આર્કાઇવ કરેલ આઇટમ નથી",
     "restore": "પુનઃસ્થાપિત કરો",
     "permanentDelete": "કાયમી રીતે કાઢી નાખો",
-    "permanentDeleteConfirmation": "\"{listTitle}\" કાયમી રીતે કાઢી નાખવું છે? આ પૂર્વવત્ કરી શકાતું નથી."
+    "permanentDeleteConfirmation": "\"{listTitle}\" કાયમી રીતે કાઢી નાખવું છે? આ પૂર્વવત્ કરી શકાતું નથી.",
+    "listProgress": "{total}માંથી {completed} પૂર્ણ"
 }

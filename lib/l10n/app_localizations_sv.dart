@@ -331,4 +331,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ta bort \"$listTitle\" permanent? Detta kan inte ångras.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed av $total slutförda';
+  }
 }

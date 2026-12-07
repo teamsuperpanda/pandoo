@@ -87,5 +87,6 @@
     "archiveEmpty": "संग्रहित आयटम नाहीत",
     "restore": "पुनर्संचयित करा",
     "permanentDelete": "कायमचे हटवा",
-    "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही."
+    "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.",
+    "listProgress": "{total} पैकी {completed} पूर्ण"
 }

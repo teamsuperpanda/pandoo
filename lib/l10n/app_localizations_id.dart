@@ -331,4 +331,9 @@ class AppLocalizationsId extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Hapus \"$listTitle\" secara permanen? Tindakan ini tidak dapat dibatalkan.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed dari $total selesai';
+  }
 }

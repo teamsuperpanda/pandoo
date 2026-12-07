@@ -333,4 +333,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" betirako ezabatu? Hau ezin da desegin.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total osatuta';
+  }
 }

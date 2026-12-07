@@ -87,5 +87,6 @@
     "archiveEmpty": "Aucun élément archivé",
     "restore": "Restaurer",
     "permanentDelete": "Supprimer définitivement",
-    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible."
+    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible.",
+    "listProgress": "{completed} sur {total} terminés"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "Nincsenek archivált elemek",
     "restore": "Visszaállítás",
     "permanentDelete": "Végleges törlés",
-    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza."
+    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza.",
+    "listProgress": "{completed}/{total} kész"
 }

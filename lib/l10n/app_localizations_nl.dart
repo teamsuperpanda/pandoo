@@ -333,4 +333,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed van $total voltooid';
+  }
 }
