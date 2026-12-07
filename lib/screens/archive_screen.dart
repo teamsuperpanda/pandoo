@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -56,7 +57,9 @@ class ArchiveScreen extends StatelessWidget {
       await _storage.deleteItemFromList(listTitle, item.id);
     } on Object {
       if (context.mounted) _showStorageError(context);
+      return;
     }
+    unawaited(HapticFeedback.mediumImpact());
   }
 
   void _showStorageError(BuildContext context) {

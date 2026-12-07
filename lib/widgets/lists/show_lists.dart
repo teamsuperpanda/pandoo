@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -92,6 +95,7 @@ class ShowListsState extends State<ShowLists> {
                   );
                   return;
                 }
+                unawaited(HapticFeedback.mediumImpact());
                 if (!mounted || removed == null) return;
                 setState(() {});
                 final l10n = this.context.l10n;

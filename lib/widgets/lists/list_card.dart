@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/delete_list_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -119,7 +120,9 @@ class ListCard extends StatelessWidget {
               message: context.l10n.storageErrorMessage,
             );
           }
+          return false;
         }
+        unawaited(HapticFeedback.lightImpact());
         return false;
       },
       onDismissed: (_) => onDelete(),
@@ -243,6 +246,7 @@ class ListCard extends StatelessWidget {
                         }
                       } else if (value == 'pin') {
                         await StorageService().togglePin(title);
+                        unawaited(HapticFeedback.lightImpact());
                       }
                     },
                   ),
