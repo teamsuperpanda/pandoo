@@ -302,6 +302,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Datei konnte nicht geteilt werden. Versuche es erneut.';
 
   @override
+  String get encryptExport => 'Backup verschlüsseln';
+
+  @override
+  String get encryptExportWarning =>
+      'Eine verlorene Passphrase kann nicht wiederhergestellt werden. Wenn Sie sie vergessen, lässt sich das Backup nicht öffnen.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Passphrase bestätigen';
+
+  @override
+  String get passphraseMismatch => 'Die Passphrasen stimmen nicht überein.';
+
+  @override
   String get archive => 'Archiv';
 
   @override

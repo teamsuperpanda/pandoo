@@ -729,6 +729,36 @@ abstract class AppLocalizations {
   /// **'The file could not be shared. Try again.'**
   String get csvShareFailedMessage;
 
+  /// No description provided for @encryptExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt export'**
+  String get encryptExport;
+
+  /// No description provided for @encryptExportWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.'**
+  String get encryptExportWarning;
+
+  /// No description provided for @passphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase'**
+  String get passphrase;
+
+  /// No description provided for @confirmPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm passphrase'**
+  String get confirmPassphrase;
+
+  /// No description provided for @passphraseMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrases do not match.'**
+  String get passphraseMismatch;
+
   /// No description provided for @archive.
   ///
   /// In en, this message translates to:

@@ -302,6 +302,22 @@ class AppLocalizationsEu extends AppLocalizations {
       'Ezin izan da fitxategia partekatu. Saiatu berriro.';
 
   @override
+  String get encryptExport => 'Egin babeskopia zifratu';
+
+  @override
+  String get encryptExportWarning =>
+      'Ez dago galdutako pasahitza berreskuratzeko modurik. Ahazten baduzu, babeskopia ezingo da ireki.';
+
+  @override
+  String get passphrase => 'Pasahitza';
+
+  @override
+  String get confirmPassphrase => 'Berretsi pasahitza';
+
+  @override
+  String get passphraseMismatch => 'Pasahitzak ez datoz bat.';
+
+  @override
   String get archive => 'Artxiboa';
 
   @override

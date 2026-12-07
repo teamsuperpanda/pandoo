@@ -300,6 +300,22 @@ class AppLocalizationsBn extends AppLocalizations {
       'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
+  String get encryptExport => 'ব্যাকআপ এনক্রিপ্ট করুন';
+
+  @override
+  String get encryptExportWarning =>
+      'হারানো পাসফ্রেজ পুনরুদ্ধারের কোনো উপায় নেই। এটি ভুলে গেলে ব্যাকআপ খোলা যাবে না।';
+
+  @override
+  String get passphrase => 'পাসফ্রেজ';
+
+  @override
+  String get confirmPassphrase => 'পাসফ্রেজ নিশ্চিত করুন';
+
+  @override
+  String get passphraseMismatch => 'পাসফ্রেজ দুটি মিলছে না।';
+
+  @override
   String get archive => 'আর্কাইভ';
 
   @override

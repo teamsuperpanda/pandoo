@@ -302,6 +302,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo compartir el archivo. Inténtalo de nuevo.';
 
   @override
+  String get encryptExport => 'Cifrar copia de seguridad';
+
+  @override
+  String get encryptExportWarning =>
+      'No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir la copia de seguridad.';
+
+  @override
+  String get passphrase => 'Contraseña';
+
+  @override
+  String get confirmPassphrase => 'Confirmar contraseña';
+
+  @override
+  String get passphraseMismatch => 'Las contraseñas no coinciden.';
+
+  @override
   String get archive => 'Archivo';
 
   @override
@@ -476,6 +492,22 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get csvShareFailedMessage =>
       'No se pudo compartir el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get encryptExport => 'Cifrar respaldo';
+
+  @override
+  String get encryptExportWarning =>
+      'No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir el respaldo.';
+
+  @override
+  String get passphrase => 'Contraseña';
+
+  @override
+  String get confirmPassphrase => 'Confirmar contraseña';
+
+  @override
+  String get passphraseMismatch => 'Las contraseñas no coinciden.';
 
   @override
   String get archive => 'Archivo';

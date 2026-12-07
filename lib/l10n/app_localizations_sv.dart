@@ -300,6 +300,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get csvShareFailedMessage => 'Filen kunde inte delas. Försök igen.';
 
   @override
+  String get encryptExport => 'Kryptera säkerhetskopia';
+
+  @override
+  String get encryptExportWarning =>
+      'Det går inte att återställa en förlorad lösenordsfras. Om du glömmer den kan säkerhetskopian inte öppnas.';
+
+  @override
+  String get passphrase => 'Lösenordsfras';
+
+  @override
+  String get confirmPassphrase => 'Bekräfta lösenordsfras';
+
+  @override
+  String get passphraseMismatch => 'Lösenordsfraserna stämmer inte överens.';
+
+  @override
   String get archive => 'Arkiv';
 
   @override

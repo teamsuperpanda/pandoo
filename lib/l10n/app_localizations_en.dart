@@ -300,6 +300,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file could not be shared. Try again.';
 
   @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
+
+  @override
   String get archive => 'Archive';
 
   @override
@@ -462,6 +478,22 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
 
   @override
   String get archive => 'Archive';
@@ -628,6 +660,22 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
+
+  @override
   String get archive => 'Archive';
 
   @override
@@ -790,6 +838,22 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
 
   @override
   String get archive => 'Archive';
@@ -956,6 +1020,22 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
+
+  @override
   String get archive => 'Archive';
 
   @override
@@ -1120,6 +1200,22 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
+
+  @override
   String get archive => 'Archive';
 
   @override
@@ -1282,6 +1378,22 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get encryptExport => 'Encrypt export';
+
+  @override
+  String get encryptExportWarning =>
+      'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.';
+
+  @override
+  String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Confirm passphrase';
+
+  @override
+  String get passphraseMismatch => 'Passphrases do not match.';
 
   @override
   String get archive => 'Archive';

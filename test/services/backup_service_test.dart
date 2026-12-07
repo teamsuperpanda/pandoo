@@ -212,6 +212,87 @@ void main() {
       timeout: const Timeout(Duration(seconds: 30)),
     );
 
+    test('encrypted export reopens only with the right passphrase', () async {
+      final plain = await exportFromAppState();
+      final plainText = await plain.readAsString();
+      expect(isEncryptedBackup(plainText), isFalse);
+
+      final encrypted = await exportBackup(
+        lists: StorageService().getAllLists(),
+        settings: Settings(),
+        directory: backupDir,
+        now: DateTime(2026, 12, 7, 9, 30),
+        passphrase: 'correct horse battery staple',
+      );
+      final source = await encrypted.readAsString();
+
+      expect(isEncryptedBackup(source), isTrue);
+      // The plaintext must not survive inside the archive.
+      expect(source, isNot(contains('Groceries')));
+      expect(source, isNot(contains('item-milk')));
+      expect(source, isNot(contains('"lists"')));
+
+      final sourceLists = StorageService()
+          .getAllLists()
+          .map((list) => list.name)
+          .toList();
+      final snapshot = parseBackup(
+        await decryptBackup(
+          encrypted.uri.pathSegments.last,
+          source,
+          'correct horse battery staple',
+        ),
+      );
+      expect(snapshot.lists.map((list) => list.name), sourceLists);
+      expect(snapshot.lists, hasLength(3));
+
+      final before = backupDir.listSync().length;
+      await expectLater(
+        decryptBackup(encrypted.uri.pathSegments.last, source, 'wrong'),
+        throwsA(
+          isA<BackupImportException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('pandoo-backup'), contains('passphrase is wrong')),
+          ),
+        ),
+      );
+      expect(backupDir.listSync(), hasLength(before));
+    }, timeout: const Timeout(Duration(seconds: 30)));
+
+    test(
+      'a blank passphrase is rejected instead of writing a plain archive',
+      () async {
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', ''),
+          throwsArgumentError,
+        );
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', '   '),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '',
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '   ',
+          ),
+          throwsArgumentError,
+        );
+        expect(backupDir.listSync(), isEmpty);
+      },
+    );
+
     test('parseBackup rejects malformed, older and newer documents', () {
       expect(
         () => parseBackup('{"lists": []}'),

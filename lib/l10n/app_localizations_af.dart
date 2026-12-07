@@ -302,6 +302,22 @@ class AppLocalizationsAf extends AppLocalizations {
       'Die lêer kon nie gedeel word nie. Probeer weer.';
 
   @override
+  String get encryptExport => 'Versleutel rugsteun';
+
+  @override
+  String get encryptExportWarning =>
+      'Daar is geen manier om \'n verlore wagfrase te herstel nie. As jy dit vergeet, kan die rugsteun nie oopgemaak word nie.';
+
+  @override
+  String get passphrase => 'Wagfrase';
+
+  @override
+  String get confirmPassphrase => 'Bevestig wagfrase';
+
+  @override
+  String get passphraseMismatch => 'Wagfrases stem nie ooreen nie.';
+
+  @override
   String get archive => 'Argief';
 
   @override

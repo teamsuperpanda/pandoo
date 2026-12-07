@@ -301,6 +301,22 @@ class AppLocalizationsSq extends AppLocalizations {
       'Skedari nuk mund të ndahej. Provo përsëri.';
 
   @override
+  String get encryptExport => 'Enkripto kopjen rezervë';
+
+  @override
+  String get encryptExportWarning =>
+      'Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.';
+
+  @override
+  String get passphrase => 'Frazë';
+
+  @override
+  String get confirmPassphrase => 'Konfirmo frazën';
+
+  @override
+  String get passphraseMismatch => 'Frazat nuk përputhen.';
+
+  @override
   String get archive => 'Arkivi';
 
   @override

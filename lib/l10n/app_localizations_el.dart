@@ -302,6 +302,22 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.';
 
   @override
+  String get encryptExport => 'Κρυπτογράφηση αντιγράφου';
+
+  @override
+  String get encryptExportWarning =>
+      'Δεν υπάρχει τρόπος ανάκτησης χαμένης φράσης πρόσβασης. Αν την ξεχάσετε, το αντίγραφο δεν θα ανοίγει.';
+
+  @override
+  String get passphrase => 'Φράση πρόσβασης';
+
+  @override
+  String get confirmPassphrase => 'Επιβεβαίωση φράσης πρόσβασης';
+
+  @override
+  String get passphraseMismatch => 'Οι φράσεις πρόσβασης δεν ταιριάζουν.';
+
+  @override
   String get archive => 'Αρχείο';
 
   @override

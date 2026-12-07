@@ -302,6 +302,22 @@ class AppLocalizationsCs extends AppLocalizations {
       'Soubor se nepodařilo sdílet. Zkuste to znovu.';
 
   @override
+  String get encryptExport => 'Šifrovat zálohu';
+
+  @override
+  String get encryptExportWarning =>
+      'Ztracenou přístupovou frázi nelze nijak obnovit. Pokud ji zapomenete, zálohu nebude možné otevřít.';
+
+  @override
+  String get passphrase => 'Přístupová fráze';
+
+  @override
+  String get confirmPassphrase => 'Potvrdit přístupovou frázi';
+
+  @override
+  String get passphraseMismatch => 'Přístupové fráze se neshodují.';
+
+  @override
   String get archive => 'Archiv';
 
   @override

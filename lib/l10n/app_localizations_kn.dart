@@ -301,6 +301,22 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
+  String get encryptExport => 'ಬ್ಯಾಕಪ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಿ';
+
+  @override
+  String get encryptExportWarning =>
+      'ಕಳೆದುಹೋದ ಪಾಸ್‌ಫ್ರೇಸ್ ಮರುಪಡೆಯಲು ಯಾವುದೇ ದಾರಿಯಿಲ್ಲ. ಅದನ್ನು ಮರೆತರೆ, ಬ್ಯಾಕಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get passphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್';
+
+  @override
+  String get confirmPassphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್ ದೃಢೀಕರಿಸಿ';
+
+  @override
+  String get passphraseMismatch => 'ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.';
+
+  @override
   String get archive => 'ಆರ್ಕೈವ್';
 
   @override

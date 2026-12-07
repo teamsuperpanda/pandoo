@@ -299,6 +299,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csvShareFailedMessage => 'تعذّرت مشاركة الملف. حاول مرة أخرى.';
 
   @override
+  String get encryptExport => 'تشفير النسخة الاحتياطية';
+
+  @override
+  String get encryptExportWarning =>
+      'لا توجد طريقة لاستعادة عبارة المرور المفقودة. إذا نسيتها، فلن يمكن فتح النسخة الاحتياطية.';
+
+  @override
+  String get passphrase => 'عبارة المرور';
+
+  @override
+  String get confirmPassphrase => 'تأكيد عبارة المرور';
+
+  @override
+  String get passphraseMismatch => 'عبارتا المرور غير متطابقتين.';
+
+  @override
   String get archive => 'أرشيف';
 
   @override

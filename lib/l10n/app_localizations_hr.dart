@@ -301,6 +301,22 @@ class AppLocalizationsHr extends AppLocalizations {
       'Datoteku nije moguće podijeliti. Pokušajte ponovno.';
 
   @override
+  String get encryptExport => 'Šifriraj sigurnosnu kopiju';
+
+  @override
+  String get encryptExportWarning =>
+      'Izgubljenu pristupnu frazu nije moguće obnoviti. Ako je zaboravite, kopiju neće biti moguće otvoriti.';
+
+  @override
+  String get passphrase => 'Pristupna fraza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdi pristupnu frazu';
+
+  @override
+  String get passphraseMismatch => 'Pristupne fraze se ne podudaraju.';
+
+  @override
   String get archive => 'Arhiva';
 
   @override

@@ -300,6 +300,22 @@ class AppLocalizationsFa extends AppLocalizations {
       'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
 
   @override
+  String get encryptExport => 'رمزگذاری نسخه پشتیبان';
+
+  @override
+  String get encryptExportWarning =>
+      'راهی برای بازیابی عبارت عبور ازدست‌رفته وجود ندارد. اگر آن را فراموش کنید، نسخه پشتیبان باز نمی‌شود.';
+
+  @override
+  String get passphrase => 'عبارت عبور';
+
+  @override
+  String get confirmPassphrase => 'تأیید عبارت عبور';
+
+  @override
+  String get passphraseMismatch => 'عبارت‌های عبور یکسان نیستند.';
+
+  @override
   String get archive => 'بایگانی';
 
   @override

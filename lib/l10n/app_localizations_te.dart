@@ -301,6 +301,22 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
 
   @override
+  String get encryptExport => 'బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయండి';
+
+  @override
+  String get encryptExportWarning =>
+      'పోయిన పాస్‌ఫ్రేజ్‌ను పునరుద్ధరించడానికి మార్గం లేదు. దాన్ని మరచిపోతే, బ్యాకప్ తెరవలేరు.';
+
+  @override
+  String get passphrase => 'పాస్‌ఫ్రేజ్';
+
+  @override
+  String get confirmPassphrase => 'పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి';
+
+  @override
+  String get passphraseMismatch => 'పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.';
+
+  @override
   String get archive => 'ఆర్కైవ్';
 
   @override

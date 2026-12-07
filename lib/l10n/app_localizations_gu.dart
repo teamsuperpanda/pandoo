@@ -300,6 +300,22 @@ class AppLocalizationsGu extends AppLocalizations {
   String get csvShareFailedMessage => 'ફાઇલ શેર કરી શકાઈ નહીં. ફરી પ્રયાસ કરો.';
 
   @override
+  String get encryptExport => 'બેકઅપ એન્ક્રિપ્ટ કરો';
+
+  @override
+  String get encryptExportWarning =>
+      'ખોવાયેલ પાસફ્રેઝ પુનઃપ્રાપ્ત કરવાનો કોઈ રસ્તો નથી. જો તમે તે ભૂલી જાઓ, તો બેકઅપ ખૂલી શકશે નહીં.';
+
+  @override
+  String get passphrase => 'પાસફ્રેઝ';
+
+  @override
+  String get confirmPassphrase => 'પાસફ્રેઝની પુષ્ટિ કરો';
+
+  @override
+  String get passphraseMismatch => 'પાસફ્રેઝ મેળ ખાતા નથી.';
+
+  @override
   String get archive => 'આર્કાઇવ';
 
   @override

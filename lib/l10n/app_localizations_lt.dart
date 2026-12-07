@@ -301,6 +301,22 @@ class AppLocalizationsLt extends AppLocalizations {
       'Nepavyko bendrinti failo. Bandykite dar kartą.';
 
   @override
+  String get encryptExport => 'Šifruoti atsarginę kopiją';
+
+  @override
+  String get encryptExportWarning =>
+      'Pamirštos slaptafrazės atkurti neįmanoma. Jei ją pamiršite, atsarginės kopijos atidaryti nepavyks.';
+
+  @override
+  String get passphrase => 'Slaptafrazė';
+
+  @override
+  String get confirmPassphrase => 'Patvirtinkite slaptafrazę';
+
+  @override
+  String get passphraseMismatch => 'Slaptafrazės nesutampa.';
+
+  @override
   String get archive => 'Archyvas';
 
   @override

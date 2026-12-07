@@ -301,6 +301,22 @@ class AppLocalizationsTa extends AppLocalizations {
       'கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.';
 
   @override
+  String get encryptExport => 'காப்புப்பிரதியை மறையாக்கு';
+
+  @override
+  String get encryptExportWarning =>
+      'இழந்த கடவுச்சொற்றொடரை மீட்டெடுக்க வழியில்லை. அதை மறந்துவிட்டால், காப்புப்பிரதியைத் திறக்க முடியாது.';
+
+  @override
+  String get passphrase => 'கடவுச்சொற்றொடர்';
+
+  @override
+  String get confirmPassphrase => 'கடவுச்சொற்றொடரை உறுதிப்படுத்து';
+
+  @override
+  String get passphraseMismatch => 'கடவுச்சொற்றொடர்கள் பொருந்தவில்லை.';
+
+  @override
   String get archive => 'காப்பகம்';
 
   @override

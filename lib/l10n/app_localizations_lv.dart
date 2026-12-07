@@ -301,6 +301,22 @@ class AppLocalizationsLv extends AppLocalizations {
       'Neizdevās kopīgot failu. Mēģiniet vēlreiz.';
 
   @override
+  String get encryptExport => 'Šifrēt dublējumu';
+
+  @override
+  String get encryptExportWarning =>
+      'Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.';
+
+  @override
+  String get passphrase => 'Paroles frāze';
+
+  @override
+  String get confirmPassphrase => 'Apstipriniet paroles frāzi';
+
+  @override
+  String get passphraseMismatch => 'Paroles frāzes nesakrīt.';
+
+  @override
   String get archive => 'Arhīvs';
 
   @override

@@ -300,6 +300,22 @@ class AppLocalizationsNb extends AppLocalizations {
   String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igjen.';
 
   @override
+  String get encryptExport => 'Krypter sikkerhetskopi';
+
+  @override
+  String get encryptExportWarning =>
+      'Det er ingen måte å gjenopprette en tapt passfrase. Hvis du glemmer den, kan ikke sikkerhetskopien åpnes.';
+
+  @override
+  String get passphrase => 'Passfrase';
+
+  @override
+  String get confirmPassphrase => 'Bekreft passfrase';
+
+  @override
+  String get passphraseMismatch => 'Passfrasene er ikke like.';
+
+  @override
   String get archive => 'Arkiv';
 
   @override

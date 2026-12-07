@@ -299,6 +299,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get csvShareFailedMessage => 'ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
+  String get encryptExport => 'ምትኬን ማመስጠር';
+
+  @override
+  String get encryptExportWarning =>
+      'የጠፋ የይለፍ ሐረግ መመለስ የማይቻልበት መንገድ የለም። ከረሱት ምትኬው ሊከፈት አይችልም።';
+
+  @override
+  String get passphrase => 'የይለፍ ሐረግ';
+
+  @override
+  String get confirmPassphrase => 'የይለፍ ሐረግ አረጋግጥ';
+
+  @override
+  String get passphraseMismatch => 'የይለፍ ሐረጎቹ አይመሳሰሉም።';
+
+  @override
   String get archive => 'መዝገብ';
 
   @override

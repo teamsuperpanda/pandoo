@@ -302,6 +302,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le fichier n\'a pas pu être partagé. Réessayez.';
 
   @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
   String get archive => 'Archives';
 
   @override
@@ -478,6 +494,22 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
       'Le fichier n\'a pas pu être partagé. Réessayez.';
 
   @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
   String get archive => 'Archives';
 
   @override
@@ -652,6 +684,22 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get csvShareFailedMessage =>
       'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
 
   @override
   String get archive => 'Archives';

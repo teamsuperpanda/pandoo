@@ -301,6 +301,22 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося поділитися файлом. Спробуйте ще раз.';
 
   @override
+  String get encryptExport => 'Зашифрувати резервну копію';
+
+  @override
+  String get encryptExportWarning =>
+      'Відновити втрачену парольну фразу неможливо. Якщо ви її забудете, резервну копію не можна буде відкрити.';
+
+  @override
+  String get passphrase => 'Парольна фраза';
+
+  @override
+  String get confirmPassphrase => 'Підтвердьте парольну фразу';
+
+  @override
+  String get passphraseMismatch => 'Парольні фрази не збігаються.';
+
+  @override
   String get archive => 'Архів';
 
   @override

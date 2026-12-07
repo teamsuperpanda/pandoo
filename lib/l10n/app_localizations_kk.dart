@@ -302,6 +302,22 @@ class AppLocalizationsKk extends AppLocalizations {
       'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
 
   @override
+  String get encryptExport => 'Сақтық көшірмені шифрлау';
+
+  @override
+  String get encryptExportWarning =>
+      'Жоғалған құпия сөз тіркесін қалпына келтіру мүмкін емес. Оны ұмытып қалсаңыз, сақтық көшірме ашылмайды.';
+
+  @override
+  String get passphrase => 'Құпия сөз тіркесі';
+
+  @override
+  String get confirmPassphrase => 'Құпия сөз тіркесін растаңыз';
+
+  @override
+  String get passphraseMismatch => 'Құпия сөз тіркестері сәйкес келмейді.';
+
+  @override
   String get archive => 'Мұрағат';
 
   @override

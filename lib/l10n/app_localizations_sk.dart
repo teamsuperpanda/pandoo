@@ -302,6 +302,22 @@ class AppLocalizationsSk extends AppLocalizations {
       'Súbor sa nepodarilo zdieľať. Skúste to znova.';
 
   @override
+  String get encryptExport => 'Šifrovať zálohu';
+
+  @override
+  String get encryptExportWarning =>
+      'Stratenú prístupovú frázu nie je možné obnoviť. Ak ju zabudnete, zálohu nebude možné otvoriť.';
+
+  @override
+  String get passphrase => 'Prístupová fráza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdiť prístupovú frázu';
+
+  @override
+  String get passphraseMismatch => 'Prístupové frázy sa nezhodujú.';
+
+  @override
   String get archive => 'Archív';
 
   @override

@@ -302,6 +302,22 @@ class AppLocalizationsSl extends AppLocalizations {
       'Datoteke ni bilo mogoče deliti. Poskusite znova.';
 
   @override
+  String get encryptExport => 'Šifriraj varnostno kopijo';
+
+  @override
+  String get encryptExportWarning =>
+      'Izgubljenega gesla ni mogoče obnoviti. Če ga pozabite, varnostne kopije ne bo mogoče odpreti.';
+
+  @override
+  String get passphrase => 'Geslo';
+
+  @override
+  String get confirmPassphrase => 'Potrdi geslo';
+
+  @override
+  String get passphraseMismatch => 'Gesli se ne ujemata.';
+
+  @override
   String get archive => 'Arhiv';
 
   @override

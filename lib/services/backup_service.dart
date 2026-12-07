@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +18,17 @@ import 'package:share_plus/share_plus.dart';
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
 const int backupSchemaVersion = 2;
+
+/// Marks the JSON wrapper of a password-protected backup.
+const String encryptedBackupFormat = 'pandoo-encrypted-backup';
+
+/// Version of the encrypted wrapper format.
+const int encryptedBackupVersion = 1;
+
+/// PBKDF2-HMAC-SHA256 work factor used for the export passphrase.
+///
+/// Written into every encrypted file, so raising it never breaks old backups.
+const int backupKdfIterations = 600000;
 
 /// File name for a backup taken on [date], for example
 /// `pandoo-backup-2026-12-06.json`.
@@ -100,26 +113,159 @@ String _buildAndEncode(Map<String, Object?> input) {
   return const JsonEncoder.withIndent('  ').convert(document);
 }
 
+/// Encrypts a plain backup [json] with [passphrase] and returns the wrapper.
+///
+/// The wrapper is JSON so an import can recognise it before asking for the
+/// passphrase. AES-256-GCM authenticates the content, so a wrong passphrase
+/// fails instead of yielding garbage.
+Future<String> encryptBackup(String json, String passphrase) async {
+  if (passphrase.trim().isEmpty) {
+    throw ArgumentError.value(
+      passphrase,
+      'passphrase',
+      'An encrypted backup needs a non-blank passphrase',
+    );
+  }
+  final random = Random.secure();
+  final salt = List<int>.generate(16, (_) => random.nextInt(256));
+  final key = await Pbkdf2.hmacSha256(
+    iterations: backupKdfIterations,
+    bits: 256,
+  ).deriveKeyFromPassword(password: passphrase, nonce: salt);
+  final cipher = AesGcm.with256bits();
+  final secretBox = await cipher.encrypt(
+    utf8.encode(json),
+    secretKey: key,
+    nonce: cipher.newNonce(),
+  );
+  return const JsonEncoder.withIndent('  ').convert(<String, Object?>{
+    'format': encryptedBackupFormat,
+    'version': encryptedBackupVersion,
+    'kdf': 'PBKDF2-HMAC-SHA256',
+    'iterations': backupKdfIterations,
+    'cipher': 'AES-256-GCM',
+    'salt': base64Encode(salt),
+    'nonce': base64Encode(secretBox.nonce),
+    'mac': base64Encode(secretBox.mac.bytes),
+    'cipherText': base64Encode(secretBox.cipherText),
+  });
+}
+
+/// True when [source] is an encrypted backup wrapper.
+bool isEncryptedBackup(String source) {
+  try {
+    final decoded = jsonDecode(source);
+    return decoded is Map<String, Object?> &&
+        decoded['format'] == encryptedBackupFormat;
+  } on FormatException {
+    return false;
+  }
+}
+
+/// Decrypts [source] with [passphrase], returning the plain backup JSON.
+///
+/// Throws [BackupImportException] naming [fileName] when the passphrase is
+/// wrong or the file is damaged. Nothing is written, so a wrong passphrase
+/// cannot leave a partial backup behind.
+Future<String> decryptBackup(
+  String fileName,
+  String source,
+  String passphrase,
+) async {
+  try {
+    return await _decryptBackup(source, passphrase);
+  } on BackupImportException catch (error) {
+    throw BackupImportException('$fileName: ${error.message}');
+  } on FormatException catch (error) {
+    throw BackupImportException('$fileName: ${error.message}');
+  }
+}
+
+Future<String> _decryptBackup(String source, String passphrase) async {
+  final wrapper = jsonDecode(source);
+  if (wrapper is! Map<String, Object?>) {
+    throw const FormatException('Encrypted backup must be a JSON object');
+  }
+  if (wrapper['version'] != encryptedBackupVersion) {
+    throw FormatException(
+      'Encrypted backup version ${wrapper['version']} is not supported',
+    );
+  }
+  if (wrapper['kdf'] != 'PBKDF2-HMAC-SHA256' ||
+      wrapper['cipher'] != 'AES-256-GCM') {
+    throw const FormatException('Unsupported encrypted backup algorithm');
+  }
+  final iterations = wrapper['iterations'];
+  if (iterations is! int || iterations < 1 || iterations > 1000000) {
+    throw const FormatException('Encrypted backup has invalid KDF parameters');
+  }
+  final key = await Pbkdf2.hmacSha256(iterations: iterations, bits: 256)
+      .deriveKeyFromPassword(
+        password: passphrase,
+        nonce: _base64Field(wrapper, 'salt'),
+      );
+  final secretBox = SecretBox(
+    _base64Field(wrapper, 'cipherText'),
+    nonce: _base64Field(wrapper, 'nonce'),
+    mac: Mac(_base64Field(wrapper, 'mac')),
+  );
+  try {
+    return utf8.decode(
+      await AesGcm.with256bits().decrypt(secretBox, secretKey: key),
+    );
+  } on SecretBoxAuthenticationError {
+    throw const BackupImportException(
+      'The passphrase is wrong or the file is damaged. Nothing was imported.',
+    );
+  }
+}
+
+List<int> _base64Field(Map<String, Object?> wrapper, String name) {
+  final value = wrapper[name];
+  if (value is! String) {
+    throw FormatException('Encrypted backup is missing $name');
+  }
+  try {
+    return base64Decode(value);
+  } on FormatException {
+    throw FormatException('Encrypted backup $name is not base64');
+  }
+}
+
 /// Writes a date-named backup of [lists] and [settings] and returns the file.
 ///
 /// A second export on the same day gets a `-2` (then `-3`, ...) suffix rather
 /// than overwriting the earlier backup. [now], [directory] and
 /// [hiveSchemaVersion] exist for tests; in the app the file lands in the
-/// documents directory under the storage schema version.
+/// documents directory under the storage schema version. When [passphrase] is
+/// given the document is encrypted with AES-256-GCM; the passphrase is never
+/// stored, so a lost passphrase means a lost backup.
 Future<File> exportBackup({
   required List<ListModel> lists,
   required Settings settings,
   DateTime? now,
   Directory? directory,
   int hiveSchemaVersion = 0,
+  String? passphrase,
 }) async {
+  if (passphrase != null && passphrase.trim().isEmpty) {
+    throw ArgumentError.value(
+      passphrase,
+      'passphrase',
+      'A blank passphrase would make an unopenable file; pass null for a '
+          'plain backup',
+    );
+  }
   final exportedAt = now ?? DateTime.now();
-  final json = await encodeBackup(
+  var json = await encodeBackup(
     lists: lists,
     settings: settings,
     exportedAt: exportedAt,
     hiveSchemaVersion: hiveSchemaVersion,
   );
+  if (passphrase != null) {
+    json = await encryptBackup(json, passphrase);
+  }
   final targetDirectory = directory ?? await getApplicationDocumentsDirectory();
   final file = _unusedBackupFile(targetDirectory, exportedAt);
   await file.writeAsString(json, flush: true);

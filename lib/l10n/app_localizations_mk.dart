@@ -302,6 +302,22 @@ class AppLocalizationsMk extends AppLocalizations {
       'Датотеката не може да се сподели. Обидете се повторно.';
 
   @override
+  String get encryptExport => 'Шифрирај резервна копија';
+
+  @override
+  String get encryptExportWarning =>
+      'Изгубената лозинка не може да се врати. Ако ја заборавите, резервната копија нема да може да се отвори.';
+
+  @override
+  String get passphrase => 'Лозинка';
+
+  @override
+  String get confirmPassphrase => 'Потврди лозинка';
+
+  @override
+  String get passphraseMismatch => 'Лозинките не се совпаѓаат.';
+
+  @override
   String get archive => 'Архива';
 
   @override

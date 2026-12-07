@@ -299,6 +299,22 @@ class AppLocalizationsTh extends AppLocalizations {
   String get csvShareFailedMessage => 'ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง';
 
   @override
+  String get encryptExport => 'เข้ารหัสสำรองข้อมูล';
+
+  @override
+  String get encryptExportWarning =>
+      'ไม่มีวิธีกู้คืนวลีรหัสผ่านที่สูญหาย หากลืม จะไม่สามารถเปิดไฟล์สำรองได้';
+
+  @override
+  String get passphrase => 'วลีรหัสผ่าน';
+
+  @override
+  String get confirmPassphrase => 'ยืนยันวลีรหัสผ่าน';
+
+  @override
+  String get passphraseMismatch => 'วลีรหัสผ่านไม่ตรงกัน';
+
+  @override
   String get archive => 'คลังเก็บ';
 
   @override

@@ -297,6 +297,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get csvShareFailedMessage => '파일을 공유할 수 없습니다. 다시 시도하세요.';
 
   @override
+  String get encryptExport => '백업 암호화';
+
+  @override
+  String get encryptExportWarning =>
+      '잃어버린 암호 문구를 복구할 방법은 없습니다. 잊어버리면 백업을 열 수 없습니다.';
+
+  @override
+  String get passphrase => '암호 문구';
+
+  @override
+  String get confirmPassphrase => '암호 문구 확인';
+
+  @override
+  String get passphraseMismatch => '암호 문구가 일치하지 않습니다.';
+
+  @override
   String get archive => '보관함';
 
   @override

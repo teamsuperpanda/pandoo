@@ -302,6 +302,22 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tiedoston jakaminen ei onnistunut. Yritä uudelleen.';
 
   @override
+  String get encryptExport => 'Salaa varmuuskopio';
+
+  @override
+  String get encryptExportWarning =>
+      'Kadonnutta salasanaa ei voi palauttaa. Jos unohdat sen, varmuuskopiota ei voi avata.';
+
+  @override
+  String get passphrase => 'Salasana';
+
+  @override
+  String get confirmPassphrase => 'Vahvista salasana';
+
+  @override
+  String get passphraseMismatch => 'Salasanat eivät täsmää.';
+
+  @override
   String get archive => 'Arkisto';
 
   @override

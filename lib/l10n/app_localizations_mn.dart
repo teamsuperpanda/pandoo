@@ -301,6 +301,22 @@ class AppLocalizationsMn extends AppLocalizations {
       'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
 
   @override
+  String get encryptExport => 'Нөөц хуулбарыг шифрлэх';
+
+  @override
+  String get encryptExportWarning =>
+      'Алдагдсан нууц үгийг сэргээх арга байхгүй. Хэрэв мартвал нөөц хуулбарыг нээх боломжгүй.';
+
+  @override
+  String get passphrase => 'Нууц үг';
+
+  @override
+  String get confirmPassphrase => 'Нууц үгээ баталгаажуулна уу';
+
+  @override
+  String get passphraseMismatch => 'Нууц үгнүүд таарахгүй байна.';
+
+  @override
   String get archive => 'Архив';
 
   @override

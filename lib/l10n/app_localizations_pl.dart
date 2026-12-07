@@ -302,6 +302,22 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się udostępnić pliku. Spróbuj ponownie.';
 
   @override
+  String get encryptExport => 'Zaszyfruj kopię zapasową';
+
+  @override
+  String get encryptExportWarning =>
+      'Nie ma sposobu na odzyskanie utraconej frazy hasła. Jeśli ją zapomnisz, kopii zapasowej nie będzie można otworzyć.';
+
+  @override
+  String get passphrase => 'Fraza hasła';
+
+  @override
+  String get confirmPassphrase => 'Potwierdź frazę hasła';
+
+  @override
+  String get passphraseMismatch => 'Frazy hasła nie są zgodne.';
+
+  @override
   String get archive => 'Archiwum';
 
   @override

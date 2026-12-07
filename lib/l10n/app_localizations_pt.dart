@@ -302,6 +302,22 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível partilhar o ficheiro. Tente novamente.';
 
   @override
+  String get encryptExport => 'Criptografar cópia de segurança';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.';
+
+  @override
+  String get passphrase => 'Frase-passe';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-passe';
+
+  @override
+  String get passphraseMismatch => 'As frases-passe não coincidem.';
+
+  @override
   String get archive => 'Arquivo';
 
   @override
@@ -478,6 +494,22 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Não foi possível compartilhar o arquivo. Tente novamente.';
 
   @override
+  String get encryptExport => 'Criptografar backup';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há como recuperar uma frase-senha perdida. Se você esquecê-la, o backup não poderá ser aberto.';
+
+  @override
+  String get passphrase => 'Frase-senha';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-senha';
+
+  @override
+  String get passphraseMismatch => 'As frases-senha não coincidem.';
+
+  @override
   String get archive => 'Arquivo';
 
   @override
@@ -652,6 +684,22 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível partilhar o ficheiro. Tente novamente.';
+
+  @override
+  String get encryptExport => 'Criptografar cópia de segurança';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.';
+
+  @override
+  String get passphrase => 'Frase-passe';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-passe';
+
+  @override
+  String get passphraseMismatch => 'As frases-passe não coincidem.';
 
   @override
   String get archive => 'Arquivo';

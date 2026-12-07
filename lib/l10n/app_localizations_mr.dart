@@ -301,6 +301,22 @@ class AppLocalizationsMr extends AppLocalizations {
       'फाइल शेअर करता आली नाही. पुन्हा प्रयत्न करा.';
 
   @override
+  String get encryptExport => 'बॅकअप एन्क्रिप्ट करा';
+
+  @override
+  String get encryptExportWarning =>
+      'हरवलेला पासफ्रेज पुनर्प्राप्त करण्याचा कोणताही मार्ग नाही. तुम्ही तो विसरल्यास, बॅकअप उघडता येणार नाही.';
+
+  @override
+  String get passphrase => 'पासफ्रेज';
+
+  @override
+  String get confirmPassphrase => 'पासफ्रेजची पुष्टी करा';
+
+  @override
+  String get passphraseMismatch => 'पासफ्रेज जुळत नाहीत.';
+
+  @override
   String get archive => 'संग्रह';
 
   @override

@@ -297,6 +297,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get csvShareFailedMessage => '无法分享文件。请重试。';
 
   @override
+  String get encryptExport => '加密备份';
+
+  @override
+  String get encryptExportWarning => '丢失的密码短语无法恢复。如果忘记，将无法打开备份。';
+
+  @override
+  String get passphrase => '密码短语';
+
+  @override
+  String get confirmPassphrase => '确认密码短语';
+
+  @override
+  String get passphraseMismatch => '密码短语不一致。';
+
+  @override
   String get archive => '归档';
 
   @override
@@ -466,6 +481,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get csvShareFailedMessage => '无法分享文件。请重试。';
+
+  @override
+  String get encryptExport => '加密备份';
+
+  @override
+  String get encryptExportWarning => '丢失的密码短语无法恢复。如果忘记，将无法打开备份。';
+
+  @override
+  String get passphrase => '密码短语';
+
+  @override
+  String get confirmPassphrase => '确认密码短语';
+
+  @override
+  String get passphraseMismatch => '密码短语不一致。';
 
   @override
   String get archive => '归档';
@@ -639,6 +669,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
 
   @override
+  String get encryptExport => '加密備份';
+
+  @override
+  String get encryptExportWarning => '遺失的密碼片語無法復原。如果忘記，將無法開啟備份。';
+
+  @override
+  String get passphrase => '密碼片語';
+
+  @override
+  String get confirmPassphrase => '確認密碼片語';
+
+  @override
+  String get passphraseMismatch => '密碼片語不一致。';
+
+  @override
   String get archive => '封存';
 
   @override
@@ -808,6 +853,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get csvShareFailedMessage => '無法分享檔案。請再試一次。';
+
+  @override
+  String get encryptExport => '加密備份';
+
+  @override
+  String get encryptExportWarning => '遺失的密碼片語無法復原。如果忘記，將無法開啟備份。';
+
+  @override
+  String get passphrase => '密碼片語';
+
+  @override
+  String get confirmPassphrase => '確認密碼片語';
+
+  @override
+  String get passphraseMismatch => '密碼片語不一致。';
 
   @override
   String get archive => '封存';

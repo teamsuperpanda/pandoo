@@ -300,6 +300,22 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।';
 
   @override
+  String get encryptExport => 'बैकअप एन्क्रिप्ट करें';
+
+  @override
+  String get encryptExportWarning =>
+      'खोया हुआ पासफ़्रेज़ वापस पाने का कोई तरीका नहीं है। अगर आप इसे भूल जाते हैं, तो बैकअप नहीं खुल सकेगा।';
+
+  @override
+  String get passphrase => 'पासफ़्रेज़';
+
+  @override
+  String get confirmPassphrase => 'पासफ़्रेज़ की पुष्टि करें';
+
+  @override
+  String get passphraseMismatch => 'पासफ़्रेज़ मेल नहीं खाते।';
+
+  @override
   String get archive => 'संग्रह';
 
   @override

@@ -300,6 +300,22 @@ class AppLocalizationsHy extends AppLocalizations {
   String get csvShareFailedMessage => 'Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։';
 
   @override
+  String get encryptExport => 'Գաղտնագրել պահուստը';
+
+  @override
+  String get encryptExportWarning =>
+      'Կորսված գաղտնաբառը վերականգնելու հնարավորություն չկա։ Եթե մոռանաք այն, պահուստը հնարավոր չի լինի բացել։';
+
+  @override
+  String get passphrase => 'Գաղտնաբառ';
+
+  @override
+  String get confirmPassphrase => 'Հաստատեք գաղտնաբառը';
+
+  @override
+  String get passphraseMismatch => 'Գաղտնաբառերը չեն համընկնում։';
+
+  @override
   String get archive => 'Արխիվ';
 
   @override

@@ -75,7 +75,7 @@ void main() {
         wrapWithMaterialApp(
           Scaffold(
             body: SettingsDialog(
-              exportBackup: () => exported.future,
+              exportBackup: (passphrase) => exported.future,
               shareBackup: (file) async {
                 shared = file;
               },
@@ -90,7 +90,14 @@ void main() {
       // While the export runs the tile is disabled and shows a spinner.
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(
-        tester.widget<ListTile>(find.byType(ListTile).first).onTap,
+        tester
+            .widget<ListTile>(
+              find.ancestor(
+                of: find.text('Export backup'),
+                matching: find.byType(ListTile),
+              ),
+            )
+            .onTap,
         isNull,
       );
 
@@ -116,7 +123,7 @@ void main() {
         wrapWithMaterialApp(
           Scaffold(
             body: SettingsDialog(
-              exportBackup: () async => throw StateError('boom'),
+              exportBackup: (passphrase) async => throw StateError('boom'),
               shareBackup: (file) async {
                 shared = true;
               },
@@ -420,6 +427,143 @@ void main() {
         ),
         findsOneWidget,
       );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+    testWidgets('encrypt export asks for a passphrase and warns about loss', (
+      tester,
+    ) async {
+      String? used;
+      final file = File('${hiveDir!.path}/pandoo-backup-encrypted.json');
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async {
+                used = passphrase;
+                return file;
+              },
+              shareBackup: (file) async {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Encrypt export'), findsOneWidget);
+      await tester.tap(find.text('Encrypt export'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('no way to recover'), findsOneWidget);
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(find.textContaining('no way to recover'), findsNWidgets(2));
+
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(used, 'secret phrase');
+      expect(find.text('Backup saved'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('encrypt export refuses a mismatched confirmation', (
+      tester,
+    ) async {
+      var exported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async {
+                exported = true;
+                return File('${hiveDir!.path}/pandoo-backup-encrypted.json');
+              },
+              shareBackup: (file) async {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Encrypt export'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export backup'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phras');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pump();
+
+      expect(exported, isFalse);
+      expect(find.text('Passphrases do not match.'), findsOneWidget);
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(0)).controller?.text,
+        'secret phrase',
+      );
+
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(exported, isTrue);
+      expect(find.text('Backup saved'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('an unreadable encrypted backup fails cleanly', (tester) async {
+      // A wrapper from a future format: detected as encrypted, rejected before
+      // any decryption or storage write.
+      const encrypted = '{"format":"pandoo-encrypted-backup","version":2}';
+      var imported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => const PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: encrypted,
+              ),
+              importBackup: (picked, mode) async {
+                imported = true;
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.textContaining('no way to recover'), findsNWidgets(2));
+
+      await tester.enterText(find.byType(TextField), 'any passphrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Import backup'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(imported, isFalse);
+      expect(find.text('Import failed'), findsOneWidget);
+      expect(find.textContaining('not supported'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
     });

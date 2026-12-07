@@ -300,6 +300,22 @@ class AppLocalizationsMs extends AppLocalizations {
   String get csvShareFailedMessage => 'Fail tidak dapat dikongsi. Cuba lagi.';
 
   @override
+  String get encryptExport => 'Sulitkan sandaran';
+
+  @override
+  String get encryptExportWarning =>
+      'Tiada cara untuk memulihkan frasa laluan yang hilang. Jika anda terlupa, sandaran tidak boleh dibuka.';
+
+  @override
+  String get passphrase => 'Frasa laluan';
+
+  @override
+  String get confirmPassphrase => 'Sahkan frasa laluan';
+
+  @override
+  String get passphraseMismatch => 'Frasa laluan tidak sepadan.';
+
+  @override
   String get archive => 'Arkib';
 
   @override

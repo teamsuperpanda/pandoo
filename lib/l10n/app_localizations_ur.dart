@@ -300,6 +300,22 @@ class AppLocalizationsUr extends AppLocalizations {
       'فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔';
 
   @override
+  String get encryptExport => 'بیک اپ کو خفیف کریں';
+
+  @override
+  String get encryptExportWarning =>
+      'گمشدہ پاس فریز کو بحال کرنے کا کوئی طریقہ نہیں ہے۔ اگر آپ اسے بھول جائیں تو بیک اپ نہیں کھل سکے گا۔';
+
+  @override
+  String get passphrase => 'پاس فریز';
+
+  @override
+  String get confirmPassphrase => 'پاس فریز کی تصدیق کریں';
+
+  @override
+  String get passphraseMismatch => 'پاس فریز میل نہیں کھاتے۔';
+
+  @override
   String get archive => 'محفوظ شدہ';
 
   @override
