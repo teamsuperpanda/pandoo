@@ -244,10 +244,10 @@ class AppLocalizationsEu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Inportatu babeskopia';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Inportatu babeskopia';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsEu extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Babeskopia honek $lists zerrenda eta $items elementu ditu.\n$newLists zerrenda berriak dira eta $replacedLists jada badaude.\n$newItems elementu berriak dira eta $replacedItems jada badaude.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Ordezkatzeak uneko zerrenda guztiak ezabatzen ditu. Lehenengo babeskopia bat gordetzen da.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Batu';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Ordeztu guztiak';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Inportazioa osatu da';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists zerrenda eta $items elementu inportatu dira.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Inportazioak huts egin du';
 }

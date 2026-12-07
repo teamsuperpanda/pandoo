@@ -243,10 +243,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'استيراد نسخة احتياطية';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'استيراد نسخة احتياطية';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsAr extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'تحتوي هذه النسخة الاحتياطية على $lists قوائم و$items عناصر.\n$newLists قوائم جديدة و$replacedLists موجودة بالفعل.\n$newItems عناصر جديدة و$replacedItems موجودة بالفعل.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'الاستبدال يحذف كل القوائم الحالية. يتم حفظ نسخة احتياطية أولاً.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'دمج';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'استبدال الكل';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'اكتمل الاستيراد';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'تم استيراد $lists قوائم و$items عناصر.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'فشل الاستيراد';
 }

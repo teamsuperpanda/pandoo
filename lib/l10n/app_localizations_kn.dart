@@ -244,10 +244,10 @@ class AppLocalizationsKn extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsKn extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ಈ ಬ್ಯಾಕಪ್ನಲ್ಲಿ $lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳು ಇವೆ.\n$newLists ಪಟ್ಟಿಗಳು ಹೊಸದು ಮತ್ತು $replacedLists ಈಗಾಗಲೇ ಇವೆ.\n$newItems ಐಟಂಗಳು ಹೊಸದು ಮತ್ತು $replacedItems ಈಗಾಗಲೇ ಇವೆ.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'ಬದಲಾಯಿಸುವುದು ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗುತ್ತದೆ.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'ವಿಲೀನ ಮಾಡಿ';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'ಆಮದು ವಿಫಲವಾಗಿದೆ';
 }

@@ -244,10 +244,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Nhập bản sao lưu';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Nhập bản sao lưu';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsVi extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Bản sao lưu này có $lists danh sách và $items mục.\n$newLists danh sách là mới và $replacedLists đã tồn tại.\n$newItems mục là mới và $replacedItems đã tồn tại.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Thay thế sẽ xóa mọi danh sách hiện tại. Một bản sao lưu được lưu trước.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Hợp nhất';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Thay thế tất cả';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Nhập hoàn tất';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Đã nhập $lists danh sách và $items mục.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Nhập thất bại';
 }

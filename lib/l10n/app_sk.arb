@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importovať zálohu",
+    "importPreviewTitle": "Importovať zálohu",
+    "importPreviewMessage": "Táto záloha obsahuje {lists} zoznamov a {items} položiek.\n{newLists} zoznamov je nových a {replacedLists} už existuje.\n{newItems} položiek je nových a {replacedItems} už existuje.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Nahradenie vymaže všetky aktuálne zoznamy. Najprv sa uloží záloha.",
+    "importMerge": "Zlúčiť",
+    "importReplace": "Nahradiť všetko",
+    "importCompleteTitle": "Import dokončený",
+    "importCompleteMessage": "Importovaných {lists} zoznamov a {items} položiek.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import zlyhal"
 }

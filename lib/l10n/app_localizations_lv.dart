@@ -244,10 +244,10 @@ class AppLocalizationsLv extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importēt dublējumu';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importēt dublējumu';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsLv extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Šajā dublējumā ir $lists saraksti un $items vienumi.\n$newLists saraksti ir jauni, un $replacedLists jau pastāv.\n$newItems vienumi ir jauni, un $replacedItems jau pastāv.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Apvienot';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Aizstāt visu';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Imports pabeigts';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Importēti $lists saraksti un $items vienumi.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Imports neizdevās';
 }

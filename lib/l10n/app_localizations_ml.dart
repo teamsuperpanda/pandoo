@@ -244,10 +244,10 @@ class AppLocalizationsMl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsMl extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ഈ ബാക്കപ്പിൽ $lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഉണ്ട്.\n$newLists ലിസ്റ്റുകൾ പുതിയതാണ്, $replacedLists ഇതിനകം ഉണ്ട്.\n$newItems ഇനങ്ങൾ പുതിയതാണ്, $replacedItems ഇതിനകം ഉണ്ട്.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'മാറ്റിസ്ഥാപിക്കുന്നത് നിലവിലുള്ള എല്ലാ ലിസ്റ്റുകളും ഇല്ലാതാക്കും. ആദ്യം ഒരു ബാക്കപ്പ് സേവ് ചെയ്യും.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'ലയിപ്പിക്കുക';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'എല്ലാം മാറ്റിസ്ഥാപിക്കുക';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'ഇറക്കുമതി പൂർത്തിയായി';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഇറക്കുമതി ചെയ്തു.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'ഇറക്കുമതി പരാജയപ്പെട്ടു';
 }

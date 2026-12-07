@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importuoti atsarginę kopiją",
+    "importPreviewTitle": "Importuoti atsarginę kopiją",
+    "importPreviewMessage": "Šioje atsarginėje kopijoje yra {lists} sąrašų ir {items} elementų.\n{newLists} sąrašų yra nauji, o {replacedLists} jau egzistuoja.\n{newItems} elementų yra nauji, o {replacedItems} jau egzistuoja.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Pakeitimas ištrina visus dabartinius sąrašus. Pirmiausia išsaugoma atsarginė kopija.",
+    "importMerge": "Sujungti",
+    "importReplace": "Pakeisti viską",
+    "importCompleteTitle": "Importas baigtas",
+    "importCompleteMessage": "Importuota {lists} sąrašų ir {items} elementų.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importuoti nepavyko"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Impordi varukoopia",
+    "importPreviewTitle": "Impordi varukoopia",
+    "importPreviewMessage": "Selles varukoopias on {lists} loendit ja {items} üksust.\n{newLists} loendit on uued ja {replacedLists} on juba olemas.\n{newItems} üksust on uued ja {replacedItems} on juba olemas.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Asendamine kustutab kõik praegused loendid. Kõigepealt salvestatakse varukoopia.",
+    "importMerge": "Ühenda",
+    "importReplace": "Asenda kõik",
+    "importCompleteTitle": "Import lõpetatud",
+    "importCompleteMessage": "Imporditi {lists} loendit ja {items} üksust.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import ebaõnnestus"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Inportatu babeskopia",
+    "importPreviewTitle": "Inportatu babeskopia",
+    "importPreviewMessage": "Babeskopia honek {lists} zerrenda eta {items} elementu ditu.\n{newLists} zerrenda berriak dira eta {replacedLists} jada badaude.\n{newItems} elementu berriak dira eta {replacedItems} jada badaude.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ordezkatzeak uneko zerrenda guztiak ezabatzen ditu. Lehenengo babeskopia bat gordetzen da.",
+    "importMerge": "Batu",
+    "importReplace": "Ordeztu guztiak",
+    "importCompleteTitle": "Inportazioa osatu da",
+    "importCompleteMessage": "{lists} zerrenda eta {items} elementu inportatu dira.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Inportazioak huts egin du"
 }

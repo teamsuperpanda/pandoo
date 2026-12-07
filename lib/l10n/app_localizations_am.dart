@@ -243,10 +243,10 @@ class AppLocalizationsAm extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'ምትኬ አስገባ';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'ምትኬ አስገባ';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsAm extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ይህ ምትኬ $lists ዝርዝሮች እና $items ንጥሎች አሉት።\n$newLists ዝርዝሮች አዲስ ናቸው እና $replacedLists አስቀድመው አሉ።\n$newItems ንጥሎች አዲስ ናቸው እና $replacedItems አስቀድመው አሉ።';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'መተካት ሁሉንም አሁን ያሉ ዝርዝሮች ይሰርዛል። መጀመሪያ ምትኬ ይቀመጣል።';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'አዋህድ';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'ሁሉንም ተካ';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'ማስገባት ተጠናቅቋል';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists ዝርዝሮች እና $items ንጥሎች ገብተዋል።';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'ማስገባት አልተሳካም';
 }

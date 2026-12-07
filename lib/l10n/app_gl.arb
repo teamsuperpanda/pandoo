@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importar copia de seguridade",
+    "importPreviewTitle": "Importar copia de seguridade",
+    "importPreviewMessage": "Esta copia de seguridade ten {lists} listas e {items} elementos.\n{newLists} listas son novas e {replacedLists} xa existen.\n{newItems} elementos son novos e {replacedItems} xa existen.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituír elimina todas as listas actuais. Primeiro gárdase unha copia de seguridade.",
+    "importMerge": "Combinar",
+    "importReplace": "Substituír todo",
+    "importCompleteTitle": "Importación completada",
+    "importCompleteMessage": "Importáronse {lists} listas e {items} elementos.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Produciuse un erro na importación"
 }

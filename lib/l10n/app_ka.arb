@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "სარეზერვო ასლის იმპორტი",
+    "importPreviewTitle": "სარეზერვო ასლის იმპორტი",
+    "importPreviewMessage": "ამ სარეზერვო ასლშია {lists} სია და {items} ერთეული.\n{newLists} სია ახალია და {replacedLists} უკვე არსებობს.\n{newItems} ერთეული ახალია და {replacedItems} უკვე არსებობს.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "ჩანაცვლება შლის ყველა მიმდინარე სიას. ჯერ ინახება სარეზერვო ასლი.",
+    "importMerge": "გაერთიანება",
+    "importReplace": "ყველას ჩანაცვლება",
+    "importCompleteTitle": "იმპორტი დასრულდა",
+    "importCompleteMessage": "იმპორტირებულია {lists} სია და {items} ერთეული.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "იმპორტი ვერ მოხერხდა"
 }

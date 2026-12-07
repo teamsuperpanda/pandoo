@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "బ్యాకప్ను దిగుమతి చేయి",
+    "importPreviewTitle": "బ్యాకప్ను దిగుమతి చేయి",
+    "importPreviewMessage": "ఈ బ్యాకప్లో {lists} జాబితాలు మరియు {items} అంశాలు ఉన్నాయి.\n{newLists} జాబితాలు కొత్తవి మరియు {replacedLists} ఇప్పటికే ఉన్నాయి.\n{newItems} అంశాలు కొత్తవి మరియు {replacedItems} ఇప్పటికే ఉన్నాయి.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "భర్తీ చేయడం ప్రస్తుత జాబితాలన్నింటినీ తొలగిస్తుంది. ముందుగా బ్యాకప్ సేవ్ చేయబడుతుంది.",
+    "importMerge": "విలీనం చేయి",
+    "importReplace": "అన్నీ భర్తీ చేయి",
+    "importCompleteTitle": "దిగుమతి పూర్తయింది",
+    "importCompleteMessage": "{lists} జాబితాలు మరియు {items} అంశాలు దిగుమతి చేయబడ్డాయి.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "దిగుమతి విఫలమైంది"
 }

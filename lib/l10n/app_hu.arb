@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Biztonsági másolat importálása",
+    "importPreviewTitle": "Biztonsági másolat importálása",
+    "importPreviewMessage": "Ez a biztonsági másolat {lists} listát és {items} elemet tartalmaz.\n{newLists} lista új, és {replacedLists} már létezik.\n{newItems} elem új, és {replacedItems} már létezik.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.",
+    "importMerge": "Összefésülés",
+    "importReplace": "Összes cseréje",
+    "importCompleteTitle": "Importálás kész",
+    "importCompleteMessage": "{lists} lista és {items} elem importálva.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Az importálás sikertelen"
 }

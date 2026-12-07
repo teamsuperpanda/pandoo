@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Сақтық көшірмені импорттау",
+    "importPreviewTitle": "Сақтық көшірмені импорттау",
+    "importPreviewMessage": "Бұл сақтық көшірмеде {lists} тізім және {items} элемент бар.\n{newLists} тізім жаңа, ал {replacedLists} бұрыннан бар.\n{newItems} элемент жаңа, ал {replacedItems} бұрыннан бар.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ауыстыру барлық ағымдағы тізімді жояды. Алдымен сақтық көшірме сақталады.",
+    "importMerge": "Біріктіру",
+    "importReplace": "Барлығын ауыстыру",
+    "importCompleteTitle": "Импорт аяқталды",
+    "importCompleteMessage": "{lists} тізім және {items} элемент импортталды.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Импорт сәтсіз аяқталды"
 }

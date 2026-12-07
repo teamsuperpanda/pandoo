@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "バックアップをインポート",
+    "importPreviewTitle": "バックアップをインポート",
+    "importPreviewMessage": "このバックアップには{lists}件のリストと{items}件の項目があります。\n{newLists}件のリストが新規、{replacedLists}件は既存です。\n{newItems}件の項目が新規、{replacedItems}件は既存です。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "置き換えると現在のすべてのリストが削除されます。先にバックアップが保存されます。",
+    "importMerge": "結合",
+    "importReplace": "すべて置き換え",
+    "importCompleteTitle": "インポート完了",
+    "importCompleteMessage": "{lists}件のリストと{items}件の項目をインポートしました。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "インポートに失敗しました"
 }

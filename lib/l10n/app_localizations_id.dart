@@ -244,10 +244,10 @@ class AppLocalizationsId extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Impor cadangan';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Impor cadangan';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsId extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Cadangan ini memiliki $lists daftar dan $items item.\n$newLists daftar baru dan $replacedLists sudah ada.\n$newItems item baru dan $replacedItems sudah ada.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Ganti menghapus semua daftar saat ini. Cadangan disimpan terlebih dahulu.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Gabung';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Ganti semua';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Impor selesai';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists daftar dan $items item diimpor.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Impor gagal';
 }

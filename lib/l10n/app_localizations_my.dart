@@ -244,10 +244,10 @@ class AppLocalizationsMy extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'အရန်မိတ္တူ တင်သွင်းရန်';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'အရန်မိတ္တူ တင်သွင်းရန်';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsMy extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ဤအရန်မိတ္တူတွင် စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခု ရှိသည်။\nစာရင်း $newLists ခုသည် အသစ်ဖြစ်ပြီး $replacedLists ခု ရှိပြီးဖြစ်သည်။\nပစ္စည်း $newItems ခုသည် အသစ်ဖြစ်ပြီး $replacedItems ခု ရှိပြီးဖြစ်သည်။';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'အစားထိုးခြင်းသည် လက်ရှိစာရင်းအားလုံးကို ဖျက်ပစ်သည်။ ဦးစွာ အရန်မိတ္တူကို သိမ်းဆည်းသည်။';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'ပေါင်းစည်းရန်';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'အားလုံး အစားထိုးရန်';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'တင်သွင်းမှု ပြီးစီးသည်';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခုကို တင်သွင်းပြီးပါပြီ။';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'တင်သွင်းမှု မအောင်မြင်ပါ';
 }

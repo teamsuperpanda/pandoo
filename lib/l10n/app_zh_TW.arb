@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "匯入備份",
+    "importPreviewTitle": "匯入備份",
+    "importPreviewMessage": "此備份包含 {lists} 個清單和 {items} 個項目。\n{newLists} 個清單是新的，{replacedLists} 個已存在。\n{newItems} 個項目是新的，{replacedItems} 個已存在。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "取代會刪除所有目前清單。系統會先儲存一份備份。",
+    "importMerge": "合併",
+    "importReplace": "全部取代",
+    "importCompleteTitle": "匯入完成",
+    "importCompleteMessage": "已匯入 {lists} 個清單和 {items} 個項目。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "匯入失敗"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "बैकअप आयात करें",
+    "importPreviewTitle": "बैकअप आयात करें",
+    "importPreviewMessage": "इस बैकअप में {lists} सूचियाँ और {items} आइटम हैं।\n{newLists} सूचियाँ नई हैं और {replacedLists} पहले से मौजूद हैं।\n{newItems} आइटम नए हैं और {replacedItems} पहले से मौजूद हैं।",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "बदलने पर सभी मौजूदा सूचियाँ हट जाती हैं। पहले एक बैकअप सहेजा जाता है।",
+    "importMerge": "मिलाएँ",
+    "importReplace": "सभी बदलें",
+    "importCompleteTitle": "आयात पूर्ण",
+    "importCompleteMessage": "{lists} सूचियाँ और {items} आइटम आयात किए गए।",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "आयात विफल"
 }

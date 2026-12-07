@@ -243,10 +243,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Yedeği içe aktar';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Yedeği içe aktar';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsTr extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Bu yedekte $lists liste ve $items öğe var.\n$newLists liste yeni ve $replacedLists zaten mevcut.\n$newItems öğe yeni ve $replacedItems zaten mevcut.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Değiştirme tüm mevcut listeleri siler. Önce bir yedek kaydedilir.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Birleştir';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Tümünü değiştir';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'İçe aktarma tamamlandı';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists liste ve $items öğe içe aktarıldı.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'İçe aktarma başarısız';
 }

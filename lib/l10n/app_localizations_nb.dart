@@ -244,10 +244,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importer sikkerhetskopi';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importer sikkerhetskopi';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsNb extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Denne sikkerhetskopien har $lists lister og $items elementer.\n$newLists lister er nye, og $replacedLists finnes allerede.\n$newItems elementer er nye, og $replacedItems finnes allerede.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Erstatning sletter alle gjeldende lister. En sikkerhetskopi lagres først.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Slå sammen';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Erstatt alle';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Import fullført';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Importerte $lists lister og $items elementer.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Importen mislyktes';
 }

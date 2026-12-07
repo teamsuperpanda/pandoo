@@ -380,6 +380,45 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -480,6 +519,45 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -580,6 +658,45 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -680,6 +797,45 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -780,6 +936,45 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -880,4 +1075,43 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Import backup';
+
+  @override
+  String get importPreviewTitle => 'Import backup';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Replace deletes every current list. A backup is saved first.';
+
+  @override
+  String get importMerge => 'Merge';
+
+  @override
+  String get importReplace => 'Replace all';
+
+  @override
+  String get importCompleteTitle => 'Import complete';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imported $lists lists and $items items.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import failed';
 }

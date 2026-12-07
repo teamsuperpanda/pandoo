@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importēt dublējumu",
+    "importPreviewTitle": "Importēt dublējumu",
+    "importPreviewMessage": "Šajā dublējumā ir {lists} saraksti un {items} vienumi.\n{newLists} saraksti ir jauni, un {replacedLists} jau pastāv.\n{newItems} vienumi ir jauni, un {replacedItems} jau pastāv.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.",
+    "importMerge": "Apvienot",
+    "importReplace": "Aizstāt visu",
+    "importCompleteTitle": "Imports pabeigts",
+    "importCompleteMessage": "Importēti {lists} saraksti un {items} vienumi.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Imports neizdevās"
 }

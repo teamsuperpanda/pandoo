@@ -244,10 +244,10 @@ class AppLocalizationsLt extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importuoti atsarginę kopiją';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importuoti atsarginę kopiją';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsLt extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Šioje atsarginėje kopijoje yra $lists sąrašų ir $items elementų.\n$newLists sąrašų yra nauji, o $replacedLists jau egzistuoja.\n$newItems elementų yra nauji, o $replacedItems jau egzistuoja.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Pakeitimas ištrina visus dabartinius sąrašus. Pirmiausia išsaugoma atsarginė kopija.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Sujungti';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Pakeisti viską';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importas baigtas';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Importuota $lists sąrašų ir $items elementų.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Importuoti nepavyko';
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importuj kopię zapasową",
+    "importPreviewTitle": "Importuj kopię zapasową",
+    "importPreviewMessage": "Ta kopia zapasowa zawiera {lists} list i {items} elementów.\n{newLists} list jest nowych, a {replacedLists} już istnieje.\n{newItems} elementów jest nowych, a {replacedItems} już istnieje.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamiana usuwa wszystkie bieżące listy. Najpierw zostanie zapisana kopia zapasowa.",
+    "importMerge": "Scal",
+    "importReplace": "Zamień wszystko",
+    "importCompleteTitle": "Import zakończony",
+    "importCompleteMessage": "Zaimportowano {lists} list i {items} elementów.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import nie powiódł się"
 }

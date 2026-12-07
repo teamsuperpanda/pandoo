@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Yedeği içe aktar",
+    "importPreviewTitle": "Yedeği içe aktar",
+    "importPreviewMessage": "Bu yedekte {lists} liste ve {items} öğe var.\n{newLists} liste yeni ve {replacedLists} zaten mevcut.\n{newItems} öğe yeni ve {replacedItems} zaten mevcut.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Değiştirme tüm mevcut listeleri siler. Önce bir yedek kaydedilir.",
+    "importMerge": "Birleştir",
+    "importReplace": "Tümünü değiştir",
+    "importCompleteTitle": "İçe aktarma tamamlandı",
+    "importCompleteMessage": "{lists} liste ve {items} öğe içe aktarıldı.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "İçe aktarma başarısız"
 }

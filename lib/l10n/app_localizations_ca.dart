@@ -244,10 +244,10 @@ class AppLocalizationsCa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importa una còpia de seguretat';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importa una còpia de seguretat';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsCa extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Aquesta còpia de seguretat té $lists llistes i $items elements.\n$newLists llistes són noves i $replacedLists ja existeixen.\n$newItems elements són nous i $replacedItems ja existeixen.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Substituir elimina totes les llistes actuals. Primer es desa una còpia de seguretat.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Combina';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Substitueix-ho tot';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importació completada';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'S\'han importat $lists llistes i $items elements.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'La importació ha fallat';
 }

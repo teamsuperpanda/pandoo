@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Mag-import ng backup",
+    "importPreviewTitle": "Mag-import ng backup",
+    "importPreviewMessage": "May {lists} listahan at {items} item ang backup na ito.\n{newLists} listahan ang bago at {replacedLists} ang mayroon na.\n{newItems} item ang bago at {replacedItems} ang mayroon na.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Binubura ng palitan ang lahat ng kasalukuyang listahan. May sine-save na backup muna.",
+    "importMerge": "Pagsamahin",
+    "importReplace": "Palitan lahat",
+    "importCompleteTitle": "Kumpleto ang pag-import",
+    "importCompleteMessage": "Na-import ang {lists} listahan at {items} item.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Nabigo ang pag-import"
 }

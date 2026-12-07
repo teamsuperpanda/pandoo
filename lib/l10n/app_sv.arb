@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importera säkerhetskopia",
+    "importPreviewTitle": "Importera säkerhetskopia",
+    "importPreviewMessage": "Den här säkerhetskopian har {lists} listor och {items} objekt.\n{newLists} listor är nya och {replacedLists} finns redan.\n{newItems} objekt är nya och {replacedItems} finns redan.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ersättning tar bort alla nuvarande listor. En säkerhetskopia sparas först.",
+    "importMerge": "Slå samman",
+    "importReplace": "Ersätt alla",
+    "importCompleteTitle": "Import klar",
+    "importCompleteMessage": "Importerade {lists} listor och {items} objekt.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importen misslyckades"
 }

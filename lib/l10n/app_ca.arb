@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importa una còpia de seguretat",
+    "importPreviewTitle": "Importa una còpia de seguretat",
+    "importPreviewMessage": "Aquesta còpia de seguretat té {lists} llistes i {items} elements.\n{newLists} llistes són noves i {replacedLists} ja existeixen.\n{newItems} elements són nous i {replacedItems} ja existeixen.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituir elimina totes les llistes actuals. Primer es desa una còpia de seguretat.",
+    "importMerge": "Combina",
+    "importReplace": "Substitueix-ho tot",
+    "importCompleteTitle": "Importació completada",
+    "importCompleteMessage": "S'han importat {lists} llistes i {items} elements.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "La importació ha fallat"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Імпартаваць рэзервовую копію",
+    "importPreviewTitle": "Імпартаваць рэзервовую копію",
+    "importPreviewMessage": "Гэтая рэзервовая копія змяшчае {lists} спісаў і {items} элементаў.\n{newLists} спісаў новыя, а {replacedLists} ужо існуюць.\n{newItems} элементаў новыя, а {replacedItems} ужо існуюць.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена выдаляе ўсе бягучыя спісы. Спачатку ствараецца рэзервовая копія.",
+    "importMerge": "Аб'яднаць",
+    "importReplace": "Замяніць усё",
+    "importCompleteTitle": "Імпарт завершаны",
+    "importCompleteMessage": "Імпартавана {lists} спісаў і {items} элементаў.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не ўдалося імпартаваць"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Увези резервну копију",
+    "importPreviewTitle": "Увези резервну копију",
+    "importPreviewMessage": "Ова резервна копија има {lists} листа и {items} ставки.\n{newLists} листа су нова, а {replacedLists} већ постоје.\n{newItems} ставки су нове, а {replacedItems} већ постоје.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена брише све тренутне листе. Прво се чува резервна копија.",
+    "importMerge": "Споји",
+    "importReplace": "Замени све",
+    "importCompleteTitle": "Увоз је завршен",
+    "importCompleteMessage": "Увезено {lists} листа и {items} ставки.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Увоз није успео"
 }

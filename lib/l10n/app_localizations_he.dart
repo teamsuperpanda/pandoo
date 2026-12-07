@@ -243,10 +243,10 @@ class AppLocalizationsHe extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'ייבא גיבוי';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'ייבא גיבוי';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsHe extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'לגיבוי הזה יש $lists רשימות ו־$items פריטים.\n$newLists רשימות חדשות ו־$replacedLists כבר קיימות.\n$newItems פריטים חדשים ו־$replacedItems כבר קיימים.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'החלפה מוחקת את כל הרשימות הנוכחיות. קודם נשמר גיבוי.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'מזג';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'החלף הכול';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'הייבוא הושלם';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'יובאו $lists רשימות ו־$items פריטים.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'הייבוא נכשל';
 }

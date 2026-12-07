@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importă copie de siguranță",
+    "importPreviewTitle": "Importă copie de siguranță",
+    "importPreviewMessage": "Această copie de siguranță are {lists} liste și {items} elemente.\n{newLists} liste sunt noi și {replacedLists} există deja.\n{newItems} elemente sunt noi și {replacedItems} există deja.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Înlocuirea șterge toate listele curente. Mai întâi se salvează o copie de siguranță.",
+    "importMerge": "Îmbină",
+    "importReplace": "Înlocuiește tot",
+    "importCompleteTitle": "Import finalizat",
+    "importCompleteMessage": "S-au importat {lists} liste și {items} elemente.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importul a eșuat"
 }

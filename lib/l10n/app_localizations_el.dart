@@ -244,10 +244,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Εισαγωγή αντιγράφου ασφαλείας';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Εισαγωγή αντιγράφου ασφαλείας';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsEl extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Αυτό το αντίγραφο ασφαλείας έχει $lists λίστες και $items στοιχεία.\n$newLists λίστες είναι νέες και $replacedLists υπάρχουν ήδη.\n$newItems στοιχεία είναι νέα και $replacedItems υπάρχουν ήδη.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Η αντικατάσταση διαγράφει όλες τις τρέχουσες λίστες. Πρώτα αποθηκεύεται ένα αντίγραφο ασφαλείας.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Συγχώνευση';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Αντικατάσταση όλων';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Η εισαγωγή ολοκληρώθηκε';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Εισήχθησαν $lists λίστες και $items στοιχεία.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Η εισαγωγή απέτυχε';
 }

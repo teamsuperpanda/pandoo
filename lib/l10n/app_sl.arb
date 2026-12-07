@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Uvozi varnostno kopijo",
+    "importPreviewTitle": "Uvozi varnostno kopijo",
+    "importPreviewMessage": "Ta varnostna kopija ima {lists} seznamov in {items} elementov.\n{newLists} seznamov je novih in {replacedLists} že obstaja.\n{newItems} elementov je novih in {replacedItems} že obstaja.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamenjava izbriše vse trenutne sezname. Najprej se shrani varnostna kopija.",
+    "importMerge": "Združi",
+    "importReplace": "Zamenjaj vse",
+    "importCompleteTitle": "Uvoz končan",
+    "importCompleteMessage": "Uvoženih {lists} seznamov in {items} elementov.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Uvoz ni uspel"
 }

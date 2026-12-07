@@ -244,10 +244,10 @@ class AppLocalizationsMn extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Нөөц хуулбарыг импортлох';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Нөөц хуулбарыг импортлох';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsMn extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Энэ нөөц хуулбарт $lists жагсаалт, $items зүйл байна.\n$newLists жагсаалт шинэ, $replacedLists аль хэдийн байна.\n$newItems зүйл шинэ, $replacedItems аль хэдийн байна.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Орлуулах нь одоогийн бүх жагсаалтыг устгана. Эхлээд нөөц хуулбар хадгалагдана.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Нэгтгэх';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Бүгдийг орлуулах';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Импорт дууссан';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists жагсаалт, $items зүйл импортлогдлоо.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Импорт амжилтгүй боллоо';
 }

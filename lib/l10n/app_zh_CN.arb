@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "导入备份",
+    "importPreviewTitle": "导入备份",
+    "importPreviewMessage": "此备份包含 {lists} 个列表和 {items} 个项目。\n{newLists} 个列表是新的，{replacedLists} 个已存在。\n{newItems} 个项目是新的，{replacedItems} 个已存在。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "替换会删除所有当前列表。系统会先保存一份备份。",
+    "importMerge": "合并",
+    "importReplace": "全部替换",
+    "importCompleteTitle": "导入完成",
+    "importCompleteMessage": "已导入 {lists} 个列表和 {items} 个项目。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "导入失败"
 }

@@ -244,10 +244,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Tuo varmuuskopio';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Tuo varmuuskopio';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsFi extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Tässä varmuuskopiossa on $lists listaa ja $items kohdetta.\n$newLists listaa on uusia ja $replacedLists on jo olemassa.\n$newItems kohdetta on uusia ja $replacedItems on jo olemassa.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Korvaaminen poistaa kaikki nykyiset listat. Ensin tallennetaan varmuuskopio.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Yhdistä';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Korvaa kaikki';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Tuonti valmis';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Tuotiin $lists listaa ja $items kohdetta.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Tuonti epäonnistui';
 }

@@ -243,10 +243,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => '백업 가져오기';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => '백업 가져오기';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,26 @@ class AppLocalizationsKo extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return '이 백업에는 목록 $lists개와 항목 $items개가 있습니다.\n목록 $newLists개는 새 것이고 $replacedLists개는 이미 있습니다.\n항목 $newItems개는 새 것이고 $replacedItems개는 이미 있습니다.';
   }
 
   @override
-  String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+  String get importReplaceHint => '바꾸면 현재 목록이 모두 삭제됩니다. 먼저 백업이 저장됩니다.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => '병합';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => '모두 바꾸기';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => '가져오기 완료';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '목록 $lists개와 항목 $items개를 가져왔습니다.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => '가져오기 실패';
 }

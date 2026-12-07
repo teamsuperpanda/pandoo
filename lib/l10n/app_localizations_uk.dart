@@ -244,10 +244,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Імпортувати резервну копію';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Імпортувати резервну копію';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsUk extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'У цій резервній копії $lists списків і $items елементів.\n$newLists списків нові, а $replacedLists уже існують.\n$newItems елементів нові, а $replacedItems уже існують.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Заміна видаляє всі поточні списки. Спершу зберігається резервна копія.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Об\'єднати';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Замінити все';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Імпорт завершено';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Імпортовано $lists списків і $items елементів.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Не вдалося імпортувати';
 }

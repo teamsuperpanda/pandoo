@@ -243,10 +243,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'बैकअप आयात करें';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'बैकअप आयात करें';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsHi extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'इस बैकअप में $lists सूचियाँ और $items आइटम हैं।\n$newLists सूचियाँ नई हैं और $replacedLists पहले से मौजूद हैं।\n$newItems आइटम नए हैं और $replacedItems पहले से मौजूद हैं।';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'बदलने पर सभी मौजूदा सूचियाँ हट जाती हैं। पहले एक बैकअप सहेजा जाता है।';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'मिलाएँ';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'सभी बदलें';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'आयात पूर्ण';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists सूचियाँ और $items आइटम आयात किए गए।';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'आयात विफल';
 }

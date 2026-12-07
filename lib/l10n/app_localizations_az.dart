@@ -244,10 +244,10 @@ class AppLocalizationsAz extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Ehtiyat nüsxəni idxal et';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Ehtiyat nüsxəni idxal et';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsAz extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Bu ehtiyat nüsxədə $lists siyahı və $items element var.\n$newLists siyahı yenidir və $replacedLists artıq mövcuddur.\n$newItems element yenidir və $replacedItems artıq mövcuddur.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Dəyişdirmə bütün mövcud siyahıları silir. Əvvəlcə ehtiyat nüsxə saxlanılır.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Birləşdir';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Hamısını dəyişdir';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'İdxal tamamlandı';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists siyahı və $items element idxal edildi.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'İdxal alınmadı';
 }

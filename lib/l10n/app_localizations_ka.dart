@@ -244,10 +244,10 @@ class AppLocalizationsKa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'სარეზერვო ასლის იმპორტი';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'სარეზერვო ასლის იმპორტი';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsKa extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ამ სარეზერვო ასლშია $lists სია და $items ერთეული.\n$newLists სია ახალია და $replacedLists უკვე არსებობს.\n$newItems ერთეული ახალია და $replacedItems უკვე არსებობს.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'ჩანაცვლება შლის ყველა მიმდინარე სიას. ჯერ ინახება სარეზერვო ასლი.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'გაერთიანება';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'ყველას ჩანაცვლება';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'იმპორტი დასრულდა';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'იმპორტირებულია $lists სია და $items ერთეული.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'იმპორტი ვერ მოხერხდა';
 }

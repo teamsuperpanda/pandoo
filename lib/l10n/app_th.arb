@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "นำเข้าข้อมูลสำรอง",
+    "importPreviewTitle": "นำเข้าข้อมูลสำรอง",
+    "importPreviewMessage": "ข้อมูลสำรองนี้มี {lists} รายการ และ {items} รายการย่อย\n{newLists} รายการเป็นรายการใหม่ และ {replacedLists} มีอยู่แล้ว\n{newItems} รายการย่อยเป็นรายการใหม่ และ {replacedItems} มีอยู่แล้ว",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "การแทนที่จะลบรายการปัจจุบันทั้งหมด ระบบจะบันทึกข้อมูลสำรองก่อน",
+    "importMerge": "รวม",
+    "importReplace": "แทนที่ทั้งหมด",
+    "importCompleteTitle": "นำเข้าเสร็จสิ้น",
+    "importCompleteMessage": "นำเข้า {lists} รายการ และ {items} รายการย่อยแล้ว",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "การนำเข้าล้มเหลว"
 }

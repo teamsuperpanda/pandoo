@@ -244,10 +244,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importar copia de seguridad';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importar copia de seguridad';
 
   @override
   String importPreviewMessage(
@@ -258,29 +258,29 @@ class AppLocalizationsEs extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Esta copia de seguridad tiene $lists listas y $items elementos.\n$newLists listas son nuevas y $replacedLists ya existen.\n$newItems elementos son nuevos y $replacedItems ya existen.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Reemplazar elimina todas las listas actuales. Primero se guarda una copia de seguridad.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Combinar';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Reemplazar todo';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importación completada';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Se importaron $lists listas y $items elementos.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Error al importar';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -382,4 +382,43 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importar copia de seguridad';
+
+  @override
+  String get importPreviewTitle => 'Importar copia de seguridad';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Esta copia de seguridad tiene $lists listas y $items elementos.\n$newLists listas son nuevas y $replacedLists ya existen.\n$newItems elementos son nuevos y $replacedItems ya existen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Reemplazar elimina todas las listas actuales. Primero se guarda una copia de seguridad.';
+
+  @override
+  String get importMerge => 'Combinar';
+
+  @override
+  String get importReplace => 'Reemplazar todo';
+
+  @override
+  String get importCompleteTitle => 'Importación completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Se importaron $lists listas y $items elementos.';
+  }
+
+  @override
+  String get importFailedTitle => 'Error al importar';
 }

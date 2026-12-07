@@ -244,10 +244,10 @@ class AppLocalizationsHy extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Ներմուծել պահուստային պատճեն';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Ներմուծել պահուստային պատճեն';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsHy extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Այս պահուստային պատճենն ունի $lists ցանկ և $items տարր։\n$newLists ցանկ նոր է, իսկ $replacedLists արդեն գոյություն ունի։\n$newItems տարր նոր է, իսկ $replacedItems արդեն գոյություն ունի։';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Փոխարինելը ջնջում է բոլոր ընթացիկ ցանկերը։ Նախ պահվում է պահուստային պատճեն։';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Միավորել';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Փոխարինել բոլորը';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Ներմուծումն ավարտված է';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Ներմուծվեց $lists ցանկ և $items տարր։';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Ներմուծումը ձախողվեց';
 }

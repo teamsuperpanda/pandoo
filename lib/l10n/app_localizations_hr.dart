@@ -243,10 +243,10 @@ class AppLocalizationsHr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Uvezi sigurnosnu kopiju';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Uvezi sigurnosnu kopiju';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsHr extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Ova sigurnosna kopija ima $lists popisa i $items stavki.\n$newLists popisa je novo, a $replacedLists već postoji.\n$newItems stavki je novo, a $replacedItems već postoji.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Zamjena briše sve trenutne popise. Najprije se sprema sigurnosna kopija.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Spoji';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Zamijeni sve';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Uvoz dovršen';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Uvezeno $lists popisa i $items stavki.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Uvoz nije uspio';
 }

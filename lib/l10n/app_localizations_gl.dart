@@ -244,10 +244,10 @@ class AppLocalizationsGl extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importar copia de seguridade';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importar copia de seguridade';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsGl extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Esta copia de seguridade ten $lists listas e $items elementos.\n$newLists listas son novas e $replacedLists xa existen.\n$newItems elementos son novos e $replacedItems xa existen.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Substituír elimina todas as listas actuais. Primeiro gárdase unha copia de seguridade.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Combinar';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Substituír todo';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importación completada';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Importáronse $lists listas e $items elementos.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Produciuse un erro na importación';
 }

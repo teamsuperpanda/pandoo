@@ -244,10 +244,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importă copie de siguranță';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importă copie de siguranță';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsRo extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Această copie de siguranță are $lists liste și $items elemente.\n$newLists liste sunt noi și $replacedLists există deja.\n$newItems elemente sunt noi și $replacedItems există deja.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Înlocuirea șterge toate listele curente. Mai întâi se salvează o copie de siguranță.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Îmbină';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Înlocuiește tot';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Import finalizat';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'S-au importat $lists liste și $items elemente.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Importul a eșuat';
 }

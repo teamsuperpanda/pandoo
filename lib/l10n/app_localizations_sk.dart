@@ -244,10 +244,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importovať zálohu';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importovať zálohu';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsSk extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Táto záloha obsahuje $lists zoznamov a $items položiek.\n$newLists zoznamov je nových a $replacedLists už existuje.\n$newItems položiek je nových a $replacedItems už existuje.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Nahradenie vymaže všetky aktuálne zoznamy. Najprv sa uloží záloha.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Zlúčiť';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Nahradiť všetko';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Import dokončený';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Importovaných $lists zoznamov a $items položiek.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Import zlyhal';
 }

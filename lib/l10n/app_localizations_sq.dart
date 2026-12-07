@@ -244,10 +244,10 @@ class AppLocalizationsSq extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importo kopje rezervë';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importo kopje rezervë';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsSq extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Kjo kopje rezervë ka $lists lista dhe $items artikuj.\n$newLists lista janë të reja dhe $replacedLists ekzistojnë tashmë.\n$newItems artikuj janë të re dhe $replacedItems ekzistojnë tashmë.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Zëvendësimi fshin të gjitha listat aktuale. Së pari ruhet një kopje rezervë.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Bashko';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Zëvendëso të gjitha';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importimi përfundoi';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'U importuan $lists lista dhe $items artikuj.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Importimi dështoi';
 }

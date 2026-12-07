@@ -244,10 +244,10 @@ class AppLocalizationsAf extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Voer rugsteun in';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Voer rugsteun in';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsAf extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Hierdie rugsteun het $lists lyste en $items items.\n$newLists lyste is nuut en $replacedLists bestaan reeds.\n$newItems items is nuut en $replacedItems bestaan reeds.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Vervang verwyder elke huidige lys. \'n Rugsteun word eers gestoor.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Saamvoeg';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Vervang alles';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Invoer voltooi';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'Het $lists lyste en $items items ingevoer.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Invoer het misluk';
 }

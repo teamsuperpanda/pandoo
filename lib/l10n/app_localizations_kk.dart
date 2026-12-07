@@ -244,10 +244,10 @@ class AppLocalizationsKk extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Сақтық көшірмені импорттау';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Сақтық көшірмені импорттау';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsKk extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Бұл сақтық көшірмеде $lists тізім және $items элемент бар.\n$newLists тізім жаңа, ал $replacedLists бұрыннан бар.\n$newItems элемент жаңа, ал $replacedItems бұрыннан бар.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Ауыстыру барлық ағымдағы тізімді жояды. Алдымен сақтық көшірме сақталады.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Біріктіру';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Барлығын ауыстыру';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Импорт аяқталды';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists тізім және $items элемент импортталды.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Импорт сәтсіз аяқталды';
 }

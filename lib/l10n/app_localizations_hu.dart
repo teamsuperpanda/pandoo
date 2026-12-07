@@ -244,10 +244,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Biztonsági másolat importálása';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Biztonsági másolat importálása';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsHu extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Ez a biztonsági másolat $lists listát és $items elemet tartalmaz.\n$newLists lista új, és $replacedLists már létezik.\n$newItems elem új, és $replacedItems már létezik.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Összefésülés';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Összes cseréje';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importálás kész';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists lista és $items elem importálva.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Az importálás sikertelen';
 }

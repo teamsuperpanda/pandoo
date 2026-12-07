@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Back-up importeren",
+    "importPreviewTitle": "Back-up importeren",
+    "importPreviewMessage": "Deze back-up heeft {lists} lijsten en {items} items.\n{newLists} lijsten zijn nieuw en {replacedLists} bestaan al.\n{newItems} items zijn nieuw en {replacedItems} bestaan al.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Vervangen verwijdert alle huidige lijsten. Eerst wordt een back-up opgeslagen.",
+    "importMerge": "Samenvoegen",
+    "importReplace": "Alles vervangen",
+    "importCompleteTitle": "Import voltooid",
+    "importCompleteMessage": "{lists} lijsten en {items} items geïmporteerd.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import mislukt"
 }

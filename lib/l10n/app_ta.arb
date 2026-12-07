@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "காப்புப்பிரதியை இறக்குமதி செய்",
+    "importPreviewTitle": "காப்புப்பிரதியை இறக்குமதி செய்",
+    "importPreviewMessage": "இந்த காப்புப்பிரதியில் {lists} பட்டியல்களும் {items} உருப்படிகளும் உள்ளன.\n{newLists} பட்டியல்கள் புதியவை, {replacedLists} ஏற்கனவே உள்ளன.\n{newItems} உருப்படிகள் புதியவை, {replacedItems} ஏற்கனவே உள்ளன.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "மாற்றீடு தற்போதைய அனைத்து பட்டியல்களையும் நீக்கும். முதலில் ஒரு காப்புப்பிரதி சேமிக்கப்படும்.",
+    "importMerge": "இணை",
+    "importReplace": "அனைத்தையும் மாற்று",
+    "importCompleteTitle": "இறக்குமதி முடிந்தது",
+    "importCompleteMessage": "{lists} பட்டியல்களும் {items} உருப்படிகளும் இறக்குமதி செய்யப்பட்டன.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "இறக்குமதி தோல்வியடைந்தது"
 }

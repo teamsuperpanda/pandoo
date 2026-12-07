@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "وارد کردن نسخه پشتیبان",
+    "importPreviewTitle": "وارد کردن نسخه پشتیبان",
+    "importPreviewMessage": "این نسخه پشتیبان {lists} فهرست و {items} مورد دارد.\n{newLists} فهرست جدید است و {replacedLists} از قبل وجود دارد.\n{newItems} مورد جدید است و {replacedItems} از قبل وجود دارد.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "جایگزینی همه فهرست‌های فعلی را حذف می‌کند. ابتدا یک نسخه پشتیبان ذخیره می‌شود.",
+    "importMerge": "ادغام",
+    "importReplace": "جایگزینی همه",
+    "importCompleteTitle": "وارد کردن کامل شد",
+    "importCompleteMessage": "{lists} فهرست و {items} مورد وارد شد.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "وارد کردن ناموفق بود"
 }

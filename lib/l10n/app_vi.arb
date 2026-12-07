@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Nhập bản sao lưu",
+    "importPreviewTitle": "Nhập bản sao lưu",
+    "importPreviewMessage": "Bản sao lưu này có {lists} danh sách và {items} mục.\n{newLists} danh sách là mới và {replacedLists} đã tồn tại.\n{newItems} mục là mới và {replacedItems} đã tồn tại.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Thay thế sẽ xóa mọi danh sách hiện tại. Một bản sao lưu được lưu trước.",
+    "importMerge": "Hợp nhất",
+    "importReplace": "Thay thế tất cả",
+    "importCompleteTitle": "Nhập hoàn tất",
+    "importCompleteMessage": "Đã nhập {lists} danh sách và {items} mục.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Nhập thất bại"
 }

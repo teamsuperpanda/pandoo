@@ -243,10 +243,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'وارد کردن نسخه پشتیبان';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'وارد کردن نسخه پشتیبان';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsFa extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'این نسخه پشتیبان $lists فهرست و $items مورد دارد.\n$newLists فهرست جدید است و $replacedLists از قبل وجود دارد.\n$newItems مورد جدید است و $replacedItems از قبل وجود دارد.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'جایگزینی همه فهرست‌های فعلی را حذف می‌کند. ابتدا یک نسخه پشتیبان ذخیره می‌شود.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'ادغام';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'جایگزینی همه';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'وارد کردن کامل شد';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists فهرست و $items مورد وارد شد.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'وارد کردن ناموفق بود';
 }

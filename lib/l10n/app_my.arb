@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "အရန်မိတ္တူ တင်သွင်းရန်",
+    "importPreviewTitle": "အရန်မိတ္တူ တင်သွင်းရန်",
+    "importPreviewMessage": "ဤအရန်မိတ္တူတွင် စာရင်း {lists} ခုနှင့် ပစ္စည်း {items} ခု ရှိသည်။\nစာရင်း {newLists} ခုသည် အသစ်ဖြစ်ပြီး {replacedLists} ခု ရှိပြီးဖြစ်သည်။\nပစ္စည်း {newItems} ခုသည် အသစ်ဖြစ်ပြီး {replacedItems} ခု ရှိပြီးဖြစ်သည်။",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "အစားထိုးခြင်းသည် လက်ရှိစာရင်းအားလုံးကို ဖျက်ပစ်သည်။ ဦးစွာ အရန်မိတ္တူကို သိမ်းဆည်းသည်။",
+    "importMerge": "ပေါင်းစည်းရန်",
+    "importReplace": "အားလုံး အစားထိုးရန်",
+    "importCompleteTitle": "တင်သွင်းမှု ပြီးစီးသည်",
+    "importCompleteMessage": "စာရင်း {lists} ခုနှင့် ပစ္စည်း {items} ခုကို တင်သွင်းပြီးပါပြီ။",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "တင်သွင်းမှု မအောင်မြင်ပါ"
 }

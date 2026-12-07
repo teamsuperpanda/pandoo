@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "ייבא גיבוי",
+    "importPreviewTitle": "ייבא גיבוי",
+    "importPreviewMessage": "לגיבוי הזה יש {lists} רשימות ו־{items} פריטים.\n{newLists} רשימות חדשות ו־{replacedLists} כבר קיימות.\n{newItems} פריטים חדשים ו־{replacedItems} כבר קיימים.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "החלפה מוחקת את כל הרשימות הנוכחיות. קודם נשמר גיבוי.",
+    "importMerge": "מזג",
+    "importReplace": "החלף הכול",
+    "importCompleteTitle": "הייבוא הושלם",
+    "importCompleteMessage": "יובאו {lists} רשימות ו־{items} פריטים.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "הייבוא נכשל"
 }

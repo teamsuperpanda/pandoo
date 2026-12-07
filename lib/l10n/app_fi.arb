@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Tuo varmuuskopio",
+    "importPreviewTitle": "Tuo varmuuskopio",
+    "importPreviewMessage": "Tässä varmuuskopiossa on {lists} listaa ja {items} kohdetta.\n{newLists} listaa on uusia ja {replacedLists} on jo olemassa.\n{newItems} kohdetta on uusia ja {replacedItems} on jo olemassa.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Korvaaminen poistaa kaikki nykyiset listat. Ensin tallennetaan varmuuskopio.",
+    "importMerge": "Yhdistä",
+    "importReplace": "Korvaa kaikki",
+    "importCompleteTitle": "Tuonti valmis",
+    "importCompleteMessage": "Tuotiin {lists} listaa ja {items} kohdetta.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Tuonti epäonnistui"
 }

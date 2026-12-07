@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "استيراد نسخة احتياطية",
+    "importPreviewTitle": "استيراد نسخة احتياطية",
+    "importPreviewMessage": "تحتوي هذه النسخة الاحتياطية على {lists} قوائم و{items} عناصر.\n{newLists} قوائم جديدة و{replacedLists} موجودة بالفعل.\n{newItems} عناصر جديدة و{replacedItems} موجودة بالفعل.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "الاستبدال يحذف كل القوائم الحالية. يتم حفظ نسخة احتياطية أولاً.",
+    "importMerge": "دمج",
+    "importReplace": "استبدال الكل",
+    "importCompleteTitle": "اكتمل الاستيراد",
+    "importCompleteMessage": "تم استيراد {lists} قوائم و{items} عناصر.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "فشل الاستيراد"
 }

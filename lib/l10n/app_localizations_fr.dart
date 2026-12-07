@@ -244,10 +244,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'Importer une sauvegarde';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'Importer une sauvegarde';
 
   @override
   String importPreviewMessage(
@@ -258,29 +258,29 @@ class AppLocalizationsFr extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'Fusionner';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'Tout remplacer';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'Importation terminée';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists listes et $items éléments importés.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'Échec de l\'importation';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -382,6 +382,45 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importer une sauvegarde';
+
+  @override
+  String get importPreviewTitle => 'Importer une sauvegarde';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
+
+  @override
+  String get importMerge => 'Fusionner';
+
+  @override
+  String get importReplace => 'Tout remplacer';
+
+  @override
+  String get importCompleteTitle => 'Importation terminée';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists listes et $items éléments importés.';
+  }
+
+  @override
+  String get importFailedTitle => 'Échec de l\'importation';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -483,4 +522,43 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importer une sauvegarde';
+
+  @override
+  String get importPreviewTitle => 'Importer une sauvegarde';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
+
+  @override
+  String get importMerge => 'Fusionner';
+
+  @override
+  String get importReplace => 'Tout remplacer';
+
+  @override
+  String get importCompleteTitle => 'Importation terminée';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists listes et $items éléments importés.';
+  }
+
+  @override
+  String get importFailedTitle => 'Échec de l\'importation';
 }

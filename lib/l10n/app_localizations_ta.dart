@@ -244,10 +244,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'காப்புப்பிரதியை இறக்குமதி செய்';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'காப்புப்பிரதியை இறக்குமதி செய்';
 
   @override
   String importPreviewMessage(
@@ -258,27 +258,27 @@ class AppLocalizationsTa extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'இந்த காப்புப்பிரதியில் $lists பட்டியல்களும் $items உருப்படிகளும் உள்ளன.\n$newLists பட்டியல்கள் புதியவை, $replacedLists ஏற்கனவே உள்ளன.\n$newItems உருப்படிகள் புதியவை, $replacedItems ஏற்கனவே உள்ளன.';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'மாற்றீடு தற்போதைய அனைத்து பட்டியல்களையும் நீக்கும். முதலில் ஒரு காப்புப்பிரதி சேமிக்கப்படும்.';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'இணை';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'அனைத்தையும் மாற்று';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'இறக்குமதி முடிந்தது';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '$lists பட்டியல்களும் $items உருப்படிகளும் இறக்குமதி செய்யப்பட்டன.';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'இறக்குமதி தோல்வியடைந்தது';
 }

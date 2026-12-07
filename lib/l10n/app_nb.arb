@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importer sikkerhetskopi",
+    "importPreviewTitle": "Importer sikkerhetskopi",
+    "importPreviewMessage": "Denne sikkerhetskopien har {lists} lister og {items} elementer.\n{newLists} lister er nye, og {replacedLists} finnes allerede.\n{newItems} elementer er nye, og {replacedItems} finnes allerede.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Erstatning sletter alle gjeldende lister. En sikkerhetskopi lagres først.",
+    "importMerge": "Slå sammen",
+    "importReplace": "Erstatt alle",
+    "importCompleteTitle": "Import fullført",
+    "importCompleteMessage": "Importerte {lists} lister og {items} elementer.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importen mislyktes"
 }

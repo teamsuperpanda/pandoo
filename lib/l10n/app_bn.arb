@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "ব্যাকআপ আমদানি করুন",
+    "importPreviewTitle": "ব্যাকআপ আমদানি করুন",
+    "importPreviewMessage": "এই ব্যাকআপে {lists}টি তালিকা এবং {items}টি আইটেম আছে।\n{newLists}টি তালিকা নতুন এবং {replacedLists}টি আগে থেকেই আছে।\n{newItems}টি আইটেম নতুন এবং {replacedItems}টি আগে থেকেই আছে।",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "প্রতিস্থাপন সব বর্তমান তালিকা মুছে ফেলে। আগে একটি ব্যাকআপ সংরক্ষণ করা হয়।",
+    "importMerge": "একত্র করুন",
+    "importReplace": "সব প্রতিস্থাপন করুন",
+    "importCompleteTitle": "আমদানি সম্পন্ন",
+    "importCompleteMessage": "{lists}টি তালিকা এবং {items}টি আইটেম আমদানি করা হয়েছে।",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "আমদানি ব্যর্থ হয়েছে"
 }

@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Імпортувати резервну копію",
+    "importPreviewTitle": "Імпортувати резервну копію",
+    "importPreviewMessage": "У цій резервній копії {lists} списків і {items} елементів.\n{newLists} списків нові, а {replacedLists} уже існують.\n{newItems} елементів нові, а {replacedItems} уже існують.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Заміна видаляє всі поточні списки. Спершу зберігається резервна копія.",
+    "importMerge": "Об'єднати",
+    "importReplace": "Замінити все",
+    "importCompleteTitle": "Імпорт завершено",
+    "importCompleteMessage": "Імпортовано {lists} списків і {items} елементів.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не вдалося імпортувати"
 }

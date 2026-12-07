@@ -243,10 +243,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => 'นำเข้าข้อมูลสำรอง';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => 'นำเข้าข้อมูลสำรอง';
 
   @override
   String importPreviewMessage(
@@ -257,27 +257,27 @@ class AppLocalizationsTh extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return 'ข้อมูลสำรองนี้มี $lists รายการ และ $items รายการย่อย\n$newLists รายการเป็นรายการใหม่ และ $replacedLists มีอยู่แล้ว\n$newItems รายการย่อยเป็นรายการใหม่ และ $replacedItems มีอยู่แล้ว';
   }
 
   @override
   String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+      'การแทนที่จะลบรายการปัจจุบันทั้งหมด ระบบจะบันทึกข้อมูลสำรองก่อน';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => 'รวม';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => 'แทนที่ทั้งหมด';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => 'นำเข้าเสร็จสิ้น';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return 'นำเข้า $lists รายการ และ $items รายการย่อยแล้ว';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => 'การนำเข้าล้มเหลว';
 }

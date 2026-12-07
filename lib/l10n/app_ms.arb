@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Import sandaran",
+    "importPreviewTitle": "Import sandaran",
+    "importPreviewMessage": "Sandaran ini mempunyai {lists} senarai dan {items} item.\n{newLists} senarai baharu dan {replacedLists} sudah wujud.\n{newItems} item baharu dan {replacedItems} sudah wujud.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ganti memadam semua senarai semasa. Sandaran disimpan terlebih dahulu.",
+    "importMerge": "Gabung",
+    "importReplace": "Ganti semua",
+    "importCompleteTitle": "Import selesai",
+    "importCompleteMessage": "{lists} senarai dan {items} item diimport.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import gagal"
 }

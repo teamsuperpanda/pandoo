@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "백업 가져오기",
+    "importPreviewTitle": "백업 가져오기",
+    "importPreviewMessage": "이 백업에는 목록 {lists}개와 항목 {items}개가 있습니다.\n목록 {newLists}개는 새 것이고 {replacedLists}개는 이미 있습니다.\n항목 {newItems}개는 새 것이고 {replacedItems}개는 이미 있습니다.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "바꾸면 현재 목록이 모두 삭제됩니다. 먼저 백업이 저장됩니다.",
+    "importMerge": "병합",
+    "importReplace": "모두 바꾸기",
+    "importCompleteTitle": "가져오기 완료",
+    "importCompleteMessage": "목록 {lists}개와 항목 {items}개를 가져왔습니다.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "가져오기 실패"
 }

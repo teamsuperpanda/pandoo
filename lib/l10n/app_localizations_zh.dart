@@ -243,10 +243,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'The backup could not be written. Try again.';
 
   @override
-  String get importBackup => 'Import backup';
+  String get importBackup => '导入备份';
 
   @override
-  String get importPreviewTitle => 'Import backup';
+  String get importPreviewTitle => '导入备份';
 
   @override
   String importPreviewMessage(
@@ -257,29 +257,28 @@ class AppLocalizationsZh extends AppLocalizations {
     Object newItems,
     Object replacedItems,
   ) {
-    return 'This backup has $lists lists and $items items.\n$newLists lists are new and $replacedLists already exist.\n$newItems items are new and $replacedItems already exist.';
+    return '此备份包含 $lists 个列表和 $items 个项目。\n$newLists 个列表是新的，$replacedLists 个已存在。\n$newItems 个项目是新的，$replacedItems 个已存在。';
   }
 
   @override
-  String get importReplaceHint =>
-      'Replace deletes every current list. A backup is saved first.';
+  String get importReplaceHint => '替换会删除所有当前列表。系统会先保存一份备份。';
 
   @override
-  String get importMerge => 'Merge';
+  String get importMerge => '合并';
 
   @override
-  String get importReplace => 'Replace all';
+  String get importReplace => '全部替换';
 
   @override
-  String get importCompleteTitle => 'Import complete';
+  String get importCompleteTitle => '导入完成';
 
   @override
   String importCompleteMessage(Object lists, Object items) {
-    return 'Imported $lists lists and $items items.';
+    return '已导入 $lists 个列表和 $items 个项目。';
   }
 
   @override
-  String get importFailedTitle => 'Import failed';
+  String get importFailedTitle => '导入失败';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -380,6 +379,44 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => '导入备份';
+
+  @override
+  String get importPreviewTitle => '导入备份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此备份包含 $lists 个列表和 $items 个项目。\n$newLists 个列表是新的，$replacedLists 个已存在。\n$newItems 个项目是新的，$replacedItems 个已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '替换会删除所有当前列表。系统会先保存一份备份。';
+
+  @override
+  String get importMerge => '合并';
+
+  @override
+  String get importReplace => '全部替换';
+
+  @override
+  String get importCompleteTitle => '导入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已导入 $lists 个列表和 $items 个项目。';
+  }
+
+  @override
+  String get importFailedTitle => '导入失败';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -480,6 +517,44 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => '匯入備份';
+
+  @override
+  String get importPreviewTitle => '匯入備份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此備份包含 $lists 個清單和 $items 個項目。\n$newLists 個清單是新的，$replacedLists 個已存在。\n$newItems 個項目是新的，$replacedItems 個已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '取代會刪除所有目前清單。系統會先儲存一份備份。';
+
+  @override
+  String get importMerge => '合併';
+
+  @override
+  String get importReplace => '全部取代';
+
+  @override
+  String get importCompleteTitle => '匯入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已匯入 $lists 個清單和 $items 個項目。';
+  }
+
+  @override
+  String get importFailedTitle => '匯入失敗';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -580,4 +655,42 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => '匯入備份';
+
+  @override
+  String get importPreviewTitle => '匯入備份';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '此備份包含 $lists 個清單和 $items 個項目。\n$newLists 個清單是新的，$replacedLists 個已存在。\n$newItems 個項目是新的，$replacedItems 個已存在。';
+  }
+
+  @override
+  String get importReplaceHint => '取代會刪除所有目前清單。系統會先儲存一份備份。';
+
+  @override
+  String get importMerge => '合併';
+
+  @override
+  String get importReplace => '全部取代';
+
+  @override
+  String get importCompleteTitle => '匯入完成';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '已匯入 $lists 個清單和 $items 個項目。';
+  }
+
+  @override
+  String get importFailedTitle => '匯入失敗';
 }

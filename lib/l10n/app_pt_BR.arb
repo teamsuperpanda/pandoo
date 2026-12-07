@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importar backup",
+    "importPreviewTitle": "Importar backup",
+    "importPreviewMessage": "Este backup tem {lists} listas e {items} itens.\n{newLists} listas são novas e {replacedLists} já existem.\n{newItems} itens são novos e {replacedItems} já existem.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituir exclui todas as listas atuais. Um backup é salvo primeiro.",
+    "importMerge": "Mesclar",
+    "importReplace": "Substituir tudo",
+    "importCompleteTitle": "Importação concluída",
+    "importCompleteMessage": "{lists} listas e {items} itens importados.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Falha na importação"
 }

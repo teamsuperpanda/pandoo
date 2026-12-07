@@ -48,5 +48,30 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Uvezi sigurnosnu kopiju",
+    "importPreviewTitle": "Uvezi sigurnosnu kopiju",
+    "importPreviewMessage": "Ova sigurnosna kopija ima {lists} popisa i {items} stavki.\n{newLists} popisa je novo, a {replacedLists} već postoji.\n{newItems} stavki je novo, a {replacedItems} već postoji.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamjena briše sve trenutne popise. Najprije se sprema sigurnosna kopija.",
+    "importMerge": "Spoji",
+    "importReplace": "Zamijeni sve",
+    "importCompleteTitle": "Uvoz dovršen",
+    "importCompleteMessage": "Uvezeno {lists} popisa i {items} stavki.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Uvoz nije uspio"
 }
