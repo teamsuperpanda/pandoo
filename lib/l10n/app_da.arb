@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igen.",
     "archive": "Arkiv",
     "archiveEmpty": "Ingen arkiverede elementer",
-    "restore": "Gendan"
+    "restore": "Gendan",
+    "permanentDelete": "Slet permanent",
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes."
 }

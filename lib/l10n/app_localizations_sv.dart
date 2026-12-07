@@ -307,4 +307,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get restore => 'Återställ';
+
+  @override
+  String get permanentDelete => 'Ta bort permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ta bort \"$listTitle\" permanent? Detta kan inte ångras.';
+  }
 }

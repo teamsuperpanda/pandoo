@@ -307,4 +307,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get restore => 'بازیابی';
+
+  @override
+  String get permanentDelete => 'حذف دائمی';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.';
+  }
 }

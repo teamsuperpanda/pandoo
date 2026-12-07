@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Fișierul nu a putut fi partajat. Încearcă din nou.",
     "archive": "Arhivă",
     "archiveEmpty": "Niciun element arhivat",
-    "restore": "Restabilește"
+    "restore": "Restabilește",
+    "permanentDelete": "Șterge definitiv",
+    "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată."
 }

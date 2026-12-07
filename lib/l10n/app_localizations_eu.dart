@@ -309,4 +309,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get restore => 'Berreskuratu';
+
+  @override
+  String get permanentDelete => 'Ezabatu betirako';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" betirako ezabatu? Hau ezin da desegin.';
+  }
 }

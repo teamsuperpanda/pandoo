@@ -307,4 +307,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get restore => 'Pulihkan';
+
+  @override
+  String get permanentDelete => 'Padam secara kekal';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Padam \"$listTitle\" secara kekal? Tindakan ini tidak boleh dibatalkan.';
+  }
 }

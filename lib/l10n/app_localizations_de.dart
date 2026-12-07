@@ -309,4 +309,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restore => 'Wiederherstellen';
+
+  @override
+  String get permanentDelete => 'Endgültig löschen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" endgültig löschen? Das kann nicht rückgängig gemacht werden.';
+  }
 }

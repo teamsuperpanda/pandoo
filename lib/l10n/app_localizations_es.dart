@@ -309,6 +309,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Eliminar permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -477,4 +485,12 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Eliminar permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
+  }
 }

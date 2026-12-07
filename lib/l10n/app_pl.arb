@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie.",
     "archive": "Archiwum",
     "archiveEmpty": "Brak zarchiwizowanych elementów",
-    "restore": "Przywróć"
+    "restore": "Przywróć",
+    "permanentDelete": "Usuń trwale",
+    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć."
 }

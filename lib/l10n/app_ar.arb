@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "تعذّرت مشاركة الملف. حاول مرة أخرى.",
     "archive": "أرشيف",
     "archiveEmpty": "لا توجد عناصر مؤرشفة",
-    "restore": "استعادة"
+    "restore": "استعادة",
+    "permanentDelete": "حذف نهائي",
+    "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك."
 }

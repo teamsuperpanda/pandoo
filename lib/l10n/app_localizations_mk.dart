@@ -309,4 +309,12 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get restore => 'Врати';
+
+  @override
+  String get permanentDelete => 'Трајно избриши';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Да се избрише \"$listTitle\" трајно? Ова не може да се поврати.';
+  }
 }

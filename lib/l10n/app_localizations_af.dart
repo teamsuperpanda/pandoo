@@ -309,4 +309,12 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get restore => 'Herstel';
+
+  @override
+  String get permanentDelete => 'Verwyder permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Wil jy \"$listTitle\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.';
+  }
 }

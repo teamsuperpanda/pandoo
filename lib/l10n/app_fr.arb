@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Le fichier n'a pas pu être partagé. Réessayez.",
     "archive": "Archives",
     "archiveEmpty": "Aucun élément archivé",
-    "restore": "Restaurer"
+    "restore": "Restaurer",
+    "permanentDelete": "Supprimer définitivement",
+    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible."
 }

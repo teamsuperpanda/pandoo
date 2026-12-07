@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Није могуће поделити датотеку. Покушајте поново.",
     "archive": "Архива",
     "archiveEmpty": "Нема архивираних ставки",
-    "restore": "Врати"
+    "restore": "Врати",
+    "permanentDelete": "Трајно избриши",
+    "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати."
 }

@@ -308,4 +308,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get restore => 'மீட்டமை';
+
+  @override
+  String get permanentDelete => 'நிரந்தரமாக நீக்கு';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.';
+  }
 }

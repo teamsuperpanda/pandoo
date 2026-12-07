@@ -29,9 +29,9 @@ class ArchiveScreen extends StatelessWidget {
         await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: Semantics(header: true, child: Text(l10n.delete)),
+            title: Semantics(header: true, child: Text(l10n.permanentDelete)),
             content: Text(
-              l10n.deleteConfirmation(item.text),
+              l10n.permanentDeleteConfirmation(item.text),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             actions: [
@@ -45,7 +45,7 @@ class ArchiveScreen extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.error,
                   foregroundColor: Theme.of(context).colorScheme.onError,
                 ),
-                child: Text(l10n.delete),
+                child: Text(l10n.permanentDelete),
               ),
             ],
           ),

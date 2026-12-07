@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar.",
     "archive": "Arxiu",
     "archiveEmpty": "No hi ha elements arxivats",
-    "restore": "Restaura"
+    "restore": "Restaura",
+    "permanentDelete": "Suprimeix permanentment",
+    "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer."
 }

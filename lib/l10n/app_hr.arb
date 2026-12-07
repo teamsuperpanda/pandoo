@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Datoteku nije moguće podijeliti. Pokušajte ponovno.",
     "archive": "Arhiva",
     "archiveEmpty": "Nema arhiviranih stavki",
-    "restore": "Vrati"
+    "restore": "Vrati",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti."
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Die Datei konnte nicht geteilt werden. Versuche es erneut.",
     "archive": "Archiv",
     "archiveEmpty": "Keine archivierten Einträge",
-    "restore": "Wiederherstellen"
+    "restore": "Wiederherstellen",
+    "permanentDelete": "Endgültig löschen",
+    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden."
 }

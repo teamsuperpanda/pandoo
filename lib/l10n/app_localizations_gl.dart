@@ -309,4 +309,12 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Eliminar permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '¿Eliminar \"$listTitle\" permanentemente? Isto non se pode desfacer.';
+  }
 }

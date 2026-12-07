@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen.",
     "archive": "Arkisto",
     "archiveEmpty": "Ei arkistoituja kohteita",
-    "restore": "Palauta"
+    "restore": "Palauta",
+    "permanentDelete": "Poista pysyvästi",
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota."
 }

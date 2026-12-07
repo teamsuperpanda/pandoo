@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.",
     "archive": "Архив",
     "archiveEmpty": "Архивласан зүйл байхгүй",
-    "restore": "Сэргээх"
+    "restore": "Сэргээх",
+    "permanentDelete": "Бүрмөсөн устгах",
+    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй."
 }

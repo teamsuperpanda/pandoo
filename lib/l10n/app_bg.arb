@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Файлът не можа да бъде споделен. Опитайте отново.",
     "archive": "Архив",
     "archiveEmpty": "Няма архивирани елементи",
-    "restore": "Възстанови"
+    "restore": "Възстанови",
+    "permanentDelete": "Изтрий завинаги",
+    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено."
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Súbor sa nepodarilo zdieľať. Skúste to znova.",
     "archive": "Archív",
     "archiveEmpty": "Žiadne archivované položky",
-    "restore": "Obnoviť"
+    "restore": "Obnoviť",
+    "permanentDelete": "Trvalo odstrániť",
+    "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť."
 }

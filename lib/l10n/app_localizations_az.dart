@@ -308,4 +308,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get restore => 'Bərpa et';
+
+  @override
+  String get permanentDelete => 'Birdəfəlik sil';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.';
+  }
 }

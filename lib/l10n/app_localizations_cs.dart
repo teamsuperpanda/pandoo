@@ -309,4 +309,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get restore => 'Obnovit';
+
+  @override
+  String get permanentDelete => 'Trvale smazat';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Smazat \"$listTitle\" trvale? Tuto akci nelze vrátit zpět.';
+  }
 }

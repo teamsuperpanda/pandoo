@@ -308,4 +308,12 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get restore => 'Сэргээх';
+
+  @override
+  String get permanentDelete => 'Бүрмөсөн устгах';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.';
+  }
 }

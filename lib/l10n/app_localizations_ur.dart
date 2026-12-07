@@ -307,4 +307,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get restore => 'بحال کریں';
+
+  @override
+  String get permanentDelete => 'مستقل طور پر حذف کریں';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔';
+  }
 }

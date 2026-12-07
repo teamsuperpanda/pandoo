@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Datoteke ni bilo mogoče deliti. Poskusite znova.",
     "archive": "Arhiv",
     "archiveEmpty": "Ni arhiviranih elementov",
-    "restore": "Obnovi"
+    "restore": "Obnovi",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti."
 }

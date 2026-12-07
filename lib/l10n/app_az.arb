@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.",
     "archive": "Arxiv",
     "archiveEmpty": "Arxivlənmiş element yoxdur",
-    "restore": "Bərpa et"
+    "restore": "Bərpa et",
+    "permanentDelete": "Birdəfəlik sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz."
 }

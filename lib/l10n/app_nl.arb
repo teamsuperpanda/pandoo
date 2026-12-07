@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Het bestand kon niet worden gedeeld. Probeer het opnieuw.",
     "archive": "Archief",
     "archiveEmpty": "Geen gearchiveerde items",
-    "restore": "Herstellen"
+    "restore": "Herstellen",
+    "permanentDelete": "Permanent verwijderen",
+    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt."
 }

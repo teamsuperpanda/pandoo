@@ -305,4 +305,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get restore => '復元';
+
+  @override
+  String get permanentDelete => '完全に削除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '「$listTitle」を完全に削除しますか？この操作は元に戻せません。';
+  }
 }

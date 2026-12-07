@@ -309,4 +309,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get restore => 'Restabilește';
+
+  @override
+  String get permanentDelete => 'Șterge definitiv';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ștergi definitiv \"$listTitle\"? Această acțiune nu poate fi anulată.';
+  }
 }

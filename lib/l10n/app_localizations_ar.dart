@@ -306,4 +306,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restore => 'استعادة';
+
+  @override
+  String get permanentDelete => 'حذف نهائي';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'هل تريد حذف \"$listTitle\" نهائيًا؟ لا يمكن التراجع عن ذلك.';
+  }
 }

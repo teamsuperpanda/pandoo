@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Non se puido compartir o ficheiro. Téntao de novo.",
     "archive": "Arquivo",
     "archiveEmpty": "Non hai elementos arquivados",
-    "restore": "Restaurar"
+    "restore": "Restaurar",
+    "permanentDelete": "Eliminar permanentemente",
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer."
 }

@@ -318,11 +318,23 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
     id: _asString(json['id'], 'item id'),
     text: text,
     isCompleted: isCompleted,
-    isArchived: json['isArchived'] as bool? ?? false,
-    completedAt: completedAtRaw is String
-        ? DateTime.tryParse(completedAtRaw)
-        : null,
+    isArchived: _optionalBool(json['isArchived'], 'Backup item isArchived'),
+    completedAt: _optionalDate(completedAtRaw, 'Backup item completedAt'),
   );
+}
+
+bool _optionalBool(Object? value, String field) {
+  if (value == null) return false;
+  if (value is! bool) throw FormatException('$field must be a bool');
+  return value;
+}
+
+DateTime? _optionalDate(Object? value, String field) {
+  if (value == null) return null;
+  if (value is! String) throw FormatException('$field must be text');
+  final parsed = DateTime.tryParse(value);
+  if (parsed == null) throw FormatException('$field is not a date: $value');
+  return parsed;
 }
 
 Map<String, Object?> _asMap(Object? value, String what) {

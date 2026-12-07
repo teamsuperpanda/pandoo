@@ -309,4 +309,12 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get restore => 'Аднавіць';
+
+  @override
+  String get permanentDelete => 'Выдаліць назаўсёды';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Выдаліць \"$listTitle\" назаўсёды? Гэта нельга адмяніць.';
+  }
 }

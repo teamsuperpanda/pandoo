@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Не ўдалося абагуліць файл. Паспрабуйце яшчэ раз.",
     "archive": "Архіў",
     "archiveEmpty": "Няма архіўных элементаў",
-    "restore": "Аднавіць"
+    "restore": "Аднавіць",
+    "permanentDelete": "Выдаліць назаўсёды",
+    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць."
 }

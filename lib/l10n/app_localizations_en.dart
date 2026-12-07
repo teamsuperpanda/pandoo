@@ -307,6 +307,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -463,6 +471,14 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -619,6 +635,14 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -775,6 +799,14 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -931,6 +963,14 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1087,6 +1127,14 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1243,4 +1291,12 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get restore => 'Restore';
+
+  @override
+  String get permanentDelete => 'Permanently Delete';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanently delete \"$listTitle\"? This cannot be undone.';
+  }
 }

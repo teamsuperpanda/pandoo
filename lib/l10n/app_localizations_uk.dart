@@ -308,4 +308,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get restore => 'Відновити';
+
+  @override
+  String get permanentDelete => 'Видалити назавжди';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Видалити \"$listTitle\" назавжди? Це неможливо скасувати.';
+  }
 }

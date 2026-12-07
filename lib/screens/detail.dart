@@ -96,7 +96,10 @@ class _DetailScreenState extends State<DetailScreen> {
             builder: (context, box, _) {
               final list = box.get(_currentListTitle);
               final hasCompletedItems =
-                  list?.items.any((item) => item.isCompleted) ?? false;
+                  list?.items.any(
+                    (item) => item.isCompleted && !item.isArchived,
+                  ) ??
+                  false;
 
               return IconButton(
                 icon: Icon(

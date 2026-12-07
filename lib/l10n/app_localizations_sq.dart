@@ -308,4 +308,12 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get restore => 'Rikthe';
+
+  @override
+  String get permanentDelete => 'Fshi përgjithmonë';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Të fshihet \"$listTitle\" përgjithmonë? Kjo nuk mund të zhbëhet.';
+  }
 }

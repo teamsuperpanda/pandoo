@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit.",
     "archive": "Archive",
     "archiveEmpty": "Walang naka-archive na item",
-    "restore": "Ibalik"
+    "restore": "Ibalik",
+    "permanentDelete": "Permanent na tanggalin",
+    "permanentDeleteConfirmation": "Permanent na tanggalin ang \"{listTitle}\"? Hindi na ito maibabalik."
 }

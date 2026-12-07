@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։",
     "archive": "Արխիվ",
     "archiveEmpty": "Արխիվացված տարրեր չկան",
-    "restore": "Վերականգնել"
+    "restore": "Վերականգնել",
+    "permanentDelete": "Ընդմիշտ ջնջել",
+    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։"
 }

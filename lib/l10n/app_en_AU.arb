@@ -78,5 +78,7 @@
     "importRestoreFailedMessage": "The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.",
     "archive": "Archive",
     "archiveEmpty": "No archived items",
-    "restore": "Restore"
+    "restore": "Restore",
+    "permanentDelete": "Permanently Delete",
+    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone."
 }

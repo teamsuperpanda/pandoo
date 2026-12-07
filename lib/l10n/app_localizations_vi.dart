@@ -307,4 +307,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get restore => 'Khôi phục';
+
+  @override
+  String get permanentDelete => 'Xóa vĩnh viễn';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Xóa vĩnh viễn \"$listTitle\"? Không thể hoàn tác thao tác này.';
+  }
 }

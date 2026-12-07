@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro.",
     "archive": "Artxiboa",
     "archiveEmpty": "Ez dago elementu artxibaturik",
-    "restore": "Berreskuratu"
+    "restore": "Berreskuratu",
+    "permanentDelete": "Ezabatu betirako",
+    "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin."
 }

@@ -306,4 +306,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get restore => 'ወደነበረበት መልስ';
+
+  @override
+  String get permanentDelete => 'እስከመጨረሻ ሰርዝ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።';
+  }
 }

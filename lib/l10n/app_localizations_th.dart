@@ -306,4 +306,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get restore => 'กู้คืน';
+
+  @override
+  String get permanentDelete => 'ลบถาวร';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'ลบ \"$listTitle\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้';
+  }
 }

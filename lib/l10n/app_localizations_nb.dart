@@ -307,4 +307,12 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get restore => 'Gjenopprett';
+
+  @override
+  String get permanentDelete => 'Slett permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke angres.';
+  }
 }

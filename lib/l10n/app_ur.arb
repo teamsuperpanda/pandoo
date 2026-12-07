@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔",
     "archive": "محفوظ شدہ",
     "archiveEmpty": "کوئی محفوظ شدہ آئٹم نہیں",
-    "restore": "بحال کریں"
+    "restore": "بحال کریں",
+    "permanentDelete": "مستقل طور پر حذف کریں",
+    "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔"
 }

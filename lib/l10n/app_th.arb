@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง",
     "archive": "คลังเก็บ",
     "archiveEmpty": "ไม่มีรายการที่เก็บถาวร",
-    "restore": "กู้คืน"
+    "restore": "กู้คืน",
+    "permanentDelete": "ลบถาวร",
+    "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้"
 }

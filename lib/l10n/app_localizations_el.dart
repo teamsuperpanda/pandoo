@@ -309,4 +309,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get restore => 'Επαναφορά';
+
+  @override
+  String get permanentDelete => 'Οριστική διαγραφή';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Να διαγραφεί οριστικά το \"$listTitle\"; Αυτό δεν μπορεί να αναιρεθεί.';
+  }
 }

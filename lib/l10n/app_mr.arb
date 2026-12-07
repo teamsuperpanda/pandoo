@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "फाइल शेअर करता आली नाही. पुन्हा प्रयत्न करा.",
     "archive": "संग्रह",
     "archiveEmpty": "संग्रहित आयटम नाहीत",
-    "restore": "पुनर्संचयित करा"
+    "restore": "पुनर्संचयित करा",
+    "permanentDelete": "कायमचे हटवा",
+    "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही."
 }

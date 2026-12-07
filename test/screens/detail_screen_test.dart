@@ -343,6 +343,11 @@ void main() {
       ]);
       expect(find.text('Done one'), findsNothing);
 
+      final cleanButton = tester.widget<IconButton>(
+        find.widgetWithIcon(IconButton, Icons.cleaning_services_rounded),
+      );
+      expect(cleanButton.onPressed, isNull);
+
       tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
       await tester.pumpAndSettle();
 

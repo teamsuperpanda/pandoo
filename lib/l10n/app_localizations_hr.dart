@@ -308,4 +308,12 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get restore => 'Vrati';
+
+  @override
+  String get permanentDelete => 'Trajno izbriši';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trajno izbrisati \"$listTitle\"? To se ne može poništiti.';
+  }
 }

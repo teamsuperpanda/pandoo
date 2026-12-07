@@ -307,4 +307,12 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get restore => 'Վերականգնել';
+
+  @override
+  String get permanentDelete => 'Ընդմիշտ ջնջել';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ջնջե՞լ \"$listTitle\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։';
+  }
 }

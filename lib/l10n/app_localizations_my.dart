@@ -307,4 +307,12 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get restore => 'ပြန်လည်ရယူရန်';
+
+  @override
+  String get permanentDelete => 'အပြီးအပိုင် ဖျက်ပါ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။';
+  }
 }

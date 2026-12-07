@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.",
     "archive": "காப்பகம்",
     "archiveEmpty": "காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை",
-    "restore": "மீட்டமை"
+    "restore": "மீட்டமை",
+    "permanentDelete": "நிரந்தரமாக நீக்கு",
+    "permanentDeleteConfirmation": "\"{listTitle}\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது."
 }

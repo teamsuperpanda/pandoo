@@ -307,4 +307,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get restore => 'Visszaállítás';
+
+  @override
+  String get permanentDelete => 'Végleges törlés';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
+  }
 }

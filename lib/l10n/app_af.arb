@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Die lêer kon nie gedeel word nie. Probeer weer.",
     "archive": "Argief",
     "archiveEmpty": "Geen geargiveerde items nie",
-    "restore": "Herstel"
+    "restore": "Herstel",
+    "permanentDelete": "Verwyder permanent",
+    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie."
 }

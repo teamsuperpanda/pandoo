@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi.",
     "archive": "Arsip",
     "archiveEmpty": "Tidak ada item yang diarsipkan",
-    "restore": "Pulihkan"
+    "restore": "Pulihkan",
+    "permanentDelete": "Hapus permanen",
+    "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan."
 }

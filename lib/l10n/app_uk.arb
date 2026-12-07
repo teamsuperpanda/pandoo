@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Не вдалося поділитися файлом. Спробуйте ще раз.",
     "archive": "Архів",
     "archiveEmpty": "Немає архівованих елементів",
-    "restore": "Відновити"
+    "restore": "Відновити",
+    "permanentDelete": "Видалити назавжди",
+    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати."
 }

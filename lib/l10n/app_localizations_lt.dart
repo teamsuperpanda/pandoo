@@ -308,4 +308,12 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get restore => 'Atkurti';
+
+  @override
+  String get permanentDelete => 'Ištrinti visam laikui';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ištrinti \"$listTitle\" visam laikui? To atšaukti negalima.';
+  }
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב.",
     "archive": "ארכיון",
     "archiveEmpty": "אין פריטים בארכיון",
-    "restore": "שחזר"
+    "restore": "שחזר",
+    "permanentDelete": "מחיקה לצמיתות",
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו."
 }

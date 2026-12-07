@@ -306,4 +306,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get restore => 'שחזר';
+
+  @override
+  String get permanentDelete => 'מחיקה לצמיתות';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'למחוק את \"$listTitle\" לצמיתות? לא ניתן לבטל פעולה זו.';
+  }
 }

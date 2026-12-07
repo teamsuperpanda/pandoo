@@ -309,4 +309,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get restore => 'Palauta';
+
+  @override
+  String get permanentDelete => 'Poista pysyvästi';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Poistetaanko \"$listTitle\" pysyvästi? Tätä ei voi kumota.';
+  }
 }

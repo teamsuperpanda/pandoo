@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.",
     "archive": "არქივი",
     "archiveEmpty": "არქივში ელემენტები არ არის",
-    "restore": "აღდგენა"
+    "restore": "აღდგენა",
+    "permanentDelete": "სამუდამოდ წაშლა",
+    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია."
 }

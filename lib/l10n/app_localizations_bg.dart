@@ -309,4 +309,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get restore => 'Възстанови';
+
+  @override
+  String get permanentDelete => 'Изтрий завинаги';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Да се изтрие ли \"$listTitle\" завинаги? Това не може да бъде отменено.';
+  }
 }

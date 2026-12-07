@@ -307,4 +307,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restore => 'पुनर्स्थापित करें';
+
+  @override
+  String get permanentDelete => 'स्थायी रूप से हटाएं';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।';
+  }
 }

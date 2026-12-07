@@ -307,4 +307,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get restore => 'Ibalik';
+
+  @override
+  String get permanentDelete => 'Permanent na tanggalin';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Permanent na tanggalin ang \"$listTitle\"? Hindi na ito maibabalik.';
+  }
 }

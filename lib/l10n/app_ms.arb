@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Fail tidak dapat dikongsi. Cuba lagi.",
     "archive": "Arkib",
     "archiveEmpty": "Tiada item diarkibkan",
-    "restore": "Pulihkan"
+    "restore": "Pulihkan",
+    "permanentDelete": "Padam secara kekal",
+    "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan."
 }

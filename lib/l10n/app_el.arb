@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.",
     "archive": "Αρχείο",
     "archiveEmpty": "Δεν υπάρχουν αρχειοθετημένα στοιχεία",
-    "restore": "Επαναφορά"
+    "restore": "Επαναφορά",
+    "permanentDelete": "Οριστική διαγραφή",
+    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί."
 }

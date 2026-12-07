@@ -308,4 +308,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get restore => 'పునరుద్ధరించు';
+
+  @override
+  String get permanentDelete => 'శాశ్వతంగా తొలగించు';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.';
+  }
 }

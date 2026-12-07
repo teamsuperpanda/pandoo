@@ -304,6 +304,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restore => '恢复';
+
+  @override
+  String get permanentDelete => '永久删除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久删除“$listTitle”？此操作无法撤销。';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -467,6 +475,14 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get restore => '恢复';
+
+  @override
+  String get permanentDelete => '永久删除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久删除“$listTitle”？此操作无法撤销。';
+  }
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -630,6 +646,14 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get restore => '還原';
+
+  @override
+  String get permanentDelete => '永久刪除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久刪除「$listTitle」？此操作無法復原。';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -793,4 +817,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get restore => '還原';
+
+  @override
+  String get permanentDelete => '永久刪除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久刪除「$listTitle」？此操作無法復原。';
+  }
 }

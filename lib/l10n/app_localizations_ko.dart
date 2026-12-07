@@ -304,4 +304,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get restore => '복원';
+
+  @override
+  String get permanentDelete => '영구 삭제';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
+  }
 }

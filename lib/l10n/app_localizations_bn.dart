@@ -307,4 +307,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get restore => 'পুনরুদ্ধার করুন';
+
+  @override
+  String get permanentDelete => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।';
+  }
 }

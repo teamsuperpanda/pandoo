@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.",
     "archive": "Мұрағат",
     "archiveEmpty": "Мұрағатталған элементтер жоқ",
-    "restore": "Қалпына келтіру"
+    "restore": "Қалпына келтіру",
+    "permanentDelete": "Біржола жою",
+    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес."
 }

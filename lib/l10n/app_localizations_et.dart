@@ -309,4 +309,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get restore => 'Taasta';
+
+  @override
+  String get permanentDelete => 'Kustuta jäädavalt';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Kas kustutada \"$listTitle\" jäädavalt? Seda ei saa tagasi võtta.';
+  }
 }

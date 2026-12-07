@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。",
     "archive": "アーカイブ",
     "archiveEmpty": "アーカイブされた項目はありません",
-    "restore": "復元"
+    "restore": "復元",
+    "permanentDelete": "完全に削除",
+    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。"
 }

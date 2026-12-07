@@ -307,4 +307,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get restore => 'Gendan';
+
+  @override
+  String get permanentDelete => 'Slet permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke fortrydes.';
+  }
 }

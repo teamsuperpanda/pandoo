@@ -309,4 +309,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get restore => 'Қалпына келтіру';
+
+  @override
+  String get permanentDelete => 'Біржола жою';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" біржола жойылсын ба? Бұны қайтару мүмкін емес.';
+  }
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.",
     "archive": "بایگانی",
     "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
-    "restore": "بازیابی"
+    "restore": "بازیابی",
+    "permanentDelete": "حذف دائمی",
+    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست."
 }

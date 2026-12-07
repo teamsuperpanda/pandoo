@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra.",
     "archive": "Archívum",
     "archiveEmpty": "Nincsenek archivált elemek",
-    "restore": "Visszaállítás"
+    "restore": "Visszaállítás",
+    "permanentDelete": "Végleges törlés",
+    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza."
 }

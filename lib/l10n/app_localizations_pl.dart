@@ -309,4 +309,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get restore => 'Przywróć';
+
+  @override
+  String get permanentDelete => 'Usuń trwale';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trwale usunąć \"$listTitle\"? Tej operacji nie można cofnąć.';
+  }
 }

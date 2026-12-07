@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Faili jagamine ebaõnnestus. Proovi uuesti.",
     "archive": "Arhiiv",
     "archiveEmpty": "Arhiveeritud üksusi pole",
-    "restore": "Taasta"
+    "restore": "Taasta",
+    "permanentDelete": "Kustuta jäädavalt",
+    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta."
 }

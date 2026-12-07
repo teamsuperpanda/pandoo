@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Filen kunde inte delas. Försök igen.",
     "archive": "Arkiv",
     "archiveEmpty": "Inga arkiverade objekt",
-    "restore": "Återställ"
+    "restore": "Återställ",
+    "permanentDelete": "Ta bort permanent",
+    "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras."
 }

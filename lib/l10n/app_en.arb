@@ -147,5 +147,12 @@
     "csvShareFailedMessage": "The file could not be shared. Try again.",
     "archive": "Archive",
     "archiveEmpty": "No archived items",
-    "restore": "Restore"
+    "restore": "Restore",
+    "permanentDelete": "Permanently Delete",
+    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",
+    "@permanentDeleteConfirmation": {
+        "placeholders": {
+            "listTitle": {}
+        }
+    }
 }

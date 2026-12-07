@@ -307,4 +307,12 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get restore => 'પુનઃસ્થાપિત કરો';
+
+  @override
+  String get permanentDelete => 'કાયમી રીતે કાઢી નાખો';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" કાયમી રીતે કાઢી નાખવું છે? આ પૂર્વવત્ કરી શકાતું નથી.';
+  }
 }

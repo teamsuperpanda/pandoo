@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại.",
     "archive": "Lưu trữ",
     "archiveEmpty": "Không có mục nào được lưu trữ",
-    "restore": "Khôi phục"
+    "restore": "Khôi phục",
+    "permanentDelete": "Xóa vĩnh viễn",
+    "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này."
 }

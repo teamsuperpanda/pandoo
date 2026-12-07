@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Не удалось поделиться файлом. Попробуйте ещё раз.",
     "archive": "Архив",
     "archiveEmpty": "Нет архивных элементов",
-    "restore": "Восстановить"
+    "restore": "Восстановить",
+    "permanentDelete": "Удалить навсегда",
+    "permanentDeleteConfirmation": "Удалить \"{listTitle}\" навсегда? Это нельзя отменить."
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।",
     "archive": "আর্কাইভ",
     "archiveEmpty": "কোনো আর্কাইভ করা আইটেম নেই",
-    "restore": "পুনরুদ্ধার করুন"
+    "restore": "পুনরুদ্ধার করুন",
+    "permanentDelete": "স্থায়ীভাবে মুছুন",
+    "permanentDeleteConfirmation": "\"{listTitle}\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।"
 }

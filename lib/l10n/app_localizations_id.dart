@@ -307,4 +307,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get restore => 'Pulihkan';
+
+  @override
+  String get permanentDelete => 'Hapus permanen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Hapus \"$listTitle\" secara permanen? Tindakan ini tidak dapat dibatalkan.';
+  }
 }

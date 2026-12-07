@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri.",
     "archive": "Arkivi",
     "archiveEmpty": "Nuk ka artikuj të arkivuar",
-    "restore": "Rikthe"
+    "restore": "Rikthe",
+    "permanentDelete": "Fshi përgjithmonë",
+    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet."
 }

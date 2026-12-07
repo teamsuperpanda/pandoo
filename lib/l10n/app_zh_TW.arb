@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "無法分享檔案。請再試一次。",
     "archive": "封存",
     "archiveEmpty": "沒有已封存的項目",
-    "restore": "還原"
+    "restore": "還原",
+    "permanentDelete": "永久刪除",
+    "permanentDeleteConfirmation": "永久刪除「{listTitle}」？此操作無法復原。"
 }

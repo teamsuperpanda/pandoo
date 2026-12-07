@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz.",
     "archive": "Arhīvs",
     "archiveEmpty": "Nav arhivētu vienumu",
-    "restore": "Atjaunot"
+    "restore": "Atjaunot",
+    "permanentDelete": "Dzēst neatgriezeniski",
+    "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt."
 }

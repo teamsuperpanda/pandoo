@@ -746,6 +746,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore'**
   String get restore;
+
+  /// No description provided for @permanentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently Delete'**
+  String get permanentDelete;
+
+  /// No description provided for @permanentDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete \"{listTitle}\"? This cannot be undone.'**
+  String permanentDeleteConfirmation(Object listTitle);
 }
 
 class _AppLocalizationsDelegate
