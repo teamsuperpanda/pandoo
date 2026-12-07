@@ -338,4 +338,32 @@ class AppLocalizationsFi extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed/$total valmiina';
   }
+
+  @override
+  String get firstRunHeadline => 'Tervetuloa Pandooseen';
+
+  @override
+  String get firstRunBody =>
+      'Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.';
+
+  @override
+  String get firstRunCreateList => 'Luo ensimmäinen listasi';
+
+  @override
+  String get firstRunSample => 'Aloita esimerkkilistalla';
+
+  @override
+  String get sampleListName => 'Ruokaostokset';
+
+  @override
+  String get sampleItemMilk => 'Maito';
+
+  @override
+  String get sampleItemEggs => 'Munat';
+
+  @override
+  String get sampleItemBread => 'Leipä';
+
+  @override
+  String get firstRunSkip => 'Ohita';
 }

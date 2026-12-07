@@ -332,6 +332,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '已完成 $completed/$total';
   }
+
+  @override
+  String get firstRunHeadline => '欢迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
+
+  @override
+  String get firstRunCreateList => '创建你的第一个列表';
+
+  @override
+  String get firstRunSample => '从示例列表开始';
+
+  @override
+  String get sampleListName => '杂货';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '鸡蛋';
+
+  @override
+  String get sampleItemBread => '面包';
+
+  @override
+  String get firstRunSkip => '跳过';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -523,6 +550,33 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String listProgress(int completed, int total) {
     return '已完成 $completed/$total';
   }
+
+  @override
+  String get firstRunHeadline => '欢迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
+
+  @override
+  String get firstRunCreateList => '创建你的第一个列表';
+
+  @override
+  String get firstRunSample => '从示例列表开始';
+
+  @override
+  String get sampleListName => '杂货';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '鸡蛋';
+
+  @override
+  String get sampleItemBread => '面包';
+
+  @override
+  String get firstRunSkip => '跳过';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -714,6 +768,33 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String listProgress(int completed, int total) {
     return '已完成 $completed / $total';
   }
+
+  @override
+  String get firstRunHeadline => '歡迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
+
+  @override
+  String get firstRunCreateList => '建立你的第一個清單';
+
+  @override
+  String get firstRunSample => '從範例清單開始';
+
+  @override
+  String get sampleListName => '雜貨';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '雞蛋';
+
+  @override
+  String get sampleItemBread => '麵包';
+
+  @override
+  String get firstRunSkip => '略過';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -905,4 +986,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String listProgress(int completed, int total) {
     return '已完成 $completed / $total';
   }
+
+  @override
+  String get firstRunHeadline => '歡迎使用 Pandoo';
+
+  @override
+  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
+
+  @override
+  String get firstRunCreateList => '建立你的第一個清單';
+
+  @override
+  String get firstRunSample => '從範例清單開始';
+
+  @override
+  String get sampleListName => '雜貨';
+
+  @override
+  String get sampleItemMilk => '牛奶';
+
+  @override
+  String get sampleItemEggs => '雞蛋';
+
+  @override
+  String get sampleItemBread => '麵包';
+
+  @override
+  String get firstRunSkip => '略過';
 }

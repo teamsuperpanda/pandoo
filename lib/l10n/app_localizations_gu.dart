@@ -336,4 +336,32 @@ class AppLocalizationsGu extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$totalમાંથી $completed પૂર્ણ';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo માં આપનું સ્વાગત છે';
+
+  @override
+  String get firstRunBody =>
+      'તમારી યાદીઓ આ ઉપકરણ પર જ રહે છે. નીચે એક બનાવો, પછી તેના મેનુમાંથી પિન કરો, નામ બદલો અથવા કાઢી નાખો.';
+
+  @override
+  String get firstRunCreateList => 'તમારી પ્રથમ યાદી બનાવો';
+
+  @override
+  String get firstRunSample => 'નમૂનાની યાદી સાથે પ્રારંભ કરો';
+
+  @override
+  String get sampleListName => 'કરિયાણું';
+
+  @override
+  String get sampleItemMilk => 'દૂધ';
+
+  @override
+  String get sampleItemEggs => 'ઇંડા';
+
+  @override
+  String get sampleItemBread => 'બ્રેડ';
+
+  @override
+  String get firstRunSkip => 'છોડી દો';
 }

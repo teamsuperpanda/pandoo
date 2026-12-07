@@ -88,5 +88,14 @@
     "restore": "पुनर्स्थापित करें",
     "permanentDelete": "स्थायी रूप से हटाएं",
     "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
-    "listProgress": "{total} में से {completed} पूर्ण"
+    "listProgress": "{total} में से {completed} पूर्ण",
+    "firstRunHeadline": "Pandoo में आपका स्वागत है",
+    "firstRunBody": "आपकी सूचियाँ इसी डिवाइस पर रहती हैं। नीचे एक बनाएं, फिर उसके मेनू से पिन करें, नाम बदलें या हटाएं।",
+    "firstRunCreateList": "अपनी पहली सूची बनाएं",
+    "firstRunSample": "नमूना सूची से शुरू करें",
+    "sampleListName": "किराना",
+    "sampleItemMilk": "दूध",
+    "sampleItemEggs": "अंडे",
+    "sampleItemBread": "ब्रेड",
+    "firstRunSkip": "छोड़ें"
 }

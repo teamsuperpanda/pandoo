@@ -88,5 +88,14 @@
     "restore": "Berreskuratu",
     "permanentDelete": "Ezabatu betirako",
     "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin.",
-    "listProgress": "{completed}/{total} osatuta"
+    "listProgress": "{completed}/{total} osatuta",
+    "firstRunHeadline": "Ongi etorri Pandoo-ra",
+    "firstRunBody": "Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.",
+    "firstRunCreateList": "Sortu zure lehen zerrenda",
+    "firstRunSample": "Hasi adibide-zerrenda batekin",
+    "sampleListName": "Elikagaiak",
+    "sampleItemMilk": "Esnea",
+    "sampleItemEggs": "Arrautzak",
+    "sampleItemBread": "Ogia",
+    "firstRunSkip": "Saltatu"
 }

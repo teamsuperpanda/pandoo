@@ -88,5 +88,14 @@
     "restore": "Rikthe",
     "permanentDelete": "Fshi përgjithmonë",
     "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet.",
-    "listProgress": "{completed} nga {total} të përfunduara"
+    "listProgress": "{completed} nga {total} të përfunduara",
+    "firstRunHeadline": "Mirë se vini në Pandoo",
+    "firstRunBody": "Listat tuaja mbeten në këtë pajisje. Krijoni një më poshtë, më pas fiksojeni, riemërtojeni ose fshijeni nga menyja e tij.",
+    "firstRunCreateList": "Krijo listën tuaj të parë",
+    "firstRunSample": "Fillo me një listë shembull",
+    "sampleListName": "Ushqimore",
+    "sampleItemMilk": "Qumësht",
+    "sampleItemEggs": "Vezë",
+    "sampleItemBread": "Bukë",
+    "firstRunSkip": "Kalo"
 }

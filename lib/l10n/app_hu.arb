@@ -88,5 +88,14 @@
     "restore": "Visszaállítás",
     "permanentDelete": "Végleges törlés",
     "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza.",
-    "listProgress": "{completed}/{total} kész"
+    "listProgress": "{completed}/{total} kész",
+    "firstRunHeadline": "Üdvözöljük a Pandoo-ban",
+    "firstRunBody": "A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.",
+    "firstRunCreateList": "Első lista létrehozása",
+    "firstRunSample": "Kezdés mintalistával",
+    "sampleListName": "Élelmiszer",
+    "sampleItemMilk": "Tej",
+    "sampleItemEggs": "Tojás",
+    "sampleItemBread": "Kenyér",
+    "firstRunSkip": "Kihagyás"
 }

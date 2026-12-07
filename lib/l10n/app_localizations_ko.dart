@@ -333,4 +333,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total개 중 $completed개 완료';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
+
+  @override
+  String get firstRunBody =>
+      '목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.';
+
+  @override
+  String get firstRunCreateList => '첫 목록 만들기';
+
+  @override
+  String get firstRunSample => '샘플 목록으로 시작';
+
+  @override
+  String get sampleListName => '식료품';
+
+  @override
+  String get sampleItemMilk => '우유';
+
+  @override
+  String get sampleItemEggs => '달걀';
+
+  @override
+  String get sampleItemBread => '빵';
+
+  @override
+  String get firstRunSkip => '건너뛰기';
 }

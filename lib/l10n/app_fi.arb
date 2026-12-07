@@ -88,5 +88,14 @@
     "restore": "Palauta",
     "permanentDelete": "Poista pysyvästi",
     "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",
-    "listProgress": "{completed}/{total} valmiina"
+    "listProgress": "{completed}/{total} valmiina",
+    "firstRunHeadline": "Tervetuloa Pandooseen",
+    "firstRunBody": "Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.",
+    "firstRunCreateList": "Luo ensimmäinen listasi",
+    "firstRunSample": "Aloita esimerkkilistalla",
+    "sampleListName": "Ruokaostokset",
+    "sampleItemMilk": "Maito",
+    "sampleItemEggs": "Munat",
+    "sampleItemBread": "Leipä",
+    "firstRunSkip": "Ohita"
 }

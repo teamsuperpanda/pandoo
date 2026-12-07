@@ -338,4 +338,32 @@ class AppLocalizationsNl extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed van $total voltooid';
   }
+
+  @override
+  String get firstRunHeadline => 'Welkom bij Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Je lijsten blijven op dit apparaat. Maak er hieronder een en pin, hernoem of verwijder hem daarna via het menu.';
+
+  @override
+  String get firstRunCreateList => 'Maak je eerste lijst';
+
+  @override
+  String get firstRunSample => 'Begin met een voorbeeldlijst';
+
+  @override
+  String get sampleListName => 'Boodschappen';
+
+  @override
+  String get sampleItemMilk => 'Melk';
+
+  @override
+  String get sampleItemEggs => 'Eieren';
+
+  @override
+  String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Overslaan';
 }

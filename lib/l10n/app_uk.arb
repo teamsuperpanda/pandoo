@@ -88,5 +88,14 @@
     "restore": "Відновити",
     "permanentDelete": "Видалити назавжди",
     "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати.",
-    "listProgress": "Завершено {completed} з {total}"
+    "listProgress": "Завершено {completed} з {total}",
+    "firstRunHeadline": "Ласкаво просимо до Pandoo",
+    "firstRunBody": "Ваші списки залишаються на цьому пристрої. Створіть список нижче, а потім закріпіть, перейменуйте або видаліть його з меню.",
+    "firstRunCreateList": "Створити перший список",
+    "firstRunSample": "Почати з прикладу списку",
+    "sampleListName": "Продукти",
+    "sampleItemMilk": "Молоко",
+    "sampleItemEggs": "Яйця",
+    "sampleItemBread": "Хліб",
+    "firstRunSkip": "Пропустити"
 }

@@ -88,5 +88,14 @@
     "restore": "恢复",
     "permanentDelete": "永久删除",
     "permanentDeleteConfirmation": "永久删除“{listTitle}”？此操作无法撤销。",
-    "listProgress": "已完成 {completed}/{total}"
+    "listProgress": "已完成 {completed}/{total}",
+    "firstRunHeadline": "欢迎使用 Pandoo",
+    "firstRunBody": "你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。",
+    "firstRunCreateList": "创建你的第一个列表",
+    "firstRunSample": "从示例列表开始",
+    "sampleListName": "杂货",
+    "sampleItemMilk": "牛奶",
+    "sampleItemEggs": "鸡蛋",
+    "sampleItemBread": "面包",
+    "firstRunSkip": "跳过"
 }

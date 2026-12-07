@@ -338,6 +338,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed de $total concluídos';
   }
+
+  @override
+  String get firstRunHeadline => 'Bem-vindo ao Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.';
+
+  @override
+  String get firstRunCreateList => 'Criar a sua primeira lista';
+
+  @override
+  String get firstRunSample => 'Começar com uma lista de exemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leite';
+
+  @override
+  String get sampleItemEggs => 'Ovos';
+
+  @override
+  String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Ignorar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -535,6 +563,34 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String listProgress(int completed, int total) {
     return '$completed de $total concluídos';
   }
+
+  @override
+  String get firstRunHeadline => 'Bem-vindo ao Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Suas listas ficam neste dispositivo. Crie uma abaixo e depois fixe, renomeie ou exclua pelo menu dela.';
+
+  @override
+  String get firstRunCreateList => 'Criar sua primeira lista';
+
+  @override
+  String get firstRunSample => 'Começar com uma lista de exemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leite';
+
+  @override
+  String get sampleItemEggs => 'Ovos';
+
+  @override
+  String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Pular';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -732,4 +788,32 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String listProgress(int completed, int total) {
     return '$completed de $total concluídos';
   }
+
+  @override
+  String get firstRunHeadline => 'Bem-vindo ao Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.';
+
+  @override
+  String get firstRunCreateList => 'Criar a sua primeira lista';
+
+  @override
+  String get firstRunSample => 'Começar com uma lista de exemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leite';
+
+  @override
+  String get sampleItemEggs => 'Ovos';
+
+  @override
+  String get sampleItemBread => 'Pão';
+
+  @override
+  String get firstRunSkip => 'Ignorar';
 }

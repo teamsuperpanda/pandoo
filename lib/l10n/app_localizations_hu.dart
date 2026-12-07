@@ -336,4 +336,32 @@ class AppLocalizationsHu extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed/$total kész';
   }
+
+  @override
+  String get firstRunHeadline => 'Üdvözöljük a Pandoo-ban';
+
+  @override
+  String get firstRunBody =>
+      'A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.';
+
+  @override
+  String get firstRunCreateList => 'Első lista létrehozása';
+
+  @override
+  String get firstRunSample => 'Kezdés mintalistával';
+
+  @override
+  String get sampleListName => 'Élelmiszer';
+
+  @override
+  String get sampleItemMilk => 'Tej';
+
+  @override
+  String get sampleItemEggs => 'Tojás';
+
+  @override
+  String get sampleItemBread => 'Kenyér';
+
+  @override
+  String get firstRunSkip => 'Kihagyás';
 }

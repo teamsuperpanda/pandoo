@@ -337,4 +337,32 @@ class AppLocalizationsHr extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Dovršeno $completed od $total';
   }
+
+  @override
+  String get firstRunHeadline => 'Dobro došli u Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.';
+
+  @override
+  String get firstRunCreateList => 'Izradi svoj prvi popis';
+
+  @override
+  String get firstRunSample => 'Započni s primjerom popisa';
+
+  @override
+  String get sampleListName => 'Namirnice';
+
+  @override
+  String get sampleItemMilk => 'Mlijeko';
+
+  @override
+  String get sampleItemEggs => 'Jaja';
+
+  @override
+  String get sampleItemBread => 'Kruh';
+
+  @override
+  String get firstRunSkip => 'Preskoči';
 }

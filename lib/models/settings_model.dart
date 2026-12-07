@@ -9,6 +9,7 @@ class Settings {
     this.locale,
     this.theme = ThemeMode.system,
     this.fabAnimation = true,
+    this.onboardingDismissed = false,
   });
   @HiveField(0)
   final Locale? locale;
@@ -19,16 +20,21 @@ class Settings {
   @HiveField(2)
   final bool fabAnimation;
 
+  @HiveField(3)
+  final bool onboardingDismissed;
+
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
     ThemeMode? theme,
     bool? fabAnimation,
+    bool? onboardingDismissed,
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
       theme: theme ?? this.theme,
       fabAnimation: fabAnimation ?? this.fabAnimation,
+      onboardingDismissed: onboardingDismissed ?? this.onboardingDismissed,
     );
   }
 }

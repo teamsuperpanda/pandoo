@@ -337,4 +337,32 @@ class AppLocalizationsSq extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed nga $total të përfunduara';
   }
+
+  @override
+  String get firstRunHeadline => 'Mirë se vini në Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Listat tuaja mbeten në këtë pajisje. Krijoni një më poshtë, më pas fiksojeni, riemërtojeni ose fshijeni nga menyja e tij.';
+
+  @override
+  String get firstRunCreateList => 'Krijo listën tuaj të parë';
+
+  @override
+  String get firstRunSample => 'Fillo me një listë shembull';
+
+  @override
+  String get sampleListName => 'Ushqimore';
+
+  @override
+  String get sampleItemMilk => 'Qumësht';
+
+  @override
+  String get sampleItemEggs => 'Vezë';
+
+  @override
+  String get sampleItemBread => 'Bukë';
+
+  @override
+  String get firstRunSkip => 'Kalo';
 }

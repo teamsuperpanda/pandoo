@@ -88,5 +88,14 @@
     "restore": "Bərpa et",
     "permanentDelete": "Birdəfəlik sil",
     "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",
-    "listProgress": "{total} işdən {completed} tamamlandı"
+    "listProgress": "{total} işdən {completed} tamamlandı",
+    "firstRunHeadline": "Pandoo-ya xoş gəlmisiniz",
+    "firstRunBody": "Siyahılarınız bu cihazda qalır. Aşağıda birini yaradın, sonra menyusundan bərkidin, adını dəyişin və ya silin.",
+    "firstRunCreateList": "İlk siyahınızı yaradın",
+    "firstRunSample": "Nümunə siyahı ilə başlayın",
+    "sampleListName": "Ərzaq",
+    "sampleItemMilk": "Süd",
+    "sampleItemEggs": "Yumurta",
+    "sampleItemBread": "Çörək",
+    "firstRunSkip": "Keç"
 }

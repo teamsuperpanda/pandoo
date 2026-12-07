@@ -337,4 +337,32 @@ class AppLocalizationsKa extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total-დან $completed დასრულებულია';
   }
+
+  @override
+  String get firstRunHeadline => 'კეთილი იყოს თქვენი მობრძანება Pandoo-ში';
+
+  @override
+  String get firstRunBody =>
+      'თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.';
+
+  @override
+  String get firstRunCreateList => 'პირველი სიის შექმნა';
+
+  @override
+  String get firstRunSample => 'სანიმუშო სიით დაწყება';
+
+  @override
+  String get sampleListName => 'სასურსათო';
+
+  @override
+  String get sampleItemMilk => 'რძე';
+
+  @override
+  String get sampleItemEggs => 'კვერცხი';
+
+  @override
+  String get sampleItemBread => 'პური';
+
+  @override
+  String get firstRunSkip => 'გამოტოვება';
 }

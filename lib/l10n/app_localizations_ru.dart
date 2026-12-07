@@ -338,4 +338,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Завершено $completed из $total';
   }
+
+  @override
+  String get firstRunHeadline => 'Добро пожаловать в Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Ваши списки остаются на этом устройстве. Создайте список ниже, а затем закрепите, переименуйте или удалите его из меню.';
+
+  @override
+  String get firstRunCreateList => 'Создать первый список';
+
+  @override
+  String get firstRunSample => 'Начать с примера списка';
+
+  @override
+  String get sampleListName => 'Продукты';
+
+  @override
+  String get sampleItemMilk => 'Молоко';
+
+  @override
+  String get sampleItemEggs => 'Яйца';
+
+  @override
+  String get sampleItemBread => 'Хлеб';
+
+  @override
+  String get firstRunSkip => 'Пропустить';
 }

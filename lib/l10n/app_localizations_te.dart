@@ -337,4 +337,32 @@ class AppLocalizationsTe extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$totalలో $completed పూర్తయింది';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo కు స్వాగతం';
+
+  @override
+  String get firstRunBody =>
+      'మీ జాబితాలు ఈ పరికరంలోనే ఉంటాయి. క్రింద ఒకటి సృష్టించి, ఆపై దాని మెనూ నుండి పిన్ చేయండి, పేరు మార్చండి లేదా తొలగించండి.';
+
+  @override
+  String get firstRunCreateList => 'మీ మొదటి జాబితాను సృష్టించండి';
+
+  @override
+  String get firstRunSample => 'నమూనా జాబితాతో ప్రారంభించండి';
+
+  @override
+  String get sampleListName => 'కిరాణా';
+
+  @override
+  String get sampleItemMilk => 'పాలు';
+
+  @override
+  String get sampleItemEggs => 'గుడ్లు';
+
+  @override
+  String get sampleItemBread => 'బ్రెడ్';
+
+  @override
+  String get firstRunSkip => 'దాటవేయి';
 }

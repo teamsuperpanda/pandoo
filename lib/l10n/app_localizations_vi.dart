@@ -336,4 +336,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Đã hoàn thành $completed/$total';
   }
+
+  @override
+  String get firstRunHeadline => 'Chào mừng đến với Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Danh sách của bạn ở lại trên thiết bị này. Tạo một danh sách bên dưới, sau đó ghim, đổi tên hoặc xóa từ menu của nó.';
+
+  @override
+  String get firstRunCreateList => 'Tạo danh sách đầu tiên của bạn';
+
+  @override
+  String get firstRunSample => 'Bắt đầu với danh sách mẫu';
+
+  @override
+  String get sampleListName => 'Tạp hóa';
+
+  @override
+  String get sampleItemMilk => 'Sữa';
+
+  @override
+  String get sampleItemEggs => 'Trứng';
+
+  @override
+  String get sampleItemBread => 'Bánh mì';
+
+  @override
+  String get firstRunSkip => 'Bỏ qua';
 }

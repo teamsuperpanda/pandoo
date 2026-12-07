@@ -334,4 +334,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total件中$completed件完了';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo へようこそ';
+
+  @override
+  String get firstRunBody =>
+      'リストはこの端末に保存されます。下でリストを作成し、メニューからピン留め、名前の変更、削除ができます。';
+
+  @override
+  String get firstRunCreateList => '最初のリストを作成';
+
+  @override
+  String get firstRunSample => 'サンプルリストで始める';
+
+  @override
+  String get sampleListName => '食料品';
+
+  @override
+  String get sampleItemMilk => '牛乳';
+
+  @override
+  String get sampleItemEggs => '卵';
+
+  @override
+  String get sampleItemBread => 'パン';
+
+  @override
+  String get firstRunSkip => 'スキップ';
 }

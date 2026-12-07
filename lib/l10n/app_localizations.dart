@@ -794,6 +794,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{completed} of {total} completed'**
   String listProgress(int completed, int total);
+
+  /// No description provided for @firstRunHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Pandoo'**
+  String get firstRunHeadline;
+
+  /// No description provided for @firstRunBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.'**
+  String get firstRunBody;
+
+  /// No description provided for @firstRunCreateList.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first list'**
+  String get firstRunCreateList;
+
+  /// No description provided for @firstRunSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a sample list'**
+  String get firstRunSample;
+
+  /// No description provided for @sampleListName.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get sampleListName;
+
+  /// No description provided for @sampleItemMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get sampleItemMilk;
+
+  /// No description provided for @sampleItemEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get sampleItemEggs;
+
+  /// No description provided for @sampleItemBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get sampleItemBread;
+
+  /// No description provided for @firstRunSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get firstRunSkip;
 }
 
 class _AppLocalizationsDelegate

@@ -336,4 +336,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed از $total تکمیل شده';
   }
+
+  @override
+  String get firstRunHeadline => 'به Pandoo خوش آمدید';
+
+  @override
+  String get firstRunBody =>
+      'فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.';
+
+  @override
+  String get firstRunCreateList => 'اولین فهرست خود را بسازید';
+
+  @override
+  String get firstRunSample => 'با یک فهرست نمونه شروع کنید';
+
+  @override
+  String get sampleListName => 'خرید';
+
+  @override
+  String get sampleItemMilk => 'شیر';
+
+  @override
+  String get sampleItemEggs => 'تخم‌مرغ';
+
+  @override
+  String get sampleItemBread => 'نان';
+
+  @override
+  String get firstRunSkip => 'رد کردن';
 }

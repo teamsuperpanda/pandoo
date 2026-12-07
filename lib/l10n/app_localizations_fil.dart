@@ -336,4 +336,32 @@ class AppLocalizationsFil extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed sa $total ang natapos';
   }
+
+  @override
+  String get firstRunHeadline => 'Maligayang pagdating sa Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Nananatili sa device na ito ang iyong mga listahan. Gumawa ng isa sa ibaba, pagkatapos i-pin, palitan ang pangalan o tanggalin ito mula sa menu nito.';
+
+  @override
+  String get firstRunCreateList => 'Gumawa ng iyong unang listahan';
+
+  @override
+  String get firstRunSample => 'Magsimula sa isang halimbawang listahan';
+
+  @override
+  String get sampleListName => 'Groseri';
+
+  @override
+  String get sampleItemMilk => 'Gatas';
+
+  @override
+  String get sampleItemEggs => 'Itlog';
+
+  @override
+  String get sampleItemBread => 'Tinapay';
+
+  @override
+  String get firstRunSkip => 'Laktawan';
 }

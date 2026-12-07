@@ -88,5 +88,14 @@
     "restore": "পুনরুদ্ধার করুন",
     "permanentDelete": "স্থায়ীভাবে মুছুন",
     "permanentDeleteConfirmation": "\"{listTitle}\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।",
-    "listProgress": "{total}টির মধ্যে {completed}টি সম্পন্ন"
+    "listProgress": "{total}টির মধ্যে {completed}টি সম্পন্ন",
+    "firstRunHeadline": "Pandoo-তে স্বাগতম",
+    "firstRunBody": "আপনার তালিকাগুলো এই ডিভাইসেই থাকে। নিচে একটি তৈরি করুন, তারপর এর মেনু থেকে পিন, নাম বদল বা মুছে ফেলুন।",
+    "firstRunCreateList": "আপনার প্রথম তালিকা তৈরি করুন",
+    "firstRunSample": "একটি নমুনা তালিকা দিয়ে শুরু করুন",
+    "sampleListName": "মুদি",
+    "sampleItemMilk": "দুধ",
+    "sampleItemEggs": "ডিম",
+    "sampleItemBread": "রুটি",
+    "firstRunSkip": "এড়িয়ে যান"
 }

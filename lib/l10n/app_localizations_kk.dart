@@ -338,4 +338,32 @@ class AppLocalizationsKk extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total ішінен $completed орындалды';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ға қош келдіңіз';
+
+  @override
+  String get firstRunBody =>
+      'Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.';
+
+  @override
+  String get firstRunCreateList => 'Бірінші тізімді жасау';
+
+  @override
+  String get firstRunSample => 'Үлгі тізімнен бастау';
+
+  @override
+  String get sampleListName => 'Азық-түлік';
+
+  @override
+  String get sampleItemMilk => 'Сүт';
+
+  @override
+  String get sampleItemEggs => 'Жұмыртқа';
+
+  @override
+  String get sampleItemBread => 'Нан';
+
+  @override
+  String get firstRunSkip => 'Өткізіп жіберу';
 }

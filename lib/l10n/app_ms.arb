@@ -88,5 +88,14 @@
     "restore": "Pulihkan",
     "permanentDelete": "Padam secara kekal",
     "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan.",
-    "listProgress": "{completed} daripada {total} selesai"
+    "listProgress": "{completed} daripada {total} selesai",
+    "firstRunHeadline": "Selamat datang ke Pandoo",
+    "firstRunBody": "Senarai anda kekal pada peranti ini. Cipta satu di bawah, kemudian pin, namakan semula atau padamkannya daripada menunya.",
+    "firstRunCreateList": "Cipta senarai pertama anda",
+    "firstRunSample": "Mulakan dengan senarai contoh",
+    "sampleListName": "Barang dapur",
+    "sampleItemMilk": "Susu",
+    "sampleItemEggs": "Telur",
+    "sampleItemBread": "Roti",
+    "firstRunSkip": "Langkau"
 }

@@ -88,5 +88,14 @@
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
     "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати.",
-    "listProgress": "Завршено {completed} од {total}"
+    "listProgress": "Завршено {completed} од {total}",
+    "firstRunHeadline": "Добро дошли у Pandoo",
+    "firstRunBody": "Ваше листе остају на овом уређају. Направите једну испод, затим је закачите, преименујте или избришите из њеног менија.",
+    "firstRunCreateList": "Направи прву листу",
+    "firstRunSample": "Почни са примером листе",
+    "sampleListName": "Намирнице",
+    "sampleItemMilk": "Млеко",
+    "sampleItemEggs": "Јаја",
+    "sampleItemBread": "Хлеб",
+    "firstRunSkip": "Прескочи"
 }

@@ -338,4 +338,32 @@ class AppLocalizationsEt extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed/$total tehtud';
   }
+
+  @override
+  String get firstRunHeadline => 'Tere tulemast Pandoosse';
+
+  @override
+  String get firstRunBody =>
+      'Sinu loendid jäävad sellesse seadmesse. Looge allpool loend ja seejärel kinnitage, nimetage ümber või kustutage see menüüst.';
+
+  @override
+  String get firstRunCreateList => 'Looge oma esimene nimekiri';
+
+  @override
+  String get firstRunSample => 'Alustage näidisnimekirjaga';
+
+  @override
+  String get sampleListName => 'Toidukaubad';
+
+  @override
+  String get sampleItemMilk => 'Piim';
+
+  @override
+  String get sampleItemEggs => 'Munad';
+
+  @override
+  String get sampleItemBread => 'Leib';
+
+  @override
+  String get firstRunSkip => 'Jäta vahele';
 }

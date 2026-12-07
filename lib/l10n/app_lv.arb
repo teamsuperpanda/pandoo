@@ -88,5 +88,14 @@
     "restore": "Atjaunot",
     "permanentDelete": "Dzēst neatgriezeniski",
     "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt.",
-    "listProgress": "Pabeigti {completed} no {total}"
+    "listProgress": "Pabeigti {completed} no {total}",
+    "firstRunHeadline": "Laipni lūdzam Pandoo",
+    "firstRunBody": "Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.",
+    "firstRunCreateList": "Izveidot pirmo sarakstu",
+    "firstRunSample": "Sākt ar parauga sarakstu",
+    "sampleListName": "Pārtika",
+    "sampleItemMilk": "Piens",
+    "sampleItemEggs": "Olas",
+    "sampleItemBread": "Maize",
+    "firstRunSkip": "Izlaist"
 }

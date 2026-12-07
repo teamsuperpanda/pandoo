@@ -88,5 +88,14 @@
     "restore": "שחזר",
     "permanentDelete": "מחיקה לצמיתות",
     "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
-    "listProgress": "הושלמו {completed} מתוך {total}"
+    "listProgress": "הושלמו {completed} מתוך {total}",
+    "firstRunHeadline": "ברוכים הבאים ל-Pandoo",
+    "firstRunBody": "הרשימות שלך נשארות במכשיר הזה. צרו אחת למטה, ואז הצמידו, שנו את השם או מחקו אותה מהתפריט שלה.",
+    "firstRunCreateList": "צור את הרשימה הראשונה שלך",
+    "firstRunSample": "התחל עם רשימת דוגמה",
+    "sampleListName": "קניות",
+    "sampleItemMilk": "חלב",
+    "sampleItemEggs": "ביצים",
+    "sampleItemBread": "לחם",
+    "firstRunSkip": "דלג"
 }

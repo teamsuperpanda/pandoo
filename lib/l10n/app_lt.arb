@@ -88,5 +88,14 @@
     "restore": "Atkurti",
     "permanentDelete": "Ištrinti visam laikui",
     "permanentDeleteConfirmation": "Ištrinti \"{listTitle}\" visam laikui? To atšaukti negalima.",
-    "listProgress": "Atlikta {completed} iš {total}"
+    "listProgress": "Atlikta {completed} iš {total}",
+    "firstRunHeadline": "Sveiki atvykę į Pandoo",
+    "firstRunBody": "Jūsų sąrašai lieka šiame įrenginyje. Sukurkite sąrašą žemiau, tada prisekite, pervadinkite arba ištrinkite jį iš jo meniu.",
+    "firstRunCreateList": "Sukurti pirmąjį sąrašą",
+    "firstRunSample": "Pradėti nuo pavyzdinio sąrašo",
+    "sampleListName": "Maisto produktai",
+    "sampleItemMilk": "Pienas",
+    "sampleItemEggs": "Kiaušiniai",
+    "sampleItemBread": "Duona",
+    "firstRunSkip": "Praleisti"
 }

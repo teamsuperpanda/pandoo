@@ -88,5 +88,14 @@
     "restore": "Восстановить",
     "permanentDelete": "Удалить навсегда",
     "permanentDeleteConfirmation": "Удалить \"{listTitle}\" навсегда? Это нельзя отменить.",
-    "listProgress": "Завершено {completed} из {total}"
+    "listProgress": "Завершено {completed} из {total}",
+    "firstRunHeadline": "Добро пожаловать в Pandoo",
+    "firstRunBody": "Ваши списки остаются на этом устройстве. Создайте список ниже, а затем закрепите, переименуйте или удалите его из меню.",
+    "firstRunCreateList": "Создать первый список",
+    "firstRunSample": "Начать с примера списка",
+    "sampleListName": "Продукты",
+    "sampleItemMilk": "Молоко",
+    "sampleItemEggs": "Яйца",
+    "sampleItemBread": "Хлеб",
+    "firstRunSkip": "Пропустить"
 }

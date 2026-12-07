@@ -88,5 +88,14 @@
     "restore": "Restabilește",
     "permanentDelete": "Șterge definitiv",
     "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată.",
-    "listProgress": "{completed} din {total} finalizate"
+    "listProgress": "{completed} din {total} finalizate",
+    "firstRunHeadline": "Bine ați venit în Pandoo",
+    "firstRunBody": "Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.",
+    "firstRunCreateList": "Creați prima listă",
+    "firstRunSample": "Începeți cu o listă exemplu",
+    "sampleListName": "Cumpărături",
+    "sampleItemMilk": "Lapte",
+    "sampleItemEggs": "Ouă",
+    "sampleItemBread": "Pâine",
+    "firstRunSkip": "Omite"
 }

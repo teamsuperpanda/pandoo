@@ -124,7 +124,10 @@ Future<void> _populateHive() async {
   });
 
   final settingsBox = await Hive.openBox<Settings>('settings_db_golden');
-  await settingsBox.put('app_settings', Settings(fabAnimation: false));
+  await settingsBox.put(
+    'app_settings',
+    Settings(fabAnimation: false, onboardingDismissed: true),
+  );
   SettingsService.setTestInstance(settingsBox);
 }
 
@@ -187,6 +190,39 @@ void main() {
           find.byType(Scaffold),
           matchesGoldenFile('$_goldenDir/$deviceName/raw/home_screen_dark.png'),
         );
+      });
+
+      group('first_run', () {
+        setUp(() async {
+          await Hive.box<ListModel>(StorageService.listsBoxName).clear();
+          await Hive.box<Settings>(
+            'settings_db_golden',
+          ).put('app_settings', Settings(fabAnimation: false));
+        });
+
+        testWidgets('first_run', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run.png'),
+          );
+        });
+
+        testWidgets('first_run_dark', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run_dark.png'),
+          );
+        });
       });
 
       testWidgets('detail', (tester) async {

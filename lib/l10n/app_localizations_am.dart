@@ -335,4 +335,32 @@ class AppLocalizationsAm extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed ከ$total ተጠናቋል';
   }
+
+  @override
+  String get firstRunHeadline => 'ወደ Pandoo እንኳን በደህና መጡ';
+
+  @override
+  String get firstRunBody =>
+      'ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ከታች አንዱን ይፍጠሩ፣ ከዚያ ከምናሌው ውስጥ ይሰኩት፣ ይሰይሙት ወይም ይሰርዙት።';
+
+  @override
+  String get firstRunCreateList => 'የመጀመሪያ ዝርዝርዎን ይፍጠሩ';
+
+  @override
+  String get firstRunSample => 'በናሙና ዝርዝር ይጀምሩ';
+
+  @override
+  String get sampleListName => 'የግዢ ዝርዝር';
+
+  @override
+  String get sampleItemMilk => 'ወተት';
+
+  @override
+  String get sampleItemEggs => 'እንቁላል';
+
+  @override
+  String get sampleItemBread => 'ዳቦ';
+
+  @override
+  String get firstRunSkip => 'ዝለል';
 }

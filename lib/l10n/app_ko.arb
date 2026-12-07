@@ -88,5 +88,14 @@
     "restore": "복원",
     "permanentDelete": "영구 삭제",
     "permanentDeleteConfirmation": "\"{listTitle}\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
-    "listProgress": "{total}개 중 {completed}개 완료"
+    "listProgress": "{total}개 중 {completed}개 완료",
+    "firstRunHeadline": "Pandoo에 오신 것을 환영합니다",
+    "firstRunBody": "목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.",
+    "firstRunCreateList": "첫 목록 만들기",
+    "firstRunSample": "샘플 목록으로 시작",
+    "sampleListName": "식료품",
+    "sampleItemMilk": "우유",
+    "sampleItemEggs": "달걀",
+    "sampleItemBread": "빵",
+    "firstRunSkip": "건너뛰기"
 }

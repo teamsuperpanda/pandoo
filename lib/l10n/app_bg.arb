@@ -88,5 +88,14 @@
     "restore": "Възстанови",
     "permanentDelete": "Изтрий завинаги",
     "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
-    "listProgress": "Завършени {completed} от {total}"
+    "listProgress": "Завършени {completed} от {total}",
+    "firstRunHeadline": "Добре дошли в Pandoo",
+    "firstRunBody": "Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.",
+    "firstRunCreateList": "Създайте първия си списък",
+    "firstRunSample": "Започнете с примерен списък",
+    "sampleListName": "Хранителни стоки",
+    "sampleItemMilk": "Мляко",
+    "sampleItemEggs": "Яйца",
+    "sampleItemBread": "Хляб",
+    "firstRunSkip": "Пропусни"
 }

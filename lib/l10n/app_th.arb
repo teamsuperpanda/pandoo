@@ -88,5 +88,14 @@
     "restore": "กู้คืน",
     "permanentDelete": "ลบถาวร",
     "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",
-    "listProgress": "เสร็จสิ้น {completed} จาก {total}"
+    "listProgress": "เสร็จสิ้น {completed} จาก {total}",
+    "firstRunHeadline": "ยินดีต้อนรับสู่ Pandoo",
+    "firstRunBody": "รายการของคุณจะอยู่ในอุปกรณ์นี้ สร้างรายการด้านล่าง แล้วปักหมุด เปลี่ยนชื่อ หรือลบได้จากเมนู",
+    "firstRunCreateList": "สร้างรายการแรกของคุณ",
+    "firstRunSample": "เริ่มด้วยรายการตัวอย่าง",
+    "sampleListName": "ของชำ",
+    "sampleItemMilk": "นม",
+    "sampleItemEggs": "ไข่",
+    "sampleItemBread": "ขนมปัง",
+    "firstRunSkip": "ข้าม"
 }

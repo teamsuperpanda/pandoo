@@ -86,5 +86,14 @@
     "restore": "Restore",
     "permanentDelete": "Permanently Delete",
     "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",
-    "listProgress": "{completed} of {total} completed"
+    "listProgress": "{completed} of {total} completed",
+    "firstRunHeadline": "Welcome to Pandoo",
+    "firstRunBody": "Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.",
+    "firstRunCreateList": "Create your first list",
+    "firstRunSample": "Start with a sample list",
+    "sampleListName": "Groceries",
+    "sampleItemMilk": "Milk",
+    "sampleItemEggs": "Eggs",
+    "sampleItemBread": "Bread",
+    "firstRunSkip": "Skip"
 }

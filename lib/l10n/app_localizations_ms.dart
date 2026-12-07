@@ -336,4 +336,32 @@ class AppLocalizationsMs extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed daripada $total selesai';
   }
+
+  @override
+  String get firstRunHeadline => 'Selamat datang ke Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Senarai anda kekal pada peranti ini. Cipta satu di bawah, kemudian pin, namakan semula atau padamkannya daripada menunya.';
+
+  @override
+  String get firstRunCreateList => 'Cipta senarai pertama anda';
+
+  @override
+  String get firstRunSample => 'Mulakan dengan senarai contoh';
+
+  @override
+  String get sampleListName => 'Barang dapur';
+
+  @override
+  String get sampleItemMilk => 'Susu';
+
+  @override
+  String get sampleItemEggs => 'Telur';
+
+  @override
+  String get sampleItemBread => 'Roti';
+
+  @override
+  String get firstRunSkip => 'Langkau';
 }

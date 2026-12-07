@@ -335,4 +335,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'تم إكمال $completed من $total';
   }
+
+  @override
+  String get firstRunHeadline => 'مرحبًا بك في Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'تبقى قوائمك على هذا الجهاز. أنشئ قائمة أدناه، ثم ثبّتها أو أعد تسميتها أو احذفها من قائمتها.';
+
+  @override
+  String get firstRunCreateList => 'أنشئ قائمتك الأولى';
+
+  @override
+  String get firstRunSample => 'ابدأ بقائمة نموذجية';
+
+  @override
+  String get sampleListName => 'البقالة';
+
+  @override
+  String get sampleItemMilk => 'حليب';
+
+  @override
+  String get sampleItemEggs => 'بيض';
+
+  @override
+  String get sampleItemBread => 'خبز';
+
+  @override
+  String get firstRunSkip => 'تخطٍّ';
 }

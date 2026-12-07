@@ -88,5 +88,14 @@
     "restore": "Vrati",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",
-    "listProgress": "Dovršeno {completed} od {total}"
+    "listProgress": "Dovršeno {completed} od {total}",
+    "firstRunHeadline": "Dobro došli u Pandoo",
+    "firstRunBody": "Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.",
+    "firstRunCreateList": "Izradi svoj prvi popis",
+    "firstRunSample": "Započni s primjerom popisa",
+    "sampleListName": "Namirnice",
+    "sampleItemMilk": "Mlijeko",
+    "sampleItemEggs": "Jaja",
+    "sampleItemBread": "Kruh",
+    "firstRunSkip": "Preskoči"
 }

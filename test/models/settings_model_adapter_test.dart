@@ -11,6 +11,29 @@ class _MockBinaryReader extends Mock implements BinaryReader {
           as int;
 }
 
+class _RecordingWriter extends Fake implements BinaryWriter {
+  final List<dynamic> calls = [];
+
+  @override
+  void writeByte(int value) => calls.add(value);
+
+  @override
+  void write<T>(T value, {bool writeTypeId = true}) => calls.add(value);
+}
+
+class _ReplayReader extends Fake implements BinaryReader {
+  _ReplayReader(this.calls);
+
+  final List<dynamic> calls;
+  int _index = 0;
+
+  @override
+  int readByte() => calls[_index++] as int;
+
+  @override
+  dynamic read([int? typeId]) => calls[_index++];
+}
+
 void main() {
   test('SettingsAdapter defaults missing FAB animation to true', () {
     final reader = _MockBinaryReader();
@@ -21,5 +44,28 @@ void main() {
 
     expect(settings.theme, ThemeMode.dark);
     expect(settings.fabAnimation, isTrue);
+  });
+
+  test('SettingsAdapter defaults a missing onboarding flag to false', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([3, 0, 1, 2]);
+    when(reader.read()).thenReturnInOrder([null, ThemeMode.system, false]);
+
+    final settings = SettingsAdapter().read(reader);
+
+    expect(settings.onboardingDismissed, isFalse);
+  });
+
+  test('SettingsAdapter round-trips the onboarding flag', () {
+    final writer = _RecordingWriter();
+    SettingsAdapter().write(
+      writer,
+      Settings(theme: ThemeMode.dark, onboardingDismissed: true),
+    );
+
+    final settings = SettingsAdapter().read(_ReplayReader(writer.calls));
+
+    expect(settings.theme, ThemeMode.dark);
+    expect(settings.onboardingDismissed, isTrue);
   });
 }

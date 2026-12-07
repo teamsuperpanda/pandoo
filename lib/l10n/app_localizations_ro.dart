@@ -338,4 +338,32 @@ class AppLocalizationsRo extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed din $total finalizate';
   }
+
+  @override
+  String get firstRunHeadline => 'Bine ați venit în Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.';
+
+  @override
+  String get firstRunCreateList => 'Creați prima listă';
+
+  @override
+  String get firstRunSample => 'Începeți cu o listă exemplu';
+
+  @override
+  String get sampleListName => 'Cumpărături';
+
+  @override
+  String get sampleItemMilk => 'Lapte';
+
+  @override
+  String get sampleItemEggs => 'Ouă';
+
+  @override
+  String get sampleItemBread => 'Pâine';
+
+  @override
+  String get firstRunSkip => 'Omite';
 }

@@ -88,5 +88,14 @@
     "restore": "Wiederherstellen",
     "permanentDelete": "Endgültig löschen",
     "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden.",
-    "listProgress": "{completed} von {total} erledigt"
+    "listProgress": "{completed} von {total} erledigt",
+    "firstRunHeadline": "Willkommen bei Pandoo",
+    "firstRunBody": "Deine Listen bleiben auf diesem Gerät. Erstelle unten eine Liste und hefte sie dann an, benenne sie um oder lösche sie über ihr Menü.",
+    "firstRunCreateList": "Erste Liste erstellen",
+    "firstRunSample": "Mit einer Beispielliste beginnen",
+    "sampleListName": "Lebensmittel",
+    "sampleItemMilk": "Milch",
+    "sampleItemEggs": "Eier",
+    "sampleItemBread": "Brot",
+    "firstRunSkip": "Überspringen"
 }

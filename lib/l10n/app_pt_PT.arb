@@ -88,5 +88,14 @@
     "restore": "Restaurar",
     "permanentDelete": "Excluir permanentemente",
     "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito.",
-    "listProgress": "{completed} de {total} concluídos"
+    "listProgress": "{completed} de {total} concluídos",
+    "firstRunHeadline": "Bem-vindo ao Pandoo",
+    "firstRunBody": "As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.",
+    "firstRunCreateList": "Criar a sua primeira lista",
+    "firstRunSample": "Começar com uma lista de exemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leite",
+    "sampleItemEggs": "Ovos",
+    "sampleItemBread": "Pão",
+    "firstRunSkip": "Ignorar"
 }

@@ -337,4 +337,32 @@ class AppLocalizationsLv extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Pabeigti $completed no $total';
   }
+
+  @override
+  String get firstRunHeadline => 'Laipni lūdzam Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.';
+
+  @override
+  String get firstRunCreateList => 'Izveidot pirmo sarakstu';
+
+  @override
+  String get firstRunSample => 'Sākt ar parauga sarakstu';
+
+  @override
+  String get sampleListName => 'Pārtika';
+
+  @override
+  String get sampleItemMilk => 'Piens';
+
+  @override
+  String get sampleItemEggs => 'Olas';
+
+  @override
+  String get sampleItemBread => 'Maize';
+
+  @override
+  String get firstRunSkip => 'Izlaist';
 }

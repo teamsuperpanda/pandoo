@@ -88,5 +88,14 @@
     "restore": "Επαναφορά",
     "permanentDelete": "Οριστική διαγραφή",
     "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
-    "listProgress": "{completed} από {total} ολοκληρωμένα"
+    "listProgress": "{completed} από {total} ολοκληρωμένα",
+    "firstRunHeadline": "Καλώς ήρθατε στο Pandoo",
+    "firstRunBody": "Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.",
+    "firstRunCreateList": "Δημιουργήστε την πρώτη σας λίστα",
+    "firstRunSample": "Ξεκινήστε με μια λίστα δείγμα",
+    "sampleListName": "Παντοπωλείο",
+    "sampleItemMilk": "Γάλα",
+    "sampleItemEggs": "Αυγά",
+    "sampleItemBread": "Ψωμί",
+    "firstRunSkip": "Παράλειψη"
 }

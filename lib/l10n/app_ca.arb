@@ -88,5 +88,14 @@
     "restore": "Restaura",
     "permanentDelete": "Suprimeix permanentment",
     "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer.",
-    "listProgress": "{completed} de {total} completats"
+    "listProgress": "{completed} de {total} completats",
+    "firstRunHeadline": "Benvingut a Pandoo",
+    "firstRunBody": "Les teves llistes es queden en aquest dispositiu. Crea'n una a sota i després fixa-la, canvia'n el nom o elimina-la des del seu menú.",
+    "firstRunCreateList": "Crea la teva primera llista",
+    "firstRunSample": "Comença amb una llista d'exemple",
+    "sampleListName": "Queviures",
+    "sampleItemMilk": "Llet",
+    "sampleItemEggs": "Ous",
+    "sampleItemBread": "Pa",
+    "firstRunSkip": "Omet"
 }

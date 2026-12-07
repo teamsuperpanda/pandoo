@@ -337,4 +337,32 @@ class AppLocalizationsMn extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total-аас $completed дууссан';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-д тавтай морил';
+
+  @override
+  String get firstRunBody =>
+      'Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ. Доор нэгийг үүсгээд, дараа нь цэснээс нь бэхлэх, нэр солих эсвэл устгах боломжтой.';
+
+  @override
+  String get firstRunCreateList => 'Эхний жагсаалт үүсгэх';
+
+  @override
+  String get firstRunSample => 'Жишээ жагсаалтаар эхлэх';
+
+  @override
+  String get sampleListName => 'Хүнсний бүтээгдэхүүн';
+
+  @override
+  String get sampleItemMilk => 'Сүү';
+
+  @override
+  String get sampleItemEggs => 'Өндөг';
+
+  @override
+  String get sampleItemBread => 'Талх';
+
+  @override
+  String get firstRunSkip => 'Алгасах';
 }

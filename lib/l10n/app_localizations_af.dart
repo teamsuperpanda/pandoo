@@ -338,4 +338,32 @@ class AppLocalizationsAf extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed van $total voltooi';
   }
+
+  @override
+  String get firstRunHeadline => 'Welkom by Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.';
+
+  @override
+  String get firstRunCreateList => 'Skep jou eerste lys';
+
+  @override
+  String get firstRunSample => 'Begin met \'n voorbeeldlys';
+
+  @override
+  String get sampleListName => 'Kruideniersware';
+
+  @override
+  String get sampleItemMilk => 'Melk';
+
+  @override
+  String get sampleItemEggs => 'Eiers';
+
+  @override
+  String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Slaan oor';
 }

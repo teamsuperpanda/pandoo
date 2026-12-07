@@ -338,6 +338,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed de $total completados';
   }
+
+  @override
+  String get firstRunHeadline => 'Te damos la bienvenida a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Tus listas se quedan en este dispositivo. Crea una abajo y luego fíjala, cámbiale el nombre o bórrala desde su menú.';
+
+  @override
+  String get firstRunCreateList => 'Crear tu primera lista';
+
+  @override
+  String get firstRunSample => 'Empezar con una lista de ejemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leche';
+
+  @override
+  String get sampleItemEggs => 'Huevos';
+
+  @override
+  String get sampleItemBread => 'Pan';
+
+  @override
+  String get firstRunSkip => 'Omitir';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -535,4 +563,32 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String listProgress(int completed, int total) {
     return '$completed de $total completados';
   }
+
+  @override
+  String get firstRunHeadline => 'Te damos la bienvenida a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Tus listas se quedan en este dispositivo. Crea una abajo y luego fíjala, cámbiale el nombre o bórrala desde su menú.';
+
+  @override
+  String get firstRunCreateList => 'Crear tu primera lista';
+
+  @override
+  String get firstRunSample => 'Empezar con una lista de ejemplo';
+
+  @override
+  String get sampleListName => 'Compras';
+
+  @override
+  String get sampleItemMilk => 'Leche';
+
+  @override
+  String get sampleItemEggs => 'Huevos';
+
+  @override
+  String get sampleItemBread => 'Pan';
+
+  @override
+  String get firstRunSkip => 'Omitir';
 }

@@ -88,5 +88,14 @@
     "restore": "Khôi phục",
     "permanentDelete": "Xóa vĩnh viễn",
     "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này.",
-    "listProgress": "Đã hoàn thành {completed}/{total}"
+    "listProgress": "Đã hoàn thành {completed}/{total}",
+    "firstRunHeadline": "Chào mừng đến với Pandoo",
+    "firstRunBody": "Danh sách của bạn ở lại trên thiết bị này. Tạo một danh sách bên dưới, sau đó ghim, đổi tên hoặc xóa từ menu của nó.",
+    "firstRunCreateList": "Tạo danh sách đầu tiên của bạn",
+    "firstRunSample": "Bắt đầu với danh sách mẫu",
+    "sampleListName": "Tạp hóa",
+    "sampleItemMilk": "Sữa",
+    "sampleItemEggs": "Trứng",
+    "sampleItemBread": "Bánh mì",
+    "firstRunSkip": "Bỏ qua"
 }

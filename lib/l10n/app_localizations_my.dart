@@ -336,4 +336,32 @@ class AppLocalizationsMy extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total ခုအနက် $completed ခု ပြီးစီးပါပြီ';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo မှ ကြိုဆိုပါတယ်';
+
+  @override
+  String get firstRunBody =>
+      'သင့်စာရင်းများသည် ဤစက်ပစ္စည်းပေါ်တွင် ရှိနေပါသည်။ အောက်တွင် တစ်ခုဖန်တီးပြီး ၎င်း၏မီနူးမှ ပင်ထိုးခြင်း၊ အမည်ပြောင်းခြင်း သို့မဟုတ် ဖျက်ခြင်း ပြုလုပ်နိုင်ပါသည်။';
+
+  @override
+  String get firstRunCreateList => 'ပထမဆုံးစာရင်း ဖန်တီးပါ';
+
+  @override
+  String get firstRunSample => 'နမူနာစာရင်းဖြင့် စတင်ပါ';
+
+  @override
+  String get sampleListName => 'ကုန်ခြောက်';
+
+  @override
+  String get sampleItemMilk => 'နို့';
+
+  @override
+  String get sampleItemEggs => 'ကြက်ဥ';
+
+  @override
+  String get sampleItemBread => 'ပေါင်မုန့်';
+
+  @override
+  String get firstRunSkip => 'ကျော်မည်';
 }

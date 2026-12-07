@@ -335,4 +335,32 @@ class AppLocalizationsTh extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'เสร็จสิ้น $completed จาก $total';
   }
+
+  @override
+  String get firstRunHeadline => 'ยินดีต้อนรับสู่ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'รายการของคุณจะอยู่ในอุปกรณ์นี้ สร้างรายการด้านล่าง แล้วปักหมุด เปลี่ยนชื่อ หรือลบได้จากเมนู';
+
+  @override
+  String get firstRunCreateList => 'สร้างรายการแรกของคุณ';
+
+  @override
+  String get firstRunSample => 'เริ่มด้วยรายการตัวอย่าง';
+
+  @override
+  String get sampleListName => 'ของชำ';
+
+  @override
+  String get sampleItemMilk => 'นม';
+
+  @override
+  String get sampleItemEggs => 'ไข่';
+
+  @override
+  String get sampleItemBread => 'ขนมปัง';
+
+  @override
+  String get firstRunSkip => 'ข้าม';
 }

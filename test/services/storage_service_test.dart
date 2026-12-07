@@ -30,6 +30,17 @@ void main() {
     expect(result, isFalse);
   });
 
+  test('Add list writes every item in the same operation', () async {
+    final result = await storage.addList(
+      'Groceries',
+      items: ['Milk', 'Eggs', 'Bread'],
+    );
+
+    expect(result, isTrue);
+    final list = mockBox.get('Groceries');
+    expect(list?.items.map((item) => item.text), ['Milk', 'Eggs', 'Bread']);
+  });
+
   test('Get all lists returns sorted lists', () async {
     await storage.addList('List 2');
     await storage.addList('List 1');

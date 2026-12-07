@@ -88,5 +88,14 @@
     "restore": "Ibalik",
     "permanentDelete": "Permanent na tanggalin",
     "permanentDeleteConfirmation": "Permanent na tanggalin ang \"{listTitle}\"? Hindi na ito maibabalik.",
-    "listProgress": "{completed} sa {total} ang natapos"
+    "listProgress": "{completed} sa {total} ang natapos",
+    "firstRunHeadline": "Maligayang pagdating sa Pandoo",
+    "firstRunBody": "Nananatili sa device na ito ang iyong mga listahan. Gumawa ng isa sa ibaba, pagkatapos i-pin, palitan ang pangalan o tanggalin ito mula sa menu nito.",
+    "firstRunCreateList": "Gumawa ng iyong unang listahan",
+    "firstRunSample": "Magsimula sa isang halimbawang listahan",
+    "sampleListName": "Groseri",
+    "sampleItemMilk": "Gatas",
+    "sampleItemEggs": "Itlog",
+    "sampleItemBread": "Tinapay",
+    "firstRunSkip": "Laktawan"
 }

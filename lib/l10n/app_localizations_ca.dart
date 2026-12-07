@@ -338,4 +338,32 @@ class AppLocalizationsCa extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed de $total completats';
   }
+
+  @override
+  String get firstRunHeadline => 'Benvingut a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Les teves llistes es queden en aquest dispositiu. Crea\'n una a sota i després fixa-la, canvia\'n el nom o elimina-la des del seu menú.';
+
+  @override
+  String get firstRunCreateList => 'Crea la teva primera llista';
+
+  @override
+  String get firstRunSample => 'Comença amb una llista d\'exemple';
+
+  @override
+  String get sampleListName => 'Queviures';
+
+  @override
+  String get sampleItemMilk => 'Llet';
+
+  @override
+  String get sampleItemEggs => 'Ous';
+
+  @override
+  String get sampleItemBread => 'Pa';
+
+  @override
+  String get firstRunSkip => 'Omet';
 }

@@ -336,4 +336,32 @@ class AppLocalizationsBn extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$totalটির মধ্যে $completedটি সম্পন্ন';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-তে স্বাগতম';
+
+  @override
+  String get firstRunBody =>
+      'আপনার তালিকাগুলো এই ডিভাইসেই থাকে। নিচে একটি তৈরি করুন, তারপর এর মেনু থেকে পিন, নাম বদল বা মুছে ফেলুন।';
+
+  @override
+  String get firstRunCreateList => 'আপনার প্রথম তালিকা তৈরি করুন';
+
+  @override
+  String get firstRunSample => 'একটি নমুনা তালিকা দিয়ে শুরু করুন';
+
+  @override
+  String get sampleListName => 'মুদি';
+
+  @override
+  String get sampleItemMilk => 'দুধ';
+
+  @override
+  String get sampleItemEggs => 'ডিম';
+
+  @override
+  String get sampleItemBread => 'রুটি';
+
+  @override
+  String get firstRunSkip => 'এড়িয়ে যান';
 }

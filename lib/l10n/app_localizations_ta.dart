@@ -337,4 +337,32 @@ class AppLocalizationsTa extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$total இல் $completed முடிந்தது';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-க்கு வரவேற்கிறோம்';
+
+  @override
+  String get firstRunBody =>
+      'உங்கள் பட்டியல்கள் இந்தச் சாதனத்திலேயே இருக்கும். கீழே ஒன்றை உருவாக்கி, பிறகு அதன் மெனுவிலிருந்து பின் செய்யவும், மறுபெயரிடவும் அல்லது நீக்கவும்.';
+
+  @override
+  String get firstRunCreateList => 'உங்கள் முதல் பட்டியலை உருவாக்கு';
+
+  @override
+  String get firstRunSample => 'மாதிரி பட்டியலுடன் தொடங்கு';
+
+  @override
+  String get sampleListName => 'மளிகை';
+
+  @override
+  String get sampleItemMilk => 'பால்';
+
+  @override
+  String get sampleItemEggs => 'முட்டை';
+
+  @override
+  String get sampleItemBread => 'ரொட்டி';
+
+  @override
+  String get firstRunSkip => 'தவிர்';
 }

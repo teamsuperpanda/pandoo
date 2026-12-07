@@ -336,4 +336,32 @@ class AppLocalizationsSv extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed av $total slutförda';
   }
+
+  @override
+  String get firstRunHeadline => 'Välkommen till Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Dina listor stannar på den här enheten. Skapa en nedan och fäst, byt namn på eller ta bort den sedan från dess meny.';
+
+  @override
+  String get firstRunCreateList => 'Skapa din första lista';
+
+  @override
+  String get firstRunSample => 'Börja med en exempellista';
+
+  @override
+  String get sampleListName => 'Livsmedel';
+
+  @override
+  String get sampleItemMilk => 'Mjölk';
+
+  @override
+  String get sampleItemEggs => 'Ägg';
+
+  @override
+  String get sampleItemBread => 'Bröd';
+
+  @override
+  String get firstRunSkip => 'Hoppa över';
 }

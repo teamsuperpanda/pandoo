@@ -338,4 +338,32 @@ class AppLocalizationsBg extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Завършени $completed от $total';
   }
+
+  @override
+  String get firstRunHeadline => 'Добре дошли в Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.';
+
+  @override
+  String get firstRunCreateList => 'Създайте първия си списък';
+
+  @override
+  String get firstRunSample => 'Започнете с примерен списък';
+
+  @override
+  String get sampleListName => 'Хранителни стоки';
+
+  @override
+  String get sampleItemMilk => 'Мляко';
+
+  @override
+  String get sampleItemEggs => 'Яйца';
+
+  @override
+  String get sampleItemBread => 'Хляб';
+
+  @override
+  String get firstRunSkip => 'Пропусни';
 }

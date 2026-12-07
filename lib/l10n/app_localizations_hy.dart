@@ -336,4 +336,32 @@ class AppLocalizationsHy extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed-ը $total-ից ավարտված';
   }
+
+  @override
+  String get firstRunHeadline => 'Բարի գալուստ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:';
+
+  @override
+  String get firstRunCreateList => 'Ստեղծել առաջին ցանկը';
+
+  @override
+  String get firstRunSample => 'Սկսել նմուշային ցանկով';
+
+  @override
+  String get sampleListName => 'Մթերք';
+
+  @override
+  String get sampleItemMilk => 'Կաթ';
+
+  @override
+  String get sampleItemEggs => 'Ձու';
+
+  @override
+  String get sampleItemBread => 'Հաց';
+
+  @override
+  String get firstRunSkip => 'Բաց թողնել';
 }

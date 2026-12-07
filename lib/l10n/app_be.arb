@@ -88,5 +88,14 @@
     "restore": "Аднавіць",
     "permanentDelete": "Выдаліць назаўсёды",
     "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць.",
-    "listProgress": "Завершана {completed} з {total}"
+    "listProgress": "Завершана {completed} з {total}",
+    "firstRunHeadline": "Вітаем у Pandoo",
+    "firstRunBody": "Вашы спісы застаюцца на гэтай прыладзе. Стварыце адзін ніжэй, затым замацуйце, перайменуйце або выдаліце яго з меню.",
+    "firstRunCreateList": "Стварыць першы спіс",
+    "firstRunSample": "Пачаць з прыкладу спіса",
+    "sampleListName": "Прадукты",
+    "sampleItemMilk": "Малако",
+    "sampleItemEggs": "Яйкі",
+    "sampleItemBread": "Хлеб",
+    "firstRunSkip": "Прапусціць"
 }

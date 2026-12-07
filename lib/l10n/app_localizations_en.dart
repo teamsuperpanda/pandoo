@@ -336,6 +336,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -521,6 +549,34 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -706,6 +762,34 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -891,6 +975,34 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1076,6 +1188,34 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1261,6 +1401,34 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -1446,4 +1614,32 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String listProgress(int completed, int total) {
     return '$completed of $total completed';
   }
+
+  @override
+  String get firstRunHeadline => 'Welcome to Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+
+  @override
+  String get firstRunCreateList => 'Create your first list';
+
+  @override
+  String get firstRunSample => 'Start with a sample list';
+
+  @override
+  String get sampleListName => 'Groceries';
+
+  @override
+  String get sampleItemMilk => 'Milk';
+
+  @override
+  String get sampleItemEggs => 'Eggs';
+
+  @override
+  String get sampleItemBread => 'Bread';
+
+  @override
+  String get firstRunSkip => 'Skip';
 }

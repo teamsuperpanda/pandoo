@@ -337,4 +337,32 @@ class AppLocalizationsKn extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$totalರಲ್ಲಿ $completed ಪೂರ್ಣಗೊಂಡಿದೆ';
   }
+
+  @override
+  String get firstRunHeadline => 'Pandoo ಗೆ ಸ್ವಾಗತ';
+
+  @override
+  String get firstRunBody =>
+      'ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಕೆಳಗೆ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಅದರ ಮೆನುವಿನಿಂದ ಪಿನ್ ಮಾಡಿ, ಮರುನಾಮಕರಣ ಮಾಡಿ ಅಥವಾ ಅಳಿಸಿ.';
+
+  @override
+  String get firstRunCreateList => 'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ';
+
+  @override
+  String get firstRunSample => 'ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String get sampleListName => 'ದಿನಸಿ';
+
+  @override
+  String get sampleItemMilk => 'ಹಾಲು';
+
+  @override
+  String get sampleItemEggs => 'ಮೊಟ್ಟೆ';
+
+  @override
+  String get sampleItemBread => 'ಬ್ರೆಡ್';
+
+  @override
+  String get firstRunSkip => 'ಬಿಟ್ಟುಬಿಡಿ';
 }

@@ -170,5 +170,14 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "firstRunHeadline": "Welcome to Pandoo",
+    "firstRunBody": "Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.",
+    "firstRunCreateList": "Create your first list",
+    "firstRunSample": "Start with a sample list",
+    "sampleListName": "Groceries",
+    "sampleItemMilk": "Milk",
+    "sampleItemEggs": "Eggs",
+    "sampleItemBread": "Bread",
+    "firstRunSkip": "Skip"
 }

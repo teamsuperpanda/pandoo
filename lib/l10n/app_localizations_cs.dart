@@ -338,4 +338,32 @@ class AppLocalizationsCs extends AppLocalizations {
   String listProgress(int completed, int total) {
     return 'Dokončeno $completed z $total';
   }
+
+  @override
+  String get firstRunHeadline => 'Vítejte v Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vaše seznamy zůstávají v tomto zařízení. Vytvořte jeden níže a poté jej připněte, přejmenujte nebo smažte z jeho nabídky.';
+
+  @override
+  String get firstRunCreateList => 'Vytvořit první seznam';
+
+  @override
+  String get firstRunSample => 'Začít s ukázkovým seznamem';
+
+  @override
+  String get sampleListName => 'Potraviny';
+
+  @override
+  String get sampleItemMilk => 'Mléko';
+
+  @override
+  String get sampleItemEggs => 'Vejce';
+
+  @override
+  String get sampleItemBread => 'Chléb';
+
+  @override
+  String get firstRunSkip => 'Přeskočit';
 }

@@ -88,7 +88,7 @@ class StorageService {
   /// launch has run the migrations.
   int? get schemaVersion => _metaBox.get('schema_version') as int?;
 
-  Future<bool> addList(String name) {
+  Future<bool> addList(String name, {List<String> items = const []}) {
     final trimmed = name.trim();
     return _lock.synchronized(() async {
       try {
@@ -98,7 +98,16 @@ class StorageService {
           return false;
         }
         final unpinnedCount = getAllLists().where((l) => !l.pinned).length;
-        final list = ListModel(name: trimmed, order: unpinnedCount);
+        final list = ListModel(
+          name: trimmed,
+          order: unpinnedCount,
+          items: [
+            for (final item in items)
+              if (item.trim().isNotEmpty &&
+                  item.trim().length <= TodoItem.maxTextLength)
+                TodoItem(text: item.trim()),
+          ],
+        );
         await _listsBox.put(trimmed, list);
         return true;
       } catch (e) {

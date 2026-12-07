@@ -88,5 +88,14 @@
     "restore": "Obnovi",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti.",
-    "listProgress": "Opravljenih {completed} od {total}"
+    "listProgress": "Opravljenih {completed} od {total}",
+    "firstRunHeadline": "Dobrodošli v Pandoo",
+    "firstRunBody": "Vaši seznami ostanejo v tej napravi. Ustvarite enega spodaj in ga nato pripnite, preimenujte ali izbrišite v njegovem meniju.",
+    "firstRunCreateList": "Ustvari prvi seznam",
+    "firstRunSample": "Začni s primerom seznama",
+    "sampleListName": "Živila",
+    "sampleItemMilk": "Mleko",
+    "sampleItemEggs": "Jajca",
+    "sampleItemBread": "Kruh",
+    "firstRunSkip": "Preskoči"
 }

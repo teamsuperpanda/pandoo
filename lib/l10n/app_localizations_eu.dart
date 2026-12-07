@@ -338,4 +338,32 @@ class AppLocalizationsEu extends AppLocalizations {
   String listProgress(int completed, int total) {
     return '$completed/$total osatuta';
   }
+
+  @override
+  String get firstRunHeadline => 'Ongi etorri Pandoo-ra';
+
+  @override
+  String get firstRunBody =>
+      'Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.';
+
+  @override
+  String get firstRunCreateList => 'Sortu zure lehen zerrenda';
+
+  @override
+  String get firstRunSample => 'Hasi adibide-zerrenda batekin';
+
+  @override
+  String get sampleListName => 'Elikagaiak';
+
+  @override
+  String get sampleItemMilk => 'Esnea';
+
+  @override
+  String get sampleItemEggs => 'Arrautzak';
+
+  @override
+  String get sampleItemBread => 'Ogia';
+
+  @override
+  String get firstRunSkip => 'Saltatu';
 }
