@@ -252,4 +252,143 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importovať zálohu';
+
+  @override
+  String get importPreviewTitle => 'Importovať zálohu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Táto záloha obsahuje $lists zoznamov a $items položiek.\n$newLists zoznamov je nových a $replacedLists už existuje.\n$newItems položiek je nových a $replacedItems už existuje.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Nahradenie vymaže všetky aktuálne zoznamy. Najprv sa uloží záloha.';
+
+  @override
+  String get importMerge => 'Zlúčiť';
+
+  @override
+  String get importReplace => 'Nahradiť všetko';
+
+  @override
+  String get importCompleteTitle => 'Import dokončený';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importovaných $lists zoznamov a $items položiek.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import zlyhal';
+
+  @override
+  String get importFailedMessage =>
+      'Zálohu sa nepodarilo importovať. Vaše zoznamy neboli zmenené. Skúste to znova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom.';
+
+  @override
+  String get exportCsv => 'Exportovať CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Súbor sa nepodarilo zapísať. Skúste to znova.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Súbor sa nepodarilo zdieľať. Skúste to znova.';
+
+  @override
+  String get encryptExport => 'Šifrovať zálohu';
+
+  @override
+  String get encryptExportWarning =>
+      'Stratenú prístupovú frázu nie je možné obnoviť. Ak ju zabudnete, zálohu nebude možné otvoriť.';
+
+  @override
+  String get passphrase => 'Prístupová fráza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdiť prístupovú frázu';
+
+  @override
+  String get passphraseMismatch => 'Prístupové frázy sa nezhodujú.';
+
+  @override
+  String get archive => 'Archív';
+
+  @override
+  String get archiveEmpty => 'Žiadne archivované položky';
+
+  @override
+  String get restore => 'Obnoviť';
+
+  @override
+  String get permanentDelete => 'Trvalo odstrániť';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Odstrániť \"$listTitle\" natrvalo? Túto akciu nie je možné vrátiť.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Dokončených $completed z $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Vitajte v Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vaše zoznamy zostávajú v tomto zariadení. Vytvorte jeden nižšie a potom ho pripnite, premenujte alebo vymažte z jeho ponuky.';
+
+  @override
+  String get firstRunCreateList => 'Vytvoriť prvý zoznam';
+
+  @override
+  String get firstRunSample => 'Začať s ukážkovým zoznamom';
+
+  @override
+  String get sampleListName => 'Potraviny';
+
+  @override
+  String get sampleItemMilk => 'Mlieko';
+
+  @override
+  String get sampleItemEggs => 'Vajcia';
+
+  @override
+  String get sampleItemBread => 'Chlieb';
+
+  @override
+  String get firstRunSkip => 'Preskočiť';
 }

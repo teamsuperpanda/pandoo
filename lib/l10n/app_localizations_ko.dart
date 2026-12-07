@@ -251,4 +251,139 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => '백업 가져오기';
+
+  @override
+  String get importPreviewTitle => '백업 가져오기';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return '이 백업에는 목록 $lists개와 항목 $items개가 있습니다.\n목록 $newLists개는 새 것이고 $replacedLists개는 이미 있습니다.\n항목 $newItems개는 새 것이고 $replacedItems개는 이미 있습니다.';
+  }
+
+  @override
+  String get importReplaceHint => '바꾸면 현재 목록이 모두 삭제됩니다. 먼저 백업이 저장됩니다.';
+
+  @override
+  String get importMerge => '병합';
+
+  @override
+  String get importReplace => '모두 바꾸기';
+
+  @override
+  String get importCompleteTitle => '가져오기 완료';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '목록 $lists개와 항목 $items개를 가져왔습니다.';
+  }
+
+  @override
+  String get importFailedTitle => '가져오기 실패';
+
+  @override
+  String get importFailedMessage => '백업을 가져올 수 없습니다. 목록은 변경되지 않았습니다. 다시 시도하세요.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
+
+  @override
+  String get exportCsv => 'CSV 내보내기';
+
+  @override
+  String get csvFailedMessage => '파일을 쓸 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get csvShareFailedMessage => '파일을 공유할 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get encryptExport => '백업 암호화';
+
+  @override
+  String get encryptExportWarning =>
+      '잃어버린 암호 문구를 복구할 방법은 없습니다. 잊어버리면 백업을 열 수 없습니다.';
+
+  @override
+  String get passphrase => '암호 문구';
+
+  @override
+  String get confirmPassphrase => '암호 문구 확인';
+
+  @override
+  String get passphraseMismatch => '암호 문구가 일치하지 않습니다.';
+
+  @override
+  String get archive => '보관함';
+
+  @override
+  String get archiveEmpty => '보관된 항목이 없습니다';
+
+  @override
+  String get restore => '복원';
+
+  @override
+  String get permanentDelete => '영구 삭제';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total개 중 $completed개 완료';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
+
+  @override
+  String get firstRunBody =>
+      '목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.';
+
+  @override
+  String get firstRunCreateList => '첫 목록 만들기';
+
+  @override
+  String get firstRunSample => '샘플 목록으로 시작';
+
+  @override
+  String get sampleListName => '식료품';
+
+  @override
+  String get sampleItemMilk => '우유';
+
+  @override
+  String get sampleItemEggs => '달걀';
+
+  @override
+  String get sampleItemBread => '빵';
+
+  @override
+  String get firstRunSkip => '건너뛰기';
 }

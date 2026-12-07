@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Увези резервну копију",
+    "importPreviewTitle": "Увези резервну копију",
+    "importPreviewMessage": "Ова резервна копија има {lists} листа и {items} ставки.\n{newLists} листа су нова, а {replacedLists} већ постоје.\n{newItems} ставки су нове, а {replacedItems} већ постоје.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена брише све тренутне листе. Прво се чува резервна копија.",
+    "importMerge": "Споји",
+    "importReplace": "Замени све",
+    "importCompleteTitle": "Увоз је завршен",
+    "importCompleteMessage": "Увезено {lists} листа и {items} ставки.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Увоз није успео",
+    "importFailedMessage": "Резервну копију није било могуће увести. Ваше листе нису промењене. Покушајте поново.",
+    "importRestoreFailedMessage": "Увоз није успео и претходне листе није било могуће вратити. Увезите резервну копију коју је Pandoo сачувао пре овог увоза.",    "exportCsv": "Извези CSV",
+    "csvFailedMessage": "Није могуће сачувати датотеку. Покушајте поново.",
+    "csvShareFailedMessage": "Није могуће поделити датотеку. Покушајте поново.",
+    "encryptExport": "Шифрирај резервну копију",
+    "encryptExportWarning": "Изгубљену лозинку није могуће вратити. Ако је заборавите, резервна копија се неће моћи отворити.",
+    "passphrase": "Лозинка",
+    "confirmPassphrase": "Потврди лозинку",
+    "passphraseMismatch": "Лозинке се не поклапају.",
+    "archive": "Архива",
+    "archiveEmpty": "Нема архивираних ставки",
+    "restore": "Врати",
+    "permanentDelete": "Трајно избриши",
+    "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати.",
+    "listProgress": "Завршено {completed} од {total}",
+    "firstRunHeadline": "Добро дошли у Pandoo",
+    "firstRunBody": "Ваше листе остају на овом уређају. Направите једну испод, затим је закачите, преименујте или избришите из њеног менија.",
+    "firstRunCreateList": "Направи прву листу",
+    "firstRunSample": "Почни са примером листе",
+    "sampleListName": "Намирнице",
+    "sampleItemMilk": "Млеко",
+    "sampleItemEggs": "Јаја",
+    "sampleItemBread": "Хлеб",
+    "firstRunSkip": "Прескочи"
 }

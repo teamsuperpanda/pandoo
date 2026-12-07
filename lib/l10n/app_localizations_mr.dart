@@ -252,4 +252,142 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'बॅकअप आयात करा';
+
+  @override
+  String get importPreviewTitle => 'बॅकअप आयात करा';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'या बॅकअपमध्ये $lists याद्या आणि $items आयटम आहेत.\n$newLists याद्या नवीन आहेत आणि $replacedLists आधीपासून आहेत.\n$newItems आयटम नवीन आहेत आणि $replacedItems आधीपासून आहेत.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'बदलल्यास सर्व सध्याच्या याद्या हटवल्या जातील. आधी बॅकअप जतन केला जातो.';
+
+  @override
+  String get importMerge => 'विलीन करा';
+
+  @override
+  String get importReplace => 'सर्व बदला';
+
+  @override
+  String get importCompleteTitle => 'आयात पूर्ण';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists याद्या आणि $items आयटम आयात केले.';
+  }
+
+  @override
+  String get importFailedTitle => 'आयात अयशस्वी';
+
+  @override
+  String get importFailedMessage =>
+      'बॅकअप आयात करता आला नाही. तुमच्या याद्या बदलल्या नाहीत. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'आयात अयशस्वी झाले आणि तुमच्या आधीच्या याद्या पुनर्संचयित करता आल्या नाहीत. या आयातीपूर्वी Pandoo ने जतन केलेला बॅकअप आयात करा.';
+
+  @override
+  String get exportCsv => 'CSV निर्यात करा';
+
+  @override
+  String get csvFailedMessage => 'फाइल लिहिता आली नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'फाइल शेअर करता आली नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get encryptExport => 'बॅकअप एन्क्रिप्ट करा';
+
+  @override
+  String get encryptExportWarning =>
+      'हरवलेला पासफ्रेज पुनर्प्राप्त करण्याचा कोणताही मार्ग नाही. तुम्ही तो विसरल्यास, बॅकअप उघडता येणार नाही.';
+
+  @override
+  String get passphrase => 'पासफ्रेज';
+
+  @override
+  String get confirmPassphrase => 'पासफ्रेजची पुष्टी करा';
+
+  @override
+  String get passphraseMismatch => 'पासफ्रेज जुळत नाहीत.';
+
+  @override
+  String get archive => 'संग्रह';
+
+  @override
+  String get archiveEmpty => 'संग्रहित आयटम नाहीत';
+
+  @override
+  String get restore => 'पुनर्संचयित करा';
+
+  @override
+  String get permanentDelete => 'कायमचे हटवा';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total पैकी $completed पूर्ण';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo मध्ये आपले स्वागत आहे';
+
+  @override
+  String get firstRunBody =>
+      'तुमच्या याद्या याच डिव्हाइसवर राहतात. खाली एक तयार करा, नंतर तिच्या मेनूमधून पिन करा, नाव बदला किंवा हटवा.';
+
+  @override
+  String get firstRunCreateList => 'पहिली यादी तयार करा';
+
+  @override
+  String get firstRunSample => 'नमुना यादीसह प्रारंभ करा';
+
+  @override
+  String get sampleListName => 'किराणा';
+
+  @override
+  String get sampleItemMilk => 'दूध';
+
+  @override
+  String get sampleItemEggs => 'अंडी';
+
+  @override
+  String get sampleItemBread => 'ब्रेड';
+
+  @override
+  String get firstRunSkip => 'वगळा';
 }

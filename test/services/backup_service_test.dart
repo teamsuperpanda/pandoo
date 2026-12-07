@@ -1,0 +1,760 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:mockito/mockito.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/models/locale_adapter.dart';
+import 'package:pandoo/models/settings_model.dart';
+import 'package:pandoo/models/theme_mode_adapter.dart';
+import 'package:pandoo/services/backup_service.dart';
+import 'package:pandoo/services/settings_service.dart';
+import 'package:pandoo/services/storage_service.dart';
+
+void main() {
+  group('backup export', () {
+    late Directory hiveDir;
+    late Directory backupDir;
+
+    setUpAll(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      hiveDir = Directory.systemTemp.createTempSync('pandoo_backup_hive_');
+      backupDir = Directory.systemTemp.createTempSync('pandoo_backup_files_');
+      Hive.init(hiveDir.path);
+      if (!Hive.isAdapterRegistered(0)) {
+        Hive.registerAdapter(ListModelAdapter());
+      }
+      if (!Hive.isAdapterRegistered(1)) {
+        Hive.registerAdapter(TodoItemAdapter());
+      }
+      if (!Hive.isAdapterRegistered(2)) {
+        Hive.registerAdapter(SettingsAdapter());
+      }
+      if (!Hive.isAdapterRegistered(100)) {
+        Hive.registerAdapter(ThemeModeAdapter());
+      }
+      if (!Hive.isAdapterRegistered(101)) {
+        Hive.registerAdapter(LocaleAdapter());
+      }
+    });
+
+    setUp(() async {
+      // Start every test with an empty backup directory so an earlier test's
+      // file can never satisfy `existsSync()`.
+      for (final entity in backupDir.listSync()) {
+        entity.deleteSync(recursive: true);
+      }
+      await Hive.close();
+      await Hive.deleteBoxFromDisk(StorageService.listsBoxName);
+      await Hive.deleteBoxFromDisk(StorageService.metaBoxName);
+      await Hive.deleteBoxFromDisk(SettingsService.boxName);
+
+      final listsBox = await Hive.openBox<ListModel>(
+        StorageService.listsBoxName,
+      );
+      await listsBox.putAll({
+        'Groceries': ListModel(
+          name: 'Groceries',
+          order: 1,
+          items: [
+            TodoItem(id: 'item-milk', text: 'Milk'),
+            TodoItem(id: 'item-bread', text: 'Bread', isCompleted: true),
+          ],
+        ),
+        'Work': ListModel(
+          name: 'Work',
+          order: 0,
+          pinned: true,
+          items: [TodoItem(id: 'item-report', text: 'Write report')],
+        ),
+        'Travel': ListModel(
+          name: 'Travel',
+          order: 0,
+          items: [
+            TodoItem(
+              id: 'item-old',
+              text: 'Old trip',
+              isCompleted: true,
+              isArchived: true,
+              completedAt: DateTime.utc(2026, 12, 2),
+            ),
+          ],
+        ),
+      });
+      await listsBox.close();
+
+      final settingsBox = await Hive.openBox<Settings>(SettingsService.boxName);
+      await settingsBox.put(
+        'app_settings',
+        Settings(
+          locale: const Locale('es', 'ES'),
+          theme: ThemeMode.dark,
+          fabAnimation: false,
+        ),
+      );
+      await settingsBox.close();
+    });
+
+    tearDownAll(() async {
+      await Hive.close();
+      hiveDir.deleteSync(recursive: true);
+      backupDir.deleteSync(recursive: true);
+    });
+
+    Future<File> exportFromAppState() async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final settingsService = SettingsService();
+      await settingsService.init();
+      return await exportBackup(
+        lists: storage.getAllLists(),
+        settings: Settings(
+          locale: settingsService.getLocale(),
+          theme: settingsService.getThemeMode(),
+          fabAnimation: settingsService.getFabAnimation(),
+        ),
+        directory: backupDir,
+        now: DateTime(2026, 12, 6, 9, 30),
+        hiveSchemaVersion: storage.schemaVersion ?? 0,
+      );
+    }
+
+    test('round-trips lists, items, order, pin state and settings', () async {
+      final exported = await exportFromAppState();
+      final sourceLists = StorageService().getAllLists();
+      // Guard the round trip below: an unopened box would make it loop zero
+      // times and pass without comparing anything.
+      expect(sourceLists, hasLength(3));
+      final hiveVersion = StorageService().schemaVersion;
+      final file = File('${backupDir.path}/pandoo-backup-2026-12-06.json');
+      expect(exported.path, file.path);
+      expect(file.existsSync(), isTrue);
+
+      // Wipe the boxes so the parsed result can only come from the file.
+      await Hive.close();
+      await Hive.deleteBoxFromDisk(StorageService.listsBoxName);
+      await Hive.deleteBoxFromDisk(SettingsService.boxName);
+
+      final snapshot = parseBackup(await file.readAsString());
+
+      expect(snapshot.schemaVersion, backupSchemaVersion);
+      expect(snapshot.hiveSchemaVersion, hiveVersion);
+      expect(snapshot.lists, hasLength(sourceLists.length));
+      for (var i = 0; i < sourceLists.length; i++) {
+        final expected = sourceLists[i];
+        final actual = snapshot.lists[i];
+        expect(actual.name, expected.name);
+        expect(actual.order, expected.order);
+        expect(actual.pinned, expected.pinned);
+        expect(actual.items, expected.items);
+      }
+      expect(snapshot.settings.locale, const Locale('es', 'ES'));
+      expect(snapshot.settings.theme, ThemeMode.dark);
+      expect(snapshot.settings.fabAnimation, isFalse);
+    }, timeout: const Timeout(Duration(seconds: 30)));
+
+    test('document is versioned and carries every expected key', () async {
+      final file = await exportFromAppState();
+      final document =
+          jsonDecode(await file.readAsString()) as Map<String, Object?>;
+
+      expect(document['schemaVersion'], backupSchemaVersion);
+      expect(document['hiveSchemaVersion'], StorageService().schemaVersion);
+      expect(DateTime.parse(document['exportedAt']! as String), isNotNull);
+      expect(
+        document.keys,
+        containsAll(['schemaVersion', 'hiveSchemaVersion', 'exportedAt']),
+      );
+
+      final settings = document['settings']! as Map<String, Object?>;
+      expect(settings.keys, containsAll(['locale', 'theme', 'fabAnimation']));
+
+      final lists = document['lists']! as List<Object?>;
+      expect(lists, hasLength(3));
+      for (final entry in lists) {
+        final list = entry! as Map<String, Object?>;
+        expect(list.keys, containsAll(['name', 'order', 'pinned', 'items']));
+        for (final itemEntry in list['items']! as List<Object?>) {
+          final item = itemEntry! as Map<String, Object?>;
+          expect(item.keys, containsAll(['id', 'text', 'isCompleted']));
+        }
+      }
+    }, timeout: const Timeout(Duration(seconds: 30)));
+
+    test(
+      'backupFileName includes the export date and an optional sequence',
+      () {
+        expect(
+          backupFileName(DateTime(2026, 1, 5, 23, 59)),
+          'pandoo-backup-2026-01-05.json',
+        );
+        expect(
+          backupFileName(DateTime(2026, 1, 5, 23, 59), sequence: 2),
+          'pandoo-backup-2026-01-05-2.json',
+        );
+      },
+    );
+
+    test(
+      'a second export on the same day does not overwrite the first',
+      () async {
+        final first = await exportFromAppState();
+        final second = await exportFromAppState();
+
+        expect(first.path, endsWith('/pandoo-backup-2026-12-06.json'));
+        expect(second.path, endsWith('/pandoo-backup-2026-12-06-2.json'));
+        expect(second.path, isNot(first.path));
+        expect(first.existsSync(), isTrue);
+        expect(second.existsSync(), isTrue);
+      },
+      timeout: const Timeout(Duration(seconds: 30)),
+    );
+
+    test('encrypted export reopens only with the right passphrase', () async {
+      final plain = await exportFromAppState();
+      final plainText = await plain.readAsString();
+      expect(isEncryptedBackup(plainText), isFalse);
+
+      final encrypted = await exportBackup(
+        lists: StorageService().getAllLists(),
+        settings: Settings(),
+        directory: backupDir,
+        now: DateTime(2026, 12, 7, 9, 30),
+        passphrase: 'correct horse battery staple',
+      );
+      final source = await encrypted.readAsString();
+
+      expect(isEncryptedBackup(source), isTrue);
+      // The plaintext must not survive inside the archive.
+      expect(source, isNot(contains('Groceries')));
+      expect(source, isNot(contains('item-milk')));
+      expect(source, isNot(contains('"lists"')));
+
+      final sourceLists = StorageService()
+          .getAllLists()
+          .map((list) => list.name)
+          .toList();
+      final snapshot = parseBackup(
+        await decryptBackup(
+          encrypted.uri.pathSegments.last,
+          source,
+          'correct horse battery staple',
+        ),
+      );
+      expect(snapshot.lists.map((list) => list.name), sourceLists);
+      expect(snapshot.lists, hasLength(3));
+
+      final before = backupDir.listSync().length;
+      await expectLater(
+        decryptBackup(encrypted.uri.pathSegments.last, source, 'wrong'),
+        throwsA(
+          isA<BackupImportException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('pandoo-backup'), contains('passphrase is wrong')),
+          ),
+        ),
+      );
+      expect(backupDir.listSync(), hasLength(before));
+    }, timeout: const Timeout(Duration(seconds: 30)));
+
+    test(
+      'a blank passphrase is rejected instead of writing a plain archive',
+      () async {
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', ''),
+          throwsArgumentError,
+        );
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', '   '),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '',
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '   ',
+          ),
+          throwsArgumentError,
+        );
+        expect(backupDir.listSync(), isEmpty);
+      },
+    );
+
+    test('parseBackup rejects malformed, older and newer documents', () {
+      expect(
+        () => parseBackup('{"lists": []}'),
+        throwsA(isA<FormatException>()),
+      );
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": 0, '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true}, "lists": []}',
+        ),
+        throwsA(isA<FormatException>()),
+      );
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": ${backupSchemaVersion + 1}, '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true}, "lists": []}',
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
+
+    test('exports a 10,000-item library within budget', () async {
+      final lists = [
+        for (var list = 0; list < 50; list++)
+          ListModel(
+            name: 'List $list',
+            order: list,
+            items: [
+              for (var item = 0; item < 200; item++)
+                TodoItem(text: 'Item $list-$item', id: 'item-$list-$item'),
+            ],
+          ),
+      ];
+
+      final watch = Stopwatch()..start();
+      final file = await exportBackup(
+        lists: lists,
+        settings: Settings(),
+        directory: backupDir,
+        now: DateTime(2026, 12, 7, 9, 30),
+        hiveSchemaVersion: 2,
+      );
+      watch.stop();
+
+      final snapshot = parseBackup(await file.readAsString());
+      expect(snapshot.lists, hasLength(50));
+      expect(
+        snapshot.lists.fold<int>(0, (total, list) => total + list.items.length),
+        10000,
+      );
+      expect(watch.elapsed, lessThan(const Duration(seconds: 10)));
+    }, timeout: const Timeout(Duration(seconds: 60)));
+
+    Map<String, Object?> documentWith(List<ListModel> lists) {
+      return buildBackupDocument(
+        lists: lists,
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 0,
+      );
+    }
+
+    PickedBackup pickedBackup(
+      Map<String, Object?> document, {
+      String name = 'pandoo-backup.json',
+    }) {
+      return PickedBackup(name: name, contents: jsonEncode(document));
+    }
+
+    test('parseBackupFile names the file and explains what is wrong', () {
+      Matcher namesFile(String fileName) => throwsA(
+        isA<BackupImportException>().having(
+          (error) => error.message,
+          'message',
+          contains(fileName),
+        ),
+      );
+
+      expect(
+        () => parseBackupFile('broken.json', '{'),
+        namesFile('broken.json'),
+      );
+      final valid = jsonEncode(documentWith([ListModel(name: 'A', order: 0)]));
+      expect(
+        () =>
+            parseBackupFile('cut.json', valid.substring(0, valid.length ~/ 2)),
+        namesFile('cut.json'),
+      );
+      expect(
+        () => parseBackupFile('newer.json', '{"schemaVersion": 99}'),
+        namesFile('newer.json'),
+      );
+      expect(
+        () => parseBackupFile('missing.json', '{"schemaVersion": 1}'),
+        throwsA(
+          isA<BackupImportException>().having(
+            (error) => error.message,
+            'message',
+            contains('exportedAt'),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup separates a missing and a non-numeric schemaVersion', () {
+      expect(
+        () => parseBackup('{"lists": []}'),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('missing'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": "1", '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true}, "lists": []}',
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('schemaVersion'), contains('number')),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects invalid archive fields on an item', () {
+      Map<String, Object?> withItem(Map<String, Object?> item) => {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': '2026-12-06T00:00:00.000Z',
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'A',
+            'order': 0,
+            'pinned': false,
+            'items': [item],
+          },
+        ],
+      };
+      final base = {'id': 'i', 'text': 'Milk', 'isCompleted': false};
+
+      expect(
+        () => parseBackup(jsonEncode(withItem({...base, 'isArchived': 'yes'}))),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('isArchived'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          jsonEncode(withItem({...base, 'completedAt': 'not a date'})),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('completedAt'),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects duplicate list names', () {
+      final document = documentWith([
+        ListModel(name: 'Groceries', order: 0),
+        ListModel(name: 'Groceries', order: 1),
+      ]);
+
+      expect(
+        () => parseBackup(jsonEncode(document)),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('two lists'), contains('Groceries')),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects an empty list name and empty item text', () {
+      expect(
+        () => parseBackup(
+          jsonEncode(documentWith([ListModel(name: '  ', order: 0)])),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('empty name'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          jsonEncode(
+            documentWith([
+              ListModel(
+                name: 'A',
+                order: 0,
+                items: [TodoItem(text: '  ')],
+              ),
+            ]),
+          ),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('empty text'),
+          ),
+        ),
+      );
+    });
+
+    test('preview counts new and replaced lists and items', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final document = documentWith([
+        ListModel(
+          name: 'Groceries',
+          order: 0,
+          items: [
+            TodoItem(id: 'item-milk', text: 'Oat milk'),
+            TodoItem(id: 'item-eggs', text: 'Eggs'),
+          ],
+        ),
+        ListModel(name: 'Errands', order: 1),
+      ]);
+
+      final preview = previewBackup(
+        parseBackup(jsonEncode(document)),
+        storage.getAllLists(),
+      );
+
+      expect(preview.newLists, 1);
+      expect(preview.replacedLists, 1);
+      expect(preview.newItems, 1);
+      expect(preview.replacedItems, 1);
+    });
+
+    test('importBackup merges by item id and keeps untouched lists', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final document = documentWith([
+        ListModel(
+          name: 'Groceries',
+          order: 1,
+          items: [
+            TodoItem(id: 'item-milk', text: 'Oat milk', isCompleted: true),
+            TodoItem(id: 'item-eggs', text: 'Eggs'),
+          ],
+        ),
+        ListModel(name: 'Errands', order: 2),
+      ]);
+
+      await importBackup(
+        picked: pickedBackup(document),
+        storage: storage,
+        settings: Settings(),
+      );
+
+      final lists = {for (final list in storage.getAllLists()) list.name: list};
+      expect(lists.keys, hasLength(4));
+      expect(lists.keys, contains('Errands'));
+      final groceries = lists['Groceries']!;
+      expect(groceries.items, hasLength(3));
+      expect(
+        groceries.items.firstWhere((i) => i.id == 'item-milk').text,
+        'Oat milk',
+      );
+      expect(
+        groceries.items.firstWhere((i) => i.id == 'item-bread').text,
+        'Bread',
+      );
+      expect(groceries.items.any((i) => i.id == 'item-eggs'), isTrue);
+      expect(lists['Work']!.items, hasLength(1));
+    });
+
+    test(
+      'importBackup replace drops old lists and writes a backup first',
+      () async {
+        final storage = StorageService();
+        await storage.init(testPath: hiveDir.path);
+        final document = documentWith([
+          ListModel(
+            name: 'Groceries',
+            order: 0,
+            items: [TodoItem(id: 'item-milk', text: 'Milk 2')],
+          ),
+        ]);
+
+        final result = await importBackup(
+          picked: pickedBackup(document),
+          storage: storage,
+          settings: Settings(),
+          mode: BackupImportMode.replace,
+          backupDirectory: backupDir,
+          now: DateTime(2026, 12, 8, 9),
+        );
+
+        expect(storage.getAllLists().map((list) => list.name), ['Groceries']);
+        final backup = result.preImportBackup;
+        expect(backup, isNotNull);
+        expect(backup!.existsSync(), isTrue);
+        expect(backup.path, contains('pandoo-backup-2026-12-08'));
+        expect(result.preview.replacedLists + result.preview.newLists, 1);
+      },
+    );
+
+    test('importBackup merge writes no pre-import backup', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      final result = await importBackup(
+        picked: pickedBackup(
+          documentWith([ListModel(name: 'Errands', order: 0)]),
+        ),
+        storage: storage,
+        settings: Settings(),
+        backupDirectory: backupDir,
+      );
+
+      expect(result.preImportBackup, isNull);
+      expect(backupDir.listSync(), isEmpty);
+    });
+
+    test('replace with a backup that has no lists is refused', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final before = storage.getAllLists().map((list) => list.name).toList();
+
+      await expectLater(
+        importBackup(
+          picked: pickedBackup(documentWith(const [])),
+          storage: storage,
+          settings: Settings(),
+          mode: BackupImportMode.replace,
+          backupDirectory: backupDir,
+        ),
+        throwsA(
+          isA<BackupImportException>().having(
+            (error) => error.message,
+            'message',
+            contains('no lists'),
+          ),
+        ),
+      );
+
+      expect(storage.getAllLists().map((list) => list.name), before);
+      expect(storage.getAllLists(), isNotEmpty);
+      expect(backupDir.listSync(), isEmpty);
+
+      // The storage layer refuses the destructive write on its own too.
+      await expectLater(
+        storage.importLists(const [], replace: true),
+        throwsStateError,
+      );
+      expect(storage.getAllLists().map((list) => list.name), before);
+    });
+
+    test('importLists rolls back when a replace write fails partway', () async {
+      final original = ListModel(
+        name: 'Groceries',
+        order: 0,
+        items: [TodoItem(id: 'item-milk', text: 'Milk')],
+      );
+      final box = _FailOnceBox({'Groceries': original});
+      StorageService.setTestInstance(box);
+
+      await expectLater(
+        StorageService().importLists([
+          ListModel(name: 'New', order: 0),
+        ], replace: true),
+        throwsStateError,
+      );
+
+      expect(box.snapshot.keys, ['Groceries']);
+      expect(box.snapshot['Groceries']!.items.single.text, 'Milk');
+    });
+
+    test('a failed rollback surfaces as LibraryRestoreException', () async {
+      final original = ListModel(
+        name: 'Groceries',
+        order: 0,
+        items: [TodoItem(id: 'item-milk', text: 'Milk')],
+      );
+      StorageService.setTestInstance(_FailAllBox({'Groceries': original}));
+
+      await expectLater(
+        StorageService().importLists([
+          ListModel(name: 'New', order: 0),
+        ], replace: true),
+        throwsA(isA<LibraryRestoreException>()),
+      );
+    });
+  });
+}
+
+/// In-memory box that fails the first [putAll] so the rollback path runs.
+class _FailOnceBox extends Mock implements Box<ListModel> {
+  _FailOnceBox(Map<String, ListModel> initial) : _data = {...initial};
+
+  final Map<String, ListModel> _data;
+  bool _failNextPutAll = true;
+
+  Map<String, ListModel> get snapshot => Map.of(_data);
+
+  @override
+  Map<dynamic, ListModel> toMap() => Map.of(_data);
+
+  @override
+  Iterable<dynamic> get keys => _data.keys;
+
+  @override
+  Future<void> deleteAll(Iterable<dynamic> keys) async {
+    keys.forEach(_data.remove);
+  }
+
+  @override
+  Future<void> putAll(Map<dynamic, ListModel> entries) async {
+    if (_failNextPutAll) {
+      _failNextPutAll = false;
+      throw StateError('simulated write failure');
+    }
+    _data.addAll(entries.cast<String, ListModel>());
+  }
+}
+
+/// In-memory box whose every [putAll] fails, including the rollback restore.
+class _FailAllBox extends Mock implements Box<ListModel> {
+  _FailAllBox(Map<String, ListModel> initial) : _data = {...initial};
+
+  final Map<String, ListModel> _data;
+
+  @override
+  Map<dynamic, ListModel> toMap() => Map.of(_data);
+
+  @override
+  Iterable<dynamic> get keys => _data.keys;
+
+  @override
+  Future<void> deleteAll(Iterable<dynamic> keys) async {
+    keys.forEach(_data.remove);
+  }
+
+  @override
+  Future<void> putAll(Map<dynamic, ListModel> entries) async {
+    throw StateError('simulated write failure');
+  }
+}

@@ -20,8 +20,11 @@ pandoo/
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
-│   │   └── settings.dart            # Settings dialog (theme, language, FAB animation)
-│   ├── l10n/               # 75 ARB files and the committed generated code
+│   │   └── settings.dart            # Settings dialog (theme, language, FAB animation, backup export)
+│   ├── l10n/               # 75 ARB files, the committed generated
+│   │                       # app_localizations*.dart, plus l10n.dart,
+│   │                       # language_options.dart, locale_resolution.dart
+│   │                       # and the generated untranslated.json
 │   ├── models/
 │   │   ├── list_model.dart          # ListModel + TodoItem Hive objects
 │   │   ├── list_model.g.dart        # Committed Hive adapter (typeIds 0 and 1)
@@ -30,7 +33,7 @@ pandoo/
 │   │   ├── locale_adapter.dart      # TypeAdapter<Locale> (typeId 101)
 │   │   └── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
 │   ├── screens/
-│   │   ├── home_screen.dart         # List overview, settings entry, FAB
+│   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search, add item
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
@@ -38,23 +41,30 @@ pandoo/
 │   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
+│   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
+│   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
 │       │   ├── show_lists.dart     # ReorderableListView of ListCards
 │       │   └── list_card.dart      # List card: drag handle, pin, menu, swipe actions
+│       ├── onboarding/
+│       │   └── first_run_view.dart # Empty-library welcome, CTA and sample list
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # Unit, widget and golden tests (27 Dart files)
+├── test/                   # 36 Dart files: 32 test suites, 4 support files
+│   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── helpers/            # Hive init and MaterialApp l10n wrapper
-│   ├── core/               # List ordering and startup tests
+│   ├── core/               # List ordering, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
 │   ├── screens/            # Screen-level widget tests
-│   ├── services/           # Service CRUD and migration tests
-│   ├── widgets/            # Widget tests and the mock box
+│   ├── services/           # Service CRUD, migration, backup and schema version tests
+│   ├── widgets/            # Widget tests, popup menu theme test and mock box
+│   ├── golden/             # Committed screenshots, 5 devices x raw/store
+│   ├── main_test.dart      # App bootstrap test
 │   ├── pandoo_golden_test.dart  # Store screenshots, 5 devices x light/dark
 │   └── store_frame.dart         # Store screenshot frame
 ├── assets/
@@ -62,7 +72,7 @@ pandoo/
 │   └── images/             # Icons, launch screen art, GitHub banner
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
-├── .github/                # CI workflow, issue and PR templates, dependabot
+├── .github/                # CI and release workflows, templates, dependabot
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── l10n.yaml
@@ -94,7 +104,8 @@ is no HTTP client dependency, no analytics SDK and no account system.
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; light and dark themes; 75 locales; an optional FAB animation.
 
-**Technologies:** Flutter, Dart 3.9+, Hive, Material 3, the bundled Inter font.
+**Technologies:** Flutter 3.44+, Dart 3.12+, Hive, Material 3, the bundled Inter
+font.
 
 ### 3.2. Data Layer
 
@@ -120,8 +131,36 @@ adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
 - `ListModel` - `name`, `items` (`List<TodoItem>`), `order`, `pinned`
-- `TodoItem` - `text`, `isCompleted`, `id`
-- `Settings` - `locale`, `theme`, `fabAnimation`
+- `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
+- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`
+
+**Backups:** `services/backup_service.dart` builds a versioned JSON document
+(`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
+with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
+`isArchived` and `completedAt`) and
+encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
+thread. `hiveSchemaVersion` records the storage schema version the data was
+written under, so an import can run migrations from there instead of from 0.
+The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
+directory; a second export on the same day gets `-2`, then `-3`, and so on,
+so an earlier backup is never overwritten. The settings dialog exposes it as
+"Export backup", hands the file to the OS share sheet through `share_plus`,
+and shows the path in a snackbar (or an error snackbar if writing or sharing
+fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
+wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
+the passphrase) before writing; import detects the wrapper and asks for the
+passphrase, failing cleanly on a wrong one. `parseBackup` accepts
+`schemaVersion` 1 and 2 (the current `backupSchemaVersion` is 2, adding the
+item archive fields) and reads the document back; it powers the round-trip
+test and is the base for import.
+
+**CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
+(`text`, `completed`, CRLF line ends, fields quoted when they hold a comma,
+quote or line break) as UTF-8 with a BOM so Excel picks the right encoding. The
+file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents directory and goes to
+the share sheet from the detail screen's overflow menu. The JSON backup stays
+the restore format; CSV is the one-way exit and carries no ids or timestamps
+(even though `TodoItem` now stores `completedAt`) and skips archived items.
 
 ### 3.3. Theme Engine
 
@@ -156,8 +195,8 @@ No state management package. Widgets subscribe to Hive through
 - `dialog/` - modal dialogs; may read and write settings.
 - `services/` - singleton Hive access, exposing `ValueListenable`.
 - `models/` - Hive models and adapters, no app-layer dependencies.
-- `core/` - cross-cutting theme and spacing tokens, list ordering and startup
-  recovery helpers.
+- `core/` - cross-cutting theme and spacing tokens, list ordering, deep link
+  parsing and startup recovery helpers.
 
 ## 5. Data Stores
 
@@ -193,17 +232,24 @@ Rules for changing a model:
 
 None. No HTTP client, no accounts, no telemetry, no crash reporting, no network
 dependencies. Fonts are bundled as assets, never fetched at runtime. The only
-platform integrations are `path_provider` (storage location),
-`flutter_native_splash` (launch screen configuration) and `app_links`
-(`pandoo://` links, no network access).
+platform integrations are `path_provider` (storage and backup file location),
+`share_plus` (hands the backup file to the OS share sheet, under the
+`applicationId.flutter.share_provider` FileProvider the plugin declares),
+`flutter_native_splash` (launch screen configuration), `app_links`
+(`pandoo://` links, no network access) and `package_info_plus` (version shown
+on the About screen). All of them run locally.
 
 ## 7. Deployment & Infrastructure
 
-- **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, a
-  format check, `flutter analyze` and `flutter test --coverage`.
+- **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, the
+  `check_l10n` gate, a format check, `flutter analyze` and
+  `flutter test --coverage`; a separate `reuse` job runs `reuse lint`.
+- **Release:** `.github/workflows/release.yml` builds a signed Android AAB and
+  APK on `v*` tags. iOS release builds are not automated there.
 - **Platforms:** Android and iOS.
 - **Code generation:** Hive adapters are committed and edited in place.
-- **Distribution:** Google Play and the Apple App Store.
+- **Distribution:** Google Play, from the signed AAB the release workflow
+  builds. The iOS build is produced locally.
 - **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
@@ -218,26 +264,62 @@ platform integrations are `path_provider` (storage location),
 
 ## 9. Development & Testing
 
-- **Tests:** 27 Dart test files covering core, models, adapters, services,
-  schema migrations, localization, dialogs, widgets and screens, plus golden
-  screenshots for five devices in light and dark.
+- **Tests:** 36 Dart files under `test/`: 32 `*_test.dart` suites covering
+  core, models, adapters, services, schema migrations, backups, localization, dialogs,
+  widgets, screens, bootstrap and the large-library benchmark, plus 4 support
+  files (the Hive and l10n helpers, the mock box and the store frame). Golden
+  screenshots cover five devices in light and dark.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
+  `tool/check_l10n.dart` fails on a new untranslated key that is not in
+  `tool/l10n_baseline.json`.
 - **Injection for tests:** `StorageService.setTestInstance()` and
   `SettingsService.setTestInstance()` swap in test boxes.
 - **Mock box:** `test/widgets/helpers/mock_box.dart`.
 
+### 9.1. Performance budgets
+
+`test/benchmark/large_library_benchmark_test.dart` seeds 10,000 items across
+50 lists in a real Hive box in a temporary directory, then measures:
+
+| Measurement | Budget |
+| --- | --- |
+| Cold read: open the `lists` box and read every list and item | 2000 ms |
+| Single add (median of 20 samples after a warmup) | 100 ms |
+| Single toggle (median of 20 samples after a warmup) | 100 ms |
+| Home list first frame of the 50-list home, visible cards only (widget harness, build and layout only) | 750 ms |
+| Detail rebuild after a toggle, 200 items (write plus rebuild) | 300 ms |
+
+`flutter test test/benchmark` enforces them; the normal CI test job runs
+`flutter test --coverage`, which includes this directory, so a regression over
+budget fails CI. Each run prints its measured values as `[benchmark]` lines.
+These are ceilings with headroom for a shared runner, not targets. Change the
+constants in the test and this table together.
+
+The write budgets assume `flutter test` may run other suites in parallel on the
+same runner, so the median is measured under CPU contention.
+
+Not measured: dropped frames and rasterisation. The widget harness has no raster
+thread, so the frame rows time build and layout only.
+
+Not measured: search. #85 is still open, so the only filtering today is the
+inline `where` in `screens/detail.dart`, not a benchmarkable API. Add a search
+row here when that feature lands.
+
 ## 10. Future Considerations
 
-Named routes, stable list IDs and backup/export are tracked as v3 work rather
-than implemented here. Schema migrations are already in place (see 5.2).
+Named routes and stable list IDs are tracked as v3 work rather than implemented
+here. Schema migrations are already in place (see 5.2).
+
+Backup export ships from the settings dialog (see 3.2). Import and the in-app
+restore flow are future work.
 
 ## 11. Project Identification
 
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-05
+- **Last updated:** 2026-12-06
 
 ## 12. Glossary
 

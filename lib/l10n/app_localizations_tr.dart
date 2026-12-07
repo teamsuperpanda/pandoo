@@ -251,4 +251,141 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Yedeği içe aktar';
+
+  @override
+  String get importPreviewTitle => 'Yedeği içe aktar';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bu yedekte $lists liste ve $items öğe var.\n$newLists liste yeni ve $replacedLists zaten mevcut.\n$newItems öğe yeni ve $replacedItems zaten mevcut.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Değiştirme tüm mevcut listeleri siler. Önce bir yedek kaydedilir.';
+
+  @override
+  String get importMerge => 'Birleştir';
+
+  @override
+  String get importReplace => 'Tümünü değiştir';
+
+  @override
+  String get importCompleteTitle => 'İçe aktarma tamamlandı';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists liste ve $items öğe içe aktarıldı.';
+  }
+
+  @override
+  String get importFailedTitle => 'İçe aktarma başarısız';
+
+  @override
+  String get importFailedMessage =>
+      'Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo\'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.';
+
+  @override
+  String get exportCsv => 'CSV dışa aktar';
+
+  @override
+  String get csvFailedMessage => 'Dosya yazılamadı. Tekrar deneyin.';
+
+  @override
+  String get csvShareFailedMessage => 'Dosya paylaşılamadı. Tekrar deneyin.';
+
+  @override
+  String get encryptExport => 'Yedeği şifrele';
+
+  @override
+  String get encryptExportWarning =>
+      'Kaybolan parola ifadesini kurtarmanın bir yolu yoktur. Unutursanız yedek açılamaz.';
+
+  @override
+  String get passphrase => 'Parola ifadesi';
+
+  @override
+  String get confirmPassphrase => 'Parola ifadesini onayla';
+
+  @override
+  String get passphraseMismatch => 'Parola ifadeleri eşleşmiyor.';
+
+  @override
+  String get archive => 'Arşiv';
+
+  @override
+  String get archiveEmpty => 'Arşivlenmiş öğe yok';
+
+  @override
+  String get restore => 'Geri yükle';
+
+  @override
+  String get permanentDelete => 'Kalıcı olarak sil';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total öğeden $completed tamamlandı';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo\'ya hoş geldiniz';
+
+  @override
+  String get firstRunBody =>
+      'Listeleriniz bu cihazda kalır. Aşağıda bir liste oluşturun, ardından menüsünden sabitleyin, yeniden adlandırın veya silin.';
+
+  @override
+  String get firstRunCreateList => 'İlk listenizi oluşturun';
+
+  @override
+  String get firstRunSample => 'Örnek bir listeyle başlayın';
+
+  @override
+  String get sampleListName => 'Market';
+
+  @override
+  String get sampleItemMilk => 'Süt';
+
+  @override
+  String get sampleItemEggs => 'Yumurta';
+
+  @override
+  String get sampleItemBread => 'Ekmek';
+
+  @override
+  String get firstRunSkip => 'Atla';
 }

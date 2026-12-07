@@ -252,4 +252,143 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Back-up importeren';
+
+  @override
+  String get importPreviewTitle => 'Back-up importeren';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Deze back-up heeft $lists lijsten en $items items.\n$newLists lijsten zijn nieuw en $replacedLists bestaan al.\n$newItems items zijn nieuw en $replacedItems bestaan al.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Vervangen verwijdert alle huidige lijsten. Eerst wordt een back-up opgeslagen.';
+
+  @override
+  String get importMerge => 'Samenvoegen';
+
+  @override
+  String get importReplace => 'Alles vervangen';
+
+  @override
+  String get importCompleteTitle => 'Import voltooid';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists lijsten en $items items geïmporteerd.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import mislukt';
+
+  @override
+  String get importFailedMessage =>
+      'De back-up kon niet worden geïmporteerd. Je lijsten zijn niet gewijzigd. Probeer het opnieuw.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.';
+
+  @override
+  String get exportCsv => 'CSV exporteren';
+
+  @override
+  String get csvFailedMessage =>
+      'Het bestand kon niet worden geschreven. Probeer het opnieuw.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Het bestand kon niet worden gedeeld. Probeer het opnieuw.';
+
+  @override
+  String get encryptExport => 'Back-up versleutelen';
+
+  @override
+  String get encryptExportWarning =>
+      'Een verloren wachtwoordzin kan niet worden hersteld. Als je die vergeet, kan de back-up niet worden geopend.';
+
+  @override
+  String get passphrase => 'Wachtwoordzin';
+
+  @override
+  String get confirmPassphrase => 'Wachtwoordzin bevestigen';
+
+  @override
+  String get passphraseMismatch => 'De wachtwoordzinnen komen niet overeen.';
+
+  @override
+  String get archive => 'Archief';
+
+  @override
+  String get archiveEmpty => 'Geen gearchiveerde items';
+
+  @override
+  String get restore => 'Herstellen';
+
+  @override
+  String get permanentDelete => 'Permanent verwijderen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed van $total voltooid';
+  }
+
+  @override
+  String get firstRunHeadline => 'Welkom bij Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Je lijsten blijven op dit apparaat. Maak er hieronder een en pin, hernoem of verwijder hem daarna via het menu.';
+
+  @override
+  String get firstRunCreateList => 'Maak je eerste lijst';
+
+  @override
+  String get firstRunSample => 'Begin met een voorbeeldlijst';
+
+  @override
+  String get sampleListName => 'Boodschappen';
+
+  @override
+  String get sampleItemMilk => 'Melk';
+
+  @override
+  String get sampleItemEggs => 'Eieren';
+
+  @override
+  String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Overslaan';
 }

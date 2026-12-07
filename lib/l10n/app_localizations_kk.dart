@@ -252,4 +252,143 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Сақтық көшірмені импорттау';
+
+  @override
+  String get importPreviewTitle => 'Сақтық көшірмені импорттау';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Бұл сақтық көшірмеде $lists тізім және $items элемент бар.\n$newLists тізім жаңа, ал $replacedLists бұрыннан бар.\n$newItems элемент жаңа, ал $replacedItems бұрыннан бар.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ауыстыру барлық ағымдағы тізімді жояды. Алдымен сақтық көшірме сақталады.';
+
+  @override
+  String get importMerge => 'Біріктіру';
+
+  @override
+  String get importReplace => 'Барлығын ауыстыру';
+
+  @override
+  String get importCompleteTitle => 'Импорт аяқталды';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists тізім және $items элемент импортталды.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импорт сәтсіз аяқталды';
+
+  @override
+  String get importFailedMessage =>
+      'Сақтық көшірмені импорттау мүмкін болмады. Тізімдеріңіз өзгерген жоқ. Қайталап көріңіз.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
+
+  @override
+  String get exportCsv => 'CSV экспорты';
+
+  @override
+  String get csvFailedMessage =>
+      'Файлды жазу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get encryptExport => 'Сақтық көшірмені шифрлау';
+
+  @override
+  String get encryptExportWarning =>
+      'Жоғалған құпия сөз тіркесін қалпына келтіру мүмкін емес. Оны ұмытып қалсаңыз, сақтық көшірме ашылмайды.';
+
+  @override
+  String get passphrase => 'Құпия сөз тіркесі';
+
+  @override
+  String get confirmPassphrase => 'Құпия сөз тіркесін растаңыз';
+
+  @override
+  String get passphraseMismatch => 'Құпия сөз тіркестері сәйкес келмейді.';
+
+  @override
+  String get archive => 'Мұрағат';
+
+  @override
+  String get archiveEmpty => 'Мұрағатталған элементтер жоқ';
+
+  @override
+  String get restore => 'Қалпына келтіру';
+
+  @override
+  String get permanentDelete => 'Біржола жою';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" біржола жойылсын ба? Бұны қайтару мүмкін емес.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total ішінен $completed орындалды';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ға қош келдіңіз';
+
+  @override
+  String get firstRunBody =>
+      'Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.';
+
+  @override
+  String get firstRunCreateList => 'Бірінші тізімді жасау';
+
+  @override
+  String get firstRunSample => 'Үлгі тізімнен бастау';
+
+  @override
+  String get sampleListName => 'Азық-түлік';
+
+  @override
+  String get sampleItemMilk => 'Сүт';
+
+  @override
+  String get sampleItemEggs => 'Жұмыртқа';
+
+  @override
+  String get sampleItemBread => 'Нан';
+
+  @override
+  String get firstRunSkip => 'Өткізіп жіберу';
 }

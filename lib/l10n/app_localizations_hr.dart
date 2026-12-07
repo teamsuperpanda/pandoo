@@ -251,4 +251,143 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Uvezi sigurnosnu kopiju';
+
+  @override
+  String get importPreviewTitle => 'Uvezi sigurnosnu kopiju';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ova sigurnosna kopija ima $lists popisa i $items stavki.\n$newLists popisa je novo, a $replacedLists već postoji.\n$newItems stavki je novo, a $replacedItems već postoji.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Zamjena briše sve trenutne popise. Najprije se sprema sigurnosna kopija.';
+
+  @override
+  String get importMerge => 'Spoji';
+
+  @override
+  String get importReplace => 'Zamijeni sve';
+
+  @override
+  String get importCompleteTitle => 'Uvoz dovršen';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Uvezeno $lists popisa i $items stavki.';
+  }
+
+  @override
+  String get importFailedTitle => 'Uvoz nije uspio';
+
+  @override
+  String get importFailedMessage =>
+      'Sigurnosnu kopiju nije bilo moguće uvesti. Tvoji popisi nisu promijenjeni. Pokušaj ponovno.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Uvoz nije uspio i prethodne popise nije bilo moguće vratiti. Uvezi sigurnosnu kopiju koju je Pandoo spremio prije ovog uvoza.';
+
+  @override
+  String get exportCsv => 'Izvezi CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Datoteku nije moguće zapisati. Pokušajte ponovno.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Datoteku nije moguće podijeliti. Pokušajte ponovno.';
+
+  @override
+  String get encryptExport => 'Šifriraj sigurnosnu kopiju';
+
+  @override
+  String get encryptExportWarning =>
+      'Izgubljenu pristupnu frazu nije moguće obnoviti. Ako je zaboravite, kopiju neće biti moguće otvoriti.';
+
+  @override
+  String get passphrase => 'Pristupna fraza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdi pristupnu frazu';
+
+  @override
+  String get passphraseMismatch => 'Pristupne fraze se ne podudaraju.';
+
+  @override
+  String get archive => 'Arhiva';
+
+  @override
+  String get archiveEmpty => 'Nema arhiviranih stavki';
+
+  @override
+  String get restore => 'Vrati';
+
+  @override
+  String get permanentDelete => 'Trajno izbriši';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trajno izbrisati \"$listTitle\"? To se ne može poništiti.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Dovršeno $completed od $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Dobro došli u Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.';
+
+  @override
+  String get firstRunCreateList => 'Izradi svoj prvi popis';
+
+  @override
+  String get firstRunSample => 'Započni s primjerom popisa';
+
+  @override
+  String get sampleListName => 'Namirnice';
+
+  @override
+  String get sampleItemMilk => 'Mlijeko';
+
+  @override
+  String get sampleItemEggs => 'Jaja';
+
+  @override
+  String get sampleItemBread => 'Kruh';
+
+  @override
+  String get firstRunSkip => 'Preskoči';
 }

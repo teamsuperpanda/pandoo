@@ -252,4 +252,143 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Voer rugsteun in';
+
+  @override
+  String get importPreviewTitle => 'Voer rugsteun in';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Hierdie rugsteun het $lists lyste en $items items.\n$newLists lyste is nuut en $replacedLists bestaan reeds.\n$newItems items is nuut en $replacedItems bestaan reeds.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Vervang verwyder elke huidige lys. \'n Rugsteun word eers gestoor.';
+
+  @override
+  String get importMerge => 'Saamvoeg';
+
+  @override
+  String get importReplace => 'Vervang alles';
+
+  @override
+  String get importCompleteTitle => 'Invoer voltooi';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Het $lists lyste en $items items ingevoer.';
+  }
+
+  @override
+  String get importFailedTitle => 'Invoer het misluk';
+
+  @override
+  String get importFailedMessage =>
+      'Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
+
+  @override
+  String get exportCsv => 'Voer CSV uit';
+
+  @override
+  String get csvFailedMessage =>
+      'Die lêer kon nie geskryf word nie. Probeer weer.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Die lêer kon nie gedeel word nie. Probeer weer.';
+
+  @override
+  String get encryptExport => 'Versleutel rugsteun';
+
+  @override
+  String get encryptExportWarning =>
+      'Daar is geen manier om \'n verlore wagfrase te herstel nie. As jy dit vergeet, kan die rugsteun nie oopgemaak word nie.';
+
+  @override
+  String get passphrase => 'Wagfrase';
+
+  @override
+  String get confirmPassphrase => 'Bevestig wagfrase';
+
+  @override
+  String get passphraseMismatch => 'Wagfrases stem nie ooreen nie.';
+
+  @override
+  String get archive => 'Argief';
+
+  @override
+  String get archiveEmpty => 'Geen geargiveerde items nie';
+
+  @override
+  String get restore => 'Herstel';
+
+  @override
+  String get permanentDelete => 'Verwyder permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Wil jy \"$listTitle\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed van $total voltooi';
+  }
+
+  @override
+  String get firstRunHeadline => 'Welkom by Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.';
+
+  @override
+  String get firstRunCreateList => 'Skep jou eerste lys';
+
+  @override
+  String get firstRunSample => 'Begin met \'n voorbeeldlys';
+
+  @override
+  String get sampleListName => 'Kruideniersware';
+
+  @override
+  String get sampleItemMilk => 'Melk';
+
+  @override
+  String get sampleItemEggs => 'Eiers';
+
+  @override
+  String get sampleItemBread => 'Brood';
+
+  @override
+  String get firstRunSkip => 'Slaan oor';
 }

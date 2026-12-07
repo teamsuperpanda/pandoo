@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Biztonsági másolat importálása",
+    "importPreviewTitle": "Biztonsági másolat importálása",
+    "importPreviewMessage": "Ez a biztonsági másolat {lists} listát és {items} elemet tartalmaz.\n{newLists} lista új, és {replacedLists} már létezik.\n{newItems} elem új, és {replacedItems} már létezik.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.",
+    "importMerge": "Összefésülés",
+    "importReplace": "Összes cseréje",
+    "importCompleteTitle": "Importálás kész",
+    "importCompleteMessage": "{lists} lista és {items} elem importálva.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Az importálás sikertelen",
+    "importFailedMessage": "Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.",
+    "importRestoreFailedMessage": "Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.",    "exportCsv": "CSV exportálása",
+    "csvFailedMessage": "A fájl nem írható. Próbálja újra.",
+    "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra.",
+    "encryptExport": "Biztonsági mentés titkosítása",
+    "encryptExportWarning": "Az elveszett jelmondatot nem lehet visszaállítani. Ha elfelejti, a biztonsági mentés nem nyitható meg.",
+    "passphrase": "Jelmondat",
+    "confirmPassphrase": "Jelmondat megerősítése",
+    "passphraseMismatch": "A jelmondatok nem egyeznek.",
+    "archive": "Archívum",
+    "archiveEmpty": "Nincsenek archivált elemek",
+    "restore": "Visszaállítás",
+    "permanentDelete": "Végleges törlés",
+    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza.",
+    "listProgress": "{completed}/{total} kész",
+    "firstRunHeadline": "Üdvözöljük a Pandoo-ban",
+    "firstRunBody": "A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.",
+    "firstRunCreateList": "Első lista létrehozása",
+    "firstRunSample": "Kezdés mintalistával",
+    "sampleListName": "Élelmiszer",
+    "sampleItemMilk": "Tej",
+    "sampleItemEggs": "Tojás",
+    "sampleItemBread": "Kenyér",
+    "firstRunSkip": "Kihagyás"
 }

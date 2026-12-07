@@ -252,4 +252,141 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
+
+  @override
+  String get importPreviewTitle => 'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ഈ ബാക്കപ്പിൽ $lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഉണ്ട്.\n$newLists ലിസ്റ്റുകൾ പുതിയതാണ്, $replacedLists ഇതിനകം ഉണ്ട്.\n$newItems ഇനങ്ങൾ പുതിയതാണ്, $replacedItems ഇതിനകം ഉണ്ട്.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'മാറ്റിസ്ഥാപിക്കുന്നത് നിലവിലുള്ള എല്ലാ ലിസ്റ്റുകളും ഇല്ലാതാക്കും. ആദ്യം ഒരു ബാക്കപ്പ് സേവ് ചെയ്യും.';
+
+  @override
+  String get importMerge => 'ലയിപ്പിക്കുക';
+
+  @override
+  String get importReplace => 'എല്ലാം മാറ്റിസ്ഥാപിക്കുക';
+
+  @override
+  String get importCompleteTitle => 'ഇറക്കുമതി പൂർത്തിയായി';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ലിസ്റ്റുകളും $items ഇനങ്ങളും ഇറക്കുമതി ചെയ്തു.';
+  }
+
+  @override
+  String get importFailedTitle => 'ഇറക്കുമതി പരാജയപ്പെട്ടു';
+
+  @override
+  String get importFailedMessage =>
+      'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യാനായില്ല. നിങ്ങളുടെ ലിസ്റ്റുകൾ മാറ്റിയിട്ടില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ഇറക്കുമതി പരാജയപ്പെട്ടു, മുൻ ലിസ്റ്റുകൾ പുനഃസ്ഥാപിക്കാനായില്ല. ഈ ഇറക്കുമതിക്ക് മുമ്പ് Pandoo സംരക്ഷിച്ച ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക.';
+
+  @override
+  String get exportCsv => 'CSV എക്‌സ്‌പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get csvFailedMessage => 'ഫയൽ എഴുതാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get csvShareFailedMessage => 'ഫയൽ പങ്കിടാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get encryptExport => 'ബാക്ക്അപ്പ് എൻക്രിപ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get encryptExportWarning =>
+      'നഷ്ടപ്പെട്ട പാസ്ഫ്രേസ് വീണ്ടെടുക്കാൻ മാർഗമില്ല. അത് മറന്നാൽ ബാക്ക്അപ്പ് തുറക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get passphrase => 'പാസ്ഫ്രേസ്';
+
+  @override
+  String get confirmPassphrase => 'പാസ്ഫ്രേസ് സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get passphraseMismatch => 'പാസ്ഫ്രേസുകൾ പൊരുത്തപ്പെടുന്നില്ല.';
+
+  @override
+  String get archive => 'ആർക്കൈവ്';
+
+  @override
+  String get archiveEmpty => 'ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല';
+
+  @override
+  String get restore => 'പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get permanentDelete => 'ശാശ്വതമായി ഇല്ലാതാക്കുക';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-ൽ $completed പൂർത്തിയായി';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ലേക്ക് സ്വാഗതം';
+
+  @override
+  String get firstRunBody =>
+      'നിങ്ങളുടെ ലിസ്റ്റുകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും. താഴെ ഒന്ന് സൃഷ്ടിച്ച ശേഷം അതിന്റെ മെനുവിൽ നിന്ന് പിൻ ചെയ്യുക, പേരുമാറ്റുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക.';
+
+  @override
+  String get firstRunCreateList => 'ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക';
+
+  @override
+  String get firstRunSample => 'മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക';
+
+  @override
+  String get sampleListName => 'പലചരക്ക്';
+
+  @override
+  String get sampleItemMilk => 'പാൽ';
+
+  @override
+  String get sampleItemEggs => 'മുട്ട';
+
+  @override
+  String get sampleItemBread => 'ബ്രെഡ്';
+
+  @override
+  String get firstRunSkip => 'ഒഴിവാക്കുക';
 }

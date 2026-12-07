@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importuj kopię zapasową",
+    "importPreviewTitle": "Importuj kopię zapasową",
+    "importPreviewMessage": "Ta kopia zapasowa zawiera {lists} list i {items} elementów.\n{newLists} list jest nowych, a {replacedLists} już istnieje.\n{newItems} elementów jest nowych, a {replacedItems} już istnieje.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamiana usuwa wszystkie bieżące listy. Najpierw zostanie zapisana kopia zapasowa.",
+    "importMerge": "Scal",
+    "importReplace": "Zamień wszystko",
+    "importCompleteTitle": "Import zakończony",
+    "importCompleteMessage": "Zaimportowano {lists} list i {items} elementów.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import nie powiódł się",
+    "importFailedMessage": "Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.",
+    "importRestoreFailedMessage": "Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.",    "exportCsv": "Eksportuj CSV",
+    "csvFailedMessage": "Nie udało się zapisać pliku. Spróbuj ponownie.",
+    "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie.",
+    "encryptExport": "Zaszyfruj kopię zapasową",
+    "encryptExportWarning": "Nie ma sposobu na odzyskanie utraconej frazy hasła. Jeśli ją zapomnisz, kopii zapasowej nie będzie można otworzyć.",
+    "passphrase": "Fraza hasła",
+    "confirmPassphrase": "Potwierdź frazę hasła",
+    "passphraseMismatch": "Frazy hasła nie są zgodne.",
+    "archive": "Archiwum",
+    "archiveEmpty": "Brak zarchiwizowanych elementów",
+    "restore": "Przywróć",
+    "permanentDelete": "Usuń trwale",
+    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć.",
+    "listProgress": "Ukończono {completed} z {total}",
+    "firstRunHeadline": "Witamy w Pandoo",
+    "firstRunBody": "Twoje listy pozostają na tym urządzeniu. Utwórz listę poniżej, a następnie przypnij, zmień nazwę lub usuń ją z jej menu.",
+    "firstRunCreateList": "Utwórz pierwszą listę",
+    "firstRunSample": "Zacznij od listy przykładowej",
+    "sampleListName": "Zakupy",
+    "sampleItemMilk": "Mleko",
+    "sampleItemEggs": "Jajka",
+    "sampleItemBread": "Chleb",
+    "firstRunSkip": "Pomiń"
 }

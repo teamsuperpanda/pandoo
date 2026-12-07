@@ -184,9 +184,12 @@ void main() {
         await Hive.box<Settings>('settings_db').close();
       }
       await Hive.deleteBoxFromDisk('settings_db');
-      SettingsService.setTestInstance(
-        await Hive.openBox<Settings>('settings_db'),
+      final settingsBox = await Hive.openBox<Settings>('settings_db');
+      await settingsBox.put(
+        'app_settings',
+        Settings(onboardingDismissed: true),
       );
+      SettingsService.setTestInstance(settingsBox);
       await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
     });
 

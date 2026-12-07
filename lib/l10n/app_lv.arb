@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importēt dublējumu",
+    "importPreviewTitle": "Importēt dublējumu",
+    "importPreviewMessage": "Šajā dublējumā ir {lists} saraksti un {items} vienumi.\n{newLists} saraksti ir jauni, un {replacedLists} jau pastāv.\n{newItems} vienumi ir jauni, un {replacedItems} jau pastāv.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.",
+    "importMerge": "Apvienot",
+    "importReplace": "Aizstāt visu",
+    "importCompleteTitle": "Imports pabeigts",
+    "importCompleteMessage": "Importēti {lists} saraksti un {items} vienumi.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Imports neizdevās",
+    "importFailedMessage": "Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.",
+    "importRestoreFailedMessage": "Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.",    "exportCsv": "Eksportēt CSV",
+    "csvFailedMessage": "Neizdevās ierakstīt failu. Mēģiniet vēlreiz.",
+    "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz.",
+    "encryptExport": "Šifrēt dublējumu",
+    "encryptExportWarning": "Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.",
+    "passphrase": "Paroles frāze",
+    "confirmPassphrase": "Apstipriniet paroles frāzi",
+    "passphraseMismatch": "Paroles frāzes nesakrīt.",
+    "archive": "Arhīvs",
+    "archiveEmpty": "Nav arhivētu vienumu",
+    "restore": "Atjaunot",
+    "permanentDelete": "Dzēst neatgriezeniski",
+    "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt.",
+    "listProgress": "Pabeigti {completed} no {total}",
+    "firstRunHeadline": "Laipni lūdzam Pandoo",
+    "firstRunBody": "Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.",
+    "firstRunCreateList": "Izveidot pirmo sarakstu",
+    "firstRunSample": "Sākt ar parauga sarakstu",
+    "sampleListName": "Pārtika",
+    "sampleItemMilk": "Piens",
+    "sampleItemEggs": "Olas",
+    "sampleItemBread": "Maize",
+    "firstRunSkip": "Izlaist"
 }

@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Inportatu babeskopia",
+    "importPreviewTitle": "Inportatu babeskopia",
+    "importPreviewMessage": "Babeskopia honek {lists} zerrenda eta {items} elementu ditu.\n{newLists} zerrenda berriak dira eta {replacedLists} jada badaude.\n{newItems} elementu berriak dira eta {replacedItems} jada badaude.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ordezkatzeak uneko zerrenda guztiak ezabatzen ditu. Lehenengo babeskopia bat gordetzen da.",
+    "importMerge": "Batu",
+    "importReplace": "Ordeztu guztiak",
+    "importCompleteTitle": "Inportazioa osatu da",
+    "importCompleteMessage": "{lists} zerrenda eta {items} elementu inportatu dira.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Inportazioak huts egin du",
+    "importFailedMessage": "Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.",
+    "importRestoreFailedMessage": "Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.",    "exportCsv": "Esportatu CSV",
+    "csvFailedMessage": "Ezin izan da fitxategia idatzi. Saiatu berriro.",
+    "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro.",
+    "encryptExport": "Egin babeskopia zifratu",
+    "encryptExportWarning": "Ez dago galdutako pasahitza berreskuratzeko modurik. Ahazten baduzu, babeskopia ezingo da ireki.",
+    "passphrase": "Pasahitza",
+    "confirmPassphrase": "Berretsi pasahitza",
+    "passphraseMismatch": "Pasahitzak ez datoz bat.",
+    "archive": "Artxiboa",
+    "archiveEmpty": "Ez dago elementu artxibaturik",
+    "restore": "Berreskuratu",
+    "permanentDelete": "Ezabatu betirako",
+    "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin.",
+    "listProgress": "{completed}/{total} osatuta",
+    "firstRunHeadline": "Ongi etorri Pandoo-ra",
+    "firstRunBody": "Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.",
+    "firstRunCreateList": "Sortu zure lehen zerrenda",
+    "firstRunSample": "Hasi adibide-zerrenda batekin",
+    "sampleListName": "Elikagaiak",
+    "sampleItemMilk": "Esnea",
+    "sampleItemEggs": "Arrautzak",
+    "sampleItemBread": "Ogia",
+    "firstRunSkip": "Saltatu"
 }

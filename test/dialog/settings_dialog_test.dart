@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,10 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pandoo/dialog/settings.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
+import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
+import 'package:pandoo/services/storage_service.dart';
 
 import '../helpers/test_helpers.dart';
 import '../helpers/widget_wrapper.dart';
@@ -55,6 +60,91 @@ void main() {
       expect(find.text('Animation'), findsAtLeast(1));
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
+      expect(find.text('Export backup'), findsOneWidget);
+      expect(find.text('Import backup'), findsOneWidget);
+    });
+
+    testWidgets('tapping Export backup shares the file and shows success', (
+      tester,
+    ) async {
+      final file = File('${hiveDir!.path}/pandoo-backup-test.json');
+      final exported = Completer<File>();
+      File? shared;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) => exported.future,
+              shareBackup: (file) async {
+                shared = file;
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pump();
+      // While the export runs the tile is disabled and shows a spinner.
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(
+        tester
+            .widget<ListTile>(
+              find.ancestor(
+                of: find.text('Export backup'),
+                matching: find.byType(ListTile),
+              ),
+            )
+            .onTap,
+        isNull,
+      );
+
+      exported.complete(file);
+      await tester.pump();
+      await tester.pump();
+
+      expect(shared?.path, file.path);
+      expect(find.text('Backup saved'), findsOneWidget);
+      expect(find.textContaining('Saved to'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      // Let the snackbar timer elapse so no timer survives the test.
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('tapping Export backup shows an error when it fails', (
+      tester,
+    ) async {
+      var shared = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async => throw StateError('boom'),
+              shareBackup: (file) async {
+                shared = true;
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(shared, isFalse);
+      expect(
+        find.text('The backup could not be written. Try again.'),
+        findsOneWidget,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      await tester.pump(const Duration(seconds: 5));
     });
 
     testWidgets('close button pops dialog', (tester) async {
@@ -107,6 +197,375 @@ void main() {
 
       expect(find.text('Could not save setting'), findsOneWidget);
       expect(SettingsService().getThemeMode(), ThemeMode.system);
+    });
+
+    testWidgets('importing previews counts and applies the chosen mode', (
+      tester,
+    ) async {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Groceries',
+            order: 0,
+            items: [
+              TodoItem(id: 'a', text: 'A'),
+              TodoItem(id: 'b', text: 'B'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 0,
+      );
+      BackupImportMode? applied;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(document),
+              ),
+              importBackup: (picked, mode) async {
+                applied = mode;
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.textContaining('1 lists are new'), findsOneWidget);
+      expect(find.text('Replace all'), findsOneWidget);
+
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(applied, BackupImportMode.merge);
+      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.textContaining('1 lists and 2 items'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a malformed backup shows an actionable file-name error', (
+      tester,
+    ) async {
+      var imported = false;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async =>
+                  const PickedBackup(name: 'broken.json', contents: '{'),
+              importBackup: (picked, mode) async {
+                imported = true;
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(imported, isFalse);
+      expect(find.textContaining('broken.json'), findsOneWidget);
+      expect(find.text('Import failed'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a replace import shares and names the pre-import backup', (
+      tester,
+    ) async {
+      final document = buildBackupDocument(
+        lists: [ListModel(name: 'Groceries', order: 0)],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 0,
+      );
+      final backup = File('${hiveDir!.path}/pandoo-backup-pre.json');
+      File? shared;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              shareBackup: (file) async {
+                shared = file;
+              },
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(document),
+              ),
+              importBackup: (picked, mode) async => BackupImportResult(
+                preview: previewBackup(parseBackup(picked.contents), const []),
+                preImportBackup: backup,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.tap(find.text('Replace all'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(shared?.path, backup.path);
+      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.textContaining(backup.path), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a failed import uses the import failure message', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(
+                  buildBackupDocument(
+                    lists: [ListModel(name: 'Groceries', order: 0)],
+                    settings: Settings(),
+                    exportedAt: DateTime.utc(2026, 12, 6),
+                    hiveSchemaVersion: 0,
+                  ),
+                ),
+              ),
+              importBackup: (picked, mode) async => throw StateError('disk'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text(
+          'The backup could not be imported. Your lists were not changed. '
+          'Try again.',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a failed rollback asks the user to recover', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(
+                  buildBackupDocument(
+                    lists: [ListModel(name: 'Groceries', order: 0)],
+                    settings: Settings(),
+                    exportedAt: DateTime.utc(2026, 12, 6),
+                    hiveSchemaVersion: 0,
+                  ),
+                ),
+              ),
+              importBackup: (picked, mode) async =>
+                  throw const LibraryRestoreException('restore failed'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text(
+          'The import failed and your previous lists could not be restored. '
+          'Import the backup Pandoo saved before this import.',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+    testWidgets('encrypt export asks for a passphrase and warns about loss', (
+      tester,
+    ) async {
+      String? used;
+      final file = File('${hiveDir!.path}/pandoo-backup-encrypted.json');
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async {
+                used = passphrase;
+                return file;
+              },
+              shareBackup: (file) async {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Encrypt export'), findsOneWidget);
+      await tester.tap(find.text('Encrypt export'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('no way to recover'), findsOneWidget);
+
+      await tester.tap(find.text('Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(find.textContaining('no way to recover'), findsNWidgets(2));
+
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(used, 'secret phrase');
+      expect(find.text('Backup saved'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('encrypt export refuses a mismatched confirmation', (
+      tester,
+    ) async {
+      var exported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async {
+                exported = true;
+                return File('${hiveDir!.path}/pandoo-backup-encrypted.json');
+              },
+              shareBackup: (file) async {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Encrypt export'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export backup'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phras');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pump();
+
+      expect(exported, isFalse);
+      expect(find.text('Passphrases do not match.'), findsOneWidget);
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(0)).controller?.text,
+        'secret phrase',
+      );
+
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(exported, isTrue);
+      expect(find.text('Backup saved'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('an unreadable encrypted backup fails cleanly', (tester) async {
+      // A wrapper from a future format: detected as encrypted, rejected before
+      // any decryption or storage write.
+      const encrypted = '{"format":"pandoo-encrypted-backup","version":2}';
+      var imported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => const PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: encrypted,
+              ),
+              importBackup: (picked, mode) async {
+                imported = true;
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.textContaining('no way to recover'), findsNWidgets(2));
+
+      await tester.enterText(find.byType(TextField), 'any passphrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Import backup'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(imported, isFalse);
+      expect(find.text('Import failed'), findsOneWidget);
+      expect(find.textContaining('not supported'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
     });
   });
 }

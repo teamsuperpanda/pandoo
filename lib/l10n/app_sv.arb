@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importera säkerhetskopia",
+    "importPreviewTitle": "Importera säkerhetskopia",
+    "importPreviewMessage": "Den här säkerhetskopian har {lists} listor och {items} objekt.\n{newLists} listor är nya och {replacedLists} finns redan.\n{newItems} objekt är nya och {replacedItems} finns redan.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ersättning tar bort alla nuvarande listor. En säkerhetskopia sparas först.",
+    "importMerge": "Slå samman",
+    "importReplace": "Ersätt alla",
+    "importCompleteTitle": "Import klar",
+    "importCompleteMessage": "Importerade {lists} listor och {items} objekt.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importen misslyckades",
+    "importFailedMessage": "Säkerhetskopian kunde inte importeras. Dina listor ändrades inte. Försök igen.",
+    "importRestoreFailedMessage": "Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.",    "exportCsv": "Exportera CSV",
+    "csvFailedMessage": "Filen kunde inte skrivas. Försök igen.",
+    "csvShareFailedMessage": "Filen kunde inte delas. Försök igen.",
+    "encryptExport": "Kryptera säkerhetskopia",
+    "encryptExportWarning": "Det går inte att återställa en förlorad lösenordsfras. Om du glömmer den kan säkerhetskopian inte öppnas.",
+    "passphrase": "Lösenordsfras",
+    "confirmPassphrase": "Bekräfta lösenordsfras",
+    "passphraseMismatch": "Lösenordsfraserna stämmer inte överens.",
+    "archive": "Arkiv",
+    "archiveEmpty": "Inga arkiverade objekt",
+    "restore": "Återställ",
+    "permanentDelete": "Ta bort permanent",
+    "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras.",
+    "listProgress": "{completed} av {total} slutförda",
+    "firstRunHeadline": "Välkommen till Pandoo",
+    "firstRunBody": "Dina listor stannar på den här enheten. Skapa en nedan och fäst, byt namn på eller ta bort den sedan från dess meny.",
+    "firstRunCreateList": "Skapa din första lista",
+    "firstRunSample": "Börja med en exempellista",
+    "sampleListName": "Livsmedel",
+    "sampleItemMilk": "Mjölk",
+    "sampleItemEggs": "Ägg",
+    "sampleItemBread": "Bröd",
+    "firstRunSkip": "Hoppa över"
 }

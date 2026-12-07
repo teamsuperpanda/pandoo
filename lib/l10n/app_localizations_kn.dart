@@ -252,4 +252,142 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
+
+  @override
+  String get importPreviewTitle => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ಈ ಬ್ಯಾಕಪ್ನಲ್ಲಿ $lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳು ಇವೆ.\n$newLists ಪಟ್ಟಿಗಳು ಹೊಸದು ಮತ್ತು $replacedLists ಈಗಾಗಲೇ ಇವೆ.\n$newItems ಐಟಂಗಳು ಹೊಸದು ಮತ್ತು $replacedItems ಈಗಾಗಲೇ ಇವೆ.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'ಬದಲಾಯಿಸುವುದು ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get importMerge => 'ವಿಲೀನ ಮಾಡಿ';
+
+  @override
+  String get importReplace => 'ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ';
+
+  @override
+  String get importCompleteTitle => 'ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ಪಟ್ಟಿಗಳು ಮತ್ತು $items ಐಟಂಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get importFailedTitle => 'ಆಮದು ವಿಫಲವಾಗಿದೆ';
+
+  @override
+  String get importFailedMessage =>
+      'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ಆಮದು ವಿಫಲವಾಯಿತು ಮತ್ತು ನಿಮ್ಮ ಹಿಂದಿನ ಪಟ್ಟಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಆಮದಿಗೆ ಮೊದಲು Pandoo ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಿ.';
+
+  @override
+  String get exportCsv => 'CSV ರಫ್ತು ಮಾಡಿ';
+
+  @override
+  String get csvFailedMessage => 'ಫೈಲ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get encryptExport => 'ಬ್ಯಾಕಪ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಿ';
+
+  @override
+  String get encryptExportWarning =>
+      'ಕಳೆದುಹೋದ ಪಾಸ್‌ಫ್ರೇಸ್ ಮರುಪಡೆಯಲು ಯಾವುದೇ ದಾರಿಯಿಲ್ಲ. ಅದನ್ನು ಮರೆತರೆ, ಬ್ಯಾಕಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get passphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್';
+
+  @override
+  String get confirmPassphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್ ದೃಢೀಕರಿಸಿ';
+
+  @override
+  String get passphraseMismatch => 'ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.';
+
+  @override
+  String get archive => 'ಆರ್ಕೈವ್';
+
+  @override
+  String get archiveEmpty => 'ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ';
+
+  @override
+  String get restore => 'ಮರುಸ್ಥಾಪಿಸಿ';
+
+  @override
+  String get permanentDelete => 'ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalರಲ್ಲಿ $completed ಪೂರ್ಣಗೊಂಡಿದೆ';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo ಗೆ ಸ್ವಾಗತ';
+
+  @override
+  String get firstRunBody =>
+      'ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಕೆಳಗೆ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಅದರ ಮೆನುವಿನಿಂದ ಪಿನ್ ಮಾಡಿ, ಮರುನಾಮಕರಣ ಮಾಡಿ ಅಥವಾ ಅಳಿಸಿ.';
+
+  @override
+  String get firstRunCreateList => 'ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ';
+
+  @override
+  String get firstRunSample => 'ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ';
+
+  @override
+  String get sampleListName => 'ದಿನಸಿ';
+
+  @override
+  String get sampleItemMilk => 'ಹಾಲು';
+
+  @override
+  String get sampleItemEggs => 'ಮೊಟ್ಟೆ';
+
+  @override
+  String get sampleItemBread => 'ಬ್ರೆಡ್';
+
+  @override
+  String get firstRunSkip => 'ಬಿಟ್ಟುಬಿಡಿ';
 }

@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Uvezi sigurnosnu kopiju",
+    "importPreviewTitle": "Uvezi sigurnosnu kopiju",
+    "importPreviewMessage": "Ova sigurnosna kopija ima {lists} popisa i {items} stavki.\n{newLists} popisa je novo, a {replacedLists} već postoji.\n{newItems} stavki je novo, a {replacedItems} već postoji.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Zamjena briše sve trenutne popise. Najprije se sprema sigurnosna kopija.",
+    "importMerge": "Spoji",
+    "importReplace": "Zamijeni sve",
+    "importCompleteTitle": "Uvoz dovršen",
+    "importCompleteMessage": "Uvezeno {lists} popisa i {items} stavki.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Uvoz nije uspio",
+    "importFailedMessage": "Sigurnosnu kopiju nije bilo moguće uvesti. Tvoji popisi nisu promijenjeni. Pokušaj ponovno.",
+    "importRestoreFailedMessage": "Uvoz nije uspio i prethodne popise nije bilo moguće vratiti. Uvezi sigurnosnu kopiju koju je Pandoo spremio prije ovog uvoza.",    "exportCsv": "Izvezi CSV",
+    "csvFailedMessage": "Datoteku nije moguće zapisati. Pokušajte ponovno.",
+    "csvShareFailedMessage": "Datoteku nije moguće podijeliti. Pokušajte ponovno.",
+    "encryptExport": "Šifriraj sigurnosnu kopiju",
+    "encryptExportWarning": "Izgubljenu pristupnu frazu nije moguće obnoviti. Ako je zaboravite, kopiju neće biti moguće otvoriti.",
+    "passphrase": "Pristupna fraza",
+    "confirmPassphrase": "Potvrdi pristupnu frazu",
+    "passphraseMismatch": "Pristupne fraze se ne podudaraju.",
+    "archive": "Arhiva",
+    "archiveEmpty": "Nema arhiviranih stavki",
+    "restore": "Vrati",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",
+    "listProgress": "Dovršeno {completed} od {total}",
+    "firstRunHeadline": "Dobro došli u Pandoo",
+    "firstRunBody": "Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.",
+    "firstRunCreateList": "Izradi svoj prvi popis",
+    "firstRunSample": "Započni s primjerom popisa",
+    "sampleListName": "Namirnice",
+    "sampleItemMilk": "Mlijeko",
+    "sampleItemEggs": "Jaja",
+    "sampleItemBread": "Kruh",
+    "firstRunSkip": "Preskoči"
 }

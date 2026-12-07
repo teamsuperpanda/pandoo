@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Tuo varmuuskopio",
+    "importPreviewTitle": "Tuo varmuuskopio",
+    "importPreviewMessage": "Tässä varmuuskopiossa on {lists} listaa ja {items} kohdetta.\n{newLists} listaa on uusia ja {replacedLists} on jo olemassa.\n{newItems} kohdetta on uusia ja {replacedItems} on jo olemassa.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Korvaaminen poistaa kaikki nykyiset listat. Ensin tallennetaan varmuuskopio.",
+    "importMerge": "Yhdistä",
+    "importReplace": "Korvaa kaikki",
+    "importCompleteTitle": "Tuonti valmis",
+    "importCompleteMessage": "Tuotiin {lists} listaa ja {items} kohdetta.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Tuonti epäonnistui",
+    "importFailedMessage": "Varmuuskopiota ei voitu tuoda. Luettelojasi ei muutettu. Yritä uudelleen.",
+    "importRestoreFailedMessage": "Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.",    "exportCsv": "Vie CSV",
+    "csvFailedMessage": "Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.",
+    "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen.",
+    "encryptExport": "Salaa varmuuskopio",
+    "encryptExportWarning": "Kadonnutta salasanaa ei voi palauttaa. Jos unohdat sen, varmuuskopiota ei voi avata.",
+    "passphrase": "Salasana",
+    "confirmPassphrase": "Vahvista salasana",
+    "passphraseMismatch": "Salasanat eivät täsmää.",
+    "archive": "Arkisto",
+    "archiveEmpty": "Ei arkistoituja kohteita",
+    "restore": "Palauta",
+    "permanentDelete": "Poista pysyvästi",
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",
+    "listProgress": "{completed}/{total} valmiina",
+    "firstRunHeadline": "Tervetuloa Pandooseen",
+    "firstRunBody": "Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.",
+    "firstRunCreateList": "Luo ensimmäinen listasi",
+    "firstRunSample": "Aloita esimerkkilistalla",
+    "sampleListName": "Ruokaostokset",
+    "sampleItemMilk": "Maito",
+    "sampleItemEggs": "Munat",
+    "sampleItemBread": "Leipä",
+    "firstRunSkip": "Ohita"
 }

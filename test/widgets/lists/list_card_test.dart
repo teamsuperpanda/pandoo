@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
@@ -15,7 +16,7 @@ void main() {
       StorageService.setTestInstance(mockBox);
     });
 
-    testWidgets('renders list title and item count', (tester) async {
+    testWidgets('renders list title and progress', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
@@ -34,7 +35,41 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
-      expect(find.text('1 item'), findsOneWidget);
+      expect(find.text('0 / 1'), findsOneWidget);
+    });
+
+    testWidgets('shows completed / total and the progress fraction', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 7,
+              completedCount: 3,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('3 / 7'), findsOneWidget);
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, closeTo(3 / 7, 0.001));
+      expect(
+        find.bySemanticsLabel('Shopping. 3 of 7 completed'),
+        findsOneWidget,
+      );
+      handle.dispose();
     });
 
     testWidgets('shows pin icon when pinned', (tester) async {
@@ -77,6 +112,173 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
+    });
+
+    testWidgets('exposes an operable reorder handle of at least 48dp', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      var movedUp = 0;
+      var movedDown = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 1,
+              pinned: false,
+              onMoveUp: () => movedUp++,
+              onMoveDown: () => movedDown++,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final handleFinder = find.bySemanticsLabel('Reorder list');
+      expect(handleFinder, findsOneWidget);
+
+      final size = tester.getSize(handleFinder);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+
+      final node = tester.getSemantics(handleFinder);
+      expect(
+        node.getSemanticsData().hasAction(SemanticsAction.customAction),
+        isTrue,
+      );
+      final semanticsOwner = tester.binding.pipelineOwner.semanticsOwner!;
+      semanticsOwner.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Move up'),
+        ),
+      );
+      await tester.pump();
+      semanticsOwner.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Move down'),
+        ),
+      );
+      await tester.pump();
+
+      expect(movedUp, 1);
+      expect(movedDown, 1);
+      handle.dispose();
+    });
+
+    testWidgets('hides the reorder handle when the list cannot move', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel('Reorder list'), findsNothing);
+      expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('rename is its own labelled target, separate from open', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      var opened = false;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 3,
+              onTap: () => opened = true,
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final renameFinder = find.bySemanticsLabel('Rename List');
+      expect(renameFinder, findsOneWidget);
+      expect(
+        tester.getSemantics(renameFinder).hasFlag(SemanticsFlag.isButton),
+        isTrue,
+      );
+      final openFinder = find.bySemanticsLabel('Shopping. 0 of 3 completed');
+      expect(openFinder, findsOneWidget);
+      expect(
+        tester
+            .getSemantics(openFinder)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
+        isTrue,
+      );
+      expect(find.bySemanticsLabel('Rename List: Shopping'), findsNothing);
+
+      await tester.tap(renameFinder);
+      await tester.pumpAndSettle();
+
+      expect(opened, isFalse);
+      expect(find.text('Rename List'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('the more options menu keeps its semantic label', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('More options'), findsOneWidget);
+      final data = tester
+          .getSemantics(find.byTooltip('More options'))
+          .getSemanticsData();
+      expect(data.tooltip, 'More options');
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+      handle.dispose();
     });
 
     testWidgets('shows no drag indicator when pinned', (tester) async {
@@ -146,10 +348,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pinned'), findsOneWidget);
-      expect(find.text('1 item'), findsOneWidget);
+      expect(find.text('0 / 1'), findsOneWidget);
     });
 
-    testWidgets('renders a zero count without pluralising', (tester) async {
+    testWidgets('a zero-item list shows 0 / 0 with an empty bar', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           ListCard(
@@ -165,7 +369,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('No items'), findsOneWidget);
+      expect(find.text('0 / 0'), findsOneWidget);
+
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, 0);
     });
 
     testWidgets('swipe right pins the list', (tester) async {

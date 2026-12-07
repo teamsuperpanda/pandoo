@@ -252,4 +252,142 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Нөөц хуулбарыг импортлох';
+
+  @override
+  String get importPreviewTitle => 'Нөөц хуулбарыг импортлох';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Энэ нөөц хуулбарт $lists жагсаалт, $items зүйл байна.\n$newLists жагсаалт шинэ, $replacedLists аль хэдийн байна.\n$newItems зүйл шинэ, $replacedItems аль хэдийн байна.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Орлуулах нь одоогийн бүх жагсаалтыг устгана. Эхлээд нөөц хуулбар хадгалагдана.';
+
+  @override
+  String get importMerge => 'Нэгтгэх';
+
+  @override
+  String get importReplace => 'Бүгдийг орлуулах';
+
+  @override
+  String get importCompleteTitle => 'Импорт дууссан';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists жагсаалт, $items зүйл импортлогдлоо.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импорт амжилтгүй боллоо';
+
+  @override
+  String get importFailedMessage =>
+      'Нөөц хуулбарыг импортлож чадсангүй. Таны жагсаалтууд өөрчлөгдөөгүй. Дахин оролдоно уу.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
+
+  @override
+  String get exportCsv => 'CSV экспортлох';
+
+  @override
+  String get csvFailedMessage => 'Файлыг бичиж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get encryptExport => 'Нөөц хуулбарыг шифрлэх';
+
+  @override
+  String get encryptExportWarning =>
+      'Алдагдсан нууц үгийг сэргээх арга байхгүй. Хэрэв мартвал нөөц хуулбарыг нээх боломжгүй.';
+
+  @override
+  String get passphrase => 'Нууц үг';
+
+  @override
+  String get confirmPassphrase => 'Нууц үгээ баталгаажуулна уу';
+
+  @override
+  String get passphraseMismatch => 'Нууц үгнүүд таарахгүй байна.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Архивласан зүйл байхгүй';
+
+  @override
+  String get restore => 'Сэргээх';
+
+  @override
+  String get permanentDelete => 'Бүрмөсөн устгах';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-аас $completed дууссан';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-д тавтай морил';
+
+  @override
+  String get firstRunBody =>
+      'Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ. Доор нэгийг үүсгээд, дараа нь цэснээс нь бэхлэх, нэр солих эсвэл устгах боломжтой.';
+
+  @override
+  String get firstRunCreateList => 'Эхний жагсаалт үүсгэх';
+
+  @override
+  String get firstRunSample => 'Жишээ жагсаалтаар эхлэх';
+
+  @override
+  String get sampleListName => 'Хүнсний бүтээгдэхүүн';
+
+  @override
+  String get sampleItemMilk => 'Сүү';
+
+  @override
+  String get sampleItemEggs => 'Өндөг';
+
+  @override
+  String get sampleItemBread => 'Талх';
+
+  @override
+  String get firstRunSkip => 'Алгасах';
 }

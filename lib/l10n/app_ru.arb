@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Импортировать резервную копию",
+    "importPreviewTitle": "Импортировать резервную копию",
+    "importPreviewMessage": "В этой резервной копии {lists} списков и {items} элементов.\n{newLists} списков новые, а {replacedLists} уже существуют.\n{newItems} элементов новые, а {replacedItems} уже существуют.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Замена удаляет все текущие списки. Сначала сохраняется резервная копия.",
+    "importMerge": "Объединить",
+    "importReplace": "Заменить всё",
+    "importCompleteTitle": "Импорт завершён",
+    "importCompleteMessage": "Импортировано {lists} списков и {items} элементов.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не удалось импортировать",
+    "importFailedMessage": "Не удалось импортировать резервную копию. Ваши списки не изменены. Повторите попытку.",
+    "importRestoreFailedMessage": "Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.",    "exportCsv": "Экспорт CSV",
+    "csvFailedMessage": "Не удалось записать файл. Попробуйте ещё раз.",
+    "csvShareFailedMessage": "Не удалось поделиться файлом. Попробуйте ещё раз.",
+    "encryptExport": "Зашифровать резервную копию",
+    "encryptExportWarning": "Восстановить утраченную парольную фразу невозможно. Если вы её забудете, резервную копию нельзя будет открыть.",
+    "passphrase": "Парольная фраза",
+    "confirmPassphrase": "Подтвердите парольную фразу",
+    "passphraseMismatch": "Парольные фразы не совпадают.",
+    "archive": "Архив",
+    "archiveEmpty": "Нет архивных элементов",
+    "restore": "Восстановить",
+    "permanentDelete": "Удалить навсегда",
+    "permanentDeleteConfirmation": "Удалить \"{listTitle}\" навсегда? Это нельзя отменить.",
+    "listProgress": "Завершено {completed} из {total}",
+    "firstRunHeadline": "Добро пожаловать в Pandoo",
+    "firstRunBody": "Ваши списки остаются на этом устройстве. Создайте список ниже, а затем закрепите, переименуйте или удалите его из меню.",
+    "firstRunCreateList": "Создать первый список",
+    "firstRunSample": "Начать с примера списка",
+    "sampleListName": "Продукты",
+    "sampleItemMilk": "Молоко",
+    "sampleItemEggs": "Яйца",
+    "sampleItemBread": "Хлеб",
+    "firstRunSkip": "Пропустить"
 }

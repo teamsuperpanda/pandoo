@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importar backup",
+    "importPreviewTitle": "Importar backup",
+    "importPreviewMessage": "Este backup tem {lists} listas e {items} itens.\n{newLists} listas são novas e {replacedLists} já existem.\n{newItems} itens são novos e {replacedItems} já existem.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituir exclui todas as listas atuais. Um backup é salvo primeiro.",
+    "importMerge": "Mesclar",
+    "importReplace": "Substituir tudo",
+    "importCompleteTitle": "Importação concluída",
+    "importCompleteMessage": "{lists} listas e {items} itens importados.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Falha na importação",
+    "importFailedMessage": "Não foi possível importar o backup. Suas listas não foram alteradas. Tente novamente.",
+    "importRestoreFailedMessage": "A importação falhou e não foi possível restaurar suas listas anteriores. Importe o backup que o Pandoo salvou antes desta importação.",    "exportCsv": "Exportar CSV",
+    "csvFailedMessage": "Não foi possível escrever o arquivo. Tente novamente.",
+    "csvShareFailedMessage": "Não foi possível compartilhar o arquivo. Tente novamente.",
+    "encryptExport": "Criptografar backup",
+    "encryptExportWarning": "Não há como recuperar uma frase-senha perdida. Se você esquecê-la, o backup não poderá ser aberto.",
+    "passphrase": "Frase-senha",
+    "confirmPassphrase": "Confirmar frase-senha",
+    "passphraseMismatch": "As frases-senha não coincidem.",
+    "archive": "Arquivo",
+    "archiveEmpty": "Nenhum item arquivado",
+    "restore": "Restaurar",
+    "permanentDelete": "Excluir permanentemente",
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isso não pode ser desfeito.",
+    "listProgress": "{completed} de {total} concluídos",
+    "firstRunHeadline": "Bem-vindo ao Pandoo",
+    "firstRunBody": "Suas listas ficam neste dispositivo. Crie uma abaixo e depois fixe, renomeie ou exclua pelo menu dela.",
+    "firstRunCreateList": "Criar sua primeira lista",
+    "firstRunSample": "Começar com uma lista de exemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leite",
+    "sampleItemEggs": "Ovos",
+    "sampleItemBread": "Pão",
+    "firstRunSkip": "Pular"
 }

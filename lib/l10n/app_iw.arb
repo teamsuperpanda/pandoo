@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "ייבא גיבוי",
+    "importPreviewTitle": "ייבא גיבוי",
+    "importPreviewMessage": "לגיבוי הזה יש {lists} רשימות ו־{items} פריטים.\n{newLists} רשימות חדשות ו־{replacedLists} כבר קיימות.\n{newItems} פריטים חדשים ו־{replacedItems} כבר קיימים.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "החלפה מוחקת את כל הרשימות הנוכחיות. קודם נשמר גיבוי.",
+    "importMerge": "מזג",
+    "importReplace": "החלף הכול",
+    "importCompleteTitle": "הייבוא הושלם",
+    "importCompleteMessage": "יובאו {lists} רשימות ו־{items} פריטים.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "הייבוא נכשל",
+    "importFailedMessage": "לא ניתן היה לייבא את הגיבוי. הרשימות שלך לא שונו. נסה שוב.",
+    "importRestoreFailedMessage": "הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.",    "exportCsv": "ייצוא CSV",
+    "csvFailedMessage": "לא ניתן היה לכתוב את הקובץ. נסה שוב.",
+    "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב.",
+    "encryptExport": "הצפנת גיבוי",
+    "encryptExportWarning": "אין דרך לשחזר מילות סיסמה שאבדו. אם תשכחו אותן, לא ניתן יהיה לפתוח את הגיבוי.",
+    "passphrase": "מילות סיסמה",
+    "confirmPassphrase": "אימות מילות הסיסמה",
+    "passphraseMismatch": "מילות הסיסמה אינן תואמות.",
+    "archive": "ארכיון",
+    "archiveEmpty": "אין פריטים בארכיון",
+    "restore": "שחזר",
+    "permanentDelete": "מחיקה לצמיתות",
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
+    "listProgress": "הושלמו {completed} מתוך {total}",
+    "firstRunHeadline": "ברוכים הבאים ל-Pandoo",
+    "firstRunBody": "הרשימות שלך נשארות במכשיר הזה. צרו אחת למטה, ואז הצמידו, שנו את השם או מחקו אותה מהתפריט שלה.",
+    "firstRunCreateList": "צור את הרשימה הראשונה שלך",
+    "firstRunSample": "התחל עם רשימת דוגמה",
+    "sampleListName": "קניות",
+    "sampleItemMilk": "חלב",
+    "sampleItemEggs": "ביצים",
+    "sampleItemBread": "לחם",
+    "firstRunSkip": "דלג"
 }

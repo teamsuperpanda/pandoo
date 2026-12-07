@@ -252,4 +252,143 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Импортиране на резервно копие';
+
+  @override
+  String get importPreviewTitle => 'Импортиране на резервно копие';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Това резервно копие има $lists списъка и $items елемента.\n$newLists списъка са нови, а $replacedLists вече съществуват.\n$newItems елемента са нови, а $replacedItems вече съществуват.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Заместването изтрива всички текущи списъци. Първо се запазва резервно копие.';
+
+  @override
+  String get importMerge => 'Обединяване';
+
+  @override
+  String get importReplace => 'Замести всички';
+
+  @override
+  String get importCompleteTitle => 'Импортирането е завършено';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Импортирани $lists списъка и $items елемента.';
+  }
+
+  @override
+  String get importFailedTitle => 'Импортирането не бе успешно';
+
+  @override
+  String get importFailedMessage =>
+      'Резервното копие не можа да бъде импортирано. Списъците ви не са променени. Опитайте отново.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.';
+
+  @override
+  String get exportCsv => 'Експорт на CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Файлът не можа да бъде записан. Опитайте отново.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Файлът не можа да бъде споделен. Опитайте отново.';
+
+  @override
+  String get encryptExport => 'Шифроване на резервното копие';
+
+  @override
+  String get encryptExportWarning =>
+      'Няма начин да се възстанови загубена парола. Ако я забравите, резервното копие не може да бъде отворено.';
+
+  @override
+  String get passphrase => 'Парола';
+
+  @override
+  String get confirmPassphrase => 'Потвърдете паролата';
+
+  @override
+  String get passphraseMismatch => 'Паролите не съвпадат.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Няма архивирани елементи';
+
+  @override
+  String get restore => 'Възстанови';
+
+  @override
+  String get permanentDelete => 'Изтрий завинаги';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Да се изтрие ли \"$listTitle\" завинаги? Това не може да бъде отменено.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завършени $completed от $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Добре дошли в Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.';
+
+  @override
+  String get firstRunCreateList => 'Създайте първия си списък';
+
+  @override
+  String get firstRunSample => 'Започнете с примерен списък';
+
+  @override
+  String get sampleListName => 'Хранителни стоки';
+
+  @override
+  String get sampleItemMilk => 'Мляко';
+
+  @override
+  String get sampleItemEggs => 'Яйца';
+
+  @override
+  String get sampleItemBread => 'Хляб';
+
+  @override
+  String get firstRunSkip => 'Пропусни';
 }

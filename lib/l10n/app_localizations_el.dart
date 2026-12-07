@@ -252,4 +252,143 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Εισαγωγή αντιγράφου ασφαλείας';
+
+  @override
+  String get importPreviewTitle => 'Εισαγωγή αντιγράφου ασφαλείας';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Αυτό το αντίγραφο ασφαλείας έχει $lists λίστες και $items στοιχεία.\n$newLists λίστες είναι νέες και $replacedLists υπάρχουν ήδη.\n$newItems στοιχεία είναι νέα και $replacedItems υπάρχουν ήδη.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Η αντικατάσταση διαγράφει όλες τις τρέχουσες λίστες. Πρώτα αποθηκεύεται ένα αντίγραφο ασφαλείας.';
+
+  @override
+  String get importMerge => 'Συγχώνευση';
+
+  @override
+  String get importReplace => 'Αντικατάσταση όλων';
+
+  @override
+  String get importCompleteTitle => 'Η εισαγωγή ολοκληρώθηκε';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Εισήχθησαν $lists λίστες και $items στοιχεία.';
+  }
+
+  @override
+  String get importFailedTitle => 'Η εισαγωγή απέτυχε';
+
+  @override
+  String get importFailedMessage =>
+      'Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας. Οι λίστες σας δεν άλλαξαν. Δοκιμάστε ξανά.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.';
+
+  @override
+  String get exportCsv => 'Εξαγωγή CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.';
+
+  @override
+  String get encryptExport => 'Κρυπτογράφηση αντιγράφου';
+
+  @override
+  String get encryptExportWarning =>
+      'Δεν υπάρχει τρόπος ανάκτησης χαμένης φράσης πρόσβασης. Αν την ξεχάσετε, το αντίγραφο δεν θα ανοίγει.';
+
+  @override
+  String get passphrase => 'Φράση πρόσβασης';
+
+  @override
+  String get confirmPassphrase => 'Επιβεβαίωση φράσης πρόσβασης';
+
+  @override
+  String get passphraseMismatch => 'Οι φράσεις πρόσβασης δεν ταιριάζουν.';
+
+  @override
+  String get archive => 'Αρχείο';
+
+  @override
+  String get archiveEmpty => 'Δεν υπάρχουν αρχειοθετημένα στοιχεία';
+
+  @override
+  String get restore => 'Επαναφορά';
+
+  @override
+  String get permanentDelete => 'Οριστική διαγραφή';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Να διαγραφεί οριστικά το \"$listTitle\"; Αυτό δεν μπορεί να αναιρεθεί.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed από $total ολοκληρωμένα';
+  }
+
+  @override
+  String get firstRunHeadline => 'Καλώς ήρθατε στο Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.';
+
+  @override
+  String get firstRunCreateList => 'Δημιουργήστε την πρώτη σας λίστα';
+
+  @override
+  String get firstRunSample => 'Ξεκινήστε με μια λίστα δείγμα';
+
+  @override
+  String get sampleListName => 'Παντοπωλείο';
+
+  @override
+  String get sampleItemMilk => 'Γάλα';
+
+  @override
+  String get sampleItemEggs => 'Αυγά';
+
+  @override
+  String get sampleItemBread => 'Ψωμί';
+
+  @override
+  String get firstRunSkip => 'Παράλειψη';
 }

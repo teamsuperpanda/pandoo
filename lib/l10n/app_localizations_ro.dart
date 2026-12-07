@@ -252,4 +252,143 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importă copie de siguranță';
+
+  @override
+  String get importPreviewTitle => 'Importă copie de siguranță';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Această copie de siguranță are $lists liste și $items elemente.\n$newLists liste sunt noi și $replacedLists există deja.\n$newItems elemente sunt noi și $replacedItems există deja.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Înlocuirea șterge toate listele curente. Mai întâi se salvează o copie de siguranță.';
+
+  @override
+  String get importMerge => 'Îmbină';
+
+  @override
+  String get importReplace => 'Înlocuiește tot';
+
+  @override
+  String get importCompleteTitle => 'Import finalizat';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'S-au importat $lists liste și $items elemente.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importul a eșuat';
+
+  @override
+  String get importFailedMessage =>
+      'Copia de siguranță nu a putut fi importată. Listele tale nu au fost modificate. Încearcă din nou.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
+
+  @override
+  String get exportCsv => 'Exportă CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Fișierul nu a putut fi scris. Încearcă din nou.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Fișierul nu a putut fi partajat. Încearcă din nou.';
+
+  @override
+  String get encryptExport => 'Criptează copia de rezervă';
+
+  @override
+  String get encryptExportWarning =>
+      'Nu există nicio modalitate de a recupera o frază de acces pierdută. Dacă o uitați, copia de rezervă nu va putea fi deschisă.';
+
+  @override
+  String get passphrase => 'Frază de acces';
+
+  @override
+  String get confirmPassphrase => 'Confirmați fraza de acces';
+
+  @override
+  String get passphraseMismatch => 'Frazele de acces nu coincid.';
+
+  @override
+  String get archive => 'Arhivă';
+
+  @override
+  String get archiveEmpty => 'Niciun element arhivat';
+
+  @override
+  String get restore => 'Restabilește';
+
+  @override
+  String get permanentDelete => 'Șterge definitiv';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ștergi definitiv \"$listTitle\"? Această acțiune nu poate fi anulată.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed din $total finalizate';
+  }
+
+  @override
+  String get firstRunHeadline => 'Bine ați venit în Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.';
+
+  @override
+  String get firstRunCreateList => 'Creați prima listă';
+
+  @override
+  String get firstRunSample => 'Începeți cu o listă exemplu';
+
+  @override
+  String get sampleListName => 'Cumpărături';
+
+  @override
+  String get sampleItemMilk => 'Lapte';
+
+  @override
+  String get sampleItemEggs => 'Ouă';
+
+  @override
+  String get sampleItemBread => 'Pâine';
+
+  @override
+  String get firstRunSkip => 'Omite';
 }

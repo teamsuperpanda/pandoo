@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "बैकअप आयात करें",
+    "importPreviewTitle": "बैकअप आयात करें",
+    "importPreviewMessage": "इस बैकअप में {lists} सूचियाँ और {items} आइटम हैं।\n{newLists} सूचियाँ नई हैं और {replacedLists} पहले से मौजूद हैं।\n{newItems} आइटम नए हैं और {replacedItems} पहले से मौजूद हैं।",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "बदलने पर सभी मौजूदा सूचियाँ हट जाती हैं। पहले एक बैकअप सहेजा जाता है।",
+    "importMerge": "मिलाएँ",
+    "importReplace": "सभी बदलें",
+    "importCompleteTitle": "आयात पूर्ण",
+    "importCompleteMessage": "{lists} सूचियाँ और {items} आइटम आयात किए गए।",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "आयात विफल",
+    "importFailedMessage": "बैकअप आयात नहीं हो सका। आपकी सूचियाँ नहीं बदली गईं। फिर से प्रयास करें।",
+    "importRestoreFailedMessage": "आयात विफल रहा और आपकी पिछली सूचियाँ पुनर्स्थापित नहीं हो सकीं। इस आयात से पहले Pandoo द्वारा सहेजा गया बैकअप आयात करें।",    "exportCsv": "CSV निर्यात करें",
+    "csvFailedMessage": "फ़ाइल लिखी नहीं जा सकी। फिर से प्रयास करें।",
+    "csvShareFailedMessage": "फ़ाइल साझा नहीं की जा सकी। फिर से प्रयास करें।",
+    "encryptExport": "बैकअप एन्क्रिप्ट करें",
+    "encryptExportWarning": "खोया हुआ पासफ़्रेज़ वापस पाने का कोई तरीका नहीं है। अगर आप इसे भूल जाते हैं, तो बैकअप नहीं खुल सकेगा।",
+    "passphrase": "पासफ़्रेज़",
+    "confirmPassphrase": "पासफ़्रेज़ की पुष्टि करें",
+    "passphraseMismatch": "पासफ़्रेज़ मेल नहीं खाते।",
+    "archive": "संग्रह",
+    "archiveEmpty": "कोई संग्रहीत आइटम नहीं",
+    "restore": "पुनर्स्थापित करें",
+    "permanentDelete": "स्थायी रूप से हटाएं",
+    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
+    "listProgress": "{total} में से {completed} पूर्ण",
+    "firstRunHeadline": "Pandoo में आपका स्वागत है",
+    "firstRunBody": "आपकी सूचियाँ इसी डिवाइस पर रहती हैं। नीचे एक बनाएं, फिर उसके मेनू से पिन करें, नाम बदलें या हटाएं।",
+    "firstRunCreateList": "अपनी पहली सूची बनाएं",
+    "firstRunSample": "नमूना सूची से शुरू करें",
+    "sampleListName": "किराना",
+    "sampleItemMilk": "दूध",
+    "sampleItemEggs": "अंडे",
+    "sampleItemBread": "ब्रेड",
+    "firstRunSkip": "छोड़ें"
 }

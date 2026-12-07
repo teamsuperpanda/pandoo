@@ -20,19 +20,22 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       locale: fields[0] as Locale?,
       theme: fields[1] as ThemeMode,
       fabAnimation: fields[2] as bool? ?? true,
+      onboardingDismissed: fields[3] as bool? ?? false,
     );
   }
 
   @override
   void write(BinaryWriter writer, Settings obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.locale)
       ..writeByte(1)
       ..write(obj.theme)
       ..writeByte(2)
-      ..write(obj.fabAnimation);
+      ..write(obj.fabAnimation)
+      ..writeByte(3)
+      ..write(obj.onboardingDismissed);
   }
 
   @override

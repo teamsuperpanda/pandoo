@@ -226,6 +226,66 @@ void main() {
   });
 
   test(
+    'a corrupt length in a middle frame quarantines instead of trimming',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('A', ListModel(name: 'A', order: 0));
+      await box.put('B', ListModel(name: 'B', order: 0));
+      await box.put(
+        'C',
+        ListModel(
+          name: 'C',
+          order: 0,
+          items: [TodoItem(text: 'later-frame-marker')],
+        ),
+      );
+      await box.close();
+
+      final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+      final offset = secondFrameOffset(bytes);
+      // B's declared length now overruns EOF even though C's frame follows it.
+      ByteData.sublistView(
+        bytes,
+      ).setUint32(offset, bytes.length - offset + 16, Endian.little);
+      listsFile().writeAsBytesSync(bytes);
+
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      // Trimming here would have dropped C with no copy and a count of 0.
+      expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+      expect(quarantineCopies(), hasLength(1));
+      expect(quarantineCopies().single.readAsBytesSync(), equals(bytes));
+      expect(
+        latin1.decode(storage.unreadableRawData!),
+        contains('later-frame-marker'),
+      );
+    },
+  );
+
+  test('a torn trailing frame is trimmed without a quarantine copy', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.put('A', ListModel(name: 'A', order: 0));
+    await box.put('B', ListModel(name: 'B', order: 0));
+    await box.close();
+
+    final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+    final offset = secondFrameOffset(bytes);
+    // The last frame header claims more bytes than exist and nothing follows.
+    ByteData.sublistView(
+      bytes,
+    ).setUint32(offset, bytes.length - offset + 16, Endian.little);
+    listsFile().writeAsBytesSync(bytes);
+
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
+
+    expect(storage.getAllLists().map((list) => list.name), ['A']);
+    expect(storage.unreadableRecordCount, 0);
+    expect(quarantineCopies(), isEmpty);
+  });
+
+  test(
     'a mid-file checksum failure is quarantined instead of trimmed',
     () async {
       final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
@@ -358,7 +418,7 @@ void main() {
     },
   );
 
-  test('reset deletes the exported raw copy', () async {
+  test('reset deletes every exported raw copy', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
     await box.putAll({
       'Good': ListModel(name: 'Good', order: 0),
@@ -370,11 +430,16 @@ void main() {
     await storage.init(testPath: hiveDir.path);
     final exportPath = await storage.exportUnreadableRawData();
     expect(exportPath, isNotNull);
+    expect(exportPath, contains('pandoo-unreadable-'));
     expect(File(exportPath!).existsSync(), isTrue);
+    // An earlier export from a previous corruption is timestamped differently.
+    final older = File('${hiveDir.path}/pandoo-unreadable-1.hive')
+      ..writeAsBytesSync([1]);
 
     await storage.deleteQuarantineCopies();
 
     expect(File(exportPath).existsSync(), isFalse);
+    expect(older.existsSync(), isFalse);
     expect(quarantineCopies(), isEmpty);
   });
 

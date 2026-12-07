@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "وارد کردن نسخه پشتیبان",
+    "importPreviewTitle": "وارد کردن نسخه پشتیبان",
+    "importPreviewMessage": "این نسخه پشتیبان {lists} فهرست و {items} مورد دارد.\n{newLists} فهرست جدید است و {replacedLists} از قبل وجود دارد.\n{newItems} مورد جدید است و {replacedItems} از قبل وجود دارد.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "جایگزینی همه فهرست‌های فعلی را حذف می‌کند. ابتدا یک نسخه پشتیبان ذخیره می‌شود.",
+    "importMerge": "ادغام",
+    "importReplace": "جایگزینی همه",
+    "importCompleteTitle": "وارد کردن کامل شد",
+    "importCompleteMessage": "{lists} فهرست و {items} مورد وارد شد.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "وارد کردن ناموفق بود",
+    "importFailedMessage": "پشتیبانگیری وارد نشد. فهرستهای شما تغییر نکردهاند. دوباره تلاش کنید.",
+    "importRestoreFailedMessage": "وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.",    "exportCsv": "خروجی CSV",
+    "csvFailedMessage": "نوشتن فایل ممکن نشد. دوباره تلاش کنید.",
+    "csvShareFailedMessage": "اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.",
+    "encryptExport": "رمزگذاری نسخه پشتیبان",
+    "encryptExportWarning": "راهی برای بازیابی عبارت عبور ازدست‌رفته وجود ندارد. اگر آن را فراموش کنید، نسخه پشتیبان باز نمی‌شود.",
+    "passphrase": "عبارت عبور",
+    "confirmPassphrase": "تأیید عبارت عبور",
+    "passphraseMismatch": "عبارت‌های عبور یکسان نیستند.",
+    "archive": "بایگانی",
+    "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
+    "restore": "بازیابی",
+    "permanentDelete": "حذف دائمی",
+    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",
+    "listProgress": "{completed} از {total} تکمیل شده",
+    "firstRunHeadline": "به Pandoo خوش آمدید",
+    "firstRunBody": "فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.",
+    "firstRunCreateList": "اولین فهرست خود را بسازید",
+    "firstRunSample": "با یک فهرست نمونه شروع کنید",
+    "sampleListName": "خرید",
+    "sampleItemMilk": "شیر",
+    "sampleItemEggs": "تخم‌مرغ",
+    "sampleItemBread": "نان",
+    "firstRunSkip": "رد کردن"
 }

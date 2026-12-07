@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importer une sauvegarde",
+    "importPreviewTitle": "Importer une sauvegarde",
+    "importPreviewMessage": "Cette sauvegarde contient {lists} listes et {items} éléments.\n{newLists} listes sont nouvelles et {replacedLists} existent déjà.\n{newItems} éléments sont nouveaux et {replacedItems} existent déjà.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Remplacer supprime toutes les listes actuelles. Une sauvegarde est d'abord enregistrée.",
+    "importMerge": "Fusionner",
+    "importReplace": "Tout remplacer",
+    "importCompleteTitle": "Importation terminée",
+    "importCompleteMessage": "{lists} listes et {items} éléments importés.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Échec de l'importation",
+    "importFailedMessage": "La sauvegarde n'a pas pu être importée. Vos listes n'ont pas été modifiées. Réessayez.",
+    "importRestoreFailedMessage": "L'importation a échoué et vos listes précédentes n'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.",    "exportCsv": "Exporter en CSV",
+    "csvFailedMessage": "Le fichier n'a pas pu être écrit. Réessayez.",
+    "csvShareFailedMessage": "Le fichier n'a pas pu être partagé. Réessayez.",
+    "encryptExport": "Chiffrer la sauvegarde",
+    "encryptExportWarning": "Il est impossible de récupérer une phrase secrète perdue. Si vous l'oubliez, la sauvegarde ne pourra pas être ouverte.",
+    "passphrase": "Phrase secrète",
+    "confirmPassphrase": "Confirmer la phrase secrète",
+    "passphraseMismatch": "Les phrases secrètes ne correspondent pas.",
+    "archive": "Archives",
+    "archiveEmpty": "Aucun élément archivé",
+    "restore": "Restaurer",
+    "permanentDelete": "Supprimer définitivement",
+    "permanentDeleteConfirmation": "Supprimer définitivement « {listTitle} » ? Cette action est irréversible.",
+    "listProgress": "{completed} sur {total} terminés",
+    "firstRunHeadline": "Bienvenue dans Pandoo",
+    "firstRunBody": "Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.",
+    "firstRunCreateList": "Créer votre première liste",
+    "firstRunSample": "Commencer avec une liste d'exemple",
+    "sampleListName": "Courses",
+    "sampleItemMilk": "Lait",
+    "sampleItemEggs": "Œufs",
+    "sampleItemBread": "Pain",
+    "firstRunSkip": "Ignorer"
 }

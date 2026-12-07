@@ -643,6 +643,241 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That is not a Pandoo link'**
   String get deepLinkInvalid;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get exportBackup;
+
+  /// No description provided for @backupSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSavedTitle;
+
+  /// No description provided for @backupSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String backupSavedMessage(Object path);
+
+  /// No description provided for @backupFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be written. Try again.'**
+  String get backupFailedMessage;
+
+  /// No description provided for @importBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importBackup;
+
+  /// No description provided for @importPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importPreviewTitle;
+
+  /// No description provided for @importPreviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup has {lists} lists and {items} items.\n{newLists} lists are new and {replacedLists} already exist.\n{newItems} items are new and {replacedItems} already exist.'**
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  );
+
+  /// No description provided for @importReplaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace deletes every current list. A backup is saved first.'**
+  String get importReplaceHint;
+
+  /// No description provided for @importMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get importMerge;
+
+  /// No description provided for @importReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all'**
+  String get importReplace;
+
+  /// No description provided for @importCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importCompleteTitle;
+
+  /// No description provided for @importCompleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {lists} lists and {items} items.'**
+  String importCompleteMessage(Object lists, Object items);
+
+  /// No description provided for @importFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get importFailedTitle;
+
+  /// No description provided for @importFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be imported. Your lists were not changed. Try again.'**
+  String get importFailedMessage;
+
+  /// No description provided for @importRestoreFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
+  String get importRestoreFailedMessage;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @csvFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be written. Try again.'**
+  String get csvFailedMessage;
+
+  /// No description provided for @csvShareFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be shared. Try again.'**
+  String get csvShareFailedMessage;
+
+  /// No description provided for @encryptExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt export'**
+  String get encryptExport;
+
+  /// No description provided for @encryptExportWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.'**
+  String get encryptExportWarning;
+
+  /// No description provided for @passphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase'**
+  String get passphrase;
+
+  /// No description provided for @confirmPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm passphrase'**
+  String get confirmPassphrase;
+
+  /// No description provided for @passphraseMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrases do not match.'**
+  String get passphraseMismatch;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @archiveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived items'**
+  String get archiveEmpty;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @permanentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently Delete'**
+  String get permanentDelete;
+
+  /// No description provided for @permanentDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete \"{listTitle}\"? This cannot be undone.'**
+  String permanentDeleteConfirmation(Object listTitle);
+
+  /// No description provided for @listProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} completed'**
+  String listProgress(int completed, int total);
+
+  /// No description provided for @firstRunHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Pandoo'**
+  String get firstRunHeadline;
+
+  /// No description provided for @firstRunBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.'**
+  String get firstRunBody;
+
+  /// No description provided for @firstRunCreateList.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first list'**
+  String get firstRunCreateList;
+
+  /// No description provided for @firstRunSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a sample list'**
+  String get firstRunSample;
+
+  /// No description provided for @sampleListName.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get sampleListName;
+
+  /// No description provided for @sampleItemMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get sampleItemMilk;
+
+  /// No description provided for @sampleItemEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get sampleItemEggs;
+
+  /// No description provided for @sampleItemBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get sampleItemBread;
+
+  /// No description provided for @firstRunSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get firstRunSkip;
 }
 
 class _AppLocalizationsDelegate

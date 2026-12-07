@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "匯入備份",
+    "importPreviewTitle": "匯入備份",
+    "importPreviewMessage": "此備份包含 {lists} 個清單和 {items} 個項目。\n{newLists} 個清單是新的，{replacedLists} 個已存在。\n{newItems} 個項目是新的，{replacedItems} 個已存在。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "取代會刪除所有目前清單。系統會先儲存一份備份。",
+    "importMerge": "合併",
+    "importReplace": "全部取代",
+    "importCompleteTitle": "匯入完成",
+    "importCompleteMessage": "已匯入 {lists} 個清單和 {items} 個項目。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "匯入失敗",
+    "importFailedMessage": "無法匯入備份。你的清單未被變更。請再試一次。",
+    "importRestoreFailedMessage": "匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。",    "exportCsv": "匯出 CSV",
+    "csvFailedMessage": "無法寫入檔案。請再試一次。",
+    "csvShareFailedMessage": "無法分享檔案。請再試一次。",
+    "encryptExport": "加密備份",
+    "encryptExportWarning": "遺失的密碼片語無法復原。如果忘記，將無法開啟備份。",
+    "passphrase": "密碼片語",
+    "confirmPassphrase": "確認密碼片語",
+    "passphraseMismatch": "密碼片語不一致。",
+    "archive": "封存",
+    "archiveEmpty": "沒有已封存的項目",
+    "restore": "還原",
+    "permanentDelete": "永久刪除",
+    "permanentDeleteConfirmation": "永久刪除「{listTitle}」？此操作無法復原。",
+    "listProgress": "已完成 {completed} / {total}",
+    "firstRunHeadline": "歡迎使用 Pandoo",
+    "firstRunBody": "你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。",
+    "firstRunCreateList": "建立你的第一個清單",
+    "firstRunSample": "從範例清單開始",
+    "sampleListName": "雜貨",
+    "sampleItemMilk": "牛奶",
+    "sampleItemEggs": "雞蛋",
+    "sampleItemBread": "麵包",
+    "firstRunSkip": "略過"
 }

@@ -252,4 +252,143 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Impordi varukoopia';
+
+  @override
+  String get importPreviewTitle => 'Impordi varukoopia';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Selles varukoopias on $lists loendit ja $items üksust.\n$newLists loendit on uued ja $replacedLists on juba olemas.\n$newItems üksust on uued ja $replacedItems on juba olemas.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Asendamine kustutab kõik praegused loendid. Kõigepealt salvestatakse varukoopia.';
+
+  @override
+  String get importMerge => 'Ühenda';
+
+  @override
+  String get importReplace => 'Asenda kõik';
+
+  @override
+  String get importCompleteTitle => 'Import lõpetatud';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Imporditi $lists loendit ja $items üksust.';
+  }
+
+  @override
+  String get importFailedTitle => 'Import ebaõnnestus';
+
+  @override
+  String get importFailedMessage =>
+      'Varukoopiat ei saanud importida. Sinu loendid jäid muutmata. Proovi uuesti.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
+
+  @override
+  String get exportCsv => 'Ekspordi CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Faili kirjutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faili jagamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get encryptExport => 'Krüpteeri varukoopia';
+
+  @override
+  String get encryptExportWarning =>
+      'Kaotatud paroolifraasi ei saa taastada. Kui selle unustad, ei saa varukoopiat avada.';
+
+  @override
+  String get passphrase => 'Paroolifraas';
+
+  @override
+  String get confirmPassphrase => 'Kinnita paroolifraas';
+
+  @override
+  String get passphraseMismatch => 'Paroolifraasid ei ühti.';
+
+  @override
+  String get archive => 'Arhiiv';
+
+  @override
+  String get archiveEmpty => 'Arhiveeritud üksusi pole';
+
+  @override
+  String get restore => 'Taasta';
+
+  @override
+  String get permanentDelete => 'Kustuta jäädavalt';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Kas kustutada \"$listTitle\" jäädavalt? Seda ei saa tagasi võtta.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total tehtud';
+  }
+
+  @override
+  String get firstRunHeadline => 'Tere tulemast Pandoosse';
+
+  @override
+  String get firstRunBody =>
+      'Sinu loendid jäävad sellesse seadmesse. Looge allpool loend ja seejärel kinnitage, nimetage ümber või kustutage see menüüst.';
+
+  @override
+  String get firstRunCreateList => 'Looge oma esimene nimekiri';
+
+  @override
+  String get firstRunSample => 'Alustage näidisnimekirjaga';
+
+  @override
+  String get sampleListName => 'Toidukaubad';
+
+  @override
+  String get sampleItemMilk => 'Piim';
+
+  @override
+  String get sampleItemEggs => 'Munad';
+
+  @override
+  String get sampleItemBread => 'Leib';
+
+  @override
+  String get firstRunSkip => 'Jäta vahele';
 }

@@ -252,4 +252,141 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Biztonsági másolat importálása';
+
+  @override
+  String get importPreviewTitle => 'Biztonsági másolat importálása';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Ez a biztonsági másolat $lists listát és $items elemet tartalmaz.\n$newLists lista új, és $replacedLists már létezik.\n$newItems elem új, és $replacedItems már létezik.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'A csere törli az összes jelenlegi listát. Előbb biztonsági másolat készül.';
+
+  @override
+  String get importMerge => 'Összefésülés';
+
+  @override
+  String get importReplace => 'Összes cseréje';
+
+  @override
+  String get importCompleteTitle => 'Importálás kész';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists lista és $items elem importálva.';
+  }
+
+  @override
+  String get importFailedTitle => 'Az importálás sikertelen';
+
+  @override
+  String get importFailedMessage =>
+      'Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
+
+  @override
+  String get exportCsv => 'CSV exportálása';
+
+  @override
+  String get csvFailedMessage => 'A fájl nem írható. Próbálja újra.';
+
+  @override
+  String get csvShareFailedMessage => 'A fájl nem osztható meg. Próbálja újra.';
+
+  @override
+  String get encryptExport => 'Biztonsági mentés titkosítása';
+
+  @override
+  String get encryptExportWarning =>
+      'Az elveszett jelmondatot nem lehet visszaállítani. Ha elfelejti, a biztonsági mentés nem nyitható meg.';
+
+  @override
+  String get passphrase => 'Jelmondat';
+
+  @override
+  String get confirmPassphrase => 'Jelmondat megerősítése';
+
+  @override
+  String get passphraseMismatch => 'A jelmondatok nem egyeznek.';
+
+  @override
+  String get archive => 'Archívum';
+
+  @override
+  String get archiveEmpty => 'Nincsenek archivált elemek';
+
+  @override
+  String get restore => 'Visszaállítás';
+
+  @override
+  String get permanentDelete => 'Végleges törlés';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total kész';
+  }
+
+  @override
+  String get firstRunHeadline => 'Üdvözöljük a Pandoo-ban';
+
+  @override
+  String get firstRunBody =>
+      'A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.';
+
+  @override
+  String get firstRunCreateList => 'Első lista létrehozása';
+
+  @override
+  String get firstRunSample => 'Kezdés mintalistával';
+
+  @override
+  String get sampleListName => 'Élelmiszer';
+
+  @override
+  String get sampleItemMilk => 'Tej';
+
+  @override
+  String get sampleItemEggs => 'Tojás';
+
+  @override
+  String get sampleItemBread => 'Kenyér';
+
+  @override
+  String get firstRunSkip => 'Kihagyás';
 }

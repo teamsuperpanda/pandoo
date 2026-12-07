@@ -252,4 +252,143 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Inportatu babeskopia';
+
+  @override
+  String get importPreviewTitle => 'Inportatu babeskopia';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Babeskopia honek $lists zerrenda eta $items elementu ditu.\n$newLists zerrenda berriak dira eta $replacedLists jada badaude.\n$newItems elementu berriak dira eta $replacedItems jada badaude.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ordezkatzeak uneko zerrenda guztiak ezabatzen ditu. Lehenengo babeskopia bat gordetzen da.';
+
+  @override
+  String get importMerge => 'Batu';
+
+  @override
+  String get importReplace => 'Ordeztu guztiak';
+
+  @override
+  String get importCompleteTitle => 'Inportazioa osatu da';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists zerrenda eta $items elementu inportatu dira.';
+  }
+
+  @override
+  String get importFailedTitle => 'Inportazioak huts egin du';
+
+  @override
+  String get importFailedMessage =>
+      'Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
+
+  @override
+  String get exportCsv => 'Esportatu CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Ezin izan da fitxategia idatzi. Saiatu berriro.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Ezin izan da fitxategia partekatu. Saiatu berriro.';
+
+  @override
+  String get encryptExport => 'Egin babeskopia zifratu';
+
+  @override
+  String get encryptExportWarning =>
+      'Ez dago galdutako pasahitza berreskuratzeko modurik. Ahazten baduzu, babeskopia ezingo da ireki.';
+
+  @override
+  String get passphrase => 'Pasahitza';
+
+  @override
+  String get confirmPassphrase => 'Berretsi pasahitza';
+
+  @override
+  String get passphraseMismatch => 'Pasahitzak ez datoz bat.';
+
+  @override
+  String get archive => 'Artxiboa';
+
+  @override
+  String get archiveEmpty => 'Ez dago elementu artxibaturik';
+
+  @override
+  String get restore => 'Berreskuratu';
+
+  @override
+  String get permanentDelete => 'Ezabatu betirako';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" betirako ezabatu? Hau ezin da desegin.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total osatuta';
+  }
+
+  @override
+  String get firstRunHeadline => 'Ongi etorri Pandoo-ra';
+
+  @override
+  String get firstRunBody =>
+      'Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.';
+
+  @override
+  String get firstRunCreateList => 'Sortu zure lehen zerrenda';
+
+  @override
+  String get firstRunSample => 'Hasi adibide-zerrenda batekin';
+
+  @override
+  String get sampleListName => 'Elikagaiak';
+
+  @override
+  String get sampleItemMilk => 'Esnea';
+
+  @override
+  String get sampleItemEggs => 'Arrautzak';
+
+  @override
+  String get sampleItemBread => 'Ogia';
+
+  @override
+  String get firstRunSkip => 'Saltatu';
 }

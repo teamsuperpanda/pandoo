@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "ব্যাকআপ আমদানি করুন",
+    "importPreviewTitle": "ব্যাকআপ আমদানি করুন",
+    "importPreviewMessage": "এই ব্যাকআপে {lists}টি তালিকা এবং {items}টি আইটেম আছে।\n{newLists}টি তালিকা নতুন এবং {replacedLists}টি আগে থেকেই আছে।\n{newItems}টি আইটেম নতুন এবং {replacedItems}টি আগে থেকেই আছে।",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "প্রতিস্থাপন সব বর্তমান তালিকা মুছে ফেলে। আগে একটি ব্যাকআপ সংরক্ষণ করা হয়।",
+    "importMerge": "একত্র করুন",
+    "importReplace": "সব প্রতিস্থাপন করুন",
+    "importCompleteTitle": "আমদানি সম্পন্ন",
+    "importCompleteMessage": "{lists}টি তালিকা এবং {items}টি আইটেম আমদানি করা হয়েছে।",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "আমদানি ব্যর্থ হয়েছে",
+    "importFailedMessage": "ব্যাকআপটি আমদানি করা যায়নি। আপনার তালিকাগুলি পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।",
+    "importRestoreFailedMessage": "আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।",    "exportCsv": "CSV এক্সপোর্ট করুন",
+    "csvFailedMessage": "ফাইলটি লেখা যায়নি। আবার চেষ্টা করুন।",
+    "csvShareFailedMessage": "ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।",
+    "encryptExport": "ব্যাকআপ এনক্রিপ্ট করুন",
+    "encryptExportWarning": "হারানো পাসফ্রেজ পুনরুদ্ধারের কোনো উপায় নেই। এটি ভুলে গেলে ব্যাকআপ খোলা যাবে না।",
+    "passphrase": "পাসফ্রেজ",
+    "confirmPassphrase": "পাসফ্রেজ নিশ্চিত করুন",
+    "passphraseMismatch": "পাসফ্রেজ দুটি মিলছে না।",
+    "archive": "আর্কাইভ",
+    "archiveEmpty": "কোনো আর্কাইভ করা আইটেম নেই",
+    "restore": "পুনরুদ্ধার করুন",
+    "permanentDelete": "স্থায়ীভাবে মুছুন",
+    "permanentDeleteConfirmation": "\"{listTitle}\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।",
+    "listProgress": "{total}টির মধ্যে {completed}টি সম্পন্ন",
+    "firstRunHeadline": "Pandoo-তে স্বাগতম",
+    "firstRunBody": "আপনার তালিকাগুলো এই ডিভাইসেই থাকে। নিচে একটি তৈরি করুন, তারপর এর মেনু থেকে পিন, নাম বদল বা মুছে ফেলুন।",
+    "firstRunCreateList": "আপনার প্রথম তালিকা তৈরি করুন",
+    "firstRunSample": "একটি নমুনা তালিকা দিয়ে শুরু করুন",
+    "sampleListName": "মুদি",
+    "sampleItemMilk": "দুধ",
+    "sampleItemEggs": "ডিম",
+    "sampleItemBread": "রুটি",
+    "firstRunSkip": "এড়িয়ে যান"
 }

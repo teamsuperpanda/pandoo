@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Сақтық көшірмені импорттау",
+    "importPreviewTitle": "Сақтық көшірмені импорттау",
+    "importPreviewMessage": "Бұл сақтық көшірмеде {lists} тізім және {items} элемент бар.\n{newLists} тізім жаңа, ал {replacedLists} бұрыннан бар.\n{newItems} элемент жаңа, ал {replacedItems} бұрыннан бар.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ауыстыру барлық ағымдағы тізімді жояды. Алдымен сақтық көшірме сақталады.",
+    "importMerge": "Біріктіру",
+    "importReplace": "Барлығын ауыстыру",
+    "importCompleteTitle": "Импорт аяқталды",
+    "importCompleteMessage": "{lists} тізім және {items} элемент импортталды.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Импорт сәтсіз аяқталды",
+    "importFailedMessage": "Сақтық көшірмені импорттау мүмкін болмады. Тізімдеріңіз өзгерген жоқ. Қайталап көріңіз.",
+    "importRestoreFailedMessage": "Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.",    "exportCsv": "CSV экспорты",
+    "csvFailedMessage": "Файлды жазу мүмкін болмады. Қайталап көріңіз.",
+    "csvShareFailedMessage": "Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.",
+    "encryptExport": "Сақтық көшірмені шифрлау",
+    "encryptExportWarning": "Жоғалған құпия сөз тіркесін қалпына келтіру мүмкін емес. Оны ұмытып қалсаңыз, сақтық көшірме ашылмайды.",
+    "passphrase": "Құпия сөз тіркесі",
+    "confirmPassphrase": "Құпия сөз тіркесін растаңыз",
+    "passphraseMismatch": "Құпия сөз тіркестері сәйкес келмейді.",
+    "archive": "Мұрағат",
+    "archiveEmpty": "Мұрағатталған элементтер жоқ",
+    "restore": "Қалпына келтіру",
+    "permanentDelete": "Біржола жою",
+    "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес.",
+    "listProgress": "{total} ішінен {completed} орындалды",
+    "firstRunHeadline": "Pandoo-ға қош келдіңіз",
+    "firstRunBody": "Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.",
+    "firstRunCreateList": "Бірінші тізімді жасау",
+    "firstRunSample": "Үлгі тізімнен бастау",
+    "sampleListName": "Азық-түлік",
+    "sampleItemMilk": "Сүт",
+    "sampleItemEggs": "Жұмыртқа",
+    "sampleItemBread": "Нан",
+    "firstRunSkip": "Өткізіп жіберу"
 }

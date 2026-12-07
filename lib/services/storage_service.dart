@@ -25,6 +25,17 @@ class _AsyncLock {
   }
 }
 
+/// Thrown when an import fails and the previous library cannot be restored,
+/// so the caller must tell the user to recover from a saved backup.
+class LibraryRestoreException implements Exception {
+  const LibraryRestoreException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 class StorageService {
   factory StorageService() => _instance;
   StorageService._internal();
@@ -34,7 +45,7 @@ class StorageService {
   static const String metaBoxName = 'meta';
   static const String _quarantinePathKey = 'quarantine_path';
   static const String _quarantineCountKey = 'quarantine_count';
-  static const String _exportFileName = 'pandoo-unreadable.hive';
+  static const String _exportFilePrefix = 'pandoo-unreadable';
   late Box<ListModel> _listsBox;
   late Box<dynamic> _metaBox;
   final _lock = _AsyncLock();
@@ -83,7 +94,10 @@ class StorageService {
     for (final path in _quarantinePaths) {
       bytes.addAll(await File(path).readAsBytes());
     }
-    final export = File('${directory.path}/$_exportFileName');
+    final export = File(
+      '${directory.path}/$_exportFilePrefix-'
+      '${DateTime.now().millisecondsSinceEpoch}.hive',
+    );
     await export.writeAsBytes(bytes, flush: true);
     return export.path;
   }
@@ -111,7 +125,12 @@ class StorageService {
     final directory = _hiveDirectory();
     if (directory != null && directory.existsSync()) {
       _ownedCopies(directory).forEach(_tryDelete);
-      _tryDelete(File('${directory.path}/$_exportFileName'));
+      // Exports are timestamped, so every earlier one has to go too.
+      for (final file in directory.listSync().whereType<File>()) {
+        if (file.uri.pathSegments.last.startsWith(_exportFilePrefix)) {
+          _tryDelete(file);
+        }
+      }
     }
     await markUnreadableExported();
   }
@@ -261,9 +280,13 @@ class StorageService {
     }
     if (unsafeTrim && unreadable == 0) {
       // The unreadable frame could not be counted by the probe, but every
-      // frame from the recovery offset onward is unreachable. Count them so the
-      // banner does not claim one when several lists were dropped.
-      unreadable = math.max(1, _framesFrom(originalBytes, recoveryOffset));
+      // frame from the first chain that survives the overrun onward is
+      // unreachable. Count from there so the banner does not undercount.
+      final chainStart = _chainStartAfter(originalBytes, recoveryOffset);
+      unreadable = math.max(
+        1,
+        _framesFrom(originalBytes, chainStart ?? recoveryOffset),
+      );
     }
 
     // Keep the raw file reachable before repairing so nothing derived from a
@@ -373,7 +396,33 @@ class StorageService {
     ).getUint32(offset, Endian.little);
     // A real frame is at least eight bytes; a shorter length is corruption.
     if (frameLength < 8) return false;
-    return remaining < frameLength;
+    if (remaining >= frameLength) return false;
+    // The declared length overruns EOF. A frame chain that still lands exactly
+    // on EOF after this header proves the length is corrupt rather than torn,
+    // and trimming would delete every record after it.
+    return _chainStartAfter(bytes, offset) == null;
+  }
+
+  /// First offset at or after [from] that begins a chain of frames ending
+  /// exactly at the end of [bytes], or null when there is none.
+  ///
+  /// The scan budget bounds startup on a pathological file; exhausting it is
+  /// reported as "no chain", which quarantines the box rather than trimming it.
+  int? _chainStartAfter(Uint8List bytes, int from) {
+    final data = ByteData.sublistView(bytes);
+    final end = bytes.length;
+    var budget = math.min(1 << 20, end);
+    for (var start = from; start + 8 <= end; start++) {
+      var cursor = start;
+      while (cursor + 4 <= end) {
+        final length = data.getUint32(cursor, Endian.little);
+        if (length < 8 || cursor + length > end) break;
+        cursor += length;
+        if (cursor == end) return start;
+        if (--budget <= 0) return null;
+      }
+    }
+    return null;
   }
 
   void _publishUnreadable() {
@@ -485,11 +534,11 @@ class StorageService {
     debugPrint('Schema version: $reached');
   }
 
-  /// Reads the schema version written at first launch. Test-only.
-  @visibleForTesting
+  /// The schema version persisted in the meta box, or null before the first
+  /// launch has run the migrations.
   int? get schemaVersion => _metaBox.get('schema_version') as int?;
 
-  Future<bool> addList(String name) {
+  Future<bool> addList(String name, {List<String> items = const []}) {
     final trimmed = name.trim();
     return _lock.synchronized(() async {
       try {
@@ -499,7 +548,16 @@ class StorageService {
           return false;
         }
         final unpinnedCount = getAllLists().where((l) => !l.pinned).length;
-        final list = ListModel(name: trimmed, order: unpinnedCount);
+        final list = ListModel(
+          name: trimmed,
+          order: unpinnedCount,
+          items: [
+            for (final item in items)
+              if (item.trim().isNotEmpty &&
+                  item.trim().length <= TodoItem.maxTextLength)
+                TodoItem(text: item.trim()),
+          ],
+        );
         await _listsBox.put(trimmed, list);
         return true;
       } catch (e) {
@@ -667,7 +725,12 @@ class StorageService {
 
         final updatedItems = list.items.map((item) {
           if (item.id == itemId) {
-            return item.copyWith(isCompleted: !item.isCompleted);
+            final completed = !item.isCompleted;
+            return item.copyWith(
+              isCompleted: completed,
+              completedAt: completed ? DateTime.now() : null,
+              clearCompletedAt: !completed,
+            );
           }
           return item;
         }).toList();
@@ -713,26 +776,6 @@ class StorageService {
     });
   }
 
-  /// Restores items removed by clean-completed at their original indices.
-  Future<void> restoreItemsAt(String listName, List<(int, TodoItem)> entries) {
-    return _lock.synchronized(() async {
-      try {
-        final list = _listsBox.get(listName);
-        if (list == null || entries.isEmpty) return;
-        final items = [...list.items];
-        final ordered = [...entries]..sort((a, b) => a.$1.compareTo(b.$1));
-        for (final entry in ordered) {
-          items.removeWhere((candidate) => candidate.id == entry.$2.id);
-          items.insert(entry.$1.clamp(0, items.length), entry.$2);
-        }
-        await _listsBox.put(listName, list.copyWith(items: items));
-      } catch (e) {
-        debugPrint('StorageService.restoreItemsAt error: $e');
-        rethrow;
-      }
-    });
-  }
-
   /// Restores [item] into the underlying list at [index].
   ///
   /// Used by undo. The index is clamped so a concurrent change cannot throw.
@@ -752,19 +795,46 @@ class StorageService {
     });
   }
 
-  Future<void> removeCompletedItems(String listName) {
+  /// Moves every completed item in [listName] to the archive.
+  Future<void> archiveCompletedItems(String listName) {
     return _lock.synchronized(() async {
       try {
         final list = _listsBox.get(listName);
         if (list == null) return;
 
-        final updatedItems = list.items
-            .where((item) => !item.isCompleted)
-            .toList();
+        final now = DateTime.now();
+        final updatedItems = list.items.map((item) {
+          if (!item.isCompleted || item.isArchived) return item;
+          return item.copyWith(
+            isArchived: true,
+            completedAt: item.completedAt ?? now,
+          );
+        }).toList();
 
         await _listsBox.put(listName, list.copyWith(items: updatedItems));
       } catch (e) {
-        debugPrint('StorageService.removeCompletedItems error: $e');
+        debugPrint('StorageService.archiveCompletedItems error: $e');
+        rethrow;
+      }
+    });
+  }
+
+  Future<void> setItemArchived(
+    String listName,
+    String itemId, {
+    required bool archived,
+  }) {
+    return _lock.synchronized(() async {
+      try {
+        final list = _listsBox.get(listName);
+        if (list == null) return;
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(isArchived: archived);
+        }).toList();
+        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+      } catch (e) {
+        debugPrint('StorageService.setItemArchived error: $e');
         rethrow;
       }
     });
@@ -773,6 +843,75 @@ class StorageService {
   Future<void> close() async {
     if (_listsBox.isOpen) {
       await _listsBox.close();
+    }
+  }
+
+  /// Replaces every list with [lists], or merges them by list name and item id.
+  ///
+  /// Refuses a replace with no lists: deleting the whole library is not what
+  /// an empty import means. The box is captured first and restored if any
+  /// write fails, so a partial import never leaves the library half replaced.
+  /// A failed restore throws [LibraryRestoreException] for the caller to
+  /// report.
+  Future<void> importLists(List<ListModel> lists, {required bool replace}) {
+    return _lock.synchronized(() async {
+      if (replace && lists.isEmpty) {
+        throw StateError(
+          'Refusing to replace the library with an empty import',
+        );
+      }
+      final before = Map<String, ListModel>.from(_listsBox.toMap());
+      try {
+        if (replace) {
+          final incomingNames = {for (final list in lists) list.name};
+          await _listsBox.deleteAll(
+            before.keys.where((name) => !incomingNames.contains(name)).toList(),
+          );
+          await _listsBox.putAll({for (final list in lists) list.name: list});
+        } else {
+          final merged = Map<String, ListModel>.from(before);
+          for (final incoming in lists) {
+            final existing = merged[incoming.name];
+            merged[incoming.name] = existing == null
+                ? incoming
+                : existing.copyWith(
+                    items: _mergeItems(existing.items, incoming.items),
+                  );
+          }
+          await _listsBox.putAll(merged);
+        }
+      } on Object catch (e) {
+        debugPrint('StorageService.importLists error: $e; restoring');
+        await _restoreLists(before);
+        rethrow;
+      }
+    });
+  }
+
+  List<TodoItem> _mergeItems(List<TodoItem> existing, List<TodoItem> incoming) {
+    final merged = [...existing];
+    final indexById = {for (var i = 0; i < merged.length; i++) merged[i].id: i};
+    for (final item in incoming) {
+      final index = indexById[item.id];
+      if (index == null) {
+        indexById[item.id] = merged.length;
+        merged.add(item);
+      } else {
+        merged[index] = item;
+      }
+    }
+    return merged;
+  }
+
+  Future<void> _restoreLists(Map<String, ListModel> snapshot) async {
+    try {
+      await _listsBox.deleteAll(_listsBox.keys.toList());
+      await _listsBox.putAll(snapshot);
+    } on Object catch (e) {
+      debugPrint('StorageService.importLists rollback failed: $e');
+      throw LibraryRestoreException(
+        'The import failed and the previous lists could not be restored: $e',
+      );
     }
   }
 

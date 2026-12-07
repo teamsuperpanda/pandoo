@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Імпортувати резервну копію",
+    "importPreviewTitle": "Імпортувати резервну копію",
+    "importPreviewMessage": "У цій резервній копії {lists} списків і {items} елементів.\n{newLists} списків нові, а {replacedLists} уже існують.\n{newItems} елементів нові, а {replacedItems} уже існують.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Заміна видаляє всі поточні списки. Спершу зберігається резервна копія.",
+    "importMerge": "Об'єднати",
+    "importReplace": "Замінити все",
+    "importCompleteTitle": "Імпорт завершено",
+    "importCompleteMessage": "Імпортовано {lists} списків і {items} елементів.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Не вдалося імпортувати",
+    "importFailedMessage": "Не вдалося імпортувати резервну копію. Ваші списки не змінено. Спробуйте ще раз.",
+    "importRestoreFailedMessage": "Імпорт не вдався, і попередні списки не вдалося відновити. Імпортуйте резервну копію, яку Pandoo зберіг перед цим імпортом.",    "exportCsv": "Експорт CSV",
+    "csvFailedMessage": "Не вдалося записати файл. Спробуйте ще раз.",
+    "csvShareFailedMessage": "Не вдалося поділитися файлом. Спробуйте ще раз.",
+    "encryptExport": "Зашифрувати резервну копію",
+    "encryptExportWarning": "Відновити втрачену парольну фразу неможливо. Якщо ви її забудете, резервну копію не можна буде відкрити.",
+    "passphrase": "Парольна фраза",
+    "confirmPassphrase": "Підтвердьте парольну фразу",
+    "passphraseMismatch": "Парольні фрази не збігаються.",
+    "archive": "Архів",
+    "archiveEmpty": "Немає архівованих елементів",
+    "restore": "Відновити",
+    "permanentDelete": "Видалити назавжди",
+    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати.",
+    "listProgress": "Завершено {completed} з {total}",
+    "firstRunHeadline": "Ласкаво просимо до Pandoo",
+    "firstRunBody": "Ваші списки залишаються на цьому пристрої. Створіть список нижче, а потім закріпіть, перейменуйте або видаліть його з меню.",
+    "firstRunCreateList": "Створити перший список",
+    "firstRunSample": "Почати з прикладу списку",
+    "sampleListName": "Продукти",
+    "sampleItemMilk": "Молоко",
+    "sampleItemEggs": "Яйця",
+    "sampleItemBread": "Хліб",
+    "firstRunSkip": "Пропустити"
 }

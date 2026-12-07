@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/delete_list_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -16,16 +18,25 @@ class ListCard extends StatelessWidget {
     required this.onRename,
     required this.index,
     required this.pinned,
+    this.completedCount = 0,
+    this.onMoveUp,
+    this.onMoveDown,
     super.key,
   });
 
   final String title;
   final int itemCount;
+  final int completedCount;
   final VoidCallback onTap;
   final VoidCallback onDelete;
   final void Function(String) onRename;
   final int index;
   final bool pinned;
+
+  /// Reorders this list one slot up or down in the unpinned block. Null when
+  /// the list cannot move that way, so the handle never announces a dead action.
+  final VoidCallback? onMoveUp;
+  final VoidCallback? onMoveDown;
 
   Future<bool> _confirmDelete(BuildContext context) async {
     return await showDialog<bool>(
@@ -43,6 +54,50 @@ class ListCard extends StatelessWidget {
         buttonLabel: context.l10n.rename,
         initialValue: title,
       ),
+    );
+  }
+
+  void _startRename(BuildContext context) {
+    unawaited(
+      _showRenameDialog(context).then((newName) {
+        if (newName != null && newName != title) {
+          onRename(newName);
+        }
+      }),
+    );
+  }
+
+  Widget _buildReorderHandle(BuildContext context) {
+    final theme = Theme.of(context);
+    final localizations = WidgetsLocalizations.of(context);
+    final actions = <CustomSemanticsAction, VoidCallback>{
+      CustomSemanticsAction(label: localizations.reorderItemUp): ?onMoveUp,
+      CustomSemanticsAction(label: localizations.reorderItemDown): ?onMoveDown,
+    };
+
+    final handle = ReorderableDragStartListener(
+      index: index,
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Center(
+          child: Icon(
+            Icons.drag_indicator,
+            color: theme.colorScheme.onSurface.withAlpha(128),
+          ),
+        ),
+      ),
+    );
+
+    // Drag is pointer-only, so without a move action the handle would be a
+    // focus stop that does nothing. Hide it instead of announcing a dead stop.
+    if (actions.isEmpty) return ExcludeSemantics(child: handle);
+
+    return Semantics(
+      container: true,
+      label: context.l10n.reorderList,
+      customSemanticsActions: actions,
+      child: handle,
     );
   }
 
@@ -67,7 +122,9 @@ class ListCard extends StatelessWidget {
               message: context.l10n.storageErrorMessage,
             );
           }
+          return false;
         }
+        unawaited(HapticFeedback.lightImpact());
         return false;
       },
       onDismissed: (_) => onDelete(),
@@ -95,53 +152,39 @@ class ListCard extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         color: theme.colorScheme.surface,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                if (!pinned)
-                  Semantics(
-                    button: true,
-                    label: context.l10n.reorderList,
-                    child: ReorderableDragStartListener(
-                      index: index,
+        child: Semantics(
+          container: true,
+          header: true,
+          label:
+              '$title. ${context.l10n.listProgress(completedCount, itemCount)}',
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  if (!pinned) _buildReorderHandle(context),
+                  if (pinned)
+                    Semantics(
+                      label: context.l10n.pinnedList,
                       child: Icon(
-                        Icons.drag_indicator,
-                        color: theme.colorScheme.onSurface.withAlpha(128),
+                        Icons.push_pin,
+                        color: theme.colorScheme.primary,
                       ),
                     ),
-                  ),
-                if (pinned)
-                  Semantics(
-                    label: context.l10n.pinnedList,
-                    child: Icon(
-                      Icons.push_pin,
-                      color: theme.colorScheme.primary,
-                    ),
-                  ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    label: context.l10n.renameList,
+                  const SizedBox(width: 12),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Semantics(
-                          header: true,
+                          button: true,
+                          label: context.l10n.renameList,
+                          excludeSemantics: true,
+                          onTap: () => _startRename(context),
                           child: GestureDetector(
-                            onTap: () {
-                              unawaited(
-                                _showRenameDialog(context).then((newName) {
-                                  if (newName != null && newName != title) {
-                                    onRename(newName);
-                                  }
-                                }),
-                              );
-                            },
+                            onTap: () => _startRename(context),
                             child: Text(
                               title,
                               style: const TextStyle(
@@ -152,32 +195,47 @@ class ListCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            context.l10n.itemsCount(itemCount),
-                            style: TextStyle(
-                              color: theme.colorScheme.onPrimary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        ExcludeSemantics(
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.primary,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '$completedCount / $itemCount',
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: LinearProgressIndicator(
+                                  value: itemCount == 0
+                                      ? 0.0
+                                      : completedCount / itemCount,
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(3),
+                                  color: theme.colorScheme.primary,
+                                  backgroundColor:
+                                      theme.colorScheme.outlineVariant,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-                Semantics(
-                  button: true,
-                  label: context.l10n.moreOptions,
-                  child: PopupMenuButton<String>(
+                  PopupMenuButton<String>(
                     icon: Icon(
                       Icons.more_vert,
                       color: theme.colorScheme.onSurface.withAlpha(128),
@@ -208,11 +266,12 @@ class ListCard extends StatelessWidget {
                         }
                       } else if (value == 'pin') {
                         await StorageService().togglePin(title);
+                        unawaited(HapticFeedback.lightImpact());
                       }
                     },
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

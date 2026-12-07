@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -51,7 +52,58 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pumpAndSettle();
 
-      expect(find.text('2 items'), findsOneWidget);
+      expect(find.text('0 / 2'), findsOneWidget);
+    });
+
+    testWidgets('excludes archived items from progress', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', isCompleted: true),
+            TodoItem(text: 'Bread'),
+            TodoItem(text: 'Eggs', isCompleted: true, isArchived: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 / 2'), findsOneWidget);
+    });
+
+    testWidgets('the reorder handle moves an unpinned list', (tester) async {
+      final handle = tester.ensureSemantics();
+      await mockBox.put('One', MockBox.createMockList('One', 0));
+      await mockBox.put('Two', MockBox.createMockList('Two', 1));
+      await mockBox.put('Three', MockBox.createMockList('Three', 2));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final handles = find.bySemanticsLabel('Reorder list');
+      expect(handles, findsNWidgets(3));
+
+      tester.binding.pipelineOwner.semanticsOwner!.performAction(
+        tester.getSemantics(handles.first).id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(
+          const CustomSemanticsAction(label: 'Move down'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getAllLists().map((l) => l.name), [
+        'Two',
+        'One',
+        'Three',
+      ]);
+      handle.dispose();
     });
 
     testWidgets('reorders unpinned lists from a drag callback', (tester) async {

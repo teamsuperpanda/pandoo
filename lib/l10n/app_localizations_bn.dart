@@ -251,4 +251,142 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'ব্যাকআপ আমদানি করুন';
+
+  @override
+  String get importPreviewTitle => 'ব্যাকআপ আমদানি করুন';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'এই ব্যাকআপে $listsটি তালিকা এবং $itemsটি আইটেম আছে।\n$newListsটি তালিকা নতুন এবং $replacedListsটি আগে থেকেই আছে।\n$newItemsটি আইটেম নতুন এবং $replacedItemsটি আগে থেকেই আছে।';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'প্রতিস্থাপন সব বর্তমান তালিকা মুছে ফেলে। আগে একটি ব্যাকআপ সংরক্ষণ করা হয়।';
+
+  @override
+  String get importMerge => 'একত্র করুন';
+
+  @override
+  String get importReplace => 'সব প্রতিস্থাপন করুন';
+
+  @override
+  String get importCompleteTitle => 'আমদানি সম্পন্ন';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$listsটি তালিকা এবং $itemsটি আইটেম আমদানি করা হয়েছে।';
+  }
+
+  @override
+  String get importFailedTitle => 'আমদানি ব্যর্থ হয়েছে';
+
+  @override
+  String get importFailedMessage =>
+      'ব্যাকআপটি আমদানি করা যায়নি। আপনার তালিকাগুলি পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
+
+  @override
+  String get exportCsv => 'CSV এক্সপোর্ট করুন';
+
+  @override
+  String get csvFailedMessage => 'ফাইলটি লেখা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get encryptExport => 'ব্যাকআপ এনক্রিপ্ট করুন';
+
+  @override
+  String get encryptExportWarning =>
+      'হারানো পাসফ্রেজ পুনরুদ্ধারের কোনো উপায় নেই। এটি ভুলে গেলে ব্যাকআপ খোলা যাবে না।';
+
+  @override
+  String get passphrase => 'পাসফ্রেজ';
+
+  @override
+  String get confirmPassphrase => 'পাসফ্রেজ নিশ্চিত করুন';
+
+  @override
+  String get passphraseMismatch => 'পাসফ্রেজ দুটি মিলছে না।';
+
+  @override
+  String get archive => 'আর্কাইভ';
+
+  @override
+  String get archiveEmpty => 'কোনো আর্কাইভ করা আইটেম নেই';
+
+  @override
+  String get restore => 'পুনরুদ্ধার করুন';
+
+  @override
+  String get permanentDelete => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalটির মধ্যে $completedটি সম্পন্ন';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-তে স্বাগতম';
+
+  @override
+  String get firstRunBody =>
+      'আপনার তালিকাগুলো এই ডিভাইসেই থাকে। নিচে একটি তৈরি করুন, তারপর এর মেনু থেকে পিন, নাম বদল বা মুছে ফেলুন।';
+
+  @override
+  String get firstRunCreateList => 'আপনার প্রথম তালিকা তৈরি করুন';
+
+  @override
+  String get firstRunSample => 'একটি নমুনা তালিকা দিয়ে শুরু করুন';
+
+  @override
+  String get sampleListName => 'মুদি';
+
+  @override
+  String get sampleItemMilk => 'দুধ';
+
+  @override
+  String get sampleItemEggs => 'ডিম';
+
+  @override
+  String get sampleItemBread => 'রুটি';
+
+  @override
+  String get firstRunSkip => 'এড়িয়ে যান';
 }

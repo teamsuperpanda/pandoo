@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importar cópia de segurança",
+    "importPreviewTitle": "Importar cópia de segurança",
+    "importPreviewMessage": "Esta cópia de segurança tem {lists} listas e {items} itens.\n{newLists} listas são novas e {replacedLists} já existem.\n{newItems} itens são novos e {replacedItems} já existem.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Substituir elimina todas as listas atuais. Primeiro é guardada uma cópia de segurança.",
+    "importMerge": "Combinar",
+    "importReplace": "Substituir tudo",
+    "importCompleteTitle": "Importação concluída",
+    "importCompleteMessage": "Importadas {lists} listas e {items} itens.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Falha na importação",
+    "importFailedMessage": "Não foi possível importar a cópia de segurança. As suas listas não foram alteradas. Tente novamente.",
+    "importRestoreFailedMessage": "A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.",    "exportCsv": "Exportar CSV",
+    "csvFailedMessage": "Não foi possível escrever o ficheiro. Tente novamente.",
+    "csvShareFailedMessage": "Não foi possível partilhar o ficheiro. Tente novamente.",
+    "encryptExport": "Criptografar cópia de segurança",
+    "encryptExportWarning": "Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.",
+    "passphrase": "Frase-passe",
+    "confirmPassphrase": "Confirmar frase-passe",
+    "passphraseMismatch": "As frases-passe não coincidem.",
+    "archive": "Arquivo",
+    "archiveEmpty": "Nenhum item arquivado",
+    "restore": "Restaurar",
+    "permanentDelete": "Excluir permanentemente",
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isto não pode ser desfeito.",
+    "listProgress": "{completed} de {total} concluídos",
+    "firstRunHeadline": "Bem-vindo ao Pandoo",
+    "firstRunBody": "As suas listas ficam neste dispositivo. Crie uma abaixo e, depois, fixe-a, mude o nome ou elimine-a a partir do respetivo menu.",
+    "firstRunCreateList": "Criar a sua primeira lista",
+    "firstRunSample": "Começar com uma lista de exemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leite",
+    "sampleItemEggs": "Ovos",
+    "sampleItemBread": "Pão",
+    "firstRunSkip": "Ignorar"
 }

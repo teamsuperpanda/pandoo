@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importovat zálohu",
+    "importPreviewTitle": "Importovat zálohu",
+    "importPreviewMessage": "Tato záloha obsahuje {lists} seznamů a {items} položek.\n{newLists} seznamů je nových a {replacedLists} už existuje.\n{newItems} položek je nových a {replacedItems} už existuje.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Nahrazení smaže všechny současné seznamy. Nejprve se uloží záloha.",
+    "importMerge": "Sloučit",
+    "importReplace": "Nahradit vše",
+    "importCompleteTitle": "Import dokončen",
+    "importCompleteMessage": "Importováno {lists} seznamů a {items} položek.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Import se nezdařil",
+    "importFailedMessage": "Zálohu se nepodařilo importovat. Vaše seznamy nebyly změněny. Zkuste to znovu.",
+    "importRestoreFailedMessage": "Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.",    "exportCsv": "Exportovat CSV",
+    "csvFailedMessage": "Soubor se nepodařilo zapsat. Zkuste to znovu.",
+    "csvShareFailedMessage": "Soubor se nepodařilo sdílet. Zkuste to znovu.",
+    "encryptExport": "Šifrovat zálohu",
+    "encryptExportWarning": "Ztracenou přístupovou frázi nelze nijak obnovit. Pokud ji zapomenete, zálohu nebude možné otevřít.",
+    "passphrase": "Přístupová fráze",
+    "confirmPassphrase": "Potvrdit přístupovou frázi",
+    "passphraseMismatch": "Přístupové fráze se neshodují.",
+    "archive": "Archiv",
+    "archiveEmpty": "Žádné archivované položky",
+    "restore": "Obnovit",
+    "permanentDelete": "Trvale smazat",
+    "permanentDeleteConfirmation": "Smazat \"{listTitle}\" trvale? Tuto akci nelze vrátit zpět.",
+    "listProgress": "Dokončeno {completed} z {total}",
+    "firstRunHeadline": "Vítejte v Pandoo",
+    "firstRunBody": "Vaše seznamy zůstávají v tomto zařízení. Vytvořte jeden níže a poté jej připněte, přejmenujte nebo smažte z jeho nabídky.",
+    "firstRunCreateList": "Vytvořit první seznam",
+    "firstRunSample": "Začít s ukázkovým seznamem",
+    "sampleListName": "Potraviny",
+    "sampleItemMilk": "Mléko",
+    "sampleItemEggs": "Vejce",
+    "sampleItemBread": "Chléb",
+    "firstRunSkip": "Přeskočit"
 }

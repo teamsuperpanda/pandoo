@@ -252,4 +252,142 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importēt dublējumu';
+
+  @override
+  String get importPreviewTitle => 'Importēt dublējumu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Šajā dublējumā ir $lists saraksti un $items vienumi.\n$newLists saraksti ir jauni, un $replacedLists jau pastāv.\n$newItems vienumi ir jauni, un $replacedItems jau pastāv.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Aizstāšana izdzēš visus pašreizējos sarakstus. Vispirms tiek saglabāts dublējums.';
+
+  @override
+  String get importMerge => 'Apvienot';
+
+  @override
+  String get importReplace => 'Aizstāt visu';
+
+  @override
+  String get importCompleteTitle => 'Imports pabeigts';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importēti $lists saraksti un $items vienumi.';
+  }
+
+  @override
+  String get importFailedTitle => 'Imports neizdevās';
+
+  @override
+  String get importFailedMessage =>
+      'Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
+
+  @override
+  String get exportCsv => 'Eksportēt CSV';
+
+  @override
+  String get csvFailedMessage => 'Neizdevās ierakstīt failu. Mēģiniet vēlreiz.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Neizdevās kopīgot failu. Mēģiniet vēlreiz.';
+
+  @override
+  String get encryptExport => 'Šifrēt dublējumu';
+
+  @override
+  String get encryptExportWarning =>
+      'Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.';
+
+  @override
+  String get passphrase => 'Paroles frāze';
+
+  @override
+  String get confirmPassphrase => 'Apstipriniet paroles frāzi';
+
+  @override
+  String get passphraseMismatch => 'Paroles frāzes nesakrīt.';
+
+  @override
+  String get archive => 'Arhīvs';
+
+  @override
+  String get archiveEmpty => 'Nav arhivētu vienumu';
+
+  @override
+  String get restore => 'Atjaunot';
+
+  @override
+  String get permanentDelete => 'Dzēst neatgriezeniski';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Dzēst \"$listTitle\" neatgriezeniski? To nevar atsaukt.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Pabeigti $completed no $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Laipni lūdzam Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.';
+
+  @override
+  String get firstRunCreateList => 'Izveidot pirmo sarakstu';
+
+  @override
+  String get firstRunSample => 'Sākt ar parauga sarakstu';
+
+  @override
+  String get sampleListName => 'Pārtika';
+
+  @override
+  String get sampleItemMilk => 'Piens';
+
+  @override
+  String get sampleItemEggs => 'Olas';
+
+  @override
+  String get sampleItemBread => 'Maize';
+
+  @override
+  String get firstRunSkip => 'Izlaist';
 }

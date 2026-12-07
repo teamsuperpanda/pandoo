@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "სარეზერვო ასლის იმპორტი",
+    "importPreviewTitle": "სარეზერვო ასლის იმპორტი",
+    "importPreviewMessage": "ამ სარეზერვო ასლშია {lists} სია და {items} ერთეული.\n{newLists} სია ახალია და {replacedLists} უკვე არსებობს.\n{newItems} ერთეული ახალია და {replacedItems} უკვე არსებობს.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "ჩანაცვლება შლის ყველა მიმდინარე სიას. ჯერ ინახება სარეზერვო ასლი.",
+    "importMerge": "გაერთიანება",
+    "importReplace": "ყველას ჩანაცვლება",
+    "importCompleteTitle": "იმპორტი დასრულდა",
+    "importCompleteMessage": "იმპორტირებულია {lists} სია და {items} ერთეული.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "იმპორტი ვერ მოხერხდა",
+    "importFailedMessage": "სარეზერვო ასლის იმპორტი ვერ მოხერხდა. თქვენი სიები არ შეცვლილა. სცადეთ ხელახლა.",
+    "importRestoreFailedMessage": "იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.",    "exportCsv": "CSV-ის ექსპორტი",
+    "csvFailedMessage": "ფაილის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.",
+    "csvShareFailedMessage": "ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.",
+    "encryptExport": "სარეზერვო ასლის დაშიფვრა",
+    "encryptExportWarning": "დაკარგული პაროლის ფრაზის აღდგენის გზა არ არსებობს. თუ დაგავიწყდებათ, სარეზერვო ასლი ვერ გაიხსნება.",
+    "passphrase": "პაროლის ფრაზა",
+    "confirmPassphrase": "დაადასტურეთ პაროლის ფრაზა",
+    "passphraseMismatch": "პაროლის ფრაზები არ ემთხვევა.",
+    "archive": "არქივი",
+    "archiveEmpty": "არქივში ელემენტები არ არის",
+    "restore": "აღდგენა",
+    "permanentDelete": "სამუდამოდ წაშლა",
+    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",
+    "listProgress": "{total}-დან {completed} დასრულებულია",
+    "firstRunHeadline": "კეთილი იყოს თქვენი მობრძანება Pandoo-ში",
+    "firstRunBody": "თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.",
+    "firstRunCreateList": "პირველი სიის შექმნა",
+    "firstRunSample": "სანიმუშო სიით დაწყება",
+    "sampleListName": "სასურსათო",
+    "sampleItemMilk": "რძე",
+    "sampleItemEggs": "კვერცხი",
+    "sampleItemBread": "პური",
+    "firstRunSkip": "გამოტოვება"
 }

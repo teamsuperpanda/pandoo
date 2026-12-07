@@ -1,17 +1,36 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/archive_screen.dart';
+import 'package:pandoo/services/csv_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class DetailScreen extends StatefulWidget {
-  const DetailScreen({required this.listTitle, super.key});
+  const DetailScreen({
+    required this.listTitle,
+    this.exportCsv,
+    this.shareCsv,
+    super.key,
+  });
 
   final String listTitle;
+
+  /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no
+  /// file is written.
+  final Future<File> Function(ListModel list)? exportCsv;
+
+  /// Hands the written file to the OS. Defaults to [shareCsvFile]; tests inject
+  /// a spy so no platform channel is touched.
+  final Future<void> Function(File file)? shareCsv;
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -52,7 +71,10 @@ class _DetailScreenState extends State<DetailScreen> {
         centerTitle: theme.appBarTheme.centerTitle,
         title: Semantics(
           button: true,
+          header: true,
           label: '${context.l10n.renameList}: $_currentListTitle',
+          excludeSemantics: true,
+          onTap: () => _showRenameDialog(context),
           child: GestureDetector(
             onTap: () => _showRenameDialog(context),
             child: Text(
@@ -61,17 +83,13 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
         ),
-        leading: Semantics(
-          button: true,
-          label: MaterialLocalizations.of(context).backButtonTooltip,
-          child: IconButton(
-            icon: Icon(
-              Icons.arrow_back,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: () => Navigator.pop(context),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: theme.appBarTheme.foregroundColor,
           ),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.pop(context),
         ),
         actions: [
           ValueListenableBuilder<Box<ListModel>>(
@@ -79,27 +97,43 @@ class _DetailScreenState extends State<DetailScreen> {
             builder: (context, box, _) {
               final list = box.get(_currentListTitle);
               final hasCompletedItems =
-                  list?.items.any((item) => item.isCompleted) ?? false;
+                  list?.items.any(
+                    (item) => item.isCompleted && !item.isArchived,
+                  ) ??
+                  false;
 
-              return Semantics(
-                button: true,
-                label: context.l10n.cleanCompleted,
-                child: IconButton(
-                  icon: Icon(
-                    Icons.cleaning_services_rounded,
-                    color: hasCompletedItems
-                        ? theme.appBarTheme.foregroundColor
-                        : theme.appBarTheme.foregroundColor?.withAlpha(
-                            (255 * 0.38).round(),
-                          ),
-                  ),
-                  tooltip: context.l10n.cleanCompleted,
-                  onPressed: hasCompletedItems
-                      ? () => _showCleanDialog(context, _storage)
-                      : null,
+              return IconButton(
+                icon: Icon(
+                  Icons.cleaning_services_rounded,
+                  color: hasCompletedItems
+                      ? theme.appBarTheme.foregroundColor
+                      : theme.appBarTheme.foregroundColor?.withAlpha(
+                          (255 * 0.38).round(),
+                        ),
                 ),
+                tooltip: context.l10n.cleanCompleted,
+                onPressed: hasCompletedItems
+                    ? () => _showCleanDialog(context, _storage)
+                    : null,
               );
             },
+          ),
+          PopupMenuButton<void>(
+            icon: Icon(
+              Icons.more_vert,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.moreOptions,
+            itemBuilder: (context) => [
+              PopupMenuItem<void>(
+                onTap: () => unawaited(_exportCsv()),
+                child: Text(context.l10n.exportCsv),
+              ),
+              PopupMenuItem<void>(
+                onTap: () => unawaited(_openArchive()),
+                child: Text(context.l10n.archive),
+              ),
+            ],
           ),
         ],
       ),
@@ -167,6 +201,16 @@ class _DetailScreenState extends State<DetailScreen> {
       _showStorageError();
       rethrow;
     }
+    unawaited(HapticFeedback.lightImpact());
+  }
+
+  Future<void> _openArchive() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<ArchiveScreen>(
+        builder: (context) => ArchiveScreen(listTitle: _currentListTitle),
+      ),
+    );
   }
 
   void _showStorageError() {
@@ -175,6 +219,39 @@ class _DetailScreenState extends State<DetailScreen> {
       title: context.l10n.storageErrorTitle,
       message: context.l10n.storageErrorMessage,
     );
+  }
+
+  Future<void> _exportCsv() async {
+    final l10n = context.l10n;
+    final File file;
+    try {
+      final list = _storage.getList(_currentListTitle);
+      if (list == null) return;
+      file =
+          await (widget.exportCsv ??
+              (ListModel list) => exportListCsv(list: list))(list);
+    } on Object catch (error) {
+      debugPrint('DetailScreen failed to export CSV: $error');
+      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvFailedMessage);
+      return;
+    }
+    try {
+      await (widget.shareCsv ?? shareCsvFile)(file);
+    } on Object catch (error) {
+      debugPrint('DetailScreen failed to share CSV: $error');
+      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvShareFailedMessage);
+      return;
+    }
+    if (!mounted) return;
+    showAppSnackBar(
+      context,
+      title: l10n.exportCsv,
+      message: l10n.backupSavedMessage(file.path),
+    );
+  }
+
+  void _showCsvError(String title, String message) {
+    showErrorSnackBar(context, title: title, message: message);
   }
 
   Future<void> _showCleanDialog(
@@ -190,14 +267,14 @@ class _DetailScreenState extends State<DetailScreen> {
     if (!(confirmed ?? false)) return;
 
     final list = storage.getList(_currentListTitle);
-    final removed = <(int, TodoItem)>[
+    final archived = <TodoItem>[
       if (list != null)
-        for (var i = 0; i < list.items.length; i++)
-          if (list.items[i].isCompleted) (i, list.items[i]),
+        for (final item in list.items)
+          if (item.isCompleted && !item.isArchived) item,
     ];
 
     try {
-      await storage.removeCompletedItems(_currentListTitle);
+      await storage.archiveCompletedItems(_currentListTitle);
     } on Object {
       if (!context.mounted) return;
       showErrorSnackBar(
@@ -207,8 +284,9 @@ class _DetailScreenState extends State<DetailScreen> {
       );
       return;
     }
+    unawaited(HapticFeedback.mediumImpact());
     if (mounted) setState(() {});
-    if (!context.mounted || removed.isEmpty) return;
+    if (!context.mounted || archived.isEmpty) return;
 
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
@@ -221,7 +299,13 @@ class _DetailScreenState extends State<DetailScreen> {
             label: l10n.undo,
             onPressed: () async {
               try {
-                await storage.restoreItemsAt(_currentListTitle, removed);
+                for (final item in archived) {
+                  await storage.setItemArchived(
+                    _currentListTitle,
+                    item.id,
+                    archived: false,
+                  );
+                }
                 if (mounted) setState(() {});
               } on Object {
                 if (context.mounted) {
@@ -307,8 +391,8 @@ class _TodoListViewState extends State<_TodoListView> {
         if (list == null) return const SizedBox();
 
         var sortedItems = [
-          ...list.items.where((item) => !item.isCompleted),
-          ...list.items.where((item) => item.isCompleted),
+          ...list.items.where((item) => !item.isArchived && !item.isCompleted),
+          ...list.items.where((item) => !item.isArchived && item.isCompleted),
         ];
 
         if (widget.searchQuery.isNotEmpty) {
@@ -333,8 +417,7 @@ class _TodoListViewState extends State<_TodoListView> {
               listTitle: widget.listTitle,
               storage: widget.storage,
               onDelete: () => _deleteItem(context, list, item, originalIndex),
-              onToggle: (bool? value) async {
-                if (value == null) return;
+              onToggle: () async {
                 try {
                   await widget.storage.toggleItemCompletion(
                     widget.listTitle,
@@ -347,7 +430,9 @@ class _TodoListViewState extends State<_TodoListView> {
                     title: context.l10n.storageErrorTitle,
                     message: context.l10n.storageErrorMessage,
                   );
+                  return;
                 }
+                unawaited(HapticFeedback.lightImpact());
               },
             );
           },
@@ -374,6 +459,7 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       return false;
     }
+    unawaited(HapticFeedback.mediumImpact());
     if (!context.mounted) return false;
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
@@ -426,8 +512,40 @@ class _TodoItemTile extends StatelessWidget {
   final String itemId;
   final String listTitle;
   final StorageService storage;
-  final ValueChanged<bool?> onToggle;
+  final VoidCallback onToggle;
   final Future<bool> Function() onDelete;
+
+  /// Long-press deletes only after a confirmation, because a held finger on a
+  /// row (or a screen-reader long-press) is easy to trigger by accident.
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Semantics(header: true, child: Text(context.l10n.delete)),
+            content: Text(
+              context.l10n.deleteConfirmation(title),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.l10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                ),
+                child: Text(context.l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (confirmed) await onDelete();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -443,17 +561,25 @@ class _TodoItemTile extends StatelessWidget {
       ),
       confirmDismiss: (_) => onDelete(),
       child: Semantics(
-        button: true,
         label: isCompleted
             ? context.l10n.completedItemLabel(title)
             : context.l10n.incompleteItemLabel(title),
-        child: ListTile(
-          leading: Checkbox(value: isCompleted, onChanged: onToggle),
-          title: Text(
-            title,
-            style: TextStyle(
-              color: theme.colorScheme.onSurface,
-              decoration: isCompleted ? TextDecoration.lineThrough : null,
+        checked: isCompleted,
+        onTap: onToggle,
+        onLongPress: () => unawaited(_confirmDelete(context)),
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            onTap: onToggle,
+            onLongPress: () => unawaited(_confirmDelete(context)),
+            leading: Checkbox(value: isCompleted, onChanged: (_) => onToggle()),
+            title: Text(
+              title,
+              style: TextStyle(
+                color: theme.colorScheme.onSurface,
+                decoration: isCompleted ? TextDecoration.lineThrough : null,
+              ),
             ),
           ),
         ),

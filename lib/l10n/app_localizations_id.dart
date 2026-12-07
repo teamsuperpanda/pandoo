@@ -252,4 +252,141 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Impor cadangan';
+
+  @override
+  String get importPreviewTitle => 'Impor cadangan';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cadangan ini memiliki $lists daftar dan $items item.\n$newLists daftar baru dan $replacedLists sudah ada.\n$newItems item baru dan $replacedItems sudah ada.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Ganti menghapus semua daftar saat ini. Cadangan disimpan terlebih dahulu.';
+
+  @override
+  String get importMerge => 'Gabung';
+
+  @override
+  String get importReplace => 'Ganti semua';
+
+  @override
+  String get importCompleteTitle => 'Impor selesai';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists daftar dan $items item diimpor.';
+  }
+
+  @override
+  String get importFailedTitle => 'Impor gagal';
+
+  @override
+  String get importFailedMessage =>
+      'Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.';
+
+  @override
+  String get exportCsv => 'Ekspor CSV';
+
+  @override
+  String get csvFailedMessage => 'File tidak dapat ditulis. Coba lagi.';
+
+  @override
+  String get csvShareFailedMessage => 'File tidak dapat dibagikan. Coba lagi.';
+
+  @override
+  String get encryptExport => 'Enkripsi cadangan';
+
+  @override
+  String get encryptExportWarning =>
+      'Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.';
+
+  @override
+  String get passphrase => 'Frasa sandi';
+
+  @override
+  String get confirmPassphrase => 'Konfirmasi frasa sandi';
+
+  @override
+  String get passphraseMismatch => 'Frasa sandi tidak cocok.';
+
+  @override
+  String get archive => 'Arsip';
+
+  @override
+  String get archiveEmpty => 'Tidak ada item yang diarsipkan';
+
+  @override
+  String get restore => 'Pulihkan';
+
+  @override
+  String get permanentDelete => 'Hapus permanen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Hapus \"$listTitle\" secara permanen? Tindakan ini tidak dapat dibatalkan.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed dari $total selesai';
+  }
+
+  @override
+  String get firstRunHeadline => 'Selamat datang di Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Daftar Anda tetap di perangkat ini. Buat satu di bawah, lalu sematkan, ganti nama, atau hapus dari menunya.';
+
+  @override
+  String get firstRunCreateList => 'Buat daftar pertama Anda';
+
+  @override
+  String get firstRunSample => 'Mulai dengan daftar contoh';
+
+  @override
+  String get sampleListName => 'Belanja';
+
+  @override
+  String get sampleItemMilk => 'Susu';
+
+  @override
+  String get sampleItemEggs => 'Telur';
+
+  @override
+  String get sampleItemBread => 'Roti';
+
+  @override
+  String get firstRunSkip => 'Lewati';
 }

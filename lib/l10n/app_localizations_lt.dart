@@ -252,4 +252,142 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importuoti atsarginę kopiją';
+
+  @override
+  String get importPreviewTitle => 'Importuoti atsarginę kopiją';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Šioje atsarginėje kopijoje yra $lists sąrašų ir $items elementų.\n$newLists sąrašų yra nauji, o $replacedLists jau egzistuoja.\n$newItems elementų yra nauji, o $replacedItems jau egzistuoja.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Pakeitimas ištrina visus dabartinius sąrašus. Pirmiausia išsaugoma atsarginė kopija.';
+
+  @override
+  String get importMerge => 'Sujungti';
+
+  @override
+  String get importReplace => 'Pakeisti viską';
+
+  @override
+  String get importCompleteTitle => 'Importas baigtas';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importuota $lists sąrašų ir $items elementų.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importuoti nepavyko';
+
+  @override
+  String get importFailedMessage =>
+      'Nepavyko importuoti atsarginės kopijos. Jūsų sąrašai nepakeisti. Bandykite dar kartą.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.';
+
+  @override
+  String get exportCsv => 'Eksportuoti CSV';
+
+  @override
+  String get csvFailedMessage => 'Nepavyko įrašyti failo. Bandykite dar kartą.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Nepavyko bendrinti failo. Bandykite dar kartą.';
+
+  @override
+  String get encryptExport => 'Šifruoti atsarginę kopiją';
+
+  @override
+  String get encryptExportWarning =>
+      'Pamirštos slaptafrazės atkurti neįmanoma. Jei ją pamiršite, atsarginės kopijos atidaryti nepavyks.';
+
+  @override
+  String get passphrase => 'Slaptafrazė';
+
+  @override
+  String get confirmPassphrase => 'Patvirtinkite slaptafrazę';
+
+  @override
+  String get passphraseMismatch => 'Slaptafrazės nesutampa.';
+
+  @override
+  String get archive => 'Archyvas';
+
+  @override
+  String get archiveEmpty => 'Archyvuotų elementų nėra';
+
+  @override
+  String get restore => 'Atkurti';
+
+  @override
+  String get permanentDelete => 'Ištrinti visam laikui';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ištrinti \"$listTitle\" visam laikui? To atšaukti negalima.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Atlikta $completed iš $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Sveiki atvykę į Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Jūsų sąrašai lieka šiame įrenginyje. Sukurkite sąrašą žemiau, tada prisekite, pervadinkite arba ištrinkite jį iš jo meniu.';
+
+  @override
+  String get firstRunCreateList => 'Sukurti pirmąjį sąrašą';
+
+  @override
+  String get firstRunSample => 'Pradėti nuo pavyzdinio sąrašo';
+
+  @override
+  String get sampleListName => 'Maisto produktai';
+
+  @override
+  String get sampleItemMilk => 'Pienas';
+
+  @override
+  String get sampleItemEggs => 'Kiaušiniai';
+
+  @override
+  String get sampleItemBread => 'Duona';
+
+  @override
+  String get firstRunSkip => 'Praleisti';
 }

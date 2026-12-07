@@ -252,4 +252,142 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'სარეზერვო ასლის იმპორტი';
+
+  @override
+  String get importPreviewTitle => 'სარეზერვო ასლის იმპორტი';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ამ სარეზერვო ასლშია $lists სია და $items ერთეული.\n$newLists სია ახალია და $replacedLists უკვე არსებობს.\n$newItems ერთეული ახალია და $replacedItems უკვე არსებობს.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'ჩანაცვლება შლის ყველა მიმდინარე სიას. ჯერ ინახება სარეზერვო ასლი.';
+
+  @override
+  String get importMerge => 'გაერთიანება';
+
+  @override
+  String get importReplace => 'ყველას ჩანაცვლება';
+
+  @override
+  String get importCompleteTitle => 'იმპორტი დასრულდა';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'იმპორტირებულია $lists სია და $items ერთეული.';
+  }
+
+  @override
+  String get importFailedTitle => 'იმპორტი ვერ მოხერხდა';
+
+  @override
+  String get importFailedMessage =>
+      'სარეზერვო ასლის იმპორტი ვერ მოხერხდა. თქვენი სიები არ შეცვლილა. სცადეთ ხელახლა.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
+
+  @override
+  String get exportCsv => 'CSV-ის ექსპორტი';
+
+  @override
+  String get csvFailedMessage => 'ფაილის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get encryptExport => 'სარეზერვო ასლის დაშიფვრა';
+
+  @override
+  String get encryptExportWarning =>
+      'დაკარგული პაროლის ფრაზის აღდგენის გზა არ არსებობს. თუ დაგავიწყდებათ, სარეზერვო ასლი ვერ გაიხსნება.';
+
+  @override
+  String get passphrase => 'პაროლის ფრაზა';
+
+  @override
+  String get confirmPassphrase => 'დაადასტურეთ პაროლის ფრაზა';
+
+  @override
+  String get passphraseMismatch => 'პაროლის ფრაზები არ ემთხვევა.';
+
+  @override
+  String get archive => 'არქივი';
+
+  @override
+  String get archiveEmpty => 'არქივში ელემენტები არ არის';
+
+  @override
+  String get restore => 'აღდგენა';
+
+  @override
+  String get permanentDelete => 'სამუდამოდ წაშლა';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'წაიშალოს \"$listTitle\" სამუდამოდ? ამის გაუქმება შეუძლებელია.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-დან $completed დასრულებულია';
+  }
+
+  @override
+  String get firstRunHeadline => 'კეთილი იყოს თქვენი მობრძანება Pandoo-ში';
+
+  @override
+  String get firstRunBody =>
+      'თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.';
+
+  @override
+  String get firstRunCreateList => 'პირველი სიის შექმნა';
+
+  @override
+  String get firstRunSample => 'სანიმუშო სიით დაწყება';
+
+  @override
+  String get sampleListName => 'სასურსათო';
+
+  @override
+  String get sampleItemMilk => 'რძე';
+
+  @override
+  String get sampleItemEggs => 'კვერცხი';
+
+  @override
+  String get sampleItemBread => 'პური';
+
+  @override
+  String get firstRunSkip => 'გამოტოვება';
 }

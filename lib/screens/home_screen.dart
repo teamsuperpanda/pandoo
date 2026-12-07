@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
+import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -23,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late Animation<double> _fabAnimation;
   bool _isRotatingForward = true;
   bool _reduceMotion = false;
+  bool _creatingSample = false;
 
   bool get _shouldAnimateFab =>
       !_reduceMotion && SettingsService().getFabAnimation();
@@ -44,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       end: 0.05,
     ).animate(CurvedAnimation(parent: _fabController, curve: Curves.easeInOut));
     SettingsService().notifier.addListener(_onSettingsChanged);
+    unawaited(_dismissIfLibraryNotEmpty());
   }
 
   @override
@@ -91,6 +96,104 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
+  Future<void> _createList() async {
+    final l10n = context.l10n;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => ListNameDialog(
+        title: ctx.l10n.addNewList,
+        buttonLabel: ctx.l10n.addNewList,
+      ),
+    );
+    if (name == null || !mounted) return;
+    bool success;
+    try {
+      success = await StorageService().addList(name);
+    } on Object {
+      if (mounted) {
+        showErrorSnackBar(
+          context,
+          title: l10n.storageErrorTitle,
+          message: l10n.storageErrorMessage,
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
+    if (!success) {
+      showErrorSnackBar(
+        context,
+        title: l10n.listExists,
+        message: l10n.listExistsMessage(name),
+      );
+      return;
+    }
+    await _dismissOnboarding();
+    unawaited(HapticFeedback.lightImpact());
+  }
+
+  Future<void> _startSampleList() async {
+    if (_creatingSample) return;
+    _creatingSample = true;
+    final l10n = context.l10n;
+    try {
+      final created = await StorageService().addList(
+        l10n.sampleListName,
+        items: [l10n.sampleItemMilk, l10n.sampleItemEggs, l10n.sampleItemBread],
+      );
+      if (!created) {
+        if (mounted) {
+          showErrorSnackBar(
+            context,
+            title: l10n.listExists,
+            message: l10n.listExistsMessage(l10n.sampleListName),
+          );
+        }
+        return;
+      }
+      await _dismissOnboarding();
+      if (!mounted) return;
+      unawaited(HapticFeedback.lightImpact());
+      await Navigator.push(
+        context,
+        MaterialPageRoute<DetailScreen>(
+          builder: (context) => DetailScreen(listTitle: l10n.sampleListName),
+          settings: RouteSettings(name: '/detail/${l10n.sampleListName}'),
+        ),
+      );
+    } on Object {
+      if (mounted) {
+        showErrorSnackBar(
+          context,
+          title: l10n.storageErrorTitle,
+          message: l10n.storageErrorMessage,
+        );
+      }
+    } finally {
+      _creatingSample = false;
+    }
+  }
+
+  /// Upgrading users already have lists, so they should never see the first-run
+  /// screen later, even if they delete every list.
+  Future<void> _dismissIfLibraryNotEmpty() async {
+    if (SettingsService().getOnboardingDismissed()) return;
+    if (StorageService().getAllLists().isEmpty) return;
+    await _dismissOnboarding();
+  }
+
+  Future<void> _skipOnboarding() async {
+    await _dismissOnboarding();
+  }
+
+  Future<void> _dismissOnboarding() async {
+    try {
+      await SettingsService().setOnboardingDismissed(true);
+    } on Object catch (error) {
+      debugPrint('Failed to dismiss onboarding: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -126,28 +229,43 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         actions: [
-          Semantics(
-            button: true,
-            label: context.l10n.settings,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: IconButton(
-                icon: Icon(
-                  Icons.settings,
-                  color: theme.appBarTheme.foregroundColor,
-                ),
-                tooltip: context.l10n.settings,
-                onPressed: () => _openSettings(context),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              icon: Icon(
+                Icons.settings,
+                color: theme.appBarTheme.foregroundColor,
               ),
+              tooltip: context.l10n.settings,
+              onPressed: () => _openSettings(context),
             ),
           ),
         ],
       ),
-      body: const SafeArea(
+      body: SafeArea(
         child: Column(
           children: [
-            _UnreadableRecordsBanner(),
-            Expanded(child: ShowLists()),
+            const _UnreadableRecordsBanner(),
+            Expanded(
+              child: ListenableBuilder(
+                listenable: SettingsService().notifier,
+                builder: (context, _) => ValueListenableBuilder(
+                  valueListenable: StorageService().getBoxNotifier(),
+                  builder: (context, _, _) {
+                    final showFirstRun =
+                        StorageService().getAllLists().isEmpty &&
+                        !SettingsService().getOnboardingDismissed();
+                    return showFirstRun
+                        ? FirstRunView(
+                            onCreateList: _createList,
+                            onStartSample: _startSampleList,
+                            onSkip: _skipOnboarding,
+                          )
+                        : const ShowLists();
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -156,40 +274,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         builder: (context, child) =>
             Transform.rotate(angle: _fabAnimation.value, child: child),
         child: FloatingActionButton(
-          onPressed: () async {
-            final l10n = context.l10n;
-            final name = await showDialog<String>(
-              context: context,
-              builder: (ctx) => ListNameDialog(
-                title: ctx.l10n.addNewList,
-                buttonLabel: ctx.l10n.addNewList,
-              ),
-            );
-            if (name == null || !mounted) return;
-            bool success;
-            try {
-              success = await StorageService().addList(name);
-            } on Object {
-              if (context.mounted) {
-                showErrorSnackBar(
-                  context,
-                  title: context.l10n.storageErrorTitle,
-                  message: context.l10n.storageErrorMessage,
-                );
-              }
-              return;
-            }
-            if (!context.mounted) return;
-            if (!success) {
-              showErrorSnackBar(
-                context,
-                title: l10n.listExists,
-                message: l10n.listExistsMessage(name),
-              );
-              return;
-            }
-          },
-          child: const Icon(Icons.add),
+          tooltip: context.l10n.addNewList,
+          onPressed: _createList,
+          child: Semantics(
+            label: context.l10n.addNewList,
+            child: const Icon(Icons.add),
+          ),
         ),
       ),
     );

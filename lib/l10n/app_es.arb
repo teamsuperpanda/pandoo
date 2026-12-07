@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importar copia de seguridad",
+    "importPreviewTitle": "Importar copia de seguridad",
+    "importPreviewMessage": "Esta copia de seguridad tiene {lists} listas y {items} elementos.\n{newLists} listas son nuevas y {replacedLists} ya existen.\n{newItems} elementos son nuevos y {replacedItems} ya existen.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Reemplazar elimina todas las listas actuales. Primero se guarda una copia de seguridad.",
+    "importMerge": "Combinar",
+    "importReplace": "Reemplazar todo",
+    "importCompleteTitle": "Importación completada",
+    "importCompleteMessage": "Se importaron {lists} listas y {items} elementos.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Error al importar",
+    "importFailedMessage": "No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.",
+    "importRestoreFailedMessage": "La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.",    "exportCsv": "Exportar CSV",
+    "csvFailedMessage": "No se pudo escribir el archivo. Inténtalo de nuevo.",
+    "csvShareFailedMessage": "No se pudo compartir el archivo. Inténtalo de nuevo.",
+    "encryptExport": "Cifrar copia de seguridad",
+    "encryptExportWarning": "No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir la copia de seguridad.",
+    "passphrase": "Contraseña",
+    "confirmPassphrase": "Confirmar contraseña",
+    "passphraseMismatch": "Las contraseñas no coinciden.",
+    "archive": "Archivo",
+    "archiveEmpty": "No hay elementos archivados",
+    "restore": "Restaurar",
+    "permanentDelete": "Eliminar permanentemente",
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Esto no se puede deshacer.",
+    "listProgress": "{completed} de {total} completados",
+    "firstRunHeadline": "Te damos la bienvenida a Pandoo",
+    "firstRunBody": "Tus listas se quedan en este dispositivo. Crea una abajo y luego fíjala, cámbiale el nombre o bórrala desde su menú.",
+    "firstRunCreateList": "Crear tu primera lista",
+    "firstRunSample": "Empezar con una lista de ejemplo",
+    "sampleListName": "Compras",
+    "sampleItemMilk": "Leche",
+    "sampleItemEggs": "Huevos",
+    "sampleItemBread": "Pan",
+    "firstRunSkip": "Omitir"
 }

@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Mag-import ng backup",
+    "importPreviewTitle": "Mag-import ng backup",
+    "importPreviewMessage": "May {lists} listahan at {items} item ang backup na ito.\n{newLists} listahan ang bago at {replacedLists} ang mayroon na.\n{newItems} item ang bago at {replacedItems} ang mayroon na.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Binubura ng palitan ang lahat ng kasalukuyang listahan. May sine-save na backup muna.",
+    "importMerge": "Pagsamahin",
+    "importReplace": "Palitan lahat",
+    "importCompleteTitle": "Kumpleto ang pag-import",
+    "importCompleteMessage": "Na-import ang {lists} listahan at {items} item.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Nabigo ang pag-import",
+    "importFailedMessage": "Hindi ma-import ang backup. Hindi nabago ang iyong mga listahan. Subukan muli.",
+    "importRestoreFailedMessage": "Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.",    "exportCsv": "I-export ang CSV",
+    "csvFailedMessage": "Hindi maisulat ang file. Subukan ulit.",
+    "csvShareFailedMessage": "Hindi maibahagi ang file. Subukan ulit.",
+    "encryptExport": "I-encrypt ang backup",
+    "encryptExportWarning": "Walang paraan upang mabawi ang nawalang passphrase. Kung makalimutan mo ito, hindi mabubuksan ang backup.",
+    "passphrase": "Passphrase",
+    "confirmPassphrase": "Kumpirmahin ang passphrase",
+    "passphraseMismatch": "Hindi tugma ang mga passphrase.",
+    "archive": "Archive",
+    "archiveEmpty": "Walang naka-archive na item",
+    "restore": "Ibalik",
+    "permanentDelete": "Permanent na tanggalin",
+    "permanentDeleteConfirmation": "Permanent na tanggalin ang \"{listTitle}\"? Hindi na ito maibabalik.",
+    "listProgress": "{completed} sa {total} ang natapos",
+    "firstRunHeadline": "Maligayang pagdating sa Pandoo",
+    "firstRunBody": "Nananatili sa device na ito ang iyong mga listahan. Gumawa ng isa sa ibaba, pagkatapos i-pin, palitan ang pangalan o tanggalin ito mula sa menu nito.",
+    "firstRunCreateList": "Gumawa ng iyong unang listahan",
+    "firstRunSample": "Magsimula sa isang halimbawang listahan",
+    "sampleListName": "Groseri",
+    "sampleItemMilk": "Gatas",
+    "sampleItemEggs": "Itlog",
+    "sampleItemBread": "Tinapay",
+    "firstRunSkip": "Laktawan"
 }

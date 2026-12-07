@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Impor cadangan",
+    "importPreviewTitle": "Impor cadangan",
+    "importPreviewMessage": "Cadangan ini memiliki {lists} daftar dan {items} item.\n{newLists} daftar baru dan {replacedLists} sudah ada.\n{newItems} item baru dan {replacedItems} sudah ada.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Ganti menghapus semua daftar saat ini. Cadangan disimpan terlebih dahulu.",
+    "importMerge": "Gabung",
+    "importReplace": "Ganti semua",
+    "importCompleteTitle": "Impor selesai",
+    "importCompleteMessage": "{lists} daftar dan {items} item diimpor.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Impor gagal",
+    "importFailedMessage": "Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.",
+    "importRestoreFailedMessage": "Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.",    "exportCsv": "Ekspor CSV",
+    "csvFailedMessage": "File tidak dapat ditulis. Coba lagi.",
+    "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi.",
+    "encryptExport": "Enkripsi cadangan",
+    "encryptExportWarning": "Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.",
+    "passphrase": "Frasa sandi",
+    "confirmPassphrase": "Konfirmasi frasa sandi",
+    "passphraseMismatch": "Frasa sandi tidak cocok.",
+    "archive": "Arsip",
+    "archiveEmpty": "Tidak ada item yang diarsipkan",
+    "restore": "Pulihkan",
+    "permanentDelete": "Hapus permanen",
+    "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",
+    "listProgress": "{completed} dari {total} selesai",
+    "firstRunHeadline": "Selamat datang di Pandoo",
+    "firstRunBody": "Daftar Anda tetap di perangkat ini. Buat satu di bawah, lalu sematkan, ganti nama, atau hapus dari menunya.",
+    "firstRunCreateList": "Buat daftar pertama Anda",
+    "firstRunSample": "Mulai dengan daftar contoh",
+    "sampleListName": "Belanja",
+    "sampleItemMilk": "Susu",
+    "sampleItemEggs": "Telur",
+    "sampleItemBread": "Roti",
+    "firstRunSkip": "Lewati"
 }

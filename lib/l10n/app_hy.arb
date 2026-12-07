@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Ներմուծել պահուստային պատճեն",
+    "importPreviewTitle": "Ներմուծել պահուստային պատճեն",
+    "importPreviewMessage": "Այս պահուստային պատճենն ունի {lists} ցանկ և {items} տարր։\n{newLists} ցանկ նոր է, իսկ {replacedLists} արդեն գոյություն ունի։\n{newItems} տարր նոր է, իսկ {replacedItems} արդեն գոյություն ունի։",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Փոխարինելը ջնջում է բոլոր ընթացիկ ցանկերը։ Նախ պահվում է պահուստային պատճեն։",
+    "importMerge": "Միավորել",
+    "importReplace": "Փոխարինել բոլորը",
+    "importCompleteTitle": "Ներմուծումն ավարտված է",
+    "importCompleteMessage": "Ներմուծվեց {lists} ցանկ և {items} տարր։",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Ներմուծումը ձախողվեց",
+    "importFailedMessage": "Պահուստային պատճենը չհաջողվեց ներմուծել։ Ձեր ցանկերը չեն փոխվել։ Կրկին փորձեք։",
+    "importRestoreFailedMessage": "Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։",    "exportCsv": "Արտահանել CSV",
+    "csvFailedMessage": "Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։",
+    "csvShareFailedMessage": "Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։",
+    "encryptExport": "Գաղտնագրել պահուստը",
+    "encryptExportWarning": "Կորսված գաղտնաբառը վերականգնելու հնարավորություն չկա։ Եթե մոռանաք այն, պահուստը հնարավոր չի լինի բացել։",
+    "passphrase": "Գաղտնաբառ",
+    "confirmPassphrase": "Հաստատեք գաղտնաբառը",
+    "passphraseMismatch": "Գաղտնաբառերը չեն համընկնում։",
+    "archive": "Արխիվ",
+    "archiveEmpty": "Արխիվացված տարրեր չկան",
+    "restore": "Վերականգնել",
+    "permanentDelete": "Ընդմիշտ ջնջել",
+    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",
+    "listProgress": "{completed}-ը {total}-ից ավարտված",
+    "firstRunHeadline": "Բարի գալուստ Pandoo",
+    "firstRunBody": "Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:",
+    "firstRunCreateList": "Ստեղծել առաջին ցանկը",
+    "firstRunSample": "Սկսել նմուշային ցանկով",
+    "sampleListName": "Մթերք",
+    "sampleItemMilk": "Կաթ",
+    "sampleItemEggs": "Ձու",
+    "sampleItemBread": "Հաց",
+    "firstRunSkip": "Բաց թողնել"
 }

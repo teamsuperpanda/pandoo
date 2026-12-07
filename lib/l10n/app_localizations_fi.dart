@@ -252,4 +252,143 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Tuo varmuuskopio';
+
+  @override
+  String get importPreviewTitle => 'Tuo varmuuskopio';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Tässä varmuuskopiossa on $lists listaa ja $items kohdetta.\n$newLists listaa on uusia ja $replacedLists on jo olemassa.\n$newItems kohdetta on uusia ja $replacedItems on jo olemassa.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Korvaaminen poistaa kaikki nykyiset listat. Ensin tallennetaan varmuuskopio.';
+
+  @override
+  String get importMerge => 'Yhdistä';
+
+  @override
+  String get importReplace => 'Korvaa kaikki';
+
+  @override
+  String get importCompleteTitle => 'Tuonti valmis';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Tuotiin $lists listaa ja $items kohdetta.';
+  }
+
+  @override
+  String get importFailedTitle => 'Tuonti epäonnistui';
+
+  @override
+  String get importFailedMessage =>
+      'Varmuuskopiota ei voitu tuoda. Luettelojasi ei muutettu. Yritä uudelleen.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.';
+
+  @override
+  String get exportCsv => 'Vie CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Tiedostoa ei voitu kirjoittaa. Yritä uudelleen.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Tiedoston jakaminen ei onnistunut. Yritä uudelleen.';
+
+  @override
+  String get encryptExport => 'Salaa varmuuskopio';
+
+  @override
+  String get encryptExportWarning =>
+      'Kadonnutta salasanaa ei voi palauttaa. Jos unohdat sen, varmuuskopiota ei voi avata.';
+
+  @override
+  String get passphrase => 'Salasana';
+
+  @override
+  String get confirmPassphrase => 'Vahvista salasana';
+
+  @override
+  String get passphraseMismatch => 'Salasanat eivät täsmää.';
+
+  @override
+  String get archive => 'Arkisto';
+
+  @override
+  String get archiveEmpty => 'Ei arkistoituja kohteita';
+
+  @override
+  String get restore => 'Palauta';
+
+  @override
+  String get permanentDelete => 'Poista pysyvästi';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Poistetaanko \"$listTitle\" pysyvästi? Tätä ei voi kumota.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total valmiina';
+  }
+
+  @override
+  String get firstRunHeadline => 'Tervetuloa Pandooseen';
+
+  @override
+  String get firstRunBody =>
+      'Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.';
+
+  @override
+  String get firstRunCreateList => 'Luo ensimmäinen listasi';
+
+  @override
+  String get firstRunSample => 'Aloita esimerkkilistalla';
+
+  @override
+  String get sampleListName => 'Ruokaostokset';
+
+  @override
+  String get sampleItemMilk => 'Maito';
+
+  @override
+  String get sampleItemEggs => 'Munat';
+
+  @override
+  String get sampleItemBread => 'Leipä';
+
+  @override
+  String get firstRunSkip => 'Ohita';
 }

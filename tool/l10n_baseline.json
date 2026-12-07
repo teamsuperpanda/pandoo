@@ -33,14 +33,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "am": [
@@ -77,14 +80,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ar": [
@@ -121,14 +127,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "az": [
@@ -165,14 +174,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "be": [
@@ -209,14 +221,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "bg": [
@@ -253,14 +268,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "bn": [
@@ -297,14 +315,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ca": [
@@ -341,14 +362,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "cs": [
@@ -385,14 +409,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "da": [
@@ -429,14 +456,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "de": [
@@ -473,14 +503,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "el": [
@@ -517,14 +550,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "es": [
@@ -561,14 +597,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "es_419": [
@@ -605,14 +644,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "et": [
@@ -649,14 +691,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "eu": [
@@ -693,14 +738,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fa": [
@@ -737,14 +785,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fi": [
@@ -781,14 +832,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fil": [
@@ -825,14 +879,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr": [
@@ -869,14 +926,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr_CA": [
@@ -913,14 +973,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "fr_FR": [
@@ -957,14 +1020,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "gl": [
@@ -1001,14 +1067,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "gu": [
@@ -1045,14 +1114,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "he": [
@@ -1089,14 +1161,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hi": [
@@ -1133,14 +1208,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hr": [
@@ -1177,14 +1255,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hu": [
@@ -1221,14 +1302,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "hy": [
@@ -1265,14 +1349,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "id": [
@@ -1309,14 +1396,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "it": [
@@ -1353,14 +1443,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ja": [
@@ -1397,14 +1490,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ka": [
@@ -1441,14 +1537,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "kk": [
@@ -1485,14 +1584,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "kn": [
@@ -1529,14 +1631,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ko": [
@@ -1573,14 +1678,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "lt": [
@@ -1617,14 +1725,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "lv": [
@@ -1661,14 +1772,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mk": [
@@ -1705,14 +1819,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ml": [
@@ -1749,14 +1866,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mn": [
@@ -1793,14 +1913,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "mr": [
@@ -1837,14 +1960,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ms": [
@@ -1881,14 +2007,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "my": [
@@ -1925,14 +2054,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "nb": [
@@ -1969,14 +2101,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "nl": [
@@ -2013,14 +2148,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pl": [
@@ -2057,14 +2195,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt": [
@@ -2101,14 +2242,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt_BR": [
@@ -2145,14 +2289,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "pt_PT": [
@@ -2189,14 +2336,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ro": [
@@ -2233,14 +2383,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ru": [
@@ -2277,14 +2430,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sk": [
@@ -2321,14 +2477,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sl": [
@@ -2365,14 +2524,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sq": [
@@ -2409,14 +2571,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sr": [
@@ -2453,14 +2618,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "sv": [
@@ -2497,14 +2665,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ta": [
@@ -2541,14 +2712,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "te": [
@@ -2585,14 +2759,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "th": [
@@ -2629,14 +2806,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "tr": [
@@ -2673,14 +2853,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "uk": [
@@ -2717,14 +2900,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "ur": [
@@ -2761,14 +2947,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "vi": [
@@ -2805,14 +2994,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh": [
@@ -2849,14 +3041,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_CN": [
@@ -2893,14 +3088,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_HK": [
@@ -2937,14 +3135,17 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ],
 
   "zh_TW": [
@@ -2981,13 +3182,16 @@
     "nameTooLong",
     "unreadableRecords",
     "exportRawData",
-    "rawDataCopied",
     "rawDataExportFailed",
     "deepLinkNotFoundTitle",
     "deepLinkListNotFound",
     "deepLinkItemNotFound",
     "deepLinkInvalid",
     "unreadableBox",
-    "rawDataSaved"
+    "rawDataSaved",
+    "exportBackup",
+    "backupSavedTitle",
+    "backupSavedMessage",
+    "backupFailedMessage"
   ]
 }

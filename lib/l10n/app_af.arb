@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Voer rugsteun in",
+    "importPreviewTitle": "Voer rugsteun in",
+    "importPreviewMessage": "Hierdie rugsteun het {lists} lyste en {items} items.\n{newLists} lyste is nuut en {replacedLists} bestaan reeds.\n{newItems} items is nuut en {replacedItems} bestaan reeds.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Vervang verwyder elke huidige lys. 'n Rugsteun word eers gestoor.",
+    "importMerge": "Saamvoeg",
+    "importReplace": "Vervang alles",
+    "importCompleteTitle": "Invoer voltooi",
+    "importCompleteMessage": "Het {lists} lyste en {items} items ingevoer.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Invoer het misluk",
+    "importFailedMessage": "Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.",
+    "importRestoreFailedMessage": "Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.",    "exportCsv": "Voer CSV uit",
+    "csvFailedMessage": "Die lêer kon nie geskryf word nie. Probeer weer.",
+    "csvShareFailedMessage": "Die lêer kon nie gedeel word nie. Probeer weer.",
+    "encryptExport": "Versleutel rugsteun",
+    "encryptExportWarning": "Daar is geen manier om 'n verlore wagfrase te herstel nie. As jy dit vergeet, kan die rugsteun nie oopgemaak word nie.",
+    "passphrase": "Wagfrase",
+    "confirmPassphrase": "Bevestig wagfrase",
+    "passphraseMismatch": "Wagfrases stem nie ooreen nie.",
+    "archive": "Argief",
+    "archiveEmpty": "Geen geargiveerde items nie",
+    "restore": "Herstel",
+    "permanentDelete": "Verwyder permanent",
+    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.",
+    "listProgress": "{completed} van {total} voltooi",
+    "firstRunHeadline": "Welkom by Pandoo",
+    "firstRunBody": "Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.",
+    "firstRunCreateList": "Skep jou eerste lys",
+    "firstRunSample": "Begin met 'n voorbeeldlys",
+    "sampleListName": "Kruideniersware",
+    "sampleItemMilk": "Melk",
+    "sampleItemEggs": "Eiers",
+    "sampleItemBread": "Brood",
+    "firstRunSkip": "Slaan oor"
 }

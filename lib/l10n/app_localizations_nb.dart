@@ -252,4 +252,141 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importer sikkerhetskopi';
+
+  @override
+  String get importPreviewTitle => 'Importer sikkerhetskopi';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Denne sikkerhetskopien har $lists lister og $items elementer.\n$newLists lister er nye, og $replacedLists finnes allerede.\n$newItems elementer er nye, og $replacedItems finnes allerede.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Erstatning sletter alle gjeldende lister. En sikkerhetskopi lagres først.';
+
+  @override
+  String get importMerge => 'Slå sammen';
+
+  @override
+  String get importReplace => 'Erstatt alle';
+
+  @override
+  String get importCompleteTitle => 'Import fullført';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Importerte $lists lister og $items elementer.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importen mislyktes';
+
+  @override
+  String get importFailedMessage =>
+      'Sikkerhetskopien kunne ikke importeres. Listene dine er ikke endret. Prøv igjen.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importen mislyktes, og de tidligere listene kunne ikke gjenopprettes. Importer sikkerhetskopien Pandoo lagret før denne importen.';
+
+  @override
+  String get exportCsv => 'Eksporter CSV';
+
+  @override
+  String get csvFailedMessage => 'Filen kunne ikke skrives. Prøv igjen.';
+
+  @override
+  String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igjen.';
+
+  @override
+  String get encryptExport => 'Krypter sikkerhetskopi';
+
+  @override
+  String get encryptExportWarning =>
+      'Det er ingen måte å gjenopprette en tapt passfrase. Hvis du glemmer den, kan ikke sikkerhetskopien åpnes.';
+
+  @override
+  String get passphrase => 'Passfrase';
+
+  @override
+  String get confirmPassphrase => 'Bekreft passfrase';
+
+  @override
+  String get passphraseMismatch => 'Passfrasene er ikke like.';
+
+  @override
+  String get archive => 'Arkiv';
+
+  @override
+  String get archiveEmpty => 'Ingen arkiverte elementer';
+
+  @override
+  String get restore => 'Gjenopprett';
+
+  @override
+  String get permanentDelete => 'Slett permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke angres.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed av $total fullført';
+  }
+
+  @override
+  String get firstRunHeadline => 'Velkommen til Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Listene dine blir på denne enheten. Opprett en nedenfor, og fest, gi nytt navn eller slett den deretter fra menyen.';
+
+  @override
+  String get firstRunCreateList => 'Opprett din første liste';
+
+  @override
+  String get firstRunSample => 'Start med en eksempelliste';
+
+  @override
+  String get sampleListName => 'Dagligvarer';
+
+  @override
+  String get sampleItemMilk => 'Melk';
+
+  @override
+  String get sampleItemEggs => 'Egg';
+
+  @override
+  String get sampleItemBread => 'Brød';
+
+  @override
+  String get firstRunSkip => 'Hopp over';
 }

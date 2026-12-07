@@ -252,4 +252,142 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importo kopje rezervë';
+
+  @override
+  String get importPreviewTitle => 'Importo kopje rezervë';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Kjo kopje rezervë ka $lists lista dhe $items artikuj.\n$newLists lista janë të reja dhe $replacedLists ekzistojnë tashmë.\n$newItems artikuj janë të re dhe $replacedItems ekzistojnë tashmë.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Zëvendësimi fshin të gjitha listat aktuale. Së pari ruhet një kopje rezervë.';
+
+  @override
+  String get importMerge => 'Bashko';
+
+  @override
+  String get importReplace => 'Zëvendëso të gjitha';
+
+  @override
+  String get importCompleteTitle => 'Importimi përfundoi';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'U importuan $lists lista dhe $items artikuj.';
+  }
+
+  @override
+  String get importFailedTitle => 'Importimi dështoi';
+
+  @override
+  String get importFailedMessage =>
+      'Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
+
+  @override
+  String get exportCsv => 'Eksporto CSV';
+
+  @override
+  String get csvFailedMessage => 'Skedari nuk mund të shkruhej. Provo përsëri.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Skedari nuk mund të ndahej. Provo përsëri.';
+
+  @override
+  String get encryptExport => 'Enkripto kopjen rezervë';
+
+  @override
+  String get encryptExportWarning =>
+      'Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.';
+
+  @override
+  String get passphrase => 'Frazë';
+
+  @override
+  String get confirmPassphrase => 'Konfirmo frazën';
+
+  @override
+  String get passphraseMismatch => 'Frazat nuk përputhen.';
+
+  @override
+  String get archive => 'Arkivi';
+
+  @override
+  String get archiveEmpty => 'Nuk ka artikuj të arkivuar';
+
+  @override
+  String get restore => 'Rikthe';
+
+  @override
+  String get permanentDelete => 'Fshi përgjithmonë';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Të fshihet \"$listTitle\" përgjithmonë? Kjo nuk mund të zhbëhet.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed nga $total të përfunduara';
+  }
+
+  @override
+  String get firstRunHeadline => 'Mirë se vini në Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Listat tuaja mbeten në këtë pajisje. Krijoni një më poshtë, më pas fiksojeni, riemërtojeni ose fshijeni nga menyja e tij.';
+
+  @override
+  String get firstRunCreateList => 'Krijo listën tuaj të parë';
+
+  @override
+  String get firstRunSample => 'Fillo me një listë shembull';
+
+  @override
+  String get sampleListName => 'Ushqimore';
+
+  @override
+  String get sampleItemMilk => 'Qumësht';
+
+  @override
+  String get sampleItemEggs => 'Vezë';
+
+  @override
+  String get sampleItemBread => 'Bukë';
+
+  @override
+  String get firstRunSkip => 'Kalo';
 }

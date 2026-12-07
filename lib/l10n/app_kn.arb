@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ",
+    "importPreviewTitle": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ",
+    "importPreviewMessage": "ಈ ಬ್ಯಾಕಪ್ನಲ್ಲಿ {lists} ಪಟ್ಟಿಗಳು ಮತ್ತು {items} ಐಟಂಗಳು ಇವೆ.\n{newLists} ಪಟ್ಟಿಗಳು ಹೊಸದು ಮತ್ತು {replacedLists} ಈಗಾಗಲೇ ಇವೆ.\n{newItems} ಐಟಂಗಳು ಹೊಸದು ಮತ್ತು {replacedItems} ಈಗಾಗಲೇ ಇವೆ.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "ಬದಲಾಯಿಸುವುದು ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+    "importMerge": "ವಿಲೀನ ಮಾಡಿ",
+    "importReplace": "ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ",
+    "importCompleteTitle": "ಆಮದು ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "importCompleteMessage": "{lists} ಪಟ್ಟಿಗಳು ಮತ್ತು {items} ಐಟಂಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "ಆಮದು ವಿಫಲವಾಗಿದೆ",
+    "importFailedMessage": "ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "importRestoreFailedMessage": "ಆಮದು ವಿಫಲವಾಯಿತು ಮತ್ತು ನಿಮ್ಮ ಹಿಂದಿನ ಪಟ್ಟಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಆಮದಿಗೆ ಮೊದಲು Pandoo ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಿ.",    "exportCsv": "CSV ರಫ್ತು ಮಾಡಿ",
+    "csvFailedMessage": "ಫೈಲ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "csvShareFailedMessage": "ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "encryptExport": "ಬ್ಯಾಕಪ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಿ",
+    "encryptExportWarning": "ಕಳೆದುಹೋದ ಪಾಸ್‌ಫ್ರೇಸ್ ಮರುಪಡೆಯಲು ಯಾವುದೇ ದಾರಿಯಿಲ್ಲ. ಅದನ್ನು ಮರೆತರೆ, ಬ್ಯಾಕಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "passphrase": "ಪಾಸ್‌ಫ್ರೇಸ್",
+    "confirmPassphrase": "ಪಾಸ್‌ಫ್ರೇಸ್ ದೃಢೀಕರಿಸಿ",
+    "passphraseMismatch": "ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.",
+    "archive": "ಆರ್ಕೈವ್",
+    "archiveEmpty": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ",
+    "restore": "ಮರುಸ್ಥಾಪಿಸಿ",
+    "permanentDelete": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
+    "permanentDeleteConfirmation": "\"{listTitle}\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "listProgress": "{total}ರಲ್ಲಿ {completed} ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "firstRunHeadline": "Pandoo ಗೆ ಸ್ವಾಗತ",
+    "firstRunBody": "ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಕೆಳಗೆ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ಅದರ ಮೆನುವಿನಿಂದ ಪಿನ್ ಮಾಡಿ, ಮರುನಾಮಕರಣ ಮಾಡಿ ಅಥವಾ ಅಳಿಸಿ.",
+    "firstRunCreateList": "ನಿಮ್ಮ ಮೊದಲ ಪಟ್ಟಿ ರಚಿಸಿ",
+    "firstRunSample": "ಮಾದರಿ ಪಟ್ಟಿಯೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ",
+    "sampleListName": "ದಿನಸಿ",
+    "sampleItemMilk": "ಹಾಲು",
+    "sampleItemEggs": "ಮೊಟ್ಟೆ",
+    "sampleItemBread": "ಬ್ರೆಡ್",
+    "firstRunSkip": "ಬಿಟ್ಟುಬಿಡಿ"
 }

@@ -252,4 +252,142 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'காப்புப்பிரதியை இறக்குமதி செய்';
+
+  @override
+  String get importPreviewTitle => 'காப்புப்பிரதியை இறக்குமதி செய்';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'இந்த காப்புப்பிரதியில் $lists பட்டியல்களும் $items உருப்படிகளும் உள்ளன.\n$newLists பட்டியல்கள் புதியவை, $replacedLists ஏற்கனவே உள்ளன.\n$newItems உருப்படிகள் புதியவை, $replacedItems ஏற்கனவே உள்ளன.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'மாற்றீடு தற்போதைய அனைத்து பட்டியல்களையும் நீக்கும். முதலில் ஒரு காப்புப்பிரதி சேமிக்கப்படும்.';
+
+  @override
+  String get importMerge => 'இணை';
+
+  @override
+  String get importReplace => 'அனைத்தையும் மாற்று';
+
+  @override
+  String get importCompleteTitle => 'இறக்குமதி முடிந்தது';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists பட்டியல்களும் $items உருப்படிகளும் இறக்குமதி செய்யப்பட்டன.';
+  }
+
+  @override
+  String get importFailedTitle => 'இறக்குமதி தோல்வியடைந்தது';
+
+  @override
+  String get importFailedMessage =>
+      'காப்புப்பிரதியை இறக்குமதி செய்ய முடியவில்லை. உங்கள் பட்டியல்கள் மாற்றப்படவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.';
+
+  @override
+  String get exportCsv => 'CSV ஏற்றுமதி செய்';
+
+  @override
+  String get csvFailedMessage => 'கோப்பை எழுத முடியவில்லை. மீண்டும் முயல்க.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.';
+
+  @override
+  String get encryptExport => 'காப்புப்பிரதியை மறையாக்கு';
+
+  @override
+  String get encryptExportWarning =>
+      'இழந்த கடவுச்சொற்றொடரை மீட்டெடுக்க வழியில்லை. அதை மறந்துவிட்டால், காப்புப்பிரதியைத் திறக்க முடியாது.';
+
+  @override
+  String get passphrase => 'கடவுச்சொற்றொடர்';
+
+  @override
+  String get confirmPassphrase => 'கடவுச்சொற்றொடரை உறுதிப்படுத்து';
+
+  @override
+  String get passphraseMismatch => 'கடவுச்சொற்றொடர்கள் பொருந்தவில்லை.';
+
+  @override
+  String get archive => 'காப்பகம்';
+
+  @override
+  String get archiveEmpty => 'காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை';
+
+  @override
+  String get restore => 'மீட்டமை';
+
+  @override
+  String get permanentDelete => 'நிரந்தரமாக நீக்கு';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total இல் $completed முடிந்தது';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-க்கு வரவேற்கிறோம்';
+
+  @override
+  String get firstRunBody =>
+      'உங்கள் பட்டியல்கள் இந்தச் சாதனத்திலேயே இருக்கும். கீழே ஒன்றை உருவாக்கி, பிறகு அதன் மெனுவிலிருந்து பின் செய்யவும், மறுபெயரிடவும் அல்லது நீக்கவும்.';
+
+  @override
+  String get firstRunCreateList => 'உங்கள் முதல் பட்டியலை உருவாக்கு';
+
+  @override
+  String get firstRunSample => 'மாதிரி பட்டியலுடன் தொடங்கு';
+
+  @override
+  String get sampleListName => 'மளிகை';
+
+  @override
+  String get sampleItemMilk => 'பால்';
+
+  @override
+  String get sampleItemEggs => 'முட்டை';
+
+  @override
+  String get sampleItemBread => 'ரொட்டி';
+
+  @override
+  String get firstRunSkip => 'தவிர்';
 }

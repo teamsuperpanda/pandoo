@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "బ్యాకప్ను దిగుమతి చేయి",
+    "importPreviewTitle": "బ్యాకప్ను దిగుమతి చేయి",
+    "importPreviewMessage": "ఈ బ్యాకప్లో {lists} జాబితాలు మరియు {items} అంశాలు ఉన్నాయి.\n{newLists} జాబితాలు కొత్తవి మరియు {replacedLists} ఇప్పటికే ఉన్నాయి.\n{newItems} అంశాలు కొత్తవి మరియు {replacedItems} ఇప్పటికే ఉన్నాయి.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "భర్తీ చేయడం ప్రస్తుత జాబితాలన్నింటినీ తొలగిస్తుంది. ముందుగా బ్యాకప్ సేవ్ చేయబడుతుంది.",
+    "importMerge": "విలీనం చేయి",
+    "importReplace": "అన్నీ భర్తీ చేయి",
+    "importCompleteTitle": "దిగుమతి పూర్తయింది",
+    "importCompleteMessage": "{lists} జాబితాలు మరియు {items} అంశాలు దిగుమతి చేయబడ్డాయి.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "దిగుమతి విఫలమైంది",
+    "importFailedMessage": "బ్యాకప్ దిగుమతి చేయలేకపోయాము. మీ జాబితాలు మారలేదు. మళ్లీ ప్రయత్నించండి.",
+    "importRestoreFailedMessage": "దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.",    "exportCsv": "CSV ఎగుమతి చేయి",
+    "csvFailedMessage": "ఫైల్ రాయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+    "csvShareFailedMessage": "ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+    "encryptExport": "బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయండి",
+    "encryptExportWarning": "పోయిన పాస్‌ఫ్రేజ్‌ను పునరుద్ధరించడానికి మార్గం లేదు. దాన్ని మరచిపోతే, బ్యాకప్ తెరవలేరు.",
+    "passphrase": "పాస్‌ఫ్రేజ్",
+    "confirmPassphrase": "పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి",
+    "passphraseMismatch": "పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.",
+    "archive": "ఆర్కైవ్",
+    "archiveEmpty": "ఆర్కైవ్ చేసిన అంశాలు లేవు",
+    "restore": "పునరుద్ధరించు",
+    "permanentDelete": "శాశ్వతంగా తొలగించు",
+    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.",
+    "listProgress": "{total}లో {completed} పూర్తయింది",
+    "firstRunHeadline": "Pandoo కు స్వాగతం",
+    "firstRunBody": "మీ జాబితాలు ఈ పరికరంలోనే ఉంటాయి. క్రింద ఒకటి సృష్టించి, ఆపై దాని మెనూ నుండి పిన్ చేయండి, పేరు మార్చండి లేదా తొలగించండి.",
+    "firstRunCreateList": "మీ మొదటి జాబితాను సృష్టించండి",
+    "firstRunSample": "నమూనా జాబితాతో ప్రారంభించండి",
+    "sampleListName": "కిరాణా",
+    "sampleItemMilk": "పాలు",
+    "sampleItemEggs": "గుడ్లు",
+    "sampleItemBread": "బ్రెడ్",
+    "firstRunSkip": "దాటవేయి"
 }

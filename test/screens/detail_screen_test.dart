@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -25,6 +29,24 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
+    });
+
+    testWidgets('announces the list name as the screen heading', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final title = tester.getSemantics(
+        find.bySemanticsLabel('Rename List: Shopping'),
+      );
+      expect(title.hasFlag(SemanticsFlag.isHeader), isTrue);
+      handle.dispose();
     });
 
     testWidgets('shows back button', (tester) async {
@@ -282,7 +304,7 @@ void main() {
       expect(find.text('Could not save'), findsOneWidget);
       expect(find.text('Milk'), findsOneWidget);
     });
-    testWidgets('clean completed offers undo and restores the items', (
+    testWidgets('clean completed archives items and undo restores them', (
       tester,
     ) async {
       await mockBox.put(
@@ -313,20 +335,78 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Completed items removed'), findsOneWidget);
-      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
-        'Keep',
+      final archived = StorageService().getList('Shopping')!.items;
+      expect(archived.map((i) => i.text), ['Done one', 'Keep', 'Done two']);
+      expect(archived.where((i) => i.isArchived).map((i) => i.text), [
+        'Done one',
+        'Done two',
       ]);
       expect(find.text('Done one'), findsNothing);
+
+      final cleanButton = tester.widget<IconButton>(
+        find.widgetWithIcon(IconButton, Icons.cleaning_services_rounded),
+      );
+      expect(cleanButton.onPressed, isNull);
 
       tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
       await tester.pumpAndSettle();
 
-      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
-        'Done one',
-        'Keep',
-        'Done two',
-      ]);
+      final restored = StorageService().getList('Shopping')!.items;
+      expect(restored.any((i) => i.isArchived), isFalse);
       expect(find.text('Done one'), findsOneWidget);
+      expect(find.text('Done two'), findsOneWidget);
+    });
+
+    testWidgets('archived items are hidden from the list and search', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(
+              text: 'Archived milk',
+              isCompleted: true,
+              isArchived: true,
+            ),
+            TodoItem(text: 'Milk'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Archived milk'), findsNothing);
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'milk');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Archived milk'), findsNothing);
+    });
+
+    testWidgets('the menu opens the archive screen', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Archive'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArchiveScreen), findsOneWidget);
     });
 
     testWidgets('swipe left deletes an item', (tester) async {
@@ -429,6 +509,222 @@ void main() {
 
       expect(
         find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('exposes completion as a checked control, not a button', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread', isCompleted: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final incomplete = tester.getSemantics(
+        find.bySemanticsLabel('Incomplete: Milk'),
+      );
+      expect(incomplete.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
+      expect(incomplete.hasFlag(SemanticsFlag.isChecked), isFalse);
+      expect(incomplete.hasFlag(SemanticsFlag.isButton), isFalse);
+
+      final completed = tester.getSemantics(
+        find.bySemanticsLabel('Completed: Bread'),
+      );
+      expect(completed.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
+      expect(completed.hasFlag(SemanticsFlag.isChecked), isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('tapping a row toggles completion', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(ListTile));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+    });
+
+    testWidgets('tapping the checkbox still toggles completion', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+    });
+
+    testWidgets('long press asks before deleting an item', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Are you sure you want to delete "Milk"?'),
+        findsOneWidget,
+      );
+      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Item deleted'), findsOneWidget);
+      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
+        'Bread',
+      ]);
+    });
+
+    testWidgets('exports the list as CSV from the overflow menu', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      final exported = <ListModel>[];
+      final shared = <File>[];
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async {
+              exported.add(list);
+              return File('/tmp/pandoo-Shopping.csv');
+            },
+            shareCsv: (file) async => shared.add(file),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(exported.single.items.single.text, 'Milk');
+      expect(shared.single.path, '/tmp/pandoo-Shopping.csv');
+      expect(find.textContaining('Saved to'), findsOneWidget);
+    });
+
+    testWidgets('reports a share failure without blaming the write', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => File('/tmp/pandoo-Shopping.csv'),
+            shareCsv: (file) async => throw StateError('share failed'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be shared. Try again.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsNothing,
+      );
+    });
+
+    testWidgets('reports a write failure', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          DetailScreen(
+            listTitle: 'Shopping',
+            exportCsv: (list) async => throw StateError('write failed'),
+            shareCsv: (file) async {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('The file could not be written. Try again.'),
         findsOneWidget,
       );
     });

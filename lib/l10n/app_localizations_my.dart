@@ -252,4 +252,141 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'အရန်မိတ္တူ တင်သွင်းရန်';
+
+  @override
+  String get importPreviewTitle => 'အရန်မိတ္တူ တင်သွင်းရန်';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ဤအရန်မိတ္တူတွင် စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခု ရှိသည်။\nစာရင်း $newLists ခုသည် အသစ်ဖြစ်ပြီး $replacedLists ခု ရှိပြီးဖြစ်သည်။\nပစ္စည်း $newItems ခုသည် အသစ်ဖြစ်ပြီး $replacedItems ခု ရှိပြီးဖြစ်သည်။';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'အစားထိုးခြင်းသည် လက်ရှိစာရင်းအားလုံးကို ဖျက်ပစ်သည်။ ဦးစွာ အရန်မိတ္တူကို သိမ်းဆည်းသည်။';
+
+  @override
+  String get importMerge => 'ပေါင်းစည်းရန်';
+
+  @override
+  String get importReplace => 'အားလုံး အစားထိုးရန်';
+
+  @override
+  String get importCompleteTitle => 'တင်သွင်းမှု ပြီးစီးသည်';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'စာရင်း $lists ခုနှင့် ပစ္စည်း $items ခုကို တင်သွင်းပြီးပါပြီ။';
+  }
+
+  @override
+  String get importFailedTitle => 'တင်သွင်းမှု မအောင်မြင်ပါ';
+
+  @override
+  String get importFailedMessage =>
+      'အရန်ကူးချက်ကို တင်သွင်း၍ မရပါ။ သင့်စာရင်းများ မပြောင်းလဲပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
+
+  @override
+  String get exportCsv => 'CSV တင်ပို့ရန်';
+
+  @override
+  String get csvFailedMessage => 'ဖိုင်ကို ရေးသား၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get encryptExport => 'အရန်သိမ်းဆည်းမှုကို ကုဒ်ဝှက်ပါ';
+
+  @override
+  String get encryptExportWarning =>
+      'ပျောက်ဆုံးသွားသော စကားဝှက်ကို ပြန်လည်ရယူရန် နည်းလမ်းမရှိပါ။ မေ့သွားပါက အရန်သိမ်းဆည်းမှုကို ဖွင့်၍မရပါ။';
+
+  @override
+  String get passphrase => 'စကားဝှက်';
+
+  @override
+  String get confirmPassphrase => 'စကားဝှက်ကို အတည်ပြုပါ';
+
+  @override
+  String get passphraseMismatch => 'စကားဝှက်များ မကိုက်ညီပါ။';
+
+  @override
+  String get archive => 'မော်ကွန်း';
+
+  @override
+  String get archiveEmpty => 'မော်ကွန်းတင်ထားသော အရာများ မရှိပါ';
+
+  @override
+  String get restore => 'ပြန်လည်ရယူရန်';
+
+  @override
+  String get permanentDelete => 'အပြီးအပိုင် ဖျက်ပါ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total ခုအနက် $completed ခု ပြီးစီးပါပြီ';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo မှ ကြိုဆိုပါတယ်';
+
+  @override
+  String get firstRunBody =>
+      'သင့်စာရင်းများသည် ဤစက်ပစ္စည်းပေါ်တွင် ရှိနေပါသည်။ အောက်တွင် တစ်ခုဖန်တီးပြီး ၎င်း၏မီနူးမှ ပင်ထိုးခြင်း၊ အမည်ပြောင်းခြင်း သို့မဟုတ် ဖျက်ခြင်း ပြုလုပ်နိုင်ပါသည်။';
+
+  @override
+  String get firstRunCreateList => 'ပထမဆုံးစာရင်း ဖန်တီးပါ';
+
+  @override
+  String get firstRunSample => 'နမူနာစာရင်းဖြင့် စတင်ပါ';
+
+  @override
+  String get sampleListName => 'ကုန်ခြောက်';
+
+  @override
+  String get sampleItemMilk => 'နို့';
+
+  @override
+  String get sampleItemEggs => 'ကြက်ဥ';
+
+  @override
+  String get sampleItemBread => 'ပေါင်မုန့်';
+
+  @override
+  String get firstRunSkip => 'ကျော်မည်';
 }

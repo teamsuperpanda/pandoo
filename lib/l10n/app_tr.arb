@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Yedeği içe aktar",
+    "importPreviewTitle": "Yedeği içe aktar",
+    "importPreviewMessage": "Bu yedekte {lists} liste ve {items} öğe var.\n{newLists} liste yeni ve {replacedLists} zaten mevcut.\n{newItems} öğe yeni ve {replacedItems} zaten mevcut.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Değiştirme tüm mevcut listeleri siler. Önce bir yedek kaydedilir.",
+    "importMerge": "Birleştir",
+    "importReplace": "Tümünü değiştir",
+    "importCompleteTitle": "İçe aktarma tamamlandı",
+    "importCompleteMessage": "{lists} liste ve {items} öğe içe aktarıldı.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "İçe aktarma başarısız",
+    "importFailedMessage": "Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.",
+    "importRestoreFailedMessage": "İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.",    "exportCsv": "CSV dışa aktar",
+    "csvFailedMessage": "Dosya yazılamadı. Tekrar deneyin.",
+    "csvShareFailedMessage": "Dosya paylaşılamadı. Tekrar deneyin.",
+    "encryptExport": "Yedeği şifrele",
+    "encryptExportWarning": "Kaybolan parola ifadesini kurtarmanın bir yolu yoktur. Unutursanız yedek açılamaz.",
+    "passphrase": "Parola ifadesi",
+    "confirmPassphrase": "Parola ifadesini onayla",
+    "passphraseMismatch": "Parola ifadeleri eşleşmiyor.",
+    "archive": "Arşiv",
+    "archiveEmpty": "Arşivlenmiş öğe yok",
+    "restore": "Geri yükle",
+    "permanentDelete": "Kalıcı olarak sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "listProgress": "{total} öğeden {completed} tamamlandı",
+    "firstRunHeadline": "Pandoo'ya hoş geldiniz",
+    "firstRunBody": "Listeleriniz bu cihazda kalır. Aşağıda bir liste oluşturun, ardından menüsünden sabitleyin, yeniden adlandırın veya silin.",
+    "firstRunCreateList": "İlk listenizi oluşturun",
+    "firstRunSample": "Örnek bir listeyle başlayın",
+    "sampleListName": "Market",
+    "sampleItemMilk": "Süt",
+    "sampleItemEggs": "Yumurta",
+    "sampleItemBread": "Ekmek",
+    "firstRunSkip": "Atla"
 }

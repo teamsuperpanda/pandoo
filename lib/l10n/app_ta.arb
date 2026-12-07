@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "காப்புப்பிரதியை இறக்குமதி செய்",
+    "importPreviewTitle": "காப்புப்பிரதியை இறக்குமதி செய்",
+    "importPreviewMessage": "இந்த காப்புப்பிரதியில் {lists} பட்டியல்களும் {items} உருப்படிகளும் உள்ளன.\n{newLists} பட்டியல்கள் புதியவை, {replacedLists} ஏற்கனவே உள்ளன.\n{newItems} உருப்படிகள் புதியவை, {replacedItems} ஏற்கனவே உள்ளன.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "மாற்றீடு தற்போதைய அனைத்து பட்டியல்களையும் நீக்கும். முதலில் ஒரு காப்புப்பிரதி சேமிக்கப்படும்.",
+    "importMerge": "இணை",
+    "importReplace": "அனைத்தையும் மாற்று",
+    "importCompleteTitle": "இறக்குமதி முடிந்தது",
+    "importCompleteMessage": "{lists} பட்டியல்களும் {items} உருப்படிகளும் இறக்குமதி செய்யப்பட்டன.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "இறக்குமதி தோல்வியடைந்தது",
+    "importFailedMessage": "காப்புப்பிரதியை இறக்குமதி செய்ய முடியவில்லை. உங்கள் பட்டியல்கள் மாற்றப்படவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    "importRestoreFailedMessage": "இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.",    "exportCsv": "CSV ஏற்றுமதி செய்",
+    "csvFailedMessage": "கோப்பை எழுத முடியவில்லை. மீண்டும் முயல்க.",
+    "csvShareFailedMessage": "கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.",
+    "encryptExport": "காப்புப்பிரதியை மறையாக்கு",
+    "encryptExportWarning": "இழந்த கடவுச்சொற்றொடரை மீட்டெடுக்க வழியில்லை. அதை மறந்துவிட்டால், காப்புப்பிரதியைத் திறக்க முடியாது.",
+    "passphrase": "கடவுச்சொற்றொடர்",
+    "confirmPassphrase": "கடவுச்சொற்றொடரை உறுதிப்படுத்து",
+    "passphraseMismatch": "கடவுச்சொற்றொடர்கள் பொருந்தவில்லை.",
+    "archive": "காப்பகம்",
+    "archiveEmpty": "காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை",
+    "restore": "மீட்டமை",
+    "permanentDelete": "நிரந்தரமாக நீக்கு",
+    "permanentDeleteConfirmation": "\"{listTitle}\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.",
+    "listProgress": "{total} இல் {completed} முடிந்தது",
+    "firstRunHeadline": "Pandoo-க்கு வரவேற்கிறோம்",
+    "firstRunBody": "உங்கள் பட்டியல்கள் இந்தச் சாதனத்திலேயே இருக்கும். கீழே ஒன்றை உருவாக்கி, பிறகு அதன் மெனுவிலிருந்து பின் செய்யவும், மறுபெயரிடவும் அல்லது நீக்கவும்.",
+    "firstRunCreateList": "உங்கள் முதல் பட்டியலை உருவாக்கு",
+    "firstRunSample": "மாதிரி பட்டியலுடன் தொடங்கு",
+    "sampleListName": "மளிகை",
+    "sampleItemMilk": "பால்",
+    "sampleItemEggs": "முட்டை",
+    "sampleItemBread": "ரொட்டி",
+    "firstRunSkip": "தவிர்"
 }

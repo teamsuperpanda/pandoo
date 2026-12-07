@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -25,6 +28,19 @@ class ShowListsState extends State<ShowLists> {
       );
   }
 
+  Future<void> _move(int oldIndex, int newIndex) async {
+    try {
+      await _storage.reorderLists(oldIndex, newIndex);
+    } on Object {
+      if (!mounted) return;
+      showErrorSnackBar(
+        context,
+        title: context.l10n.storageErrorTitle,
+        message: context.l10n.storageErrorMessage,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<Box<ListModel>>(
@@ -45,12 +61,24 @@ class ShowListsState extends State<ShowLists> {
           },
           itemBuilder: (context, index) {
             final list = lists[index];
+            final visibleItems = list.items.where((item) => !item.isArchived);
+            final totalItems = visibleItems.length;
+            final completedItems = visibleItems
+                .where((item) => item.isCompleted)
+                .length;
+            // Pinned lists are sorted first, so a non-pinned card can move up
+            // only while the card above it is unpinned too.
+            final canMoveUp = !list.pinned && index > pinnedCount;
+            final canMoveDown = !list.pinned && index < lists.length - 1;
             return ListCard(
               key: ValueKey(list.name),
               title: list.name,
-              itemCount: list.items.length,
+              itemCount: totalItems,
+              completedCount: completedItems,
               index: index,
               pinned: list.pinned,
+              onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
+              onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,
               onTap: () {
                 Navigator.push(
                   context,
@@ -73,6 +101,7 @@ class ShowListsState extends State<ShowLists> {
                   );
                   return;
                 }
+                unawaited(HapticFeedback.mediumImpact());
                 if (!mounted || removed == null) return;
                 setState(() {});
                 final l10n = this.context.l10n;

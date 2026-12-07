@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "バックアップをインポート",
+    "importPreviewTitle": "バックアップをインポート",
+    "importPreviewMessage": "このバックアップには{lists}件のリストと{items}件の項目があります。\n{newLists}件のリストが新規、{replacedLists}件は既存です。\n{newItems}件の項目が新規、{replacedItems}件は既存です。",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "置き換えると現在のすべてのリストが削除されます。先にバックアップが保存されます。",
+    "importMerge": "結合",
+    "importReplace": "すべて置き換え",
+    "importCompleteTitle": "インポート完了",
+    "importCompleteMessage": "{lists}件のリストと{items}件の項目をインポートしました。",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "インポートに失敗しました",
+    "importFailedMessage": "バックアップを読み込めませんでした。リストは変更されていません。もう一度お試しください。",
+    "importRestoreFailedMessage": "読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。",    "exportCsv": "CSV をエクスポート",
+    "csvFailedMessage": "ファイルを書き込めませんでした。もう一度お試しください。",
+    "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。",
+    "encryptExport": "バックアップを暗号化",
+    "encryptExportWarning": "失ったパスフレーズを復元する方法はありません。忘れた場合、バックアップを開けなくなります。",
+    "passphrase": "パスフレーズ",
+    "confirmPassphrase": "パスフレーズを確認",
+    "passphraseMismatch": "パスフレーズが一致しません。",
+    "archive": "アーカイブ",
+    "archiveEmpty": "アーカイブされた項目はありません",
+    "restore": "復元",
+    "permanentDelete": "完全に削除",
+    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。",
+    "listProgress": "{total}件中{completed}件完了",
+    "firstRunHeadline": "Pandoo へようこそ",
+    "firstRunBody": "リストはこの端末に保存されます。下でリストを作成し、メニューからピン留め、名前の変更、削除ができます。",
+    "firstRunCreateList": "最初のリストを作成",
+    "firstRunSample": "サンプルリストで始める",
+    "sampleListName": "食料品",
+    "sampleItemMilk": "牛乳",
+    "sampleItemEggs": "卵",
+    "sampleItemBread": "パン",
+    "firstRunSkip": "スキップ"
 }

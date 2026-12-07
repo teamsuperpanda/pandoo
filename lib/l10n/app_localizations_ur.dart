@@ -251,4 +251,142 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'بیک اپ درآمد کریں';
+
+  @override
+  String get importPreviewTitle => 'بیک اپ درآمد کریں';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'اس بیک اپ میں $lists فہرستیں اور $items آئٹمز ہیں۔\n$newLists فہرستیں نئی ہیں اور $replacedLists پہلے سے موجود ہیں۔\n$newItems آئٹمز نئے ہیں اور $replacedItems پہلے سے موجود ہیں۔';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'تبدیل کرنا تمام موجودہ فہرستیں حذف کر دیتا ہے۔ پہلے ایک بیک اپ محفوظ کیا جاتا ہے۔';
+
+  @override
+  String get importMerge => 'ضم کریں';
+
+  @override
+  String get importReplace => 'سب تبدیل کریں';
+
+  @override
+  String get importCompleteTitle => 'درآمد مکمل';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists فہرستیں اور $items آئٹمز درآمد کیے گئے۔';
+  }
+
+  @override
+  String get importFailedTitle => 'درآمد ناکام';
+
+  @override
+  String get importFailedMessage =>
+      'بیک اپ درآمد نہیں ہو سکا۔ آپ کی فہرستیں تبدیل نہیں ہوئیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'درآمد ناکام ہو گئی اور آپ کی پچھلی فہرستیں بحال نہیں ہو سکیں۔ وہ بیک اپ درآمد کریں جو Pandoo نے اس درآمد سے پہلے محفوظ کیا تھا۔';
+
+  @override
+  String get exportCsv => 'CSV برآمد کریں';
+
+  @override
+  String get csvFailedMessage => 'فائل لکھی نہیں جا سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get csvShareFailedMessage =>
+      'فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get encryptExport => 'بیک اپ کو خفیف کریں';
+
+  @override
+  String get encryptExportWarning =>
+      'گمشدہ پاس فریز کو بحال کرنے کا کوئی طریقہ نہیں ہے۔ اگر آپ اسے بھول جائیں تو بیک اپ نہیں کھل سکے گا۔';
+
+  @override
+  String get passphrase => 'پاس فریز';
+
+  @override
+  String get confirmPassphrase => 'پاس فریز کی تصدیق کریں';
+
+  @override
+  String get passphraseMismatch => 'پاس فریز میل نہیں کھاتے۔';
+
+  @override
+  String get archive => 'محفوظ شدہ';
+
+  @override
+  String get archiveEmpty => 'کوئی محفوظ شدہ آئٹم نہیں';
+
+  @override
+  String get restore => 'بحال کریں';
+
+  @override
+  String get permanentDelete => 'مستقل طور پر حذف کریں';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total میں سے $completed مکمل';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo میں خوش آمدید';
+
+  @override
+  String get firstRunBody =>
+      'آپ کی فہرستیں اسی ڈیوائس پر رہتی ہیں۔ نیچے ایک بنائیں، پھر اس کے مینو سے پن کریں، نام بدلیں یا حذف کریں۔';
+
+  @override
+  String get firstRunCreateList => 'اپنی پہلی فہرست بنائیں';
+
+  @override
+  String get firstRunSample => 'نمونہ فہرست سے شروع کریں';
+
+  @override
+  String get sampleListName => 'گروسری';
+
+  @override
+  String get sampleItemMilk => 'دودھ';
+
+  @override
+  String get sampleItemEggs => 'انڈے';
+
+  @override
+  String get sampleItemBread => 'روٹی';
+
+  @override
+  String get firstRunSkip => 'چھوڑیں';
 }

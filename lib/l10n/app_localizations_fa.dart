@@ -251,4 +251,142 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'وارد کردن نسخه پشتیبان';
+
+  @override
+  String get importPreviewTitle => 'وارد کردن نسخه پشتیبان';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'این نسخه پشتیبان $lists فهرست و $items مورد دارد.\n$newLists فهرست جدید است و $replacedLists از قبل وجود دارد.\n$newItems مورد جدید است و $replacedItems از قبل وجود دارد.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'جایگزینی همه فهرست‌های فعلی را حذف می‌کند. ابتدا یک نسخه پشتیبان ذخیره می‌شود.';
+
+  @override
+  String get importMerge => 'ادغام';
+
+  @override
+  String get importReplace => 'جایگزینی همه';
+
+  @override
+  String get importCompleteTitle => 'وارد کردن کامل شد';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists فهرست و $items مورد وارد شد.';
+  }
+
+  @override
+  String get importFailedTitle => 'وارد کردن ناموفق بود';
+
+  @override
+  String get importFailedMessage =>
+      'پشتیبانگیری وارد نشد. فهرستهای شما تغییر نکردهاند. دوباره تلاش کنید.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
+
+  @override
+  String get exportCsv => 'خروجی CSV';
+
+  @override
+  String get csvFailedMessage => 'نوشتن فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get encryptExport => 'رمزگذاری نسخه پشتیبان';
+
+  @override
+  String get encryptExportWarning =>
+      'راهی برای بازیابی عبارت عبور ازدست‌رفته وجود ندارد. اگر آن را فراموش کنید، نسخه پشتیبان باز نمی‌شود.';
+
+  @override
+  String get passphrase => 'عبارت عبور';
+
+  @override
+  String get confirmPassphrase => 'تأیید عبارت عبور';
+
+  @override
+  String get passphraseMismatch => 'عبارت‌های عبور یکسان نیستند.';
+
+  @override
+  String get archive => 'بایگانی';
+
+  @override
+  String get archiveEmpty => 'هیچ مورد بایگانی‌شده‌ای وجود ندارد';
+
+  @override
+  String get restore => 'بازیابی';
+
+  @override
+  String get permanentDelete => 'حذف دائمی';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed از $total تکمیل شده';
+  }
+
+  @override
+  String get firstRunHeadline => 'به Pandoo خوش آمدید';
+
+  @override
+  String get firstRunBody =>
+      'فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.';
+
+  @override
+  String get firstRunCreateList => 'اولین فهرست خود را بسازید';
+
+  @override
+  String get firstRunSample => 'با یک فهرست نمونه شروع کنید';
+
+  @override
+  String get sampleListName => 'خرید';
+
+  @override
+  String get sampleItemMilk => 'شیر';
+
+  @override
+  String get sampleItemEggs => 'تخم‌مرغ';
+
+  @override
+  String get sampleItemBread => 'نان';
+
+  @override
+  String get firstRunSkip => 'رد کردن';
 }

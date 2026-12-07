@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Импортиране на резервно копие",
+    "importPreviewTitle": "Импортиране на резервно копие",
+    "importPreviewMessage": "Това резервно копие има {lists} списъка и {items} елемента.\n{newLists} списъка са нови, а {replacedLists} вече съществуват.\n{newItems} елемента са нови, а {replacedItems} вече съществуват.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Заместването изтрива всички текущи списъци. Първо се запазва резервно копие.",
+    "importMerge": "Обединяване",
+    "importReplace": "Замести всички",
+    "importCompleteTitle": "Импортирането е завършено",
+    "importCompleteMessage": "Импортирани {lists} списъка и {items} елемента.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Импортирането не бе успешно",
+    "importFailedMessage": "Резервното копие не можа да бъде импортирано. Списъците ви не са променени. Опитайте отново.",
+    "importRestoreFailedMessage": "Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.",    "exportCsv": "Експорт на CSV",
+    "csvFailedMessage": "Файлът не можа да бъде записан. Опитайте отново.",
+    "csvShareFailedMessage": "Файлът не можа да бъде споделен. Опитайте отново.",
+    "encryptExport": "Шифроване на резервното копие",
+    "encryptExportWarning": "Няма начин да се възстанови загубена парола. Ако я забравите, резервното копие не може да бъде отворено.",
+    "passphrase": "Парола",
+    "confirmPassphrase": "Потвърдете паролата",
+    "passphraseMismatch": "Паролите не съвпадат.",
+    "archive": "Архив",
+    "archiveEmpty": "Няма архивирани елементи",
+    "restore": "Възстанови",
+    "permanentDelete": "Изтрий завинаги",
+    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
+    "listProgress": "Завършени {completed} от {total}",
+    "firstRunHeadline": "Добре дошли в Pandoo",
+    "firstRunBody": "Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.",
+    "firstRunCreateList": "Създайте първия си списък",
+    "firstRunSample": "Започнете с примерен списък",
+    "sampleListName": "Хранителни стоки",
+    "sampleItemMilk": "Мляко",
+    "sampleItemEggs": "Яйца",
+    "sampleItemBread": "Хляб",
+    "firstRunSkip": "Пропусни"
 }

@@ -251,4 +251,141 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'นำเข้าข้อมูลสำรอง';
+
+  @override
+  String get importPreviewTitle => 'นำเข้าข้อมูลสำรอง';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ข้อมูลสำรองนี้มี $lists รายการ และ $items รายการย่อย\n$newLists รายการเป็นรายการใหม่ และ $replacedLists มีอยู่แล้ว\n$newItems รายการย่อยเป็นรายการใหม่ และ $replacedItems มีอยู่แล้ว';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'การแทนที่จะลบรายการปัจจุบันทั้งหมด ระบบจะบันทึกข้อมูลสำรองก่อน';
+
+  @override
+  String get importMerge => 'รวม';
+
+  @override
+  String get importReplace => 'แทนที่ทั้งหมด';
+
+  @override
+  String get importCompleteTitle => 'นำเข้าเสร็จสิ้น';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'นำเข้า $lists รายการ และ $items รายการย่อยแล้ว';
+  }
+
+  @override
+  String get importFailedTitle => 'การนำเข้าล้มเหลว';
+
+  @override
+  String get importFailedMessage =>
+      'นำเข้าข้อมูลสำรองไม่สำเร็จ รายการของคุณไม่ถูกเปลี่ยนแปลง ลองอีกครั้ง';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้';
+
+  @override
+  String get exportCsv => 'ส่งออก CSV';
+
+  @override
+  String get csvFailedMessage => 'ไม่สามารถเขียนไฟล์ได้ ลองอีกครั้ง';
+
+  @override
+  String get csvShareFailedMessage => 'ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง';
+
+  @override
+  String get encryptExport => 'เข้ารหัสสำรองข้อมูล';
+
+  @override
+  String get encryptExportWarning =>
+      'ไม่มีวิธีกู้คืนวลีรหัสผ่านที่สูญหาย หากลืม จะไม่สามารถเปิดไฟล์สำรองได้';
+
+  @override
+  String get passphrase => 'วลีรหัสผ่าน';
+
+  @override
+  String get confirmPassphrase => 'ยืนยันวลีรหัสผ่าน';
+
+  @override
+  String get passphraseMismatch => 'วลีรหัสผ่านไม่ตรงกัน';
+
+  @override
+  String get archive => 'คลังเก็บ';
+
+  @override
+  String get archiveEmpty => 'ไม่มีรายการที่เก็บถาวร';
+
+  @override
+  String get restore => 'กู้คืน';
+
+  @override
+  String get permanentDelete => 'ลบถาวร';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'ลบ \"$listTitle\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'เสร็จสิ้น $completed จาก $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'ยินดีต้อนรับสู่ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'รายการของคุณจะอยู่ในอุปกรณ์นี้ สร้างรายการด้านล่าง แล้วปักหมุด เปลี่ยนชื่อ หรือลบได้จากเมนู';
+
+  @override
+  String get firstRunCreateList => 'สร้างรายการแรกของคุณ';
+
+  @override
+  String get firstRunSample => 'เริ่มด้วยรายการตัวอย่าง';
+
+  @override
+  String get sampleListName => 'ของชำ';
+
+  @override
+  String get sampleItemMilk => 'นม';
+
+  @override
+  String get sampleItemEggs => 'ไข่';
+
+  @override
+  String get sampleItemBread => 'ขนมปัง';
+
+  @override
+  String get firstRunSkip => 'ข้าม';
 }

@@ -49,6 +49,9 @@ void main() {
 
     await StorageService().init(testPath: hiveDir.path);
     await SettingsService().init();
+    // HomeScreen dismisses onboarding on open when a library exists, which
+    // writes settings outside a pump and stalls the teardown close.
+    await SettingsService().setOnboardingDismissed(true);
   });
 
   tearDown(() async {
@@ -58,7 +61,9 @@ void main() {
 
   File? exportFile() {
     for (final file in hiveDir.listSync().whereType<File>()) {
-      if (file.uri.pathSegments.last == 'pandoo-unreadable.hive') return file;
+      if (file.uri.pathSegments.last.startsWith('pandoo-unreadable')) {
+        return file;
+      }
     }
     return null;
   }

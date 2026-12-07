@@ -252,4 +252,141 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Nhập bản sao lưu';
+
+  @override
+  String get importPreviewTitle => 'Nhập bản sao lưu';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bản sao lưu này có $lists danh sách và $items mục.\n$newLists danh sách là mới và $replacedLists đã tồn tại.\n$newItems mục là mới và $replacedItems đã tồn tại.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Thay thế sẽ xóa mọi danh sách hiện tại. Một bản sao lưu được lưu trước.';
+
+  @override
+  String get importMerge => 'Hợp nhất';
+
+  @override
+  String get importReplace => 'Thay thế tất cả';
+
+  @override
+  String get importCompleteTitle => 'Nhập hoàn tất';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Đã nhập $lists danh sách và $items mục.';
+  }
+
+  @override
+  String get importFailedTitle => 'Nhập thất bại';
+
+  @override
+  String get importFailedMessage =>
+      'Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
+
+  @override
+  String get exportCsv => 'Xuất CSV';
+
+  @override
+  String get csvFailedMessage => 'Không thể ghi tệp. Thử lại.';
+
+  @override
+  String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
+
+  @override
+  String get encryptExport => 'Mã hóa bản sao lưu';
+
+  @override
+  String get encryptExportWarning =>
+      'Không có cách nào khôi phục cụm mật khẩu đã mất. Nếu quên, bạn sẽ không thể mở bản sao lưu.';
+
+  @override
+  String get passphrase => 'Cụm mật khẩu';
+
+  @override
+  String get confirmPassphrase => 'Xác nhận cụm mật khẩu';
+
+  @override
+  String get passphraseMismatch => 'Cụm mật khẩu không khớp.';
+
+  @override
+  String get archive => 'Lưu trữ';
+
+  @override
+  String get archiveEmpty => 'Không có mục nào được lưu trữ';
+
+  @override
+  String get restore => 'Khôi phục';
+
+  @override
+  String get permanentDelete => 'Xóa vĩnh viễn';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Xóa vĩnh viễn \"$listTitle\"? Không thể hoàn tác thao tác này.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Đã hoàn thành $completed/$total';
+  }
+
+  @override
+  String get firstRunHeadline => 'Chào mừng đến với Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Danh sách của bạn ở lại trên thiết bị này. Tạo một danh sách bên dưới, sau đó ghim, đổi tên hoặc xóa từ menu của nó.';
+
+  @override
+  String get firstRunCreateList => 'Tạo danh sách đầu tiên của bạn';
+
+  @override
+  String get firstRunSample => 'Bắt đầu với danh sách mẫu';
+
+  @override
+  String get sampleListName => 'Tạp hóa';
+
+  @override
+  String get sampleItemMilk => 'Sữa';
+
+  @override
+  String get sampleItemEggs => 'Trứng';
+
+  @override
+  String get sampleItemBread => 'Bánh mì';
+
+  @override
+  String get firstRunSkip => 'Bỏ qua';
 }

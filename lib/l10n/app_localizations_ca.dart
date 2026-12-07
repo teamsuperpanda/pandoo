@@ -252,4 +252,143 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importa una còpia de seguretat';
+
+  @override
+  String get importPreviewTitle => 'Importa una còpia de seguretat';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Aquesta còpia de seguretat té $lists llistes i $items elements.\n$newLists llistes són noves i $replacedLists ja existeixen.\n$newItems elements són nous i $replacedItems ja existeixen.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Substituir elimina totes les llistes actuals. Primer es desa una còpia de seguretat.';
+
+  @override
+  String get importMerge => 'Combina';
+
+  @override
+  String get importReplace => 'Substitueix-ho tot';
+
+  @override
+  String get importCompleteTitle => 'Importació completada';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'S\'han importat $lists llistes i $items elements.';
+  }
+
+  @override
+  String get importFailedTitle => 'La importació ha fallat';
+
+  @override
+  String get importFailedMessage =>
+      'No s\'ha pogut importar la còpia de seguretat. Les teves llistes no s\'han modificat. Torna-ho a provar.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importació ha fallat i no s\'han pogut restaurar les llistes anteriors. Importa la còpia de seguretat que Pandoo va desar abans d\'aquesta importació.';
+
+  @override
+  String get exportCsv => 'Exporta CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'No s\'ha pogut escriure el fitxer. Torna-ho a provar.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'No s\'ha pogut compartir el fitxer. Torna-ho a provar.';
+
+  @override
+  String get encryptExport => 'Xifra la còpia de seguretat';
+
+  @override
+  String get encryptExportWarning =>
+      'No hi ha cap manera de recuperar una contrasenya perduda. Si l\'oblides, la còpia de seguretat no es podrà obrir.';
+
+  @override
+  String get passphrase => 'Contrasenya';
+
+  @override
+  String get confirmPassphrase => 'Confirma la contrasenya';
+
+  @override
+  String get passphraseMismatch => 'Les contrasenyes no coincideixen.';
+
+  @override
+  String get archive => 'Arxiu';
+
+  @override
+  String get archiveEmpty => 'No hi ha elements arxivats';
+
+  @override
+  String get restore => 'Restaura';
+
+  @override
+  String get permanentDelete => 'Suprimeix permanentment';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vols suprimir \"$listTitle\" permanentment? Això no es pot desfer.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completats';
+  }
+
+  @override
+  String get firstRunHeadline => 'Benvingut a Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Les teves llistes es queden en aquest dispositiu. Crea\'n una a sota i després fixa-la, canvia\'n el nom o elimina-la des del seu menú.';
+
+  @override
+  String get firstRunCreateList => 'Crea la teva primera llista';
+
+  @override
+  String get firstRunSample => 'Comença amb una llista d\'exemple';
+
+  @override
+  String get sampleListName => 'Queviures';
+
+  @override
+  String get sampleItemMilk => 'Llet';
+
+  @override
+  String get sampleItemEggs => 'Ous';
+
+  @override
+  String get sampleItemBread => 'Pa';
+
+  @override
+  String get firstRunSkip => 'Omet';
 }

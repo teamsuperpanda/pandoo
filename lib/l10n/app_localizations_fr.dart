@@ -252,6 +252,145 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Importer une sauvegarde';
+
+  @override
+  String get importPreviewTitle => 'Importer une sauvegarde';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
+
+  @override
+  String get importMerge => 'Fusionner';
+
+  @override
+  String get importReplace => 'Tout remplacer';
+
+  @override
+  String get importCompleteTitle => 'Importation terminée';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists listes et $items éléments importés.';
+  }
+
+  @override
+  String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
+  }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -353,6 +492,130 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importer une sauvegarde';
+
+  @override
+  String get importPreviewTitle => 'Importer une sauvegarde';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
+
+  @override
+  String get importMerge => 'Fusionner';
+
+  @override
+  String get importReplace => 'Tout remplacer';
+
+  @override
+  String get importCompleteTitle => 'Importation terminée';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists listes et $items éléments importés.';
+  }
+
+  @override
+  String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
+  }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -454,4 +717,128 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Incomplete: $title';
   }
+
+  @override
+  String get importBackup => 'Importer une sauvegarde';
+
+  @override
+  String get importPreviewTitle => 'Importer une sauvegarde';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Cette sauvegarde contient $lists listes et $items éléments.\n$newLists listes sont nouvelles et $replacedLists existent déjà.\n$newItems éléments sont nouveaux et $replacedItems existent déjà.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Remplacer supprime toutes les listes actuelles. Une sauvegarde est d\'abord enregistrée.';
+
+  @override
+  String get importMerge => 'Fusionner';
+
+  @override
+  String get importReplace => 'Tout remplacer';
+
+  @override
+  String get importCompleteTitle => 'Importation terminée';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists listes et $items éléments importés.';
+  }
+
+  @override
+  String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
+
+  @override
+  String get exportCsv => 'Exporter en CSV';
+
+  @override
+  String get csvFailedMessage =>
+      'Le fichier n\'a pas pu être écrit. Réessayez.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
+  }
+
+  @override
+  String get firstRunHeadline => 'Bienvenue dans Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Vos listes restent sur cet appareil. Créez-en une ci-dessous, puis épinglez-la, renommez-la ou supprimez-la depuis son menu.';
+
+  @override
+  String get firstRunCreateList => 'Créer votre première liste';
+
+  @override
+  String get firstRunSample => 'Commencer avec une liste d\'exemple';
+
+  @override
+  String get sampleListName => 'Courses';
+
+  @override
+  String get sampleItemMilk => 'Lait';
+
+  @override
+  String get sampleItemEggs => 'Œufs';
+
+  @override
+  String get sampleItemBread => 'Pain';
+
+  @override
+  String get firstRunSkip => 'Ignorer';
 }

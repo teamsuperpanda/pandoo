@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importă copie de siguranță",
+    "importPreviewTitle": "Importă copie de siguranță",
+    "importPreviewMessage": "Această copie de siguranță are {lists} liste și {items} elemente.\n{newLists} liste sunt noi și {replacedLists} există deja.\n{newItems} elemente sunt noi și {replacedItems} există deja.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Înlocuirea șterge toate listele curente. Mai întâi se salvează o copie de siguranță.",
+    "importMerge": "Îmbină",
+    "importReplace": "Înlocuiește tot",
+    "importCompleteTitle": "Import finalizat",
+    "importCompleteMessage": "S-au importat {lists} liste și {items} elemente.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importul a eșuat",
+    "importFailedMessage": "Copia de siguranță nu a putut fi importată. Listele tale nu au fost modificate. Încearcă din nou.",
+    "importRestoreFailedMessage": "Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.",    "exportCsv": "Exportă CSV",
+    "csvFailedMessage": "Fișierul nu a putut fi scris. Încearcă din nou.",
+    "csvShareFailedMessage": "Fișierul nu a putut fi partajat. Încearcă din nou.",
+    "encryptExport": "Criptează copia de rezervă",
+    "encryptExportWarning": "Nu există nicio modalitate de a recupera o frază de acces pierdută. Dacă o uitați, copia de rezervă nu va putea fi deschisă.",
+    "passphrase": "Frază de acces",
+    "confirmPassphrase": "Confirmați fraza de acces",
+    "passphraseMismatch": "Frazele de acces nu coincid.",
+    "archive": "Arhivă",
+    "archiveEmpty": "Niciun element arhivat",
+    "restore": "Restabilește",
+    "permanentDelete": "Șterge definitiv",
+    "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată.",
+    "listProgress": "{completed} din {total} finalizate",
+    "firstRunHeadline": "Bine ați venit în Pandoo",
+    "firstRunBody": "Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.",
+    "firstRunCreateList": "Creați prima listă",
+    "firstRunSample": "Începeți cu o listă exemplu",
+    "sampleListName": "Cumpărături",
+    "sampleItemMilk": "Lapte",
+    "sampleItemEggs": "Ouă",
+    "sampleItemBread": "Pâine",
+    "firstRunSkip": "Omite"
 }

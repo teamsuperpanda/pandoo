@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -8,11 +10,12 @@ import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
+import 'helpers/test_helpers.dart';
 import 'store_frame.dart';
-import 'widgets/helpers/mock_box.dart';
 
 class _DeviceConfig {
   const _DeviceConfig(this.size, this.dpr);
@@ -30,20 +33,7 @@ final _devices = <String, _DeviceConfig>{
 
 const _goldenDir = 'golden';
 
-Widget _buildMockHomeScreen({
-  required ThemeMode themeMode,
-  required MockBox mockBox,
-}) {
-  final theme = themeMode == ThemeMode.dark
-      ? AppTheme.dark()
-      : AppTheme.light();
-  final lists = mockBox.values.toList();
-  final pinned = lists.where((l) => l.pinned).toList()
-    ..sort((a, b) => a.order.compareTo(b.order));
-  final unpinned = lists.where((l) => !l.pinned).toList()
-    ..sort((a, b) => a.order.compareTo(b.order));
-  final sorted = [...pinned, ...unpinned];
-
+Widget _buildHomeScreen({required ThemeMode themeMode}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'Pandoo',
@@ -52,55 +42,7 @@ Widget _buildMockHomeScreen({
     themeMode: themeMode,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(
-      appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        foregroundColor: theme.appBarTheme.foregroundColor,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Image.asset('assets/images/icon/icon.png', height: 36),
-          onPressed: () {},
-        ),
-        title: Text('Pandoo', style: theme.appBarTheme.titleTextStyle),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: IconButton(
-              icon: Icon(
-                Icons.settings,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              onPressed: () {},
-            ),
-          ),
-        ],
-      ),
-      body: Stack(
-        children: [
-          SafeArea(
-            child: ListView(
-              children: [
-                for (final list in sorted)
-                  _MockListCard(
-                    title: list.name,
-                    pinned: list.pinned,
-                    itemCount: list.items.length,
-                  ),
-              ],
-            ),
-          ),
-          Positioned(
-            right: 16,
-            bottom: 16,
-            child: FloatingActionButton(
-              onPressed: () {},
-              elevation: 0,
-              child: const Icon(Icons.add),
-            ),
-          ),
-        ],
-      ),
-    ),
+    home: const HomeScreen(),
   );
 }
 
@@ -127,99 +69,23 @@ const _detailDarkGradient = [
 
 const _storeTagline = 'Your lists, organized.';
 
-class _MockListCard extends StatelessWidget {
-  const _MockListCard({
-    required this.title,
-    required this.pinned,
-    required this.itemCount,
-  });
-
-  final String title;
-  final bool pinned;
-  final int itemCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: theme.colorScheme.surface,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Icon(
-                pinned ? Icons.push_pin : Icons.drag_indicator,
-                color: theme.colorScheme.onSurface.withAlpha(128),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.primary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        itemCount.toString(),
-                        style: TextStyle(
-                          color: theme.colorScheme.onPrimary,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.more_vert,
-                color: theme.colorScheme.onSurface.withAlpha(128),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-Future<void> _populateMockData(MockBox mockBox) async {
-  await mockBox.put(
-    'Coding',
-    MockBox.createMockList(
-      'Coding',
-      0,
+Future<void> _populateHive() async {
+  final listsBox = Hive.box<ListModel>(StorageService.listsBoxName);
+  await listsBox.clear();
+  await listsBox.putAll({
+    'Coding': ListModel(
+      name: 'Coding',
+      order: 0,
       pinned: true,
       items: [
-        TodoItem(text: 'Refactor auth'),
+        TodoItem(text: 'Refactor auth', isCompleted: true),
         TodoItem(text: 'Add unit tests'),
         TodoItem(text: 'Update API docs'),
       ],
     ),
-  );
-
-  await mockBox.put(
-    'Groceries',
-    MockBox.createMockList(
-      'Groceries',
-      1,
+    'Groceries': ListModel(
+      name: 'Groceries',
+      order: 1,
       pinned: true,
       items: [
         TodoItem(text: 'Milk'),
@@ -229,37 +95,25 @@ Future<void> _populateMockData(MockBox mockBox) async {
         TodoItem(text: 'Coffee'),
       ],
     ),
-  );
-
-  await mockBox.put(
-    'Presents',
-    MockBox.createMockList(
-      'Presents',
-      2,
+    'Presents': ListModel(
+      name: 'Presents',
+      order: 2,
       items: [
         TodoItem(text: 'Birthday gift for Mom'),
         TodoItem(text: 'Anniversary gift'),
       ],
     ),
-  );
-
-  await mockBox.put(
-    'Reading',
-    MockBox.createMockList(
-      'Reading',
-      3,
+    'Reading': ListModel(
+      name: 'Reading',
+      order: 3,
       items: [
         TodoItem(text: 'Clean Code'),
         TodoItem(text: 'The Pragmatic Programmer'),
       ],
     ),
-  );
-
-  await mockBox.put(
-    'Workout',
-    MockBox.createMockList(
-      'Workout',
-      4,
+    'Workout': ListModel(
+      name: 'Workout',
+      order: 4,
       items: [
         TodoItem(text: 'Chest day'),
         TodoItem(text: 'Back day'),
@@ -267,39 +121,43 @@ Future<void> _populateMockData(MockBox mockBox) async {
         TodoItem(text: 'Shoulder day'),
       ],
     ),
-  );
-}
+  });
 
-Future<void> _initSettingsService() async {
-  if (!Hive.isAdapterRegistered(2)) {
-    Hive.registerAdapter(SettingsAdapter());
-  }
-  if (!Hive.isAdapterRegistered(100)) {
-    Hive.registerAdapter(ThemeModeAdapter());
-  }
-  if (!Hive.isAdapterRegistered(101)) {
-    Hive.registerAdapter(LocaleAdapter());
-  }
-
-  Hive.init('test');
   final settingsBox = await Hive.openBox<Settings>('settings_db_golden');
-  await settingsBox.put('app_settings', Settings(fabAnimation: false));
+  await settingsBox.put(
+    'app_settings',
+    Settings(fabAnimation: false, onboardingDismissed: true),
+  );
   SettingsService.setTestInstance(settingsBox);
 }
 
 void main() {
+  Directory? hiveDir;
+
+  setUpAll(() async {
+    hiveDir = await initializeHiveForTesting();
+    if (!Hive.isAdapterRegistered(2)) {
+      Hive.registerAdapter(SettingsAdapter());
+    }
+    if (!Hive.isAdapterRegistered(100)) {
+      Hive.registerAdapter(ThemeModeAdapter());
+    }
+    if (!Hive.isAdapterRegistered(101)) {
+      Hive.registerAdapter(LocaleAdapter());
+    }
+  });
+
+  tearDownAll(() async {
+    await Hive.close();
+    hiveDir?.deleteSync(recursive: true);
+  });
+
   for (final entry in _devices.entries) {
     final deviceName = entry.key;
     final config = entry.value;
 
     group('Golden $deviceName', () {
-      late MockBox mockBox;
-
-      setUp(() async {
-        mockBox = MockBox();
-        StorageService.setTestInstance(mockBox);
-        await _initSettingsService();
-      });
+      setUp(_populateHive);
 
       Future<void> setViewport(WidgetTester tester) async {
         tester.view.physicalSize = config.size * config.dpr;
@@ -311,12 +169,9 @@ void main() {
       }
 
       testWidgets('home_screen', (tester) async {
-        await _populateMockData(mockBox);
         await setViewport(tester);
 
-        await tester.pumpWidget(
-          _buildMockHomeScreen(themeMode: ThemeMode.light, mockBox: mockBox),
-        );
+        await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
         await tester.pumpAndSettle();
 
         await expectLater(
@@ -326,12 +181,9 @@ void main() {
       });
 
       testWidgets('home_screen_dark', (tester) async {
-        await _populateMockData(mockBox);
         await setViewport(tester);
 
-        await tester.pumpWidget(
-          _buildMockHomeScreen(themeMode: ThemeMode.dark, mockBox: mockBox),
-        );
+        await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
         await tester.pumpAndSettle();
 
         await expectLater(
@@ -340,8 +192,40 @@ void main() {
         );
       });
 
+      group('first_run', () {
+        setUp(() async {
+          await Hive.box<ListModel>(StorageService.listsBoxName).clear();
+          await Hive.box<Settings>(
+            'settings_db_golden',
+          ).put('app_settings', Settings(fabAnimation: false));
+        });
+
+        testWidgets('first_run', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run.png'),
+          );
+        });
+
+        testWidgets('first_run_dark', (tester) async {
+          await setViewport(tester);
+
+          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run_dark.png'),
+          );
+        });
+      });
+
       testWidgets('detail', (tester) async {
-        await _populateMockData(mockBox);
         await setViewport(tester);
 
         await tester.pumpWidget(
@@ -362,7 +246,6 @@ void main() {
       });
 
       testWidgets('detail_dark', (tester) async {
-        await _populateMockData(mockBox);
         await setViewport(tester);
 
         await tester.pumpWidget(
@@ -410,35 +293,26 @@ void main() {
       }
 
       testWidgets('store_home_screen', (tester) async {
-        await _populateMockData(mockBox);
         await pumpStore(
           tester: tester,
           label: 'home_screen',
           gradientColors: _homeScreenGradient,
           bottomTagline: 'Organize Your Life',
-          child: _buildMockHomeScreen(
-            themeMode: ThemeMode.light,
-            mockBox: mockBox,
-          ),
+          child: _buildHomeScreen(themeMode: ThemeMode.light),
         );
       });
 
       testWidgets('store_home_screen_dark', (tester) async {
-        await _populateMockData(mockBox);
         await pumpStore(
           tester: tester,
           label: 'home_screen_dark',
           gradientColors: _homeScreenDarkGradient,
           bottomTagline: 'Stay on Track',
-          child: _buildMockHomeScreen(
-            themeMode: ThemeMode.dark,
-            mockBox: mockBox,
-          ),
+          child: _buildHomeScreen(themeMode: ThemeMode.dark),
         );
       });
 
       testWidgets('store_detail', (tester) async {
-        await _populateMockData(mockBox);
         await pumpStore(
           tester: tester,
           label: 'detail',
@@ -455,7 +329,6 @@ void main() {
       });
 
       testWidgets('store_detail_dark', (tester) async {
-        await _populateMockData(mockBox);
         await pumpStore(
           tester: tester,
           label: 'detail_dark',

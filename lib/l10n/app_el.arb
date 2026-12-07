@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Εισαγωγή αντιγράφου ασφαλείας",
+    "importPreviewTitle": "Εισαγωγή αντιγράφου ασφαλείας",
+    "importPreviewMessage": "Αυτό το αντίγραφο ασφαλείας έχει {lists} λίστες και {items} στοιχεία.\n{newLists} λίστες είναι νέες και {replacedLists} υπάρχουν ήδη.\n{newItems} στοιχεία είναι νέα και {replacedItems} υπάρχουν ήδη.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Η αντικατάσταση διαγράφει όλες τις τρέχουσες λίστες. Πρώτα αποθηκεύεται ένα αντίγραφο ασφαλείας.",
+    "importMerge": "Συγχώνευση",
+    "importReplace": "Αντικατάσταση όλων",
+    "importCompleteTitle": "Η εισαγωγή ολοκληρώθηκε",
+    "importCompleteMessage": "Εισήχθησαν {lists} λίστες και {items} στοιχεία.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Η εισαγωγή απέτυχε",
+    "importFailedMessage": "Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας. Οι λίστες σας δεν άλλαξαν. Δοκιμάστε ξανά.",
+    "importRestoreFailedMessage": "Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.",    "exportCsv": "Εξαγωγή CSV",
+    "csvFailedMessage": "Δεν ήταν δυνατή η εγγραφή του αρχείου. Δοκιμάστε ξανά.",
+    "csvShareFailedMessage": "Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.",
+    "encryptExport": "Κρυπτογράφηση αντιγράφου",
+    "encryptExportWarning": "Δεν υπάρχει τρόπος ανάκτησης χαμένης φράσης πρόσβασης. Αν την ξεχάσετε, το αντίγραφο δεν θα ανοίγει.",
+    "passphrase": "Φράση πρόσβασης",
+    "confirmPassphrase": "Επιβεβαίωση φράσης πρόσβασης",
+    "passphraseMismatch": "Οι φράσεις πρόσβασης δεν ταιριάζουν.",
+    "archive": "Αρχείο",
+    "archiveEmpty": "Δεν υπάρχουν αρχειοθετημένα στοιχεία",
+    "restore": "Επαναφορά",
+    "permanentDelete": "Οριστική διαγραφή",
+    "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",
+    "listProgress": "{completed} από {total} ολοκληρωμένα",
+    "firstRunHeadline": "Καλώς ήρθατε στο Pandoo",
+    "firstRunBody": "Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.",
+    "firstRunCreateList": "Δημιουργήστε την πρώτη σας λίστα",
+    "firstRunSample": "Ξεκινήστε με μια λίστα δείγμα",
+    "sampleListName": "Παντοπωλείο",
+    "sampleItemMilk": "Γάλα",
+    "sampleItemEggs": "Αυγά",
+    "sampleItemBread": "Ψωμί",
+    "firstRunSkip": "Παράλειψη"
 }

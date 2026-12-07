@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "Importa backup",
+    "importPreviewTitle": "Importa backup",
+    "importPreviewMessage": "Questo backup ha {lists} liste e {items} elementi.\n{newLists} liste sono nuove e {replacedLists} esistono già.\n{newItems} elementi sono nuovi e {replacedItems} esistono già.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "Sostituisci elimina tutte le liste attuali. Prima viene salvato un backup.",
+    "importMerge": "Unisci",
+    "importReplace": "Sostituisci tutto",
+    "importCompleteTitle": "Importazione completata",
+    "importCompleteMessage": "Importate {lists} liste e {items} elementi.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "Importazione non riuscita",
+    "importFailedMessage": "Impossibile importare il backup. Le tue liste non sono state modificate. Riprova.",
+    "importRestoreFailedMessage": "L'importazione non è riuscita e non è stato possibile ripristinare le liste precedenti. Importa il backup salvato da Pandoo prima di questa importazione.",    "exportCsv": "Esporta CSV",
+    "csvFailedMessage": "Impossibile scrivere il file. Riprova.",
+    "csvShareFailedMessage": "Impossibile condividere il file. Riprova.",
+    "encryptExport": "Cifra backup",
+    "encryptExportWarning": "Non è possibile recuperare una passphrase smarrita. Se la dimentichi, il backup non potrà essere aperto.",
+    "passphrase": "Passphrase",
+    "confirmPassphrase": "Conferma passphrase",
+    "passphraseMismatch": "Le passphrase non corrispondono.",
+    "archive": "Archivio",
+    "archiveEmpty": "Nessun elemento archiviato",
+    "restore": "Ripristina",
+    "permanentDelete": "Elimina definitivamente",
+    "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata.",
+    "listProgress": "{completed} di {total} completati",
+    "firstRunHeadline": "Benvenuto in Pandoo",
+    "firstRunBody": "Le tue liste restano su questo dispositivo. Creane una qui sotto, poi fissala, rinominala o eliminala dal suo menu.",
+    "firstRunCreateList": "Crea la tua prima lista",
+    "firstRunSample": "Inizia con una lista di esempio",
+    "sampleListName": "Spesa",
+    "sampleItemMilk": "Latte",
+    "sampleItemEggs": "Uova",
+    "sampleItemBread": "Pane",
+    "firstRunSkip": "Salta"
 }

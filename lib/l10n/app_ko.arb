@@ -48,5 +48,54 @@
         "placeholders": {
             "title": {}
         }
-    }
+    },
+    "importBackup": "백업 가져오기",
+    "importPreviewTitle": "백업 가져오기",
+    "importPreviewMessage": "이 백업에는 목록 {lists}개와 항목 {items}개가 있습니다.\n목록 {newLists}개는 새 것이고 {replacedLists}개는 이미 있습니다.\n항목 {newItems}개는 새 것이고 {replacedItems}개는 이미 있습니다.",
+    "@importPreviewMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {},
+            "newLists": {},
+            "replacedLists": {},
+            "newItems": {},
+            "replacedItems": {}
+        }
+    },
+    "importReplaceHint": "바꾸면 현재 목록이 모두 삭제됩니다. 먼저 백업이 저장됩니다.",
+    "importMerge": "병합",
+    "importReplace": "모두 바꾸기",
+    "importCompleteTitle": "가져오기 완료",
+    "importCompleteMessage": "목록 {lists}개와 항목 {items}개를 가져왔습니다.",
+    "@importCompleteMessage": {
+        "placeholders": {
+            "lists": {},
+            "items": {}
+        }
+    },
+    "importFailedTitle": "가져오기 실패",
+    "importFailedMessage": "백업을 가져올 수 없습니다. 목록은 변경되지 않았습니다. 다시 시도하세요.",
+    "importRestoreFailedMessage": "가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.",    "exportCsv": "CSV 내보내기",
+    "csvFailedMessage": "파일을 쓸 수 없습니다. 다시 시도하세요.",
+    "csvShareFailedMessage": "파일을 공유할 수 없습니다. 다시 시도하세요.",
+    "encryptExport": "백업 암호화",
+    "encryptExportWarning": "잃어버린 암호 문구를 복구할 방법은 없습니다. 잊어버리면 백업을 열 수 없습니다.",
+    "passphrase": "암호 문구",
+    "confirmPassphrase": "암호 문구 확인",
+    "passphraseMismatch": "암호 문구가 일치하지 않습니다.",
+    "archive": "보관함",
+    "archiveEmpty": "보관된 항목이 없습니다",
+    "restore": "복원",
+    "permanentDelete": "영구 삭제",
+    "permanentDeleteConfirmation": "\"{listTitle}\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+    "listProgress": "{total}개 중 {completed}개 완료",
+    "firstRunHeadline": "Pandoo에 오신 것을 환영합니다",
+    "firstRunBody": "목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.",
+    "firstRunCreateList": "첫 목록 만들기",
+    "firstRunSample": "샘플 목록으로 시작",
+    "sampleListName": "식료품",
+    "sampleItemMilk": "우유",
+    "sampleItemEggs": "달걀",
+    "sampleItemBread": "빵",
+    "firstRunSkip": "건너뛰기"
 }

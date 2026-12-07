@@ -252,4 +252,142 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Ehtiyat nüsxəni idxal et';
+
+  @override
+  String get importPreviewTitle => 'Ehtiyat nüsxəni idxal et';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Bu ehtiyat nüsxədə $lists siyahı və $items element var.\n$newLists siyahı yenidir və $replacedLists artıq mövcuddur.\n$newItems element yenidir və $replacedItems artıq mövcuddur.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Dəyişdirmə bütün mövcud siyahıları silir. Əvvəlcə ehtiyat nüsxə saxlanılır.';
+
+  @override
+  String get importMerge => 'Birləşdir';
+
+  @override
+  String get importReplace => 'Hamısını dəyişdir';
+
+  @override
+  String get importCompleteTitle => 'İdxal tamamlandı';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists siyahı və $items element idxal edildi.';
+  }
+
+  @override
+  String get importFailedTitle => 'İdxal alınmadı';
+
+  @override
+  String get importFailedMessage =>
+      'Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
+
+  @override
+  String get exportCsv => 'CSV ixrac et';
+
+  @override
+  String get csvFailedMessage => 'Fayl yazıla bilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.';
+
+  @override
+  String get encryptExport => 'Ehtiyat nüsxəni şifrələ';
+
+  @override
+  String get encryptExportWarning =>
+      'İtirilmiş parol ifadəsini bərpa etməyin yolu yoxdur. Onu unutsanız, ehtiyat nüsxə açıla bilməz.';
+
+  @override
+  String get passphrase => 'Parol ifadəsi';
+
+  @override
+  String get confirmPassphrase => 'Parol ifadəsini təsdiqlə';
+
+  @override
+  String get passphraseMismatch => 'Parol ifadələri uyğun gəlmir.';
+
+  @override
+  String get archive => 'Arxiv';
+
+  @override
+  String get archiveEmpty => 'Arxivlənmiş element yoxdur';
+
+  @override
+  String get restore => 'Bərpa et';
+
+  @override
+  String get permanentDelete => 'Birdəfəlik sil';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total işdən $completed tamamlandı';
+  }
+
+  @override
+  String get firstRunHeadline => 'Pandoo-ya xoş gəlmisiniz';
+
+  @override
+  String get firstRunBody =>
+      'Siyahılarınız bu cihazda qalır. Aşağıda birini yaradın, sonra menyusundan bərkidin, adını dəyişin və ya silin.';
+
+  @override
+  String get firstRunCreateList => 'İlk siyahınızı yaradın';
+
+  @override
+  String get firstRunSample => 'Nümunə siyahı ilə başlayın';
+
+  @override
+  String get sampleListName => 'Ərzaq';
+
+  @override
+  String get sampleItemMilk => 'Süd';
+
+  @override
+  String get sampleItemEggs => 'Yumurta';
+
+  @override
+  String get sampleItemBread => 'Çörək';
+
+  @override
+  String get firstRunSkip => 'Keç';
 }

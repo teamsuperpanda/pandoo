@@ -252,4 +252,141 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'Ներմուծել պահուստային պատճեն';
+
+  @override
+  String get importPreviewTitle => 'Ներմուծել պահուստային պատճեն';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'Այս պահուստային պատճենն ունի $lists ցանկ և $items տարր։\n$newLists ցանկ նոր է, իսկ $replacedLists արդեն գոյություն ունի։\n$newItems տարր նոր է, իսկ $replacedItems արդեն գոյություն ունի։';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'Փոխարինելը ջնջում է բոլոր ընթացիկ ցանկերը։ Նախ պահվում է պահուստային պատճեն։';
+
+  @override
+  String get importMerge => 'Միավորել';
+
+  @override
+  String get importReplace => 'Փոխարինել բոլորը';
+
+  @override
+  String get importCompleteTitle => 'Ներմուծումն ավարտված է';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'Ներմուծվեց $lists ցանկ և $items տարր։';
+  }
+
+  @override
+  String get importFailedTitle => 'Ներմուծումը ձախողվեց';
+
+  @override
+  String get importFailedMessage =>
+      'Պահուստային պատճենը չհաջողվեց ներմուծել։ Ձեր ցանկերը չեն փոխվել։ Կրկին փորձեք։';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
+
+  @override
+  String get exportCsv => 'Արտահանել CSV';
+
+  @override
+  String get csvFailedMessage => 'Չհաջողվեց գրել ֆայլը։ Փորձեք կրկին։';
+
+  @override
+  String get csvShareFailedMessage => 'Չհաջողվեց կիսվել ֆայլով։ Փորձեք կրկին։';
+
+  @override
+  String get encryptExport => 'Գաղտնագրել պահուստը';
+
+  @override
+  String get encryptExportWarning =>
+      'Կորսված գաղտնաբառը վերականգնելու հնարավորություն չկա։ Եթե մոռանաք այն, պահուստը հնարավոր չի լինի բացել։';
+
+  @override
+  String get passphrase => 'Գաղտնաբառ';
+
+  @override
+  String get confirmPassphrase => 'Հաստատեք գաղտնաբառը';
+
+  @override
+  String get passphraseMismatch => 'Գաղտնաբառերը չեն համընկնում։';
+
+  @override
+  String get archive => 'Արխիվ';
+
+  @override
+  String get archiveEmpty => 'Արխիվացված տարրեր չկան';
+
+  @override
+  String get restore => 'Վերականգնել';
+
+  @override
+  String get permanentDelete => 'Ընդմիշտ ջնջել';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Ջնջե՞լ \"$listTitle\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed-ը $total-ից ավարտված';
+  }
+
+  @override
+  String get firstRunHeadline => 'Բարի գալուստ Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:';
+
+  @override
+  String get firstRunCreateList => 'Ստեղծել առաջին ցանկը';
+
+  @override
+  String get firstRunSample => 'Սկսել նմուշային ցանկով';
+
+  @override
+  String get sampleListName => 'Մթերք';
+
+  @override
+  String get sampleItemMilk => 'Կաթ';
+
+  @override
+  String get sampleItemEggs => 'Ձու';
+
+  @override
+  String get sampleItemBread => 'Հաց';
+
+  @override
+  String get firstRunSkip => 'Բաց թողնել';
 }

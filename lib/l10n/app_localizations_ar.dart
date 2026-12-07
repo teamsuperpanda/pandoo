@@ -251,4 +251,141 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'استيراد نسخة احتياطية';
+
+  @override
+  String get importPreviewTitle => 'استيراد نسخة احتياطية';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'تحتوي هذه النسخة الاحتياطية على $lists قوائم و$items عناصر.\n$newLists قوائم جديدة و$replacedLists موجودة بالفعل.\n$newItems عناصر جديدة و$replacedItems موجودة بالفعل.';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'الاستبدال يحذف كل القوائم الحالية. يتم حفظ نسخة احتياطية أولاً.';
+
+  @override
+  String get importMerge => 'دمج';
+
+  @override
+  String get importReplace => 'استبدال الكل';
+
+  @override
+  String get importCompleteTitle => 'اكتمل الاستيراد';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return 'تم استيراد $lists قوائم و$items عناصر.';
+  }
+
+  @override
+  String get importFailedTitle => 'فشل الاستيراد';
+
+  @override
+  String get importFailedMessage =>
+      'تعذّر استيراد النسخة الاحتياطية. لم يتم تغيير قوائمك. حاول مرة أخرى.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
+
+  @override
+  String get exportCsv => 'تصدير CSV';
+
+  @override
+  String get csvFailedMessage => 'تعذّرت كتابة الملف. حاول مرة أخرى.';
+
+  @override
+  String get csvShareFailedMessage => 'تعذّرت مشاركة الملف. حاول مرة أخرى.';
+
+  @override
+  String get encryptExport => 'تشفير النسخة الاحتياطية';
+
+  @override
+  String get encryptExportWarning =>
+      'لا توجد طريقة لاستعادة عبارة المرور المفقودة. إذا نسيتها، فلن يمكن فتح النسخة الاحتياطية.';
+
+  @override
+  String get passphrase => 'عبارة المرور';
+
+  @override
+  String get confirmPassphrase => 'تأكيد عبارة المرور';
+
+  @override
+  String get passphraseMismatch => 'عبارتا المرور غير متطابقتين.';
+
+  @override
+  String get archive => 'أرشيف';
+
+  @override
+  String get archiveEmpty => 'لا توجد عناصر مؤرشفة';
+
+  @override
+  String get restore => 'استعادة';
+
+  @override
+  String get permanentDelete => 'حذف نهائي';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'هل تريد حذف \"$listTitle\" نهائيًا؟ لا يمكن التراجع عن ذلك.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'تم إكمال $completed من $total';
+  }
+
+  @override
+  String get firstRunHeadline => 'مرحبًا بك في Pandoo';
+
+  @override
+  String get firstRunBody =>
+      'تبقى قوائمك على هذا الجهاز. أنشئ قائمة أدناه، ثم ثبّتها أو أعد تسميتها أو احذفها من قائمتها.';
+
+  @override
+  String get firstRunCreateList => 'أنشئ قائمتك الأولى';
+
+  @override
+  String get firstRunSample => 'ابدأ بقائمة نموذجية';
+
+  @override
+  String get sampleListName => 'البقالة';
+
+  @override
+  String get sampleItemMilk => 'حليب';
+
+  @override
+  String get sampleItemEggs => 'بيض';
+
+  @override
+  String get sampleItemBread => 'خبز';
+
+  @override
+  String get firstRunSkip => 'تخطٍّ';
 }

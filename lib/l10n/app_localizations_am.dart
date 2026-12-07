@@ -251,4 +251,141 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
+  String get importBackup => 'ምትኬ አስገባ';
+
+  @override
+  String get importPreviewTitle => 'ምትኬ አስገባ';
+
+  @override
+  String importPreviewMessage(
+    Object lists,
+    Object items,
+    Object newLists,
+    Object replacedLists,
+    Object newItems,
+    Object replacedItems,
+  ) {
+    return 'ይህ ምትኬ $lists ዝርዝሮች እና $items ንጥሎች አሉት።\n$newLists ዝርዝሮች አዲስ ናቸው እና $replacedLists አስቀድመው አሉ።\n$newItems ንጥሎች አዲስ ናቸው እና $replacedItems አስቀድመው አሉ።';
+  }
+
+  @override
+  String get importReplaceHint =>
+      'መተካት ሁሉንም አሁን ያሉ ዝርዝሮች ይሰርዛል። መጀመሪያ ምትኬ ይቀመጣል።';
+
+  @override
+  String get importMerge => 'አዋህድ';
+
+  @override
+  String get importReplace => 'ሁሉንም ተካ';
+
+  @override
+  String get importCompleteTitle => 'ማስገባት ተጠናቅቋል';
+
+  @override
+  String importCompleteMessage(Object lists, Object items) {
+    return '$lists ዝርዝሮች እና $items ንጥሎች ገብተዋል።';
+  }
+
+  @override
+  String get importFailedTitle => 'ማስገባት አልተሳካም';
+
+  @override
+  String get importFailedMessage =>
+      'ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
+
+  @override
+  String get exportCsv => 'CSV ላክ';
+
+  @override
+  String get csvFailedMessage => 'ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get csvShareFailedMessage => 'ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get encryptExport => 'ምትኬን ማመስጠር';
+
+  @override
+  String get encryptExportWarning =>
+      'የጠፋ የይለፍ ሐረግ መመለስ የማይቻልበት መንገድ የለም። ከረሱት ምትኬው ሊከፈት አይችልም።';
+
+  @override
+  String get passphrase => 'የይለፍ ሐረግ';
+
+  @override
+  String get confirmPassphrase => 'የይለፍ ሐረግ አረጋግጥ';
+
+  @override
+  String get passphraseMismatch => 'የይለፍ ሐረጎቹ አይመሳሰሉም።';
+
+  @override
+  String get archive => 'መዝገብ';
+
+  @override
+  String get archiveEmpty => 'ምንም የተመዘገቡ ንጥሎች የሉም';
+
+  @override
+  String get restore => 'ወደነበረበት መልስ';
+
+  @override
+  String get permanentDelete => 'እስከመጨረሻ ሰርዝ';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed ከ$total ተጠናቋል';
+  }
+
+  @override
+  String get firstRunHeadline => 'ወደ Pandoo እንኳን በደህና መጡ';
+
+  @override
+  String get firstRunBody =>
+      'ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ከታች አንዱን ይፍጠሩ፣ ከዚያ ከምናሌው ውስጥ ይሰኩት፣ ይሰይሙት ወይም ይሰርዙት።';
+
+  @override
+  String get firstRunCreateList => 'የመጀመሪያ ዝርዝርዎን ይፍጠሩ';
+
+  @override
+  String get firstRunSample => 'በናሙና ዝርዝር ይጀምሩ';
+
+  @override
+  String get sampleListName => 'የግዢ ዝርዝር';
+
+  @override
+  String get sampleItemMilk => 'ወተት';
+
+  @override
+  String get sampleItemEggs => 'እንቁላል';
+
+  @override
+  String get sampleItemBread => 'ዳቦ';
+
+  @override
+  String get firstRunSkip => 'ዝለል';
 }
