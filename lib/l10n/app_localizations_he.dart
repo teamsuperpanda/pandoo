@@ -280,4 +280,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'הייבוא נכשל';
+
+  @override
+  String get importFailedMessage =>
+      'לא ניתן היה לייבא את הגיבוי. הרשימות שלך לא שונו. נסה שוב.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.';
 }

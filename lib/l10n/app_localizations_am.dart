@@ -280,4 +280,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'ማስገባት አልተሳካም';
+
+  @override
+  String get importFailedMessage =>
+      'ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
 }

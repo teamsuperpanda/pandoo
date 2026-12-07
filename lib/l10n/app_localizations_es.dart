@@ -281,6 +281,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Error al importar';
+
+  @override
+  String get importFailedMessage =>
+      'No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -421,4 +429,12 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get importFailedTitle => 'Error al importar';
+
+  @override
+  String get importFailedMessage =>
+      'No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 }

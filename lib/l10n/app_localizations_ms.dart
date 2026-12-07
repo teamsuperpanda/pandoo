@@ -281,4 +281,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import gagal';
+
+  @override
+  String get importFailedMessage =>
+      'Sandaran tidak dapat diimport. Senarai anda tidak diubah. Cuba lagi.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import gagal dan senarai terdahulu anda tidak dapat dipulihkan. Import sandaran yang disimpan Pandoo sebelum import ini.';
 }

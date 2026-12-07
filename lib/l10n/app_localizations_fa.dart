@@ -280,4 +280,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'وارد کردن ناموفق بود';
+
+  @override
+  String get importFailedMessage =>
+      'پشتیبانگیری وارد نشد. فهرستهای شما تغییر نکردهاند. دوباره تلاش کنید.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
 }

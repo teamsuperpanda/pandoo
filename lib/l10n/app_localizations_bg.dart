@@ -281,4 +281,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Импортирането не бе успешно';
+
+  @override
+  String get importFailedMessage =>
+      'Резервното копие не можа да бъде импортирано. Списъците ви не са променени. Опитайте отново.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.';
 }

@@ -281,4 +281,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import ebaõnnestus';
+
+  @override
+  String get importFailedMessage =>
+      'Varukoopiat ei saanud importida. Sinu loendid jäid muutmata. Proovi uuesti.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
 }

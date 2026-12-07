@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import mislukt"
+    "importFailedTitle": "Import mislukt",
+    "importFailedMessage": "De back-up kon niet worden geïmporteerd. Je lijsten zijn niet gewijzigd. Probeer het opnieuw.",
+    "importRestoreFailedMessage": "De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen."
 }

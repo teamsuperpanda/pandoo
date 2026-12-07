@@ -281,4 +281,12 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Увозот не успеа';
+
+  @override
+  String get importFailedMessage =>
+      'Резервната копија не можеше да се увезе. Вашите списоци не се променети. Обидете се повторно.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Увозот не успеа и претходните списоци не можеа да се вратат. Увезете ја резервната копија што Pandoo ја зачува пред овој увоз.';
 }

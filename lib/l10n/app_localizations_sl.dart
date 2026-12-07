@@ -281,4 +281,12 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Uvoz ni uspel';
+
+  @override
+  String get importFailedMessage =>
+      'Varnostne kopije ni bilo mogoče uvoziti. Tvoji seznami niso bili spremenjeni. Poskusi znova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Uvoz ni uspel in prejšnjih seznamov ni bilo mogoče obnoviti. Uvozi varnostno kopijo, ki jo je Pandoo shranil pred tem uvozom.';
 }

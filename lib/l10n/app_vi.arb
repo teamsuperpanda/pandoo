@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Nhập thất bại"
+    "importFailedTitle": "Nhập thất bại",
+    "importFailedMessage": "Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.",
+    "importRestoreFailedMessage": "Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này."
 }

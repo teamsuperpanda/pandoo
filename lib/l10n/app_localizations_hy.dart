@@ -281,4 +281,12 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Ներմուծումը ձախողվեց';
+
+  @override
+  String get importFailedMessage =>
+      'Պահուստային պատճենը չհաջողվեց ներմուծել։ Ձեր ցանկերը չեն փոխվել։ Կրկին փորձեք։';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
 }

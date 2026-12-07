@@ -281,4 +281,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Importul a eșuat';
+
+  @override
+  String get importFailedMessage =>
+      'Copia de siguranță nu a putut fi importată. Listele tale nu au fost modificate. Încearcă din nou.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
 }

@@ -281,4 +281,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'దిగుమతి విఫలమైంది';
+
+  @override
+  String get importFailedMessage =>
+      'బ్యాకప్ దిగుమతి చేయలేకపోయాము. మీ జాబితాలు మారలేదు. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.';
 }

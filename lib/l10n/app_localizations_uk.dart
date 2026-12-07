@@ -281,4 +281,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Не вдалося імпортувати';
+
+  @override
+  String get importFailedMessage =>
+      'Не вдалося імпортувати резервну копію. Ваші списки не змінено. Спробуйте ще раз.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Імпорт не вдався, і попередні списки не вдалося відновити. Імпортуйте резервну копію, яку Pandoo зберіг перед цим імпортом.';
 }

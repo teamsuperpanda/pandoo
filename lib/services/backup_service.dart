@@ -176,8 +176,11 @@ BackupSnapshot parseBackup(String source) {
   }
 
   final schemaVersion = decoded['schemaVersion'];
-  if (schemaVersion is! int) {
+  if (schemaVersion == null) {
     throw const FormatException('Backup is missing the schemaVersion field');
+  }
+  if (schemaVersion is! int) {
+    throw const FormatException('Backup schemaVersion must be a number');
   }
   if (schemaVersion < 1) {
     throw const FormatException(
@@ -219,12 +222,25 @@ BackupSnapshot parseBackup(String source) {
     throw const FormatException('Backup lists must be a list');
   }
 
+  final lists = [
+    for (final entry in listsRaw) _listFromJson(_asMap(entry, 'list')),
+  ];
+  final seenNames = <String>{};
+  for (final list in lists) {
+    if (!seenNames.add(list.name)) {
+      throw FormatException(
+        'Backup has two lists named "${list.name}". Rename one of them in the '
+        'backup file and import it again.',
+      );
+    }
+  }
+
   return BackupSnapshot(
     schemaVersion: schemaVersion,
     hiveSchemaVersion: hiveSchemaRaw as int? ?? 0,
     exportedAt: exportedAt,
     settings: _settingsFromJson(decoded['settings']),
-    lists: [for (final entry in listsRaw) _listFromJson(_asMap(entry, 'list'))],
+    lists: lists,
   );
 }
 
@@ -251,6 +267,16 @@ Settings _settingsFromJson(Object? value) {
 }
 
 ListModel _listFromJson(Map<String, Object?> json) {
+  final name = _asString(json['name'], 'list name').trim();
+  if (name.isEmpty) {
+    throw const FormatException('Backup has a list with an empty name');
+  }
+  if (name.length > ListModel.maxNameLength) {
+    throw FormatException(
+      'Backup list name "$name" is longer than ${ListModel.maxNameLength} '
+      'characters',
+    );
+  }
   final order = json['order'];
   if (order is! int) {
     throw const FormatException('Backup list order must be a number');
@@ -264,7 +290,7 @@ ListModel _listFromJson(Map<String, Object?> json) {
     throw const FormatException('Backup list items must be a list');
   }
   return ListModel(
-    name: _asString(json['name'], 'list name'),
+    name: name,
     order: order,
     pinned: pinned,
     items: [for (final entry in itemsRaw) _itemFromJson(_asMap(entry, 'item'))],
@@ -276,9 +302,18 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
   if (isCompleted is! bool) {
     throw const FormatException('Backup item isCompleted must be a bool');
   }
+  final text = _asString(json['text'], 'item text').trim();
+  if (text.isEmpty) {
+    throw const FormatException('Backup has an item with empty text');
+  }
+  if (text.length > TodoItem.maxTextLength) {
+    throw const FormatException(
+      'Backup item text is longer than ${TodoItem.maxTextLength} characters',
+    );
+  }
   return TodoItem(
     id: _asString(json['id'], 'item id'),
-    text: _asString(json['text'], 'item text'),
+    text: text,
     isCompleted: isCompleted,
   );
 }
@@ -401,12 +436,23 @@ BackupImportPreview previewBackup(
   );
 }
 
+/// What an import did, plus the safety copy written before a replace.
+class BackupImportResult {
+  const BackupImportResult({required this.preview, this.preImportBackup});
+
+  final BackupImportPreview preview;
+
+  /// The backup of the previous library, written in replace mode; null in
+  /// merge mode. The dialog shares it so the user can reach the file.
+  final File? preImportBackup;
+}
+
 /// Validates [picked] and writes it to [storage].
 ///
 /// Replace mode first writes a pre-import backup of the current lists and
 /// settings, so the previous library is recoverable if the user changes their
 /// mind. [StorageService.importLists] rolls back on a partial write.
-Future<BackupImportPreview> importBackup({
+Future<BackupImportResult> importBackup({
   required PickedBackup picked,
   required StorageService storage,
   required Settings settings,
@@ -415,10 +461,18 @@ Future<BackupImportPreview> importBackup({
   DateTime? now,
 }) async {
   final snapshot = parseBackupFile(picked.name, picked.contents);
+  final replace = mode == BackupImportMode.replace;
+  if (replace && snapshot.lists.isEmpty) {
+    throw BackupImportException(
+      '${picked.name} has no lists, so there is nothing to replace. '
+      'Choose merge instead, or import a backup that contains lists.',
+    );
+  }
   final current = storage.getAllLists();
   final preview = previewBackup(snapshot, current);
-  if (mode == BackupImportMode.replace) {
-    await exportBackup(
+  File? preImportBackup;
+  if (replace) {
+    preImportBackup = await exportBackup(
       lists: current,
       settings: settings,
       directory: backupDirectory,
@@ -426,9 +480,6 @@ Future<BackupImportPreview> importBackup({
       hiveSchemaVersion: storage.schemaVersion ?? 0,
     );
   }
-  await storage.importLists(
-    snapshot.lists,
-    replace: mode == BackupImportMode.replace,
-  );
-  return preview;
+  await storage.importLists(snapshot.lists, replace: replace);
+  return BackupImportResult(preview: preview, preImportBackup: preImportBackup);
 }

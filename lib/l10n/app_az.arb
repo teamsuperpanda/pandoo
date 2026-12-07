@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "İdxal alınmadı"
+    "importFailedTitle": "İdxal alınmadı",
+    "importFailedMessage": "Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.",
+    "importRestoreFailedMessage": "İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin."
 }

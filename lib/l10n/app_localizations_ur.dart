@@ -280,4 +280,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'درآمد ناکام';
+
+  @override
+  String get importFailedMessage =>
+      'بیک اپ درآمد نہیں ہو سکا۔ آپ کی فہرستیں تبدیل نہیں ہوئیں۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'درآمد ناکام ہو گئی اور آپ کی پچھلی فہرستیں بحال نہیں ہو سکیں۔ وہ بیک اپ درآمد کریں جو Pandoo نے اس درآمد سے پہلے محفوظ کیا تھا۔';
 }

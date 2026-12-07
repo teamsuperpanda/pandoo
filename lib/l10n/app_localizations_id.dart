@@ -281,4 +281,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Impor gagal';
+
+  @override
+  String get importFailedMessage =>
+      'Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.';
 }

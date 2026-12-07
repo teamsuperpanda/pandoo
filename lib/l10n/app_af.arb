@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Invoer het misluk"
+    "importFailedTitle": "Invoer het misluk",
+    "importFailedMessage": "Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.",
+    "importRestoreFailedMessage": "Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het."
 }

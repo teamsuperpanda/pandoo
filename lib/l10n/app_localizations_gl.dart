@@ -281,4 +281,12 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Produciuse un erro na importación';
+
+  @override
+  String get importFailedMessage =>
+      'Non se puido importar a copia de seguridade. As túas listas non cambiaron. Téntao de novo.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'A importación fallou e non se puideron restaurar as listas anteriores. Importa a copia de seguridade que Pandoo gardou antes desta importación.';
 }

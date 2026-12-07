@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "导入失败"
+    "importFailedTitle": "导入失败",
+    "importFailedMessage": "无法导入备份。你的列表未被更改。请重试。",
+    "importRestoreFailedMessage": "导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。"
 }

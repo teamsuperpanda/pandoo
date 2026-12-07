@@ -13,6 +13,7 @@ import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
+import 'package:pandoo/services/storage_service.dart';
 
 import '../helpers/test_helpers.dart';
 import '../helpers/widget_wrapper.dart';
@@ -221,7 +222,12 @@ void main() {
               ),
               importBackup: (picked, mode) async {
                 applied = mode;
-                return previewBackup(parseBackup(picked.contents), const []);
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
               },
             ),
           ),
@@ -252,7 +258,6 @@ void main() {
       tester,
     ) async {
       var imported = false;
-
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
@@ -261,7 +266,12 @@ void main() {
                   const PickedBackup(name: 'broken.json', contents: '{'),
               importBackup: (picked, mode) async {
                 imported = true;
-                return previewBackup(parseBackup(picked.contents), const []);
+                return BackupImportResult(
+                  preview: previewBackup(
+                    parseBackup(picked.contents),
+                    const [],
+                  ),
+                );
               },
             ),
           ),
@@ -276,6 +286,140 @@ void main() {
       expect(imported, isFalse);
       expect(find.textContaining('broken.json'), findsOneWidget);
       expect(find.text('Import failed'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a replace import shares and names the pre-import backup', (
+      tester,
+    ) async {
+      final document = buildBackupDocument(
+        lists: [ListModel(name: 'Groceries', order: 0)],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 0,
+      );
+      final backup = File('${hiveDir!.path}/pandoo-backup-pre.json');
+      File? shared;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              shareBackup: (file) async {
+                shared = file;
+              },
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(document),
+              ),
+              importBackup: (picked, mode) async => BackupImportResult(
+                preview: previewBackup(parseBackup(picked.contents), const []),
+                preImportBackup: backup,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.tap(find.text('Replace all'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(shared?.path, backup.path);
+      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.textContaining(backup.path), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a failed import uses the import failure message', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(
+                  buildBackupDocument(
+                    lists: [ListModel(name: 'Groceries', order: 0)],
+                    settings: Settings(),
+                    exportedAt: DateTime.utc(2026, 12, 6),
+                    hiveSchemaVersion: 0,
+                  ),
+                ),
+              ),
+              importBackup: (picked, mode) async => throw StateError('disk'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text(
+          'The backup could not be imported. Your lists were not changed. '
+          'Try again.',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a failed rollback asks the user to recover', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              pickBackup: () async => PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: jsonEncode(
+                  buildBackupDocument(
+                    lists: [ListModel(name: 'Groceries', order: 0)],
+                    settings: Settings(),
+                    exportedAt: DateTime.utc(2026, 12, 6),
+                    hiveSchemaVersion: 0,
+                  ),
+                ),
+              ),
+              importBackup: (picked, mode) async =>
+                  throw const LibraryRestoreException('restore failed'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Import backup'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Merge'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text(
+          'The import failed and your previous lists could not be restored. '
+          'Import the backup Pandoo saved before this import.',
+        ),
+        findsOneWidget,
+      );
 
       await tester.pump(const Duration(seconds: 5));
     });

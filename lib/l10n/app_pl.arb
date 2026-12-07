@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import nie powiódł się"
+    "importFailedTitle": "Import nie powiódł się",
+    "importFailedMessage": "Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.",
+    "importRestoreFailedMessage": "Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem."
 }

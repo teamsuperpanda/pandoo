@@ -281,4 +281,12 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Invoer het misluk';
+
+  @override
+  String get importFailedMessage =>
+      'Die rugsteunkopie kon nie ingevoer word nie. Jou lyste is nie verander nie. Probeer weer.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
 }

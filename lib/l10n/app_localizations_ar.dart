@@ -280,4 +280,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'فشل الاستيراد';
+
+  @override
+  String get importFailedMessage =>
+      'تعذّر استيراد النسخة الاحتياطية. لم يتم تغيير قوائمك. حاول مرة أخرى.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
 }

@@ -281,4 +281,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Az importálás sikertelen';
+
+  @override
+  String get importFailedMessage =>
+      'Nem sikerült importálni a biztonsági mentést. A listáid nem változtak. Próbáld újra.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
 }

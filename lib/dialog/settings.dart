@@ -38,7 +38,7 @@ class SettingsDialog extends StatefulWidget {
 
   /// Applies a chosen backup. Defaults to [importBackup]; tests can replace it
   /// to avoid touching Hive.
-  final Future<BackupImportPreview> Function(
+  final Future<BackupImportResult> Function(
     PickedBackup picked,
     BackupImportMode mode,
   )?
@@ -163,7 +163,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     }
   }
 
-  Future<BackupImportPreview> _runImport(
+  Future<BackupImportResult> _runImport(
     PickedBackup picked,
     BackupImportMode mode,
   ) {
@@ -200,13 +200,36 @@ class _SettingsDialogState extends State<SettingsDialog> {
       if (mode == null || !mounted) return;
       final result = await (widget.importBackup ?? _runImport)(picked, mode);
       if (!mounted) return;
+      var message = l10n.importCompleteMessage(
+        result.preview.newLists + result.preview.replacedLists,
+        result.preview.newItems + result.preview.replacedItems,
+      );
+      final backup = result.preImportBackup;
+      if (backup != null) {
+        message = '$message\n${l10n.backupSavedMessage(backup.path)}';
+        try {
+          await (widget.shareBackup ?? shareBackupFile)(backup);
+        } on Object catch (error) {
+          // The import already succeeded; the path is in the message either
+          // way, so a failed share is not an import failure.
+          debugPrint(
+            'SettingsDialog failed to share pre-import backup: $error',
+          );
+        }
+        if (!mounted) return;
+      }
       showAppSnackBar(
         context,
         title: l10n.importCompleteTitle,
-        message: l10n.importCompleteMessage(
-          result.newLists + result.replacedLists,
-          result.newItems + result.replacedItems,
-        ),
+        message: message,
+      );
+    } on LibraryRestoreException catch (error) {
+      debugPrint('SettingsDialog import rollback failed: $error');
+      if (!mounted) return;
+      showErrorSnackBar(
+        context,
+        title: l10n.importFailedTitle,
+        message: l10n.importRestoreFailedMessage,
       );
     } on BackupImportException catch (error) {
       if (!mounted) return;
@@ -221,7 +244,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
       showErrorSnackBar(
         context,
         title: l10n.importFailedTitle,
-        message: l10n.backupFailedMessage,
+        message: l10n.importFailedMessage,
       );
     } finally {
       if (mounted) setState(() => _importing = false);
@@ -401,23 +424,25 @@ class _ImportPreviewDialog extends StatelessWidget {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(l10n.importPreviewTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.importPreviewMessage(
-              preview.newLists + preview.replacedLists,
-              preview.newItems + preview.replacedItems,
-              preview.newLists,
-              preview.replacedLists,
-              preview.newItems,
-              preview.replacedItems,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.importPreviewMessage(
+                preview.newLists + preview.replacedLists,
+                preview.newItems + preview.replacedItems,
+                preview.newLists,
+                preview.replacedLists,
+                preview.newItems,
+                preview.replacedItems,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(l10n.importReplaceHint),
-        ],
+            const SizedBox(height: 12),
+            Text(l10n.importReplaceHint),
+          ],
+        ),
       ),
       actions: [
         TextButton(

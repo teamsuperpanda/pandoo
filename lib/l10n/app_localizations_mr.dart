@@ -281,4 +281,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'आयात अयशस्वी';
+
+  @override
+  String get importFailedMessage =>
+      'बॅकअप आयात करता आला नाही. तुमच्या याद्या बदलल्या नाहीत. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'आयात अयशस्वी झाले आणि तुमच्या आधीच्या याद्या पुनर्संचयित करता आल्या नाहीत. या आयातीपूर्वी Pandoo ने जतन केलेला बॅकअप आयात करा.';
 }

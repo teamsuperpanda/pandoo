@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Error al importar"
+    "importFailedTitle": "Error al importar",
+    "importFailedMessage": "No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.",
+    "importRestoreFailedMessage": "La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación."
 }

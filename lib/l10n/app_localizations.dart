@@ -698,6 +698,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import failed'**
   String get importFailedTitle;
+
+  /// No description provided for @importFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be imported. Your lists were not changed. Try again.'**
+  String get importFailedMessage;
+
+  /// No description provided for @importRestoreFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
+  String get importRestoreFailedMessage;
 }
 
 class _AppLocalizationsDelegate

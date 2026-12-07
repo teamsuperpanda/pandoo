@@ -280,4 +280,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'İçe aktarma başarısız';
+
+  @override
+  String get importFailedMessage =>
+      'Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo\'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.';
 }

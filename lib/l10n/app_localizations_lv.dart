@@ -281,4 +281,12 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Imports neizdevās';
+
+  @override
+  String get importFailedMessage =>
+      'Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
 }

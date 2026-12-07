@@ -308,6 +308,87 @@ void main() {
       );
     });
 
+    test('parseBackup separates a missing and a non-numeric schemaVersion', () {
+      expect(
+        () => parseBackup('{"lists": []}'),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('missing'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": "1", '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true}, "lists": []}',
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('schemaVersion'), contains('number')),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects duplicate list names', () {
+      final document = documentWith([
+        ListModel(name: 'Groceries', order: 0),
+        ListModel(name: 'Groceries', order: 1),
+      ]);
+
+      expect(
+        () => parseBackup(jsonEncode(document)),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            allOf(contains('two lists'), contains('Groceries')),
+          ),
+        ),
+      );
+    });
+
+    test('parseBackup rejects an empty list name and empty item text', () {
+      expect(
+        () => parseBackup(
+          jsonEncode(documentWith([ListModel(name: '  ', order: 0)])),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('empty name'),
+          ),
+        ),
+      );
+      expect(
+        () => parseBackup(
+          jsonEncode(
+            documentWith([
+              ListModel(
+                name: 'A',
+                order: 0,
+                items: [TodoItem(text: '  ')],
+              ),
+            ]),
+          ),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('empty text'),
+          ),
+        ),
+      );
+    });
+
     test('preview counts new and replaced lists and items', () async {
       final storage = StorageService();
       await storage.init(testPath: hiveDir.path);
@@ -385,7 +466,7 @@ void main() {
           ),
         ]);
 
-        await importBackup(
+        final result = await importBackup(
           picked: pickedBackup(document),
           storage: storage,
           settings: Settings(),
@@ -395,14 +476,64 @@ void main() {
         );
 
         expect(storage.getAllLists().map((list) => list.name), ['Groceries']);
-        final backups = backupDir
-            .listSync()
-            .whereType<File>()
-            .where((file) => file.path.contains('pandoo-backup-2026-12-08'))
-            .toList();
-        expect(backups, hasLength(1));
+        final backup = result.preImportBackup;
+        expect(backup, isNotNull);
+        expect(backup!.existsSync(), isTrue);
+        expect(backup.path, contains('pandoo-backup-2026-12-08'));
+        expect(result.preview.replacedLists + result.preview.newLists, 1);
       },
     );
+
+    test('importBackup merge writes no pre-import backup', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      final result = await importBackup(
+        picked: pickedBackup(
+          documentWith([ListModel(name: 'Errands', order: 0)]),
+        ),
+        storage: storage,
+        settings: Settings(),
+        backupDirectory: backupDir,
+      );
+
+      expect(result.preImportBackup, isNull);
+      expect(backupDir.listSync(), isEmpty);
+    });
+
+    test('replace with a backup that has no lists is refused', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final before = storage.getAllLists().map((list) => list.name).toList();
+
+      await expectLater(
+        importBackup(
+          picked: pickedBackup(documentWith(const [])),
+          storage: storage,
+          settings: Settings(),
+          mode: BackupImportMode.replace,
+          backupDirectory: backupDir,
+        ),
+        throwsA(
+          isA<BackupImportException>().having(
+            (error) => error.message,
+            'message',
+            contains('no lists'),
+          ),
+        ),
+      );
+
+      expect(storage.getAllLists().map((list) => list.name), before);
+      expect(storage.getAllLists(), isNotEmpty);
+      expect(backupDir.listSync(), isEmpty);
+
+      // The storage layer refuses the destructive write on its own too.
+      await expectLater(
+        storage.importLists(const [], replace: true),
+        throwsStateError,
+      );
+      expect(storage.getAllLists().map((list) => list.name), before);
+    });
 
     test('importLists rolls back when a replace write fails partway', () async {
       final original = ListModel(
@@ -422,6 +553,22 @@ void main() {
 
       expect(box.snapshot.keys, ['Groceries']);
       expect(box.snapshot['Groceries']!.items.single.text, 'Milk');
+    });
+
+    test('a failed rollback surfaces as LibraryRestoreException', () async {
+      final original = ListModel(
+        name: 'Groceries',
+        order: 0,
+        items: [TodoItem(id: 'item-milk', text: 'Milk')],
+      );
+      StorageService.setTestInstance(_FailAllBox({'Groceries': original}));
+
+      await expectLater(
+        StorageService().importLists([
+          ListModel(name: 'New', order: 0),
+        ], replace: true),
+        throwsA(isA<LibraryRestoreException>()),
+      );
     });
   });
 }
@@ -453,5 +600,28 @@ class _FailOnceBox extends Mock implements Box<ListModel> {
       throw StateError('simulated write failure');
     }
     _data.addAll(entries.cast<String, ListModel>());
+  }
+}
+
+/// In-memory box whose every [putAll] fails, including the rollback restore.
+class _FailAllBox extends Mock implements Box<ListModel> {
+  _FailAllBox(Map<String, ListModel> initial) : _data = {...initial};
+
+  final Map<String, ListModel> _data;
+
+  @override
+  Map<dynamic, ListModel> toMap() => Map.of(_data);
+
+  @override
+  Iterable<dynamic> get keys => _data.keys;
+
+  @override
+  Future<void> deleteAll(Iterable<dynamic> keys) async {
+    keys.forEach(_data.remove);
+  }
+
+  @override
+  Future<void> putAll(Map<dynamic, ListModel> entries) async {
+    throw StateError('simulated write failure');
   }
 }

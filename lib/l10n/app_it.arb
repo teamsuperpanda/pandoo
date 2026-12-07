@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Importazione non riuscita"
+    "importFailedTitle": "Importazione non riuscita",
+    "importFailedMessage": "Impossibile importare il backup. Le tue liste non sono state modificate. Riprova.",
+    "importRestoreFailedMessage": "L'importazione non è riuscita e non è stato possibile ripristinare le liste precedenti. Importa il backup salvato da Pandoo prima di questa importazione."
 }

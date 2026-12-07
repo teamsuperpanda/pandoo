@@ -279,4 +279,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get importFailedTitle => '가져오기 실패';
+
+  @override
+  String get importFailedMessage => '백업을 가져올 수 없습니다. 목록은 변경되지 않았습니다. 다시 시도하세요.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
 }

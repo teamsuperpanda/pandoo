@@ -279,6 +279,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get importFailedTitle => '导入失败';
+
+  @override
+  String get importFailedMessage => '无法导入备份。你的列表未被更改。请重试。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -417,6 +424,13 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get importFailedTitle => '导入失败';
+
+  @override
+  String get importFailedMessage => '无法导入备份。你的列表未被更改。请重试。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -555,6 +569,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get importFailedTitle => '匯入失敗';
+
+  @override
+  String get importFailedMessage => '無法匯入備份。你的清單未被變更。請再試一次。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -693,4 +714,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get importFailedTitle => '匯入失敗';
+
+  @override
+  String get importFailedMessage => '無法匯入備份。你的清單未被變更。請再試一次。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 }

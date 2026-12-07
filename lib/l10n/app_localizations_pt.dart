@@ -281,6 +281,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Falha na importação';
+
+  @override
+  String get importFailedMessage =>
+      'Não foi possível importar a cópia de segurança. As suas listas não foram alteradas. Tente novamente.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -421,6 +429,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get importFailedTitle => 'Falha na importação';
+
+  @override
+  String get importFailedMessage =>
+      'Não foi possível importar o backup. Suas listas não foram alteradas. Tente novamente.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'A importação falhou e não foi possível restaurar suas listas anteriores. Importe o backup que o Pandoo salvou antes desta importação.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -561,4 +577,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get importFailedTitle => 'Falha na importação';
+
+  @override
+  String get importFailedMessage =>
+      'Não foi possível importar a cópia de segurança. As suas listas não foram alteradas. Tente novamente.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação.';
 }

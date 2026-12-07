@@ -281,4 +281,12 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'တင်သွင်းမှု မအောင်မြင်ပါ';
+
+  @override
+  String get importFailedMessage =>
+      'အရန်ကူးချက်ကို တင်သွင်း၍ မရပါ။ သင့်စာရင်းများ မပြောင်းလဲပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
 }

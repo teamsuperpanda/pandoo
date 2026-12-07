@@ -281,4 +281,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import nie powiódł się';
+
+  @override
+  String get importFailedMessage =>
+      'Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.';
 }

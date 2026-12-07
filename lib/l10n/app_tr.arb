@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "İçe aktarma başarısız"
+    "importFailedTitle": "İçe aktarma başarısız",
+    "importFailedMessage": "Yedek içe aktarılamadı. Listeleriniz değiştirilmedi. Tekrar deneyin.",
+    "importRestoreFailedMessage": "İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın."
 }

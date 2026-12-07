@@ -280,4 +280,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'आयात विफल';
+
+  @override
+  String get importFailedMessage =>
+      'बैकअप आयात नहीं हो सका। आपकी सूचियाँ नहीं बदली गईं। फिर से प्रयास करें।';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'आयात विफल रहा और आपकी पिछली सूचियाँ पुनर्स्थापित नहीं हो सकीं। इस आयात से पहले Pandoo द्वारा सहेजा गया बैकअप आयात करें।';
 }

@@ -281,4 +281,12 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'იმპორტი ვერ მოხერხდა';
+
+  @override
+  String get importFailedMessage =>
+      'სარეზერვო ასლის იმპორტი ვერ მოხერხდა. თქვენი სიები არ შეცვლილა. სცადეთ ხელახლა.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
 }

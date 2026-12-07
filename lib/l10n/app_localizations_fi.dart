@@ -281,4 +281,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Tuonti epäonnistui';
+
+  @override
+  String get importFailedMessage =>
+      'Varmuuskopiota ei voitu tuoda. Luettelojasi ei muutettu. Yritä uudelleen.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.';
 }

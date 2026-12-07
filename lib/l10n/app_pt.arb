@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Falha na importação"
+    "importFailedTitle": "Falha na importação",
+    "importFailedMessage": "Não foi possível importar a cópia de segurança. As suas listas não foram alteradas. Tente novamente.",
+    "importRestoreFailedMessage": "A importação falhou e não foi possível restaurar as listas anteriores. Importe a cópia de segurança que o Pandoo guardou antes desta importação."
 }

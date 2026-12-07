@@ -281,4 +281,12 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'આયાત નિષ્ફળ થઈ';
+
+  @override
+  String get importFailedMessage =>
+      'બેકઅપ આયાત કરી શકાયો નહીં. તમારી સૂચિઓ બદલાઈ નથી. ફરી પ્રયાસ કરો.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'આયાત નિષ્ફળ ગઈ અને તમારી અગાઉની સૂચિઓ પુનઃસ્થાપિત કરી શકાઈ નહીં. આ આયાત પહેલાં Pandoo એ સાચવેલો બેકઅપ આયાત કરો.';
 }

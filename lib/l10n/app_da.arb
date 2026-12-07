@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import mislykkedes"
+    "importFailedTitle": "Import mislykkedes",
+    "importFailedMessage": "Sikkerhedskopien kunne ikke importeres. Dine lister er ikke ændret. Prøv igen.",
+    "importRestoreFailedMessage": "Importen mislykkedes, og dine tidligere lister kunne ikke gendannes. Importér den sikkerhedskopi, som Pandoo gemte før denne import."
 }

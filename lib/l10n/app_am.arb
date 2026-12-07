@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "ማስገባት አልተሳካም"
+    "importFailedTitle": "ማስገባት አልተሳካም",
+    "importFailedMessage": "ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።",
+    "importRestoreFailedMessage": "ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።"
 }

@@ -281,4 +281,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'İdxal alınmadı';
+
+  @override
+  String get importFailedMessage =>
+      'Ehtiyat nüsxəni idxal etmək mümkün olmadı. Siyahılarınız dəyişdirilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
 }

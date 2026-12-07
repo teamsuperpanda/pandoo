@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import zlyhal"
+    "importFailedTitle": "Import zlyhal",
+    "importFailedMessage": "Zálohu sa nepodarilo importovať. Vaše zoznamy neboli zmenené. Skúste to znova.",
+    "importRestoreFailedMessage": "Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom."
 }

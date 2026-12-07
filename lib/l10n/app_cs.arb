@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import se nezdařil"
+    "importFailedTitle": "Import se nezdařil",
+    "importFailedMessage": "Zálohu se nepodařilo importovat. Vaše seznamy nebyly změněny. Zkuste to znovu.",
+    "importRestoreFailedMessage": "Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem."
 }

@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Import gagal"
+    "importFailedTitle": "Import gagal",
+    "importFailedMessage": "Sandaran tidak dapat diimport. Senarai anda tidak diubah. Cuba lagi.",
+    "importRestoreFailedMessage": "Import gagal dan senarai terdahulu anda tidak dapat dipulihkan. Import sandaran yang disimpan Pandoo sebelum import ini."
 }

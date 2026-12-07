@@ -281,4 +281,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Nhập thất bại';
+
+  @override
+  String get importFailedMessage =>
+      'Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
 }

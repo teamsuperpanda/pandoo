@@ -281,4 +281,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import zlyhal';
+
+  @override
+  String get importFailedMessage =>
+      'Zálohu sa nepodarilo importovať. Vaše zoznamy neboli zmenené. Skúste to znova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom.';
 }

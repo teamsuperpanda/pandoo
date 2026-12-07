@@ -281,4 +281,12 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Импорт амжилтгүй боллоо';
+
+  @override
+  String get importFailedMessage =>
+      'Нөөц хуулбарыг импортлож чадсангүй. Таны жагсаалтууд өөрчлөгдөөгүй. Дахин оролдоно уу.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
 }

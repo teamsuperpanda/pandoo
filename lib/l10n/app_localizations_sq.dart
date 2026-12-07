@@ -281,4 +281,12 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Importimi dështoi';
+
+  @override
+  String get importFailedMessage =>
+      'Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
 }

@@ -281,4 +281,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'இறக்குமதி தோல்வியடைந்தது';
+
+  @override
+  String get importFailedMessage =>
+      'காப்புப்பிரதியை இறக்குமதி செய்ய முடியவில்லை. உங்கள் பட்டியல்கள் மாற்றப்படவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.';
 }

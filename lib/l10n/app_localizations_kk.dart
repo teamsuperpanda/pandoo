@@ -281,4 +281,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Импорт сәтсіз аяқталды';
+
+  @override
+  String get importFailedMessage =>
+      'Сақтық көшірмені импорттау мүмкін болмады. Тізімдеріңіз өзгерген жоқ. Қайталап көріңіз.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
 }

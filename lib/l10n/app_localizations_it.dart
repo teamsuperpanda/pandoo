@@ -281,4 +281,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Importazione non riuscita';
+
+  @override
+  String get importFailedMessage =>
+      'Impossibile importare il backup. Le tue liste non sono state modificate. Riprova.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importazione non è riuscita e non è stato possibile ripristinare le liste precedenti. Importa il backup salvato da Pandoo prima di questa importazione.';
 }

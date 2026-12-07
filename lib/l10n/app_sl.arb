@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Uvoz ni uspel"
+    "importFailedTitle": "Uvoz ni uspel",
+    "importFailedMessage": "Varnostne kopije ni bilo mogoče uvoziti. Tvoji seznami niso bili spremenjeni. Poskusi znova.",
+    "importRestoreFailedMessage": "Uvoz ni uspel in prejšnjih seznamov ni bilo mogoče obnoviti. Uvozi varnostno kopijo, ki jo je Pandoo shranil pred tem uvozom."
 }

@@ -281,4 +281,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'La importació ha fallat';
+
+  @override
+  String get importFailedMessage =>
+      'No s\'ha pogut importar la còpia de seguretat. Les teves llistes no s\'han modificat. Torna-ho a provar.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'La importació ha fallat i no s\'han pogut restaurar les llistes anteriors. Importa la còpia de seguretat que Pandoo va desar abans d\'aquesta importació.';
 }

@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Importuoti nepavyko"
+    "importFailedTitle": "Importuoti nepavyko",
+    "importFailedMessage": "Nepavyko importuoti atsarginės kopijos. Jūsų sąrašai nepakeisti. Bandykite dar kartą.",
+    "importRestoreFailedMessage": "Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą."
 }

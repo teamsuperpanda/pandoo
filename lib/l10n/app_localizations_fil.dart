@@ -281,4 +281,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Nabigo ang pag-import';
+
+  @override
+  String get importFailedMessage =>
+      'Hindi ma-import ang backup. Hindi nabago ang iyong mga listahan. Subukan muli.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.';
 }

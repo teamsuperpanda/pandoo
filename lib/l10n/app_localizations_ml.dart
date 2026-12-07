@@ -281,4 +281,12 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'ഇറക്കുമതി പരാജയപ്പെട്ടു';
+
+  @override
+  String get importFailedMessage =>
+      'ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യാനായില്ല. നിങ്ങളുടെ ലിസ്റ്റുകൾ മാറ്റിയിട്ടില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'ഇറക്കുമതി പരാജയപ്പെട്ടു, മുൻ ലിസ്റ്റുകൾ പുനഃസ്ഥാപിക്കാനായില്ല. ഈ ഇറക്കുമതിക്ക് മുമ്പ് Pandoo സംരക്ഷിച്ച ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക.';
 }

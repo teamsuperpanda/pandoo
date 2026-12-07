@@ -281,4 +281,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import se nezdařil';
+
+  @override
+  String get importFailedMessage =>
+      'Zálohu se nepodařilo importovat. Vaše seznamy nebyly změněny. Zkuste to znovu.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.';
 }

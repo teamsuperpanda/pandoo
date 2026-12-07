@@ -281,4 +281,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Η εισαγωγή απέτυχε';
+
+  @override
+  String get importFailedMessage =>
+      'Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας. Οι λίστες σας δεν άλλαξαν. Δοκιμάστε ξανά.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.';
 }

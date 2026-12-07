@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "הייבוא נכשל"
+    "importFailedTitle": "הייבוא נכשל",
+    "importFailedMessage": "לא ניתן היה לייבא את הגיבוי. הרשימות שלך לא שונו. נסה שוב.",
+    "importRestoreFailedMessage": "הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה."
 }

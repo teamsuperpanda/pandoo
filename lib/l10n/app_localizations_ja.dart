@@ -279,4 +279,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'インポートに失敗しました';
+
+  @override
+  String get importFailedMessage =>
+      'バックアップを読み込めませんでした。リストは変更されていません。もう一度お試しください。';
+
+  @override
+  String get importRestoreFailedMessage =>
+      '読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。';
 }

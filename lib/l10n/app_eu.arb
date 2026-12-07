@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Inportazioak huts egin du"
+    "importFailedTitle": "Inportazioak huts egin du",
+    "importFailedMessage": "Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.",
+    "importRestoreFailedMessage": "Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia."
 }

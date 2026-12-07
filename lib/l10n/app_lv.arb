@@ -73,5 +73,7 @@
             "items": {}
         }
     },
-    "importFailedTitle": "Imports neizdevās"
+    "importFailedTitle": "Imports neizdevās",
+    "importFailedMessage": "Neizdevās importēt dublējumu. Jūsu saraksti nav mainīti. Mēģiniet vēlreiz.",
+    "importRestoreFailedMessage": "Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa."
 }

@@ -281,4 +281,12 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Importuoti nepavyko';
+
+  @override
+  String get importFailedMessage =>
+      'Nepavyko importuoti atsarginės kopijos. Jūsų sąrašai nepakeisti. Bandykite dar kartą.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.';
 }

@@ -280,4 +280,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'আমদানি ব্যর্থ হয়েছে';
+
+  @override
+  String get importFailedMessage =>
+      'ব্যাকআপটি আমদানি করা যায়নি। আপনার তালিকাগুলি পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
 }

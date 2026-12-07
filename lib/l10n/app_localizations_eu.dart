@@ -281,4 +281,12 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Inportazioak huts egin du';
+
+  @override
+  String get importFailedMessage =>
+      'Ezin izan da segurtasun-kopia inportatu. Zure zerrendak ez dira aldatu. Saiatu berriro.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
 }

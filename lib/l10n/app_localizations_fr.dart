@@ -281,6 +281,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -421,6 +429,14 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -561,4 +577,12 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get importFailedTitle => 'Échec de l\'importation';
+
+  @override
+  String get importFailedMessage =>
+      'La sauvegarde n\'a pas pu être importée. Vos listes n\'ont pas été modifiées. Réessayez.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
 }

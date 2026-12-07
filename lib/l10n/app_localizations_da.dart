@@ -281,4 +281,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get importFailedTitle => 'Import mislykkedes';
+
+  @override
+  String get importFailedMessage =>
+      'Sikkerhedskopien kunne ikke importeres. Dine lister er ikke ændret. Prøv igen.';
+
+  @override
+  String get importRestoreFailedMessage =>
+      'Importen mislykkedes, og dine tidligere lister kunne ikke gendannes. Importér den sikkerhedskopi, som Pandoo gemte før denne import.';
 }
