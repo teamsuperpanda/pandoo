@@ -299,4 +299,14 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Nepavyko bendrinti failo. Bandykite dar kartą.';
+
+  @override
+  String get encryptExport => 'Šifruoti atsarginę kopiją';
+
+  @override
+  String get encryptExportWarning =>
+      'Pamirštos slaptafrazės atkurti neįmanoma. Jei ją pamiršite, atsarginės kopijos atidaryti nepavyks.';
+
+  @override
+  String get passphrase => 'Slaptafrazė';
 }

@@ -299,4 +299,14 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'கோப்பைப் பகிர முடியவில்லை. மீண்டும் முயல்க.';
+
+  @override
+  String get encryptExport => 'காப்புப்பிரதியை மறையாக்கு';
+
+  @override
+  String get encryptExportWarning =>
+      'இழந்த கடவுச்சொற்றொடரை மீட்டெடுக்க வழியில்லை. அதை மறந்துவிட்டால், காப்புப்பிரதியைத் திறக்க முடியாது.';
+
+  @override
+  String get passphrase => 'கடவுச்சொற்றொடர்';
 }

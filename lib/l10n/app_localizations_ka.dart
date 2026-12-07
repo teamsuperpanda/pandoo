@@ -299,4 +299,14 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ფაილის გაზიარება ვერ მოხერხდა. სცადეთ ხელახლა.';
+
+  @override
+  String get encryptExport => 'სარეზერვო ასლის დაშიფვრა';
+
+  @override
+  String get encryptExportWarning =>
+      'დაკარგული პაროლის ფრაზის აღდგენის გზა არ არსებობს. თუ დაგავიწყდებათ, სარეზერვო ასლი ვერ გაიხსნება.';
+
+  @override
+  String get passphrase => 'პაროლის ფრაზა';
 }

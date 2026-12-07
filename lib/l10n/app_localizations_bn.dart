@@ -298,4 +298,14 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ফাইলটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get encryptExport => 'ব্যাকআপ এনক্রিপ্ট করুন';
+
+  @override
+  String get encryptExportWarning =>
+      'হারানো পাসফ্রেজ পুনরুদ্ধারের কোনো উপায় নেই। এটি ভুলে গেলে ব্যাকআপ খোলা যাবে না।';
+
+  @override
+  String get passphrase => 'পাসফ্রেজ';
 }

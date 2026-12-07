@@ -299,4 +299,14 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не вдалося поділитися файлом. Спробуйте ще раз.';
+
+  @override
+  String get encryptExport => 'Зашифрувати резервну копію';
+
+  @override
+  String get encryptExportWarning =>
+      'Відновити втрачену парольну фразу неможливо. Якщо ви її забудете, резервну копію не можна буде відкрити.';
+
+  @override
+  String get passphrase => 'Парольна фраза';
 }

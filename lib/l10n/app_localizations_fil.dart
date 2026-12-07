@@ -298,4 +298,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Hindi maibahagi ang file. Subukan ulit.';
+
+  @override
+  String get encryptExport => 'I-encrypt ang backup';
+
+  @override
+  String get encryptExportWarning =>
+      'Walang paraan upang mabawi ang nawalang passphrase. Kung makalimutan mo ito, hindi mabubuksan ang backup.';
+
+  @override
+  String get passphrase => 'Passphrase';
 }

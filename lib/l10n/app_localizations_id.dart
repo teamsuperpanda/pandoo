@@ -298,4 +298,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'File tidak dapat dibagikan. Coba lagi.';
+
+  @override
+  String get encryptExport => 'Enkripsi cadangan';
+
+  @override
+  String get encryptExportWarning =>
+      'Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.';
+
+  @override
+  String get passphrase => 'Frasa sandi';
 }

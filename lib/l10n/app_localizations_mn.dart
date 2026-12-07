@@ -299,4 +299,14 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлыг хуваалцаж чадсангүй. Дахин оролдоно уу.';
+
+  @override
+  String get encryptExport => 'Нөөц хуулбарыг шифрлэх';
+
+  @override
+  String get encryptExportWarning =>
+      'Алдагдсан нууц үгийг сэргээх арга байхгүй. Хэрэв мартвал нөөц хуулбарыг нээх боломжгүй.';
+
+  @override
+  String get passphrase => 'Нууц үг';
 }

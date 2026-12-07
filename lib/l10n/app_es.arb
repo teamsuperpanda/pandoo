@@ -77,5 +77,8 @@
     "importFailedMessage": "No se pudo importar la copia de seguridad. Tus listas no se han modificado. Inténtalo de nuevo.",
     "importRestoreFailedMessage": "La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.",    "exportCsv": "Exportar CSV",
     "csvFailedMessage": "No se pudo escribir el archivo. Inténtalo de nuevo.",
-    "csvShareFailedMessage": "No se pudo compartir el archivo. Inténtalo de nuevo."
+    "csvShareFailedMessage": "No se pudo compartir el archivo. Inténtalo de nuevo.",
+    "encryptExport": "Cifrar copia de seguridad",
+    "encryptExportWarning": "No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir la copia de seguridad.",
+    "passphrase": "Contraseña"
 }

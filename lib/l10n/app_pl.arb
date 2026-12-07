@@ -77,5 +77,8 @@
     "importFailedMessage": "Nie udało się zaimportować kopii zapasowej. Twoje listy nie zostały zmienione. Spróbuj ponownie.",
     "importRestoreFailedMessage": "Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.",    "exportCsv": "Eksportuj CSV",
     "csvFailedMessage": "Nie udało się zapisać pliku. Spróbuj ponownie.",
-    "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie."
+    "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie.",
+    "encryptExport": "Zaszyfruj kopię zapasową",
+    "encryptExportWarning": "Nie ma sposobu na odzyskanie utraconej frazy hasła. Jeśli ją zapomnisz, kopii zapasowej nie będzie można otworzyć.",
+    "passphrase": "Fraza hasła"
 }

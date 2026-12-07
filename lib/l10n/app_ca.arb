@@ -77,5 +77,8 @@
     "importFailedMessage": "No s'ha pogut importar la còpia de seguretat. Les teves llistes no s'han modificat. Torna-ho a provar.",
     "importRestoreFailedMessage": "La importació ha fallat i no s'han pogut restaurar les llistes anteriors. Importa la còpia de seguretat que Pandoo va desar abans d'aquesta importació.",    "exportCsv": "Exporta CSV",
     "csvFailedMessage": "No s'ha pogut escriure el fitxer. Torna-ho a provar.",
-    "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar."
+    "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar.",
+    "encryptExport": "Xifra la còpia de seguretat",
+    "encryptExportWarning": "No hi ha cap manera de recuperar una contrasenya perduda. Si l'oblides, la còpia de seguretat no es podrà obrir.",
+    "passphrase": "Contrasenya"
 }

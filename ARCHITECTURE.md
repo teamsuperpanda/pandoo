@@ -41,7 +41,7 @@ pandoo/
 │   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
-│   │   ├── backup_service.dart      # Versioned JSON backup export and parser
+│   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
@@ -137,8 +137,12 @@ directory; a second export on the same day gets `-2`, then `-3`, and so on,
 so an earlier backup is never overwritten. The settings dialog exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
 and shows the path in a snackbar (or an error snackbar if writing or sharing
-fails). `parseBackup` accepts only `schemaVersion` 1 and reads the document
-back; it powers the round-trip test and is the base for import.
+fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
+wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
+the passphrase) before writing; import detects the wrapper and asks for the
+passphrase, failing cleanly on a wrong one. `parseBackup` accepts only
+`schemaVersion` 1 and reads the document back; it powers the round-trip test
+and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
 (`text`, `completed`, CRLF line ends, fields quoted when they hold a comma,

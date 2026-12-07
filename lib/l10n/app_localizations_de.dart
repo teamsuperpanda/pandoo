@@ -300,4 +300,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Die Datei konnte nicht geteilt werden. Versuche es erneut.';
+
+  @override
+  String get encryptExport => 'Backup verschlüsseln';
+
+  @override
+  String get encryptExportWarning =>
+      'Eine verlorene Passphrase kann nicht wiederhergestellt werden. Wenn Sie sie vergessen, lässt sich das Backup nicht öffnen.';
+
+  @override
+  String get passphrase => 'Passphrase';
 }

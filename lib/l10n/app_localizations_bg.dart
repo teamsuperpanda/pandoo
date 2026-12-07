@@ -300,4 +300,14 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлът не можа да бъде споделен. Опитайте отново.';
+
+  @override
+  String get encryptExport => 'Шифроване на резервното копие';
+
+  @override
+  String get encryptExportWarning =>
+      'Няма начин да се възстанови загубена парола. Ако я забравите, резервното копие не може да бъде отворено.';
+
+  @override
+  String get passphrase => 'Парола';
 }

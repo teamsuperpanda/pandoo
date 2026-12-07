@@ -300,4 +300,14 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Fișierul nu a putut fi partajat. Încearcă din nou.';
+
+  @override
+  String get encryptExport => 'Criptează copia de rezervă';
+
+  @override
+  String get encryptExportWarning =>
+      'Nu există nicio modalitate de a recupera o frază de acces pierdută. Dacă o uitați, copia de rezervă nu va putea fi deschisă.';
+
+  @override
+  String get passphrase => 'Frază de acces';
 }

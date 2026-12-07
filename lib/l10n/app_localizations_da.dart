@@ -298,4 +298,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Filen kunne ikke deles. Prøv igen.';
+
+  @override
+  String get encryptExport => 'Kryptér backup';
+
+  @override
+  String get encryptExportWarning =>
+      'Der er ingen måde at gendanne en mistet adgangsfrase. Hvis du glemmer den, kan backuppen ikke åbnes.';
+
+  @override
+  String get passphrase => 'Adgangsfrase';
 }

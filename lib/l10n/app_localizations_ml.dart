@@ -298,4 +298,14 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'ഫയൽ പങ്കിടാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get encryptExport => 'ബാക്ക്അപ്പ് എൻക്രിപ്റ്റ് ചെയ്യുക';
+
+  @override
+  String get encryptExportWarning =>
+      'നഷ്ടപ്പെട്ട പാസ്ഫ്രേസ് വീണ്ടെടുക്കാൻ മാർഗമില്ല. അത് മറന്നാൽ ബാക്ക്അപ്പ് തുറക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get passphrase => 'പാസ്ഫ്രേസ്';
 }

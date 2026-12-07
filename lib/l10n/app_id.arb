@@ -77,5 +77,8 @@
     "importFailedMessage": "Backup tidak dapat diimpor. Daftar Anda tidak diubah. Coba lagi.",
     "importRestoreFailedMessage": "Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.",    "exportCsv": "Ekspor CSV",
     "csvFailedMessage": "File tidak dapat ditulis. Coba lagi.",
-    "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi."
+    "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi.",
+    "encryptExport": "Enkripsi cadangan",
+    "encryptExportWarning": "Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.",
+    "passphrase": "Frasa sandi"
 }

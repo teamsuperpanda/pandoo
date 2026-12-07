@@ -297,4 +297,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Dosya paylaşılamadı. Tekrar deneyin.';
+
+  @override
+  String get encryptExport => 'Yedeği şifrele';
+
+  @override
+  String get encryptExportWarning =>
+      'Kaybolan parola ifadesini kurtarmanın bir yolu yoktur. Unutursanız yedek açılamaz.';
+
+  @override
+  String get passphrase => 'Parola ifadesi';
 }

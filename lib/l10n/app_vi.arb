@@ -77,5 +77,8 @@
     "importFailedMessage": "Không thể nhập bản sao lưu. Danh sách của bạn không bị thay đổi. Hãy thử lại.",
     "importRestoreFailedMessage": "Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.",    "exportCsv": "Xuất CSV",
     "csvFailedMessage": "Không thể ghi tệp. Thử lại.",
-    "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại."
+    "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại.",
+    "encryptExport": "Mã hóa bản sao lưu",
+    "encryptExportWarning": "Không có cách nào khôi phục cụm mật khẩu đã mất. Nếu quên, bạn sẽ không thể mở bản sao lưu.",
+    "passphrase": "Cụm mật khẩu"
 }

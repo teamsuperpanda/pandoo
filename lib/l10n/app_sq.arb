@@ -77,5 +77,8 @@
     "importFailedMessage": "Rezervimi nuk mund të importohej. Listat e tua nuk u ndryshuan. Provo përsëri.",
     "importRestoreFailedMessage": "Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.",    "exportCsv": "Eksporto CSV",
     "csvFailedMessage": "Skedari nuk mund të shkruhej. Provo përsëri.",
-    "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri."
+    "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri.",
+    "encryptExport": "Enkripto kopjen rezervë",
+    "encryptExportWarning": "Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.",
+    "passphrase": "Frazë"
 }

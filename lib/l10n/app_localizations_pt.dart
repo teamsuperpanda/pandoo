@@ -300,6 +300,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível partilhar o ficheiro. Tente novamente.';
+
+  @override
+  String get encryptExport => 'Criptografar cópia de segurança';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.';
+
+  @override
+  String get passphrase => 'Frase-passe';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -459,6 +469,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível compartilhar o arquivo. Tente novamente.';
+
+  @override
+  String get encryptExport => 'Criptografar backup';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há como recuperar uma frase-senha perdida. Se você esquecê-la, o backup não poderá ser aberto.';
+
+  @override
+  String get passphrase => 'Frase-senha';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -618,4 +638,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get csvShareFailedMessage =>
       'Não foi possível partilhar o ficheiro. Tente novamente.';
+
+  @override
+  String get encryptExport => 'Criptografar cópia de segurança';
+
+  @override
+  String get encryptExportWarning =>
+      'Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.';
+
+  @override
+  String get passphrase => 'Frase-passe';
 }

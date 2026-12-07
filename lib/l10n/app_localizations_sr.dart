@@ -299,4 +299,14 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Није могуће поделити датотеку. Покушајте поново.';
+
+  @override
+  String get encryptExport => 'Шифрирај резервну копију';
+
+  @override
+  String get encryptExportWarning =>
+      'Изгубљену лозинку није могуће вратити. Ако је заборавите, резервна копија се неће моћи отворити.';
+
+  @override
+  String get passphrase => 'Лозинка';
 }

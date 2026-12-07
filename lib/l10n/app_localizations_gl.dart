@@ -300,4 +300,14 @@ class AppLocalizationsGl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Non se puido compartir o ficheiro. Téntao de novo.';
+
+  @override
+  String get encryptExport => 'Cifrar a copia de seguridade';
+
+  @override
+  String get encryptExportWarning =>
+      'Non hai forma de recuperar un contrasinal perdido. Se o esqueceres, non se poderá abrir a copia de seguridade.';
+
+  @override
+  String get passphrase => 'Contrasinal';
 }

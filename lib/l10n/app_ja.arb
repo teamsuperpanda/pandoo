@@ -77,5 +77,8 @@
     "importFailedMessage": "バックアップを読み込めませんでした。リストは変更されていません。もう一度お試しください。",
     "importRestoreFailedMessage": "読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。",    "exportCsv": "CSV をエクスポート",
     "csvFailedMessage": "ファイルを書き込めませんでした。もう一度お試しください。",
-    "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。"
+    "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。",
+    "encryptExport": "バックアップを暗号化",
+    "encryptExportWarning": "失ったパスフレーズを復元する方法はありません。忘れた場合、バックアップを開けなくなります。",
+    "passphrase": "パスフレーズ"
 }

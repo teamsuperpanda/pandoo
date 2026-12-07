@@ -298,4 +298,14 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'ဖိုင်ကို မျှဝေ၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
+
+  @override
+  String get encryptExport => 'အရန်သိမ်းဆည်းမှုကို ကုဒ်ဝှက်ပါ';
+
+  @override
+  String get encryptExportWarning =>
+      'ပျောက်ဆုံးသွားသော စကားဝှက်ကို ပြန်လည်ရယူရန် နည်းလမ်းမရှိပါ။ မေ့သွားပါက အရန်သိမ်းဆည်းမှုကို ဖွင့်၍မရပါ။';
+
+  @override
+  String get passphrase => 'စကားဝှက်';
 }

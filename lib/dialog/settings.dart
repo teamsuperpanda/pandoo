@@ -29,8 +29,9 @@ class SettingsDialog extends StatefulWidget {
   final Future<void> Function(File file)? shareBackup;
 
   /// Runs the export. Defaults to [exportBackup]; tests can replace it to skip
-  /// the isolate that [exportBackup] uses.
-  final Future<File> Function()? exportBackup;
+  /// the isolate that [exportBackup] uses. The argument is the passphrase when
+  /// the user asked for an encrypted backup, and null for a plain one.
+  final Future<File> Function(String? passphrase)? exportBackup;
 
   /// Chooses a backup file. Defaults to [pickBackupFile]; tests inject a fake
   /// so no platform channel is touched.
@@ -54,6 +55,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
   late bool _fabAnimation;
   bool _exporting = false;
   bool _importing = false;
+  bool _encryptExport = false;
 
   @override
   void initState() {
@@ -123,7 +125,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     );
   }
 
-  Future<File> _runExport() {
+  Future<File> _runExport(String? passphrase) {
     final settings = SettingsService();
     return exportBackup(
       lists: StorageService().getAllLists(),
@@ -134,15 +136,24 @@ class _SettingsDialogState extends State<SettingsDialog> {
       ),
       directory: widget.backupDirectory,
       hiveSchemaVersion: StorageService().schemaVersion ?? 0,
+      passphrase: passphrase,
     );
   }
 
   Future<void> _exportBackup() async {
     if (_exporting) return;
     final l10n = context.l10n;
+    String? passphrase;
+    if (_encryptExport) {
+      passphrase = await showDialog<String>(
+        context: context,
+        builder: (context) => const _PassphraseDialog(encrypting: true),
+      );
+      if (passphrase == null || !mounted) return;
+    }
     setState(() => _exporting = true);
     try {
-      final file = await (widget.exportBackup ?? _runExport)();
+      final file = await (widget.exportBackup ?? _runExport)(passphrase);
       await (widget.shareBackup ?? shareBackupFile)(file);
       if (!mounted) return;
       showAppSnackBar(
@@ -188,8 +199,19 @@ class _SettingsDialogState extends State<SettingsDialog> {
     try {
       final picked = await (widget.pickBackup ?? pickBackupFile)();
       if (picked == null) return;
+      if (!mounted) return;
+      var contents = picked.contents;
+      if (isEncryptedBackup(contents)) {
+        final passphrase = await showDialog<String>(
+          context: context,
+          builder: (context) => const _PassphraseDialog(encrypting: false),
+        );
+        if (passphrase == null || !mounted) return;
+        contents = await decryptBackup(picked.name, contents, passphrase);
+        if (!mounted) return;
+      }
       final preview = previewBackup(
-        parseBackupFile(picked.name, picked.contents),
+        parseBackupFile(picked.name, contents),
         StorageService().getAllLists(),
       );
       if (!mounted) return;
@@ -198,7 +220,10 @@ class _SettingsDialogState extends State<SettingsDialog> {
         builder: (context) => _ImportPreviewDialog(preview: preview),
       );
       if (mode == null || !mounted) return;
-      final result = await (widget.importBackup ?? _runImport)(picked, mode);
+      final result = await (widget.importBackup ?? _runImport)(
+        PickedBackup(name: picked.name, contents: contents),
+        mode,
+      );
       if (!mounted) return;
       var message = l10n.importCompleteMessage(
         result.preview.newLists + result.preview.replacedLists,
@@ -338,6 +363,13 @@ class _SettingsDialogState extends State<SettingsDialog> {
               ),
             ),
             const SizedBox(height: 24),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.encryptExport),
+              subtitle: Text(context.l10n.encryptExportWarning),
+              value: _encryptExport,
+              onChanged: (value) => setState(() => _encryptExport = value),
+            ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: _exporting
@@ -407,6 +439,65 @@ class _SettingsDialogState extends State<SettingsDialog> {
           child: TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(context.l10n.close),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PassphraseDialog extends StatefulWidget {
+  const _PassphraseDialog({required this.encrypting});
+
+  final bool encrypting;
+
+  @override
+  State<_PassphraseDialog> createState() => _PassphraseDialogState();
+}
+
+class _PassphraseDialogState extends State<_PassphraseDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_controller.text.isEmpty) return;
+    Navigator.pop(context, _controller.text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(widget.encrypting ? l10n.encryptExport : l10n.importBackup),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            obscureText: true,
+            decoration: InputDecoration(labelText: l10n.passphrase),
+            onSubmitted: (_) => _submit(),
+          ),
+          const SizedBox(height: 12),
+          Text(l10n.encryptExportWarning),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: _submit,
+          child: Text(
+            widget.encrypting ? l10n.exportBackup : l10n.importBackup,
           ),
         ),
       ],

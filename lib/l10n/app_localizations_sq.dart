@@ -299,4 +299,14 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Skedari nuk mund të ndahej. Provo përsëri.';
+
+  @override
+  String get encryptExport => 'Enkripto kopjen rezervë';
+
+  @override
+  String get encryptExportWarning =>
+      'Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.';
+
+  @override
+  String get passphrase => 'Frazë';
 }

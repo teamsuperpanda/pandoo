@@ -300,4 +300,14 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Файлмен бөлісу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get encryptExport => 'Сақтық көшірмені шифрлау';
+
+  @override
+  String get encryptExportWarning =>
+      'Жоғалған құпия сөз тіркесін қалпына келтіру мүмкін емес. Оны ұмытып қалсаңыз, сақтық көшірме ашылмайды.';
+
+  @override
+  String get passphrase => 'Құпия сөз тіркесі';
 }

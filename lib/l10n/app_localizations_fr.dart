@@ -300,6 +300,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -459,6 +469,16 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   @override
   String get csvShareFailedMessage =>
       'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -618,4 +638,14 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get csvShareFailedMessage =>
       'Le fichier n\'a pas pu être partagé. Réessayez.';
+
+  @override
+  String get encryptExport => 'Chiffrer la sauvegarde';
+
+  @override
+  String get encryptExportWarning =>
+      'Il est impossible de récupérer une phrase secrète perdue. Si vous l\'oubliez, la sauvegarde ne pourra pas être ouverte.';
+
+  @override
+  String get passphrase => 'Phrase secrète';
 }

@@ -299,4 +299,14 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ఫైల్ పంచుకోలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get encryptExport => 'బ్యాకప్‌ను ఎన్‌క్రిప్ట్ చేయండి';
+
+  @override
+  String get encryptExportWarning =>
+      'పోయిన పాస్‌ఫ్రేజ్‌ను పునరుద్ధరించడానికి మార్గం లేదు. దాన్ని మరచిపోతే, బ్యాకప్ తెరవలేరు.';
+
+  @override
+  String get passphrase => 'పాస్‌ఫ్రేజ్';
 }

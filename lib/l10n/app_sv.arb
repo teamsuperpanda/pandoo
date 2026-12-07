@@ -77,5 +77,8 @@
     "importFailedMessage": "Säkerhetskopian kunde inte importeras. Dina listor ändrades inte. Försök igen.",
     "importRestoreFailedMessage": "Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.",    "exportCsv": "Exportera CSV",
     "csvFailedMessage": "Filen kunde inte skrivas. Försök igen.",
-    "csvShareFailedMessage": "Filen kunde inte delas. Försök igen."
+    "csvShareFailedMessage": "Filen kunde inte delas. Försök igen.",
+    "encryptExport": "Kryptera säkerhetskopia",
+    "encryptExportWarning": "Det går inte att återställa en förlorad lösenordsfras. Om du glömmer den kan säkerhetskopian inte öppnas.",
+    "passphrase": "Lösenordsfras"
 }

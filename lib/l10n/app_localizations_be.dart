@@ -300,4 +300,14 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Не ўдалося абагуліць файл. Паспрабуйце яшчэ раз.';
+
+  @override
+  String get encryptExport => 'Шыфраваць рэзервовую копію';
+
+  @override
+  String get encryptExportWarning =>
+      'Няма спосабу аднавіць страчаную парольную фразу. Калі вы яе забудзеце, копію немагчыма будзе адкрыць.';
+
+  @override
+  String get passphrase => 'Парольная фраза';
 }

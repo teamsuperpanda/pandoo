@@ -300,4 +300,14 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά.';
+
+  @override
+  String get encryptExport => 'Κρυπτογράφηση αντιγράφου';
+
+  @override
+  String get encryptExportWarning =>
+      'Δεν υπάρχει τρόπος ανάκτησης χαμένης φράσης πρόσβασης. Αν την ξεχάσετε, το αντίγραφο δεν θα ανοίγει.';
+
+  @override
+  String get passphrase => 'Φράση πρόσβασης';
 }

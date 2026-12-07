@@ -299,4 +299,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Impossibile condividere il file. Riprova.';
+
+  @override
+  String get encryptExport => 'Cifra backup';
+
+  @override
+  String get encryptExportWarning =>
+      'Non è possibile recuperare una passphrase smarrita. Se la dimentichi, il backup non potrà essere aperto.';
+
+  @override
+  String get passphrase => 'Passphrase';
 }

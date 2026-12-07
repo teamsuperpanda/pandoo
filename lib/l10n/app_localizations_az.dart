@@ -299,4 +299,14 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Faylı paylaşmaq mümkün olmadı. Yenidən cəhd edin.';
+
+  @override
+  String get encryptExport => 'Ehtiyat nüsxəni şifrələ';
+
+  @override
+  String get encryptExportWarning =>
+      'İtirilmiş parol ifadəsini bərpa etməyin yolu yoxdur. Onu unutsanız, ehtiyat nüsxə açıla bilməz.';
+
+  @override
+  String get passphrase => 'Parol ifadəsi';
 }

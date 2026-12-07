@@ -300,4 +300,14 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Faili jagamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get encryptExport => 'Krüpteeri varukoopia';
+
+  @override
+  String get encryptExportWarning =>
+      'Kaotatud paroolifraasi ei saa taastada. Kui selle unustad, ei saa varukoopiat avada.';
+
+  @override
+  String get passphrase => 'Paroolifraas';
 }

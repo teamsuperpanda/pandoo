@@ -300,4 +300,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Het bestand kon niet worden gedeeld. Probeer het opnieuw.';
+
+  @override
+  String get encryptExport => 'Back-up versleutelen';
+
+  @override
+  String get encryptExportWarning =>
+      'Een verloren wachtwoordzin kan niet worden hersteld. Als je die vergeet, kan de back-up niet worden geopend.';
+
+  @override
+  String get passphrase => 'Wachtwoordzin';
 }

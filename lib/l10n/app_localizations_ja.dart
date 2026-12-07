@@ -296,4 +296,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'ファイルを共有できませんでした。もう一度お試しください。';
+
+  @override
+  String get encryptExport => 'バックアップを暗号化';
+
+  @override
+  String get encryptExportWarning =>
+      '失ったパスフレーズを復元する方法はありません。忘れた場合、バックアップを開けなくなります。';
+
+  @override
+  String get passphrase => 'パスフレーズ';
 }

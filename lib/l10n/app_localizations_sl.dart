@@ -300,4 +300,14 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Datoteke ni bilo mogoče deliti. Poskusite znova.';
+
+  @override
+  String get encryptExport => 'Šifriraj varnostno kopijo';
+
+  @override
+  String get encryptExportWarning =>
+      'Izgubljenega gesla ni mogoče obnoviti. Če ga pozabite, varnostne kopije ne bo mogoče odpreti.';
+
+  @override
+  String get passphrase => 'Geslo';
 }

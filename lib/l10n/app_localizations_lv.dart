@@ -299,4 +299,14 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'Neizdevās kopīgot failu. Mēģiniet vēlreiz.';
+
+  @override
+  String get encryptExport => 'Šifrēt dublējumu';
+
+  @override
+  String get encryptExportWarning =>
+      'Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.';
+
+  @override
+  String get passphrase => 'Paroles frāze';
 }

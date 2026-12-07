@@ -297,4 +297,14 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'לא ניתן היה לשתף את הקובץ. נסה שוב.';
+
+  @override
+  String get encryptExport => 'הצפנת גיבוי';
+
+  @override
+  String get encryptExportWarning =>
+      'אין דרך לשחזר מילות סיסמה שאבדו. אם תשכחו אותן, לא ניתן יהיה לפתוח את הגיבוי.';
+
+  @override
+  String get passphrase => 'מילות סיסמה';
 }

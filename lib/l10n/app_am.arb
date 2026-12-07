@@ -77,5 +77,8 @@
     "importFailedMessage": "ምትኬው ሊገባ አልቻለም። ዝርዝሮችዎ አልተቀየሩም። እንደገና ይሞክሩ።",
     "importRestoreFailedMessage": "ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።",    "exportCsv": "CSV ላክ",
     "csvFailedMessage": "ፋይሉ ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
-    "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።"
+    "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።",
+    "encryptExport": "ምትኬን ማመስጠር",
+    "encryptExportWarning": "የጠፋ የይለፍ ሐረግ መመለስ የማይቻልበት መንገድ የለም። ከረሱት ምትኬው ሊከፈት አይችልም።",
+    "passphrase": "የይለፍ ሐረግ"
 }

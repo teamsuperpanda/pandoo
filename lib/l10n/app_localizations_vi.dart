@@ -298,4 +298,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'Không thể chia sẻ tệp. Thử lại.';
+
+  @override
+  String get encryptExport => 'Mã hóa bản sao lưu';
+
+  @override
+  String get encryptExportWarning =>
+      'Không có cách nào khôi phục cụm mật khẩu đã mất. Nếu quên, bạn sẽ không thể mở bản sao lưu.';
+
+  @override
+  String get passphrase => 'Cụm mật khẩu';
 }

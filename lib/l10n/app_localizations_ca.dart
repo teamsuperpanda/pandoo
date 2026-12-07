@@ -300,4 +300,14 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'No s\'ha pogut compartir el fitxer. Torna-ho a provar.';
+
+  @override
+  String get encryptExport => 'Xifra la còpia de seguretat';
+
+  @override
+  String get encryptExportWarning =>
+      'No hi ha cap manera de recuperar una contrasenya perduda. Si l\'oblides, la còpia de seguretat no es podrà obrir.';
+
+  @override
+  String get passphrase => 'Contrasenya';
 }

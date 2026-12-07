@@ -298,4 +298,14 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'اشتراک‌گذاری فایل ممکن نشد. دوباره تلاش کنید.';
+
+  @override
+  String get encryptExport => 'رمزگذاری نسخه پشتیبان';
+
+  @override
+  String get encryptExportWarning =>
+      'راهی برای بازیابی عبارت عبور ازدست‌رفته وجود ندارد. اگر آن را فراموش کنید، نسخه پشتیبان باز نمی‌شود.';
+
+  @override
+  String get passphrase => 'عبارت عبور';
 }

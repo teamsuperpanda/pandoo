@@ -299,4 +299,14 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get csvShareFailedMessage =>
       'ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get encryptExport => 'ಬ್ಯಾಕಪ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಿ';
+
+  @override
+  String get encryptExportWarning =>
+      'ಕಳೆದುಹೋದ ಪಾಸ್‌ಫ್ರೇಸ್ ಮರುಪಡೆಯಲು ಯಾವುದೇ ದಾರಿಯಿಲ್ಲ. ಅದನ್ನು ಮರೆತರೆ, ಬ್ಯಾಕಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get passphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್';
 }

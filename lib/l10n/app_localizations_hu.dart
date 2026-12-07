@@ -298,4 +298,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get csvShareFailedMessage => 'A fájl nem osztható meg. Próbálja újra.';
+
+  @override
+  String get encryptExport => 'Biztonsági mentés titkosítása';
+
+  @override
+  String get encryptExportWarning =>
+      'Az elveszett jelmondatot nem lehet visszaállítani. Ha elfelejti, a biztonsági mentés nem nyitható meg.';
+
+  @override
+  String get passphrase => 'Jelmondat';
 }
