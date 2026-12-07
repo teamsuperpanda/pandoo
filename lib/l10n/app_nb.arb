@@ -87,5 +87,6 @@
     "archiveEmpty": "Ingen arkiverte elementer",
     "restore": "Gjenopprett",
     "permanentDelete": "Slett permanent",
-    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke angres."
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke angres.",
+    "listProgress": "{completed} av {total} fullført"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "မော်ကွန်းတင်ထားသော အရာများ မရှိပါ",
     "restore": "ပြန်လည်ရယူရန်",
     "permanentDelete": "အပြီးအပိုင် ဖျက်ပါ",
-    "permanentDeleteConfirmation": "\"{listTitle}\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။"
+    "permanentDeleteConfirmation": "\"{listTitle}\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။",
+    "listProgress": "{total} ခုအနက် {completed} ခု ပြီးစီးပါပြီ"
 }

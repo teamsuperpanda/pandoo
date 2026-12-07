@@ -87,5 +87,6 @@
     "archiveEmpty": "Нема архивирани ставки",
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
-    "permanentDeleteConfirmation": "Да се избрише \"{listTitle}\" трајно? Ова не може да се поврати."
+    "permanentDeleteConfirmation": "Да се избрише \"{listTitle}\" трајно? Ова не може да се поврати.",
+    "listProgress": "Завршени {completed} од {total}"
 }

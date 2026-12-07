@@ -332,4 +332,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Të fshihet \"$listTitle\" përgjithmonë? Kjo nuk mund të zhbëhet.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed nga $total të përfunduara';
+  }
 }

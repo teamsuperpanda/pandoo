@@ -332,4 +332,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Eliminare definitivamente \"$listTitle\"? L\'operazione non può essere annullata.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed di $total completati';
+  }
 }

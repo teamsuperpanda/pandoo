@@ -87,5 +87,6 @@
     "archiveEmpty": "Tiada item diarkibkan",
     "restore": "Pulihkan",
     "permanentDelete": "Padam secara kekal",
-    "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan."
+    "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan.",
+    "listProgress": "{completed} daripada {total} selesai"
 }

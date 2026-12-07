@@ -87,5 +87,6 @@
     "archiveEmpty": "Няма архіўных элементаў",
     "restore": "Аднавіць",
     "permanentDelete": "Выдаліць назаўсёды",
-    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць."
+    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць.",
+    "listProgress": "Завершана {completed} з {total}"
 }

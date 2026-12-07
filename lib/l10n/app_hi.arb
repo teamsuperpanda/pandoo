@@ -87,5 +87,6 @@
     "archiveEmpty": "कोई संग्रहीत आइटम नहीं",
     "restore": "पुनर्स्थापित करें",
     "permanentDelete": "स्थायी रूप से हटाएं",
-    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।"
+    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",
+    "listProgress": "{total} में से {completed} पूर्ण"
 }

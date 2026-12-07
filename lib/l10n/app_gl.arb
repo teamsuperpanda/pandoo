@@ -87,5 +87,6 @@
     "archiveEmpty": "Non hai elementos arquivados",
     "restore": "Restaurar",
     "permanentDelete": "Eliminar permanentemente",
-    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer."
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer.",
+    "listProgress": "{completed} de {total} completados"
 }

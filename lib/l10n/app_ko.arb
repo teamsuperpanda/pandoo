@@ -87,5 +87,6 @@
     "archiveEmpty": "보관된 항목이 없습니다",
     "restore": "복원",
     "permanentDelete": "영구 삭제",
-    "permanentDeleteConfirmation": "\"{listTitle}\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    "permanentDeleteConfirmation": "\"{listTitle}\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+    "listProgress": "{total}개 중 {completed}개 완료"
 }

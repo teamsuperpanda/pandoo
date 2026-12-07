@@ -87,5 +87,6 @@
     "archiveEmpty": "Nuk ka artikuj të arkivuar",
     "restore": "Rikthe",
     "permanentDelete": "Fshi përgjithmonë",
-    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet."
+    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet.",
+    "listProgress": "{completed} nga {total} të përfunduara"
 }

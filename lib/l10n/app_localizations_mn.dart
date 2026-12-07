@@ -332,4 +332,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total-аас $completed дууссан';
+  }
 }

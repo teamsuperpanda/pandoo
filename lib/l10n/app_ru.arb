@@ -87,5 +87,6 @@
     "archiveEmpty": "Нет архивных элементов",
     "restore": "Восстановить",
     "permanentDelete": "Удалить навсегда",
-    "permanentDeleteConfirmation": "Удалить \"{listTitle}\" навсегда? Это нельзя отменить."
+    "permanentDeleteConfirmation": "Удалить \"{listTitle}\" навсегда? Это нельзя отменить.",
+    "listProgress": "Завершено {completed} из {total}"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "Няма архивирани елементи",
     "restore": "Възстанови",
     "permanentDelete": "Изтрий завинаги",
-    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено."
+    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено.",
+    "listProgress": "Завършени {completed} от {total}"
 }

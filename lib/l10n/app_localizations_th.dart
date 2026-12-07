@@ -330,4 +330,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'ลบ \"$listTitle\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'เสร็จสิ้น $completed จาก $total';
+  }
 }

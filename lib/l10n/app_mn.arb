@@ -87,5 +87,6 @@
     "archiveEmpty": "Архивласан зүйл байхгүй",
     "restore": "Сэргээх",
     "permanentDelete": "Бүрмөсөн устгах",
-    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй."
+    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
+    "listProgress": "{total}-аас {completed} дууссан"
 }

@@ -85,5 +85,6 @@
     "archiveEmpty": "No archived items",
     "restore": "Restore",
     "permanentDelete": "Permanently Delete",
-    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone."
+    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",
+    "listProgress": "{completed} of {total} completed"
 }

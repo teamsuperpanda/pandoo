@@ -87,5 +87,6 @@
     "archiveEmpty": "Nema arhiviranih stavki",
     "restore": "Vrati",
     "permanentDelete": "Trajno izbriši",
-    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti."
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",
+    "listProgress": "Dovršeno {completed} od {total}"
 }

@@ -331,4 +331,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed از $total تکمیل شده';
+  }
 }

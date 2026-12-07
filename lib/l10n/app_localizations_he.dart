@@ -330,4 +330,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'למחוק את \"$listTitle\" לצמיתות? לא ניתן לבטל פעולה זו.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'הושלמו $completed מתוך $total';
+  }
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "Arhiveeritud üksusi pole",
     "restore": "Taasta",
     "permanentDelete": "Kustuta jäädavalt",
-    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta."
+    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta.",
+    "listProgress": "{completed}/{total} tehtud"
 }

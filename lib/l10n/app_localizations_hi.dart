@@ -331,4 +331,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total में से $completed पूर्ण';
+  }
 }

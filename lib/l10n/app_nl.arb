@@ -87,5 +87,6 @@
     "archiveEmpty": "Geen gearchiveerde items",
     "restore": "Herstellen",
     "permanentDelete": "Permanent verwijderen",
-    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt."
+    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "listProgress": "{completed} van {total} voltooid"
 }

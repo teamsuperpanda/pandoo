@@ -87,5 +87,6 @@
     "archiveEmpty": "Geen geargiveerde items nie",
     "restore": "Herstel",
     "permanentDelete": "Verwyder permanent",
-    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie."
+    "permanentDeleteConfirmation": "Wil jy \"{listTitle}\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.",
+    "listProgress": "{completed} van {total} voltooi"
 }

@@ -333,4 +333,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Trwale usunąć \"$listTitle\"? Tej operacji nie można cofnąć.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Ukończono $completed z $total';
+  }
 }

@@ -333,4 +333,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" біржола жойылсын ба? Бұны қайтару мүмкін емес.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total ішінен $completed орындалды';
+  }
 }

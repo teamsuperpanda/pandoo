@@ -87,5 +87,6 @@
     "archiveEmpty": "Немає архівованих елементів",
     "restore": "Відновити",
     "permanentDelete": "Видалити назавжди",
-    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати."
+    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати.",
+    "listProgress": "Завершено {completed} з {total}"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "Ei arkistoituja kohteita",
     "restore": "Palauta",
     "permanentDelete": "Poista pysyvästi",
-    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota."
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",
+    "listProgress": "{completed}/{total} valmiina"
 }

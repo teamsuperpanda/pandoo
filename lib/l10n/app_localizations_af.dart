@@ -333,4 +333,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Wil jy \"$listTitle\" permanent verwyder? Dit kan nie ongedaan gemaak word nie.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed van $total voltooi';
+  }
 }

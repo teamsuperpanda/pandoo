@@ -87,5 +87,6 @@
     "archiveEmpty": "Ingen arkiverede elementer",
     "restore": "Gendan",
     "permanentDelete": "Slet permanent",
-    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes."
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes.",
+    "listProgress": "{completed} af {total} fuldført"
 }

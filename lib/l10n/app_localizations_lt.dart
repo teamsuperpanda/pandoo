@@ -332,4 +332,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Ištrinti \"$listTitle\" visam laikui? To atšaukti negalima.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Atlikta $completed iš $total';
+  }
 }

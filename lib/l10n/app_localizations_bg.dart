@@ -333,4 +333,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Да се изтрие ли \"$listTitle\" завинаги? Това не може да бъде отменено.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завършени $completed от $total';
+  }
 }

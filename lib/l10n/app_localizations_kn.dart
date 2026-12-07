@@ -332,4 +332,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalರಲ್ಲಿ $completed ಪೂರ್ಣಗೊಂಡಿದೆ';
+  }
 }

@@ -159,5 +159,16 @@
         "placeholders": {
             "listTitle": {}
         }
+    },
+    "listProgress": "{completed} of {total} completed",
+    "@listProgress": {
+        "placeholders": {
+            "completed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
     }
 }

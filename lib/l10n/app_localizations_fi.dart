@@ -333,4 +333,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Poistetaanko \"$listTitle\" pysyvästi? Tätä ei voi kumota.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed/$total valmiina';
+  }
 }

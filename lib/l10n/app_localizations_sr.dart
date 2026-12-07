@@ -332,4 +332,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Трајно избрисати \"$listTitle\"? Ово се не може опозвати.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Завршено $completed од $total';
+  }
 }

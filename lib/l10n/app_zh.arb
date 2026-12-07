@@ -87,5 +87,6 @@
     "archiveEmpty": "没有已归档的项目",
     "restore": "恢复",
     "permanentDelete": "永久删除",
-    "permanentDeleteConfirmation": "永久删除“{listTitle}”？此操作无法撤销。"
+    "permanentDeleteConfirmation": "永久删除“{listTitle}”？此操作无法撤销。",
+    "listProgress": "已完成 {completed}/{total}"
 }

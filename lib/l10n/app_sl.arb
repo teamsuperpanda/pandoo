@@ -87,5 +87,6 @@
     "archiveEmpty": "Ni arhiviranih elementov",
     "restore": "Obnovi",
     "permanentDelete": "Trajno izbriši",
-    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti."
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti.",
+    "listProgress": "Opravljenih {completed} od {total}"
 }

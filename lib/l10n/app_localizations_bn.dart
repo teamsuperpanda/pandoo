@@ -331,4 +331,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalটির মধ্যে $completedটি সম্পন্ন';
+  }
 }

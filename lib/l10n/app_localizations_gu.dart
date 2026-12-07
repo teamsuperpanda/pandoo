@@ -331,4 +331,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" કાયમી રીતે કાઢી નાખવું છે? આ પૂર્વવત્ કરી શકાતું નથી.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$totalમાંથી $completed પૂર્ણ';
+  }
 }

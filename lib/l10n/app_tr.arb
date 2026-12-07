@@ -87,5 +87,6 @@
     "archiveEmpty": "Arşivlenmiş öğe yok",
     "restore": "Geri yükle",
     "permanentDelete": "Kalıcı olarak sil",
-    "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+    "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "listProgress": "{total} öğeden {completed} tamamlandı"
 }

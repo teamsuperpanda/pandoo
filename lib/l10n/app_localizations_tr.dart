@@ -330,4 +330,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total öğeden $completed tamamlandı';
+  }
 }

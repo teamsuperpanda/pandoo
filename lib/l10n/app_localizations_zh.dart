@@ -327,6 +327,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久删除“$listTitle”？此操作无法撤销。';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed/$total';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -512,6 +517,11 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久删除“$listTitle”？此操作无法撤销。';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed/$total';
   }
 }
 
@@ -699,6 +709,11 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久刪除「$listTitle」？此操作無法復原。';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed / $total';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -884,5 +899,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '永久刪除「$listTitle」？此操作無法復原。';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '已完成 $completed / $total';
   }
 }

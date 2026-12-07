@@ -333,6 +333,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
+  }
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -525,6 +530,11 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -716,5 +726,10 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed sur $total terminés';
   }
 }

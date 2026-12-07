@@ -87,5 +87,6 @@
     "archiveEmpty": "אין פריטים בארכיון",
     "restore": "שחזר",
     "permanentDelete": "מחיקה לצמיתות",
-    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו."
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",
+    "listProgress": "הושלמו {completed} מתוך {total}"
 }

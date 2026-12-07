@@ -333,6 +333,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completados';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -524,5 +529,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String permanentDeleteConfirmation(Object listTitle) {
     return '¿Eliminar \"$listTitle\" permanentemente? Esto no se puede deshacer.';
+  }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$completed de $total completados';
   }
 }

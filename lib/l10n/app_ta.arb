@@ -87,5 +87,6 @@
     "archiveEmpty": "காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை",
     "restore": "மீட்டமை",
     "permanentDelete": "நிரந்தரமாக நீக்கு",
-    "permanentDeleteConfirmation": "\"{listTitle}\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது."
+    "permanentDeleteConfirmation": "\"{listTitle}\" நிரந்தரமாக நீக்கவா? இதை மீளச் செய்ய முடியாது.",
+    "listProgress": "{total} இல் {completed} முடிந்தது"
 }

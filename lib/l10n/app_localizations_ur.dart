@@ -331,4 +331,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return '\"$listTitle\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return '$total میں سے $completed مکمل';
+  }
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
     "restore": "بازیابی",
     "permanentDelete": "حذف دائمی",
-    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست."
+    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",
+    "listProgress": "{completed} از {total} تکمیل شده"
 }

@@ -87,5 +87,6 @@
     "archiveEmpty": "Archyvuotų elementų nėra",
     "restore": "Atkurti",
     "permanentDelete": "Ištrinti visam laikui",
-    "permanentDeleteConfirmation": "Ištrinti \"{listTitle}\" visam laikui? To atšaukti negalima."
+    "permanentDeleteConfirmation": "Ištrinti \"{listTitle}\" visam laikui? To atšaukti negalima.",
+    "listProgress": "Atlikta {completed} iš {total}"
 }

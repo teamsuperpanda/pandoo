@@ -331,4 +331,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String permanentDeleteConfirmation(Object listTitle) {
     return 'Xóa vĩnh viễn \"$listTitle\"? Không thể hoàn tác thao tác này.';
   }
+
+  @override
+  String listProgress(int completed, int total) {
+    return 'Đã hoàn thành $completed/$total';
+  }
 }

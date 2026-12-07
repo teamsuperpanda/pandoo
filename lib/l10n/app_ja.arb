@@ -87,5 +87,6 @@
     "archiveEmpty": "アーカイブされた項目はありません",
     "restore": "復元",
     "permanentDelete": "完全に削除",
-    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。"
+    "permanentDeleteConfirmation": "「{listTitle}」を完全に削除しますか？この操作は元に戻せません。",
+    "listProgress": "{total}件中{completed}件完了"
 }
