@@ -8,6 +8,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/core/list_order.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
+import 'package:path_provider/path_provider.dart';
 
 class _AsyncLock {
   Future<void>? _last;
@@ -48,13 +49,11 @@ class StorageService {
   static const String _exportFilePrefix = 'pandoo-unreadable';
   late Box<ListModel> _listsBox;
   late Box<dynamic> _metaBox;
+  // Set before any box opens, so a reset can find the files after a failed init.
+  String? _hivePath;
   final _lock = _AsyncLock();
   int _unreadableRecordCount = 0;
   bool _entireBoxUnreadable = false;
-  // Keys whose decode failed after init and keys the user already exported:
-  // counting distinct keys stops repeated reads or rebuilds from inflating it.
-  final Set<dynamic> _failedKeys = <dynamic>{};
-  final Set<dynamic> _acknowledgedKeys = <dynamic>{};
   // Every unexported quarantine copy, oldest first. More than one builds up when
   // a new corruption is quarantined before the previous one was exported.
   final List<String> _quarantinePaths = [];
@@ -110,8 +109,6 @@ class StorageService {
   /// that the raw bytes reached the user.
   Future<void> markUnreadableExported() async {
     final paths = List<String>.of(_quarantinePaths);
-    _acknowledgedKeys.addAll(_failedKeys);
-    _failedKeys.clear();
     _unreadableRecordCount = 0;
     _entireBoxUnreadable = false;
     _quarantinePaths.clear();
@@ -151,16 +148,15 @@ class StorageService {
   }) async {
     _unreadableRecordCount = 0;
     _entireBoxUnreadable = false;
-    _failedKeys.clear();
-    _acknowledgedKeys.clear();
     _quarantinePaths.clear();
     _publishUnreadable();
     try {
       if (testPath != null) {
-        Hive.init(testPath);
+        _hivePath = testPath;
       } else {
-        await Hive.initFlutter();
+        _hivePath = (await getApplicationDocumentsDirectory()).path;
       }
+      Hive.init(_hivePath);
 
       if (!Hive.isAdapterRegistered(0)) {
         Hive.registerAdapter(ListModelAdapter());
@@ -211,7 +207,11 @@ class StorageService {
     try {
       if (failCopy != null) await failCopy();
       originalBytes = await boxFile.readAsBytes();
-      await scratchFile.writeAsBytes(originalBytes);
+      // Hive allocates a declared length before it finds the file short.
+      final prefix = _safePrefix(originalBytes);
+      await scratchFile.writeAsBytes(
+        Uint8List.sublistView(originalBytes, 0, prefix),
+      );
     } on Object catch (e) {
       // A full or unwritable hive directory must not turn a readable box into
       // a startup error: without a scratch copy, open the real box directly.
@@ -362,6 +362,20 @@ class StorageService {
     }
   }
 
+  /// Offset of the first byte that cannot begin a complete frame, so the probe
+  /// never allocates a corrupt length near 4 GiB.
+  int _safePrefix(Uint8List bytes) {
+    final data = ByteData.sublistView(bytes);
+    final end = bytes.length;
+    var cursor = 0;
+    while (cursor + 4 <= end) {
+      final length = data.getUint32(cursor, Endian.little);
+      if (length < 8 || cursor + length > end) return cursor;
+      cursor += length;
+    }
+    return end;
+  }
+
   /// Best-effort count of whole frames from [offset] to the end of [bytes].
   int _framesFrom(Uint8List bytes, int offset) {
     final data = ByteData.sublistView(bytes);
@@ -437,13 +451,13 @@ class StorageService {
     if (length < 8 || start + length > end) return false;
     var cursor = start + length;
     while (cursor + 4 <= end) {
-      if (cursor == end) return true;
       length = data.getUint32(cursor, Endian.little);
       if (length < 8) return false;
       if (cursor + length >= end) return true;
       cursor += length;
     }
-    return cursor == end;
+    // 1-3 leftover bytes are a torn final link after a real frame.
+    return cursor > end - 4;
   }
 
   /// First offset at or after [from] that begins a chain of frames ending
@@ -469,18 +483,6 @@ class StorageService {
   void _publishUnreadable() {
     final state = _entireBoxUnreadable ? -1 : _unreadableRecordCount;
     if (unreadableRecords.value != state) unreadableRecords.value = state;
-  }
-
-  void _bumpUnreadable(dynamic key) {
-    // A repeat failure, or one the user already exported, must not count.
-    if (_acknowledgedKeys.contains(key) || !_failedKeys.add(key)) return;
-    _unreadableRecordCount++;
-    final state = _entireBoxUnreadable ? -1 : _unreadableRecordCount;
-    // A lazy decode can fail while a list is building; publish after the frame
-    // so the banner rebuilds without a setState-during-build.
-    scheduleMicrotask(() {
-      if (unreadableRecords.value != state) unreadableRecords.value = state;
-    });
   }
 
   void _loadQuarantineState() {
@@ -576,8 +578,8 @@ class StorageService {
   }
 
   Directory? _hiveDirectory() {
-    final metaPath = _metaBox.path;
-    return metaPath == null ? null : File(metaPath).parent;
+    final path = _hivePath;
+    return path == null ? null : Directory(path);
   }
 
   String _boxPath(String name) {
@@ -767,14 +769,12 @@ class StorageService {
   }
 
   /// A decode failure returns null, so a corrupt record is skipped and never
-  /// written back. It also bumps the banner count, since a record can stop
-  /// decoding after init.
+  /// written back.
   ListModel? _listAt(dynamic key) {
     try {
       return _listsBox.get(key);
     } on Object catch (e) {
       debugPrint('StorageService: skipped unreadable record $key: $e');
-      _bumpUnreadable(key);
       return null;
     }
   }

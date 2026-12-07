@@ -398,41 +398,4 @@ void main() {
       'C',
     ]);
   });
-
-  test(
-    'a repeated late decode failure counts once and stays exported',
-    () async {
-      await mockBox.put('Good', ListModel(name: 'Good', order: 0));
-      await mockBox.put('Broken', ListModel(name: 'Broken', order: 0));
-      mockBox.getErrorKeys.add('Broken');
-
-      expect(storage.getAllLists().map((list) => list.name), ['Good']);
-      expect(storage.unreadableRecordCount, 1);
-      // Every read sees the same record, so the count must not climb.
-      expect(storage.getAllLists().map((list) => list.name), ['Good']);
-      expect(storage.unreadableRecordCount, 1);
-
-      await storage.markUnreadableExported();
-      expect(storage.unreadableRecordCount, 0);
-      // Exporting acknowledges that record, so the banner stays dismissed.
-      expect(storage.getAllLists().map((list) => list.name), ['Good']);
-      expect(storage.unreadableRecordCount, 0);
-
-      await mockBox.put('Other', ListModel(name: 'Other', order: 0));
-      mockBox.getErrorKeys.add('Other');
-      expect(storage.getAllLists().map((list) => list.name), ['Good']);
-      expect(storage.unreadableRecordCount, 1);
-    },
-  );
-
-  test('a decode failure after init bumps the unreadable count', () async {
-    await mockBox.put('Broken', ListModel(name: 'Broken', order: 0));
-    mockBox.getError = StateError('late decode failure');
-
-    expect(storage.getAllLists(), isEmpty);
-    expect(storage.unreadableRecordCount, 1);
-
-    await Future<void>.delayed(Duration.zero);
-    expect(storage.unreadableRecords.value, 1);
-  });
 }

@@ -15,14 +15,12 @@ class MockBox extends Fake implements Box<ListModel> {
   Error? putError;
   Error? deleteError;
   Error? getError;
-  final Set<dynamic> getErrorKeys = {};
   dynamic putErrorKey;
   dynamic deleteErrorKey;
 
   @override
   ListModel? get(dynamic key, {ListModel? defaultValue}) {
     if (getError != null) throw getError!;
-    if (getErrorKeys.contains(key)) throw StateError('late decode failure');
     return _store[key] ?? defaultValue;
   }
 

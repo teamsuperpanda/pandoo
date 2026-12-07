@@ -216,10 +216,12 @@ void main() {
 
       final bytes = listsFile().readAsBytesSync();
       final offset = secondFrameOffset(bytes);
-      // A length larger than the file cannot be satisfied and nothing follows
-      // it, so the tail is only a prefix of one frame.
-      final corrupted = List<int>.from(bytes);
-      corrupted.setRange(offset, offset + 4, [0xFF, 0xFF, 0xFF, 0x7F]);
+      // A length past the end of the file with nothing after it, so the tail
+      // is only a prefix of one frame.
+      final corrupted = Uint8List.fromList(bytes);
+      ByteData.sublistView(
+        corrupted,
+      ).setUint32(offset, bytes.length - offset + 16, Endian.little);
       listsFile().writeAsBytesSync(corrupted);
 
       final storage = StorageService();
@@ -335,6 +337,65 @@ void main() {
       expect(storage.getAllLists().map((list) => list.name), ['A']);
     },
   );
+
+  test('a chain that stops 2 bytes short still quarantines the record', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.put('A', ListModel(name: 'A', order: 0));
+    await box.put('B', ListModel(name: 'B', order: 0));
+    await box.put('C', ListModel(name: 'C', order: 0));
+    await box.put('D', ListModel(name: 'D', order: 0));
+    await box.close();
+
+    final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+    final data = ByteData.sublistView(bytes);
+    final offsets = <int>[];
+    for (var cursor = 0; cursor + 4 <= bytes.length;) {
+      offsets.add(cursor);
+      cursor += data.getUint32(cursor, Endian.little);
+    }
+    expect(offsets, hasLength(4));
+    // B's length overruns the file and D is cut down to two bytes.
+    data.setUint32(offsets[1], 133, Endian.little);
+    final corrupted = bytes.sublist(0, offsets[3] + 2);
+    expect(corrupted, hasLength(119));
+    listsFile().writeAsBytesSync(corrupted);
+
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
+
+    // C's chain stops two bytes short of EOF, which is still a torn final link,
+    // so C is a real record after the damage and must not be trimmed away.
+    expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+    expect(quarantineCopies(), hasLength(1));
+    final kept = quarantineCopies().single.readAsBytesSync();
+    expect(kept, equals(corrupted));
+    expect(
+      kept.sublist(offsets[2], offsets[3]),
+      equals(bytes.sublist(offsets[2], offsets[3])),
+    );
+    expect(storage.getAllLists().map((list) => list.name), ['A']);
+  });
+
+  test('a huge corrupt length is never handed to the probe', () async {
+    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+    await box.put('A', ListModel(name: 'A', order: 0));
+    await box.put('B', ListModel(name: 'B', order: 0));
+    await box.put('C', ListModel(name: 'C', order: 0));
+    await box.close();
+
+    final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+    final offset = secondFrameOffset(bytes);
+    ByteData.sublistView(bytes).setUint32(offset, 0xFFFFFFF0, Endian.little);
+    listsFile().writeAsBytesSync(bytes);
+
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
+
+    // Probing the whole file would allocate the corrupt length first.
+    expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+    expect(quarantineCopies(), hasLength(1));
+    expect(quarantineCopies().single.readAsBytesSync(), equals(bytes));
+  });
 
   test('a torn trailing frame is trimmed without a quarantine copy', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
@@ -514,6 +575,27 @@ void main() {
     expect(File(exportPath).existsSync(), isFalse);
     expect(older.existsSync(), isFalse);
     expect(quarantineCopies(), isEmpty);
+  });
+
+  test('reset cleans up when init failed before the meta box', () async {
+    final quarantine = File('${hiveDir.path}/lists.hive.quarantine-1')
+      ..writeAsBytesSync([1, 2, 3]);
+    final export = File('${hiveDir.path}/pandoo-unreadable-1.hive')
+      ..writeAsBytesSync([4]);
+
+    final storage = StorageService();
+    await expectLater(
+      storage.init(
+        testPath: hiveDir.path,
+        failOpen: () async => throw StateError('init failed early'),
+      ),
+      throwsA(isA<StateError>()),
+    );
+
+    await storage.deleteQuarantineCopies();
+
+    expect(quarantine.existsSync(), isFalse);
+    expect(export.existsSync(), isFalse);
   });
 
   test('a quarantine copy the meta missed is adopted, not pruned', () async {
