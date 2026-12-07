@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Skedari nuk mund të ndahej. Provo përsëri.",
     "encryptExport": "Enkripto kopjen rezervë",
     "encryptExportWarning": "Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.",
-    "passphrase": "Frazë"
+    "passphrase": "Frazë",
+    "confirmPassphrase": "Konfirmo frazën",
+    "passphraseMismatch": "Frazat nuk përputhen."
 }

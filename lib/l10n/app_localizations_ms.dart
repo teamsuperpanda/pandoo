@@ -308,4 +308,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get passphrase => 'Frasa laluan';
+
+  @override
+  String get confirmPassphrase => 'Sahkan frasa laluan';
+
+  @override
+  String get passphraseMismatch => 'Frasa laluan tidak sepadan.';
 }

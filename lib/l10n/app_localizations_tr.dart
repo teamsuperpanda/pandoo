@@ -307,4 +307,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get passphrase => 'Parola ifadesi';
+
+  @override
+  String get confirmPassphrase => 'Parola ifadesini onayla';
+
+  @override
+  String get passphraseMismatch => 'Parola ifadeleri eşleşmiyor.';
 }

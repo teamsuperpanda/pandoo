@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Filen kunne ikke deles. Prøv igen.",
     "encryptExport": "Kryptér backup",
     "encryptExportWarning": "Der er ingen måde at gendanne en mistet adgangsfrase. Hvis du glemmer den, kan backuppen ikke åbnes.",
-    "passphrase": "Adgangsfrase"
+    "passphrase": "Adgangsfrase",
+    "confirmPassphrase": "Bekræft adgangsfrase",
+    "passphraseMismatch": "Adgangsfraserne er ikke ens."
 }

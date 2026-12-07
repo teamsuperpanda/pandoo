@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Tiedoston jakaminen ei onnistunut. Yritä uudelleen.",
     "encryptExport": "Salaa varmuuskopio",
     "encryptExportWarning": "Kadonnutta salasanaa ei voi palauttaa. Jos unohdat sen, varmuuskopiota ei voi avata.",
-    "passphrase": "Salasana"
+    "passphrase": "Salasana",
+    "confirmPassphrase": "Vahvista salasana",
+    "passphraseMismatch": "Salasanat eivät täsmää."
 }

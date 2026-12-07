@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Datoteke ni bilo mogoče deliti. Poskusite znova.",
     "encryptExport": "Šifriraj varnostno kopijo",
     "encryptExportWarning": "Izgubljenega gesla ni mogoče obnoviti. Če ga pozabite, varnostne kopije ne bo mogoče odpreti.",
-    "passphrase": "Geslo"
+    "passphrase": "Geslo",
+    "confirmPassphrase": "Potrdi geslo",
+    "passphraseMismatch": "Gesli se ne ujemata."
 }

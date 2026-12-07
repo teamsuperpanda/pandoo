@@ -459,14 +459,63 @@ void main() {
       await tester.tap(find.text('Export backup'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(TextField), findsOneWidget);
+      expect(find.byType(TextField), findsNWidgets(2));
       expect(find.textContaining('no way to recover'), findsNWidgets(2));
 
-      await tester.enterText(find.byType(TextField), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
       await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
       await tester.pumpAndSettle();
 
       expect(used, 'secret phrase');
+      expect(find.text('Backup saved'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('encrypt export refuses a mismatched confirmation', (
+      tester,
+    ) async {
+      var exported = false;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(
+            body: SettingsDialog(
+              exportBackup: (passphrase) async {
+                exported = true;
+                return File('${hiveDir!.path}/pandoo-backup-encrypted.json');
+              },
+              shareBackup: (file) async {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Encrypt export'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export backup'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
+      await tester.enterText(find.byType(TextField).at(1), 'secret phras');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pump();
+
+      expect(exported, isFalse);
+      expect(find.text('Passphrases do not match.'), findsOneWidget);
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(0)).controller?.text,
+        'secret phrase',
+      );
+
+      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.pumpAndSettle();
+
+      expect(exported, isTrue);
       expect(find.text('Backup saved'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
@@ -482,8 +531,10 @@ void main() {
         wrapWithMaterialApp(
           Scaffold(
             body: SettingsDialog(
-              pickBackup: () async =>
-                  PickedBackup(name: 'pandoo-backup.json', contents: encrypted),
+              pickBackup: () async => const PickedBackup(
+                name: 'pandoo-backup.json',
+                contents: encrypted,
+              ),
               importBackup: (picked, mode) async {
                 imported = true;
                 return BackupImportResult(

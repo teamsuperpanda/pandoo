@@ -309,4 +309,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get passphrase => 'Парольна фраза';
+
+  @override
+  String get confirmPassphrase => 'Підтвердьте парольну фразу';
+
+  @override
+  String get passphraseMismatch => 'Парольні фрази не збігаються.';
 }

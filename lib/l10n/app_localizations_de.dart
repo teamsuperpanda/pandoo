@@ -310,4 +310,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Passphrase bestätigen';
+
+  @override
+  String get passphraseMismatch => 'Die Passphrasen stimmen nicht überein.';
 }

@@ -310,4 +310,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get passphrase => 'Құпия сөз тіркесі';
+
+  @override
+  String get confirmPassphrase => 'Құпия сөз тіркесін растаңыз';
+
+  @override
+  String get passphraseMismatch => 'Құпия сөз тіркестері сәйкес келмейді.';
 }

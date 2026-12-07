@@ -309,4 +309,10 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get passphrase => 'Лозинка';
+
+  @override
+  String get confirmPassphrase => 'Потврди лозинку';
+
+  @override
+  String get passphraseMismatch => 'Лозинке се не поклапају.';
 }

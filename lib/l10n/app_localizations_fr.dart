@@ -310,6 +310,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -479,6 +485,12 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -648,4 +660,10 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get passphrase => 'Phrase secrète';
+
+  @override
+  String get confirmPassphrase => 'Confirmer la phrase secrète';
+
+  @override
+  String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
 }

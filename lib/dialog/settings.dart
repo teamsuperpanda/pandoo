@@ -457,16 +457,24 @@ class _PassphraseDialog extends StatefulWidget {
 
 class _PassphraseDialogState extends State<_PassphraseDialog> {
   final _controller = TextEditingController();
+  final _confirmController = TextEditingController();
+  bool _mismatch = false;
 
   @override
   void dispose() {
     _controller.dispose();
+    _confirmController.dispose();
     super.dispose();
   }
 
   void _submit() {
-    if (_controller.text.isEmpty) return;
-    Navigator.pop(context, _controller.text);
+    final passphrase = _controller.text;
+    if (passphrase.trim().isEmpty) return;
+    if (widget.encrypting && passphrase != _confirmController.text) {
+      setState(() => _mismatch = true);
+      return;
+    }
+    Navigator.pop(context, passphrase);
   }
 
   @override
@@ -483,8 +491,20 @@ class _PassphraseDialogState extends State<_PassphraseDialog> {
             autofocus: true,
             obscureText: true,
             decoration: InputDecoration(labelText: l10n.passphrase),
-            onSubmitted: (_) => _submit(),
+            onSubmitted: widget.encrypting ? null : (_) => _submit(),
           ),
+          if (widget.encrypting) ...[
+            const SizedBox(height: 8),
+            TextField(
+              controller: _confirmController,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: l10n.confirmPassphrase,
+                errorText: _mismatch ? l10n.passphraseMismatch : null,
+              ),
+              onSubmitted: (_) => _submit(),
+            ),
+          ],
           const SizedBox(height: 12),
           Text(l10n.encryptExportWarning),
         ],

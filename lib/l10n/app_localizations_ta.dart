@@ -309,4 +309,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get passphrase => 'கடவுச்சொற்றொடர்';
+
+  @override
+  String get confirmPassphrase => 'கடவுச்சொற்றொடரை உறுதிப்படுத்து';
+
+  @override
+  String get passphraseMismatch => 'கடவுச்சொற்றொடர்கள் பொருந்தவில்லை.';
 }

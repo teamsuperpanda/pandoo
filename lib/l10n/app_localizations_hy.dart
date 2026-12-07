@@ -308,4 +308,10 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get passphrase => 'Գաղտնաբառ';
+
+  @override
+  String get confirmPassphrase => 'Հաստատեք գաղտնաբառը';
+
+  @override
+  String get passphraseMismatch => 'Գաղտնաբառերը չեն համընկնում։';
 }

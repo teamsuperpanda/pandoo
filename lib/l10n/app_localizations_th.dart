@@ -307,4 +307,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get passphrase => 'วลีรหัสผ่าน';
+
+  @override
+  String get confirmPassphrase => 'ยืนยันวลีรหัสผ่าน';
+
+  @override
+  String get passphraseMismatch => 'วลีรหัสผ่านไม่ตรงกัน';
 }

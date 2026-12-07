@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "לא ניתן היה לשתף את הקובץ. נסה שוב.",
     "encryptExport": "הצפנת גיבוי",
     "encryptExportWarning": "אין דרך לשחזר מילות סיסמה שאבדו. אם תשכחו אותן, לא ניתן יהיה לפתוח את הגיבוי.",
-    "passphrase": "מילות סיסמה"
+    "passphrase": "מילות סיסמה",
+    "confirmPassphrase": "אימות מילות הסיסמה",
+    "passphraseMismatch": "מילות הסיסמה אינן תואמות."
 }

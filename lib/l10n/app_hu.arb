@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "A fájl nem osztható meg. Próbálja újra.",
     "encryptExport": "Biztonsági mentés titkosítása",
     "encryptExportWarning": "Az elveszett jelmondatot nem lehet visszaállítani. Ha elfelejti, a biztonsági mentés nem nyitható meg.",
-    "passphrase": "Jelmondat"
+    "passphrase": "Jelmondat",
+    "confirmPassphrase": "Jelmondat megerősítése",
+    "passphraseMismatch": "A jelmondatok nem egyeznek."
 }

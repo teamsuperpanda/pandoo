@@ -308,4 +308,10 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get passphrase => 'Passfrase';
+
+  @override
+  String get confirmPassphrase => 'Bekreft passfrase';
+
+  @override
+  String get passphraseMismatch => 'Passfrasene er ikke like.';
 }

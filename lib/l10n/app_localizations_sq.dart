@@ -309,4 +309,10 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get passphrase => 'Frazë';
+
+  @override
+  String get confirmPassphrase => 'Konfirmo frazën';
+
+  @override
+  String get passphraseMismatch => 'Frazat nuk përputhen.';
 }

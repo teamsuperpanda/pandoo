@@ -309,4 +309,10 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get passphrase => 'Нууц үг';
+
+  @override
+  String get confirmPassphrase => 'Нууц үгээ баталгаажуулна уу';
+
+  @override
+  String get passphraseMismatch => 'Нууц үгнүүд таарахгүй байна.';
 }

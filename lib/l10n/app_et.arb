@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Faili jagamine ebaõnnestus. Proovi uuesti.",
     "encryptExport": "Krüpteeri varukoopia",
     "encryptExportWarning": "Kaotatud paroolifraasi ei saa taastada. Kui selle unustad, ei saa varukoopiat avada.",
-    "passphrase": "Paroolifraas"
+    "passphrase": "Paroolifraas",
+    "confirmPassphrase": "Kinnita paroolifraas",
+    "passphraseMismatch": "Paroolifraasid ei ühti."
 }

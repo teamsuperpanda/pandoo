@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Die lêer kon nie gedeel word nie. Probeer weer.",
     "encryptExport": "Versleutel rugsteun",
     "encryptExportWarning": "Daar is geen manier om 'n verlore wagfrase te herstel nie. As jy dit vergeet, kan die rugsteun nie oopgemaak word nie.",
-    "passphrase": "Wagfrase"
+    "passphrase": "Wagfrase",
+    "confirmPassphrase": "Bevestig wagfrase",
+    "passphraseMismatch": "Wagfrases stem nie ooreen nie."
 }

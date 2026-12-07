@@ -310,4 +310,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get passphrase => 'Salasana';
+
+  @override
+  String get confirmPassphrase => 'Vahvista salasana';
+
+  @override
+  String get passphraseMismatch => 'Salasanat eivät täsmää.';
 }

@@ -308,4 +308,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get passphrase => 'Frasa sandi';
+
+  @override
+  String get confirmPassphrase => 'Konfirmasi frasa sandi';
+
+  @override
+  String get passphraseMismatch => 'Frasa sandi tidak cocok.';
 }

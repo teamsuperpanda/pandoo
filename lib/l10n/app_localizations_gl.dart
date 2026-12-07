@@ -310,4 +310,10 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passphrase => 'Contrasinal';
+
+  @override
+  String get confirmPassphrase => 'Confirma o contrasinal';
+
+  @override
+  String get passphraseMismatch => 'Os contrasinais non coinciden.';
 }

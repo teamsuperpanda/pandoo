@@ -309,4 +309,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get passphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್';
+
+  @override
+  String get confirmPassphrase => 'ಪಾಸ್‌ಫ್ರೇಸ್ ದೃಢೀಕರಿಸಿ';
+
+  @override
+  String get passphraseMismatch => 'ಪಾಸ್‌ಫ್ರೇಸ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.';
 }

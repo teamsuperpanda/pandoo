@@ -310,4 +310,10 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get passphrase => 'Wagfrase';
+
+  @override
+  String get confirmPassphrase => 'Bevestig wagfrase';
+
+  @override
+  String get passphraseMismatch => 'Wagfrases stem nie ooreen nie.';
 }

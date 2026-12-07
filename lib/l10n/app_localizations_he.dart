@@ -307,4 +307,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get passphrase => 'מילות סיסמה';
+
+  @override
+  String get confirmPassphrase => 'אימות מילות הסיסמה';
+
+  @override
+  String get passphraseMismatch => 'מילות הסיסמה אינן תואמות.';
 }

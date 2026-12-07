@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ફાઇલ શેર કરી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
     "encryptExport": "બેકઅપ એન્ક્રિપ્ટ કરો",
     "encryptExportWarning": "ખોવાયેલ પાસફ્રેઝ પુનઃપ્રાપ્ત કરવાનો કોઈ રસ્તો નથી. જો તમે તે ભૂલી જાઓ, તો બેકઅપ ખૂલી શકશે નહીં.",
-    "passphrase": "પાસફ્રેઝ"
+    "passphrase": "પાસફ્રેઝ",
+    "confirmPassphrase": "પાસફ્રેઝની પુષ્ટિ કરો",
+    "passphraseMismatch": "પાસફ્રેઝ મેળ ખાતા નથી."
 }

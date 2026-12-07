@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Ezin izan da fitxategia partekatu. Saiatu berriro.",
     "encryptExport": "Egin babeskopia zifratu",
     "encryptExportWarning": "Ez dago galdutako pasahitza berreskuratzeko modurik. Ahazten baduzu, babeskopia ezingo da ireki.",
-    "passphrase": "Pasahitza"
+    "passphrase": "Pasahitza",
+    "confirmPassphrase": "Berretsi pasahitza",
+    "passphraseMismatch": "Pasahitzak ez datoz bat."
 }

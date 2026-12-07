@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Neizdevās kopīgot failu. Mēģiniet vēlreiz.",
     "encryptExport": "Šifrēt dublējumu",
     "encryptExportWarning": "Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.",
-    "passphrase": "Paroles frāze"
+    "passphrase": "Paroles frāze",
+    "confirmPassphrase": "Apstipriniet paroles frāzi",
+    "passphraseMismatch": "Paroles frāzes nesakrīt."
 }

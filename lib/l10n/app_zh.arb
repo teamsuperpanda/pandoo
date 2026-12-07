@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "无法分享文件。请重试。",
     "encryptExport": "加密备份",
     "encryptExportWarning": "丢失的密码短语无法恢复。如果忘记，将无法打开备份。",
-    "passphrase": "密码短语"
+    "passphrase": "密码短语",
+    "confirmPassphrase": "确认密码短语",
+    "passphraseMismatch": "密码短语不一致。"
 }

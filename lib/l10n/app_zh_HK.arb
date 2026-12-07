@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "無法分享檔案。請再試一次。",
     "encryptExport": "加密備份",
     "encryptExportWarning": "遺失的密碼片語無法復原。如果忘記，將無法開啟備份。",
-    "passphrase": "密碼片語"
+    "passphrase": "密碼片語",
+    "confirmPassphrase": "確認密碼片語",
+    "passphraseMismatch": "密碼片語不一致。"
 }

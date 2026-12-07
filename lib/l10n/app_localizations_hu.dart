@@ -308,4 +308,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get passphrase => 'Jelmondat';
+
+  @override
+  String get confirmPassphrase => 'Jelmondat megerősítése';
+
+  @override
+  String get passphraseMismatch => 'A jelmondatok nem egyeznek.';
 }

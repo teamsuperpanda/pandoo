@@ -310,4 +310,10 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get passphrase => 'Pasahitza';
+
+  @override
+  String get confirmPassphrase => 'Berretsi pasahitza';
+
+  @override
+  String get passphraseMismatch => 'Pasahitzak ez datoz bat.';
 }

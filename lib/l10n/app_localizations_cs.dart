@@ -310,4 +310,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get passphrase => 'Přístupová fráze';
+
+  @override
+  String get confirmPassphrase => 'Potvrdit přístupovou frázi';
+
+  @override
+  String get passphraseMismatch => 'Přístupové fráze se neshodují.';
 }

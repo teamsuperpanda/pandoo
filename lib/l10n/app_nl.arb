@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Het bestand kon niet worden gedeeld. Probeer het opnieuw.",
     "encryptExport": "Back-up versleutelen",
     "encryptExportWarning": "Een verloren wachtwoordzin kan niet worden hersteld. Als je die vergeet, kan de back-up niet worden geopend.",
-    "passphrase": "Wachtwoordzin"
+    "passphrase": "Wachtwoordzin",
+    "confirmPassphrase": "Wachtwoordzin bevestigen",
+    "passphraseMismatch": "De wachtwoordzinnen komen niet overeen."
 }

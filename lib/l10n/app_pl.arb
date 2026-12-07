@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Nie udało się udostępnić pliku. Spróbuj ponownie.",
     "encryptExport": "Zaszyfruj kopię zapasową",
     "encryptExportWarning": "Nie ma sposobu na odzyskanie utraconej frazy hasła. Jeśli ją zapomnisz, kopii zapasowej nie będzie można otworzyć.",
-    "passphrase": "Fraza hasła"
+    "passphrase": "Fraza hasła",
+    "confirmPassphrase": "Potwierdź frazę hasła",
+    "passphraseMismatch": "Frazy hasła nie są zgodne."
 }

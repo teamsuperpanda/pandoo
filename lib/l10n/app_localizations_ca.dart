@@ -310,4 +310,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get passphrase => 'Contrasenya';
+
+  @override
+  String get confirmPassphrase => 'Confirma la contrasenya';
+
+  @override
+  String get passphraseMismatch => 'Les contrasenyes no coincideixen.';
 }

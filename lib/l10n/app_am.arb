@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ፋይሉን ማጋራት አልተቻለም። እንደገና ይሞክሩ።",
     "encryptExport": "ምትኬን ማመስጠር",
     "encryptExportWarning": "የጠፋ የይለፍ ሐረግ መመለስ የማይቻልበት መንገድ የለም። ከረሱት ምትኬው ሊከፈት አይችልም።",
-    "passphrase": "የይለፍ ሐረግ"
+    "passphrase": "የይለፍ ሐረግ",
+    "confirmPassphrase": "የይለፍ ሐረግ አረጋግጥ",
+    "passphraseMismatch": "የይለፍ ሐረጎቹ አይመሳሰሉም።"
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "تعذّرت مشاركة الملف. حاول مرة أخرى.",
     "encryptExport": "تشفير النسخة الاحتياطية",
     "encryptExportWarning": "لا توجد طريقة لاستعادة عبارة المرور المفقودة. إذا نسيتها، فلن يمكن فتح النسخة الاحتياطية.",
-    "passphrase": "عبارة المرور"
+    "passphrase": "عبارة المرور",
+    "confirmPassphrase": "تأكيد عبارة المرور",
+    "passphraseMismatch": "عبارتا المرور غير متطابقتين."
 }

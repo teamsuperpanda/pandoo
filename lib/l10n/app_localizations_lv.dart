@@ -309,4 +309,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get passphrase => 'Paroles frāze';
+
+  @override
+  String get confirmPassphrase => 'Apstipriniet paroles frāzi';
+
+  @override
+  String get passphraseMismatch => 'Paroles frāzes nesakrīt.';
 }

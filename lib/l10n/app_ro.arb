@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Fișierul nu a putut fi partajat. Încearcă din nou.",
     "encryptExport": "Criptează copia de rezervă",
     "encryptExportWarning": "Nu există nicio modalitate de a recupera o frază de acces pierdută. Dacă o uitați, copia de rezervă nu va putea fi deschisă.",
-    "passphrase": "Frază de acces"
+    "passphrase": "Frază de acces",
+    "confirmPassphrase": "Confirmați fraza de acces",
+    "passphraseMismatch": "Frazele de acces nu coincid."
 }

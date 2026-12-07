@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "No se pudo compartir el archivo. Inténtalo de nuevo.",
     "encryptExport": "Cifrar respaldo",
     "encryptExportWarning": "No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir el respaldo.",
-    "passphrase": "Contraseña"
+    "passphrase": "Contraseña",
+    "confirmPassphrase": "Confirmar contraseña",
+    "passphraseMismatch": "Las contraseñas no coinciden."
 }

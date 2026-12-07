@@ -308,4 +308,10 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get passphrase => 'Adgangsfrase';
+
+  @override
+  String get confirmPassphrase => 'Bekræft adgangsfrase';
+
+  @override
+  String get passphraseMismatch => 'Adgangsfraserne er ikke ens.';
 }

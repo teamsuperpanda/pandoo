@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ไม่สามารถแชร์ไฟล์ได้ ลองอีกครั้ง",
     "encryptExport": "เข้ารหัสสำรองข้อมูล",
     "encryptExportWarning": "ไม่มีวิธีกู้คืนวลีรหัสผ่านที่สูญหาย หากลืม จะไม่สามารถเปิดไฟล์สำรองได้",
-    "passphrase": "วลีรหัสผ่าน"
+    "passphrase": "วลีรหัสผ่าน",
+    "confirmPassphrase": "ยืนยันวลีรหัสผ่าน",
+    "passphraseMismatch": "วลีรหัสผ่านไม่ตรงกัน"
 }

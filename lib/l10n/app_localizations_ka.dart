@@ -309,4 +309,10 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get passphrase => 'პაროლის ფრაზა';
+
+  @override
+  String get confirmPassphrase => 'დაადასტურეთ პაროლის ფრაზა';
+
+  @override
+  String get passphraseMismatch => 'პაროლის ფრაზები არ ემთხვევა.';
 }

@@ -310,6 +310,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get passphrase => 'Contraseña';
+
+  @override
+  String get confirmPassphrase => 'Confirmar contraseña';
+
+  @override
+  String get passphraseMismatch => 'Las contraseñas no coinciden.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -479,4 +485,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get passphrase => 'Contraseña';
+
+  @override
+  String get confirmPassphrase => 'Confirmar contraseña';
+
+  @override
+  String get passphraseMismatch => 'Las contraseñas no coinciden.';
 }

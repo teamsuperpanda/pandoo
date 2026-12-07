@@ -310,4 +310,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get passphrase => 'Φράση πρόσβασης';
+
+  @override
+  String get confirmPassphrase => 'Επιβεβαίωση φράσης πρόσβασης';
+
+  @override
+  String get passphraseMismatch => 'Οι φράσεις πρόσβασης δεν ταιριάζουν.';
 }

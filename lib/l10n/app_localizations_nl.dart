@@ -310,4 +310,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get passphrase => 'Wachtwoordzin';
+
+  @override
+  String get confirmPassphrase => 'Wachtwoordzin bevestigen';
+
+  @override
+  String get passphraseMismatch => 'De wachtwoordzinnen komen niet overeen.';
 }

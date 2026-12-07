@@ -306,4 +306,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get passphrase => 'パスフレーズ';
+
+  @override
+  String get confirmPassphrase => 'パスフレーズを確認';
+
+  @override
+  String get passphraseMismatch => 'パスフレーズが一致しません。';
 }

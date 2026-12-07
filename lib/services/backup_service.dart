@@ -28,7 +28,7 @@ const int encryptedBackupVersion = 1;
 /// PBKDF2-HMAC-SHA256 work factor used for the export passphrase.
 ///
 /// Written into every encrypted file, so raising it never breaks old backups.
-const int backupKdfIterations = 100000;
+const int backupKdfIterations = 600000;
 
 /// File name for a backup taken on [date], for example
 /// `pandoo-backup-2026-12-06.json`.
@@ -117,6 +117,13 @@ String _buildAndEncode(Map<String, Object?> input) {
 /// passphrase. AES-256-GCM authenticates the content, so a wrong passphrase
 /// fails instead of yielding garbage.
 Future<String> encryptBackup(String json, String passphrase) async {
+  if (passphrase.trim().isEmpty) {
+    throw ArgumentError.value(
+      passphrase,
+      'passphrase',
+      'An encrypted backup needs a non-blank passphrase',
+    );
+  }
   final random = Random.secure();
   final salt = List<int>.generate(16, (_) => random.nextInt(256));
   final key = await Pbkdf2.hmacSha256(
@@ -187,7 +194,7 @@ Future<String> _decryptBackup(String source, String passphrase) async {
     throw const FormatException('Unsupported encrypted backup algorithm');
   }
   final iterations = wrapper['iterations'];
-  if (iterations is! int || iterations < 10000 || iterations > 1000000) {
+  if (iterations is! int || iterations < 1 || iterations > 1000000) {
     throw const FormatException('Encrypted backup has invalid KDF parameters');
   }
   final key = await Pbkdf2.hmacSha256(iterations: iterations, bits: 256)
@@ -239,6 +246,14 @@ Future<File> exportBackup({
   int hiveSchemaVersion = 0,
   String? passphrase,
 }) async {
+  if (passphrase != null && passphrase.trim().isEmpty) {
+    throw ArgumentError.value(
+      passphrase,
+      'passphrase',
+      'A blank passphrase would make an unopenable file; pass null for a '
+          'plain backup',
+    );
+  }
   final exportedAt = now ?? DateTime.now();
   var json = await encodeBackup(
     lists: lists,

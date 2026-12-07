@@ -308,4 +308,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get passphrase => 'Passphrase';
+
+  @override
+  String get confirmPassphrase => 'Kumpirmahin ang passphrase';
+
+  @override
+  String get passphraseMismatch => 'Hindi tugma ang mga passphrase.';
 }

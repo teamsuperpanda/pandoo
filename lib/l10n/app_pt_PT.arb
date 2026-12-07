@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Não foi possível partilhar o ficheiro. Tente novamente.",
     "encryptExport": "Criptografar cópia de segurança",
     "encryptExportWarning": "Não há forma de recuperar uma frase-passe perdida. Se a esquecer, a cópia de segurança não poderá ser aberta.",
-    "passphrase": "Frase-passe"
+    "passphrase": "Frase-passe",
+    "confirmPassphrase": "Confirmar frase-passe",
+    "passphraseMismatch": "As frases-passe não coincidem."
 }

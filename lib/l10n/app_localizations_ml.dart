@@ -308,4 +308,10 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get passphrase => 'പാസ്ഫ്രേസ്';
+
+  @override
+  String get confirmPassphrase => 'പാസ്ഫ്രേസ് സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get passphraseMismatch => 'പാസ്ഫ്രേസുകൾ പൊരുത്തപ്പെടുന്നില്ല.';
 }

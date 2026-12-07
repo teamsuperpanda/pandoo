@@ -307,4 +307,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passphrase => 'عبارة المرور';
+
+  @override
+  String get confirmPassphrase => 'تأكيد عبارة المرور';
+
+  @override
+  String get passphraseMismatch => 'عبارتا المرور غير متطابقتين.';
 }

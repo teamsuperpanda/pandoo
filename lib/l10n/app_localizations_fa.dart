@@ -308,4 +308,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get passphrase => 'عبارت عبور';
+
+  @override
+  String get confirmPassphrase => 'تأیید عبارت عبور';
+
+  @override
+  String get passphraseMismatch => 'عبارت‌های عبور یکسان نیستند.';
 }

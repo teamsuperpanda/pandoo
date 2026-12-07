@@ -308,4 +308,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get passphrase => 'စကားဝှက်';
+
+  @override
+  String get confirmPassphrase => 'စကားဝှက်ကို အတည်ပြုပါ';
+
+  @override
+  String get passphraseMismatch => 'စကားဝှက်များ မကိုက်ညီပါ။';
 }

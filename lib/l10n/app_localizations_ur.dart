@@ -308,4 +308,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get passphrase => 'پاس فریز';
+
+  @override
+  String get confirmPassphrase => 'پاس فریز کی تصدیق کریں';
+
+  @override
+  String get passphraseMismatch => 'پاس فریز میل نہیں کھاتے۔';
 }

@@ -309,4 +309,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get passphrase => 'పాస్‌ఫ్రేజ్';
+
+  @override
+  String get confirmPassphrase => 'పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి';
+
+  @override
+  String get passphraseMismatch => 'పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.';
 }

@@ -746,6 +746,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passphrase'**
   String get passphrase;
+
+  /// No description provided for @confirmPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm passphrase'**
+  String get confirmPassphrase;
+
+  /// No description provided for @passphraseMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrases do not match.'**
+  String get passphraseMismatch;
 }
 
 class _AppLocalizationsDelegate

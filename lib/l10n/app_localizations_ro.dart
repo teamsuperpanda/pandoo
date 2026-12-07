@@ -310,4 +310,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get passphrase => 'Frază de acces';
+
+  @override
+  String get confirmPassphrase => 'Confirmați fraza de acces';
+
+  @override
+  String get passphraseMismatch => 'Frazele de acces nu coincid.';
 }

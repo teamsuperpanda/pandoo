@@ -308,4 +308,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get passphrase => 'Cụm mật khẩu';
+
+  @override
+  String get confirmPassphrase => 'Xác nhận cụm mật khẩu';
+
+  @override
+  String get passphraseMismatch => 'Cụm mật khẩu không khớp.';
 }

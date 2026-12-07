@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "No s'ha pogut compartir el fitxer. Torna-ho a provar.",
     "encryptExport": "Xifra la còpia de seguretat",
     "encryptExportWarning": "No hi ha cap manera de recuperar una contrasenya perduda. Si l'oblides, la còpia de seguretat no es podrà obrir.",
-    "passphrase": "Contrasenya"
+    "passphrase": "Contrasenya",
+    "confirmPassphrase": "Confirma la contrasenya",
+    "passphraseMismatch": "Les contrasenyes no coincideixen."
 }

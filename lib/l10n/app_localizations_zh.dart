@@ -304,6 +304,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get passphrase => '密码短语';
+
+  @override
+  String get confirmPassphrase => '确认密码短语';
+
+  @override
+  String get passphraseMismatch => '密码短语不一致。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -467,6 +473,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get passphrase => '密码短语';
+
+  @override
+  String get confirmPassphrase => '确认密码短语';
+
+  @override
+  String get passphraseMismatch => '密码短语不一致。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -630,6 +642,12 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get passphrase => '密碼片語';
+
+  @override
+  String get confirmPassphrase => '確認密碼片語';
+
+  @override
+  String get passphraseMismatch => '密碼片語不一致。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -793,4 +811,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get passphrase => '密碼片語';
+
+  @override
+  String get confirmPassphrase => '確認密碼片語';
+
+  @override
+  String get passphraseMismatch => '密碼片語不一致。';
 }

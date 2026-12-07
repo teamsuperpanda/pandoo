@@ -310,4 +310,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get passphrase => 'Парольная фраза';
+
+  @override
+  String get confirmPassphrase => 'Пацвердзіце парольную фразу';
+
+  @override
+  String get passphraseMismatch => 'Парольныя фразы не супадаюць.';
 }

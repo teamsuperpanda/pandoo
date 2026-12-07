@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Le fichier n'a pas pu être partagé. Réessayez.",
     "encryptExport": "Chiffrer la sauvegarde",
     "encryptExportWarning": "Il est impossible de récupérer une phrase secrète perdue. Si vous l'oubliez, la sauvegarde ne pourra pas être ouverte.",
-    "passphrase": "Phrase secrète"
+    "passphrase": "Phrase secrète",
+    "confirmPassphrase": "Confirmer la phrase secrète",
+    "passphraseMismatch": "Les phrases secrètes ne correspondent pas."
 }

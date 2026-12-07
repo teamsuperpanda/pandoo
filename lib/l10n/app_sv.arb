@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Filen kunde inte delas. Försök igen.",
     "encryptExport": "Kryptera säkerhetskopia",
     "encryptExportWarning": "Det går inte att återställa en förlorad lösenordsfras. Om du glömmer den kan säkerhetskopian inte öppnas.",
-    "passphrase": "Lösenordsfras"
+    "passphrase": "Lösenordsfras",
+    "confirmPassphrase": "Bekräfta lösenordsfras",
+    "passphraseMismatch": "Lösenordsfraserna stämmer inte överens."
 }

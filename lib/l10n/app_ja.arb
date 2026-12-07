@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "ファイルを共有できませんでした。もう一度お試しください。",
     "encryptExport": "バックアップを暗号化",
     "encryptExportWarning": "失ったパスフレーズを復元する方法はありません。忘れた場合、バックアップを開けなくなります。",
-    "passphrase": "パスフレーズ"
+    "passphrase": "パスフレーズ",
+    "confirmPassphrase": "パスフレーズを確認",
+    "passphraseMismatch": "パスフレーズが一致しません。"
 }

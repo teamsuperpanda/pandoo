@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Không thể chia sẻ tệp. Thử lại.",
     "encryptExport": "Mã hóa bản sao lưu",
     "encryptExportWarning": "Không có cách nào khôi phục cụm mật khẩu đã mất. Nếu quên, bạn sẽ không thể mở bản sao lưu.",
-    "passphrase": "Cụm mật khẩu"
+    "passphrase": "Cụm mật khẩu",
+    "confirmPassphrase": "Xác nhận cụm mật khẩu",
+    "passphraseMismatch": "Cụm mật khẩu không khớp."
 }

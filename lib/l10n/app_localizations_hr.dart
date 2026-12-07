@@ -309,4 +309,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get passphrase => 'Pristupna fraza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdi pristupnu frazu';
+
+  @override
+  String get passphraseMismatch => 'Pristupne fraze se ne podudaraju.';
 }

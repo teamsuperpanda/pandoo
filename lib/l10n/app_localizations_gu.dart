@@ -308,4 +308,10 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get passphrase => 'પાસફ્રેઝ';
+
+  @override
+  String get confirmPassphrase => 'પાસફ્રેઝની પુષ્ટિ કરો';
+
+  @override
+  String get passphraseMismatch => 'પાસફ્રેઝ મેળ ખાતા નથી.';
 }

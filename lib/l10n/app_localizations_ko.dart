@@ -305,4 +305,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get passphrase => '암호 문구';
+
+  @override
+  String get confirmPassphrase => '암호 문구 확인';
+
+  @override
+  String get passphraseMismatch => '암호 문구가 일치하지 않습니다.';
 }

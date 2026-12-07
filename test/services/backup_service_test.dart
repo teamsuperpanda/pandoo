@@ -248,6 +248,39 @@ void main() {
       expect(backupDir.listSync(), hasLength(before));
     }, timeout: const Timeout(Duration(seconds: 30)));
 
+    test(
+      'a blank passphrase is rejected instead of writing a plain archive',
+      () async {
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', ''),
+          throwsArgumentError,
+        );
+        expect(
+          () => encryptBackup('{"schemaVersion":1}', '   '),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '',
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          exportBackup(
+            lists: const [],
+            settings: Settings(),
+            directory: backupDir,
+            passphrase: '   ',
+          ),
+          throwsArgumentError,
+        );
+        expect(backupDir.listSync(), isEmpty);
+      },
+    );
+
     test('parseBackup rejects malformed, older and newer documents', () {
       expect(
         () => parseBackup('{"lists": []}'),

@@ -78,5 +78,7 @@
     "importRestoreFailedMessage": "The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.",
     "encryptExport": "Encrypt export",
     "encryptExportWarning": "There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.",
-    "passphrase": "Passphrase"
+    "passphrase": "Passphrase",
+    "confirmPassphrase": "Confirm passphrase",
+    "passphraseMismatch": "Passphrases do not match."
 }

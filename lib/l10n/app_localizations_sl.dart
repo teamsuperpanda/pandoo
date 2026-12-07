@@ -310,4 +310,10 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get passphrase => 'Geslo';
+
+  @override
+  String get confirmPassphrase => 'Potrdi geslo';
+
+  @override
+  String get passphraseMismatch => 'Gesli se ne ujemata.';
 }

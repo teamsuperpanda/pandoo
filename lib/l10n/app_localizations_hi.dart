@@ -308,4 +308,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get passphrase => 'पासफ़्रेज़';
+
+  @override
+  String get confirmPassphrase => 'पासफ़्रेज़ की पुष्टि करें';
+
+  @override
+  String get passphraseMismatch => 'पासफ़्रेज़ मेल नहीं खाते।';
 }

@@ -310,6 +310,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get passphrase => 'Frase-passe';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-passe';
+
+  @override
+  String get passphraseMismatch => 'As frases-passe não coincidem.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -479,6 +485,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get passphrase => 'Frase-senha';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-senha';
+
+  @override
+  String get passphraseMismatch => 'As frases-senha não coincidem.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -648,4 +660,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get passphrase => 'Frase-passe';
+
+  @override
+  String get confirmPassphrase => 'Confirmar frase-passe';
+
+  @override
+  String get passphraseMismatch => 'As frases-passe não coincidem.';
 }

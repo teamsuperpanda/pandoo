@@ -310,4 +310,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get passphrase => 'Prístupová fráza';
+
+  @override
+  String get confirmPassphrase => 'Potvrdiť prístupovú frázu';
+
+  @override
+  String get passphraseMismatch => 'Prístupové frázy sa nezhodujú.';
 }

@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Soubor se nepodařilo sdílet. Zkuste to znovu.",
     "encryptExport": "Šifrovat zálohu",
     "encryptExportWarning": "Ztracenou přístupovou frázi nelze nijak obnovit. Pokud ji zapomenete, zálohu nebude možné otevřít.",
-    "passphrase": "Přístupová fráze"
+    "passphrase": "Přístupová fráze",
+    "confirmPassphrase": "Potvrdit přístupovou frázi",
+    "passphraseMismatch": "Přístupové fráze se neshodují."
 }

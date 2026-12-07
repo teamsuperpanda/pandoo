@@ -309,4 +309,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get passphrase => 'पासफ्रेज';
+
+  @override
+  String get confirmPassphrase => 'पासफ्रेजची पुष्टी करा';
+
+  @override
+  String get passphraseMismatch => 'पासफ्रेज जुळत नाहीत.';
 }

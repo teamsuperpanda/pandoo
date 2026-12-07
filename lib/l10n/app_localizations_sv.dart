@@ -308,4 +308,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get passphrase => 'Lösenordsfras';
+
+  @override
+  String get confirmPassphrase => 'Bekräfta lösenordsfras';
+
+  @override
+  String get passphraseMismatch => 'Lösenordsfraserna stämmer inte överens.';
 }

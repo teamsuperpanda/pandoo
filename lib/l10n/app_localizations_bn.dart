@@ -308,4 +308,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get passphrase => 'পাসফ্রেজ';
+
+  @override
+  String get confirmPassphrase => 'পাসফ্রেজ নিশ্চিত করুন';
+
+  @override
+  String get passphraseMismatch => 'পাসফ্রেজ দুটি মিলছে না।';
 }

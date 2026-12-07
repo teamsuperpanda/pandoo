@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "فائل شیئر نہیں کی جا سکی۔ دوبارہ کوشش کریں۔",
     "encryptExport": "بیک اپ کو خفیف کریں",
     "encryptExportWarning": "گمشدہ پاس فریز کو بحال کرنے کا کوئی طریقہ نہیں ہے۔ اگر آپ اسے بھول جائیں تو بیک اپ نہیں کھل سکے گا۔",
-    "passphrase": "پاس فریز"
+    "passphrase": "پاس فریز",
+    "confirmPassphrase": "پاس فریز کی تصدیق کریں",
+    "passphraseMismatch": "پاس فریز میل نہیں کھاتے۔"
 }

@@ -310,4 +310,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get passphrase => 'Парольная фраза';
+
+  @override
+  String get confirmPassphrase => 'Подтвердите парольную фразу';
+
+  @override
+  String get passphraseMismatch => 'Парольные фразы не совпадают.';
 }

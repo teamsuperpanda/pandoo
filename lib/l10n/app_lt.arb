@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "Nepavyko bendrinti failo. Bandykite dar kartą.",
     "encryptExport": "Šifruoti atsarginę kopiją",
     "encryptExportWarning": "Pamirštos slaptafrazės atkurti neįmanoma. Jei ją pamiršite, atsarginės kopijos atidaryti nepavyks.",
-    "passphrase": "Slaptafrazė"
+    "passphrase": "Slaptafrazė",
+    "confirmPassphrase": "Patvirtinkite slaptafrazę",
+    "passphraseMismatch": "Slaptafrazės nesutampa."
 }

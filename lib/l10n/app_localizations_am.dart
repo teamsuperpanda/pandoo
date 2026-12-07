@@ -307,4 +307,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get passphrase => 'የይለፍ ሐረግ';
+
+  @override
+  String get confirmPassphrase => 'የይለፍ ሐረግ አረጋግጥ';
+
+  @override
+  String get passphraseMismatch => 'የይለፍ ሐረጎቹ አይመሳሰሉም።';
 }

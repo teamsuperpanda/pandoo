@@ -80,5 +80,7 @@
     "csvShareFailedMessage": "File tidak dapat dibagikan. Coba lagi.",
     "encryptExport": "Enkripsi cadangan",
     "encryptExportWarning": "Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.",
-    "passphrase": "Frasa sandi"
+    "passphrase": "Frasa sandi",
+    "confirmPassphrase": "Konfirmasi frasa sandi",
+    "passphraseMismatch": "Frasa sandi tidak cocok."
 }

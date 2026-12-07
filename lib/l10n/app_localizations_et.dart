@@ -310,4 +310,10 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get passphrase => 'Paroolifraas';
+
+  @override
+  String get confirmPassphrase => 'Kinnita paroolifraas';
+
+  @override
+  String get passphraseMismatch => 'Paroolifraasid ei ühti.';
 }

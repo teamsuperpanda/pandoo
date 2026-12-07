@@ -309,4 +309,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get passphrase => 'Parol ifadəsi';
+
+  @override
+  String get confirmPassphrase => 'Parol ifadəsini təsdiqlə';
+
+  @override
+  String get passphraseMismatch => 'Parol ifadələri uyğun gəlmir.';
 }
