@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
@@ -200,6 +201,7 @@ class _DetailScreenState extends State<DetailScreen> {
       _showStorageError();
       rethrow;
     }
+    unawaited(HapticFeedback.lightImpact());
   }
 
   Future<void> _openArchive() async {
@@ -282,6 +284,7 @@ class _DetailScreenState extends State<DetailScreen> {
       );
       return;
     }
+    unawaited(HapticFeedback.mediumImpact());
     if (mounted) setState(() {});
     if (!context.mounted || archived.isEmpty) return;
 
@@ -427,7 +430,9 @@ class _TodoListViewState extends State<_TodoListView> {
                     title: context.l10n.storageErrorTitle,
                     message: context.l10n.storageErrorMessage,
                   );
+                  return;
                 }
+                unawaited(HapticFeedback.lightImpact());
               },
             );
           },
@@ -454,6 +459,7 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       return false;
     }
+    unawaited(HapticFeedback.mediumImpact());
     if (!context.mounted) return false;
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
