@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
@@ -306,6 +308,11 @@ class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
       final path = await StorageService().exportUnreadableRawData();
       if (path == null) return;
       await StorageService().markUnreadableExported();
+      if (!mounted) return;
+      // Sharing is best effort: the copy stays on disk either way.
+      try {
+        await shareRawDataFile(File(path));
+      } on Object catch (_) {}
       if (!mounted) return;
       _showMessage(context.l10n.rawDataSaved(path));
     } on Object catch (_) {

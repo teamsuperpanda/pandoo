@@ -14,13 +14,11 @@ class MockBox extends Fake implements Box<ListModel> {
   late final _MockValueListenable _listenable;
   Error? putError;
   Error? deleteError;
-  Error? getError;
   dynamic putErrorKey;
   dynamic deleteErrorKey;
 
   @override
   ListModel? get(dynamic key, {ListModel? defaultValue}) {
-    if (getError != null) throw getError!;
     return _store[key] ?? defaultValue;
   }
 

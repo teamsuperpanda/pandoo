@@ -37,6 +37,27 @@ class LibraryRestoreException implements Exception {
   String toString() => message;
 }
 
+/// Outcome of reading a scratch copy of the lists box.
+class _Probe {
+  const _Probe({
+    required this.salvaged,
+    required this.unreadable,
+    required this.opened,
+    required this.truncated,
+    required this.complete,
+  });
+
+  final Map<String, ListModel> salvaged;
+  final int unreadable;
+  final bool opened;
+  final bool truncated;
+  final bool complete;
+
+  /// Only a probe that opened, finished and matched the file leaves the real
+  /// box alone.
+  bool get clean => opened && complete && !truncated && unreadable == 0;
+}
+
 class StorageService {
   factory StorageService() => _instance;
   StorageService._internal();
@@ -59,8 +80,7 @@ class StorageService {
   final List<String> _quarantinePaths = [];
 
   /// Banner state: 0 when clean, -1 when the whole box could not be read, and
-  /// otherwise the number of records that could not be decoded. Notifies when a
-  /// lazy decode fails after init, so the banner reflects it.
+  /// otherwise the number of records that could not be decoded.
   final ValueNotifier<int> unreadableRecords = ValueNotifier<int>(0);
 
   /// Records that could not be decoded. Stays 0 when the whole box could not be
@@ -185,11 +205,13 @@ class StorageService {
     }
   }
 
-  /// Opens the lists box, quarantining it when a record cannot be decoded.
+  /// Opens the lists box, quarantining it whenever the probe is not clean.
   ///
-  /// The scan runs on a scratch copy as a lazy box, so Hive's crash recovery
-  /// can only ever truncate the copy. Opening the real file first is not an
-  /// option: Hive leaves an unhandled async error behind when `openBox` fails.
+  /// The probe reads a scratch copy as a lazy box, so the real file is never
+  /// opened with crash recovery and never truncated by Hive. A box that does
+  /// not parse cleanly is moved aside whole, rebuilt from the records that
+  /// survived, and kept for export: a spurious banner is safe, losing records
+  /// is not.
   Future<Box<ListModel>> _openListsBox({
     @visibleForTesting Future<void> Function()? failProbe,
     @visibleForTesting Future<void> Function()? failRebuild,
@@ -198,124 +220,163 @@ class StorageService {
   }) async {
     final boxFile = File(_boxPath(listsBoxName));
     if (!boxFile.existsSync()) {
-      return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
+      return await _recoverMissingBox();
     }
 
-    final scratch = 'lists_probe_${DateTime.now().microsecondsSinceEpoch}';
-    final scratchFile = File(_boxPath(scratch));
-    Uint8List originalBytes;
+    final originalBytes = await boxFile.readAsBytes();
+    final _Probe probe;
     try {
-      if (failCopy != null) await failCopy();
-      originalBytes = await boxFile.readAsBytes();
-      // Hive allocates a declared length before it finds the file short.
-      final prefix = _safePrefix(originalBytes);
-      await scratchFile.writeAsBytes(
-        Uint8List.sublistView(originalBytes, 0, prefix),
+      probe = await _probe(
+        originalBytes,
+        failProbe: failProbe,
+        failCopy: failCopy,
+        failAfterScan: failAfterScan,
       );
     } on Object catch (e) {
-      // A full or unwritable hive directory must not turn a readable box into
-      // a startup error: without a scratch copy, open the real box directly.
+      // Nothing was verified: open the real file only when its frames at least
+      // parse, and keep it whole otherwise.
       debugPrint('StorageService: probe copy failed: $e');
-      _tryDelete(scratchFile);
+      if (_safePrefix(originalBytes) == originalBytes.length) {
+        try {
+          return await Hive.openBox<ListModel>(
+            listsBoxName,
+            crashRecovery: false,
+          );
+        } on Object catch (e) {
+          debugPrint('StorageService: unverified open failed: $e');
+          // A failed open deletes the file; put the bytes back before keeping
+          // them under the quarantine name.
+          if (!boxFile.existsSync()) await boxFile.writeAsBytes(originalBytes);
+        }
+      }
+      return await _quarantineAndRebuild(
+        boxFile,
+        const {},
+        1,
+        entireBox: true,
+        failRebuild: failRebuild,
+      );
+    }
+
+    if (probe.clean) {
       return await Hive.openBox<ListModel>(listsBoxName, crashRecovery: false);
     }
-    final fullLength = originalBytes.length;
+    return await _quarantineAndRebuild(
+      boxFile,
+      probe.salvaged,
+      math.max(1, probe.unreadable),
+      entireBox: !probe.opened,
+      failRebuild: failRebuild,
+    );
+  }
 
+  /// Reads a scratch copy of [bytes] as a lazy box, so nothing the real file
+  /// needs is disturbed and a corrupt declared length is never allocated.
+  Future<_Probe> _probe(
+    Uint8List bytes, {
+    @visibleForTesting Future<void> Function()? failProbe,
+    @visibleForTesting Future<void> Function()? failCopy,
+    @visibleForTesting Future<void> Function()? failAfterScan,
+  }) async {
+    final scratch = 'lists_probe_${DateTime.now().microsecondsSinceEpoch}';
+    final scratchFile = File(_boxPath(scratch));
+    final prefix = _safePrefix(bytes);
     final salvaged = <String, ListModel>{};
     var unreadable = 0;
-    var wholeBox = false;
-    var truncated = false;
-    var probeIncomplete = false;
-    var unsafeTrim = false;
-    var recoveryOffset = fullLength;
+    var opened = false;
+    var complete = false;
+    var recovered = prefix;
     try {
-      LazyBox<ListModel>? lazy;
+      if (failCopy != null) await failCopy();
+      await scratchFile.writeAsBytes(Uint8List.sublistView(bytes, 0, prefix));
       try {
-        if (failProbe != null) await failProbe();
-        lazy = await Hive.openLazyBox<ListModel>(scratch);
-      } on Object catch (e) {
-        // A corrupted frame length can throw (a huge allocation or a range
-        // error) while parsing the probe. That must not reach StartupErrorApp:
-        // quarantine the whole box instead of reporting a record count.
-        debugPrint('StorageService: probe open failed: $e');
-        wholeBox = true;
-      }
-      if (lazy != null) {
-        for (final key in lazy.keys) {
-          try {
-            final value = await lazy.get(key);
-            if (value != null) salvaged[key.toString()] = value;
-          } on Object catch (e) {
-            debugPrint('StorageService: skipped unreadable record $key: $e');
-            unreadable++;
+        LazyBox<ListModel>? lazy;
+        try {
+          if (failProbe != null) await failProbe();
+          lazy = await Hive.openLazyBox<ListModel>(scratch);
+          opened = true;
+        } on Object catch (e) {
+          debugPrint('StorageService: probe open failed: $e');
+        }
+        if (lazy != null) {
+          for (final key in lazy.keys) {
+            try {
+              final value = await lazy.get(key);
+              if (value != null) salvaged[key.toString()] = value;
+            } on Object catch (e) {
+              debugPrint('StorageService: skipped unreadable record $key: $e');
+              unreadable++;
+            }
           }
+          if (failAfterScan != null) await failAfterScan();
+          // Hive recovers the copy by cutting what it cannot read, which is
+          // the only way damage hidden behind valid lengths shows up.
+          recovered = await scratchFile.length();
+          await lazy.close();
+          complete = true;
         }
-        if (failAfterScan != null) await failAfterScan();
-        // Crash recovery cuts an incomplete trailing frame, which is normal
-        // after an OS-killed write. A middle frame with a bad CRC or length
-        // also produces a recovery offset, but there the trim would delete
-        // every later record, so only a tail too short to hold a whole frame
-        // is treated as harmless.
-        final recoveredLength = await scratchFile.length();
-        recoveryOffset = recoveredLength;
-        truncated = recoveredLength < fullLength;
-        if (truncated) {
-          unsafeTrim = !_tailCannotHoldWholeFrame(
-            originalBytes,
-            recoveredLength,
-          );
-          debugPrint(
-            unsafeTrim
-                ? 'StorageService: recovery discarded a corrupt frame'
-                : 'StorageService: trimmed a truncated trailing record',
-          );
-        }
-        await lazy.close();
+      } on Object catch (e) {
+        // The scan did not finish, so the copy proves nothing about the file.
+        debugPrint('StorageService: probe incomplete: $e');
       }
-    } on Object catch (e) {
-      // No recovery offset, so the real file may still be corrupt.
-      debugPrint('StorageService: probe incomplete, quarantining: $e');
-      probeIncomplete = true;
     } finally {
       try {
         await Hive.deleteBoxFromDisk(scratch);
-      } on Object catch (_) {
-        // A probe that failed to open may still hold its lock; the init sweep
-        // removes the leftover copy.
-      }
+      } on Object catch (_) {}
     }
+    return _Probe(
+      salvaged: salvaged,
+      unreadable: unreadable,
+      opened: opened,
+      truncated: recovered < bytes.length,
+      complete: complete,
+    );
+  }
 
-    if (!wholeBox && !probeIncomplete && !unsafeTrim && unreadable == 0) {
-      return await Hive.openBox<ListModel>(
-        listsBoxName,
-        crashRecovery: truncated,
-      );
-    }
-    if (unreadable == 0 && (unsafeTrim || probeIncomplete)) {
-      // Count from the first chain that survives the repair, so the banner
-      // does not claim one when several lists were dropped.
-      final chainStart = _chainStartAfter(originalBytes, recoveryOffset);
-      unreadable = math.max(
-        1,
-        chainStart == null ? 0 : _framesFrom(originalBytes, chainStart),
-      );
-    }
+  /// Rebuilds the box from the newest quarantine copy when the real file is
+  /// gone, which is how a process death between the rename and the rebuild
+  /// looks.
+  Future<Box<ListModel>> _recoverMissingBox() async {
+    final box = await Hive.openBox<ListModel>(
+      listsBoxName,
+      crashRecovery: false,
+    );
+    final directory = _hiveDirectory();
+    if (directory == null || !directory.existsSync()) return box;
+    final copies =
+        _ownedCopies(directory)
+            .where(
+              (file) => !file.uri.pathSegments.last.startsWith('lists_probe_'),
+            )
+            .toList()
+          ..sort((a, b) => b.path.compareTo(a.path));
+    if (copies.isEmpty) return box;
+    final probe = await _probe(await copies.first.readAsBytes());
+    if (probe.salvaged.isNotEmpty) await box.putAll(probe.salvaged);
+    return box;
+  }
 
-    // Keep the raw file reachable before repairing so nothing derived from a
-    // failed decode can overwrite it.
+  /// Moves [boxFile] aside, keeps its bytes for export and rebuilds the box
+  /// from [salvaged].
+  Future<Box<ListModel>> _quarantineAndRebuild(
+    File boxFile,
+    Map<String, ListModel> salvaged,
+    int count, {
+    required bool entireBox,
+    Future<void> Function()? failRebuild,
+  }) async {
     final quarantinePath =
         '${boxFile.path}.quarantine-${DateTime.now().millisecondsSinceEpoch}';
-    // Keep any earlier unexported copy and the new bytes, and report the larger
-    // of the two counts so a corruption this run is never hidden behind the
-    // previous one.
+    // Keep any earlier unexported copy, and report the larger of the two counts
+    // so a corruption this run is never hidden behind the previous one.
     final previousPaths = List<String>.of(_quarantinePaths);
     final previousCount = _unreadableRecordCount;
     final previousWhole = _entireBoxUnreadable;
     _quarantinePaths.add(quarantinePath);
-    _entireBoxUnreadable = previousWhole || wholeBox;
+    _entireBoxUnreadable = previousWhole || entireBox;
     _unreadableRecordCount = _entireBoxUnreadable
         ? 0
-        : math.max(previousCount, unreadable);
+        : math.max(previousCount, count);
     _publishUnreadable();
     // Persist before the rename so a process death in between cannot strand the
     // data under the quarantine name with no banner and no export path. The
@@ -363,7 +424,8 @@ class StorageService {
   }
 
   /// Offset of the first byte that cannot begin a complete frame, so the probe
-  /// never allocates a corrupt length near 4 GiB.
+  /// never allocates a corrupt length near 4 GiB. Leftover bytes are untrusted
+  /// too, so a prefix shorter than the file always means "not clean".
   int _safePrefix(Uint8List bytes) {
     final data = ByteData.sublistView(bytes);
     final end = bytes.length;
@@ -373,21 +435,7 @@ class StorageService {
       if (length < 8 || cursor + length > end) return cursor;
       cursor += length;
     }
-    return end;
-  }
-
-  /// Best-effort count of whole frames from [offset] to the end of [bytes].
-  int _framesFrom(Uint8List bytes, int offset) {
-    final data = ByteData.sublistView(bytes);
-    var cursor = offset;
-    var frames = 0;
-    while (cursor + 4 <= bytes.length) {
-      final length = data.getUint32(cursor, Endian.little);
-      if (length < 8 || cursor + length > bytes.length) break;
-      frames++;
-      cursor += length;
-    }
-    return frames;
+    return cursor;
   }
 
   /// Persists the pending quarantine names and the banner count.
@@ -409,75 +457,6 @@ class StorageService {
     } on Object catch (e) {
       debugPrint('StorageService: could not persist quarantine state: $e');
     }
-  }
-
-  /// True only when the bytes from [offset] are a strict prefix of one frame,
-  /// so Hive's trim dropped an incomplete trailing write. Every other shape,
-  /// including a scan that cannot finish, is unsafe: later records may exist.
-  bool _tailCannotHoldWholeFrame(Uint8List bytes, int offset) {
-    final remaining = bytes.length - offset;
-    // Fewer than four bytes cannot even hold a frame length header.
-    if (remaining < 4) return true;
-    final frameLength = ByteData.sublistView(
-      bytes,
-    ).getUint32(offset, Endian.little);
-    // A real frame is at least eight bytes; a shorter length is corruption.
-    if (frameLength < 8) return false;
-    // A declared length that fits leaves a whole frame behind: not a torn tail.
-    if (offset + frameLength <= bytes.length) return false;
-    return !_anyFrameStartAfter(bytes, offset);
-  }
-
-  /// True when some offset after [from] starts a frame whose chain reaches the
-  /// end of [bytes]. Running out of budget answers true, which is unsafe.
-  ///
-  /// A chain, not one length word, proves a frame start.
-  bool _anyFrameStartAfter(Uint8List bytes, int from) {
-    final data = ByteData.sublistView(bytes);
-    final end = bytes.length;
-    var budget = math.min(1 << 22, end);
-    for (var offset = from + 1; offset + 8 <= end; offset++) {
-      if (_frameChainReachesEnd(data, offset, end)) return true;
-      if (--budget <= 0) return true;
-    }
-    return false;
-  }
-
-  /// True when a chain from [start] lands on [end] or stops at a final frame
-  /// whose length overruns it. The first frame must fit: only the last link
-  /// may be the torn one.
-  bool _frameChainReachesEnd(ByteData data, int start, int end) {
-    var length = data.getUint32(start, Endian.little);
-    if (length < 8 || start + length > end) return false;
-    var cursor = start + length;
-    while (cursor + 4 <= end) {
-      length = data.getUint32(cursor, Endian.little);
-      if (length < 8) return false;
-      if (cursor + length >= end) return true;
-      cursor += length;
-    }
-    // 1-3 leftover bytes are a torn final link after a real frame.
-    return cursor > end - 4;
-  }
-
-  /// First offset at or after [from] that begins a chain of frames ending
-  /// exactly at the end of [bytes], or null when none was found. Only sizes
-  /// the banner count, so "none" and "budget exhausted" need no distinction.
-  int? _chainStartAfter(Uint8List bytes, int from) {
-    final data = ByteData.sublistView(bytes);
-    final end = bytes.length;
-    var budget = math.min(1 << 20, end);
-    for (var start = from; start + 8 <= end; start++) {
-      var cursor = start;
-      while (cursor + 4 <= end) {
-        final length = data.getUint32(cursor, Endian.little);
-        if (length < 8 || cursor + length > end) break;
-        cursor += length;
-        if (cursor == end) return start;
-        if (--budget <= 0) return null;
-      }
-    }
-    return null;
   }
 
   void _publishUnreadable() {
