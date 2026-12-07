@@ -166,6 +166,27 @@ void main() {
   );
 
   test(
+    'a probe that fails after the scan quarantines instead of opening',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('Good', ListModel(name: 'Good', order: 0));
+      await box.close();
+
+      final storage = StorageService();
+      await storage.init(
+        testPath: hiveDir.path,
+        failAfterScan: () async => throw const FileSystemException('probe'),
+      );
+
+      // The recovery offset is unknown, so opening the real file could hit a
+      // checksum error; the bytes are kept instead.
+      expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+      expect(quarantineCopies(), hasLength(1));
+      expect(storage.getAllLists().map((list) => list.name), ['Good']);
+    },
+  );
+
+  test(
     'a scratch copy that cannot be made falls back to opening the box',
     () async {
       final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
@@ -185,25 +206,31 @@ void main() {
     },
   );
 
-  test('a corrupted frame length does not block startup', () async {
-    final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
-    await box.put('A', ListModel(name: 'A', order: 0));
-    await box.put('B', ListModel(name: 'B', order: 0));
-    await box.close();
+  test(
+    'a corrupted length in the final frame is trimmed, not quarantined',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('A', ListModel(name: 'A', order: 0));
+      await box.put('B', ListModel(name: 'B', order: 0));
+      await box.close();
 
-    final bytes = listsFile().readAsBytesSync();
-    final offset = secondFrameOffset(bytes);
-    // A length larger than the file cannot be satisfied; whether Hive throws
-    // or recovers, startup must not depend on it.
-    final corrupted = List<int>.from(bytes);
-    corrupted.setRange(offset, offset + 4, [0xFF, 0xFF, 0xFF, 0x7F]);
-    listsFile().writeAsBytesSync(corrupted);
+      final bytes = listsFile().readAsBytesSync();
+      final offset = secondFrameOffset(bytes);
+      // A length larger than the file cannot be satisfied and nothing follows
+      // it, so the tail is only a prefix of one frame.
+      final corrupted = List<int>.from(bytes);
+      corrupted.setRange(offset, offset + 4, [0xFF, 0xFF, 0xFF, 0x7F]);
+      listsFile().writeAsBytesSync(corrupted);
 
-    final storage = StorageService();
-    await expectLater(storage.init(testPath: hiveDir.path), completes);
-    expect(storage.getAllLists, returnsNormally);
-    expect(probeCopies(), isEmpty);
-  });
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      expect(storage.unreadableRecordCount, 0);
+      expect(quarantineCopies(), isEmpty);
+      expect(storage.getList('A'), isNotNull);
+      expect(probeCopies(), isEmpty);
+    },
+  );
 
   test('a truncated trailing frame is not quarantined', () async {
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
@@ -260,6 +287,52 @@ void main() {
         latin1.decode(storage.unreadableRawData!),
         contains('later-frame-marker'),
       );
+    },
+  );
+
+  test(
+    'a corrupt middle length plus a torn tail still quarantines the records',
+    () async {
+      final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
+      await box.put('A', ListModel(name: 'A', order: 0));
+      await box.put('B', ListModel(name: 'B', order: 0));
+      await box.put(
+        'C',
+        ListModel(
+          name: 'C',
+          order: 0,
+          items: [TodoItem(text: 'middle-frame-marker')],
+        ),
+      );
+      await box.put('D', ListModel(name: 'D', order: 0));
+      await box.close();
+
+      final bytes = Uint8List.fromList(listsFile().readAsBytesSync());
+      final data = ByteData.sublistView(bytes);
+      final offsets = <int>[];
+      for (var cursor = 0; cursor + 4 <= bytes.length;) {
+        offsets.add(cursor);
+        cursor += data.getUint32(cursor, Endian.little);
+      }
+      expect(offsets, hasLength(4));
+      // B's length is corrupt, C is intact, and D was only half written.
+      data.setUint32(offsets[1], 0x7FFFFFFF, Endian.little);
+      final torn = offsets[3] + data.getUint32(offsets[3], Endian.little) ~/ 2;
+      final corrupted = bytes.sublist(0, torn);
+      listsFile().writeAsBytesSync(corrupted);
+
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+
+      // C is a real record after the damage; trimming at B would destroy it.
+      expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+      expect(quarantineCopies(), hasLength(1));
+      expect(quarantineCopies().single.readAsBytesSync(), equals(corrupted));
+      expect(
+        latin1.decode(storage.unreadableRawData!),
+        contains('middle-frame-marker'),
+      );
+      expect(storage.getAllLists().map((list) => list.name), ['A']);
     },
   );
 
@@ -443,20 +516,21 @@ void main() {
     expect(quarantineCopies(), isEmpty);
   });
 
-  test('older quarantine copies are pruned to the newest', () async {
+  test('a quarantine copy the meta missed is adopted, not pruned', () async {
+    // A failed meta write leaves the copy on disk with nothing pointing at it.
     final orphan = File('${hiveDir.path}/lists.hive.quarantine-1');
     orphan.writeAsBytesSync([1, 2, 3]);
 
     final box = await Hive.openBox<dynamic>(StorageService.listsBoxName);
-    await box.putAll({
-      'Good': ListModel(name: 'Good', order: 0),
-      'Broken': const CorruptRecord('corrupt-record-payload'),
-    });
+    await box.put('Good', ListModel(name: 'Good', order: 0));
     await box.close();
 
-    await StorageService().init(testPath: hiveDir.path);
+    final storage = StorageService();
+    await storage.init(testPath: hiveDir.path);
 
-    expect(quarantineCopies(), hasLength(1));
-    expect(orphan.existsSync(), isFalse);
+    expect(orphan.existsSync(), isTrue);
+    expect(storage.unreadableRecordCount, greaterThanOrEqualTo(1));
+    expect(storage.unreadableRawData, isNotNull);
+    expect(await storage.exportUnreadableRawData(), isNotNull);
   });
 }

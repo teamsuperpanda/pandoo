@@ -51,6 +51,10 @@ class StorageService {
   final _lock = _AsyncLock();
   int _unreadableRecordCount = 0;
   bool _entireBoxUnreadable = false;
+  // Keys whose decode failed after init and keys the user already exported:
+  // counting distinct keys stops repeated reads or rebuilds from inflating it.
+  final Set<dynamic> _failedKeys = <dynamic>{};
+  final Set<dynamic> _acknowledgedKeys = <dynamic>{};
   // Every unexported quarantine copy, oldest first. More than one builds up when
   // a new corruption is quarantined before the previous one was exported.
   final List<String> _quarantinePaths = [];
@@ -106,6 +110,8 @@ class StorageService {
   /// that the raw bytes reached the user.
   Future<void> markUnreadableExported() async {
     final paths = List<String>.of(_quarantinePaths);
+    _acknowledgedKeys.addAll(_failedKeys);
+    _failedKeys.clear();
     _unreadableRecordCount = 0;
     _entireBoxUnreadable = false;
     _quarantinePaths.clear();
@@ -141,9 +147,12 @@ class StorageService {
     @visibleForTesting Future<void> Function()? failProbe,
     @visibleForTesting Future<void> Function()? failRebuild,
     @visibleForTesting Future<void> Function()? failCopy,
+    @visibleForTesting Future<void> Function()? failAfterScan,
   }) async {
     _unreadableRecordCount = 0;
     _entireBoxUnreadable = false;
+    _failedKeys.clear();
+    _acknowledgedKeys.clear();
     _quarantinePaths.clear();
     _publishUnreadable();
     try {
@@ -171,6 +180,7 @@ class StorageService {
         failProbe: failProbe,
         failRebuild: failRebuild,
         failCopy: failCopy,
+        failAfterScan: failAfterScan,
       );
       _pruneCopies();
     } catch (e) {
@@ -188,6 +198,7 @@ class StorageService {
     @visibleForTesting Future<void> Function()? failProbe,
     @visibleForTesting Future<void> Function()? failRebuild,
     @visibleForTesting Future<void> Function()? failCopy,
+    @visibleForTesting Future<void> Function()? failAfterScan,
   }) async {
     final boxFile = File(_boxPath(listsBoxName));
     if (!boxFile.existsSync()) {
@@ -214,6 +225,7 @@ class StorageService {
     var unreadable = 0;
     var wholeBox = false;
     var truncated = false;
+    var probeIncomplete = false;
     var unsafeTrim = false;
     var recoveryOffset = fullLength;
     try {
@@ -238,6 +250,7 @@ class StorageService {
             unreadable++;
           }
         }
+        if (failAfterScan != null) await failAfterScan();
         // Crash recovery cuts an incomplete trailing frame, which is normal
         // after an OS-killed write. A middle frame with a bad CRC or length
         // also produces a recovery offset, but there the trim would delete
@@ -260,9 +273,9 @@ class StorageService {
         await lazy.close();
       }
     } on Object catch (e) {
-      // An I/O hiccup after a successful scan (length, close) falls through to
-      // the normal open instead of becoming a startup error.
-      debugPrint('StorageService: probe failed, opening the box directly: $e');
+      // No recovery offset, so the real file may still be corrupt.
+      debugPrint('StorageService: probe incomplete, quarantining: $e');
+      probeIncomplete = true;
     } finally {
       try {
         await Hive.deleteBoxFromDisk(scratch);
@@ -272,20 +285,19 @@ class StorageService {
       }
     }
 
-    if (!wholeBox && !unsafeTrim && unreadable == 0) {
+    if (!wholeBox && !probeIncomplete && !unsafeTrim && unreadable == 0) {
       return await Hive.openBox<ListModel>(
         listsBoxName,
         crashRecovery: truncated,
       );
     }
-    if (unsafeTrim && unreadable == 0) {
-      // The unreadable frame could not be counted by the probe, but every
-      // frame from the first chain that survives the overrun onward is
-      // unreachable. Count from there so the banner does not undercount.
+    if (unreadable == 0 && (unsafeTrim || probeIncomplete)) {
+      // Count from the first chain that survives the repair, so the banner
+      // does not claim one when several lists were dropped.
       final chainStart = _chainStartAfter(originalBytes, recoveryOffset);
       unreadable = math.max(
         1,
-        _framesFrom(originalBytes, chainStart ?? recoveryOffset),
+        chainStart == null ? 0 : _framesFrom(originalBytes, chainStart),
       );
     }
 
@@ -385,8 +397,9 @@ class StorageService {
     }
   }
 
-  /// True when the bytes from [offset] cannot hold a whole frame, so Hive's
-  /// recovery trim only dropped an incomplete trailing write.
+  /// True only when the bytes from [offset] are a strict prefix of one frame,
+  /// so Hive's trim dropped an incomplete trailing write. Every other shape,
+  /// including a scan that cannot finish, is unsafe: later records may exist.
   bool _tailCannotHoldWholeFrame(Uint8List bytes, int offset) {
     final remaining = bytes.length - offset;
     // Fewer than four bytes cannot even hold a frame length header.
@@ -396,18 +409,46 @@ class StorageService {
     ).getUint32(offset, Endian.little);
     // A real frame is at least eight bytes; a shorter length is corruption.
     if (frameLength < 8) return false;
-    if (remaining >= frameLength) return false;
-    // The declared length overruns EOF. A frame chain that still lands exactly
-    // on EOF after this header proves the length is corrupt rather than torn,
-    // and trimming would delete every record after it.
-    return _chainStartAfter(bytes, offset) == null;
+    // A declared length that fits leaves a whole frame behind: not a torn tail.
+    if (offset + frameLength <= bytes.length) return false;
+    return !_anyFrameStartAfter(bytes, offset);
+  }
+
+  /// True when some offset after [from] starts a frame whose chain reaches the
+  /// end of [bytes]. Running out of budget answers true, which is unsafe.
+  ///
+  /// A chain, not one length word, proves a frame start.
+  bool _anyFrameStartAfter(Uint8List bytes, int from) {
+    final data = ByteData.sublistView(bytes);
+    final end = bytes.length;
+    var budget = math.min(1 << 22, end);
+    for (var offset = from + 1; offset + 8 <= end; offset++) {
+      if (_frameChainReachesEnd(data, offset, end)) return true;
+      if (--budget <= 0) return true;
+    }
+    return false;
+  }
+
+  /// True when a chain from [start] lands on [end] or stops at a final frame
+  /// whose length overruns it. The first frame must fit: only the last link
+  /// may be the torn one.
+  bool _frameChainReachesEnd(ByteData data, int start, int end) {
+    var length = data.getUint32(start, Endian.little);
+    if (length < 8 || start + length > end) return false;
+    var cursor = start + length;
+    while (cursor + 4 <= end) {
+      if (cursor == end) return true;
+      length = data.getUint32(cursor, Endian.little);
+      if (length < 8) return false;
+      if (cursor + length >= end) return true;
+      cursor += length;
+    }
+    return cursor == end;
   }
 
   /// First offset at or after [from] that begins a chain of frames ending
-  /// exactly at the end of [bytes], or null when there is none.
-  ///
-  /// The scan budget bounds startup on a pathological file; exhausting it is
-  /// reported as "no chain", which quarantines the box rather than trimming it.
+  /// exactly at the end of [bytes], or null when none was found. Only sizes
+  /// the banner count, so "none" and "budget exhausted" need no distinction.
   int? _chainStartAfter(Uint8List bytes, int from) {
     final data = ByteData.sublistView(bytes);
     final end = bytes.length;
@@ -430,7 +471,9 @@ class StorageService {
     if (unreadableRecords.value != state) unreadableRecords.value = state;
   }
 
-  void _bumpUnreadable() {
+  void _bumpUnreadable(dynamic key) {
+    // A repeat failure, or one the user already exported, must not count.
+    if (_acknowledgedKeys.contains(key) || !_failedKeys.add(key)) return;
     _unreadableRecordCount++;
     final state = _entireBoxUnreadable ? -1 : _unreadableRecordCount;
     // A lazy decode can fail while a list is building; publish after the frame
@@ -441,15 +484,17 @@ class StorageService {
   }
 
   void _loadQuarantineState() {
-    final stored = _metaBox.get(_quarantinePathKey) as String?;
-    if (stored == null) return;
     final directory = _hiveDirectory();
-    for (final name in _decodeNames(stored)) {
-      final path = File(name).isAbsolute || directory == null
-          ? name
-          : '${directory.path}/$name';
-      if (File(path).existsSync()) _quarantinePaths.add(path);
+    final stored = _metaBox.get(_quarantinePathKey) as String?;
+    if (stored != null) {
+      for (final name in _decodeNames(stored)) {
+        final path = File(name).isAbsolute || directory == null
+            ? name
+            : '${directory.path}/$name';
+        if (File(path).existsSync()) _quarantinePaths.add(path);
+      }
     }
+    _adoptOrphanCopies(directory);
     if (_quarantinePaths.isEmpty) return;
     final count = _metaBox.get(_quarantineCountKey);
     if (count is int && count < 0) {
@@ -457,9 +502,26 @@ class StorageService {
       _unreadableRecordCount = 0;
     } else {
       _entireBoxUnreadable = false;
-      _unreadableRecordCount = count is int ? count : 1;
+      _unreadableRecordCount = math.max(1, count is int ? count : 1);
     }
     _publishUnreadable();
+  }
+
+  /// Adopts copies a failed meta write left behind, newest first, so the
+  /// banner and the export still reach them before the prune removes them.
+  void _adoptOrphanCopies(Directory? directory) {
+    if (directory == null || !directory.existsSync()) return;
+    final known = _quarantinePaths.toSet();
+    final orphans =
+        _ownedCopies(directory)
+            .where(
+              (file) =>
+                  !file.uri.pathSegments.last.startsWith('lists_probe_') &&
+                  !known.contains(file.path),
+            )
+            .toList()
+          ..sort((a, b) => b.path.compareTo(a.path));
+    _quarantinePaths.addAll(orphans.map((file) => file.path));
   }
 
   /// Names as a JSON array, with a single plain name accepted from an older
@@ -712,7 +774,7 @@ class StorageService {
       return _listsBox.get(key);
     } on Object catch (e) {
       debugPrint('StorageService: skipped unreadable record $key: $e');
-      _bumpUnreadable();
+      _bumpUnreadable(key);
       return null;
     }
   }
