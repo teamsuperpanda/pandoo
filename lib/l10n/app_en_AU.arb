@@ -80,5 +80,10 @@
     "encryptExportWarning": "There is no way to recover a lost passphrase. If you forget it, the backup cannot be opened.",
     "passphrase": "Passphrase",
     "confirmPassphrase": "Confirm passphrase",
-    "passphraseMismatch": "Passphrases do not match."
+    "passphraseMismatch": "Passphrases do not match.",
+    "archive": "Archive",
+    "archiveEmpty": "No archived items",
+    "restore": "Restore",
+    "permanentDelete": "Permanently Delete",
+    "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone."
 }

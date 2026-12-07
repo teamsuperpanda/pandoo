@@ -316,4 +316,21 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Prístupové frázy sa nezhodujú.';
+
+  @override
+  String get archive => 'Archív';
+
+  @override
+  String get archiveEmpty => 'Žiadne archivované položky';
+
+  @override
+  String get restore => 'Obnoviť';
+
+  @override
+  String get permanentDelete => 'Trvalo odstrániť';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Odstrániť \"$listTitle\" natrvalo? Túto akciu nie je možné vrátiť.';
+  }
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "İtirilmiş parol ifadəsini bərpa etməyin yolu yoxdur. Onu unutsanız, ehtiyat nüsxə açıla bilməz.",
     "passphrase": "Parol ifadəsi",
     "confirmPassphrase": "Parol ifadəsini təsdiqlə",
-    "passphraseMismatch": "Parol ifadələri uyğun gəlmir."
+    "passphraseMismatch": "Parol ifadələri uyğun gəlmir.",
+    "archive": "Arxiv",
+    "archiveEmpty": "Arxivlənmiş element yoxdur",
+    "restore": "Bərpa et",
+    "permanentDelete": "Birdəfəlik sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz."
 }

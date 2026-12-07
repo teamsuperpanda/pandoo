@@ -82,5 +82,10 @@
     "encryptExportWarning": "Kaybolan parola ifadesini kurtarmanın bir yolu yoktur. Unutursanız yedek açılamaz.",
     "passphrase": "Parola ifadesi",
     "confirmPassphrase": "Parola ifadesini onayla",
-    "passphraseMismatch": "Parola ifadeleri eşleşmiyor."
+    "passphraseMismatch": "Parola ifadeleri eşleşmiyor.",
+    "archive": "Arşiv",
+    "archiveEmpty": "Arşivlenmiş öğe yok",
+    "restore": "Geri yükle",
+    "permanentDelete": "Kalıcı olarak sil",
+    "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
 }

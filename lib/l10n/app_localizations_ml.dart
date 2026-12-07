@@ -314,4 +314,21 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'പാസ്ഫ്രേസുകൾ പൊരുത്തപ്പെടുന്നില്ല.';
+
+  @override
+  String get archive => 'ആർക്കൈവ്';
+
+  @override
+  String get archiveEmpty => 'ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല';
+
+  @override
+  String get restore => 'പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get permanentDelete => 'ശാശ്വതമായി ഇല്ലാതാക്കുക';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.';
+  }
 }

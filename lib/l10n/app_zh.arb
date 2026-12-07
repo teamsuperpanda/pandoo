@@ -82,5 +82,10 @@
     "encryptExportWarning": "丢失的密码短语无法恢复。如果忘记，将无法打开备份。",
     "passphrase": "密码短语",
     "confirmPassphrase": "确认密码短语",
-    "passphraseMismatch": "密码短语不一致。"
+    "passphraseMismatch": "密码短语不一致。",
+    "archive": "归档",
+    "archiveEmpty": "没有已归档的项目",
+    "restore": "恢复",
+    "permanentDelete": "永久删除",
+    "permanentDeleteConfirmation": "永久删除“{listTitle}”？此操作无法撤销。"
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "Алдагдсан нууц үгийг сэргээх арга байхгүй. Хэрэв мартвал нөөц хуулбарыг нээх боломжгүй.",
     "passphrase": "Нууц үг",
     "confirmPassphrase": "Нууц үгээ баталгаажуулна уу",
-    "passphraseMismatch": "Нууц үгнүүд таарахгүй байна."
+    "passphraseMismatch": "Нууц үгнүүд таарахгүй байна.",
+    "archive": "Архив",
+    "archiveEmpty": "Архивласан зүйл байхгүй",
+    "restore": "Сэргээх",
+    "permanentDelete": "Бүрмөсөн устгах",
+    "permanentDeleteConfirmation": "\"{listTitle}\"-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй."
 }

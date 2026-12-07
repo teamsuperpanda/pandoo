@@ -82,5 +82,10 @@
     "encryptExportWarning": "Een verloren wachtwoordzin kan niet worden hersteld. Als je die vergeet, kan de back-up niet worden geopend.",
     "passphrase": "Wachtwoordzin",
     "confirmPassphrase": "Wachtwoordzin bevestigen",
-    "passphraseMismatch": "De wachtwoordzinnen komen niet overeen."
+    "passphraseMismatch": "De wachtwoordzinnen komen niet overeen.",
+    "archive": "Archief",
+    "archiveEmpty": "Geen gearchiveerde items",
+    "restore": "Herstellen",
+    "permanentDelete": "Permanent verwijderen",
+    "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt."
 }

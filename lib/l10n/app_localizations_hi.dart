@@ -314,4 +314,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'पासफ़्रेज़ मेल नहीं खाते।';
+
+  @override
+  String get archive => 'संग्रह';
+
+  @override
+  String get archiveEmpty => 'कोई संग्रहीत आइटम नहीं';
+
+  @override
+  String get restore => 'पुनर्स्थापित करें';
+
+  @override
+  String get permanentDelete => 'स्थायी रूप से हटाएं';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।';
+  }
 }

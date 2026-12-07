@@ -82,5 +82,10 @@
     "encryptExportWarning": "Ez dago galdutako pasahitza berreskuratzeko modurik. Ahazten baduzu, babeskopia ezingo da ireki.",
     "passphrase": "Pasahitza",
     "confirmPassphrase": "Berretsi pasahitza",
-    "passphraseMismatch": "Pasahitzak ez datoz bat."
+    "passphraseMismatch": "Pasahitzak ez datoz bat.",
+    "archive": "Artxiboa",
+    "archiveEmpty": "Ez dago elementu artxibaturik",
+    "restore": "Berreskuratu",
+    "permanentDelete": "Ezabatu betirako",
+    "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin."
 }

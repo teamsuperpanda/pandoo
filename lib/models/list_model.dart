@@ -63,8 +63,13 @@ int _itemIdCounter = 0;
 
 @HiveType(typeId: 1)
 class TodoItem {
-  TodoItem({required this.text, this.isCompleted = false, String? id})
-    : id = id ?? newItemId();
+  TodoItem({
+    required this.text,
+    this.isCompleted = false,
+    String? id,
+    this.completedAt,
+    this.isArchived = false,
+  }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
   static const int maxTextLength = 500;
@@ -78,11 +83,28 @@ class TodoItem {
   @HiveField(2)
   final String id;
 
-  TodoItem copyWith({String? text, bool? isCompleted, String? id}) {
+  /// When the item was last marked complete; null while it is open.
+  @HiveField(3)
+  final DateTime? completedAt;
+
+  /// Archived items leave the list and its counts but stay on disk.
+  @HiveField(4)
+  final bool isArchived;
+
+  TodoItem copyWith({
+    String? text,
+    bool? isCompleted,
+    String? id,
+    DateTime? completedAt,
+    bool clearCompletedAt = false,
+    bool? isArchived,
+  }) {
     return TodoItem(
       text: text ?? this.text,
       isCompleted: isCompleted ?? this.isCompleted,
       id: id ?? this.id,
+      completedAt: clearCompletedAt ? null : completedAt ?? this.completedAt,
+      isArchived: isArchived ?? this.isArchived,
     );
   }
 
@@ -93,8 +115,15 @@ class TodoItem {
           runtimeType == other.runtimeType &&
           text == other.text &&
           isCompleted == other.isCompleted &&
-          id == other.id;
+          id == other.id &&
+          completedAt == other.completedAt &&
+          isArchived == other.isArchived;
 
   @override
-  int get hashCode => text.hashCode ^ isCompleted.hashCode ^ id.hashCode;
+  int get hashCode =>
+      text.hashCode ^
+      isCompleted.hashCode ^
+      id.hashCode ^
+      completedAt.hashCode ^
+      isArchived.hashCode;
 }

@@ -316,6 +316,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'As frases-passe não coincidem.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Excluir permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Excluir \"$listTitle\" permanentemente? Isso não pode ser desfeito.';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -491,6 +508,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get passphraseMismatch => 'As frases-senha não coincidem.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Excluir permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Excluir \"$listTitle\" permanentemente? Isso não pode ser desfeito.';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -666,4 +700,21 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get passphraseMismatch => 'As frases-passe não coincidem.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Excluir permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Excluir \"$listTitle\" permanentemente? Isto não pode ser desfeito.';
+  }
 }

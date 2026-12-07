@@ -82,5 +82,10 @@
     "encryptExportWarning": "የጠፋ የይለፍ ሐረግ መመለስ የማይቻልበት መንገድ የለም። ከረሱት ምትኬው ሊከፈት አይችልም።",
     "passphrase": "የይለፍ ሐረግ",
     "confirmPassphrase": "የይለፍ ሐረግ አረጋግጥ",
-    "passphraseMismatch": "የይለፍ ሐረጎቹ አይመሳሰሉም።"
+    "passphraseMismatch": "የይለፍ ሐረጎቹ አይመሳሰሉም።",
+    "archive": "መዝገብ",
+    "archiveEmpty": "ምንም የተመዘገቡ ንጥሎች የሉም",
+    "restore": "ወደነበረበት መልስ",
+    "permanentDelete": "እስከመጨረሻ ሰርዝ",
+    "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።"
 }

@@ -314,4 +314,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'পাসফ্রেজ দুটি মিলছে না।';
+
+  @override
+  String get archive => 'আর্কাইভ';
+
+  @override
+  String get archiveEmpty => 'কোনো আর্কাইভ করা আইটেম নেই';
+
+  @override
+  String get restore => 'পুনরুদ্ধার করুন';
+
+  @override
+  String get permanentDelete => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।';
+  }
 }

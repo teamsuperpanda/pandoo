@@ -82,5 +82,10 @@
     "encryptExportWarning": "Stratenú prístupovú frázu nie je možné obnoviť. Ak ju zabudnete, zálohu nebude možné otvoriť.",
     "passphrase": "Prístupová fráza",
     "confirmPassphrase": "Potvrdiť prístupovú frázu",
-    "passphraseMismatch": "Prístupové frázy sa nezhodujú."
+    "passphraseMismatch": "Prístupové frázy sa nezhodujú.",
+    "archive": "Archív",
+    "archiveEmpty": "Žiadne archivované položky",
+    "restore": "Obnoviť",
+    "permanentDelete": "Trvalo odstrániť",
+    "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť."
 }

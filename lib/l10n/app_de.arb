@@ -82,5 +82,10 @@
     "encryptExportWarning": "Eine verlorene Passphrase kann nicht wiederhergestellt werden. Wenn Sie sie vergessen, lässt sich das Backup nicht öffnen.",
     "passphrase": "Passphrase",
     "confirmPassphrase": "Passphrase bestätigen",
-    "passphraseMismatch": "Die Passphrasen stimmen nicht überein."
+    "passphraseMismatch": "Die Passphrasen stimmen nicht überein.",
+    "archive": "Archiv",
+    "archiveEmpty": "Keine archivierten Einträge",
+    "restore": "Wiederherstellen",
+    "permanentDelete": "Endgültig löschen",
+    "permanentDeleteConfirmation": "\"{listTitle}\" endgültig löschen? Das kann nicht rückgängig gemacht werden."
 }

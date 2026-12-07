@@ -82,5 +82,10 @@
     "encryptExportWarning": "Không có cách nào khôi phục cụm mật khẩu đã mất. Nếu quên, bạn sẽ không thể mở bản sao lưu.",
     "passphrase": "Cụm mật khẩu",
     "confirmPassphrase": "Xác nhận cụm mật khẩu",
-    "passphraseMismatch": "Cụm mật khẩu không khớp."
+    "passphraseMismatch": "Cụm mật khẩu không khớp.",
+    "archive": "Lưu trữ",
+    "archiveEmpty": "Không có mục nào được lưu trữ",
+    "restore": "Khôi phục",
+    "permanentDelete": "Xóa vĩnh viễn",
+    "permanentDeleteConfirmation": "Xóa vĩnh viễn \"{listTitle}\"? Không thể hoàn tác thao tác này."
 }

@@ -316,4 +316,21 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Les contrasenyes no coincideixen.';
+
+  @override
+  String get archive => 'Arxiu';
+
+  @override
+  String get archiveEmpty => 'No hi ha elements arxivats';
+
+  @override
+  String get restore => 'Restaura';
+
+  @override
+  String get permanentDelete => 'Suprimeix permanentment';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vols suprimir \"$listTitle\" permanentment? Això no es pot desfer.';
+  }
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "Відновити втрачену парольну фразу неможливо. Якщо ви її забудете, резервну копію не можна буде відкрити.",
     "passphrase": "Парольна фраза",
     "confirmPassphrase": "Підтвердьте парольну фразу",
-    "passphraseMismatch": "Парольні фрази не збігаються."
+    "passphraseMismatch": "Парольні фрази не збігаються.",
+    "archive": "Архів",
+    "archiveEmpty": "Немає архівованих елементів",
+    "restore": "Відновити",
+    "permanentDelete": "Видалити назавжди",
+    "permanentDeleteConfirmation": "Видалити \"{listTitle}\" назавжди? Це неможливо скасувати."
 }

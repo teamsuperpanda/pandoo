@@ -82,5 +82,10 @@
     "encryptExportWarning": "Izgubljenega gesla ni mogoče obnoviti. Če ga pozabite, varnostne kopije ne bo mogoče odpreti.",
     "passphrase": "Geslo",
     "confirmPassphrase": "Potrdi geslo",
-    "passphraseMismatch": "Gesli se ne ujemata."
+    "passphraseMismatch": "Gesli se ne ujemata.",
+    "archive": "Arhiv",
+    "archiveEmpty": "Ni arhiviranih elementov",
+    "restore": "Obnovi",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti."
 }

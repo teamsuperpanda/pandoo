@@ -82,5 +82,10 @@
     "encryptExportWarning": "Pamirštos slaptafrazės atkurti neįmanoma. Jei ją pamiršite, atsarginės kopijos atidaryti nepavyks.",
     "passphrase": "Slaptafrazė",
     "confirmPassphrase": "Patvirtinkite slaptafrazę",
-    "passphraseMismatch": "Slaptafrazės nesutampa."
+    "passphraseMismatch": "Slaptafrazės nesutampa.",
+    "archive": "Archyvas",
+    "archiveEmpty": "Archyvuotų elementų nėra",
+    "restore": "Atkurti",
+    "permanentDelete": "Ištrinti visam laikui",
+    "permanentDeleteConfirmation": "Ištrinti \"{listTitle}\" visam laikui? To atšaukti negalima."
 }

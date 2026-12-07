@@ -82,5 +82,10 @@
     "encryptExportWarning": "Няма начин да се възстанови загубена парола. Ако я забравите, резервното копие не може да бъде отворено.",
     "passphrase": "Парола",
     "confirmPassphrase": "Потвърдете паролата",
-    "passphraseMismatch": "Паролите не съвпадат."
+    "passphraseMismatch": "Паролите не съвпадат.",
+    "archive": "Архив",
+    "archiveEmpty": "Няма архивирани елементи",
+    "restore": "Възстанови",
+    "permanentDelete": "Изтрий завинаги",
+    "permanentDeleteConfirmation": "Да се изтрие ли \"{listTitle}\" завинаги? Това не може да бъде отменено."
 }

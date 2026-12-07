@@ -316,4 +316,21 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Pasahitzak ez datoz bat.';
+
+  @override
+  String get archive => 'Artxiboa';
+
+  @override
+  String get archiveEmpty => 'Ez dago elementu artxibaturik';
+
+  @override
+  String get restore => 'Berreskuratu';
+
+  @override
+  String get permanentDelete => 'Ezabatu betirako';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" betirako ezabatu? Hau ezin da desegin.';
+  }
 }

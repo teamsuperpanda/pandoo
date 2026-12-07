@@ -315,4 +315,21 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Лозинке се не поклапају.';
+
+  @override
+  String get archive => 'Архива';
+
+  @override
+  String get archiveEmpty => 'Нема архивираних ставки';
+
+  @override
+  String get restore => 'Врати';
+
+  @override
+  String get permanentDelete => 'Трајно избриши';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Трајно избрисати \"$listTitle\"? Ово се не може опозвати.';
+  }
 }

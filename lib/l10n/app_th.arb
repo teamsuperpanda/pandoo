@@ -82,5 +82,10 @@
     "encryptExportWarning": "ไม่มีวิธีกู้คืนวลีรหัสผ่านที่สูญหาย หากลืม จะไม่สามารถเปิดไฟล์สำรองได้",
     "passphrase": "วลีรหัสผ่าน",
     "confirmPassphrase": "ยืนยันวลีรหัสผ่าน",
-    "passphraseMismatch": "วลีรหัสผ่านไม่ตรงกัน"
+    "passphraseMismatch": "วลีรหัสผ่านไม่ตรงกัน",
+    "archive": "คลังเก็บ",
+    "archiveEmpty": "ไม่มีรายการที่เก็บถาวร",
+    "restore": "กู้คืน",
+    "permanentDelete": "ลบถาวร",
+    "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้"
 }

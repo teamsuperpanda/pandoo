@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -303,7 +304,7 @@ void main() {
       expect(find.text('Could not save'), findsOneWidget);
       expect(find.text('Milk'), findsOneWidget);
     });
-    testWidgets('clean completed offers undo and restores the items', (
+    testWidgets('clean completed archives items and undo restores them', (
       tester,
     ) async {
       await mockBox.put(
@@ -334,20 +335,78 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Completed items removed'), findsOneWidget);
-      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
-        'Keep',
+      final archived = StorageService().getList('Shopping')!.items;
+      expect(archived.map((i) => i.text), ['Done one', 'Keep', 'Done two']);
+      expect(archived.where((i) => i.isArchived).map((i) => i.text), [
+        'Done one',
+        'Done two',
       ]);
       expect(find.text('Done one'), findsNothing);
+
+      final cleanButton = tester.widget<IconButton>(
+        find.widgetWithIcon(IconButton, Icons.cleaning_services_rounded),
+      );
+      expect(cleanButton.onPressed, isNull);
 
       tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
       await tester.pumpAndSettle();
 
-      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
-        'Done one',
-        'Keep',
-        'Done two',
-      ]);
+      final restored = StorageService().getList('Shopping')!.items;
+      expect(restored.any((i) => i.isArchived), isFalse);
       expect(find.text('Done one'), findsOneWidget);
+      expect(find.text('Done two'), findsOneWidget);
+    });
+
+    testWidgets('archived items are hidden from the list and search', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(
+              text: 'Archived milk',
+              isCompleted: true,
+              isArchived: true,
+            ),
+            TodoItem(text: 'Milk'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Archived milk'), findsNothing);
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'milk');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Archived milk'), findsNothing);
+    });
+
+    testWidgets('the menu opens the archive screen', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Archive'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArchiveScreen), findsOneWidget);
     });
 
     testWidgets('swipe left deletes an item', (tester) async {

@@ -315,4 +315,21 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Pristupne fraze se ne podudaraju.';
+
+  @override
+  String get archive => 'Arhiva';
+
+  @override
+  String get archiveEmpty => 'Nema arhiviranih stavki';
+
+  @override
+  String get restore => 'Vrati';
+
+  @override
+  String get permanentDelete => 'Trajno izbriši';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trajno izbrisati \"$listTitle\"? To se ne može poništiti.';
+  }
 }

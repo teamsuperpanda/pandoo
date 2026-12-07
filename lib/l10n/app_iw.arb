@@ -82,5 +82,10 @@
     "encryptExportWarning": "אין דרך לשחזר מילות סיסמה שאבדו. אם תשכחו אותן, לא ניתן יהיה לפתוח את הגיבוי.",
     "passphrase": "מילות סיסמה",
     "confirmPassphrase": "אימות מילות הסיסמה",
-    "passphraseMismatch": "מילות הסיסמה אינן תואמות."
+    "passphraseMismatch": "מילות הסיסמה אינן תואמות.",
+    "archive": "ארכיון",
+    "archiveEmpty": "אין פריטים בארכיון",
+    "restore": "שחזר",
+    "permanentDelete": "מחיקה לצמיתות",
+    "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו."
 }

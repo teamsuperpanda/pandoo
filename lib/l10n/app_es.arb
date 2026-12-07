@@ -82,5 +82,10 @@
     "encryptExportWarning": "No hay forma de recuperar una contraseña perdida. Si la olvidas, no se podrá abrir la copia de seguridad.",
     "passphrase": "Contraseña",
     "confirmPassphrase": "Confirmar contraseña",
-    "passphraseMismatch": "Las contraseñas no coinciden."
+    "passphraseMismatch": "Las contraseñas no coinciden.",
+    "archive": "Archivo",
+    "archiveEmpty": "No hay elementos archivados",
+    "restore": "Restaurar",
+    "permanentDelete": "Eliminar permanentemente",
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Esto no se puede deshacer."
 }

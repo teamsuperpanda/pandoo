@@ -82,5 +82,10 @@
     "encryptExportWarning": "Det går inte att återställa en förlorad lösenordsfras. Om du glömmer den kan säkerhetskopian inte öppnas.",
     "passphrase": "Lösenordsfras",
     "confirmPassphrase": "Bekräfta lösenordsfras",
-    "passphraseMismatch": "Lösenordsfraserna stämmer inte överens."
+    "passphraseMismatch": "Lösenordsfraserna stämmer inte överens.",
+    "archive": "Arkiv",
+    "archiveEmpty": "Inga arkiverade objekt",
+    "restore": "Återställ",
+    "permanentDelete": "Ta bort permanent",
+    "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras."
 }

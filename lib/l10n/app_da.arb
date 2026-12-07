@@ -82,5 +82,10 @@
     "encryptExportWarning": "Der er ingen måde at gendanne en mistet adgangsfrase. Hvis du glemmer den, kan backuppen ikke åbnes.",
     "passphrase": "Adgangsfrase",
     "confirmPassphrase": "Bekræft adgangsfrase",
-    "passphraseMismatch": "Adgangsfraserne er ikke ens."
+    "passphraseMismatch": "Adgangsfraserne er ikke ens.",
+    "archive": "Arkiv",
+    "archiveEmpty": "Ingen arkiverede elementer",
+    "restore": "Gendan",
+    "permanentDelete": "Slet permanent",
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes."
 }

@@ -314,4 +314,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Frasa sandi tidak cocok.';
+
+  @override
+  String get archive => 'Arsip';
+
+  @override
+  String get archiveEmpty => 'Tidak ada item yang diarsipkan';
+
+  @override
+  String get restore => 'Pulihkan';
+
+  @override
+  String get permanentDelete => 'Hapus permanen';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Hapus \"$listTitle\" secara permanen? Tindakan ini tidak dapat dibatalkan.';
+  }
 }

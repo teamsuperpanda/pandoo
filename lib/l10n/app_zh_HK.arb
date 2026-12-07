@@ -82,5 +82,10 @@
     "encryptExportWarning": "遺失的密碼片語無法復原。如果忘記，將無法開啟備份。",
     "passphrase": "密碼片語",
     "confirmPassphrase": "確認密碼片語",
-    "passphraseMismatch": "密碼片語不一致。"
+    "passphraseMismatch": "密碼片語不一致。",
+    "archive": "封存",
+    "archiveEmpty": "沒有已封存的項目",
+    "restore": "還原",
+    "permanentDelete": "永久刪除",
+    "permanentDeleteConfirmation": "永久刪除「{listTitle}」？此操作無法復原。"
 }

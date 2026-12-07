@@ -316,4 +316,21 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Os contrasinais non coinciden.';
+
+  @override
+  String get archive => 'Arquivo';
+
+  @override
+  String get archiveEmpty => 'Non hai elementos arquivados';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get permanentDelete => 'Eliminar permanentemente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '¿Eliminar \"$listTitle\" permanentemente? Isto non se pode desfacer.';
+  }
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "Det er ingen måte å gjenopprette en tapt passfrase. Hvis du glemmer den, kan ikke sikkerhetskopien åpnes.",
     "passphrase": "Passfrase",
     "confirmPassphrase": "Bekreft passfrase",
-    "passphraseMismatch": "Passfrasene er ikke like."
+    "passphraseMismatch": "Passfrasene er ikke like.",
+    "archive": "Arkiv",
+    "archiveEmpty": "Ingen arkiverte elementer",
+    "restore": "Gjenopprett",
+    "permanentDelete": "Slett permanent",
+    "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke angres."
 }

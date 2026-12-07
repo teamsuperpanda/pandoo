@@ -82,5 +82,10 @@
     "encryptExportWarning": "Az elveszett jelmondatot nem lehet visszaállítani. Ha elfelejti, a biztonsági mentés nem nyitható meg.",
     "passphrase": "Jelmondat",
     "confirmPassphrase": "Jelmondat megerősítése",
-    "passphraseMismatch": "A jelmondatok nem egyeznek."
+    "passphraseMismatch": "A jelmondatok nem egyeznek.",
+    "archive": "Archívum",
+    "archiveEmpty": "Nincsenek archivált elemek",
+    "restore": "Visszaállítás",
+    "permanentDelete": "Végleges törlés",
+    "permanentDeleteConfirmation": "Véglegesen törli a következőt: \"{listTitle}\"? Ez nem vonható vissza."
 }

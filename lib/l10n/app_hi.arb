@@ -82,5 +82,10 @@
     "encryptExportWarning": "खोया हुआ पासफ़्रेज़ वापस पाने का कोई तरीका नहीं है। अगर आप इसे भूल जाते हैं, तो बैकअप नहीं खुल सकेगा।",
     "passphrase": "पासफ़्रेज़",
     "confirmPassphrase": "पासफ़्रेज़ की पुष्टि करें",
-    "passphraseMismatch": "पासफ़्रेज़ मेल नहीं खाते।"
+    "passphraseMismatch": "पासफ़्रेज़ मेल नहीं खाते।",
+    "archive": "संग्रह",
+    "archiveEmpty": "कोई संग्रहीत आइटम नहीं",
+    "restore": "पुनर्स्थापित करें",
+    "permanentDelete": "स्थायी रूप से हटाएं",
+    "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।"
 }

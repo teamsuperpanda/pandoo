@@ -82,5 +82,10 @@
     "encryptExportWarning": "Tidak ada cara untuk memulihkan frasa sandi yang hilang. Jika Anda lupa, cadangan tidak dapat dibuka.",
     "passphrase": "Frasa sandi",
     "confirmPassphrase": "Konfirmasi frasa sandi",
-    "passphraseMismatch": "Frasa sandi tidak cocok."
+    "passphraseMismatch": "Frasa sandi tidak cocok.",
+    "archive": "Arsip",
+    "archiveEmpty": "Tidak ada item yang diarsipkan",
+    "restore": "Pulihkan",
+    "permanentDelete": "Hapus permanen",
+    "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan."
 }

@@ -316,6 +316,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -491,6 +508,23 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -666,4 +700,21 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get passphraseMismatch => 'Les phrases secrètes ne correspondent pas.';
+
+  @override
+  String get archive => 'Archives';
+
+  @override
+  String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get permanentDelete => 'Supprimer définitivement';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Supprimer définitivement « $listTitle » ? Cette action est irréversible.';
+  }
 }

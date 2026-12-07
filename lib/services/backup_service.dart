@@ -17,7 +17,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 1;
+const int backupSchemaVersion = 2;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -76,6 +76,8 @@ Map<String, Object?> buildBackupDocument({
                 'id': item.id,
                 'text': item.text,
                 'isCompleted': item.isCompleted,
+                'isArchived': item.isArchived,
+                'completedAt': item.completedAt?.toUtc().toIso8601String(),
               },
           ],
         },
@@ -457,11 +459,28 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       'Backup item text is longer than ${TodoItem.maxTextLength} characters',
     );
   }
+  final completedAtRaw = json['completedAt'];
   return TodoItem(
     id: _asString(json['id'], 'item id'),
     text: text,
     isCompleted: isCompleted,
+    isArchived: _optionalBool(json['isArchived'], 'Backup item isArchived'),
+    completedAt: _optionalDate(completedAtRaw, 'Backup item completedAt'),
   );
+}
+
+bool _optionalBool(Object? value, String field) {
+  if (value == null) return false;
+  if (value is! bool) throw FormatException('$field must be a bool');
+  return value;
+}
+
+DateTime? _optionalDate(Object? value, String field) {
+  if (value == null) return null;
+  if (value is! String) throw FormatException('$field must be text');
+  final parsed = DateTime.tryParse(value);
+  if (parsed == null) throw FormatException('$field is not a date: $value');
+  return parsed;
 }
 
 Map<String, Object?> _asMap(Object? value, String what) {

@@ -82,5 +82,10 @@
     "encryptExportWarning": "No hi ha cap manera de recuperar una contrasenya perduda. Si l'oblides, la còpia de seguretat no es podrà obrir.",
     "passphrase": "Contrasenya",
     "confirmPassphrase": "Confirma la contrasenya",
-    "passphraseMismatch": "Les contrasenyes no coincideixen."
+    "passphraseMismatch": "Les contrasenyes no coincideixen.",
+    "archive": "Arxiu",
+    "archiveEmpty": "No hi ha elements arxivats",
+    "restore": "Restaura",
+    "permanentDelete": "Suprimeix permanentment",
+    "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer."
 }

@@ -310,6 +310,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get passphraseMismatch => '密码短语不一致。';
+
+  @override
+  String get archive => '归档';
+
+  @override
+  String get archiveEmpty => '没有已归档的项目';
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String get permanentDelete => '永久删除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久删除“$listTitle”？此操作无法撤销。';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -479,6 +496,23 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get passphraseMismatch => '密码短语不一致。';
+
+  @override
+  String get archive => '归档';
+
+  @override
+  String get archiveEmpty => '没有已归档的项目';
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String get permanentDelete => '永久删除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久删除“$listTitle”？此操作无法撤销。';
+  }
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -648,6 +682,23 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get passphraseMismatch => '密碼片語不一致。';
+
+  @override
+  String get archive => '封存';
+
+  @override
+  String get archiveEmpty => '沒有已封存的項目';
+
+  @override
+  String get restore => '還原';
+
+  @override
+  String get permanentDelete => '永久刪除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久刪除「$listTitle」？此操作無法復原。';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -817,4 +868,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get passphraseMismatch => '密碼片語不一致。';
+
+  @override
+  String get archive => '封存';
+
+  @override
+  String get archiveEmpty => '沒有已封存的項目';
+
+  @override
+  String get restore => '還原';
+
+  @override
+  String get permanentDelete => '永久刪除';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '永久刪除「$listTitle」？此操作無法復原。';
+  }
 }

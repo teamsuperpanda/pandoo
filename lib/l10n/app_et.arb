@@ -82,5 +82,10 @@
     "encryptExportWarning": "Kaotatud paroolifraasi ei saa taastada. Kui selle unustad, ei saa varukoopiat avada.",
     "passphrase": "Paroolifraas",
     "confirmPassphrase": "Kinnita paroolifraas",
-    "passphraseMismatch": "Paroolifraasid ei ühti."
+    "passphraseMismatch": "Paroolifraasid ei ühti.",
+    "archive": "Arhiiv",
+    "archiveEmpty": "Arhiveeritud üksusi pole",
+    "restore": "Taasta",
+    "permanentDelete": "Kustuta jäädavalt",
+    "permanentDeleteConfirmation": "Kas kustutada \"{listTitle}\" jäädavalt? Seda ei saa tagasi võtta."
 }

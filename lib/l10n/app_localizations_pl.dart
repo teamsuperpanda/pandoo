@@ -316,4 +316,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Frazy hasła nie są zgodne.';
+
+  @override
+  String get archive => 'Archiwum';
+
+  @override
+  String get archiveEmpty => 'Brak zarchiwizowanych elementów';
+
+  @override
+  String get restore => 'Przywróć';
+
+  @override
+  String get permanentDelete => 'Usuń trwale';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Trwale usunąć \"$listTitle\"? Tej operacji nie można cofnąć.';
+  }
 }

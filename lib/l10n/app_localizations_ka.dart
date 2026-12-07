@@ -315,4 +315,21 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'პაროლის ფრაზები არ ემთხვევა.';
+
+  @override
+  String get archive => 'არქივი';
+
+  @override
+  String get archiveEmpty => 'არქივში ელემენტები არ არის';
+
+  @override
+  String get restore => 'აღდგენა';
+
+  @override
+  String get permanentDelete => 'სამუდამოდ წაშლა';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'წაიშალოს \"$listTitle\" სამუდამოდ? ამის გაუქმება შეუძლებელია.';
+  }
 }

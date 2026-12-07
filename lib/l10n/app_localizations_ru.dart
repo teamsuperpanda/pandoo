@@ -316,4 +316,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Парольные фразы не совпадают.';
+
+  @override
+  String get archive => 'Архив';
+
+  @override
+  String get archiveEmpty => 'Нет архивных элементов';
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String get permanentDelete => 'Удалить навсегда';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Удалить \"$listTitle\" навсегда? Это нельзя отменить.';
+  }
 }

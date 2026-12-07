@@ -314,4 +314,21 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'પાસફ્રેઝ મેળ ખાતા નથી.';
+
+  @override
+  String get archive => 'આર્કાઇવ';
+
+  @override
+  String get archiveEmpty => 'કોઈ આર્કાઇવ કરેલ આઇટમ નથી';
+
+  @override
+  String get restore => 'પુનઃસ્થાપિત કરો';
+
+  @override
+  String get permanentDelete => 'કાયમી રીતે કાઢી નાખો';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" કાયમી રીતે કાઢી નાખવું છે? આ પૂર્વવત્ કરી શકાતું નથી.';
+  }
 }

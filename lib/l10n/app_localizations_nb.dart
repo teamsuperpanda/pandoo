@@ -314,4 +314,21 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Passfrasene er ikke like.';
+
+  @override
+  String get archive => 'Arkiv';
+
+  @override
+  String get archiveEmpty => 'Ingen arkiverte elementer';
+
+  @override
+  String get restore => 'Gjenopprett';
+
+  @override
+  String get permanentDelete => 'Slett permanent';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Vil du slette \"$listTitle\" permanent? Dette kan ikke angres.';
+  }
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "Non è possibile recuperare una passphrase smarrita. Se la dimentichi, il backup non potrà essere aperto.",
     "passphrase": "Passphrase",
     "confirmPassphrase": "Conferma passphrase",
-    "passphraseMismatch": "Le passphrase non corrispondono."
+    "passphraseMismatch": "Le passphrase non corrispondono.",
+    "archive": "Archivio",
+    "archiveEmpty": "Nessun elemento archiviato",
+    "restore": "Ripristina",
+    "permanentDelete": "Elimina definitivamente",
+    "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata."
 }

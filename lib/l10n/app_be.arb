@@ -82,5 +82,10 @@
     "encryptExportWarning": "Няма спосабу аднавіць страчаную парольную фразу. Калі вы яе забудзеце, копію немагчыма будзе адкрыць.",
     "passphrase": "Парольная фраза",
     "confirmPassphrase": "Пацвердзіце парольную фразу",
-    "passphraseMismatch": "Парольныя фразы не супадаюць."
+    "passphraseMismatch": "Парольныя фразы не супадаюць.",
+    "archive": "Архіў",
+    "archiveEmpty": "Няма архіўных элементаў",
+    "restore": "Аднавіць",
+    "permanentDelete": "Выдаліць назаўсёды",
+    "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць."
 }

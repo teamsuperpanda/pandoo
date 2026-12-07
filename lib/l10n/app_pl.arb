@@ -82,5 +82,10 @@
     "encryptExportWarning": "Nie ma sposobu na odzyskanie utraconej frazy hasła. Jeśli ją zapomnisz, kopii zapasowej nie będzie można otworzyć.",
     "passphrase": "Fraza hasła",
     "confirmPassphrase": "Potwierdź frazę hasła",
-    "passphraseMismatch": "Frazy hasła nie są zgodne."
+    "passphraseMismatch": "Frazy hasła nie są zgodne.",
+    "archive": "Archiwum",
+    "archiveEmpty": "Brak zarchiwizowanych elementów",
+    "restore": "Przywróć",
+    "permanentDelete": "Usuń trwale",
+    "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć."
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "დაკარგული პაროლის ფრაზის აღდგენის გზა არ არსებობს. თუ დაგავიწყდებათ, სარეზერვო ასლი ვერ გაიხსნება.",
     "passphrase": "პაროლის ფრაზა",
     "confirmPassphrase": "დაადასტურეთ პაროლის ფრაზა",
-    "passphraseMismatch": "პაროლის ფრაზები არ ემთხვევა."
+    "passphraseMismatch": "პაროლის ფრაზები არ ემთხვევა.",
+    "archive": "არქივი",
+    "archiveEmpty": "არქივში ელემენტები არ არის",
+    "restore": "აღდგენა",
+    "permanentDelete": "სამუდამოდ წაშლა",
+    "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია."
 }

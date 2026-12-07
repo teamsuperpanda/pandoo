@@ -315,4 +315,21 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'पासफ्रेज जुळत नाहीत.';
+
+  @override
+  String get archive => 'संग्रह';
+
+  @override
+  String get archiveEmpty => 'संग्रहित आयटम नाहीत';
+
+  @override
+  String get restore => 'पुनर्संचयित करा';
+
+  @override
+  String get permanentDelete => 'कायमचे हटवा';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.';
+  }
 }

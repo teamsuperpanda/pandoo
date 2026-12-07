@@ -82,5 +82,10 @@
     "encryptExportWarning": "راهی برای بازیابی عبارت عبور ازدست‌رفته وجود ندارد. اگر آن را فراموش کنید، نسخه پشتیبان باز نمی‌شود.",
     "passphrase": "عبارت عبور",
     "confirmPassphrase": "تأیید عبارت عبور",
-    "passphraseMismatch": "عبارت‌های عبور یکسان نیستند."
+    "passphraseMismatch": "عبارت‌های عبور یکسان نیستند.",
+    "archive": "بایگانی",
+    "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
+    "restore": "بازیابی",
+    "permanentDelete": "حذف دائمی",
+    "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست."
 }

@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/archive_screen.dart';
+import 'package:pandoo/services/storage_service.dart';
+
+import '../helpers/widget_wrapper.dart';
+import '../widgets/helpers/mock_box.dart';
+
+void main() {
+  group('ArchiveScreen', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    testWidgets('shows an empty state when nothing is archived', (
+      tester,
+    ) async {
+      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('No archived items'), findsOneWidget);
+    });
+
+    testWidgets('lists only archived items', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Archived milk', isArchived: true),
+            TodoItem(text: 'Active bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Archived milk'), findsOneWidget);
+      expect(find.text('Active bread'), findsNothing);
+    });
+
+    testWidgets('restore returns the item to the list', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Archived milk', isArchived: true)],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Restore'));
+      await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.single.isArchived, isFalse);
+    });
+
+    testWidgets('permanent delete removes the item after confirmation', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Archived milk', isArchived: true),
+            TodoItem(text: 'Archived bread', isArchived: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Delete').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Permanently Delete'));
+      await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.map((item) => item.text), ['Archived bread']);
+    });
+
+    testWidgets('cancel keeps the archived item', (tester) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Archived milk', isArchived: true)],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Delete'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items, hasLength(1));
+      expect(find.text('Archived milk'), findsOneWidget);
+    });
+  });
+}

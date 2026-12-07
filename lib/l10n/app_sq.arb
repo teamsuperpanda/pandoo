@@ -82,5 +82,10 @@
     "encryptExportWarning": "Nuk ka asnjë mënyrë për të rikuperuar një frazë të humbur. Nëse e harroni, kopja rezervë nuk mund të hapet.",
     "passphrase": "Frazë",
     "confirmPassphrase": "Konfirmo frazën",
-    "passphraseMismatch": "Frazat nuk përputhen."
+    "passphraseMismatch": "Frazat nuk përputhen.",
+    "archive": "Arkivi",
+    "archiveEmpty": "Nuk ka artikuj të arkivuar",
+    "restore": "Rikthe",
+    "permanentDelete": "Fshi përgjithmonë",
+    "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet."
 }

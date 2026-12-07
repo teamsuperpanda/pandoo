@@ -82,5 +82,10 @@
     "encryptExportWarning": "Tiada cara untuk memulihkan frasa laluan yang hilang. Jika anda terlupa, sandaran tidak boleh dibuka.",
     "passphrase": "Frasa laluan",
     "confirmPassphrase": "Sahkan frasa laluan",
-    "passphraseMismatch": "Frasa laluan tidak sepadan."
+    "passphraseMismatch": "Frasa laluan tidak sepadan.",
+    "archive": "Arkib",
+    "archiveEmpty": "Tiada item diarkibkan",
+    "restore": "Pulihkan",
+    "permanentDelete": "Padam secara kekal",
+    "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan."
 }

@@ -758,6 +758,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passphrases do not match.'**
   String get passphraseMismatch;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @archiveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived items'**
+  String get archiveEmpty;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @permanentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently Delete'**
+  String get permanentDelete;
+
+  /// No description provided for @permanentDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete \"{listTitle}\"? This cannot be undone.'**
+  String permanentDeleteConfirmation(Object listTitle);
 }
 
 class _AppLocalizationsDelegate

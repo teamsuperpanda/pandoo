@@ -82,5 +82,10 @@
     "encryptExportWarning": "Изгубљену лозинку није могуће вратити. Ако је заборавите, резервна копија се неће моћи отворити.",
     "passphrase": "Лозинка",
     "confirmPassphrase": "Потврди лозинку",
-    "passphraseMismatch": "Лозинке се не поклапају."
+    "passphraseMismatch": "Лозинке се не поклапају.",
+    "archive": "Архива",
+    "archiveEmpty": "Нема архивираних ставки",
+    "restore": "Врати",
+    "permanentDelete": "Трајно избриши",
+    "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати."
 }

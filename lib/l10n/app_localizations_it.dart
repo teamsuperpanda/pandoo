@@ -315,4 +315,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Le passphrase non corrispondono.';
+
+  @override
+  String get archive => 'Archivio';
+
+  @override
+  String get archiveEmpty => 'Nessun elemento archiviato';
+
+  @override
+  String get restore => 'Ripristina';
+
+  @override
+  String get permanentDelete => 'Elimina definitivamente';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Eliminare definitivamente \"$listTitle\"? L\'operazione non può essere annullata.';
+  }
 }

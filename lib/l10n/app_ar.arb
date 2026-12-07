@@ -82,5 +82,10 @@
     "encryptExportWarning": "لا توجد طريقة لاستعادة عبارة المرور المفقودة. إذا نسيتها، فلن يمكن فتح النسخة الاحتياطية.",
     "passphrase": "عبارة المرور",
     "confirmPassphrase": "تأكيد عبارة المرور",
-    "passphraseMismatch": "عبارتا المرور غير متطابقتين."
+    "passphraseMismatch": "عبارتا المرور غير متطابقتين.",
+    "archive": "أرشيف",
+    "archiveEmpty": "لا توجد عناصر مؤرشفة",
+    "restore": "استعادة",
+    "permanentDelete": "حذف نهائي",
+    "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك."
 }

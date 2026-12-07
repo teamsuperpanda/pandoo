@@ -82,5 +82,10 @@
     "encryptExportWarning": "Non hai forma de recuperar un contrasinal perdido. Se o esqueceres, non se poderá abrir a copia de seguridade.",
     "passphrase": "Contrasinal",
     "confirmPassphrase": "Confirma o contrasinal",
-    "passphraseMismatch": "Os contrasinais non coinciden."
+    "passphraseMismatch": "Os contrasinais non coinciden.",
+    "archive": "Arquivo",
+    "archiveEmpty": "Non hai elementos arquivados",
+    "restore": "Restaurar",
+    "permanentDelete": "Eliminar permanentemente",
+    "permanentDeleteConfirmation": "¿Eliminar \"{listTitle}\" permanentemente? Isto non se pode desfacer."
 }

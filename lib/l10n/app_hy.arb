@@ -82,5 +82,10 @@
     "encryptExportWarning": "Կորսված գաղտնաբառը վերականգնելու հնարավորություն չկա։ Եթե մոռանաք այն, պահուստը հնարավոր չի լինի բացել։",
     "passphrase": "Գաղտնաբառ",
     "confirmPassphrase": "Հաստատեք գաղտնաբառը",
-    "passphraseMismatch": "Գաղտնաբառերը չեն համընկնում։"
+    "passphraseMismatch": "Գաղտնաբառերը չեն համընկնում։",
+    "archive": "Արխիվ",
+    "archiveEmpty": "Արխիվացված տարրեր չկան",
+    "restore": "Վերականգնել",
+    "permanentDelete": "Ընդմիշտ ջնջել",
+    "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։"
 }

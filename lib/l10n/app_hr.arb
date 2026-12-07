@@ -82,5 +82,10 @@
     "encryptExportWarning": "Izgubljenu pristupnu frazu nije moguće obnoviti. Ako je zaboravite, kopiju neće biti moguće otvoriti.",
     "passphrase": "Pristupna fraza",
     "confirmPassphrase": "Potvrdi pristupnu frazu",
-    "passphraseMismatch": "Pristupne fraze se ne podudaraju."
+    "passphraseMismatch": "Pristupne fraze se ne podudaraju.",
+    "archive": "Arhiva",
+    "archiveEmpty": "Nema arhiviranih stavki",
+    "restore": "Vrati",
+    "permanentDelete": "Trajno izbriši",
+    "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti."
 }

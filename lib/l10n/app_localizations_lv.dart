@@ -315,4 +315,21 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Paroles frāzes nesakrīt.';
+
+  @override
+  String get archive => 'Arhīvs';
+
+  @override
+  String get archiveEmpty => 'Nav arhivētu vienumu';
+
+  @override
+  String get restore => 'Atjaunot';
+
+  @override
+  String get permanentDelete => 'Dzēst neatgriezeniski';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Dzēst \"$listTitle\" neatgriezeniski? To nevar atsaukt.';
+  }
 }

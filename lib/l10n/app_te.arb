@@ -82,5 +82,10 @@
     "encryptExportWarning": "పోయిన పాస్‌ఫ్రేజ్‌ను పునరుద్ధరించడానికి మార్గం లేదు. దాన్ని మరచిపోతే, బ్యాకప్ తెరవలేరు.",
     "passphrase": "పాస్‌ఫ్రేజ్",
     "confirmPassphrase": "పాస్‌ఫ్రేజ్‌ను నిర్ధారించండి",
-    "passphraseMismatch": "పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు."
+    "passphraseMismatch": "పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.",
+    "archive": "ఆర్కైవ్",
+    "archiveEmpty": "ఆర్కైవ్ చేసిన అంశాలు లేవు",
+    "restore": "పునరుద్ధరించు",
+    "permanentDelete": "శాశ్వతంగా తొలగించు",
+    "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు."
 }

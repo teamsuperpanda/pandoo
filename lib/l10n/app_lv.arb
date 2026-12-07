@@ -82,5 +82,10 @@
     "encryptExportWarning": "Pazaudētu paroles frāzi nav iespējams atgūt. Ja to aizmirsīsiet, dublējumu nevarēs atvērt.",
     "passphrase": "Paroles frāze",
     "confirmPassphrase": "Apstipriniet paroles frāzi",
-    "passphraseMismatch": "Paroles frāzes nesakrīt."
+    "passphraseMismatch": "Paroles frāzes nesakrīt.",
+    "archive": "Arhīvs",
+    "archiveEmpty": "Nav arhivētu vienumu",
+    "restore": "Atjaunot",
+    "permanentDelete": "Dzēst neatgriezeniski",
+    "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt."
 }

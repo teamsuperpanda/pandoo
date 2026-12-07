@@ -314,4 +314,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'A jelmondatok nem egyeznek.';
+
+  @override
+  String get archive => 'Archívum';
+
+  @override
+  String get archiveEmpty => 'Nincsenek archivált elemek';
+
+  @override
+  String get restore => 'Visszaállítás';
+
+  @override
+  String get permanentDelete => 'Végleges törlés';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Véglegesen törli a következőt: \"$listTitle\"? Ez nem vonható vissza.';
+  }
 }

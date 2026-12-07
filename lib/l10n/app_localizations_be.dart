@@ -316,4 +316,21 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'Парольныя фразы не супадаюць.';
+
+  @override
+  String get archive => 'Архіў';
+
+  @override
+  String get archiveEmpty => 'Няма архіўных элементаў';
+
+  @override
+  String get restore => 'Аднавіць';
+
+  @override
+  String get permanentDelete => 'Выдаліць назаўсёды';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return 'Выдаліць \"$listTitle\" назаўсёды? Гэта нельга адмяніць.';
+  }
 }

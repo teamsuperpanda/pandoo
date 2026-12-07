@@ -82,5 +82,10 @@
     "encryptExportWarning": "Não há como recuperar uma frase-senha perdida. Se você esquecê-la, o backup não poderá ser aberto.",
     "passphrase": "Frase-senha",
     "confirmPassphrase": "Confirmar frase-senha",
-    "passphraseMismatch": "As frases-senha não coincidem."
+    "passphraseMismatch": "As frases-senha não coincidem.",
+    "archive": "Arquivo",
+    "archiveEmpty": "Nenhum item arquivado",
+    "restore": "Restaurar",
+    "permanentDelete": "Excluir permanentemente",
+    "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isso não pode ser desfeito."
 }

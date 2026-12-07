@@ -82,5 +82,10 @@
     "encryptExportWarning": "Kadonnutta salasanaa ei voi palauttaa. Jos unohdat sen, varmuuskopiota ei voi avata.",
     "passphrase": "Salasana",
     "confirmPassphrase": "Vahvista salasana",
-    "passphraseMismatch": "Salasanat eivät täsmää."
+    "passphraseMismatch": "Salasanat eivät täsmää.",
+    "archive": "Arkisto",
+    "archiveEmpty": "Ei arkistoituja kohteita",
+    "restore": "Palauta",
+    "permanentDelete": "Poista pysyvästi",
+    "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota."
 }

@@ -82,5 +82,10 @@
     "encryptExportWarning": "Nu există nicio modalitate de a recupera o frază de acces pierdută. Dacă o uitați, copia de rezervă nu va putea fi deschisă.",
     "passphrase": "Frază de acces",
     "confirmPassphrase": "Confirmați fraza de acces",
-    "passphraseMismatch": "Frazele de acces nu coincid."
+    "passphraseMismatch": "Frazele de acces nu coincid.",
+    "archive": "Arhivă",
+    "archiveEmpty": "Niciun element arhivat",
+    "restore": "Restabilește",
+    "permanentDelete": "Șterge definitiv",
+    "permanentDeleteConfirmation": "Ștergi definitiv \"{listTitle}\"? Această acțiune nu poate fi anulată."
 }

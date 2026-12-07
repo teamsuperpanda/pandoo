@@ -123,12 +123,13 @@ adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
 - `ListModel` - `name`, `items` (`List<TodoItem>`), `order`, `pinned`
-- `TodoItem` - `text`, `isCompleted`, `id`
+- `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
 - `Settings` - `locale`, `theme`, `fabAnimation`
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
-with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`) and
+with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
+`isArchived` and `completedAt`) and
 encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
 thread. `hiveSchemaVersion` records the storage schema version the data was
 written under, so an import can run migrations from there instead of from 0.
@@ -140,17 +141,18 @@ and shows the path in a snackbar (or an error snackbar if writing or sharing
 fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
-passphrase, failing cleanly on a wrong one. `parseBackup` accepts only
-`schemaVersion` 1 and reads the document back; it powers the round-trip test
-and is the base for import.
+passphrase, failing cleanly on a wrong one. `parseBackup` accepts
+`schemaVersion` 1 and 2 (the current `backupSchemaVersion` is 2, adding the
+item archive fields) and reads the document back; it powers the round-trip
+test and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
 (`text`, `completed`, CRLF line ends, fields quoted when they hold a comma,
 quote or line break) as UTF-8 with a BOM so Excel picks the right encoding. The
 file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents directory and goes to
 the share sheet from the detail screen's overflow menu. The JSON backup stays
-the restore format; CSV is the one-way exit and carries no ids, due dates or
-timestamps because `TodoItem` stores none.
+the restore format; CSV is the one-way exit and carries no ids or timestamps
+(even though `TodoItem` now stores `completedAt`) and skips archived items.
 
 ### 3.3. Theme Engine
 

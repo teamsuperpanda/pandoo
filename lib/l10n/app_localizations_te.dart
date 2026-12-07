@@ -315,4 +315,21 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get passphraseMismatch => 'పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.';
+
+  @override
+  String get archive => 'ఆర్కైవ్';
+
+  @override
+  String get archiveEmpty => 'ఆర్కైవ్ చేసిన అంశాలు లేవు';
+
+  @override
+  String get restore => 'పునరుద్ధరించు';
+
+  @override
+  String get permanentDelete => 'శాశ్వతంగా తొలగించు';
+
+  @override
+  String permanentDeleteConfirmation(Object listTitle) {
+    return '\"$listTitle\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.';
+  }
 }
