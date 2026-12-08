@@ -1,4 +1,4 @@
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 
 /// A record that throws while decoding, so it breaks `Hive.openBox`.
 class CorruptRecord {

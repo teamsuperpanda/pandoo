@@ -65,4 +65,6 @@ test/hive_testing_path/
 test/failures/
 test/settings_db_golden.lock
 test_*/
+# Committed Hive 2 box fixture for the hive_ce migration test
+!test/fixtures/hive_v2/*.hive
 coverage/
