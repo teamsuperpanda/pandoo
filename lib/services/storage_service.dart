@@ -568,13 +568,23 @@ class StorageService {
 
   Future<void> _runMigrations() async {
     final stored = _metaBox.get('schema_version') as int? ?? 0;
-    final reached = await runSchemaMigrations(
-      fromVersion: stored,
-      targetVersion: currentSchemaVersion,
-      migrations: buildSchemaMigrations(listsBox: () => _listsBox),
-      persistVersion: (version) => _metaBox.put('schema_version', version),
-    );
-    debugPrint('Schema version: $reached');
+    try {
+      final reached = await runSchemaMigrations(
+        fromVersion: stored,
+        targetVersion: currentSchemaVersion,
+        migrations: buildSchemaMigrations(listsBox: () => _listsBox),
+        persistVersion: (version) => _metaBox.put('schema_version', version),
+      );
+      // Key shape is re-checked on every open, not only when the version
+      // advances: a crash can leave a name key behind a stored version 3.
+      await migrateListsToIdKeys(_listsBox);
+      debugPrint('Schema version: $reached');
+    } on Object catch (e) {
+      // The stored version stays at the last migration that completed, so the
+      // next open retries. The box is readable in the meantime because lookups
+      // scan record names rather than trusting the key shape.
+      debugPrint('Schema migration incomplete: $e');
+    }
   }
 
   /// The schema version persisted in the meta box, or null before the first
@@ -612,12 +622,10 @@ class StorageService {
 
   /// True when another list already uses [name]. Uniqueness is a rule over the
   /// records, not over the box keys, which are ids.
-  bool _nameTaken(String name, {ListModel? except}) {
+  bool _nameTaken(String name) {
     for (final key in _listsBox.keys) {
       final list = _listAt(key);
-      if (list != null && list.name == name && list.id != except?.id) {
-        return true;
-      }
+      if (list != null && list.name == name) return true;
     }
     return false;
   }
@@ -697,7 +705,7 @@ class StorageService {
           return false;
         }
         final list = _listByName(oldName);
-        if (list == null || _nameTaken(trimmed, except: list)) {
+        if (list == null || _nameTaken(trimmed)) {
           return false;
         }
         await _listsBox.put(list.id, list.copyWith(name: trimmed));
@@ -751,6 +759,7 @@ class StorageService {
   /// Lists are addressed by name in the UI, so this scans the values. The box
   /// key is the list id and is never a lookup key for callers.
   ListModel? _listByName(String name) {
+    if (!_listsBox.isOpen) return null;
     for (final key in _listsBox.keys) {
       final list = _listAt(key);
       if (list != null && list.name == name) return list;
@@ -913,16 +922,18 @@ class StorageService {
         );
       }
       final before = Map<dynamic, ListModel>.from(_listsBox.toMap());
-      final byName = {
-        for (final entry in before.entries) entry.value.name: entry,
-      };
       try {
         if (replace) {
           await _listsBox.deleteAll(before.keys.toList());
-          await _listsBox.putAll({for (final list in lists) list.id: list});
+          await _listsBox.putAll({
+            for (final list in _uniqueByName(lists)) list.id: list,
+          });
         } else {
           final merged = Map<dynamic, ListModel>.from(before);
-          for (final incoming in lists) {
+          final byName = {
+            for (final entry in before.entries) entry.value.name: entry,
+          };
+          for (final incoming in _uniqueByName(lists)) {
             final existing = byName[incoming.name];
             if (existing == null) {
               merged[incoming.id] = incoming;
@@ -940,6 +951,19 @@ class StorageService {
         rethrow;
       }
     });
+  }
+
+  /// One record per name: a backup read back with a duplicated list name must
+  /// not create two lists, which [_nameTaken] would then refuse to edit.
+  List<ListModel> _uniqueByName(List<ListModel> lists) {
+    final byName = <String, ListModel>{};
+    for (final list in lists) {
+      final previous = byName[list.name];
+      byName[list.name] = previous == null
+          ? list
+          : previous.copyWith(items: _mergeItems(previous.items, list.items));
+    }
+    return byName.values.toList();
   }
 
   List<TodoItem> _mergeItems(List<TodoItem> existing, List<TodoItem> incoming) {

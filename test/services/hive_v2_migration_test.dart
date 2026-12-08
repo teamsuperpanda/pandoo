@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:mockito/mockito.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -86,6 +87,64 @@ void main() {
     expect(box.length, 2);
   });
 
+  test('a name key left behind a stored version 3 is repaired', () async {
+    final box = Hive.box<ListModel>(StorageService.listsBoxName);
+    await box.put('Extra', ListModel(name: 'Extra', order: 2));
+    expect(box.keys, contains('Extra'));
+
+    // No version advance here: the stored version is already current, so only
+    // the key-shape pass can fix the leftover record.
+    await StorageService().init(testPath: hiveDir.path);
+
+    final reopened = Hive.box<ListModel>(StorageService.listsBoxName);
+    expect(reopened.keys, isNot(contains('Extra')));
+    expect(reopened.length, 3);
+    expect(StorageService().getList('Extra'), isNotNull);
+  });
+
+  test('an interrupted conversion converges on the next run', () async {
+    // The first delete fails, exactly as a crash or write error between the
+    // id-keyed put and the name-key delete would leave the box.
+    final box = _InterruptOnceBox({
+      'Groceries': ListModel(name: 'Groceries', order: 0),
+      'Work': ListModel(name: 'Work', order: 1),
+    });
+
+    await expectLater(migrateListsToIdKeys(box), throwsStateError);
+    // Two lists, but one of them is under both keys until the retry.
+    expect(box.entries, hasLength(3));
+
+    await migrateListsToIdKeys(box);
+
+    expect(box.entries, hasLength(2));
+    expect(
+      {for (final list in box.entries.values) list.name},
+      {'Groceries', 'Work'},
+    );
+    for (final key in box.entries.keys) {
+      expect(key, box.entries[key]!.id);
+    }
+  });
+
+  test('a record that cannot be converted keeps the version behind', () async {
+    final box = _InterruptOnceBox({
+      'Groceries': ListModel(name: 'Groceries', order: 0),
+    });
+    final persisted = <int>[];
+
+    await expectLater(
+      runSchemaMigrations(
+        fromVersion: 2,
+        targetVersion: 3,
+        migrations: {3: () => migrateListsToIdKeys(box)},
+        persistVersion: (version) async => persisted.add(version),
+      ),
+      throwsStateError,
+    );
+
+    expect(persisted, isEmpty);
+  });
+
   test('renaming keeps the id and the record count', () async {
     final storage = StorageService();
     final before = storage.getList('Work')!;
@@ -116,4 +175,33 @@ void main() {
     expect(groceries.items.first.completedAt, completedAt);
     expect(groceries.items.first.isArchived, isTrue);
   });
+}
+
+/// In-memory box whose first `delete` throws, which is what a crash or a write
+/// failure between the id-keyed put and the name-key delete looks like.
+class _InterruptOnceBox extends Mock implements Box<ListModel> {
+  _InterruptOnceBox(Map<String, ListModel> initial) : entries = {...initial};
+
+  final Map<dynamic, ListModel> entries;
+  bool _failNextDelete = true;
+
+  @override
+  Iterable<dynamic> get keys => entries.keys;
+
+  @override
+  ListModel? get(dynamic key, {ListModel? defaultValue}) => entries[key];
+
+  @override
+  Future<void> put(dynamic key, ListModel value) async {
+    entries[key] = value;
+  }
+
+  @override
+  Future<void> delete(dynamic key) async {
+    if (_failNextDelete) {
+      _failNextDelete = false;
+      throw StateError('simulated write failure');
+    }
+    entries.remove(key);
+  }
 }

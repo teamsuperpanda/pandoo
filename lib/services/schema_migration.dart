@@ -30,23 +30,54 @@ Map<int, SchemaMigration> buildSchemaMigrations({
   };
 }
 
+/// Stable id derived from a legacy list name (FNV-1a, so it is the same in
+/// every process and every app version).
+///
+/// A legacy record has no stored id, so the adapter generates a fresh random one
+/// on every decode. Deriving the id from the name instead means an interrupted
+/// migration converges on the next run: it rewrites the same key and deletes the
+/// name key, rather than adding a second copy of the list.
+String legacyListId(String name) {
+  var hash = 0x811c9dc5;
+  for (final unit in name.codeUnits) {
+    hash = ((hash ^ unit) * 0x01000193) & 0xFFFFFFFF;
+  }
+  return 'list_legacy_${hash.toRadixString(16).padLeft(8, '0')}';
+}
+
 /// Rewrites every name-keyed entry in [box] under its list id.
 ///
-/// The id was generated when the record was decoded, so this is the one place
-/// it gets persisted. Idempotent: an entry already keyed by its id is left
-/// alone, so a second run changes nothing.
+/// Safe to interrupt: the id-keyed copy is written before the name key is
+/// deleted, and the id is derived from the name, so a crash between the two
+/// writes leaves the same list under two keys only until the next run, which
+/// finishes the job. Also safe to re-run when [box] is already id-keyed: every
+/// entry keyed by its own id is left alone.
+///
+/// A record that cannot be converted is collected and reported by throwing, so
+/// the caller must not advance the stored schema version and the next open
+/// retries. Throwing after the loop (not on the first failure) converts every
+/// record it can, which keeps the eventual retry small.
 Future<void> migrateListsToIdKeys(Box<ListModel> box) async {
+  final failed = <dynamic>[];
   for (final key in box.keys.toList()) {
-    final ListModel? list;
     try {
-      list = box.get(key);
+      final list = box.get(key);
+      if (list == null || key == list.id) continue;
+      // Anything not keyed by its own id is legacy data or a copy a crash left
+      // behind. Both resolve to the id derived from the name.
+      final id = legacyListId(list.name);
+      await box.put(id, list.copyWith(id: id));
+      if (id != key) await box.delete(key);
     } on Object catch (e) {
-      debugPrint('Schema migration: skipped unreadable record $key: $e');
-      continue;
+      debugPrint('Schema migration: cannot convert record $key: $e');
+      failed.add(key);
     }
-    if (list == null || list.id == key) continue;
-    await box.put(list.id, list);
-    await box.delete(key);
+  }
+  if (failed.isNotEmpty) {
+    throw StateError(
+      'Schema migration could not convert ${failed.length} list record(s): '
+      '${failed.join(', ')}',
+    );
   }
 }
 

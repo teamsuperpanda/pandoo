@@ -155,6 +155,8 @@ with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
 encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
 thread. `hiveSchemaVersion` records the storage schema version the data was
 written under, so an import can run migrations from there instead of from 0.
+The document carries no list id, because a backup must restore onto another
+device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
 so an earlier backup is never overwritten. The settings dialog exposes it as
