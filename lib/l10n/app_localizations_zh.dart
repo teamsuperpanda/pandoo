@@ -384,6 +384,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get firstRunSkip => '跳过';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).

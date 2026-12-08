@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
+
+import '../../helpers/widget_wrapper.dart';
+
+void main() {
+  group('HomeEmptyState', () {
+    testWidgets('shows the panda asset, copy and a create action', (
+      tester,
+    ) async {
+      var created = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(HomeEmptyState(onCreateList: () => created++)),
+      );
+
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text('No lists yet'), findsOneWidget);
+      expect(find.text('Create a list to get started.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
+      expect(created, 1);
+    });
+  });
+
+  group('EmptyListState', () {
+    testWidgets('shows an empty message and an add action', (tester) async {
+      var added = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(EmptyListState(onAddItem: () => added++)),
+      );
+
+      expect(find.text('Nothing here yet'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Add an item'));
+      expect(added, 1);
+    });
+  });
+
+  group('NoResultsState', () {
+    testWidgets('shows the query and clears it from the action', (
+      tester,
+    ) async {
+      var cleared = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          NoResultsState(query: 'milk', onClearSearch: () => cleared++),
+        ),
+      );
+
+      expect(find.text('No results'), findsOneWidget);
+      expect(find.text('No items match "milk"'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, 'Clear search'));
+      expect(cleared, 1);
+    });
+  });
+}

@@ -43,7 +43,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "am": [
@@ -90,7 +98,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ar": [
@@ -137,7 +153,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "az": [
@@ -184,7 +208,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "be": [
@@ -231,7 +263,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "bg": [
@@ -278,7 +318,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "bn": [
@@ -325,7 +373,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ca": [
@@ -372,7 +428,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "cs": [
@@ -419,7 +483,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "da": [
@@ -466,7 +538,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "de": [
@@ -513,7 +593,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "el": [
@@ -560,7 +648,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "es": [
@@ -607,7 +703,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "es_419": [
@@ -654,7 +758,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "et": [
@@ -701,7 +813,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "eu": [
@@ -748,7 +868,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fa": [
@@ -795,7 +923,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fi": [
@@ -842,7 +978,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fil": [
@@ -889,7 +1033,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fr": [
@@ -936,7 +1088,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fr_CA": [
@@ -983,7 +1143,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "fr_FR": [
@@ -1030,7 +1198,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "gl": [
@@ -1077,7 +1253,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "gu": [
@@ -1124,7 +1308,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "he": [
@@ -1171,7 +1363,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "hi": [
@@ -1218,7 +1418,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "hr": [
@@ -1265,7 +1473,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "hu": [
@@ -1312,7 +1528,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "hy": [
@@ -1359,7 +1583,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "id": [
@@ -1406,7 +1638,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "it": [
@@ -1453,7 +1693,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ja": [
@@ -1500,7 +1748,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ka": [
@@ -1547,7 +1803,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "kk": [
@@ -1594,7 +1858,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "kn": [
@@ -1641,7 +1913,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ko": [
@@ -1688,7 +1968,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "lt": [
@@ -1735,7 +2023,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "lv": [
@@ -1782,7 +2078,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "mk": [
@@ -1829,7 +2133,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ml": [
@@ -1876,7 +2188,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "mn": [
@@ -1923,7 +2243,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "mr": [
@@ -1970,7 +2298,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ms": [
@@ -2017,7 +2353,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "my": [
@@ -2064,7 +2408,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "nb": [
@@ -2111,7 +2463,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "nl": [
@@ -2158,7 +2518,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "pl": [
@@ -2205,7 +2573,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "pt": [
@@ -2252,7 +2628,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "pt_BR": [
@@ -2299,7 +2683,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "pt_PT": [
@@ -2346,7 +2738,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ro": [
@@ -2393,7 +2793,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ru": [
@@ -2440,7 +2848,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "sk": [
@@ -2487,7 +2903,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "sl": [
@@ -2534,7 +2958,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "sq": [
@@ -2581,7 +3013,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "sr": [
@@ -2628,7 +3068,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "sv": [
@@ -2675,7 +3123,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ta": [
@@ -2722,7 +3178,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "te": [
@@ -2769,7 +3233,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "th": [
@@ -2816,7 +3288,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "tr": [
@@ -2863,7 +3343,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "uk": [
@@ -2910,7 +3398,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "ur": [
@@ -2957,7 +3453,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "vi": [
@@ -3004,7 +3508,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "zh": [
@@ -3051,7 +3563,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "zh_CN": [
@@ -3098,7 +3618,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "zh_HK": [
@@ -3145,7 +3673,15 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ],
 
   "zh_TW": [
@@ -3192,6 +3728,14 @@
     "exportBackup",
     "backupSavedTitle",
     "backupSavedMessage",
-    "backupFailedMessage"
+    "backupFailedMessage",
+    "emptyHomeTitle",
+    "emptyHomeBody",
+    "emptyHomeCta",
+    "emptyListTitle",
+    "emptyListCta",
+    "noResultsTitle",
+    "noResultsMessage",
+    "clearSearch"
   ]
 }

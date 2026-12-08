@@ -7,6 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -243,6 +244,62 @@ void main() {
       await tester.tap(find.byIcon(Icons.clear));
       await tester.pumpAndSettle();
 
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Bread'), findsOneWidget);
+    });
+
+    testWidgets('shows the empty list state and focuses the add bar', (
+      tester,
+    ) async {
+      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(EmptyListState), findsOneWidget);
+      expect(find.text('Nothing here yet'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Add an item'));
+      await tester.pump();
+
+      final field = tester.widget<TextField>(
+        find.byKey(const Key('addItemField')),
+      );
+      expect(field.focusNode?.hasFocus, isTrue);
+    });
+
+    testWidgets('shows the no-results state with the query and clears it', (
+      tester,
+    ) async {
+      await mockBox.put(
+        'Shopping',
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'zzz');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NoResultsState), findsOneWidget);
+      expect(find.text('No items match "zzz"'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, 'Clear search'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(NoResultsState), findsNothing);
       expect(find.text('Milk'), findsOneWidget);
       expect(find.text('Bread'), findsOneWidget);
     });
