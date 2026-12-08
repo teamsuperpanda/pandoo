@@ -22,7 +22,7 @@ void main() {
     });
 
     testWidgets('renders list title in app bar', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
@@ -36,7 +36,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
@@ -51,7 +51,7 @@ void main() {
     });
 
     testWidgets('shows back button', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
@@ -62,8 +62,7 @@ void main() {
     });
 
     testWidgets('renders todo items', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -84,8 +83,7 @@ void main() {
     });
 
     testWidgets('groups items stably by completion', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -122,7 +120,7 @@ void main() {
     });
 
     testWidgets('renders add item widget', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
@@ -135,8 +133,7 @@ void main() {
     testWidgets('shows cleanup button when completed items exist', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -156,7 +153,7 @@ void main() {
     });
 
     testWidgets('renders search field', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
@@ -167,8 +164,7 @@ void main() {
     });
 
     testWidgets('search filters todo items', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -195,8 +191,7 @@ void main() {
     });
 
     testWidgets('search is case insensitive', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -220,8 +215,7 @@ void main() {
     });
 
     testWidgets('clearing search restores all items', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -307,7 +301,7 @@ void main() {
     testWidgets('surfaces an add failure and keeps the typed text', (
       tester,
     ) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       mockBox.putError = StateError('write failed');
 
       await tester.pumpWidget(
@@ -324,8 +318,7 @@ void main() {
     });
 
     testWidgets('surfaces a toggle failure', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       mockBox.putError = StateError('write failed');
@@ -344,8 +337,7 @@ void main() {
     testWidgets('surfaces a swipe delete failure and keeps the row', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       mockBox.putError = StateError('write failed');
@@ -364,8 +356,7 @@ void main() {
     testWidgets('clean completed archives items and undo restores them', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -417,8 +408,7 @@ void main() {
     testWidgets('archived items are hidden from the list and search', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -448,8 +438,7 @@ void main() {
     });
 
     testWidgets('the menu opens the archive screen', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 
@@ -467,8 +456,7 @@ void main() {
     });
 
     testWidgets('swipe left deletes an item', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -496,8 +484,7 @@ void main() {
     testWidgets('swipe delete offers undo and restores the item', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -534,8 +521,7 @@ void main() {
     });
 
     testWidgets('undo works while a search filter is active', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -574,8 +560,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -607,8 +592,7 @@ void main() {
     });
 
     testWidgets('tapping a row toggles completion', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 
@@ -629,8 +613,7 @@ void main() {
     testWidgets('tapping the checkbox still toggles completion', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 
@@ -649,8 +632,7 @@ void main() {
     });
 
     testWidgets('long press asks before deleting an item', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -693,8 +675,7 @@ void main() {
     testWidgets('exports the list as CSV from the overflow menu', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 
@@ -727,8 +708,7 @@ void main() {
     testWidgets('reports a share failure without blaming the write', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 
@@ -759,8 +739,7 @@ void main() {
     });
 
     testWidgets('reports a write failure', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
 

@@ -29,6 +29,9 @@ class MockBox extends Fake implements Box<ListModel> {
     _listenable.notifyListeners();
   }
 
+  /// Seeds [list] under the key the storage layer uses: its id.
+  Future<void> putList(ListModel list) => put(list.id, list);
+
   @override
   Future<void> putAll(Map<dynamic, ListModel> entries) async {
     entries.keys.forEach(_throwIfPutFails);

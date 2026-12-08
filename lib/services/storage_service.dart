@@ -189,15 +189,15 @@ class StorageService {
       }
       _metaBox = await Hive.openBox<dynamic>(metaBoxName);
       _loadQuarantineState();
-      // Before the probe reads the box, so a migration that must run before the
-      // first read is not defeated.
-      await _runMigrations();
       _listsBox = await _openListsBox(
         failProbe: failProbe,
         failRebuild: failRebuild,
         failCopy: failCopy,
         failAfterScan: failAfterScan,
       );
+      // After the probe, so a migration never opens a damaged file directly.
+      // Version 3 rewrites the lists box keys, which needs the decoded records.
+      await _runMigrations();
       _pruneCopies();
     } catch (e) {
       debugPrint('StorageService.init error: $e');
@@ -568,13 +568,23 @@ class StorageService {
 
   Future<void> _runMigrations() async {
     final stored = _metaBox.get('schema_version') as int? ?? 0;
-    final reached = await runSchemaMigrations(
-      fromVersion: stored,
-      targetVersion: currentSchemaVersion,
-      migrations: schemaMigrations,
-      persistVersion: (version) => _metaBox.put('schema_version', version),
-    );
-    debugPrint('Schema version: $reached');
+    try {
+      final reached = await runSchemaMigrations(
+        fromVersion: stored,
+        targetVersion: currentSchemaVersion,
+        migrations: buildSchemaMigrations(listsBox: () => _listsBox),
+        persistVersion: (version) => _metaBox.put('schema_version', version),
+      );
+      // Key shape is re-checked on every open, not only when the version
+      // advances: a crash can leave a name key behind a stored version 3.
+      await migrateListsToIdKeys(_listsBox);
+      debugPrint('Schema version: $reached');
+    } on Object catch (e) {
+      // The stored version stays at the last migration that completed, so the
+      // next open retries. The box is readable in the meantime because lookups
+      // scan record names rather than trusting the key shape.
+      debugPrint('Schema migration incomplete: $e');
+    }
   }
 
   /// The schema version persisted in the meta box, or null before the first
@@ -587,7 +597,7 @@ class StorageService {
       try {
         if (trimmed.isEmpty ||
             trimmed.length > ListModel.maxNameLength ||
-            _listsBox.containsKey(trimmed)) {
+            _nameTaken(trimmed)) {
           return false;
         }
         final unpinnedCount = getAllLists().where((l) => !l.pinned).length;
@@ -601,13 +611,23 @@ class StorageService {
                 TodoItem(text: item.trim()),
           ],
         );
-        await _listsBox.put(trimmed, list);
+        await _listsBox.put(list.id, list);
         return true;
       } catch (e) {
         debugPrint('StorageService.addList error: $e');
         rethrow;
       }
     });
+  }
+
+  /// True when another list already uses [name]. Uniqueness is a rule over the
+  /// records, not over the box keys, which are ids.
+  bool _nameTaken(String name) {
+    for (final key in _listsBox.keys) {
+      final list = _listAt(key);
+      if (list != null && list.name == name) return true;
+    }
+    return false;
   }
 
   List<ListModel> getAllLists() {
@@ -623,12 +643,12 @@ class StorageService {
   Future<void> addItemToList(String listName, String item) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         final trimmed = item.trim();
         if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) return;
         if (list != null) {
           final updatedItems = [...list.items, TodoItem(text: trimmed)];
-          await _listsBox.put(listName, list.copyWith(items: updatedItems));
+          await _listsBox.put(list.id, list.copyWith(items: updatedItems));
         }
       } catch (e) {
         debugPrint('StorageService.addItemToList error: $e');
@@ -647,7 +667,7 @@ class StorageService {
         final moved = moveUnpinned(lists, adjustedOld, adjustedNew);
 
         final updates = <dynamic, ListModel>{
-          for (final list in normalizedUnpinned(moved)) list.name: list,
+          for (final list in normalizedUnpinned(moved)) list.id: list,
         };
         await _putAllIfNotEmpty(updates);
       } catch (e) {
@@ -660,10 +680,11 @@ class StorageService {
   Future<void> deleteList(String name) {
     return _lock.synchronized(() async {
       try {
-        await _listsBox.delete(name);
+        final list = _listByName(name);
+        if (list != null) await _listsBox.delete(list.id);
         await _putAllIfNotEmpty(
           _normalizedUnpinnedUpdates(
-            getAllLists().where((list) => !list.pinned),
+            getAllLists().where((candidate) => !candidate.pinned),
           ),
         );
       } catch (e) {
@@ -673,6 +694,7 @@ class StorageService {
     });
   }
 
+  /// Renames [oldName] in place: the record keeps its id and its key.
   Future<bool> renameList(String oldName, String newName) {
     return _lock.synchronized(() async {
       try {
@@ -682,25 +704,12 @@ class StorageService {
             trimmed == oldName) {
           return false;
         }
-        if (_listsBox.containsKey(trimmed)) {
+        final list = _listByName(oldName);
+        if (list == null || _nameTaken(trimmed)) {
           return false;
         }
-        final list = _listsBox.get(oldName);
-        if (list != null) {
-          await _listsBox.put(trimmed, list.copyWith(name: trimmed));
-          try {
-            await _listsBox.delete(oldName);
-          } on Object catch (_) {
-            try {
-              await _listsBox.delete(trimmed);
-            } on Object catch (_) {
-              // Keep the original entry even if rolling back the copy fails.
-            }
-            rethrow;
-          }
-          return true;
-        }
-        return false;
+        await _listsBox.put(list.id, list.copyWith(name: trimmed));
+        return true;
       } catch (e) {
         debugPrint('StorageService.renameList error: $e');
         rethrow;
@@ -711,7 +720,7 @@ class StorageService {
   Future<void> togglePin(String listName) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list != null) {
           final unpinnedLists = getAllLists()
               .where((candidate) => !candidate.pinned)
@@ -722,13 +731,13 @@ class StorageService {
               order: unpinnedLists.length,
             );
             final updates = _normalizedUnpinnedUpdates(unpinnedLists);
-            updates[listName] = unpinned;
+            updates[list.id] = unpinned;
             await _listsBox.putAll(updates);
           } else {
             final updates = _normalizedUnpinnedUpdates(
-              unpinnedLists.where((candidate) => candidate.name != listName),
+              unpinnedLists.where((candidate) => candidate.id != list.id),
             );
-            updates[listName] = list.copyWith(pinned: true);
+            updates[list.id] = list.copyWith(pinned: true);
             await _listsBox.putAll(updates);
           }
         }
@@ -744,7 +753,18 @@ class StorageService {
   }
 
   ListModel? getList(String name) {
-    return _listAt(name);
+    return _listByName(name);
+  }
+
+  /// Lists are addressed by name in the UI, so this scans the values. The box
+  /// key is the list id and is never a lookup key for callers.
+  ListModel? _listByName(String name) {
+    if (!_listsBox.isOpen) return null;
+    for (final key in _listsBox.keys) {
+      final list = _listAt(key);
+      if (list != null && list.name == name) return list;
+    }
+    return null;
   }
 
   /// A decode failure returns null, so a corrupt record is skipped and never
@@ -761,7 +781,7 @@ class StorageService {
   Future<void> toggleItemCompletion(String listName, String itemId) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list == null) return;
 
         final updatedItems = list.items.map((item) {
@@ -776,7 +796,7 @@ class StorageService {
           return item;
         }).toList();
 
-        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
       } catch (e) {
         debugPrint('StorageService.toggleItemCompletion error: $e');
         rethrow;
@@ -787,12 +807,12 @@ class StorageService {
   Future<void> deleteItemFromList(String listName, String itemId) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list == null) return;
         final updatedItems = list.items
             .where((item) => item.id != itemId)
             .toList();
-        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
       } catch (e) {
         debugPrint('StorageService.deleteItemFromList error: $e');
         rethrow;
@@ -800,11 +820,11 @@ class StorageService {
     });
   }
 
-  /// Puts a deleted list back under its original key.
+  /// Puts a deleted list back under its id, so an undo restores the same list.
   Future<void> restoreList(ListModel list) {
     return _lock.synchronized(() async {
       try {
-        await _listsBox.put(list.name, list);
+        await _listsBox.put(list.id, list);
         await _putAllIfNotEmpty(
           _normalizedUnpinnedUpdates(
             getAllLists().where((candidate) => !candidate.pinned),
@@ -823,12 +843,12 @@ class StorageService {
   Future<void> restoreItem(String listName, TodoItem item, int index) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list == null) return;
         final items = [...list.items]
           ..removeWhere((candidate) => candidate.id == item.id);
         items.insert(index.clamp(0, items.length), item);
-        await _listsBox.put(listName, list.copyWith(items: items));
+        await _listsBox.put(list.id, list.copyWith(items: items));
       } catch (e) {
         debugPrint('StorageService.restoreItem error: $e');
         rethrow;
@@ -840,7 +860,7 @@ class StorageService {
   Future<void> archiveCompletedItems(String listName) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list == null) return;
 
         final now = DateTime.now();
@@ -852,7 +872,7 @@ class StorageService {
           );
         }).toList();
 
-        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
       } catch (e) {
         debugPrint('StorageService.archiveCompletedItems error: $e');
         rethrow;
@@ -867,13 +887,13 @@ class StorageService {
   }) {
     return _lock.synchronized(() async {
       try {
-        final list = _listsBox.get(listName);
+        final list = _listByName(listName);
         if (list == null) return;
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;
           return item.copyWith(isArchived: archived);
         }).toList();
-        await _listsBox.put(listName, list.copyWith(items: updatedItems));
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
       } catch (e) {
         debugPrint('StorageService.setItemArchived error: $e');
         rethrow;
@@ -901,23 +921,27 @@ class StorageService {
           'Refusing to replace the library with an empty import',
         );
       }
-      final before = Map<String, ListModel>.from(_listsBox.toMap());
+      final before = Map<dynamic, ListModel>.from(_listsBox.toMap());
       try {
         if (replace) {
-          final incomingNames = {for (final list in lists) list.name};
-          await _listsBox.deleteAll(
-            before.keys.where((name) => !incomingNames.contains(name)).toList(),
-          );
-          await _listsBox.putAll({for (final list in lists) list.name: list});
+          await _listsBox.deleteAll(before.keys.toList());
+          await _listsBox.putAll({
+            for (final list in _uniqueByName(lists)) list.id: list,
+          });
         } else {
-          final merged = Map<String, ListModel>.from(before);
-          for (final incoming in lists) {
-            final existing = merged[incoming.name];
-            merged[incoming.name] = existing == null
-                ? incoming
-                : existing.copyWith(
-                    items: _mergeItems(existing.items, incoming.items),
-                  );
+          final merged = Map<dynamic, ListModel>.from(before);
+          final byName = {
+            for (final entry in before.entries) entry.value.name: entry,
+          };
+          for (final incoming in _uniqueByName(lists)) {
+            final existing = byName[incoming.name];
+            if (existing == null) {
+              merged[incoming.id] = incoming;
+            } else {
+              merged[existing.key] = existing.value.copyWith(
+                items: _mergeItems(existing.value.items, incoming.items),
+              );
+            }
           }
           await _listsBox.putAll(merged);
         }
@@ -927,6 +951,19 @@ class StorageService {
         rethrow;
       }
     });
+  }
+
+  /// One record per name: a backup read back with a duplicated list name must
+  /// not create two lists, which [_nameTaken] would then refuse to edit.
+  List<ListModel> _uniqueByName(List<ListModel> lists) {
+    final byName = <String, ListModel>{};
+    for (final list in lists) {
+      final previous = byName[list.name];
+      byName[list.name] = previous == null
+          ? list
+          : previous.copyWith(items: _mergeItems(previous.items, list.items));
+    }
+    return byName.values.toList();
   }
 
   List<TodoItem> _mergeItems(List<TodoItem> existing, List<TodoItem> incoming) {
@@ -944,7 +981,7 @@ class StorageService {
     return merged;
   }
 
-  Future<void> _restoreLists(Map<String, ListModel> snapshot) async {
+  Future<void> _restoreLists(Map<dynamic, ListModel> snapshot) async {
     try {
       await _listsBox.deleteAll(_listsBox.keys.toList());
       await _listsBox.putAll(snapshot);
@@ -960,7 +997,7 @@ class StorageService {
     Iterable<ListModel> unpinnedLists,
   ) {
     return {
-      for (final list in normalizedUnpinned(unpinnedLists)) list.name: list,
+      for (final list in normalizedUnpinned(unpinnedLists)) list.id: list,
     };
   }
 

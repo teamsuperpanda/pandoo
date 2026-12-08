@@ -26,8 +26,8 @@ void main() {
     });
 
     testWidgets('renders list cards when lists exist', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
-      await mockBox.put('Work', MockBox.createMockList('Work', 1));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Work', 1));
 
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pumpAndSettle();
@@ -37,8 +37,7 @@ void main() {
     });
 
     testWidgets('shows item count for each list', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -56,8 +55,7 @@ void main() {
     });
 
     testWidgets('excludes archived items from progress', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -77,9 +75,9 @@ void main() {
 
     testWidgets('the reorder handle moves an unpinned list', (tester) async {
       final handle = tester.ensureSemantics();
-      await mockBox.put('One', MockBox.createMockList('One', 0));
-      await mockBox.put('Two', MockBox.createMockList('Two', 1));
-      await mockBox.put('Three', MockBox.createMockList('Three', 2));
+      await mockBox.putList(MockBox.createMockList('One', 0));
+      await mockBox.putList(MockBox.createMockList('Two', 1));
+      await mockBox.putList(MockBox.createMockList('Three', 2));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const Scaffold(body: ShowLists())),
@@ -107,9 +105,9 @@ void main() {
     });
 
     testWidgets('reorders unpinned lists from a drag callback', (tester) async {
-      await mockBox.put('One', MockBox.createMockList('One', 0));
-      await mockBox.put('Two', MockBox.createMockList('Two', 1));
-      await mockBox.put('Three', MockBox.createMockList('Three', 2));
+      await mockBox.putList(MockBox.createMockList('One', 0));
+      await mockBox.putList(MockBox.createMockList('Two', 1));
+      await mockBox.putList(MockBox.createMockList('Three', 2));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const Scaffold(body: ShowLists())),
@@ -133,12 +131,9 @@ void main() {
     testWidgets('rejects a drag across the pinned boundary with feedback', (
       tester,
     ) async {
-      await mockBox.put(
-        'Pinned',
-        MockBox.createMockList('Pinned', 0, pinned: true),
-      );
-      await mockBox.put('One', MockBox.createMockList('One', 0));
-      await mockBox.put('Two', MockBox.createMockList('Two', 1));
+      await mockBox.putList(MockBox.createMockList('Pinned', 0, pinned: true));
+      await mockBox.putList(MockBox.createMockList('One', 0));
+      await mockBox.putList(MockBox.createMockList('Two', 1));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const Scaffold(body: ShowLists())),
@@ -179,8 +174,7 @@ void main() {
     testWidgets('deleting a list offers undo and restores it fully', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,

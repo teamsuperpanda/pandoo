@@ -103,7 +103,7 @@ class _DetailScreenState extends State<DetailScreen> {
           ValueListenableBuilder<Box<ListModel>>(
             valueListenable: _storage.getBoxNotifier(),
             builder: (context, box, _) {
-              final list = box.get(_currentListTitle);
+              final list = _storage.getList(_currentListTitle);
               final hasCompletedItems =
                   list?.items.any(
                     (item) => item.isCompleted && !item.isArchived,
@@ -402,7 +402,7 @@ class _TodoListViewState extends State<_TodoListView> {
     return ValueListenableBuilder<Box<ListModel>>(
       valueListenable: widget.storage.getBoxNotifier(),
       builder: (context, box, _) {
-        final list = box.get(widget.listTitle);
+        final list = widget.storage.getList(widget.listTitle);
         if (list == null) return const SizedBox();
 
         var sortedItems = [
