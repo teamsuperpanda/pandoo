@@ -137,8 +137,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -146,9 +145,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -878,6 +875,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get firstRunSkip;
+
+  /// No description provided for @emptyHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No lists yet'**
+  String get emptyHomeTitle;
+
+  /// No description provided for @emptyHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a list to get started.'**
+  String get emptyHomeBody;
+
+  /// No description provided for @emptyHomeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a list'**
+  String get emptyHomeCta;
+
+  /// No description provided for @emptyListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get emptyListTitle;
+
+  /// No description provided for @emptyListCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get emptyListCta;
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResultsTitle;
+
+  /// No description provided for @noResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match \"{query}\"'**
+  String noResultsMessage(Object query);
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -254,16 +255,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 builder: (context, _) => ValueListenableBuilder(
                   valueListenable: StorageService().getBoxNotifier(),
                   builder: (context, _, _) {
-                    final showFirstRun =
-                        StorageService().getAllLists().isEmpty &&
-                        !SettingsService().getOnboardingDismissed();
-                    return showFirstRun
-                        ? FirstRunView(
-                            onCreateList: _createList,
-                            onStartSample: _startSampleList,
-                            onSkip: _skipOnboarding,
-                          )
-                        : const ShowLists();
+                    final isEmpty = StorageService().getAllLists().isEmpty;
+                    if (!isEmpty) return const ShowLists();
+                    if (!SettingsService().getOnboardingDismissed()) {
+                      return FirstRunView(
+                        onCreateList: _createList,
+                        onStartSample: _startSampleList,
+                        onSkip: _skipOnboarding,
+                      );
+                    }
+                    return HomeEmptyState(onCreateList: _createList);
                   },
                 ),
               ),

@@ -46,6 +46,19 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
   );
 }
 
+/// Waits for the panda asset to decode before capturing, so the golden does
+/// not depend on whether an earlier test already warmed the image cache.
+Future<void> _pumpHomeScreen(WidgetTester tester, ThemeMode themeMode) async {
+  await tester.pumpWidget(_buildHomeScreen(themeMode: themeMode));
+  await tester.runAsync(
+    () => precacheImage(
+      const AssetImage('assets/images/icon/icon.png'),
+      tester.element(find.byType(Scaffold)),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 const _homeScreenGradient = [
   Color(0xFF1B5E20),
   Color(0xFF43A047),
@@ -221,6 +234,170 @@ void main() {
           await expectLater(
             find.byType(Scaffold),
             matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run_dark.png'),
+          );
+        });
+      });
+
+      group('empty_states', () {
+        setUp(() async {
+          await Hive.box<ListModel>(StorageService.listsBoxName).clear();
+          await Hive.box<Settings>('settings_db_golden').put(
+            'app_settings',
+            Settings(fabAnimation: false, onboardingDismissed: true),
+          );
+        });
+
+        testWidgets('home_empty', (tester) async {
+          await setViewport(tester);
+
+          await _pumpHomeScreen(tester, ThemeMode.light);
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/home_empty.png'),
+          );
+        });
+
+        testWidgets('home_empty_dark', (tester) async {
+          await setViewport(tester);
+
+          await _pumpHomeScreen(tester, ThemeMode.dark);
+
+          await expectLater(
+            find.byType(Scaffold),
+            matchesGoldenFile(
+              '$_goldenDir/$deviceName/raw/home_empty_dark.png',
+            ),
+          );
+        });
+
+        testWidgets('detail_empty', (tester) async {
+          await setViewport(tester);
+          await tester.runAsync(
+            () => Hive.box<ListModel>(
+              StorageService.listsBoxName,
+            ).put('Blank', ListModel(name: 'Blank', order: 0)),
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const DetailScreen(listTitle: 'Blank'),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(DetailScreen),
+            matchesGoldenFile('$_goldenDir/$deviceName/raw/detail_empty.png'),
+          );
+        });
+
+        testWidgets('detail_empty_dark', (tester) async {
+          await setViewport(tester);
+          await tester.runAsync(
+            () => Hive.box<ListModel>(
+              StorageService.listsBoxName,
+            ).put('Blank', ListModel(name: 'Blank', order: 0)),
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(),
+              darkTheme: AppTheme.dark(),
+              themeMode: ThemeMode.dark,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const DetailScreen(listTitle: 'Blank'),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(DetailScreen),
+            matchesGoldenFile(
+              '$_goldenDir/$deviceName/raw/detail_empty_dark.png',
+            ),
+          );
+        });
+
+        testWidgets('detail_no_results', (tester) async {
+          await setViewport(tester);
+          await tester.runAsync(
+            () => Hive.box<ListModel>(StorageService.listsBoxName).put(
+              'Groceries',
+              ListModel(
+                name: 'Groceries',
+                order: 0,
+                items: [
+                  TodoItem(text: 'Milk'),
+                  TodoItem(text: 'Bread'),
+                ],
+              ),
+            ),
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const DetailScreen(listTitle: 'Groceries'),
+            ),
+          );
+          await tester.pumpAndSettle();
+          await tester.enterText(find.byKey(const Key('searchField')), 'zzz');
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(DetailScreen),
+            matchesGoldenFile(
+              '$_goldenDir/$deviceName/raw/detail_no_results.png',
+            ),
+          );
+        });
+
+        testWidgets('detail_no_results_dark', (tester) async {
+          await setViewport(tester);
+          await tester.runAsync(
+            () => Hive.box<ListModel>(StorageService.listsBoxName).put(
+              'Groceries',
+              ListModel(
+                name: 'Groceries',
+                order: 0,
+                items: [
+                  TodoItem(text: 'Milk'),
+                  TodoItem(text: 'Bread'),
+                ],
+              ),
+            ),
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(),
+              darkTheme: AppTheme.dark(),
+              themeMode: ThemeMode.dark,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const DetailScreen(listTitle: 'Groceries'),
+            ),
+          );
+          await tester.pumpAndSettle();
+          await tester.enterText(find.byKey(const Key('searchField')), 'zzz');
+          await tester.pumpAndSettle();
+
+          await expectLater(
+            find.byType(DetailScreen),
+            matchesGoldenFile(
+              '$_goldenDir/$deviceName/raw/detail_no_results_dark.png',
+            ),
           );
         });
       });

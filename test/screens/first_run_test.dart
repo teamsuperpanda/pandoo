@@ -6,6 +6,7 @@ import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 
@@ -72,7 +73,20 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(FirstRunView), findsNothing);
-      expect(find.byType(ShowLists), findsOneWidget);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
+      expect(find.text('No lists yet'), findsOneWidget);
+    });
+
+    testWidgets('the home empty CTA opens the new list dialog', (tester) async {
+      useSettings(Settings(fabAnimation: false, onboardingDismissed: true));
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TextFormField), findsOneWidget);
     });
 
     testWidgets('the sample action creates a Groceries list and opens it', (
@@ -106,7 +120,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(FirstRunView), findsNothing);
-      expect(find.byType(ShowLists), findsOneWidget);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
       expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
 

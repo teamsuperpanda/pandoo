@@ -6,12 +6,14 @@ class AddInputBar extends StatefulWidget {
     required this.hintText,
     required this.onSubmit,
     this.maxLength = 500,
+    this.focusNode,
     super.key,
   });
 
   final String hintText;
   final Future<void> Function(String text) onSubmit;
   final int maxLength;
+  final FocusNode? focusNode;
 
   @override
   State<AddInputBar> createState() => _AddInputBarState();
@@ -62,7 +64,9 @@ class _AddInputBarState extends State<AddInputBar> {
         children: [
           Expanded(
             child: TextField(
+              key: const Key('addItemField'),
               controller: _controller,
+              focusNode: widget.focusNode,
               maxLength: widget.maxLength,
               buildCounter:
                   (

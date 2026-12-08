@@ -11,6 +11,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
@@ -40,6 +41,7 @@ class _DetailScreenState extends State<DetailScreen> {
   late String _currentListTitle;
   final StorageService _storage = StorageService();
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
 
   @override
@@ -56,7 +58,13 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    _addFocusNode.dispose();
     super.dispose();
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _searchQuery = '');
   }
 
   @override
@@ -170,6 +178,8 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
+                  onAddItem: _addFocusNode.requestFocus,
+                  onClearSearch: _clearSearch,
                 ),
               ),
             ),
@@ -178,6 +188,7 @@ class _DetailScreenState extends State<DetailScreen> {
               child: AddInputBar(
                 hintText: context.l10n.addNewItem,
                 onSubmit: _addItem,
+                focusNode: _addFocusNode,
               ),
             ),
           ],
@@ -367,11 +378,15 @@ class _TodoListView extends StatefulWidget {
     required this.listTitle,
     required this.storage,
     required this.searchQuery,
+    required this.onAddItem,
+    required this.onClearSearch,
   });
 
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
+  final VoidCallback onAddItem;
+  final VoidCallback onClearSearch;
 
   @override
   State<_TodoListView> createState() => _TodoListViewState();
@@ -400,6 +415,14 @@ class _TodoListViewState extends State<_TodoListView> {
           sortedItems = sortedItems
               .where((item) => item.text.toLowerCase().contains(query))
               .toList();
+          if (sortedItems.isEmpty) {
+            return NoResultsState(
+              query: widget.searchQuery.trim(),
+              onClearSearch: widget.onClearSearch,
+            );
+          }
+        } else if (sortedItems.isEmpty) {
+          return EmptyListState(onAddItem: widget.onAddItem);
         }
 
         return ListView.builder(

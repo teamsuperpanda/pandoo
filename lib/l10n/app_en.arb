@@ -198,5 +198,18 @@
     "sampleItemMilk": "Milk",
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
-    "firstRunSkip": "Skip"
+    "firstRunSkip": "Skip",
+    "emptyHomeTitle": "No lists yet",
+    "emptyHomeBody": "Create a list to get started.",
+    "emptyHomeCta": "Create a list",
+    "emptyListTitle": "Nothing here yet",
+    "emptyListCta": "Add an item",
+    "noResultsTitle": "No results",
+    "noResultsMessage": "No items match \"{query}\"",
+    "@noResultsMessage": {
+        "placeholders": {
+            "query": {}
+        }
+    },
+    "clearSearch": "Clear search"
 }
