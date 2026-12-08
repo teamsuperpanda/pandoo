@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/dialog/settings/settings_other_section.dart';
+
+import '../../helpers/widget_wrapper.dart';
+
+void main() {
+  testWidgets('toggles the add button animation', (tester) async {
+    bool? animated;
+
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Scaffold(
+          body: SettingsOtherSection(
+            fabAnimation: false,
+            onFabAnimationChanged: (value) => animated = value,
+            onOpenAbout: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Animation'), findsNWidgets(2));
+
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pump();
+
+    expect(animated, isTrue);
+  });
+
+  testWidgets('opens About', (tester) async {
+    var opened = 0;
+
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Scaffold(
+          body: SettingsOtherSection(
+            fabAnimation: true,
+            onFabAnimationChanged: (_) {},
+            onOpenAbout: () => opened++,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('About'));
+    await tester.pump();
+
+    expect(opened, 1);
+    expect(
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      isTrue,
+    );
+  });
+}

@@ -2,6 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:pandoo/dialog/settings/import_preview_dialog.dart';
+import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
+import 'package:pandoo/dialog/settings/settings_backup_section.dart';
+import 'package:pandoo/dialog/settings/settings_language_section.dart';
+import 'package:pandoo/dialog/settings/settings_other_section.dart';
+import 'package:pandoo/dialog/settings/settings_theme_section.dart';
+import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -50,8 +57,11 @@ class SettingsDialog extends StatefulWidget {
 }
 
 class _SettingsDialogState extends State<SettingsDialog> {
+  final List<LanguageOption> _languageOptions = languageOptionsFor(
+    AppLocalizations.supportedLocales,
+  );
   late ThemeMode _themeMode;
-  late String _languageCode;
+  late String _languageTag;
   late bool _fabAnimation;
   bool _exporting = false;
   bool _importing = false;
@@ -62,9 +72,16 @@ class _SettingsDialogState extends State<SettingsDialog> {
     super.initState();
     final service = SettingsService();
     _themeMode = service.getThemeMode();
-    final locale = service.getLocale();
-    _languageCode = locale == null ? 'system' : tagFromLocale(locale);
+    _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
+  }
+
+  /// Maps the stored locale to a tag the picker offers. A locale this build no
+  /// longer ships falls back to the system default instead of asserting.
+  String _tagFor(Locale? locale) {
+    if (locale == null) return 'system';
+    final tag = tagFromLocale(locale);
+    return _languageOptions.any((option) => option.tag == tag) ? tag : 'system';
   }
 
   /// Applies the change, writes it, and reverts the control plus shows an
@@ -87,8 +104,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     }
   }
 
-  void _onThemeChanged(ThemeMode? value) {
-    if (value == null) return;
+  void _onThemeChanged(ThemeMode value) {
     final previous = _themeMode;
     setState(() => _themeMode = value);
     unawaited(
@@ -99,17 +115,14 @@ class _SettingsDialogState extends State<SettingsDialog> {
     );
   }
 
-  void _onLanguageChanged(String? languageCode) {
-    if (languageCode == null) return;
-    final previous = _languageCode;
-    final locale = languageCode == 'system'
-        ? null
-        : localeFromTag(languageCode);
-    setState(() => _languageCode = languageCode);
+  void _onLanguageChanged(String tag) {
+    final previous = _languageTag;
+    final locale = tag == 'system' ? null : localeFromTag(tag);
+    setState(() => _languageTag = tag);
     unawaited(
       _persist(
         write: () => SettingsService().setLocale(locale),
-        revert: () => setState(() => _languageCode = previous),
+        revert: () => setState(() => _languageTag = previous),
       ),
     );
   }
@@ -147,7 +160,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     if (_encryptExport) {
       passphrase = await showDialog<String>(
         context: context,
-        builder: (context) => const _PassphraseDialog(encrypting: true),
+        builder: (context) => const PassphraseDialog(encrypting: true),
       );
       if (passphrase == null || !mounted) return;
     }
@@ -204,7 +217,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
       if (isEncryptedBackup(contents)) {
         final passphrase = await showDialog<String>(
           context: context,
-          builder: (context) => const _PassphraseDialog(encrypting: false),
+          builder: (context) => const PassphraseDialog(encrypting: false),
         );
         if (passphrase == null || !mounted) return;
         contents = await decryptBackup(picked.name, contents, passphrase);
@@ -217,7 +230,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
       if (!mounted) return;
       final mode = await showDialog<BackupImportMode>(
         context: context,
-        builder: (context) => _ImportPreviewDialog(preview: preview),
+        builder: (context) => ImportPreviewDialog(preview: preview),
       );
       if (mode == null || !mounted) return;
       final result = await (widget.importBackup ?? _runImport)(
@@ -276,157 +289,56 @@ class _SettingsDialogState extends State<SettingsDialog> {
     }
   }
 
+  void _openAbout() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<AboutScreen>(
+        builder: (context) => const AboutScreen(),
+        settings: const RouteSettings(name: '/about'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
+    final l10n = context.l10n;
     return AlertDialog(
-      title: Semantics(header: true, child: Text(context.l10n.settings)),
+      title: Semantics(header: true, child: Text(l10n.settings)),
       contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Theme Section
-            Semantics(
-              header: true,
-              child: Text(
-                context.l10n.theme,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+            SettingsThemeSection(value: _themeMode, onChanged: _onThemeChanged),
+            const SizedBox(height: 24),
+            SettingsLanguageSection(
+              options: [
+                LanguageOption(
+                  tag: 'system',
+                  locale: null,
+                  displayName: l10n.system,
                 ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Semantics(
-              child: DropdownButtonFormField<ThemeMode>(
-                key: ValueKey('theme-$_themeMode'),
-                initialValue: _themeMode,
-                isExpanded: true,
-                decoration: const InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: ThemeMode.system,
-                    child: Text(context.l10n.system),
-                  ),
-                  DropdownMenuItem(
-                    value: ThemeMode.light,
-                    child: Text(context.l10n.light),
-                  ),
-                  DropdownMenuItem(
-                    value: ThemeMode.dark,
-                    child: Text(context.l10n.dark),
-                  ),
-                ],
-                onChanged: _onThemeChanged,
-              ),
+                ..._languageOptions,
+              ],
+              value: _languageTag,
+              onChanged: _onLanguageChanged,
             ),
             const SizedBox(height: 24),
-
-            // Language Section
-            Semantics(
-              header: true,
-              child: Text(
-                context.l10n.language,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Semantics(
-              child: DropdownButtonFormField<String>(
-                key: ValueKey('language-$_languageCode'),
-                initialValue: _languageCode,
-                isExpanded: true,
-                decoration: const InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                ),
-                items: languageOptions.entries.map((entry) {
-                  return DropdownMenuItem<String>(
-                    value: entry.key,
-                    child: Text(
-                      entry.key == 'system' ? context.l10n.system : entry.value,
-                    ),
-                  );
-                }).toList(),
-                onChanged: _onLanguageChanged,
-              ),
+            SettingsBackupSection(
+              encryptExport: _encryptExport,
+              onEncryptExportChanged: (value) =>
+                  setState(() => _encryptExport = value),
+              exporting: _exporting,
+              importing: _importing,
+              onExportBackup: () => unawaited(_exportBackup()),
+              onImportBackup: () => unawaited(_importBackup()),
             ),
             const SizedBox(height: 24),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.l10n.encryptExport),
-              subtitle: Text(context.l10n.encryptExportWarning),
-              value: _encryptExport,
-              onChanged: (value) => setState(() => _encryptExport = value),
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: _exporting
-                  ? const SizedBox.square(
-                      dimension: 24,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.save_alt),
-              title: Text(context.l10n.exportBackup),
-              onTap: _exporting ? null : _exportBackup,
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: _importing
-                  ? const SizedBox.square(
-                      dimension: 24,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.file_open),
-              title: Text(context.l10n.importBackup),
-              onTap: _importing ? null : _importBackup,
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.info_outline),
-              title: Text(context.l10n.about),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<AboutScreen>(
-                    builder: (context) => const AboutScreen(),
-                    settings: const RouteSettings(name: '/about'),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 24),
-
-            // Add Button Section
-            Semantics(
-              header: true,
-              child: Text(
-                context.l10n.animateAddButton,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            Semantics(
-              button: true,
-              label: context.l10n.animateAddButton,
-              child: SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.animateAddButton),
-                value: _fabAnimation,
-                onChanged: _onFabAnimationChanged,
-              ),
+            SettingsOtherSection(
+              fabAnimation: _fabAnimation,
+              onFabAnimationChanged: _onFabAnimationChanged,
+              onOpenAbout: _openAbout,
             ),
           ],
         ),
@@ -435,138 +347,11 @@ class _SettingsDialogState extends State<SettingsDialog> {
       actions: [
         Semantics(
           button: true,
-          label: context.l10n.close,
+          label: l10n.close,
           child: TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.close),
+            child: Text(l10n.close),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PassphraseDialog extends StatefulWidget {
-  const _PassphraseDialog({required this.encrypting});
-
-  final bool encrypting;
-
-  @override
-  State<_PassphraseDialog> createState() => _PassphraseDialogState();
-}
-
-class _PassphraseDialogState extends State<_PassphraseDialog> {
-  final _controller = TextEditingController();
-  final _confirmController = TextEditingController();
-  bool _mismatch = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _confirmController.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final passphrase = _controller.text;
-    if (passphrase.trim().isEmpty) return;
-    if (widget.encrypting && passphrase != _confirmController.text) {
-      setState(() => _mismatch = true);
-      return;
-    }
-    Navigator.pop(context, passphrase);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(widget.encrypting ? l10n.encryptExport : l10n.importBackup),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            controller: _controller,
-            autofocus: true,
-            obscureText: true,
-            decoration: InputDecoration(labelText: l10n.passphrase),
-            onSubmitted: widget.encrypting ? null : (_) => _submit(),
-          ),
-          if (widget.encrypting) ...[
-            const SizedBox(height: 8),
-            TextField(
-              controller: _confirmController,
-              obscureText: true,
-              decoration: InputDecoration(
-                labelText: l10n.confirmPassphrase,
-                errorText: _mismatch ? l10n.passphraseMismatch : null,
-              ),
-              onSubmitted: (_) => _submit(),
-            ),
-          ],
-          const SizedBox(height: 12),
-          Text(l10n.encryptExportWarning),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: _submit,
-          child: Text(
-            widget.encrypting ? l10n.exportBackup : l10n.importBackup,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ImportPreviewDialog extends StatelessWidget {
-  const _ImportPreviewDialog({required this.preview});
-
-  final BackupImportPreview preview;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.importPreviewTitle),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.importPreviewMessage(
-                preview.newLists + preview.replacedLists,
-                preview.newItems + preview.replacedItems,
-                preview.newLists,
-                preview.replacedLists,
-                preview.newItems,
-                preview.replacedItems,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(l10n.importReplaceHint),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, BackupImportMode.merge),
-          child: Text(l10n.importMerge),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, BackupImportMode.replace),
-          child: Text(l10n.importReplace),
         ),
       ],
     );
