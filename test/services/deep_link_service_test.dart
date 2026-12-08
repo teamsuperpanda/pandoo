@@ -41,7 +41,7 @@ void main() {
 
   group('handleUri', () {
     testWidgets('opens an existing list', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(harness());
 
       await deepLinks.handleUri(Uri.parse('pandoo://list/Shopping'));
@@ -64,8 +64,7 @@ void main() {
 
     testWidgets('opens the list that holds an item', (tester) async {
       final item = TodoItem(text: 'Milk');
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [item]),
       );
       await tester.pumpWidget(harness());
@@ -79,7 +78,7 @@ void main() {
     });
 
     testWidgets('shows a message for a missing item', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(harness());
 
       await deepLinks.handleUri(Uri.parse('pandoo://list/Shopping/item/gone'));
@@ -90,7 +89,7 @@ void main() {
     });
 
     testWidgets('adds an item to an existing list', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(harness());
 
       await deepLinks.handleUri(
@@ -98,7 +97,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(mockBox.get('Shopping')?.items.map((item) => item.text), ['Milk']);
+      expect(
+        StorageService().getList('Shopping')?.items.map((item) => item.text),
+        ['Milk'],
+      );
       expect(find.byType(DetailScreen), findsOneWidget);
     });
 
@@ -117,7 +119,7 @@ void main() {
     testWidgets('shows a storage error when adding an item fails', (
       tester,
     ) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       mockBox.putError = Error();
       await tester.pumpWidget(harness());
 
@@ -131,7 +133,7 @@ void main() {
     });
 
     testWidgets('opens Today', (tester) async {
-      await mockBox.put('Today', MockBox.createMockList('Today', 0));
+      await mockBox.putList(MockBox.createMockList('Today', 0));
       await tester.pumpWidget(harness());
 
       await deepLinks.handleUri(Uri.parse('pandoo://today'));
@@ -190,7 +192,7 @@ void main() {
         Settings(onboardingDismissed: true),
       );
       SettingsService.setTestInstance(settingsBox);
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
     });
 
     tearDown(() async {

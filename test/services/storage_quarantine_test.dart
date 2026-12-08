@@ -436,7 +436,8 @@ void main() {
     // B's length overruns the file and D is cut down to two bytes.
     data.setUint32(offsets[1], 133, Endian.little);
     final corrupted = bytes.sublist(0, offsets[3] + 2);
-    expect(corrupted, hasLength(119));
+    expect(data.getUint32(offsets[3], Endian.little), greaterThan(2));
+    expect(corrupted, hasLength(offsets[3] + 2));
     listsFile().writeAsBytesSync(corrupted);
 
     final storage = StorageService();

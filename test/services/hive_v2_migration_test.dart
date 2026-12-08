@@ -2,13 +2,17 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/schema_migration.dart';
 import 'package:pandoo/services/storage_service.dart';
 
-/// Reads a box written by `hive` 2.2.3 and proves `hive_ce` decodes it as-is.
+/// Reads a box written by `hive` 2.2.3 under list-name keys and proves it
+/// reaches the current schema intact.
 ///
 /// The fixture under `test/fixtures/hive_v2/` was produced by the pre-migration
 /// packages (hive 2.2.3, the committed adapters) from the two lists below, so
-/// it is real v2 on-disk data rather than bytes rebuilt by the new code.
+/// it is real v2 name-keyed on-disk data rather than bytes rebuilt by the new
+/// code. Opening it exercises the version 3 migration that rewrites the keys.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -57,6 +61,41 @@ void main() {
     expect(groceries.items[1].isArchived, isFalse);
 
     expect(lists.last.items.single.text, 'Ship hive_ce');
+  });
+
+  test('the name keys are rewritten to stable ids', () async {
+    final box = Hive.box<ListModel>(StorageService.listsBoxName);
+
+    expect(StorageService().schemaVersion, currentSchemaVersion);
+    for (final key in box.keys) {
+      final list = box.get(key)!;
+      expect(key, list.id);
+      expect(list.id, startsWith('list_'));
+    }
+    expect(box.length, 2);
+    expect(StorageService().getList('Work'), isNotNull);
+  });
+
+  test('running the migration twice changes nothing', () async {
+    final box = Hive.box<ListModel>(StorageService.listsBoxName);
+    final ids = {for (final list in box.values) list.name: list.id};
+
+    await migrateListsToIdKeys(box);
+
+    expect({for (final list in box.values) list.name: list.id}, ids);
+    expect(box.length, 2);
+  });
+
+  test('renaming keeps the id and the record count', () async {
+    final storage = StorageService();
+    final before = storage.getList('Work')!;
+
+    expect(await storage.renameList('Work', 'Work renamed'), isTrue);
+
+    final after = storage.getList('Work renamed')!;
+    expect(after.id, before.id);
+    expect(Hive.box<ListModel>(StorageService.listsBoxName).length, 2);
+    expect(after.items.single.text, 'Ship hive_ce');
   });
 
   test('hive_ce writes a box that reads back the same', () async {

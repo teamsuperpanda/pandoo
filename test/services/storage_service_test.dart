@@ -21,7 +21,9 @@ void main() {
   test('Add list successfully', () async {
     final result = await storage.addList('Test List');
     expect(result, isTrue);
-    expect(mockBox.get('Test List'), isNotNull);
+    final list = storage.getList('Test List');
+    expect(list, isNotNull);
+    expect(mockBox.keys, [list!.id]);
   });
 
   test('Cannot add duplicate list', () async {
@@ -37,7 +39,7 @@ void main() {
     );
 
     expect(result, isTrue);
-    final list = mockBox.get('Groceries');
+    final list = storage.getList('Groceries');
     expect(list?.items.map((item) => item.text), ['Milk', 'Eggs', 'Bread']);
   });
 
@@ -142,7 +144,7 @@ void main() {
     await storage.addList('Third');
     mockBox
       ..putError = StateError('batch failed')
-      ..putErrorKey = 'Second';
+      ..putErrorKey = storage.getList('Second')!.id;
 
     await expectLater(storage.togglePin('First'), throwsStateError);
 
@@ -211,7 +213,7 @@ void main() {
     await storage.addList('Old');
     mockBox
       ..putError = StateError('put failed')
-      ..putErrorKey = 'New';
+      ..putErrorKey = storage.getList('Old')!.id;
 
     await expectLater(storage.renameList('Old', 'New'), throwsStateError);
 
@@ -219,21 +221,29 @@ void main() {
     expect(storage.getList('New'), isNull);
   });
 
-  test('Rename delete failure rolls back copy and retains source', () async {
+  test('Rename updates the record in place', () async {
     await storage.addList('Old');
-    mockBox
-      ..deleteError = StateError('delete failed')
-      ..deleteErrorKey = 'Old';
+    final before = storage.getList('Old')!;
 
-    await expectLater(storage.renameList('Old', 'New'), throwsStateError);
+    expect(await storage.renameList('Old', 'New'), isTrue);
 
+    final after = storage.getList('New')!;
+    expect(after.id, before.id);
+    expect(mockBox.keys, [before.id]);
+    expect(mockBox.length, 1);
+  });
+
+  test('Rename refuses a name another list already uses', () async {
+    await storage.addList('Old');
+    await storage.addList('Taken');
+
+    expect(await storage.renameList('Old', 'Taken'), isFalse);
     expect(storage.getList('Old'), isNotNull);
-    expect(storage.getList('New'), isNull);
+    expect(storage.getList('Taken')!.items, isEmpty);
   });
 
   test('toggle keeps every field except completion', () async {
-    await mockBox.put(
-      'Test',
+    await mockBox.putList(
       ListModel(
         name: 'Test',
         order: 0,
@@ -289,8 +299,7 @@ void main() {
   test(
     'archiveCompletedItems archives completed items without deleting',
     () async {
-      await mockBox.put(
-        'Test',
+      await mockBox.putList(
         ListModel(
           name: 'Test',
           order: 0,
@@ -326,7 +335,7 @@ void main() {
       isArchived: true,
       completedAt: DateTime(2026, 12, 2),
     );
-    await mockBox.put('Test', ListModel(name: 'Test', order: 0, items: [item]));
+    await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
 
     await storage.setItemArchived('Test', item.id, archived: false);
 
@@ -342,8 +351,7 @@ void main() {
       isCompleted: true,
       isArchived: true,
     );
-    await mockBox.put(
-      'Test',
+    await mockBox.putList(
       ListModel(
         name: 'Test',
         order: 0,
@@ -378,7 +386,7 @@ void main() {
   test('mock box notifies its listeners on put', () async {
     var calls = 0;
     mockBox.listenable().addListener(() => calls++);
-    await mockBox.put('X', ListModel(name: 'X', order: 0));
+    await mockBox.putList(ListModel(name: 'X', order: 0));
     expect(calls, 1);
   });
 

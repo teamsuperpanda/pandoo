@@ -13,10 +13,17 @@ class ListModel {
     required this.order,
     List<TodoItem>? items,
     this.pinned = false,
-  }) : items = items ?? [];
+    String? id,
+  }) : id = id ?? newListId(),
+       items = items ?? [];
 
   /// Maximum length of a list name after trimming.
   static const int maxNameLength = 80;
+
+  /// The `lists` box key. Names are not unique identifiers: renaming a list
+  /// must not move it, so every record carries a stable id instead.
+  @HiveField(4)
+  final String id;
 
   @HiveField(0)
   final String name;
@@ -31,18 +38,31 @@ class ListModel {
   final bool pinned;
 
   ListModel copyWith({
+    String? id,
     String? name,
     List<TodoItem>? items,
     int? order,
     bool? pinned,
   }) {
     return ListModel(
+      id: id ?? this.id,
       name: name ?? this.name,
       order: order ?? this.order,
       items: items ?? this.items,
       pinned: pinned ?? this.pinned,
     );
   }
+}
+
+/// Generates a list id with the same shape as [newItemId].
+///
+/// A record read from a name-keyed box has no stored id and gets one here; the
+/// schema migration then rewrites its box key to it.
+String newListId() {
+  _listIdCounter++;
+  final random = _random.nextInt(0xFFFFFF).toRadixString(16).padLeft(6, '0');
+  return 'list_${DateTime.now().microsecondsSinceEpoch}_'
+      '${_listIdCounter.toRadixString(36)}_$random';
 }
 
 /// Generates a collision-resistant item id.
@@ -60,6 +80,7 @@ String newItemId() {
 
 final Random _random = Random.secure();
 int _itemIdCounter = 0;
+int _listIdCounter = 0;
 
 @HiveType(typeId: 1)
 class TodoItem {

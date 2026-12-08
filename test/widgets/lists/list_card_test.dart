@@ -378,7 +378,7 @@ void main() {
     });
 
     testWidgets('swipe right pins the list', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
@@ -407,7 +407,7 @@ void main() {
     });
 
     testWidgets('surfaces a pin failure from the swipe action', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       mockBox.putError = StateError('write failed');
       await tester.pumpWidget(
         wrapWithMaterialApp(
@@ -439,7 +439,7 @@ void main() {
     testWidgets('swipe left asks for confirmation before deleting', (
       tester,
     ) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       var deleted = false;
       await tester.pumpWidget(
         wrapWithMaterialApp(

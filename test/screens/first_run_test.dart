@@ -55,7 +55,7 @@ void main() {
     });
 
     testWidgets('is hidden when a list already exists', (tester) async {
-      await listsBox.put('Existing', MockBox.createMockList('Existing', 0));
+      await listsBox.putList(MockBox.createMockList('Existing', 0));
 
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();

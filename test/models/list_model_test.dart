@@ -33,6 +33,14 @@ void main() {
       expect(list.order, equals(0));
       expect(list.items, isEmpty);
       expect(list.pinned, isFalse);
+      expect(list.id, startsWith('list_'));
+    });
+
+    test('generates a distinct id per list', () {
+      final first = ListModel(name: 'A', order: 0);
+      final second = ListModel(name: 'A', order: 1);
+
+      expect(first.id, isNot(second.id));
     });
 
     test('creates list model with all parameters', () {
@@ -186,6 +194,12 @@ void main() {
       expect(copy.order, equals(1));
       expect(copy.pinned, isTrue);
       expect(copy.items, isEmpty);
+    });
+
+    test('copyWith keeps the id', () {
+      final list = ListModel(name: 'Original', order: 0);
+      final copy = list.copyWith(name: 'Renamed');
+      expect(copy.id, list.id);
     });
 
     test('copyWith creates a copy with updated items', () {

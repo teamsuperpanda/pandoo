@@ -19,7 +19,7 @@ void main() {
     testWidgets('shows an empty state when nothing is archived', (
       tester,
     ) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
@@ -30,8 +30,7 @@ void main() {
     });
 
     testWidgets('lists only archived items', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -52,8 +51,7 @@ void main() {
     });
 
     testWidgets('restore returns the item to the list', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -77,8 +75,7 @@ void main() {
     testWidgets('permanent delete removes the item after confirmation', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -105,8 +102,7 @@ void main() {
     });
 
     testWidgets('cancel keeps the archived item', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
