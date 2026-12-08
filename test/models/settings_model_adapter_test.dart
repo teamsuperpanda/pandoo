@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pandoo/models/settings_model.dart';
 
@@ -17,8 +17,9 @@ class _RecordingWriter extends Fake implements BinaryWriter {
   @override
   void writeByte(int value) => calls.add(value);
 
+  // hive_ce names the type-id flag `withTypeId`; hive 2 called it `writeTypeId`.
   @override
-  void write<T>(T value, {bool writeTypeId = true}) => calls.add(value);
+  void write<T>(T value, {bool withTypeId = true}) => calls.add(value);
 }
 
 class _ReplayReader extends Fake implements BinaryReader {

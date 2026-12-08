@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/list_order.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';

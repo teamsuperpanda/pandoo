@@ -2,7 +2,7 @@
 
 import 'dart:math';
 
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 
 part 'list_model.g.dart';
 

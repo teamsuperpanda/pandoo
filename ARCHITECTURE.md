@@ -61,9 +61,10 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # 47 Dart files: 42 test suites, 5 support files
+├── test/                   # 48 Dart files: 43 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
-│   ├── helpers/            # Hive init and MaterialApp l10n wrapper
+│   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
+│   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
 │   ├── core/               # List ordering, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
@@ -101,8 +102,9 @@ There is no `web/` directory. The app ships for Android and iOS only.
                   All data stays on device.
 ```
 
-Hive (key-value NoSQL) is the only data store. The app is fully offline: there
-is no HTTP client dependency, no analytics SDK and no account system.
+Hive (key-value NoSQL) is the only data store, through the maintained
+`hive_ce` fork of Hive 2. The app is fully offline: there is no HTTP client
+dependency, no analytics SDK and no account system.
 
 ## 3. Core Components
 
@@ -112,8 +114,8 @@ is no HTTP client dependency, no analytics SDK and no account system.
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; light and dark themes; 75 locales; an optional FAB animation.
 
-**Technologies:** Flutter 3.44+, Dart 3.12+, Hive, Material 3, the bundled Inter
-font.
+**Technologies:** Flutter 3.44+, Dart 3.12+, `hive_ce` (Hive 2 format),
+Material 3, the bundled Inter font.
 
 ### 3.2. Data Layer
 
@@ -215,7 +217,13 @@ No state management package. Widgets subscribe to Hive through
 - `meta` - the integer `schema_version` used by the migrations in 5.2.
 
 All three live in the app documents directory via `path_provider` (through
-`hive_flutter`). Data at rest is unencrypted.
+`hive_ce_flutter`). Data at rest is unencrypted.
+
+Box names, typeIds and the on-disk format are those of Hive 2: `hive_ce` is a
+drop-in fork, so an install migrated from `hive` 2.2.3 opens its existing files
+unchanged. `test/services/hive_v2_migration_test.dart` reads a box written by
+`hive` 2.2.3 (`test/fixtures/hive_v2/`) through the app's own services to keep
+that promise honest.
 
 ### 5.2. Schema migrations
 
@@ -272,11 +280,12 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 47 Dart files under `test/`: 42 `*_test.dart` suites covering
-  core, models, adapters, services, schema migrations, backups, localization, dialogs,
-  widgets, screens, bootstrap and the large-library benchmark, plus 5 support
-  files (the Hive and l10n helpers, the mock box and the store frame). Golden
-  screenshots cover five devices in light and dark.
+- **Tests:** 48 Dart files under `test/`: 43 `*_test.dart` suites covering
+  core, models, adapters, services, schema migrations, the Hive 2 to `hive_ce`
+  fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
+  large-library benchmark, plus 5 support files (the Hive and l10n helpers, the
+  widget wrapper, the mock box and the store frame). Golden screenshots cover
+  five devices in light and dark.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   `tool/check_l10n.dart` fails on a new untranslated key that is not in
@@ -327,11 +336,12 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-06
+- **Last updated:** 2026-12-08
 
 ## 12. Glossary
 
-**Hive:** embedded key-value database for Dart.
+**Hive / hive_ce:** embedded key-value database for Dart. Pandoo uses
+`hive_ce`, the maintained fork of Hive 2 that keeps the same file format.
 
 **ValueListenableBuilder:** Flutter widget that rebuilds when a listenable
 changes.
