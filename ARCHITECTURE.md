@@ -20,7 +20,15 @@ pandoo/
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
-│   │   └── settings.dart            # Settings dialog (theme, language, FAB animation, backup export)
+│   │   ├── settings.dart            # Settings dialog: state, persistence, section composition
+│   │   └── settings/                # Settings dialog pieces
+│   │       ├── settings_section.dart        # Section heading and shared field padding
+│   │       ├── settings_theme_section.dart  # System / light / dark picker
+│   │       ├── settings_language_section.dart # Language picker
+│   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
+│   │       ├── settings_other_section.dart  # FAB animation and About
+│   │       ├── passphrase_dialog.dart       # Backup passphrase prompt
+│   │       └── import_preview_dialog.dart   # Import preview and mode choice
 │   ├── l10n/               # 75 ARB files, the committed generated
 │   │                       # app_localizations*.dart, plus l10n.dart,
 │   │                       # language_options.dart, locale_resolution.dart
@@ -53,7 +61,7 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           └── app_snackbar.dart   # Error snackbar helper
-├── test/                   # 44 Dart files: 39 test suites, 5 support files
+├── test/                   # 48 Dart files: 43 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
@@ -272,7 +280,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 44 Dart files under `test/`: 39 `*_test.dart` suites covering
+- **Tests:** 48 Dart files under `test/`: 43 `*_test.dart` suites covering
   core, models, adapters, services, schema migrations, the Hive 2 to `hive_ce`
   fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
   large-library benchmark, plus 5 support files (the Hive and l10n helpers, the

@@ -1,11 +1,46 @@
 import 'dart:ui';
 
-/// Language options shown in settings. Keys are BCP-47 tags, including
-/// regional variants; values are the native display names.
+/// One row in the settings language picker.
+class LanguageOption {
+  const LanguageOption({
+    required this.tag,
+    required this.locale,
+    required this.displayName,
+  });
+
+  /// BCP-47 tag, used as the dropdown value and stored in settings.
+  final String tag;
+
+  /// The locale this option selects, or null for "follow the system".
+  final Locale? locale;
+
+  /// The language's own name, for example `Deutsch`.
+  final String displayName;
+}
+
+/// Builds the language picker from the locales the app actually ships.
 ///
-/// `system` is handled by the settings UI and is not a real locale.
-const Map<String, String> languageOptions = {
-  'system': 'System',
+/// Taking the option set from `AppLocalizations.supportedLocales` is what keeps
+/// this list honest: a translation cannot be added without appearing in
+/// settings, and the picker can never offer a locale the app cannot render.
+/// The names come from [_localeNames] because Flutter and `intl` expose no
+/// endonym lookup; an unknown locale falls back to its own tag.
+List<LanguageOption> languageOptionsFor(Iterable<Locale> supportedLocales) {
+  return [for (final locale in supportedLocales) _optionFor(locale)];
+}
+
+LanguageOption _optionFor(Locale locale) {
+  final tag = tagFromLocale(locale);
+  return LanguageOption(
+    tag: tag,
+    locale: locale,
+    displayName: _localeNames[tag] ?? tag,
+  );
+}
+
+/// Native display names keyed by BCP-47 tag. This table is names only: the
+/// options themselves come from `supportedLocales`.
+const Map<String, String> _localeNames = {
   'af': 'Afrikaans',
   'am': 'አማርኛ',
   'ar': 'العربية',
@@ -90,7 +125,7 @@ Locale localeFromTag(String tag) {
   return Locale.fromSubtags(languageCode: parts.first, countryCode: parts[1]);
 }
 
-/// Formats a [Locale] as a settings tag, matching [languageOptions] keys.
+/// Formats a [Locale] as a settings tag, matching [LanguageOption.tag].
 String tagFromLocale(Locale locale) {
   final country = locale.countryCode;
   return country == null || country.isEmpty
