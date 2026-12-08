@@ -78,7 +78,7 @@ class ArchiveScreen extends StatelessWidget {
         child: ValueListenableBuilder<Box<ListModel>>(
           valueListenable: _storage.getBoxNotifier(),
           builder: (context, box, _) {
-            final list = box.get(listTitle);
+            final list = _storage.getList(listTitle);
             final archived =
                 list?.items.where((item) => item.isArchived).toList() ??
                 const <TodoItem>[];

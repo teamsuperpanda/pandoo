@@ -36,7 +36,7 @@ void main() {
     });
 
     testWidgets('adding an item fires a light impact', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(
         wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
       );
@@ -50,8 +50,7 @@ void main() {
     });
 
     testWidgets('toggling an item fires a light impact', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await tester.pumpWidget(
@@ -66,8 +65,7 @@ void main() {
     });
 
     testWidgets('deleting an item fires a medium impact', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await tester.pumpWidget(
@@ -84,8 +82,7 @@ void main() {
     testWidgets('cleaning completed items fires a medium impact', (
       tester,
     ) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
@@ -106,7 +103,7 @@ void main() {
     });
 
     testWidgets('pinning a list fires a light impact', (tester) async {
-      await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
@@ -132,8 +129,7 @@ void main() {
     });
 
     testWidgets('scrolling and rebuilding fire no haptic', (tester) async {
-      await mockBox.put(
-        'Shopping',
+      await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,

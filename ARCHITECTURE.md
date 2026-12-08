@@ -121,8 +121,11 @@ Material 3, the bundled Inter font.
 
 Two Hive boxes accessed through singleton services:
 
-- `StorageService` - the `lists` box of `ListModel` objects, currently keyed by
-  list name. Mutations are serialized through an internal `_AsyncLock`.
+- `StorageService` - the `lists` box of `ListModel` objects, keyed by the
+  list id. The UI still addresses lists by name, so the service resolves name
+  to record itself; a rename rewrites the record in place and keeps its id.
+  Name uniqueness is a rule over the records, checked at add and rename time.
+  Mutations are serialized through an internal `_AsyncLock`.
 - `SettingsService` - the `settings_db` box holding one `Settings` object under
   `app_settings`. Mutations are serialized through a chained promise.
 
@@ -140,7 +143,8 @@ only the salvaged records are written into a fresh box. The home screen shows
 adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
-- `ListModel` - `name`, `items` (`List<TodoItem>`), `order`, `pinned`
+- `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
+  `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
 - `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`
 
@@ -151,6 +155,8 @@ with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
 encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
 thread. `hiveSchemaVersion` records the storage schema version the data was
 written under, so an import can run migrations from there instead of from 0.
+The document carries no list id, because a backup must restore onto another
+device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
 so an earlier backup is never overwritten. The settings dialog exposes it as
@@ -212,7 +218,7 @@ No state management package. Widgets subscribe to Hive through
 
 ### 5.1. Hive
 
-- `lists` - one `ListModel` per list, currently keyed by list name.
+- `lists` - one `ListModel` per list, keyed by the list id.
 - `settings_db` - one `Settings` under `app_settings`.
 - `meta` - the integer `schema_version` used by the migrations in 5.2.
 
@@ -228,15 +234,16 @@ that promise honest.
 ### 5.2. Schema migrations
 
 The `meta` box stores an integer `schema_version`. `StorageService.init` opens
-`lists` and `meta`, then runs the ordered migrations in
-`lib/services/schema_migration.dart` before any read.
+the quarantine-safe `lists` box and `meta`, then runs the ordered migrations in
+`lib/services/schema_migration.dart` before anything reads the data. Version 3
+rewrites the `lists` box from list-name keys to list-id keys.
 
 Rules for changing a model:
 
 1. Add the new Hive field with a new `@HiveField` index. Never reuse or reorder
    an existing index.
-2. Bump `currentSchemaVersion` and add an entry to `schemaMigrations` for the
-   new version.
+2. Bump `currentSchemaVersion` and add an entry to `buildSchemaMigrations` for
+   the new version.
 3. The migration must be idempotent and must not throw on data it already
    converted.
 4. Add a test that starts from the previous version and walks forward, using a
@@ -325,8 +332,8 @@ row here when that feature lands.
 
 ## 10. Future Considerations
 
-Named routes and stable list IDs are tracked as v3 work rather than implemented
-here. Schema migrations are already in place (see 5.2).
+Named routes are tracked as v3 work rather than implemented here. Lists already
+carry stable ids and schema migrations are in place (see 5.2).
 
 Backup export ships from the settings dialog (see 3.2). Import and the in-app
 restore flow are future work.
