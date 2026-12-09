@@ -419,4 +419,16 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get showArchived => 'ఆర్కైవ్ చేసినవి చూపించు';
+
+  @override
+  String get accentGreen => 'ఆకుపచ్చ';
+
+  @override
+  String get accentBlue => 'నీలం';
+
+  @override
+  String get accentPurple => 'ఊదా';
+
+  @override
+  String get accentOrange => 'నారింజ';
 }

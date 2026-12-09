@@ -419,4 +419,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get showArchived => 'காப்பகப்படுத்தியவற்றைக் காட்டு';
+
+  @override
+  String get accentGreen => 'பச்சை';
+
+  @override
+  String get accentBlue => 'நீலம்';
+
+  @override
+  String get accentPurple => 'ஊதா';
+
+  @override
+  String get accentOrange => 'ஆரஞ்சு';
 }

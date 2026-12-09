@@ -99,5 +99,9 @@
     "sampleItemBread": "ബ്രെഡ്",
     "firstRunSkip": "ഒഴിവാക്കുക",
     "showArchived": "ആർക്കൈവ് ചെയ്തവ കാണിക്കുക",
-    "noResultsTitle": "ഫലങ്ങളില്ല"
+    "noResultsTitle": "ഫലങ്ങളില്ല",
+    "accentGreen": "പച്ച",
+    "accentBlue": "നീല",
+    "accentPurple": "പർപ്പിൾ",
+    "accentOrange": "ഓറഞ്ച്"
 }

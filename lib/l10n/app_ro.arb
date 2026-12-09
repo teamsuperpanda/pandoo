@@ -99,5 +99,9 @@
     "sampleItemBread": "Pâine",
     "firstRunSkip": "Omite",
     "showArchived": "Afișează arhivate",
-    "noResultsTitle": "Niciun rezultat"
+    "noResultsTitle": "Niciun rezultat",
+    "accentGreen": "Verde",
+    "accentBlue": "Albastru",
+    "accentPurple": "Violet",
+    "accentOrange": "Portocaliu"
 }

@@ -99,5 +99,9 @@
     "sampleItemBread": "Ogia",
     "firstRunSkip": "Saltatu",
     "showArchived": "Erakutsi artxibatuak",
-    "noResultsTitle": "Emaitzarik ez"
+    "noResultsTitle": "Emaitzarik ez",
+    "accentGreen": "Berdea",
+    "accentBlue": "Urdina",
+    "accentPurple": "Morea",
+    "accentOrange": "Laranja"
 }

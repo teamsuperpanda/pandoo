@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/startup.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/locale_resolution.dart';
@@ -101,9 +102,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  static final ThemeData _lightTheme = AppTheme.light();
-  static final ThemeData _darkTheme = AppTheme.dark();
-
   late final StreamSubscription<Uri> _linkSubscription;
 
   @override
@@ -134,8 +132,8 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         title: 'Pandoo',
         navigatorKey: links.navigatorKey,
-        theme: _lightTheme,
-        darkTheme: _darkTheme,
+        theme: AppTheme.light(accent: AppAccent.fromName(settings.accent)),
+        darkTheme: AppTheme.dark(accent: AppAccent.fromName(settings.accent)),
         themeMode: settings.theme,
         locale: settings.locale,
         localeListResolutionCallback: resolveAppLocale,

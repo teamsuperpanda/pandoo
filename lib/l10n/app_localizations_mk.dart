@@ -420,4 +420,16 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get showArchived => 'Прикажи архивирани';
+
+  @override
+  String get accentGreen => 'Зелена';
+
+  @override
+  String get accentBlue => 'Сина';
+
+  @override
+  String get accentPurple => 'Виолетова';
+
+  @override
+  String get accentOrange => 'Портокалова';
 }

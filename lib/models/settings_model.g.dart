@@ -21,13 +21,14 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       theme: fields[1] as ThemeMode,
       fabAnimation: fields[2] as bool? ?? true,
       onboardingDismissed: fields[3] as bool? ?? false,
+      accent: fields[4] as String? ?? 'green',
     );
   }
 
   @override
   void write(BinaryWriter writer, Settings obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.locale)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       ..writeByte(2)
       ..write(obj.fabAnimation)
       ..writeByte(3)
-      ..write(obj.onboardingDismissed);
+      ..write(obj.onboardingDismissed)
+      ..writeByte(4)
+      ..write(obj.accent);
   }
 
   @override

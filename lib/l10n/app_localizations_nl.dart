@@ -420,4 +420,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get showArchived => 'Gearchiveerde tonen';
+
+  @override
+  String get accentGreen => 'Groen';
+
+  @override
+  String get accentBlue => 'Blauw';
+
+  @override
+  String get accentPurple => 'Paars';
+
+  @override
+  String get accentOrange => 'Oranje';
 }

@@ -419,4 +419,16 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get showArchived => 'Shfaq të arkivuara';
+
+  @override
+  String get accentGreen => 'Jeshile';
+
+  @override
+  String get accentBlue => 'Blu';
+
+  @override
+  String get accentPurple => 'Vjollcë';
+
+  @override
+  String get accentOrange => 'Portokalli';
 }

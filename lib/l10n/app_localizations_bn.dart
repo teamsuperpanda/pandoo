@@ -418,4 +418,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get showArchived => 'সংরক্ষণাগারভুক্ত দেখান';
+
+  @override
+  String get accentGreen => 'সবুজ';
+
+  @override
+  String get accentBlue => 'নীল';
+
+  @override
+  String get accentPurple => 'বেগুনি';
+
+  @override
+  String get accentOrange => 'কমলা';
 }

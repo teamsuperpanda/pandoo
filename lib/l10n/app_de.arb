@@ -99,5 +99,9 @@
     "sampleItemBread": "Brot",
     "firstRunSkip": "Überspringen",
     "showArchived": "Archivierte anzeigen",
-    "noResultsTitle": "Keine Ergebnisse"
+    "noResultsTitle": "Keine Ergebnisse",
+    "accentGreen": "Grün",
+    "accentBlue": "Blau",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

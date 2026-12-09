@@ -99,5 +99,9 @@
     "sampleItemBread": "Хліб",
     "firstRunSkip": "Пропустити",
     "showArchived": "Показати архівовані",
-    "noResultsTitle": "Немає результатів"
+    "noResultsTitle": "Немає результатів",
+    "accentGreen": "Зелений",
+    "accentBlue": "Синій",
+    "accentPurple": "Фіолетовий",
+    "accentOrange": "Помаранчевий"
 }

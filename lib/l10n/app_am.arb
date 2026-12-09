@@ -99,5 +99,9 @@
     "sampleItemBread": "ዳቦ",
     "firstRunSkip": "ዝለል",
     "showArchived": "የተቀመጡ አሳይ",
-    "noResultsTitle": "ምንም ውጤት አልተገኘም"
+    "noResultsTitle": "ምንም ውጤት አልተገኘም",
+    "accentGreen": "አረንጓዴ",
+    "accentBlue": "ሰማያዊ",
+    "accentPurple": "ወይን ጠጅ",
+    "accentOrange": "ብርቱካናማ"
 }

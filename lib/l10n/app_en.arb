@@ -212,5 +212,9 @@
         }
     },
     "clearSearch": "Clear search",
-    "showArchived": "Show archived"
+    "showArchived": "Show archived",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

@@ -420,4 +420,16 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get showArchived => 'Wys geargiveerde';
+
+  @override
+  String get accentGreen => 'Groen';
+
+  @override
+  String get accentBlue => 'Blou';
+
+  @override
+  String get accentPurple => 'Pers';
+
+  @override
+  String get accentOrange => 'Oranje';
 }

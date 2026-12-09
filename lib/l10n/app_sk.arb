@@ -99,5 +99,9 @@
     "sampleItemBread": "Chlieb",
     "firstRunSkip": "Preskočiť",
     "showArchived": "Zobraziť archivované",
-    "noResultsTitle": "Žiadne výsledky"
+    "noResultsTitle": "Žiadne výsledky",
+    "accentGreen": "Zelená",
+    "accentBlue": "Modrá",
+    "accentPurple": "Fialová",
+    "accentOrange": "Oranžová"
 }

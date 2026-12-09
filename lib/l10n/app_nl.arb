@@ -99,5 +99,9 @@
     "sampleItemBread": "Brood",
     "firstRunSkip": "Overslaan",
     "showArchived": "Gearchiveerde tonen",
-    "noResultsTitle": "Geen resultaten"
+    "noResultsTitle": "Geen resultaten",
+    "accentGreen": "Groen",
+    "accentBlue": "Blauw",
+    "accentPurple": "Paars",
+    "accentOrange": "Oranje"
 }

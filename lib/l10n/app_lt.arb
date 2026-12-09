@@ -99,5 +99,9 @@
     "sampleItemBread": "Duona",
     "firstRunSkip": "Praleisti",
     "showArchived": "Rodyti archyvuotus",
-    "noResultsTitle": "Rezultatų nėra"
+    "noResultsTitle": "Rezultatų nėra",
+    "accentGreen": "Žalia",
+    "accentBlue": "Mėlyna",
+    "accentPurple": "Violetinė",
+    "accentOrange": "Oranžinė"
 }

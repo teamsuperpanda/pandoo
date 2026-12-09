@@ -99,5 +99,9 @@
     "sampleItemBread": "Pa",
     "firstRunSkip": "Omet",
     "showArchived": "Mostra els arxivats",
-    "noResultsTitle": "Sense resultats"
+    "noResultsTitle": "Sense resultats",
+    "accentGreen": "Verd",
+    "accentBlue": "Blau",
+    "accentPurple": "Lila",
+    "accentOrange": "Taronja"
 }

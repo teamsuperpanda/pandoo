@@ -418,4 +418,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get showArchived => 'Az archiváltak megjelenítése';
+
+  @override
+  String get accentGreen => 'Zöld';
+
+  @override
+  String get accentBlue => 'Kék';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Narancssárga';
 }

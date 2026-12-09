@@ -99,5 +99,9 @@
     "sampleItemBread": "Çörək",
     "firstRunSkip": "Keç",
     "showArchived": "Arxivlənmişləri göstər",
-    "noResultsTitle": "Nəticə yoxdur"
+    "noResultsTitle": "Nəticə yoxdur",
+    "accentGreen": "Yaşıl",
+    "accentBlue": "Mavi",
+    "accentPurple": "Bənövşəyi",
+    "accentOrange": "Narıncı"
 }

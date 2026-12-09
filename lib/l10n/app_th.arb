@@ -99,5 +99,9 @@
     "sampleItemBread": "ขนมปัง",
     "firstRunSkip": "ข้าม",
     "showArchived": "แสดงรายการที่เก็บถาวร",
-    "noResultsTitle": "ไม่พบผลลัพธ์"
+    "noResultsTitle": "ไม่พบผลลัพธ์",
+    "accentGreen": "เขียว",
+    "accentBlue": "น้ำเงิน",
+    "accentPurple": "ม่วง",
+    "accentOrange": "ส้ม"
 }

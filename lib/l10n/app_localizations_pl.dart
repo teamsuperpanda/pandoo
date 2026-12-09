@@ -420,4 +420,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get showArchived => 'Pokaż zarchiwizowane';
+
+  @override
+  String get accentGreen => 'Zielony';
+
+  @override
+  String get accentBlue => 'Niebieski';
+
+  @override
+  String get accentPurple => 'Fioletowy';
+
+  @override
+  String get accentOrange => 'Pomarańczowy';
 }

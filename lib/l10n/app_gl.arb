@@ -99,5 +99,9 @@
     "sampleItemBread": "Pan",
     "firstRunSkip": "Omitir",
     "showArchived": "Amosar os arquivados",
-    "noResultsTitle": "Sen resultados"
+    "noResultsTitle": "Sen resultados",
+    "accentGreen": "Verde",
+    "accentBlue": "Azul",
+    "accentPurple": "Morado",
+    "accentOrange": "Laranxa"
 }

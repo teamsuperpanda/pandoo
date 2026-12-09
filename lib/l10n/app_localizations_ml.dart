@@ -418,4 +418,16 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get showArchived => 'ആർക്കൈവ് ചെയ്തവ കാണിക്കുക';
+
+  @override
+  String get accentGreen => 'പച്ച';
+
+  @override
+  String get accentBlue => 'നീല';
+
+  @override
+  String get accentPurple => 'പർപ്പിൾ';
+
+  @override
+  String get accentOrange => 'ഓറഞ്ച്';
 }

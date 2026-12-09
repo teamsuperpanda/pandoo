@@ -418,4 +418,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get showArchived => 'نمایش بایگانیشدهها';
+
+  @override
+  String get accentGreen => 'سبز';
+
+  @override
+  String get accentBlue => 'آبی';
+
+  @override
+  String get accentPurple => 'بنفش';
+
+  @override
+  String get accentOrange => 'نارنجی';
 }

@@ -99,5 +99,9 @@
     "sampleItemBread": "خبز",
     "firstRunSkip": "تخطٍّ",
     "showArchived": "إظهار المؤرشفة",
-    "noResultsTitle": "لا توجد نتائج"
+    "noResultsTitle": "لا توجد نتائج",
+    "accentGreen": "أخضر",
+    "accentBlue": "أزرق",
+    "accentPurple": "بنفسجي",
+    "accentOrange": "برتقالي"
 }

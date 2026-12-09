@@ -418,4 +418,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get showArchived => 'Hiển thị mục đã lưu trữ';
+
+  @override
+  String get accentGreen => 'Xanh lá';
+
+  @override
+  String get accentBlue => 'Xanh dương';
+
+  @override
+  String get accentPurple => 'Tím';
+
+  @override
+  String get accentOrange => 'Cam';
 }

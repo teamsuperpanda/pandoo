@@ -420,6 +420,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -651,6 +663,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -882,4 +906,16 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }

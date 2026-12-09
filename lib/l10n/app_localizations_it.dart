@@ -419,4 +419,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get showArchived => 'Mostra gli archiviati';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Blu';
+
+  @override
+  String get accentPurple => 'Viola';
+
+  @override
+  String get accentOrange => 'Arancione';
 }

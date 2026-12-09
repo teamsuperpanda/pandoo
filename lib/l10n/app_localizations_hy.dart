@@ -418,4 +418,16 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get showArchived => 'Ցուցադրել արխիվացվածները';
+
+  @override
+  String get accentGreen => 'Կանաչ';
+
+  @override
+  String get accentBlue => 'Կապույտ';
+
+  @override
+  String get accentPurple => 'Մանուշակագույն';
+
+  @override
+  String get accentOrange => 'Նարնջագույն';
 }

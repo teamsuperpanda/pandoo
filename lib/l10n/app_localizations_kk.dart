@@ -420,4 +420,16 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get showArchived => 'Мұрағатталғандарды көрсету';
+
+  @override
+  String get accentGreen => 'Жасыл';
+
+  @override
+  String get accentBlue => 'Көк';
+
+  @override
+  String get accentPurple => 'Күлгін';
+
+  @override
+  String get accentOrange => 'Қызғылт сары';
 }

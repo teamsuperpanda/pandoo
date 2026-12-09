@@ -99,5 +99,9 @@
     "sampleItemBread": "麵包",
     "firstRunSkip": "略過",
     "showArchived": "顯示已封存",
-    "noResultsTitle": "沒有結果"
+    "noResultsTitle": "沒有結果",
+    "accentGreen": "綠色",
+    "accentBlue": "藍色",
+    "accentPurple": "紫色",
+    "accentOrange": "橙色"
 }

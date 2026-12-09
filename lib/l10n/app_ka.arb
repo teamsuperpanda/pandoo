@@ -99,5 +99,9 @@
     "sampleItemBread": "პური",
     "firstRunSkip": "გამოტოვება",
     "showArchived": "დაარქივებულების ჩვენება",
-    "noResultsTitle": "შედეგი არ არის"
+    "noResultsTitle": "შედეგი არ არის",
+    "accentGreen": "მწვანე",
+    "accentBlue": "ლურჯი",
+    "accentPurple": "იისფერი",
+    "accentOrange": "ნარინჯისფერი"
 }

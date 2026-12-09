@@ -99,5 +99,9 @@
     "sampleItemBread": "Нан",
     "firstRunSkip": "Өткізіп жіберу",
     "showArchived": "Мұрағатталғандарды көрсету",
-    "noResultsTitle": "Нәтиже жоқ"
+    "noResultsTitle": "Нәтиже жоқ",
+    "accentGreen": "Жасыл",
+    "accentBlue": "Көк",
+    "accentPurple": "Күлгін",
+    "accentOrange": "Қызғылт сары"
 }

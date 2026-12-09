@@ -418,4 +418,16 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get showArchived => 'આર્કાઇવ કરેલા બતાવો';
+
+  @override
+  String get accentGreen => 'લીલો';
+
+  @override
+  String get accentBlue => 'વાદળી';
+
+  @override
+  String get accentPurple => 'જાંબલી';
+
+  @override
+  String get accentOrange => 'નારંગી';
 }

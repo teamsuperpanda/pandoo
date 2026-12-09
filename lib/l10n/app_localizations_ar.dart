@@ -417,4 +417,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showArchived => 'إظهار المؤرشفة';
+
+  @override
+  String get accentGreen => 'أخضر';
+
+  @override
+  String get accentBlue => 'أزرق';
+
+  @override
+  String get accentPurple => 'بنفسجي';
+
+  @override
+  String get accentOrange => 'برتقالي';
 }

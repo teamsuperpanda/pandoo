@@ -99,5 +99,9 @@
     "sampleItemBread": "Хлеб",
     "firstRunSkip": "Прескочи",
     "showArchived": "Прикажи архивиране",
-    "noResultsTitle": "Нема резултата"
+    "noResultsTitle": "Нема резултата",
+    "accentGreen": "Зелена",
+    "accentBlue": "Плава",
+    "accentPurple": "Љубичаста",
+    "accentOrange": "Наранџаста"
 }

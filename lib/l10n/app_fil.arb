@@ -99,5 +99,9 @@
     "sampleItemBread": "Tinapay",
     "firstRunSkip": "Laktawan",
     "showArchived": "Ipakita ang naka-archive",
-    "noResultsTitle": "Walang resulta"
+    "noResultsTitle": "Walang resulta",
+    "accentGreen": "Berde",
+    "accentBlue": "Asul",
+    "accentPurple": "Lila",
+    "accentOrange": "Kahel"
 }

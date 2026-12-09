@@ -420,4 +420,16 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get showArchived => 'Паказваць архіўныя';
+
+  @override
+  String get accentGreen => 'Зялёны';
+
+  @override
+  String get accentBlue => 'Сіні';
+
+  @override
+  String get accentPurple => 'Фіялетавы';
+
+  @override
+  String get accentOrange => 'Аранжавы';
 }

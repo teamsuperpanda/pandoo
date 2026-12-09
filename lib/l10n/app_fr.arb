@@ -99,5 +99,9 @@
     "sampleItemBread": "Pain",
     "firstRunSkip": "Ignorer",
     "showArchived": "Afficher les archivés",
-    "noResultsTitle": "Aucun résultat"
+    "noResultsTitle": "Aucun résultat",
+    "accentGreen": "Vert",
+    "accentBlue": "Bleu",
+    "accentPurple": "Violet",
+    "accentOrange": "Orange"
 }

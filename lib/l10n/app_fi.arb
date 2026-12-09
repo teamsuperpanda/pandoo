@@ -99,5 +99,9 @@
     "sampleItemBread": "Leipä",
     "firstRunSkip": "Ohita",
     "showArchived": "Näytä arkistoidut",
-    "noResultsTitle": "Ei tuloksia"
+    "noResultsTitle": "Ei tuloksia",
+    "accentGreen": "Vihreä",
+    "accentBlue": "Sininen",
+    "accentPurple": "Violetti",
+    "accentOrange": "Oranssi"
 }

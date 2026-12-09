@@ -420,4 +420,16 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get showArchived => 'Zobraziť archivované';
+
+  @override
+  String get accentGreen => 'Zelená';
+
+  @override
+  String get accentBlue => 'Modrá';
+
+  @override
+  String get accentPurple => 'Fialová';
+
+  @override
+  String get accentOrange => 'Oranžová';
 }

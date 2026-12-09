@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/services/settings_service.dart';
 
@@ -39,6 +40,15 @@ void main() {
       expect(settingsService.getThemeMode(), equals(ThemeMode.system));
       expect(settingsService.getLocale(), isNull);
       expect(settingsService.getFabAnimation(), isTrue);
+      expect(settingsService.getAccent(), AppAccent.green);
+    });
+
+    test('can set and get the accent', () async {
+      await settingsService.setAccent(AppAccent.purple);
+      expect(settingsService.getAccent(), AppAccent.purple);
+
+      await settingsService.setAccent(AppAccent.blue);
+      expect(settingsService.getAccent(), AppAccent.blue);
     });
 
     test('can set and get theme mode', () async {
@@ -122,10 +132,11 @@ void main() {
       expect(settingsService.getLocale(), const Locale('fr', 'FR'));
     });
 
-    test('theme, locale and FAB animation all survive a restart', () async {
+    test('theme, locale, accent and FAB animation survive a restart', () async {
       await settingsService.setThemeMode(ThemeMode.dark);
       await settingsService.setLocale(const Locale('pt', 'BR'));
       await settingsService.setFabAnimation(false);
+      await settingsService.setAccent(AppAccent.orange);
       await Hive.box<Settings>('settings_db').close();
 
       final restarted = SettingsService();
@@ -134,6 +145,7 @@ void main() {
       expect(restarted.getThemeMode(), ThemeMode.dark);
       expect(restarted.getLocale(), const Locale('pt', 'BR'));
       expect(restarted.getFabAnimation(), isFalse);
+      expect(restarted.getAccent(), AppAccent.orange);
     });
   });
 }

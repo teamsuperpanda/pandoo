@@ -420,4 +420,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get showArchived => 'Näytä arkistoidut';
+
+  @override
+  String get accentGreen => 'Vihreä';
+
+  @override
+  String get accentBlue => 'Sininen';
+
+  @override
+  String get accentPurple => 'Violetti';
+
+  @override
+  String get accentOrange => 'Oranssi';
 }

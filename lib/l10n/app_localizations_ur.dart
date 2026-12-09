@@ -418,4 +418,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get showArchived => 'محفوظ شدہ دکھائیں';
+
+  @override
+  String get accentGreen => 'سبز';
+
+  @override
+  String get accentBlue => 'نیلا';
+
+  @override
+  String get accentPurple => 'جامنی';
+
+  @override
+  String get accentOrange => 'نارنجی';
 }

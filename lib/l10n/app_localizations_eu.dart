@@ -420,4 +420,16 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get showArchived => 'Erakutsi artxibatuak';
+
+  @override
+  String get accentGreen => 'Berdea';
+
+  @override
+  String get accentBlue => 'Urdina';
+
+  @override
+  String get accentPurple => 'Morea';
+
+  @override
+  String get accentOrange => 'Laranja';
 }

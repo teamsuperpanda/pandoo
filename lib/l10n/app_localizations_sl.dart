@@ -420,4 +420,16 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get showArchived => 'Prikaži arhivirane';
+
+  @override
+  String get accentGreen => 'Zelena';
+
+  @override
+  String get accentBlue => 'Modra';
+
+  @override
+  String get accentPurple => 'Vijolična';
+
+  @override
+  String get accentOrange => 'Oranžna';
 }

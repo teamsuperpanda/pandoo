@@ -418,4 +418,16 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get showArchived => 'သိမ်းဆည်းထားသည်များကို ပြရန်';
+
+  @override
+  String get accentGreen => 'အစိမ်း';
+
+  @override
+  String get accentBlue => 'အပြာ';
+
+  @override
+  String get accentPurple => 'ခရမ်းရောင်';
+
+  @override
+  String get accentOrange => 'လိမ္မော်';
 }

@@ -99,5 +99,9 @@
     "sampleItemBread": "Chléb",
     "firstRunSkip": "Přeskočit",
     "showArchived": "Zobrazit archivované",
-    "noResultsTitle": "Žádné výsledky"
+    "noResultsTitle": "Žádné výsledky",
+    "accentGreen": "Zelená",
+    "accentBlue": "Modrá",
+    "accentPurple": "Fialová",
+    "accentOrange": "Oranžová"
 }

@@ -99,5 +99,9 @@
     "sampleItemBread": "ಬ್ರೆಡ್",
     "firstRunSkip": "ಬಿಟ್ಟುಬಿಡಿ",
     "showArchived": "ಆರ್ಕೈವ್ ಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ",
-    "noResultsTitle": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
+    "noResultsTitle": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
+    "accentGreen": "ಹಸಿರು",
+    "accentBlue": "ನೀಲಿ",
+    "accentPurple": "ನೇರಳೆ",
+    "accentOrange": "ಕಿತ್ತಳೆ"
 }

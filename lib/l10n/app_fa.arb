@@ -99,5 +99,9 @@
     "sampleItemBread": "نان",
     "firstRunSkip": "رد کردن",
     "showArchived": "نمایش بایگانیشدهها",
-    "noResultsTitle": "نتیجهای یافت نشد"
+    "noResultsTitle": "نتیجهای یافت نشد",
+    "accentGreen": "سبز",
+    "accentBlue": "آبی",
+    "accentPurple": "بنفش",
+    "accentOrange": "نارنجی"
 }

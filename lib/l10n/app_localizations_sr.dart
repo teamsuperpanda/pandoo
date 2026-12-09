@@ -419,4 +419,16 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get showArchived => 'Прикажи архивиране';
+
+  @override
+  String get accentGreen => 'Зелена';
+
+  @override
+  String get accentBlue => 'Плава';
+
+  @override
+  String get accentPurple => 'Љубичаста';
+
+  @override
+  String get accentOrange => 'Наранџаста';
 }

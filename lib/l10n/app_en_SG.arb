@@ -96,5 +96,9 @@
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
     "firstRunSkip": "Skip",
-    "showArchived": "Show archived"
+    "showArchived": "Show archived",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

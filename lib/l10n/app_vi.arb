@@ -99,5 +99,9 @@
     "sampleItemBread": "Bánh mì",
     "firstRunSkip": "Bỏ qua",
     "showArchived": "Hiển thị mục đã lưu trữ",
-    "noResultsTitle": "Không có kết quả"
+    "noResultsTitle": "Không có kết quả",
+    "accentGreen": "Xanh lá",
+    "accentBlue": "Xanh dương",
+    "accentPurple": "Tím",
+    "accentOrange": "Cam"
 }

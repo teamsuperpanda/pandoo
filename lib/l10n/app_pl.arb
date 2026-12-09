@@ -99,5 +99,9 @@
     "sampleItemBread": "Chleb",
     "firstRunSkip": "Pomiń",
     "showArchived": "Pokaż zarchiwizowane",
-    "noResultsTitle": "Brak wyników"
+    "noResultsTitle": "Brak wyników",
+    "accentGreen": "Zielony",
+    "accentBlue": "Niebieski",
+    "accentPurple": "Fioletowy",
+    "accentOrange": "Pomarańczowy"
 }

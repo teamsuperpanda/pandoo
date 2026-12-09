@@ -99,5 +99,9 @@
     "sampleItemBread": "Ψωμί",
     "firstRunSkip": "Παράλειψη",
     "showArchived": "Εμφάνιση αρχειοθετημένων",
-    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα"
+    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα",
+    "accentGreen": "Πράσινο",
+    "accentBlue": "Μπλε",
+    "accentPurple": "Μοβ",
+    "accentOrange": "Πορτοκάλι"
 }

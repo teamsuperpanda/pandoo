@@ -99,5 +99,9 @@
     "sampleItemBread": "Bröd",
     "firstRunSkip": "Hoppa över",
     "showArchived": "Visa arkiverade",
-    "noResultsTitle": "Inga resultat"
+    "noResultsTitle": "Inga resultat",
+    "accentGreen": "Grön",
+    "accentBlue": "Blå",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

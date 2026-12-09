@@ -99,5 +99,9 @@
     "sampleItemBread": "Ekmek",
     "firstRunSkip": "Atla",
     "showArchived": "Arşivlenenleri göster",
-    "noResultsTitle": "Sonuç yok"
+    "noResultsTitle": "Sonuç yok",
+    "accentGreen": "Yeşil",
+    "accentBlue": "Mavi",
+    "accentPurple": "Mor",
+    "accentOrange": "Turuncu"
 }

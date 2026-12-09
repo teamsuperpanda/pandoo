@@ -419,4 +419,16 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get showArchived => 'Rādīt arhivētos';
+
+  @override
+  String get accentGreen => 'Zaļa';
+
+  @override
+  String get accentBlue => 'Zila';
+
+  @override
+  String get accentPurple => 'Violeta';
+
+  @override
+  String get accentOrange => 'Oranža';
 }

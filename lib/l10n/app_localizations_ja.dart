@@ -416,4 +416,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get showArchived => 'アーカイブ済みを表示';
+
+  @override
+  String get accentGreen => '緑';
+
+  @override
+  String get accentBlue => '青';
+
+  @override
+  String get accentPurple => '紫';
+
+  @override
+  String get accentOrange => 'オレンジ';
 }

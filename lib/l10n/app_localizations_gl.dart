@@ -420,4 +420,16 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get showArchived => 'Amosar os arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Morado';
+
+  @override
+  String get accentOrange => 'Laranxa';
 }

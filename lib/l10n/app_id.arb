@@ -99,5 +99,9 @@
     "sampleItemBread": "Roti",
     "firstRunSkip": "Lewati",
     "showArchived": "Tampilkan yang diarsipkan",
-    "noResultsTitle": "Tidak ada hasil"
+    "noResultsTitle": "Tidak ada hasil",
+    "accentGreen": "Hijau",
+    "accentBlue": "Biru",
+    "accentPurple": "Ungu",
+    "accentOrange": "Oranye"
 }

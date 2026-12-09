@@ -99,5 +99,9 @@
     "sampleItemBread": "Pão",
     "firstRunSkip": "Pular",
     "showArchived": "Mostrar arquivados",
-    "noResultsTitle": "Nenhum resultado"
+    "noResultsTitle": "Nenhum resultado",
+    "accentGreen": "Verde",
+    "accentBlue": "Azul",
+    "accentPurple": "Roxo",
+    "accentOrange": "Laranja"
 }

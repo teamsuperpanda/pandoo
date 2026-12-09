@@ -99,5 +99,9 @@
     "sampleItemBread": "Leib",
     "firstRunSkip": "Jäta vahele",
     "showArchived": "Näita arhiveerituid",
-    "noResultsTitle": "Tulemusi ei ole"
+    "noResultsTitle": "Tulemusi ei ole",
+    "accentGreen": "Roheline",
+    "accentBlue": "Sinine",
+    "accentPurple": "Lilla",
+    "accentOrange": "Oranž"
 }

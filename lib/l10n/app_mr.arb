@@ -99,5 +99,9 @@
     "sampleItemBread": "ब्रेड",
     "firstRunSkip": "वगळा",
     "showArchived": "संग्रहित दाखवा",
-    "noResultsTitle": "कोणतेही निकाल नाहीत"
+    "noResultsTitle": "कोणतेही निकाल नाहीत",
+    "accentGreen": "हिरवा",
+    "accentBlue": "निळा",
+    "accentPurple": "जांभळा",
+    "accentOrange": "नारिंगी"
 }

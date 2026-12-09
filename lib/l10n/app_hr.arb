@@ -99,5 +99,9 @@
     "sampleItemBread": "Kruh",
     "firstRunSkip": "Preskoči",
     "showArchived": "Prikaži arhivirane",
-    "noResultsTitle": "Nema rezultata"
+    "noResultsTitle": "Nema rezultata",
+    "accentGreen": "Zelena",
+    "accentBlue": "Plava",
+    "accentPurple": "Ljubičasta",
+    "accentOrange": "Narančasta"
 }

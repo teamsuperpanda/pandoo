@@ -99,5 +99,9 @@
     "sampleItemBread": "Талх",
     "firstRunSkip": "Алгасах",
     "showArchived": "Архивласануудыг харуулах",
-    "noResultsTitle": "Үр дүн алга"
+    "noResultsTitle": "Үр дүн алга",
+    "accentGreen": "Ногоон",
+    "accentBlue": "Цэнхэр",
+    "accentPurple": "Ягаан",
+    "accentOrange": "Улбар шар"
 }

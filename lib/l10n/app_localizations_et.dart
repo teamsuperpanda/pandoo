@@ -420,4 +420,16 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get showArchived => 'Näita arhiveerituid';
+
+  @override
+  String get accentGreen => 'Roheline';
+
+  @override
+  String get accentBlue => 'Sinine';
+
+  @override
+  String get accentPurple => 'Lilla';
+
+  @override
+  String get accentOrange => 'Oranž';
 }

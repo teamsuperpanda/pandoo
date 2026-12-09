@@ -99,5 +99,9 @@
     "sampleItemBread": "Kenyér",
     "firstRunSkip": "Kihagyás",
     "showArchived": "Az archiváltak megjelenítése",
-    "noResultsTitle": "Nincs találat"
+    "noResultsTitle": "Nincs találat",
+    "accentGreen": "Zöld",
+    "accentBlue": "Kék",
+    "accentPurple": "Lila",
+    "accentOrange": "Narancssárga"
 }
