@@ -28,7 +28,8 @@ class DetailScreen extends StatefulWidget {
   final String listTitle;
 
   /// Matches the tag on the home card title, so pushing this screen flies the
-  /// title across. Null for entry points without a card, like the sample list.
+  /// title across. Null for an entry point that is not a card tap, such as the
+  /// first-run sample list or a deep link.
   final Object? heroTag;
 
   /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no

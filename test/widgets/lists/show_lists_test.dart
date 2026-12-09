@@ -227,18 +227,40 @@ void main() {
       await tester.pumpAndSettle();
 
       final listId = StorageService().getList('Shopping')!.id;
+      final cardRect = tester.getRect(find.text('Shopping'));
       final cardHero = tester.widget<Hero>(
         find.descendant(of: find.byType(ListCard), matching: find.byType(Hero)),
       );
       expect(cardHero.tag, listId);
 
       await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Mid-flight only the shuttle shows the title: both routes hold a
+      // placeholder in place of their Hero.
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Shopping'),
+        ),
+        findsNothing,
+      );
+
       await tester.pumpAndSettle();
 
       final appBarHero = tester.widget<Hero>(
         find.descendant(of: find.byType(AppBar), matching: find.byType(Hero)),
       );
       expect(appBarHero.tag, listId);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(find.byType(Hero), findsOneWidget);
+      expect(tester.getRect(find.text('Shopping')), cardRect);
     });
 
     testWidgets('skips the title Hero when animations are disabled', (
@@ -259,6 +281,33 @@ void main() {
       expect(find.byType(Hero), findsNothing);
 
       await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pump();
+      expect(find.byType(Hero), findsNothing);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(find.byType(Hero), findsNothing);
+    });
+
+    testWidgets('skips the title Hero under iOS reduce motion', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(reduceMotion: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Hero), findsNothing);
+
+      await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(Hero), findsNothing);
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
