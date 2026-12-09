@@ -9,13 +9,14 @@ class AppTheme {
   static const _pandaWhite = Color(0xFFFAFAFA);
   static const _pandaDarkGrey = Color(0xFF1A1A1A);
   static const _pandaSurfaceGrey = Color(0xFF242424);
-  static const _bambooGreen = Color(0xFF4CAF50);
+  // Darkened from #4CAF50 so near-white text reaches 4.9:1 (WCAG AA).
+  static const _bambooGreen = Color(0xFF2E7D32);
   static const _bambooGreenVivid = Color(0xFF66BB6A);
 
   static final Map<(AppAccent, Brightness), ColorScheme> _schemes = {};
 
-  /// The shipped green keeps its exact primary/onPrimary pair so the default
-  /// look does not shift; every other accent derives its pair from the seed.
+  /// Every accent derives its pair from the seed, except green, whose fixed
+  /// primary keeps the shipped bamboo look with a checked text contrast.
   static ColorScheme _colorScheme(AppAccent accent, Brightness brightness) {
     return _schemes.putIfAbsent((accent, brightness), () {
       final isLight = brightness == Brightness.light;
@@ -47,26 +48,32 @@ class AppTheme {
     });
   }
 
+  static final Map<(AppAccent, Brightness), ThemeData> _themes = {};
+
   static ThemeData light({AppAccent accent = AppAccent.green}) {
-    final colorScheme = _colorScheme(accent, Brightness.light);
-    return _build(
-      colorScheme: colorScheme,
-      scaffoldBackground: _pandaWhite,
-      appBarBackground: _pandaBlack,
-      appBarForeground: _pandaWhite,
-      iconColor: colorScheme.onSurface,
-    );
+    return _themes.putIfAbsent((accent, Brightness.light), () {
+      final colorScheme = _colorScheme(accent, Brightness.light);
+      return _build(
+        colorScheme: colorScheme,
+        scaffoldBackground: _pandaWhite,
+        appBarBackground: _pandaBlack,
+        appBarForeground: _pandaWhite,
+        iconColor: colorScheme.onSurface,
+      );
+    });
   }
 
   static ThemeData dark({AppAccent accent = AppAccent.green}) {
-    final colorScheme = _colorScheme(accent, Brightness.dark);
-    return _build(
-      colorScheme: colorScheme,
-      scaffoldBackground: _pandaDarkGrey,
-      appBarBackground: _pandaDarkGrey,
-      appBarForeground: colorScheme.onSurface,
-      iconColor: colorScheme.onSurface,
-    );
+    return _themes.putIfAbsent((accent, Brightness.dark), () {
+      final colorScheme = _colorScheme(accent, Brightness.dark);
+      return _build(
+        colorScheme: colorScheme,
+        scaffoldBackground: _pandaDarkGrey,
+        appBarBackground: _pandaDarkGrey,
+        appBarForeground: colorScheme.onSurface,
+        iconColor: colorScheme.onSurface,
+      );
+    });
   }
 
   /// One builder for both themes. Only the [ColorScheme] and the scaffold/app
@@ -158,7 +165,7 @@ class AppTheme {
         }),
         trackColor: WidgetStateProperty.resolveWith<Color>((states) {
           if (states.contains(WidgetState.selected)) {
-            return colorScheme.primary.withAlpha(80);
+            return colorScheme.primary.withAlpha(200);
           }
           return colorScheme.outlineVariant;
         }),

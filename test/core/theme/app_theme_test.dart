@@ -26,16 +26,16 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
-  test('the default green keeps the shipped primary pair', () {
+  test('the default green keeps its checked primary pair', () {
     final light = AppTheme.light().colorScheme;
-    expect(light.primary, const Color(0xFF4CAF50));
+    expect(light.primary, const Color(0xFF2E7D32));
     expect(light.onPrimary, const Color(0xFFFAFAFA));
     final dark = AppTheme.dark().colorScheme;
     expect(dark.primary, const Color(0xFF66BB6A));
     expect(dark.onPrimary, const Color(0xFF0D0D0D));
   });
 
-  test('the schemes are memoised per accent and brightness', () {
+  test('the schemes and themes are memoised per accent and brightness', () {
     expect(
       identical(
         AppTheme.light(accent: AppAccent.blue).colorScheme,
@@ -50,34 +50,23 @@ void main() {
       ),
       isFalse,
     );
+    expect(
+      identical(
+        AppTheme.light(accent: AppAccent.blue),
+        AppTheme.light(accent: AppAccent.blue),
+      ),
+      isTrue,
+    );
+    expect(
+      identical(
+        AppTheme.light(accent: AppAccent.blue),
+        AppTheme.dark(accent: AppAccent.blue),
+      ),
+      isFalse,
+    );
   });
 
-  test('every seeded accent keeps primary and onPrimary above WCAG AA', () {
-    for (final accent in AppAccent.values.where(
-      (accent) => accent != AppAccent.green,
-    )) {
-      for (final theme in [
-        AppTheme.light(accent: accent),
-        AppTheme.dark(accent: accent),
-      ]) {
-        final scheme = theme.colorScheme;
-        expect(
-          _contrast(scheme.primary, scheme.onPrimary),
-          greaterThanOrEqualTo(4.5),
-          reason: '${accent.name} ${scheme.brightness} primary text',
-        );
-        expect(
-          _contrast(scheme.onSurface, scheme.surface),
-          greaterThanOrEqualTo(4.5),
-          reason: '${accent.name} ${scheme.brightness} body text',
-        );
-      }
-    }
-  });
-
-  test('accent control fills contrast with the surface', () {
-    const solidFill = 2.5;
-    const tintedTrack = 1.3;
+  test('every accent keeps text and control fills above WCAG thresholds', () {
     const selected = <WidgetState>{WidgetState.selected};
 
     for (final accent in AppAccent.values) {
@@ -86,6 +75,18 @@ void main() {
         AppTheme.dark(accent: accent),
       ]) {
         final scheme = theme.colorScheme;
+        final reason = '${accent.name} ${scheme.brightness}';
+        expect(
+          _contrast(scheme.primary, scheme.onPrimary),
+          greaterThanOrEqualTo(4.5),
+          reason: '$reason primary text',
+        );
+        expect(
+          _contrast(scheme.onSurface, scheme.surface),
+          greaterThanOrEqualTo(4.5),
+          reason: '$reason body text',
+        );
+
         final surface = scheme.surface;
         final fills = <String, Color>{
           'checkbox fill': theme.checkboxTheme.fillColor!.resolve(selected)!,
@@ -96,21 +97,22 @@ void main() {
                   .color,
         };
         fills.forEach((name, color) {
-          expect(color, scheme.primary, reason: '${accent.name} $name');
+          expect(color, scheme.primary, reason: '$reason $name');
           expect(
             _contrast(color, surface),
-            greaterThanOrEqualTo(solidFill),
-            reason: '${accent.name} ${scheme.brightness} $name vs surface',
+            greaterThanOrEqualTo(3),
+            reason: '$reason $name vs surface',
           );
         });
+
         final track = Color.alphaBlend(
           theme.switchTheme.trackColor!.resolve(selected)!,
           surface,
         );
         expect(
           _contrast(track, surface),
-          greaterThanOrEqualTo(tintedTrack),
-          reason: '${accent.name} ${scheme.brightness} switch track vs surface',
+          greaterThanOrEqualTo(3),
+          reason: '$reason switch track vs surface',
         );
       }
     }
