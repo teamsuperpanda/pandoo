@@ -62,16 +62,16 @@ void main() {
     expect(find.text('Light'), findsOneWidget);
   });
 
-  testWidgets('shows every accent and reports a new choice', (tester) async {
+  testWidgets('shows the accent and reports a new choice', (tester) async {
     AppAccent? selected;
 
     await tester.pumpWidget(buildSection(onAccentChanged: (a) => selected = a));
 
-    for (final accent in AppAccent.values) {
-      expect(find.byKey(ValueKey('accent-${accent.name}')), findsOneWidget);
-    }
+    expect(find.byKey(const ValueKey('accent-green')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('accent-blue')));
+    await tester.tap(find.byKey(const ValueKey('accent-green')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Blue').last);
     await tester.pumpAndSettle();
 
     expect(selected, AppAccent.blue);
