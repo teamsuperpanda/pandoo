@@ -8,6 +8,7 @@ import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/hero_title.dart';
 
 class ListCard extends StatelessWidget {
   const ListCard({
@@ -19,6 +20,7 @@ class ListCard extends StatelessWidget {
     required this.index,
     required this.pinned,
     this.completedCount = 0,
+    this.heroTag,
     this.onMoveUp,
     this.onMoveDown,
     super.key,
@@ -27,6 +29,11 @@ class ListCard extends StatelessWidget {
   final String title;
   final int itemCount;
   final int completedCount;
+
+  /// Must stay unique on the home screen, which list names are not. Use the
+  /// list id. Null leaves the title without a hero.
+  final Object? heroTag;
+
   final VoidCallback onTap;
   final VoidCallback onDelete;
   final void Function(String) onRename;
@@ -185,11 +192,14 @@ class ListCard extends StatelessWidget {
                           onTap: () => _startRename(context),
                           child: GestureDetector(
                             onTap: () => _startRename(context),
-                            child: Text(
-                              title,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                            child: HeroTitle(
+                              tag: heroTag,
+                              child: Text(
+                                title,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),

@@ -217,5 +217,52 @@ void main() {
       expect(find.byType(ReorderableListView), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('flies the list title into the detail app bar', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final listId = StorageService().getList('Shopping')!.id;
+      final cardHero = tester.widget<Hero>(
+        find.descendant(of: find.byType(ListCard), matching: find.byType(Hero)),
+      );
+      expect(cardHero.tag, listId);
+
+      await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pumpAndSettle();
+
+      final appBarHero = tester.widget<Hero>(
+        find.descendant(of: find.byType(AppBar), matching: find.byType(Hero)),
+      );
+      expect(appBarHero.tag, listId);
+    });
+
+    testWidgets('skips the title Hero when animations are disabled', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Hero), findsNothing);
+
+      await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(find.byType(Hero), findsNothing);
+    });
   });
 }
