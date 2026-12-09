@@ -1,0 +1,176 @@
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/storage/lists_store.dart';
+import 'package:pandoo/services/storage/storage_result.dart';
+
+/// Item-level writes over the records in the `lists` box.
+abstract interface class ItemRepository {
+  Future<StorageResult> addItem(String listName, String text);
+  Future<StorageResult> toggleCompletion(String listName, String itemId);
+  Future<StorageResult> deleteItem(String listName, String itemId);
+  Future<StorageResult> updateText(
+    String listName,
+    String itemId,
+    String newText,
+  );
+  Future<StorageResult> restoreItem(String listName, TodoItem item, int index);
+  Future<StorageResult> archiveCompleted(String listName);
+  Future<StorageResult> setArchived(
+    String listName,
+    String itemId, {
+    required bool archived,
+  });
+}
+
+class HiveItemRepository implements ItemRepository {
+  HiveItemRepository(this._store);
+
+  final ListsStore _store;
+
+  Box<ListModel> get _box => _store.listsBox;
+
+  @override
+  Future<StorageResult> addItem(String listName, String text) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      final trimmed = text.trim();
+      if (list == null ||
+          trimmed.isEmpty ||
+          trimmed.length > TodoItem.maxTextLength) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = [...list.items, TodoItem(text: trimmed)];
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  @override
+  Future<StorageResult> toggleCompletion(String listName, String itemId) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id == itemId) {
+            final completed = !item.isCompleted;
+            return item.copyWith(
+              isCompleted: completed,
+              completedAt: completed ? DateTime.now() : null,
+              clearCompletedAt: !completed,
+            );
+          }
+          return item;
+        }).toList();
+
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  @override
+  Future<StorageResult> deleteItem(String listName, String itemId) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        final updatedItems = list.items
+            .where((item) => item.id != itemId)
+            .toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Replaces only an item's text, keeping completion, id, completion time,
+  /// archive state and its position in the list unchanged.
+  ///
+  /// [StorageRejected] means the text is empty or too long, or the list or item
+  /// is gone, so the caller can keep the field open for a retry.
+  @override
+  Future<StorageResult> updateText(
+    String listName,
+    String itemId,
+    String newText,
+  ) {
+    return _store.synchronized(() async {
+      final trimmed = newText.trim();
+      if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) {
+        return const StorageRejected();
+      }
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items
+            .map(
+              (item) => item.id == itemId && item.text != trimmed
+                  ? item.copyWith(text: trimmed)
+                  : item,
+            )
+            .toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Restores [item] into the underlying list at [index].
+  ///
+  /// Used by undo. The index is clamped so a concurrent change cannot throw.
+  @override
+  Future<StorageResult> restoreItem(String listName, TodoItem item, int index) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        final items = [...list.items]
+          ..removeWhere((candidate) => candidate.id == item.id);
+        items.insert(index.clamp(0, items.length), item);
+        await _box.put(list.id, list.copyWith(items: items));
+      });
+    });
+  }
+
+  /// Moves every completed item in [listName] to the archive.
+  @override
+  Future<StorageResult> archiveCompleted(String listName) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        final now = DateTime.now();
+        final updatedItems = list.items.map((item) {
+          if (!item.isCompleted || item.isArchived) return item;
+          return item.copyWith(
+            isArchived: true,
+            completedAt: item.completedAt ?? now,
+          );
+        }).toList();
+
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  @override
+  Future<StorageResult> setArchived(
+    String listName,
+    String itemId, {
+    required bool archived,
+  }) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(isArchived: archived);
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+}

@@ -46,7 +46,12 @@ pandoo/
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
-│   │   ├── storage_service.dart     # CRUD for the Hive lists box (async-locked mutations)
+│   │   ├── storage_service.dart     # Thin facade over the lists-store repositories
+│   │   ├── storage/
+│   │   │   ├── lists_store.dart     # `lists`/`meta` boxes, quarantine, migrations, lock
+│   │   │   ├── list_repository.dart # ListRepository and its Hive implementation
+│   │   │   ├── item_repository.dart # ItemRepository and its Hive implementation
+│   │   │   └── storage_result.dart  # StorageResult outcomes and LibraryRestoreException
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
@@ -122,11 +127,13 @@ Material 3, the bundled Inter font.
 
 Two Hive boxes accessed through singleton services:
 
-- `StorageService` - the `lists` box of `ListModel` objects, keyed by the
-  list id. The UI still addresses lists by name, so the service resolves name
-  to record itself; a rename rewrites the record in place and keeps its id.
-  Name uniqueness is a rule over the records, checked at add and rename time.
-  Mutations are serialized through an internal `_AsyncLock`.
+- `StorageService` - a thin facade over the `lists` box of `ListModel` objects,
+  keyed by the list id. The UI still addresses lists by name, so the
+  repositories resolve name to record; a rename rewrites the record in place
+  and keeps its id. Name uniqueness is a rule over the records, checked at add
+  and rename time. `ListsStore` owns the `lists` and `meta` boxes (opening,
+  corrupt-box quarantine, schema migrations) and the `_AsyncLock` that
+  serializes mutations across `ListRepository` and `ItemRepository`.
 - `SettingsService` - the `settings_db` box holding one `Settings` object under
   `app_settings`. Mutations are serialized through a chained promise.
 
