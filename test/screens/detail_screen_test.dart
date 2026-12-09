@@ -631,13 +631,16 @@ void main() {
       );
     });
 
-    testWidgets('long press asks before deleting an item', (tester) async {
+    testWidgets('long press starts an inline edit and cancel keeps the item', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milc');
       await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
           0,
           items: [
-            TodoItem(text: 'Milk'),
+            item,
             TodoItem(text: 'Bread'),
           ],
         ),
@@ -648,28 +651,96 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milk'));
+      await tester.longPress(find.text('Milc'));
       await tester.pumpAndSettle();
 
+      final editField = find.byKey(Key('editItemField-${item.id}'));
+      expect(editField, findsOneWidget);
+
+      await tester.enterText(editField, 'Milk');
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milc'), findsOneWidget);
       expect(
-        find.text('Are you sure you want to delete "Milk"?'),
+        find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
+        findsNothing,
+      );
+      expect(StorageService().getList('Shopping')!.items.first.text, 'Milc');
+    });
+
+    testWidgets('editing an item saves the text and keeps completion', (
+      tester,
+    ) async {
+      final item = TodoItem(
+        text: 'Milc',
+        isCompleted: true,
+        completedAt: DateTime.utc(2026, 1, 2),
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Milc'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(Key('editItemField-${item.id}')),
+        '  Milk  ',
+      );
+      await tester.tap(find.byTooltip('Save'));
+      await tester.pumpAndSettle();
+
+      final saved = StorageService().getList('Shopping')!.items.single;
+      expect(saved.text, 'Milk');
+      expect(saved.id, item.id);
+      expect(saved.isCompleted, isTrue);
+      expect(saved.completedAt, DateTime.utc(2026, 1, 2));
+      expect(
+        find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
         findsOneWidget,
       );
-      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+    });
 
-      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
-      await tester.pumpAndSettle();
-      expect(StorageService().getList('Shopping')!.items, hasLength(2));
+    testWidgets('saving an edit offers undo that restores the previous text', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milc', isCompleted: true);
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
 
-      await tester.longPress(find.text('Milk'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
       await tester.pumpAndSettle();
 
-      expect(find.text('Item deleted'), findsOneWidget);
-      expect(StorageService().getList('Shopping')!.items.map((i) => i.text), [
-        'Bread',
-      ]);
+      await tester.longPress(find.text('Milc'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editItemField-${item.id}')),
+        'Milk',
+      );
+      await tester.tap(find.byTooltip('Save'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.single.text, 'Milk');
+
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      final restored = StorageService().getList('Shopping')!.items.single;
+      expect(restored.text, 'Milc');
+      expect(restored.isCompleted, isTrue);
+      expect(
+        find.descendant(of: find.byType(ListTile), matching: find.text('Milc')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('exports the list as CSV from the overflow menu', (
