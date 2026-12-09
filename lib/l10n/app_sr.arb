@@ -97,5 +97,6 @@
     "sampleItemMilk": "Млеко",
     "sampleItemEggs": "Јаја",
     "sampleItemBread": "Хлеб",
-    "firstRunSkip": "Прескочи"
+    "firstRunSkip": "Прескочи",
+    "showArchived": "Прикажи архивиране"
 }

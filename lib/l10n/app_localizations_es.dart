@@ -417,6 +417,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Mostrar archivados';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -642,4 +645,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get firstRunSkip => 'Omitir';
+
+  @override
+  String get showArchived => 'Mostrar archivados';
 }

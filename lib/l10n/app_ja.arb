@@ -97,5 +97,6 @@
     "sampleItemMilk": "牛乳",
     "sampleItemEggs": "卵",
     "sampleItemBread": "パン",
-    "firstRunSkip": "スキップ"
+    "firstRunSkip": "スキップ",
+    "showArchived": "アーカイブ済みを表示"
 }

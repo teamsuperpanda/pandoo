@@ -417,4 +417,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Zobrazit archivované';
 }

@@ -97,5 +97,6 @@
     "sampleItemMilk": "Сүү",
     "sampleItemEggs": "Өндөг",
     "sampleItemBread": "Талх",
-    "firstRunSkip": "Алгасах"
+    "firstRunSkip": "Алгасах",
+    "showArchived": "Архивласануудыг харуулах"
 }

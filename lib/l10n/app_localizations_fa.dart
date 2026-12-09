@@ -415,4 +415,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'نمایش بایگانیشدهها';
 }

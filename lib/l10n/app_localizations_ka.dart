@@ -416,4 +416,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'დაარქივებულების ჩვენება';
 }

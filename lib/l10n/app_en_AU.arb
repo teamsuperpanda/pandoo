@@ -95,5 +95,6 @@
     "sampleItemMilk": "Milk",
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
-    "firstRunSkip": "Skip"
+    "firstRunSkip": "Skip",
+    "showArchived": "Show archived"
 }

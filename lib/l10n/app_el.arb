@@ -97,5 +97,6 @@
     "sampleItemMilk": "Γάλα",
     "sampleItemEggs": "Αυγά",
     "sampleItemBread": "Ψωμί",
-    "firstRunSkip": "Παράλειψη"
+    "firstRunSkip": "Παράλειψη",
+    "showArchived": "Εμφάνιση αρχειοθετημένων"
 }

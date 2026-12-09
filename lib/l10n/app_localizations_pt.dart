@@ -417,6 +417,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -642,6 +645,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get firstRunSkip => 'Pular';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -867,4 +873,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get firstRunSkip => 'Ignorar';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
 }

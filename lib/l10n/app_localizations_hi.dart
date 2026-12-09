@@ -415,4 +415,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'संग्रहीत दिखाएं';
 }

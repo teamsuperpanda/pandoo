@@ -416,4 +416,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Shfaq të arkivuara';
 }

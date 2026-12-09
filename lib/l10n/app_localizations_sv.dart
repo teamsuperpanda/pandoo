@@ -415,4 +415,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Visa arkiverade';
 }

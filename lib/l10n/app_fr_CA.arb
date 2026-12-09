@@ -97,5 +97,6 @@
     "sampleItemMilk": "Lait",
     "sampleItemEggs": "Œufs",
     "sampleItemBread": "Pain",
-    "firstRunSkip": "Ignorer"
+    "firstRunSkip": "Ignorer",
+    "showArchived": "Afficher les archivés"
 }

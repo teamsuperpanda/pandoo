@@ -97,5 +97,6 @@
     "sampleItemMilk": "Gatas",
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
-    "firstRunSkip": "Laktawan"
+    "firstRunSkip": "Laktawan",
+    "showArchived": "Ipakita ang naka-archive"
 }

@@ -416,4 +416,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'ఆర్కైవ్ చేసినవి చూపించు';
 }

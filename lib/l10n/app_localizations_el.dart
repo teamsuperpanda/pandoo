@@ -417,4 +417,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Εμφάνιση αρχειοθετημένων';
 }

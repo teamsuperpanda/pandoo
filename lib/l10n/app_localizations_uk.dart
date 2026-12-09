@@ -416,4 +416,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Показати архівовані';
 }

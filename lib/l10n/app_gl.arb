@@ -97,5 +97,6 @@
     "sampleItemMilk": "Leite",
     "sampleItemEggs": "Ovos",
     "sampleItemBread": "Pan",
-    "firstRunSkip": "Omitir"
+    "firstRunSkip": "Omitir",
+    "showArchived": "Amosar os arquivados"
 }

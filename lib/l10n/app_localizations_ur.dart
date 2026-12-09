@@ -415,4 +415,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'محفوظ شدہ دکھائیں';
 }

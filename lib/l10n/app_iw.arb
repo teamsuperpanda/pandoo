@@ -97,5 +97,6 @@
     "sampleItemMilk": "חלב",
     "sampleItemEggs": "ביצים",
     "sampleItemBread": "לחם",
-    "firstRunSkip": "דלג"
+    "firstRunSkip": "דלג",
+    "showArchived": "הצג פריטים בארכיון"
 }

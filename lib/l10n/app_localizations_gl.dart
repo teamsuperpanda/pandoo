@@ -417,4 +417,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Amosar os arquivados';
 }

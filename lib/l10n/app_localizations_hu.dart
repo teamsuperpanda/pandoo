@@ -415,4 +415,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Az archiváltak megjelenítése';
 }

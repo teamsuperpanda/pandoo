@@ -97,5 +97,6 @@
     "sampleItemMilk": "Малако",
     "sampleItemEggs": "Яйкі",
     "sampleItemBread": "Хлеб",
-    "firstRunSkip": "Прапусціць"
+    "firstRunSkip": "Прапусціць",
+    "showArchived": "Паказваць архіўныя"
 }

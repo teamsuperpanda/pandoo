@@ -97,5 +97,6 @@
     "sampleItemMilk": "Llet",
     "sampleItemEggs": "Ous",
     "sampleItemBread": "Pa",
-    "firstRunSkip": "Omet"
+    "firstRunSkip": "Omet",
+    "showArchived": "Mostra els arxivats"
 }

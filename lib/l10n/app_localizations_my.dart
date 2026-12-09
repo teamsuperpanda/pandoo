@@ -415,4 +415,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'သိမ်းဆည်းထားသည်များကို ပြရန်';
 }

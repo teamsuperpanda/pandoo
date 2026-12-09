@@ -97,5 +97,6 @@
     "sampleItemMilk": "Susu",
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
-    "firstRunSkip": "Langkau"
+    "firstRunSkip": "Langkau",
+    "showArchived": "Tunjukkan yang diarkibkan"
 }

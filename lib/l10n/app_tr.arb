@@ -97,5 +97,6 @@
     "sampleItemMilk": "Süt",
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Ekmek",
-    "firstRunSkip": "Atla"
+    "firstRunSkip": "Atla",
+    "showArchived": "Arşivlenenleri göster"
 }

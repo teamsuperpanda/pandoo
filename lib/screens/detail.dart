@@ -440,42 +440,46 @@ class _TodoListViewState extends State<_TodoListView> {
     super.dispose();
   }
 
-  /// Brings the focused item into view once the list has laid out. An item far
-  /// down is not built yet, so jump to an estimate first and re-run after the
-  /// list builds that region.
+  /// Brings the focused item into view once the list has laid out. Rows wrap,
+  /// so their height varies: jump on the height the list has measured and
+  /// repeat until the row is built, then align it.
   void _scheduleFocus() {
     final id = widget.focusItemId;
     if (id == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final context = _focusKey.currentContext;
-      if (context != null) {
-        _revealFocus(context);
-        return;
-      }
-      final index = _items.indexWhere((item) => item.id == id);
-      if (index < 0 || !_scrollController.hasClients) return;
-      _scrollController.jumpTo(
-        (index * _estimatedTileHeight).clamp(
-          0.0,
-          _scrollController.position.maxScrollExtent,
-        ),
-      );
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final built = _focusKey.currentContext;
-        if (mounted && built != null) _revealFocus(built);
-      });
-    });
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index < 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealAt(index));
   }
 
-  void _revealFocus(BuildContext context) {
-    Scrollable.ensureVisible(context, alignment: 0.2);
+  Future<void> _revealAt(int index) async {
+    for (var attempt = 0; attempt < 8; attempt++) {
+      if (!mounted) return;
+      final built = _focusKey.currentContext;
+      if (built != null && built.mounted) {
+        await Scrollable.ensureVisible(built, alignment: 0.2);
+        return;
+      }
+      if (!_scrollController.hasClients) return;
+      final position = _scrollController.position;
+      final extent = position.maxScrollExtent + position.viewportDimension;
+      final height = _items.isEmpty
+          ? _estimatedTileHeight
+          : extent / _items.length;
+      final target = (index * height).clamp(0.0, position.maxScrollExtent);
+      if ((target - position.pixels).abs() < 1) return;
+      _scrollController.jumpTo(target);
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   List<TodoItem> _visibleItems() {
     final list = widget.storage.getList(widget.listTitle);
     if (list == null) return const [];
-    final visible = list.items.where((item) => !item.isArchived);
+    // The item global search landed on stays visible even when it is archived,
+    // so the tap always has a row to land on.
+    final visible = list.items.where(
+      (item) => !item.isArchived || item.id == widget.focusItemId,
+    );
     final ordered = <TodoItem>[
       ...visible.where((item) => !item.isCompleted),
       ...visible.where((item) => item.isCompleted),

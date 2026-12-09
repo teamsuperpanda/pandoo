@@ -97,5 +97,6 @@
     "sampleItemMilk": "우유",
     "sampleItemEggs": "달걀",
     "sampleItemBread": "빵",
-    "firstRunSkip": "건너뛰기"
+    "firstRunSkip": "건너뛰기",
+    "showArchived": "보관된 항목 표시"
 }

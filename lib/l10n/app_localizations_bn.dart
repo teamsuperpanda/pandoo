@@ -415,4 +415,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'সংরক্ষণাগারভুক্ত দেখান';
 }

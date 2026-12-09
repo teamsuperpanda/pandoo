@@ -415,4 +415,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'ആർക്കൈവ് ചെയ്തവ കാണിക്കുക';
 }

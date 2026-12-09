@@ -26,6 +26,38 @@ void main() {
     });
   });
 
+  group('highlightRanges', () {
+    test('finds an unaccented token in accented text', () {
+      expect(highlightRanges('Café crème', 'cafe'), [
+        [0, 4],
+      ]);
+    });
+
+    test('highlights the word a typo token stood in for', () {
+      expect(highlightRanges('pick up receipt', 'receit'), [
+        [8, 15],
+      ]);
+    });
+
+    test('maps an expanding character back to its full source range', () {
+      expect(highlightRanges('Straße', 'strasse'), [
+        [0, 6],
+      ]);
+    });
+
+    test('returns sorted ranges for every occurrence', () {
+      expect(highlightRanges('milk and milk', 'milk'), [
+        [0, 4],
+        [9, 13],
+      ]);
+    });
+
+    test('returns nothing when no token matches', () {
+      expect(highlightRanges('Groceries', 'milk'), isEmpty);
+      expect(highlightRanges('Groceries', '   '), isEmpty);
+    });
+  });
+
   group('searchLists', () {
     test('returns nothing for an empty query', () {
       final lists = [

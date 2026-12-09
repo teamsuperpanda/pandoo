@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/global_search.dart';
@@ -16,22 +19,46 @@ class GlobalSearchScreen extends StatefulWidget {
 }
 
 class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
+  static const _debounce = Duration(milliseconds: 150);
+
   final TextEditingController _controller = TextEditingController();
+  Timer? _debounceTimer;
   String _query = '';
   bool _includeArchived = false;
+  SearchIndex _index = SearchIndex(const []);
+  late final ValueListenable<Box<ListModel>> _notifier;
 
   @override
   void initState() {
     super.initState();
-    _controller.addListener(() {
-      setState(() => _query = _controller.text);
-    });
+    _notifier = StorageService().getBoxNotifier()..addListener(_rebuildIndex);
+    _rebuildIndex();
+    _controller.addListener(_onQueryChanged);
   }
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
+    _notifier.removeListener(_rebuildIndex);
     _controller.dispose();
     super.dispose();
+  }
+
+  void _rebuildIndex() {
+    _index = SearchIndex(StorageService().getAllLists());
+    if (mounted) setState(() {});
+  }
+
+  /// Searches only once typing pauses: every keystroke would otherwise re-run
+  /// the search over the whole library.
+  void _onQueryChanged() {
+    _debounceTimer?.cancel();
+    _debounceTimer = Timer(_debounce, () {
+      if (!mounted) return;
+      final query = _controller.text.trim();
+      if (query == _query) return;
+      setState(() => _query = query);
+    });
   }
 
   void _clear() {
@@ -77,69 +104,58 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           children: [
             SwitchListTile(
               key: const Key('includeArchivedToggle'),
-              title: Text(context.l10n.archive),
+              title: Text(context.l10n.showArchived),
               value: _includeArchived,
               onChanged: (value) => setState(() => _includeArchived = value),
             ),
-            Expanded(
-              child: ValueListenableBuilder<Box<ListModel>>(
-                valueListenable: StorageService().getBoxNotifier(),
-                builder: (context, _, _) {
-                  final query = _query.trim();
-                  if (query.isEmpty) return const SizedBox.shrink();
-                  final groups = searchLists(
-                    lists: StorageService().getAllLists(),
-                    query: query,
-                    includeArchived: _includeArchived,
-                  );
-                  if (groups.isEmpty) {
-                    return NoResultsState(query: query, onClearSearch: _clear);
-                  }
-                  final entries = <_SearchEntry>[
-                    for (final group in groups) ...[
-                      _GroupEntry(group),
-                      for (final match in group.items)
-                        _ItemEntry(group.list.name, match.item),
-                    ],
-                  ];
-                  return ListView.builder(
-                    itemCount: entries.length,
-                    itemBuilder: (context, index) {
-                      final entry = entries[index];
-                      return switch (entry) {
-                        _GroupEntry(:final group) => ListTile(
-                          leading: const Icon(Icons.list_alt),
-                          title: _HighlightedText(
-                            text: group.list.name,
-                            query: _query,
-                          ),
-                          onTap: () => _openList(group.list.name),
-                        ),
-                        _ItemEntry(:final listName, :final item) => ListTile(
-                          contentPadding: const EdgeInsetsDirectional.only(
-                            start: 32,
-                            end: 16,
-                          ),
-                          leading: Icon(
-                            item.isCompleted
-                                ? Icons.check_circle_outline
-                                : Icons.radio_button_unchecked,
-                          ),
-                          title: _HighlightedText(
-                            text: item.text,
-                            query: _query,
-                          ),
-                          onTap: () => _openList(listName, itemId: item.id),
-                        ),
-                      };
-                    },
-                  );
-                },
-              ),
-            ),
+            Expanded(child: _results(context)),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _results(BuildContext context) {
+    if (_query.isEmpty) return const SizedBox.shrink();
+    final groups = _index.search(
+      query: _query,
+      includeArchived: _includeArchived,
+    );
+    if (groups.isEmpty) {
+      return NoResultsState(query: _query, onClearSearch: _clear);
+    }
+    final entries = <_SearchEntry>[
+      for (final group in groups) ...[
+        _GroupEntry(group),
+        for (final match in group.items)
+          _ItemEntry(group.list.name, match.item),
+      ],
+    ];
+    return ListView.builder(
+      itemCount: entries.length,
+      itemBuilder: (context, index) {
+        final entry = entries[index];
+        return switch (entry) {
+          _GroupEntry(:final group) => ListTile(
+            leading: const Icon(Icons.list_alt),
+            title: _HighlightedText(text: group.list.name, query: _query),
+            onTap: () => _openList(group.list.name),
+          ),
+          _ItemEntry(:final listName, :final item) => ListTile(
+            contentPadding: const EdgeInsetsDirectional.only(
+              start: 32,
+              end: 16,
+            ),
+            leading: Icon(
+              item.isCompleted
+                  ? Icons.check_circle_outline
+                  : Icons.radio_button_unchecked,
+            ),
+            title: _HighlightedText(text: item.text, query: _query),
+            onTap: () => _openList(listName, itemId: item.id),
+          ),
+        };
+      },
     );
   }
 }
@@ -168,30 +184,8 @@ class _HighlightedText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lower = text.toLowerCase();
-    final ranges = <List<int>>[];
-    for (final raw in query.trim().split(RegExp(r'\s+'))) {
-      if (raw.isEmpty) continue;
-      final token = raw.toLowerCase();
-      var start = 0;
-      while (true) {
-        final found = lower.indexOf(token, start);
-        if (found < 0) break;
-        ranges.add([found, found + token.length]);
-        start = found + token.length;
-      }
-    }
+    final ranges = highlightRanges(text, query);
     if (ranges.isEmpty) return Text(text);
-    ranges.sort((a, b) => a[0].compareTo(b[0]));
-
-    final merged = <List<int>>[];
-    for (final range in ranges) {
-      if (merged.isNotEmpty && range[0] <= merged.last[1]) {
-        if (range[1] > merged.last[1]) merged.last[1] = range[1];
-      } else {
-        merged.add(range);
-      }
-    }
 
     final highlight = TextStyle(
       color: Theme.of(context).colorScheme.primary,
@@ -199,7 +193,7 @@ class _HighlightedText extends StatelessWidget {
     );
     final spans = <TextSpan>[];
     var cursor = 0;
-    for (final range in merged) {
+    for (final range in ranges) {
       if (range[0] > cursor) {
         spans.add(TextSpan(text: text.substring(cursor, range[0])));
       }

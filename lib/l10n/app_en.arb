@@ -211,5 +211,6 @@
             "query": {}
         }
     },
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "showArchived": "Show archived"
 }

@@ -412,4 +412,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => '보관된 항목 표시';
 }

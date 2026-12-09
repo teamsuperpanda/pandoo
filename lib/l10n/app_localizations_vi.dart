@@ -415,4 +415,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get showArchived => 'Hiển thị mục đã lưu trữ';
 }

@@ -97,5 +97,6 @@
     "sampleItemMilk": "რძე",
     "sampleItemEggs": "კვერცხი",
     "sampleItemBread": "პური",
-    "firstRunSkip": "გამოტოვება"
+    "firstRunSkip": "გამოტოვება",
+    "showArchived": "დაარქივებულების ჩვენება"
 }

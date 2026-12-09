@@ -97,5 +97,6 @@
     "sampleItemMilk": "Pienas",
     "sampleItemEggs": "Kiaušiniai",
     "sampleItemBread": "Duona",
-    "firstRunSkip": "Praleisti"
+    "firstRunSkip": "Praleisti",
+    "showArchived": "Rodyti archyvuotus"
 }

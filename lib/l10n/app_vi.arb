@@ -97,5 +97,6 @@
     "sampleItemMilk": "Sữa",
     "sampleItemEggs": "Trứng",
     "sampleItemBread": "Bánh mì",
-    "firstRunSkip": "Bỏ qua"
+    "firstRunSkip": "Bỏ qua",
+    "showArchived": "Hiển thị mục đã lưu trữ"
 }

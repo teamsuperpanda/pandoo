@@ -97,5 +97,6 @@
     "sampleItemMilk": "Mléko",
     "sampleItemEggs": "Vejce",
     "sampleItemBread": "Chléb",
-    "firstRunSkip": "Přeskočit"
+    "firstRunSkip": "Přeskočit",
+    "showArchived": "Zobrazit archivované"
 }

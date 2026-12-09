@@ -97,5 +97,6 @@
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eieren",
     "sampleItemBread": "Brood",
-    "firstRunSkip": "Overslaan"
+    "firstRunSkip": "Overslaan",
+    "showArchived": "Gearchiveerde tonen"
 }

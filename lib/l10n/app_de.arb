@@ -97,5 +97,6 @@
     "sampleItemMilk": "Milch",
     "sampleItemEggs": "Eier",
     "sampleItemBread": "Brot",
-    "firstRunSkip": "Überspringen"
+    "firstRunSkip": "Überspringen",
+    "showArchived": "Archivierte anzeigen"
 }
