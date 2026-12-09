@@ -22,6 +22,7 @@ class DetailScreen extends StatefulWidget {
   const DetailScreen({
     required this.listTitle,
     this.heroTag,
+    this.focusItemId,
     this.exportCsv,
     this.shareCsv,
     super.key,
@@ -33,6 +34,10 @@ class DetailScreen extends StatefulWidget {
   /// title across. Null for an entry point that is not a card tap, such as the
   /// first-run sample list or a deep link.
   final Object? heroTag;
+
+  /// When set, the list scrolls to this item after its first frame. Global
+  /// search uses it to land on the item the user tapped.
+  final String? focusItemId;
 
   /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no
   /// file is written.
@@ -188,6 +193,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
+                  focusItemId: widget.focusItemId,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
                 ),
@@ -384,11 +390,13 @@ class _TodoListView extends StatefulWidget {
     required this.searchQuery,
     required this.onAddItem,
     required this.onClearSearch,
+    this.focusItemId,
   });
 
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
+  final String? focusItemId;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
 
@@ -398,10 +406,13 @@ class _TodoListView extends StatefulWidget {
 
 class _TodoListViewState extends State<_TodoListView> {
   static const _duration = Duration(milliseconds: 300);
+  static const _estimatedTileHeight = 56.0;
 
   /// Replaced on every non-animated sync: a new key remounts the list so it
   /// starts at the new contents instead of animating a bulk change.
   GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
+  final ScrollController _scrollController = ScrollController();
+  final GlobalKey _focusKey = GlobalKey();
   late final ValueListenable<Box<ListModel>> _notifier;
   List<TodoItem> _items = const [];
 
@@ -410,6 +421,7 @@ class _TodoListViewState extends State<_TodoListView> {
     super.initState();
     _notifier = widget.storage.getBoxNotifier()..addListener(_onItemsChanged);
     _items = _visibleItems();
+    _scheduleFocus();
   }
 
   @override
@@ -424,7 +436,40 @@ class _TodoListViewState extends State<_TodoListView> {
   @override
   void dispose() {
     _notifier.removeListener(_onItemsChanged);
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Brings the focused item into view once the list has laid out. An item far
+  /// down is not built yet, so jump to an estimate first and re-run after the
+  /// list builds that region.
+  void _scheduleFocus() {
+    final id = widget.focusItemId;
+    if (id == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final context = _focusKey.currentContext;
+      if (context != null) {
+        _revealFocus(context);
+        return;
+      }
+      final index = _items.indexWhere((item) => item.id == id);
+      if (index < 0 || !_scrollController.hasClients) return;
+      _scrollController.jumpTo(
+        (index * _estimatedTileHeight).clamp(
+          0.0,
+          _scrollController.position.maxScrollExtent,
+        ),
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final built = _focusKey.currentContext;
+        if (mounted && built != null) _revealFocus(built);
+      });
+    });
+  }
+
+  void _revealFocus(BuildContext context) {
+    Scrollable.ensureVisible(context, alignment: 0.2);
   }
 
   List<TodoItem> _visibleItems() {
@@ -557,7 +602,7 @@ class _TodoListViewState extends State<_TodoListView> {
 
   Widget _buildTile(TodoItem item) {
     return _TodoItemTile(
-      key: ValueKey(item.id),
+      key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
       title: item.text,
       isCompleted: item.isCompleted,
       itemId: item.id,
@@ -582,6 +627,7 @@ class _TodoListViewState extends State<_TodoListView> {
     if (_items.isEmpty) return _buildState();
     return AnimatedList(
       key: _listKey,
+      controller: _scrollController,
       initialItemCount: _items.length,
       itemBuilder: (context, index, animation) =>
           _animate(_items[index], animation),
