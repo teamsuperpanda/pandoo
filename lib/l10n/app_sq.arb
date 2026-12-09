@@ -97,5 +97,6 @@
     "sampleItemMilk": "Qumësht",
     "sampleItemEggs": "Vezë",
     "sampleItemBread": "Bukë",
-    "firstRunSkip": "Kalo"
+    "firstRunSkip": "Kalo",
+    "noResultsTitle": "Nuk ka rezultate"
 }

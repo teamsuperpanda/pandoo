@@ -97,5 +97,6 @@
     "sampleItemMilk": "Latte",
     "sampleItemEggs": "Uova",
     "sampleItemBread": "Pane",
-    "firstRunSkip": "Salta"
+    "firstRunSkip": "Salta",
+    "noResultsTitle": "Nessun risultato"
 }

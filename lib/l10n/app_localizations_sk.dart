@@ -408,7 +408,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Žiadne výsledky';
 
   @override
   String noResultsMessage(Object query) {

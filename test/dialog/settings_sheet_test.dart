@@ -163,6 +163,68 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     });
 
+    testWidgets('shows the export snackbar above the open sheet', (
+      tester,
+    ) async {
+      final file = File('${hiveDir!.path}/pandoo-backup-open-sheet.json');
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                builder: (context) => SettingsSheet(
+                  exportBackup: (passphrase) async => file,
+                  shareBackup: (file) async {},
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await _tapSetting(tester, 'Export backup');
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Close'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(SettingsSheet),
+          matching: find.text('Backup saved'),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('pads the sheet by the keyboard inset', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(() {
+        tester.view.resetViewInsets();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(wrapWithMaterialApp(const SettingsSheet()));
+      await tester.pumpAndSettle();
+
+      final padding = tester
+          .widgetList<AnimatedPadding>(find.byType(AnimatedPadding))
+          .map((widget) => widget.padding)
+          .whereType<EdgeInsets>()
+          .map((padding) => padding.bottom);
+      expect(padding, contains(300));
+    });
+
     testWidgets('close button pops the sheet', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
@@ -205,7 +267,10 @@ void main() {
         findsNothing,
         reason: 'the language picker is a list, not a dropdown',
       );
-      expect(find.text('System'), findsAtLeast(1));
+      expect(
+        tester.widget<Text>(find.byKey(const Key('currentLanguageName'))).data,
+        'System',
+      );
     });
 
     testWidgets('search filters the language list down to matching names', (

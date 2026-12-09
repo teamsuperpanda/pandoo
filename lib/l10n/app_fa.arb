@@ -97,5 +97,6 @@
     "sampleItemMilk": "شیر",
     "sampleItemEggs": "تخم‌مرغ",
     "sampleItemBread": "نان",
-    "firstRunSkip": "رد کردن"
+    "firstRunSkip": "رد کردن",
+    "noResultsTitle": "نتیجهای یافت نشد"
 }

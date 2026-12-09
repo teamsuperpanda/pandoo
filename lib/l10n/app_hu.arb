@@ -97,5 +97,6 @@
     "sampleItemMilk": "Tej",
     "sampleItemEggs": "Tojás",
     "sampleItemBread": "Kenyér",
-    "firstRunSkip": "Kihagyás"
+    "firstRunSkip": "Kihagyás",
+    "noResultsTitle": "Nincs találat"
 }

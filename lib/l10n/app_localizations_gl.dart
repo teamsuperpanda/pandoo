@@ -408,7 +408,7 @@ class AppLocalizationsGl extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Sen resultados';
 
   @override
   String noResultsMessage(Object query) {

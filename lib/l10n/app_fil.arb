@@ -97,5 +97,6 @@
     "sampleItemMilk": "Gatas",
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
-    "firstRunSkip": "Laktawan"
+    "firstRunSkip": "Laktawan",
+    "noResultsTitle": "Walang resulta"
 }

@@ -97,5 +97,6 @@
     "sampleItemMilk": "Молоко",
     "sampleItemEggs": "Яйца",
     "sampleItemBread": "Хлеб",
-    "firstRunSkip": "Пропустить"
+    "firstRunSkip": "Пропустить",
+    "noResultsTitle": "Нет результатов"
 }

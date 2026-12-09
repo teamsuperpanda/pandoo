@@ -97,5 +97,6 @@
     "sampleItemMilk": "Mjölk",
     "sampleItemEggs": "Ägg",
     "sampleItemBread": "Bröd",
-    "firstRunSkip": "Hoppa över"
+    "firstRunSkip": "Hoppa över",
+    "noResultsTitle": "Inga resultat"
 }

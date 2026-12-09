@@ -47,6 +47,8 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
   );
 }
 
+/// Hosts the sheet behind a button so the goldens capture the real
+/// `showModalBottomSheet` route, including its surface and drag handle.
 Widget _buildSettingsSheet({required ThemeMode themeMode}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -55,10 +57,32 @@ Widget _buildSettingsSheet({required ThemeMode themeMode}) {
     themeMode: themeMode,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: const Scaffold(
-      body: Align(alignment: Alignment.bottomCenter, child: SettingsSheet()),
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: Center(
+          child: TextButton(
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              builder: (context) => const SettingsSheet(),
+            ),
+            child: const Text('Open settings'),
+          ),
+        ),
+      ),
     ),
   );
+}
+
+Future<void> _pumpSettingsSheet(
+  WidgetTester tester,
+  ThemeMode themeMode,
+) async {
+  await tester.pumpWidget(_buildSettingsSheet(themeMode: themeMode));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Open settings'));
+  await tester.pumpAndSettle();
 }
 
 /// Waits for the panda asset to decode before capturing, so the golden does
@@ -223,13 +247,10 @@ void main() {
       testWidgets('settings_sheet', (tester) async {
         await setViewport(tester);
 
-        await tester.pumpWidget(
-          _buildSettingsSheet(themeMode: ThemeMode.light),
-        );
-        await tester.pumpAndSettle();
+        await _pumpSettingsSheet(tester, ThemeMode.light);
 
         await expectLater(
-          find.byType(SettingsSheet),
+          find.byType(BottomSheet),
           matchesGoldenFile('$_goldenDir/$deviceName/raw/settings_sheet.png'),
         );
       });
@@ -237,11 +258,10 @@ void main() {
       testWidgets('settings_sheet_dark', (tester) async {
         await setViewport(tester);
 
-        await tester.pumpWidget(_buildSettingsSheet(themeMode: ThemeMode.dark));
-        await tester.pumpAndSettle();
+        await _pumpSettingsSheet(tester, ThemeMode.dark);
 
         await expectLater(
-          find.byType(SettingsSheet),
+          find.byType(BottomSheet),
           matchesGoldenFile(
             '$_goldenDir/$deviceName/raw/settings_sheet_dark.png',
           ),

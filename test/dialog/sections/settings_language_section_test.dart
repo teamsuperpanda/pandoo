@@ -9,11 +9,17 @@ void main() {
   const options = [
     LanguageOption(tag: 'system', locale: null, displayName: 'System'),
     LanguageOption(tag: 'en', locale: Locale('en'), displayName: 'English'),
-    LanguageOption(tag: 'de', locale: Locale('de'), displayName: 'Deutsch'),
+    LanguageOption(
+      tag: 'de',
+      locale: Locale('de'),
+      displayName: 'Deutsch',
+      englishName: 'German',
+    ),
     LanguageOption(
       tag: 'pt-BR',
       locale: Locale.fromSubtags(languageCode: 'pt', countryCode: 'BR'),
       displayName: 'Português (Brasil)',
+      englishName: 'Portuguese (Brazil)',
     ),
   ];
 
@@ -80,5 +86,24 @@ void main() {
 
     expect(find.byType(RadioListTile<String>), findsNothing);
     expect(find.text('No results'), findsOneWidget);
+  });
+
+  testWidgets('matches the English name and ignores accents', (tester) async {
+    await pumpSection(tester, value: 'system');
+
+    await tester.enterText(find.byKey(const Key('languageSearch')), 'German');
+    await tester.pump();
+
+    expect(find.text('Deutsch'), findsOneWidget);
+    expect(find.byType(RadioListTile<String>), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('languageSearch')),
+      'portugues',
+    );
+    await tester.pump();
+
+    expect(find.text('Português (Brasil)'), findsOneWidget);
+    expect(find.byType(RadioListTile<String>), findsOneWidget);
   });
 }

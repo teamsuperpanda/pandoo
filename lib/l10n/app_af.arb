@@ -97,5 +97,6 @@
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eiers",
     "sampleItemBread": "Brood",
-    "firstRunSkip": "Slaan oor"
+    "firstRunSkip": "Slaan oor",
+    "noResultsTitle": "Geen resultate"
 }

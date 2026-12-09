@@ -39,16 +39,27 @@ class _SettingsLanguageSectionState extends State<SettingsLanguageSection> {
 
   void _onQueryChanged(String value) => setState(() => _query = value);
 
+  /// Matches the endonym, the English name and the tag, ignoring case and
+  /// accents so `Espanol` finds `Español` and `German` finds `Deutsch`.
+  bool _matches(LanguageOption option, String query) {
+    for (final candidate in [
+      option.displayName,
+      option.englishName ?? '',
+      option.tag,
+    ]) {
+      if (foldLanguageName(candidate).contains(query)) return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final query = _query.trim().toLowerCase();
+    final localizations = MaterialLocalizations.of(context);
+    final query = foldLanguageName(_query.trim());
     final options = [
       for (final option in widget.options)
-        if (query.isEmpty ||
-            option.displayName.toLowerCase().contains(query) ||
-            option.tag.toLowerCase().contains(query))
-          option,
+        if (query.isEmpty || _matches(option, query)) option,
     ];
     var current = widget.value;
     for (final option in widget.options) {
@@ -68,12 +79,12 @@ class _SettingsLanguageSectionState extends State<SettingsLanguageSection> {
           decoration: InputDecoration(
             isDense: true,
             prefixIcon: const Icon(Icons.search),
-            hintText: MaterialLocalizations.of(context).searchFieldLabel,
+            hintText: localizations.searchFieldLabel,
             border: const OutlineInputBorder(),
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: l10n.clearSearch,
+                    tooltip: localizations.clearButtonTooltip,
                     icon: const Icon(Icons.clear),
                     onPressed: () {
                       _controller.clear();
@@ -90,21 +101,23 @@ class _SettingsLanguageSectionState extends State<SettingsLanguageSection> {
         else
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 240),
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: options.length,
-              itemBuilder: (context, index) {
-                final option = options[index];
-                return RadioListTile<String>(
-                  contentPadding: EdgeInsets.zero,
-                  value: option.tag,
-                  groupValue: widget.value,
-                  title: Text(option.displayName),
-                  onChanged: (tag) {
-                    if (tag != null) widget.onChanged(tag);
-                  },
-                );
+            child: RadioGroup<String>(
+              groupValue: widget.value,
+              onChanged: (tag) {
+                if (tag != null) widget.onChanged(tag);
               },
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: options.length,
+                itemBuilder: (context, index) {
+                  final option = options[index];
+                  return RadioListTile<String>(
+                    contentPadding: EdgeInsets.zero,
+                    value: option.tag,
+                    title: Text(option.displayName),
+                  );
+                },
+              ),
             ),
           ),
       ],

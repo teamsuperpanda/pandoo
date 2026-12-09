@@ -97,5 +97,6 @@
     "sampleItemMilk": "Piim",
     "sampleItemEggs": "Munad",
     "sampleItemBread": "Leib",
-    "firstRunSkip": "Jäta vahele"
+    "firstRunSkip": "Jäta vahele",
+    "noResultsTitle": "Tulemusi ei ole"
 }

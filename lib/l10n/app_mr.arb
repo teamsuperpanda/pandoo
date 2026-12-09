@@ -97,5 +97,6 @@
     "sampleItemMilk": "दूध",
     "sampleItemEggs": "अंडी",
     "sampleItemBread": "ब्रेड",
-    "firstRunSkip": "वगळा"
+    "firstRunSkip": "वगळा",
+    "noResultsTitle": "कोणतेही निकाल नाहीत"
 }

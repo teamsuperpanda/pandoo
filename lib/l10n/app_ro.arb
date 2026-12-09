@@ -97,5 +97,6 @@
     "sampleItemMilk": "Lapte",
     "sampleItemEggs": "Ouă",
     "sampleItemBread": "Pâine",
-    "firstRunSkip": "Omite"
+    "firstRunSkip": "Omite",
+    "noResultsTitle": "Niciun rezultat"
 }

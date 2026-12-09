@@ -97,5 +97,6 @@
     "sampleItemMilk": "Maito",
     "sampleItemEggs": "Munat",
     "sampleItemBread": "Leipä",
-    "firstRunSkip": "Ohita"
+    "firstRunSkip": "Ohita",
+    "noResultsTitle": "Ei tuloksia"
 }
