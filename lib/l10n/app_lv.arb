@@ -97,5 +97,9 @@
     "sampleItemMilk": "Piens",
     "sampleItemEggs": "Olas",
     "sampleItemBread": "Maize",
-    "firstRunSkip": "Izlaist"
+    "firstRunSkip": "Izlaist",
+    "dueDate": "Termiņš",
+    "dueTime": "Termiņa laiks",
+    "clearDueDate": "Notīrīt termiņu",
+    "sortByDueDate": "Kārtot pēc termiņa"
 }

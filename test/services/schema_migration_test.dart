@@ -77,4 +77,14 @@ void main() {
 
     expect(reached, 5);
   });
+
+  test('maps a migration for every version up to the current one', () {
+    final migrations = buildSchemaMigrations(
+      listsBox: () => throw UnimplementedError('no box needed here'),
+    );
+
+    expect(migrations.keys, [
+      for (var version = 1; version <= currentSchemaVersion; version++) version,
+    ]);
+  });
 }

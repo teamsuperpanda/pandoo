@@ -97,5 +97,9 @@
     "sampleItemMilk": "חלב",
     "sampleItemEggs": "ביצים",
     "sampleItemBread": "לחם",
-    "firstRunSkip": "דלג"
+    "firstRunSkip": "דלג",
+    "dueDate": "תאריך יעד",
+    "dueTime": "שעת יעד",
+    "clearDueDate": "נקה תאריך יעד",
+    "sortByDueDate": "מיון לפי תאריך יעד"
 }

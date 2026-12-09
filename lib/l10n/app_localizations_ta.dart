@@ -416,4 +416,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'காலக்கெடு';
+
+  @override
+  String get dueTime => 'காலக்கெடு நேரம்';
+
+  @override
+  String get clearDueDate => 'காலக்கெடுவை அழி';
+
+  @override
+  String get sortByDueDate => 'காலக்கெடு வரிசைப்படுத்து';
 }

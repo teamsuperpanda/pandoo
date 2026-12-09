@@ -414,4 +414,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'กำหนดส่ง';
+
+  @override
+  String get dueTime => 'เวลากำหนดส่ง';
+
+  @override
+  String get clearDueDate => 'ล้างกำหนดส่ง';
+
+  @override
+  String get sortByDueDate => 'เรียงตามกำหนดส่ง';
 }

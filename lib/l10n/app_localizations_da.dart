@@ -415,4 +415,16 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Forfaldsdato';
+
+  @override
+  String get dueTime => 'Forfaldstid';
+
+  @override
+  String get clearDueDate => 'Ryd forfaldsdato';
+
+  @override
+  String get sortByDueDate => 'Sortér efter forfaldsdato';
 }

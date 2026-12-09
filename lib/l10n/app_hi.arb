@@ -97,5 +97,9 @@
     "sampleItemMilk": "दूध",
     "sampleItemEggs": "अंडे",
     "sampleItemBread": "ब्रेड",
-    "firstRunSkip": "छोड़ें"
+    "firstRunSkip": "छोड़ें",
+    "dueDate": "नियत तारीख",
+    "dueTime": "नियत समय",
+    "clearDueDate": "नियत तारीख हटाएं",
+    "sortByDueDate": "नियत तारीख के अनुसार क्रमबद्ध करें"
 }

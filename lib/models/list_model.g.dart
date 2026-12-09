@@ -68,13 +68,15 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       id: fields[2] as String?,
       completedAt: fields[3] as DateTime?,
       isArchived: fields[4] as bool? ?? false,
+      dueDate: fields[5] as DateTime?,
+      hasDueTime: fields[6] as bool? ?? false,
     );
   }
 
   @override
   void write(BinaryWriter writer, TodoItem obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -84,7 +86,11 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..writeByte(3)
       ..write(obj.completedAt)
       ..writeByte(4)
-      ..write(obj.isArchived);
+      ..write(obj.isArchived)
+      ..writeByte(5)
+      ..write(obj.dueDate)
+      ..writeByte(6)
+      ..write(obj.hasDueTime);
   }
 
   @override

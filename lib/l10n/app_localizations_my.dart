@@ -415,4 +415,16 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'သတ်မှတ်ရက်';
+
+  @override
+  String get dueTime => 'သတ်မှတ်ချိန်';
+
+  @override
+  String get clearDueDate => 'သတ်မှတ်ရက် ရှင်းလင်းရန်';
+
+  @override
+  String get sortByDueDate => 'သတ်မှတ်ရက်အလိုက် စီရန်';
 }

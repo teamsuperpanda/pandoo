@@ -97,5 +97,9 @@
     "sampleItemMilk": "പാൽ",
     "sampleItemEggs": "മുട്ട",
     "sampleItemBread": "ബ്രെഡ്",
-    "firstRunSkip": "ഒഴിവാക്കുക"
+    "firstRunSkip": "ഒഴിവാക്കുക",
+    "dueDate": "അവസാന തീയതി",
+    "dueTime": "അവസാന സമയം",
+    "clearDueDate": "അവസാന തീയതി മായ്ക്കുക",
+    "sortByDueDate": "അവസാന തീയതി അനുസരിച്ച് ക്രമീകരിക്കുക"
 }

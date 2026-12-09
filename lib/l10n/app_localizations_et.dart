@@ -417,4 +417,16 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Tähtaeg';
+
+  @override
+  String get dueTime => 'Tähtaja kellaaeg';
+
+  @override
+  String get clearDueDate => 'Eemalda tähtaeg';
+
+  @override
+  String get sortByDueDate => 'Sorteeri tähtaja järgi';
 }

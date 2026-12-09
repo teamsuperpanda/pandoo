@@ -416,4 +416,16 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'గడువు తేదీ';
+
+  @override
+  String get dueTime => 'గడువు సమయం';
+
+  @override
+  String get clearDueDate => 'గడువు తేదీని తొలగించు';
+
+  @override
+  String get sortByDueDate => 'గడువు తేదీ ప్రకారం క్రమబద్ధీకరించు';
 }

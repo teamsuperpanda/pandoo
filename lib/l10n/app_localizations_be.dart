@@ -417,4 +417,16 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Тэрмін';
+
+  @override
+  String get dueTime => 'Час тэрміну';
+
+  @override
+  String get clearDueDate => 'Ачысціць тэрмін';
+
+  @override
+  String get sortByDueDate => 'Сартаваць па тэрміне';
 }

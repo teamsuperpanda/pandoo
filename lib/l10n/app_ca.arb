@@ -97,5 +97,9 @@
     "sampleItemMilk": "Llet",
     "sampleItemEggs": "Ous",
     "sampleItemBread": "Pa",
-    "firstRunSkip": "Omet"
+    "firstRunSkip": "Omet",
+    "dueDate": "Data de venciment",
+    "dueTime": "Hora de venciment",
+    "clearDueDate": "Esborra la data de venciment",
+    "sortByDueDate": "Ordena per data de venciment"
 }

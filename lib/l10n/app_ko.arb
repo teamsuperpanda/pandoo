@@ -97,5 +97,9 @@
     "sampleItemMilk": "우유",
     "sampleItemEggs": "달걀",
     "sampleItemBread": "빵",
-    "firstRunSkip": "건너뛰기"
+    "firstRunSkip": "건너뛰기",
+    "dueDate": "마감일",
+    "dueTime": "마감 시간",
+    "clearDueDate": "마감일 지우기",
+    "sortByDueDate": "마감일순 정렬"
 }

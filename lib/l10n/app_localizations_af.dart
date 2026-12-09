@@ -417,4 +417,16 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Sperdatum';
+
+  @override
+  String get dueTime => 'Spertyd';
+
+  @override
+  String get clearDueDate => 'Vee sperdatum uit';
+
+  @override
+  String get sortByDueDate => 'Sorteer volgens sperdatum';
 }

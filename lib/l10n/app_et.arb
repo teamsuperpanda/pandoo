@@ -97,5 +97,9 @@
     "sampleItemMilk": "Piim",
     "sampleItemEggs": "Munad",
     "sampleItemBread": "Leib",
-    "firstRunSkip": "Jäta vahele"
+    "firstRunSkip": "Jäta vahele",
+    "dueDate": "Tähtaeg",
+    "dueTime": "Tähtaja kellaaeg",
+    "clearDueDate": "Eemalda tähtaeg",
+    "sortByDueDate": "Sorteeri tähtaja järgi"
 }

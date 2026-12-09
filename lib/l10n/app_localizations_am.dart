@@ -414,4 +414,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'የመጨረሻ ቀን';
+
+  @override
+  String get dueTime => 'የመጨረሻ ሰዓት';
+
+  @override
+  String get clearDueDate => 'የመጨረሻ ቀን አጽዳ';
+
+  @override
+  String get sortByDueDate => 'በመጨረሻ ቀን ደርድር';
 }

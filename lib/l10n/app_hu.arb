@@ -97,5 +97,9 @@
     "sampleItemMilk": "Tej",
     "sampleItemEggs": "Tojás",
     "sampleItemBread": "Kenyér",
-    "firstRunSkip": "Kihagyás"
+    "firstRunSkip": "Kihagyás",
+    "dueDate": "Határidő",
+    "dueTime": "Határidő időpontja",
+    "clearDueDate": "Határidő törlése",
+    "sortByDueDate": "Rendezés határidő szerint"
 }

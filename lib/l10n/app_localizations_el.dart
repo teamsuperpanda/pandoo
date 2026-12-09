@@ -417,4 +417,16 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Ημερομηνία λήξης';
+
+  @override
+  String get dueTime => 'Ώρα λήξης';
+
+  @override
+  String get clearDueDate => 'Εκκαθάριση ημερομηνίας λήξης';
+
+  @override
+  String get sortByDueDate => 'Ταξινόμηση κατά ημερομηνία λήξης';
 }

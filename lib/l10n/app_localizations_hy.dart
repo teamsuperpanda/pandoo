@@ -415,4 +415,16 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Վերջնաժամկետ';
+
+  @override
+  String get dueTime => 'Վերջնաժամկետի ժամ';
+
+  @override
+  String get clearDueDate => 'Մաքրել վերջնաժամկետը';
+
+  @override
+  String get sortByDueDate => 'Դասավորել ըստ վերջնաժամկետի';
 }

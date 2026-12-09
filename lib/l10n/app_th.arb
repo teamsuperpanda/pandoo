@@ -97,5 +97,9 @@
     "sampleItemMilk": "นม",
     "sampleItemEggs": "ไข่",
     "sampleItemBread": "ขนมปัง",
-    "firstRunSkip": "ข้าม"
+    "firstRunSkip": "ข้าม",
+    "dueDate": "กำหนดส่ง",
+    "dueTime": "เวลากำหนดส่ง",
+    "clearDueDate": "ล้างกำหนดส่ง",
+    "sortByDueDate": "เรียงตามกำหนดส่ง"
 }

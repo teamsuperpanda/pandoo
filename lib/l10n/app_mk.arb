@@ -97,5 +97,9 @@
     "sampleItemMilk": "Млеко",
     "sampleItemEggs": "Јајца",
     "sampleItemBread": "Леб",
-    "firstRunSkip": "Прескокни"
+    "firstRunSkip": "Прескокни",
+    "dueDate": "Рок",
+    "dueTime": "Време на рокот",
+    "clearDueDate": "Исчисти рок",
+    "sortByDueDate": "Подреди по рок"
 }

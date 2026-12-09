@@ -410,6 +410,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止时间';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -628,6 +640,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '跳过';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止时间';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -846,6 +870,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '略過';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止時間';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1064,4 +1100,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '略過';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止時間';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '依截止日期排序';
 }

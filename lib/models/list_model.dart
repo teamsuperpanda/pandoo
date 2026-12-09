@@ -90,6 +90,8 @@ class TodoItem {
     String? id,
     this.completedAt,
     this.isArchived = false,
+    this.dueDate,
+    this.hasDueTime = false,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -112,6 +114,14 @@ class TodoItem {
   @HiveField(4)
   final bool isArchived;
 
+  /// The calendar day the item is due on, in local time. Null when undated.
+  @HiveField(5)
+  final DateTime? dueDate;
+
+  /// Whether [dueDate] carries a meaningful time of day.
+  @HiveField(6)
+  final bool hasDueTime;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -119,6 +129,9 @@ class TodoItem {
     DateTime? completedAt,
     bool clearCompletedAt = false,
     bool? isArchived,
+    DateTime? dueDate,
+    bool clearDueDate = false,
+    bool? hasDueTime,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -126,6 +139,8 @@ class TodoItem {
       id: id ?? this.id,
       completedAt: clearCompletedAt ? null : completedAt ?? this.completedAt,
       isArchived: isArchived ?? this.isArchived,
+      dueDate: clearDueDate ? null : dueDate ?? this.dueDate,
+      hasDueTime: hasDueTime ?? this.hasDueTime,
     );
   }
 
@@ -138,7 +153,9 @@ class TodoItem {
           isCompleted == other.isCompleted &&
           id == other.id &&
           completedAt == other.completedAt &&
-          isArchived == other.isArchived;
+          isArchived == other.isArchived &&
+          dueDate == other.dueDate &&
+          hasDueTime == other.hasDueTime;
 
   @override
   int get hashCode =>
@@ -146,5 +163,7 @@ class TodoItem {
       isCompleted.hashCode ^
       id.hashCode ^
       completedAt.hashCode ^
-      isArchived.hashCode;
+      isArchived.hashCode ^
+      dueDate.hashCode ^
+      hasDueTime.hashCode;
 }

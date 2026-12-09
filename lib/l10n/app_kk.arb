@@ -97,5 +97,9 @@
     "sampleItemMilk": "Сүт",
     "sampleItemEggs": "Жұмыртқа",
     "sampleItemBread": "Нан",
-    "firstRunSkip": "Өткізіп жіберу"
+    "firstRunSkip": "Өткізіп жіберу",
+    "dueDate": "Мерзімі",
+    "dueTime": "Мерзім уақыты",
+    "clearDueDate": "Мерзімді тазалау",
+    "sortByDueDate": "Мерзімі бойынша сұрыптау"
 }

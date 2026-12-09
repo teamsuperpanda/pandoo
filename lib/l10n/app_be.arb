@@ -97,5 +97,9 @@
     "sampleItemMilk": "Малако",
     "sampleItemEggs": "Яйкі",
     "sampleItemBread": "Хлеб",
-    "firstRunSkip": "Прапусціць"
+    "firstRunSkip": "Прапусціць",
+    "dueDate": "Тэрмін",
+    "dueTime": "Час тэрміну",
+    "clearDueDate": "Ачысціць тэрмін",
+    "sortByDueDate": "Сартаваць па тэрміне"
 }

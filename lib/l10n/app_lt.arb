@@ -97,5 +97,9 @@
     "sampleItemMilk": "Pienas",
     "sampleItemEggs": "Kiaušiniai",
     "sampleItemBread": "Duona",
-    "firstRunSkip": "Praleisti"
+    "firstRunSkip": "Praleisti",
+    "dueDate": "Terminas",
+    "dueTime": "Termino laikas",
+    "clearDueDate": "Išvalyti terminą",
+    "sortByDueDate": "Rikiuoti pagal terminą"
 }

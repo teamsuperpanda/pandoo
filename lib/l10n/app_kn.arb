@@ -97,5 +97,9 @@
     "sampleItemMilk": "ಹಾಲು",
     "sampleItemEggs": "ಮೊಟ್ಟೆ",
     "sampleItemBread": "ಬ್ರೆಡ್",
-    "firstRunSkip": "ಬಿಟ್ಟುಬಿಡಿ"
+    "firstRunSkip": "ಬಿಟ್ಟುಬಿಡಿ",
+    "dueDate": "ಗಡುವು",
+    "dueTime": "ಗಡುವಿನ ಸಮಯ",
+    "clearDueDate": "ಗಡುವು ತೆರವುಗೊಳಿಸಿ",
+    "sortByDueDate": "ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
 }

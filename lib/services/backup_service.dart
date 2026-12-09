@@ -78,6 +78,8 @@ Map<String, Object?> buildBackupDocument({
                 'isCompleted': item.isCompleted,
                 'isArchived': item.isArchived,
                 'completedAt': item.completedAt?.toUtc().toIso8601String(),
+                'dueDate': item.dueDate?.toUtc().toIso8601String(),
+                'hasDueTime': item.hasDueTime,
               },
           ],
         },
@@ -477,6 +479,8 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
     isCompleted: isCompleted,
     isArchived: _optionalBool(json['isArchived'], 'Backup item isArchived'),
     completedAt: _optionalDate(completedAtRaw, 'Backup item completedAt'),
+    dueDate: _optionalDate(json['dueDate'], 'Backup item dueDate'),
+    hasDueTime: _optionalBool(json['hasDueTime'], 'Backup item hasDueTime'),
   );
 }
 

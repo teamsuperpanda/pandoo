@@ -97,5 +97,9 @@
     "sampleItemMilk": "Lapte",
     "sampleItemEggs": "Ouă",
     "sampleItemBread": "Pâine",
-    "firstRunSkip": "Omite"
+    "firstRunSkip": "Omite",
+    "dueDate": "Data scadenței",
+    "dueTime": "Ora scadenței",
+    "clearDueDate": "Șterge data scadenței",
+    "sortByDueDate": "Sortează după data scadenței"
 }

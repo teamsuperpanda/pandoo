@@ -97,5 +97,9 @@
     "sampleItemMilk": "دودھ",
     "sampleItemEggs": "انڈے",
     "sampleItemBread": "روٹی",
-    "firstRunSkip": "چھوڑیں"
+    "firstRunSkip": "چھوڑیں",
+    "dueDate": "آخری تاریخ",
+    "dueTime": "آخری وقت",
+    "clearDueDate": "آخری تاریخ صاف کریں",
+    "sortByDueDate": "آخری تاریخ کے مطابق ترتیب دیں"
 }

@@ -97,5 +97,9 @@
     "sampleItemMilk": "Gatas",
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
-    "firstRunSkip": "Laktawan"
+    "firstRunSkip": "Laktawan",
+    "dueDate": "Petsa ng takdang araw",
+    "dueTime": "Oras ng takdang araw",
+    "clearDueDate": "Alisin ang takdang araw",
+    "sortByDueDate": "Ayusin ayon sa takdang araw"
 }

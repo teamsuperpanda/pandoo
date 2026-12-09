@@ -21,18 +21,18 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed\r\n'
-        '"buy milk, bread",false\r\n'
-        '"say ""hi""",true\r\n'
-        '"line one\nline two",false\r\n'
-        'plain,false\r\n',
+        'text,completed,dueDate\r\n'
+        '"buy milk, bread",false,\r\n'
+        '"say ""hi""",true,\r\n'
+        '"line one\nline two",false,\r\n'
+        'plain,false,\r\n',
       );
     });
 
     test('writes only the header for an empty list', () {
       expect(
         buildListCsv(ListModel(name: 'Empty', order: 0)),
-        'text,completed\r\n',
+        'text,completed,dueDate\r\n',
       );
     });
 
@@ -46,7 +46,26 @@ void main() {
         ],
       );
 
-      expect(buildListCsv(list), 'text,completed\r\nlive,false\r\n');
+      expect(buildListCsv(list), 'text,completed,dueDate\r\nlive,false,\r\n');
+    });
+
+    test('writes the due date as an ISO 8601 UTC instant', () {
+      final list = ListModel(
+        name: 'Dated',
+        order: 0,
+        items: [
+          TodoItem(text: 'later', dueDate: DateTime(2026, 12, 9, 14, 30)),
+          TodoItem(text: 'undated'),
+        ],
+      );
+
+      final dueDate = DateTime(2026, 12, 9, 14, 30).toUtc().toIso8601String();
+      expect(
+        buildListCsv(list),
+        'text,completed,dueDate\r\n'
+        'later,false,$dueDate\r\n'
+        'undated,false,\r\n',
+      );
     });
   });
 
@@ -70,7 +89,7 @@ void main() {
       expect(bytes.sublist(0, 3), [0xEF, 0xBB, 0xBF]);
       expect(
         utf8.decode(bytes.sublist(3)),
-        'text,completed\r\n"Milk, eggs",false\r\n',
+        'text,completed,dueDate\r\n"Milk, eggs",false,\r\n',
       );
     });
 

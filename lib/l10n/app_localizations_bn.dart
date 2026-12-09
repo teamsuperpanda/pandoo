@@ -415,4 +415,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'সময়সীমা';
+
+  @override
+  String get dueTime => 'সময়সীমার সময়';
+
+  @override
+  String get clearDueDate => 'সময়সীমা মুছুন';
+
+  @override
+  String get sortByDueDate => 'সময়সীমা অনুযায়ী সাজান';
 }

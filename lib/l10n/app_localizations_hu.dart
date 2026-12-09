@@ -415,4 +415,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Határidő';
+
+  @override
+  String get dueTime => 'Határidő időpontja';
+
+  @override
+  String get clearDueDate => 'Határidő törlése';
+
+  @override
+  String get sortByDueDate => 'Rendezés határidő szerint';
 }

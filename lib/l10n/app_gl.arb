@@ -97,5 +97,9 @@
     "sampleItemMilk": "Leite",
     "sampleItemEggs": "Ovos",
     "sampleItemBread": "Pan",
-    "firstRunSkip": "Omitir"
+    "firstRunSkip": "Omitir",
+    "dueDate": "Data de vencemento",
+    "dueTime": "Hora de vencemento",
+    "clearDueDate": "Borrar a data de vencemento",
+    "sortByDueDate": "Ordenar por data de vencemento"
 }

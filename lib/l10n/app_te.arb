@@ -97,5 +97,9 @@
     "sampleItemMilk": "పాలు",
     "sampleItemEggs": "గుడ్లు",
     "sampleItemBread": "బ్రెడ్",
-    "firstRunSkip": "దాటవేయి"
+    "firstRunSkip": "దాటవేయి",
+    "dueDate": "గడువు తేదీ",
+    "dueTime": "గడువు సమయం",
+    "clearDueDate": "గడువు తేదీని తొలగించు",
+    "sortByDueDate": "గడువు తేదీ ప్రకారం క్రమబద్ధీకరించు"
 }

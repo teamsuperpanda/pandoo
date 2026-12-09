@@ -417,4 +417,16 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Termín';
+
+  @override
+  String get dueTime => 'Čas termínu';
+
+  @override
+  String get clearDueDate => 'Vymazať termín';
+
+  @override
+  String get sortByDueDate => 'Zoradiť podľa termínu';
 }

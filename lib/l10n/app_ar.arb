@@ -97,5 +97,9 @@
     "sampleItemMilk": "حليب",
     "sampleItemEggs": "بيض",
     "sampleItemBread": "خبز",
-    "firstRunSkip": "تخطٍّ"
+    "firstRunSkip": "تخطٍّ",
+    "dueDate": "تاريخ الاستحقاق",
+    "dueTime": "وقت الاستحقاق",
+    "clearDueDate": "مسح تاريخ الاستحقاق",
+    "sortByDueDate": "الترتيب حسب تاريخ الاستحقاق"
 }

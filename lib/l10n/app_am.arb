@@ -97,5 +97,9 @@
     "sampleItemMilk": "ወተት",
     "sampleItemEggs": "እንቁላል",
     "sampleItemBread": "ዳቦ",
-    "firstRunSkip": "ዝለል"
+    "firstRunSkip": "ዝለል",
+    "dueDate": "የመጨረሻ ቀን",
+    "dueTime": "የመጨረሻ ሰዓት",
+    "clearDueDate": "የመጨረሻ ቀን አጽዳ",
+    "sortByDueDate": "በመጨረሻ ቀን ደርድር"
 }

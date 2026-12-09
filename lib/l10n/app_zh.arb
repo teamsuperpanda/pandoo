@@ -97,5 +97,9 @@
     "sampleItemMilk": "牛奶",
     "sampleItemEggs": "鸡蛋",
     "sampleItemBread": "面包",
-    "firstRunSkip": "跳过"
+    "firstRunSkip": "跳过",
+    "dueDate": "截止日期",
+    "dueTime": "截止时间",
+    "clearDueDate": "清除截止日期",
+    "sortByDueDate": "按截止日期排序"
 }

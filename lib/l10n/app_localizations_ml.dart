@@ -415,4 +415,16 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'അവസാന തീയതി';
+
+  @override
+  String get dueTime => 'അവസാന സമയം';
+
+  @override
+  String get clearDueDate => 'അവസാന തീയതി മായ്ക്കുക';
+
+  @override
+  String get sortByDueDate => 'അവസാന തീയതി അനുസരിച്ച് ക്രമീകരിക്കുക';
 }

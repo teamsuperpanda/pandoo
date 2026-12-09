@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:intl/intl.dart';
+import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -52,6 +54,7 @@ class _DetailScreenState extends State<DetailScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
+  bool _sortByDueDate = false;
 
   @override
   void initState() {
@@ -74,6 +77,10 @@ class _DetailScreenState extends State<DetailScreen> {
   void _clearSearch() {
     _searchController.clear();
     setState(() => _searchQuery = '');
+  }
+
+  void _toggleSortByDueDate() {
+    setState(() => _sortByDueDate = !_sortByDueDate);
   }
 
   @override
@@ -143,6 +150,11 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
             tooltip: context.l10n.moreOptions,
             itemBuilder: (context) => [
+              CheckedPopupMenuItem<void>(
+                checked: _sortByDueDate,
+                onTap: _toggleSortByDueDate,
+                child: Text(context.l10n.sortByDueDate),
+              ),
               PopupMenuItem<void>(
                 onTap: () => unawaited(_exportCsv()),
                 child: Text(context.l10n.exportCsv),
@@ -188,6 +200,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
+                  sortByDueDate: _sortByDueDate,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
                 ),
@@ -382,6 +395,7 @@ class _TodoListView extends StatefulWidget {
     required this.listTitle,
     required this.storage,
     required this.searchQuery,
+    required this.sortByDueDate,
     required this.onAddItem,
     required this.onClearSearch,
   });
@@ -389,6 +403,7 @@ class _TodoListView extends StatefulWidget {
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
+  final bool sortByDueDate;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
 
@@ -416,7 +431,8 @@ class _TodoListViewState extends State<_TodoListView> {
   void didUpdateWidget(covariant _TodoListView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listTitle != widget.listTitle ||
-        oldWidget.searchQuery != widget.searchQuery) {
+        oldWidget.searchQuery != widget.searchQuery ||
+        oldWidget.sortByDueDate != widget.sortByDueDate) {
       _reset(_visibleItems());
     }
   }
@@ -432,8 +448,8 @@ class _TodoListViewState extends State<_TodoListView> {
     if (list == null) return const [];
     final visible = list.items.where((item) => !item.isArchived);
     final ordered = <TodoItem>[
-      ...visible.where((item) => !item.isCompleted),
-      ...visible.where((item) => item.isCompleted),
+      ..._sortGroup(visible.where((item) => !item.isCompleted)),
+      ..._sortGroup(visible.where((item) => item.isCompleted)),
     ];
     final query = widget.searchQuery.trim().toLowerCase();
     if (query.isEmpty) return ordered;
@@ -441,6 +457,9 @@ class _TodoListViewState extends State<_TodoListView> {
         .where((item) => item.text.toLowerCase().contains(query))
         .toList();
   }
+
+  Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) =>
+      widget.sortByDueDate ? sortedByDueDate(items) : items;
 
   void _reset(List<TodoItem> items) {
     _items = items;
@@ -560,13 +579,35 @@ class _TodoListViewState extends State<_TodoListView> {
       key: ValueKey(item.id),
       title: item.text,
       isCompleted: item.isCompleted,
+      dueDate: item.dueDate,
+      hasDueTime: item.hasDueTime,
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
       onDelete: () => _deleteItem(item),
       onSaveText: (newText) => _saveItemText(item, newText),
       onToggle: () => _toggleItem(item),
+      onSetDueDate: (dueDate, {required hasTime}) =>
+          _setDueDate(item, dueDate, hasTime: hasTime),
     );
+  }
+
+  Future<bool> _setDueDate(
+    TodoItem item,
+    DateTime? dueDate, {
+    required bool hasTime,
+  }) async {
+    final result = await widget.storage.setItemDueDate(
+      widget.listTitle,
+      item.id,
+      dueDate,
+      hasTime: hasTime,
+    );
+    if (result is StorageFailure) {
+      _showStorageError();
+      return false;
+    }
+    return true;
   }
 
   Widget _buildState() {
@@ -717,17 +758,24 @@ class _TodoItemTile extends StatefulWidget {
     required this.onToggle,
     required this.onDelete,
     required this.onSaveText,
+    required this.onSetDueDate,
+    this.dueDate,
+    this.hasDueTime = false,
     super.key,
   });
 
   final String title;
   final bool isCompleted;
+  final DateTime? dueDate;
+  final bool hasDueTime;
   final String itemId;
   final String listTitle;
   final StorageService storage;
   final Future<bool> Function() onToggle;
   final Future<bool> Function() onDelete;
   final Future<bool> Function(String newText) onSaveText;
+  final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
+  onSetDueDate;
 
   @override
   State<_TodoItemTile> createState() => _TodoItemTileState();
@@ -821,6 +869,71 @@ class _TodoItemTileState extends State<_TodoItemTile>
   bool _isValid(String text) =>
       text.isNotEmpty && text.length <= TodoItem.maxTextLength;
 
+  String _formatDueDate(BuildContext context) {
+    final local = widget.dueDate!.toLocal();
+    final locale = Localizations.localeOf(context).toString();
+    final date = DateFormat.yMMMd(locale).format(local);
+    if (!widget.hasDueTime) return date;
+    final time = MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(TimeOfDay.fromDateTime(local));
+    return '$date $time';
+  }
+
+  Color _dueDateColor(ColorScheme colors) {
+    return switch (dueDateStatus(widget.dueDate!, DateTime.now())) {
+      DueDateStatus.overdue => colors.error,
+      DueDateStatus.today => colors.primary,
+      DueDateStatus.upcoming => colors.onSurfaceVariant,
+    };
+  }
+
+  Future<void> _pickDueDate() async {
+    final now = DateTime.now();
+    final current = widget.dueDate?.toLocal();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: current ?? now,
+      firstDate: DateTime(now.year - 5),
+      lastDate: DateTime(now.year + 20),
+    );
+    if (picked == null || !mounted) return;
+    final time = widget.hasDueTime && current != null
+        ? TimeOfDay.fromDateTime(current)
+        : null;
+    await widget.onSetDueDate(
+      DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        time?.hour ?? 0,
+        time?.minute ?? 0,
+      ),
+      hasTime: time != null,
+    );
+  }
+
+  Future<void> _pickDueTime() async {
+    final current = widget.dueDate!.toLocal();
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(current),
+    );
+    if (picked == null || !mounted) return;
+    await widget.onSetDueDate(
+      DateTime(
+        current.year,
+        current.month,
+        current.day,
+        picked.hour,
+        picked.minute,
+      ),
+      hasTime: true,
+    );
+  }
+
+  Future<void> _clearDueDate() => widget.onSetDueDate(null, hasTime: false);
+
   Future<void> _confirmDelete() async {
     final confirmed =
         await showDialog<bool>(
@@ -858,39 +971,77 @@ class _TodoItemTileState extends State<_TodoItemTile>
       type: MaterialType.transparency,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: TextField(
-                key: Key('editItemField-${widget.itemId}'),
-                controller: _controller,
-                focusNode: _editFocusNode,
-                autofocus: true,
-                maxLength: TodoItem.maxTextLength,
-                buildCounter:
-                    (
-                      context, {
-                      required currentLength,
-                      required isFocused,
-                      required maxLength,
-                    }) => null,
-                onSubmitted: (_) => unawaited(_save()),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: Key('editItemField-${widget.itemId}'),
+                    controller: _controller,
+                    focusNode: _editFocusNode,
+                    autofocus: true,
+                    maxLength: TodoItem.maxTextLength,
+                    buildCounter:
+                        (
+                          context, {
+                          required currentLength,
+                          required isFocused,
+                          required maxLength,
+                        }) => null,
+                    onSubmitted: (_) => unawaited(_save()),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: l10n.cancel,
+                  onPressed: _cancel,
+                ),
+                ListenableBuilder(
+                  listenable: _controller,
+                  builder: (context, _) => IconButton(
+                    icon: const Icon(Icons.check),
+                    tooltip: localizations.saveButtonLabel,
+                    onPressed: _isValid(_controller.text.trim())
+                        ? () => unawaited(_save())
+                        : null,
+                  ),
+                ),
+              ],
             ),
-            IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.cancel,
-              onPressed: _cancel,
-            ),
-            ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) => IconButton(
-                icon: const Icon(Icons.check),
-                tooltip: localizations.saveButtonLabel,
-                onPressed: _isValid(_controller.text.trim())
-                    ? () => unawaited(_save())
-                    : null,
-              ),
+            Row(
+              children: [
+                TextButton.icon(
+                  key: Key('dueDateButton-${widget.itemId}'),
+                  onPressed: () => unawaited(_pickDueDate()),
+                  icon: const Icon(Icons.event),
+                  label: Text(
+                    widget.dueDate == null
+                        ? l10n.dueDate
+                        : _formatDueDate(context),
+                    style: widget.dueDate == null
+                        ? null
+                        : TextStyle(
+                            color: _dueDateColor(Theme.of(context).colorScheme),
+                          ),
+                  ),
+                ),
+                if (widget.dueDate != null) ...[
+                  IconButton(
+                    key: Key('dueTimeButton-${widget.itemId}'),
+                    icon: const Icon(Icons.schedule),
+                    tooltip: l10n.dueTime,
+                    onPressed: () => unawaited(_pickDueTime()),
+                  ),
+                  IconButton(
+                    key: Key('clearDueDateButton-${widget.itemId}'),
+                    icon: const Icon(Icons.clear),
+                    tooltip: l10n.clearDueDate,
+                    onPressed: () => unawaited(_clearDueDate()),
+                  ),
+                ],
+              ],
             ),
           ],
         ),
@@ -956,6 +1107,18 @@ class _TodoItemTileState extends State<_TodoItemTile>
                     child: Text(widget.title),
                   ),
                 ),
+                subtitle: widget.dueDate == null
+                    ? null
+                    : Text(
+                        _formatDueDate(context),
+                        key: Key('dueDateLabel-${widget.itemId}'),
+                        style: TextStyle(
+                          color: _dueDateColor(theme.colorScheme),
+                          decoration: completed
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
+                      ),
               ),
             ),
           );

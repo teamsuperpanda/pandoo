@@ -97,5 +97,9 @@
     "sampleItemMilk": "Lait",
     "sampleItemEggs": "Œufs",
     "sampleItemBread": "Pain",
-    "firstRunSkip": "Ignorer"
+    "firstRunSkip": "Ignorer",
+    "dueDate": "Date d'échéance",
+    "dueTime": "Heure d'échéance",
+    "clearDueDate": "Effacer la date d'échéance",
+    "sortByDueDate": "Trier par date d'échéance"
 }

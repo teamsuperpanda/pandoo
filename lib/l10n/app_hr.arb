@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mlijeko",
     "sampleItemEggs": "Jaja",
     "sampleItemBread": "Kruh",
-    "firstRunSkip": "Preskoči"
+    "firstRunSkip": "Preskoči",
+    "dueDate": "Rok dospijeća",
+    "dueTime": "Vrijeme dospijeća",
+    "clearDueDate": "Očisti rok dospijeća",
+    "sortByDueDate": "Sortiraj po roku dospijeća"
 }

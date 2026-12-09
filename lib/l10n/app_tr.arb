@@ -97,5 +97,9 @@
     "sampleItemMilk": "Süt",
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Ekmek",
-    "firstRunSkip": "Atla"
+    "firstRunSkip": "Atla",
+    "dueDate": "Bitiş tarihi",
+    "dueTime": "Bitiş saati",
+    "clearDueDate": "Bitiş tarihini temizle",
+    "sortByDueDate": "Bitiş tarihine göre sırala"
 }

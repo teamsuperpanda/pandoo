@@ -97,5 +97,9 @@
     "sampleItemMilk": "Sữa",
     "sampleItemEggs": "Trứng",
     "sampleItemBread": "Bánh mì",
-    "firstRunSkip": "Bỏ qua"
+    "firstRunSkip": "Bỏ qua",
+    "dueDate": "Ngày đến hạn",
+    "dueTime": "Giờ đến hạn",
+    "clearDueDate": "Xóa ngày đến hạn",
+    "sortByDueDate": "Sắp xếp theo ngày đến hạn"
 }

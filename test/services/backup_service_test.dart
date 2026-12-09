@@ -183,6 +183,38 @@ void main() {
       }
     }, timeout: const Timeout(Duration(seconds: 30)));
 
+    test('round-trips a due date as a UTC instant', () {
+      final due = DateTime(2026, 12, 9, 14, 30);
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Dated',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', dueDate: due, hasDueTime: true),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 4,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['dueDate'], due.toUtc().toIso8601String());
+      expect((exported.first as Map)['hasDueTime'], isTrue);
+
+      final parsed = parseBackup(jsonEncode(document));
+      final items = parsed.lists.single.items;
+      expect(items.first.dueDate, due.toUtc());
+      expect(items.first.dueDate!.toLocal(), due);
+      expect(items.first.hasDueTime, isTrue);
+      expect(items.last.dueDate, isNull);
+      expect(items.last.hasDueTime, isFalse);
+    });
+
     test(
       'backupFileName includes the export date and an optional sequence',
       () {

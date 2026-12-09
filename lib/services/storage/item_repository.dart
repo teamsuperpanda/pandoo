@@ -20,6 +20,12 @@ abstract interface class ItemRepository {
     String itemId, {
     required bool archived,
   });
+  Future<StorageResult> setDueDate(
+    String listName,
+    String itemId,
+    DateTime? dueDate, {
+    required bool hasTime,
+  });
 }
 
 class HiveItemRepository implements ItemRepository {
@@ -168,6 +174,34 @@ class HiveItemRepository implements ItemRepository {
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;
           return item.copyWith(isArchived: archived);
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Sets or clears [itemId]'s due date, keeping every other field.
+  @override
+  Future<StorageResult> setDueDate(
+    String listName,
+    String itemId,
+    DateTime? dueDate, {
+    required bool hasTime,
+  }) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(
+            dueDate: dueDate,
+            clearDueDate: dueDate == null,
+            hasDueTime: dueDate != null && hasTime,
+          );
         }).toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

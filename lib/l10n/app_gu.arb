@@ -97,5 +97,9 @@
     "sampleItemMilk": "દૂધ",
     "sampleItemEggs": "ઇંડા",
     "sampleItemBread": "બ્રેડ",
-    "firstRunSkip": "છોડી દો"
+    "firstRunSkip": "છોડી દો",
+    "dueDate": "સમયમર્યાદા",
+    "dueTime": "સમયમર્યાદાનો સમય",
+    "clearDueDate": "સમયમર્યાદા સાફ કરો",
+    "sortByDueDate": "સમયમર્યાદા પ્રમાણે ગોઠવો"
 }

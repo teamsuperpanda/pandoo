@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mælk",
     "sampleItemEggs": "Æg",
     "sampleItemBread": "Brød",
-    "firstRunSkip": "Spring over"
+    "firstRunSkip": "Spring over",
+    "dueDate": "Forfaldsdato",
+    "dueTime": "Forfaldstid",
+    "clearDueDate": "Ryd forfaldsdato",
+    "sortByDueDate": "Sortér efter forfaldsdato"
 }

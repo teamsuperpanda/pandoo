@@ -417,4 +417,16 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Epemuga';
+
+  @override
+  String get dueTime => 'Epemugaren ordua';
+
+  @override
+  String get clearDueDate => 'Garbitu epemuga';
+
+  @override
+  String get sortByDueDate => 'Ordenatu epemugaren arabera';
 }

@@ -23,6 +23,8 @@ void main() {
     expect(item.id, 'legacy-id');
     expect(item.completedAt, isNull);
     expect(item.isArchived, isFalse);
+    expect(item.dueDate, isNull);
+    expect(item.hasDueTime, isFalse);
   });
 
   group('ListModel', () {
@@ -143,6 +145,35 @@ void main() {
       final item = TodoItem(text: 'Test');
       expect(item.isArchived, isFalse);
       expect(item.copyWith(isArchived: true).isArchived, isTrue);
+    });
+
+    test('starts undated and copyWith sets, keeps and clears the due date', () {
+      final item = TodoItem(text: 'Test');
+      expect(item.dueDate, isNull);
+      expect(item.hasDueTime, isFalse);
+
+      final scheduled = item.copyWith(
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      expect(scheduled.dueDate, DateTime(2026, 12, 9, 14, 30));
+      expect(scheduled.hasDueTime, isTrue);
+      expect(scheduled.copyWith(text: 'Renamed').dueDate, scheduled.dueDate);
+
+      final cleared = scheduled.copyWith(clearDueDate: true, hasDueTime: false);
+      expect(cleared.dueDate, isNull);
+      expect(cleared.hasDueTime, isFalse);
+    });
+
+    test('a due date takes part in equality', () {
+      final dated = TodoItem(
+        text: 'Test',
+        id: 'same',
+        dueDate: DateTime(2026, 12, 9),
+      );
+      final undated = TodoItem(text: 'Test', id: 'same');
+
+      expect(dated, isNot(equals(undated)));
     });
 
     test(

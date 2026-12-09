@@ -97,5 +97,9 @@
     "sampleItemMilk": "Latte",
     "sampleItemEggs": "Uova",
     "sampleItemBread": "Pane",
-    "firstRunSkip": "Salta"
+    "firstRunSkip": "Salta",
+    "dueDate": "Data di scadenza",
+    "dueTime": "Ora di scadenza",
+    "clearDueDate": "Cancella data di scadenza",
+    "sortByDueDate": "Ordina per data di scadenza"
 }

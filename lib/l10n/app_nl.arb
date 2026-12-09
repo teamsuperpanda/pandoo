@@ -97,5 +97,9 @@
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eieren",
     "sampleItemBread": "Brood",
-    "firstRunSkip": "Overslaan"
+    "firstRunSkip": "Overslaan",
+    "dueDate": "Vervaldatum",
+    "dueTime": "Vervaltijd",
+    "clearDueDate": "Vervaldatum wissen",
+    "sortByDueDate": "Sorteren op vervaldatum"
 }

@@ -412,4 +412,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => '마감일';
+
+  @override
+  String get dueTime => '마감 시간';
+
+  @override
+  String get clearDueDate => '마감일 지우기';
+
+  @override
+  String get sortByDueDate => '마감일순 정렬';
 }

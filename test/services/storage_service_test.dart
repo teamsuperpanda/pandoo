@@ -527,4 +527,81 @@ void main() {
       'C',
     ]);
   });
+
+  group('setItemDueDate', () {
+    test('sets the date and time and keeps every other field', () async {
+      final original = TodoItem(
+        text: 'Milk',
+        isCompleted: true,
+        completedAt: DateTime(2026, 12, 2),
+      );
+      await mockBox.putList(
+        ListModel(name: 'Test', order: 0, items: [original]),
+      );
+
+      final result = await storage.setItemDueDate(
+        'Test',
+        original.id,
+        DateTime(2026, 12, 9, 14, 30),
+        hasTime: true,
+      );
+
+      expect(result, isA<StorageSuccess>());
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.dueDate, DateTime(2026, 12, 9, 14, 30));
+      expect(updated.hasDueTime, isTrue);
+      expect(updated.text, 'Milk');
+      expect(updated.isCompleted, isTrue);
+      expect(updated.completedAt, DateTime(2026, 12, 2));
+      expect(updated.id, original.id);
+    });
+
+    test('a date without a time drops a time the item already had', () async {
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 12, 10),
+        hasTime: false,
+      );
+
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.dueDate, DateTime(2026, 12, 10));
+      expect(updated.hasDueTime, isFalse);
+    });
+
+    test('clearing the date clears the time flag too', () async {
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      await storage.setItemDueDate('Test', item.id, null, hasTime: false);
+
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.dueDate, isNull);
+      expect(updated.hasDueTime, isFalse);
+    });
+
+    test('rejects a missing item without rewriting the list', () async {
+      await storage.addList('Test');
+
+      final result = await storage.setItemDueDate(
+        'Test',
+        'missing',
+        DateTime(2026, 12, 9),
+        hasTime: false,
+      );
+
+      expect(result, isA<StorageRejected>());
+    });
+  });
 }

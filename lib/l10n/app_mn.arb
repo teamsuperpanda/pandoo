@@ -97,5 +97,9 @@
     "sampleItemMilk": "Сүү",
     "sampleItemEggs": "Өндөг",
     "sampleItemBread": "Талх",
-    "firstRunSkip": "Алгасах"
+    "firstRunSkip": "Алгасах",
+    "dueDate": "Хугацаа",
+    "dueTime": "Хугацааны цаг",
+    "clearDueDate": "Хугацааг арилгах",
+    "sortByDueDate": "Хугацаагаар эрэмбэлэх"
 }

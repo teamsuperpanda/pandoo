@@ -417,6 +417,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -642,6 +654,18 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -867,4 +891,16 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
 }

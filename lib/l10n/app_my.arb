@@ -97,5 +97,9 @@
     "sampleItemMilk": "နို့",
     "sampleItemEggs": "ကြက်ဥ",
     "sampleItemBread": "ပေါင်မုန့်",
-    "firstRunSkip": "ကျော်မည်"
+    "firstRunSkip": "ကျော်မည်",
+    "dueDate": "သတ်မှတ်ရက်",
+    "dueTime": "သတ်မှတ်ချိန်",
+    "clearDueDate": "သတ်မှတ်ရက် ရှင်းလင်းရန်",
+    "sortByDueDate": "သတ်မှတ်ရက်အလိုက် စီရန်"
 }

@@ -97,5 +97,9 @@
     "sampleItemMilk": "பால்",
     "sampleItemEggs": "முட்டை",
     "sampleItemBread": "ரொட்டி",
-    "firstRunSkip": "தவிர்"
+    "firstRunSkip": "தவிர்",
+    "dueDate": "காலக்கெடு",
+    "dueTime": "காலக்கெடு நேரம்",
+    "clearDueDate": "காலக்கெடுவை அழி",
+    "sortByDueDate": "காலக்கெடு வரிசைப்படுத்து"
 }

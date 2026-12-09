@@ -211,5 +211,9 @@
             "query": {}
         }
     },
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "dueDate": "Due date",
+    "dueTime": "Due time",
+    "clearDueDate": "Clear due date",
+    "sortByDueDate": "Sort by due date"
 }

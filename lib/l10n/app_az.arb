@@ -97,5 +97,9 @@
     "sampleItemMilk": "Süd",
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Çörək",
-    "firstRunSkip": "Keç"
+    "firstRunSkip": "Keç",
+    "dueDate": "Son tarix",
+    "dueTime": "Son vaxt",
+    "clearDueDate": "Son tarixi sil",
+    "sortByDueDate": "Son tarixə görə çeşidlə"
 }

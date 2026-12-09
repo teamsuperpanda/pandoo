@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mléko",
     "sampleItemEggs": "Vejce",
     "sampleItemBread": "Chléb",
-    "firstRunSkip": "Přeskočit"
+    "firstRunSkip": "Přeskočit",
+    "dueDate": "Termín",
+    "dueTime": "Čas termínu",
+    "clearDueDate": "Vymazat termín",
+    "sortByDueDate": "Seřadit podle termínu"
 }

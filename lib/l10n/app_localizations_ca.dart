@@ -417,4 +417,16 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Data de venciment';
+
+  @override
+  String get dueTime => 'Hora de venciment';
+
+  @override
+  String get clearDueDate => 'Esborra la data de venciment';
+
+  @override
+  String get sortByDueDate => 'Ordena per data de venciment';
 }

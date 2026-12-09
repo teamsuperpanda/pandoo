@@ -97,5 +97,9 @@
     "sampleItemMilk": "شیر",
     "sampleItemEggs": "تخم‌مرغ",
     "sampleItemBread": "نان",
-    "firstRunSkip": "رد کردن"
+    "firstRunSkip": "رد کردن",
+    "dueDate": "تاریخ سررسید",
+    "dueTime": "زمان سررسید",
+    "clearDueDate": "پاک کردن تاریخ سررسید",
+    "sortByDueDate": "مرتب‌سازی بر اساس تاریخ سررسید"
 }

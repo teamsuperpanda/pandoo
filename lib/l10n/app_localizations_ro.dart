@@ -417,4 +417,16 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Data scadenței';
+
+  @override
+  String get dueTime => 'Ora scadenței';
+
+  @override
+  String get clearDueDate => 'Șterge data scadenței';
+
+  @override
+  String get sortByDueDate => 'Sortează după data scadenței';
 }

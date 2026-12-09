@@ -97,5 +97,9 @@
     "sampleItemMilk": "Γάλα",
     "sampleItemEggs": "Αυγά",
     "sampleItemBread": "Ψωμί",
-    "firstRunSkip": "Παράλειψη"
+    "firstRunSkip": "Παράλειψη",
+    "dueDate": "Ημερομηνία λήξης",
+    "dueTime": "Ώρα λήξης",
+    "clearDueDate": "Εκκαθάριση ημερομηνίας λήξης",
+    "sortByDueDate": "Ταξινόμηση κατά ημερομηνία λήξης"
 }

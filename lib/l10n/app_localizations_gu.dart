@@ -415,4 +415,16 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'સમયમર્યાદા';
+
+  @override
+  String get dueTime => 'સમયમર્યાદાનો સમય';
+
+  @override
+  String get clearDueDate => 'સમયમર્યાદા સાફ કરો';
+
+  @override
+  String get sortByDueDate => 'સમયમર્યાદા પ્રમાણે ગોઠવો';
 }

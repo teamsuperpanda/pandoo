@@ -97,5 +97,9 @@
     "sampleItemMilk": "Esnea",
     "sampleItemEggs": "Arrautzak",
     "sampleItemBread": "Ogia",
-    "firstRunSkip": "Saltatu"
+    "firstRunSkip": "Saltatu",
+    "dueDate": "Epemuga",
+    "dueTime": "Epemugaren ordua",
+    "clearDueDate": "Garbitu epemuga",
+    "sortByDueDate": "Ordenatu epemugaren arabera"
 }

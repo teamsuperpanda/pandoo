@@ -417,4 +417,16 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Rok zapadlosti';
+
+  @override
+  String get dueTime => 'Čas zapadlosti';
+
+  @override
+  String get clearDueDate => 'Počisti rok zapadlosti';
+
+  @override
+  String get sortByDueDate => 'Razvrsti po roku zapadlosti';
 }

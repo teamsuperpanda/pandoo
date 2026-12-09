@@ -97,5 +97,9 @@
     "sampleItemMilk": "দুধ",
     "sampleItemEggs": "ডিম",
     "sampleItemBread": "রুটি",
-    "firstRunSkip": "এড়িয়ে যান"
+    "firstRunSkip": "এড়িয়ে যান",
+    "dueDate": "সময়সীমা",
+    "dueTime": "সময়সীমার সময়",
+    "clearDueDate": "সময়সীমা মুছুন",
+    "sortByDueDate": "সময়সীমা অনুযায়ী সাজান"
 }

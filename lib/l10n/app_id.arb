@@ -97,5 +97,9 @@
     "sampleItemMilk": "Susu",
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
-    "firstRunSkip": "Lewati"
+    "firstRunSkip": "Lewati",
+    "dueDate": "Tenggat waktu",
+    "dueTime": "Waktu tenggat",
+    "clearDueDate": "Hapus tenggat waktu",
+    "sortByDueDate": "Urutkan menurut tenggat waktu"
 }

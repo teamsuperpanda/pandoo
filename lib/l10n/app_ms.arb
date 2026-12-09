@@ -97,5 +97,9 @@
     "sampleItemMilk": "Susu",
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
-    "firstRunSkip": "Langkau"
+    "firstRunSkip": "Langkau",
+    "dueDate": "Tarikh akhir",
+    "dueTime": "Masa tarikh akhir",
+    "clearDueDate": "Kosongkan tarikh akhir",
+    "sortByDueDate": "Isih mengikut tarikh akhir"
 }

@@ -415,4 +415,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'تاریخ سررسید';
+
+  @override
+  String get dueTime => 'زمان سررسید';
+
+  @override
+  String get clearDueDate => 'پاک کردن تاریخ سررسید';
+
+  @override
+  String get sortByDueDate => 'مرتب‌سازی بر اساس تاریخ سررسید';
 }

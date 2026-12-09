@@ -417,4 +417,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Termin';
+
+  @override
+  String get dueTime => 'Godzina terminu';
+
+  @override
+  String get clearDueDate => 'Wyczyść termin';
+
+  @override
+  String get sortByDueDate => 'Sortuj według terminu';
 }

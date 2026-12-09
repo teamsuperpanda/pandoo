@@ -416,4 +416,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'देय तारीख';
+
+  @override
+  String get dueTime => 'देय वेळ';
+
+  @override
+  String get clearDueDate => 'देय तारीख साफ करा';
+
+  @override
+  String get sortByDueDate => 'देय तारखेनुसार क्रमवारी लावा';
 }

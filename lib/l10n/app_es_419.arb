@@ -97,5 +97,9 @@
     "sampleItemMilk": "Leche",
     "sampleItemEggs": "Huevos",
     "sampleItemBread": "Pan",
-    "firstRunSkip": "Omitir"
+    "firstRunSkip": "Omitir",
+    "dueDate": "Fecha de vencimiento",
+    "dueTime": "Hora de vencimiento",
+    "clearDueDate": "Borrar fecha de vencimiento",
+    "sortByDueDate": "Ordenar por fecha de vencimiento"
 }

@@ -97,5 +97,9 @@
     "sampleItemMilk": "რძე",
     "sampleItemEggs": "კვერცხი",
     "sampleItemBread": "პური",
-    "firstRunSkip": "გამოტოვება"
+    "firstRunSkip": "გამოტოვება",
+    "dueDate": "ვადა",
+    "dueTime": "ვადის დრო",
+    "clearDueDate": "ვადის გასუფთავება",
+    "sortByDueDate": "ვადის მიხედვით დალაგება"
 }

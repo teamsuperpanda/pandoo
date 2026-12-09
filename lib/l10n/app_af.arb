@@ -97,5 +97,9 @@
     "sampleItemMilk": "Melk",
     "sampleItemEggs": "Eiers",
     "sampleItemBread": "Brood",
-    "firstRunSkip": "Slaan oor"
+    "firstRunSkip": "Slaan oor",
+    "dueDate": "Sperdatum",
+    "dueTime": "Spertyd",
+    "clearDueDate": "Vee sperdatum uit",
+    "sortByDueDate": "Sorteer volgens sperdatum"
 }

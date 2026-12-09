@@ -95,5 +95,9 @@
     "sampleItemMilk": "Milk",
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
-    "firstRunSkip": "Skip"
+    "firstRunSkip": "Skip",
+    "dueDate": "Due date",
+    "dueTime": "Due time",
+    "clearDueDate": "Clear due date",
+    "sortByDueDate": "Sort by due date"
 }

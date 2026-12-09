@@ -416,4 +416,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Data di scadenza';
+
+  @override
+  String get dueTime => 'Ora di scadenza';
+
+  @override
+  String get clearDueDate => 'Cancella data di scadenza';
+
+  @override
+  String get sortByDueDate => 'Ordina per data di scadenza';
 }

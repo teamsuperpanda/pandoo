@@ -417,6 +417,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Fecha de vencimiento';
+
+  @override
+  String get dueTime => 'Hora de vencimiento';
+
+  @override
+  String get clearDueDate => 'Borrar fecha de vencimiento';
+
+  @override
+  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -642,4 +654,16 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get firstRunSkip => 'Omitir';
+
+  @override
+  String get dueDate => 'Fecha de vencimiento';
+
+  @override
+  String get dueTime => 'Hora de vencimiento';
+
+  @override
+  String get clearDueDate => 'Borrar fecha de vencimiento';
+
+  @override
+  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 }

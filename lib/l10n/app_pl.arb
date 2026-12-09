@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mleko",
     "sampleItemEggs": "Jajka",
     "sampleItemBread": "Chleb",
-    "firstRunSkip": "Pomiń"
+    "firstRunSkip": "Pomiń",
+    "dueDate": "Termin",
+    "dueTime": "Godzina terminu",
+    "clearDueDate": "Wyczyść termin",
+    "sortByDueDate": "Sortuj według terminu"
 }

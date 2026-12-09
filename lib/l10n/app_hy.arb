@@ -97,5 +97,9 @@
     "sampleItemMilk": "Կաթ",
     "sampleItemEggs": "Ձու",
     "sampleItemBread": "Հաց",
-    "firstRunSkip": "Բաց թողնել"
+    "firstRunSkip": "Բաց թողնել",
+    "dueDate": "Վերջնաժամկետ",
+    "dueTime": "Վերջնաժամկետի ժամ",
+    "clearDueDate": "Մաքրել վերջնաժամկետը",
+    "sortByDueDate": "Դասավորել ըստ վերջնաժամկետի"
 }

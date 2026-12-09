@@ -97,5 +97,9 @@
     "sampleItemMilk": "Qumësht",
     "sampleItemEggs": "Vezë",
     "sampleItemBread": "Bukë",
-    "firstRunSkip": "Kalo"
+    "firstRunSkip": "Kalo",
+    "dueDate": "Data e afatit",
+    "dueTime": "Ora e afatit",
+    "clearDueDate": "Pastro datën e afatit",
+    "sortByDueDate": "Rendit sipas datës së afatit"
 }

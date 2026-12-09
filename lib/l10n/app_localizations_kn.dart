@@ -416,4 +416,16 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'ಗಡುವು';
+
+  @override
+  String get dueTime => 'ಗಡುವಿನ ಸಮಯ';
+
+  @override
+  String get clearDueDate => 'ಗಡುವು ತೆರವುಗೊಳಿಸಿ';
+
+  @override
+  String get sortByDueDate => 'ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ';
 }

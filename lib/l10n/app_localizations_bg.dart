@@ -417,4 +417,16 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'Срок';
+
+  @override
+  String get dueTime => 'Час на срока';
+
+  @override
+  String get clearDueDate => 'Изчистване на срока';
+
+  @override
+  String get sortByDueDate => 'Сортиране по срок';
 }

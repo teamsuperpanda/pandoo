@@ -416,4 +416,16 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get dueDate => 'ვადა';
+
+  @override
+  String get dueTime => 'ვადის დრო';
+
+  @override
+  String get clearDueDate => 'ვადის გასუფთავება';
+
+  @override
+  String get sortByDueDate => 'ვადის მიხედვით დალაგება';
 }

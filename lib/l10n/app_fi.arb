@@ -97,5 +97,9 @@
     "sampleItemMilk": "Maito",
     "sampleItemEggs": "Munat",
     "sampleItemBread": "Leipä",
-    "firstRunSkip": "Ohita"
+    "firstRunSkip": "Ohita",
+    "dueDate": "Eräpäivä",
+    "dueTime": "Eräpäivän kellonaika",
+    "clearDueDate": "Poista eräpäivä",
+    "sortByDueDate": "Lajittele eräpäivän mukaan"
 }

@@ -923,6 +923,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// No description provided for @dueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Due time'**
+  String get dueTime;
+
+  /// No description provided for @clearDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear due date'**
+  String get clearDueDate;
+
+  /// No description provided for @sortByDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by due date'**
+  String get sortByDueDate;
 }
 
 class _AppLocalizationsDelegate
