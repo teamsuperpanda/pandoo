@@ -419,6 +419,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Prikaži arhivirane';
+
+  @override
   String get accentGreen => 'Zelena';
 
   @override

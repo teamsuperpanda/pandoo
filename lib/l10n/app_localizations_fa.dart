@@ -417,6 +417,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'نمایش بایگانیشدهها';
+
+  @override
   String get accentGreen => 'سبز';
 
   @override

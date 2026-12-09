@@ -419,6 +419,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Näytä arkistoidut';
+
+  @override
   String get accentGreen => 'Vihreä';
 
   @override

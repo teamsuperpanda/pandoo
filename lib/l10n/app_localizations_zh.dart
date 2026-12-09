@@ -412,6 +412,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => '显示已归档';
+
+  @override
   String get accentGreen => '绿色';
 
   @override
@@ -643,6 +646,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '无结果';
+
+  @override
+  String get showArchived => '显示已归档';
 
   @override
   String get accentGreen => '绿色';
@@ -878,6 +884,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get noResultsTitle => '沒有結果';
 
   @override
+  String get showArchived => '顯示已封存';
+
+  @override
   String get accentGreen => '綠色';
 
   @override
@@ -1109,6 +1118,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String get showArchived => '顯示已封存';
 
   @override
   String get accentGreen => '綠色';

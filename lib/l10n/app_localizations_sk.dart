@@ -419,6 +419,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Zobraziť archivované';
+
+  @override
   String get accentGreen => 'Zelená';
 
   @override

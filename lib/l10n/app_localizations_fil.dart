@@ -417,6 +417,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Ipakita ang naka-archive';
+
+  @override
   String get accentGreen => 'Berde';
 
   @override

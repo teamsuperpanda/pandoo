@@ -414,6 +414,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => '보관된 항목 표시';
+
+  @override
   String get accentGreen => '녹색';
 
   @override

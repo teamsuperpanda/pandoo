@@ -924,6 +924,12 @@ abstract class AppLocalizations {
   /// **'Clear search'**
   String get clearSearch;
 
+  /// No description provided for @showArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get showArchived;
+
   /// No description provided for @accentGreen.
   ///
   /// In en, this message translates to:

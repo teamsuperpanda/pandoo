@@ -416,6 +416,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'إظهار المؤرشفة';
+
+  @override
   String get accentGreen => 'أخضر';
 
   @override

@@ -417,6 +417,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Az archiváltak megjelenítése';
+
+  @override
   String get accentGreen => 'Zöld';
 
   @override

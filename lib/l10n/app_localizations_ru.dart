@@ -419,6 +419,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Показать архивные';
+
+  @override
   String get accentGreen => 'Зелёный';
 
   @override

@@ -417,6 +417,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'संग्रहीत दिखाएं';
+
+  @override
   String get accentGreen => 'हरा';
 
   @override

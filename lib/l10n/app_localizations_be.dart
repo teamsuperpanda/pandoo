@@ -419,6 +419,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Паказваць архіўныя';
+
+  @override
   String get accentGreen => 'Зялёны';
 
   @override

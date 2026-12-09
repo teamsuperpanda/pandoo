@@ -419,6 +419,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Afișează arhivate';
+
+  @override
   String get accentGreen => 'Verde';
 
   @override

@@ -417,6 +417,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Vis arkiverede';
+
+  @override
   String get accentGreen => 'Grøn';
 
   @override

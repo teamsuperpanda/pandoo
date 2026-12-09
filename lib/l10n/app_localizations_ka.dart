@@ -418,6 +418,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'დაარქივებულების ჩვენება';
+
+  @override
   String get accentGreen => 'მწვანე';
 
   @override

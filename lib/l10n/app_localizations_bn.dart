@@ -417,6 +417,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'সংরক্ষণাগারভুক্ত দেখান';
+
+  @override
   String get accentGreen => 'সবুজ';
 
   @override

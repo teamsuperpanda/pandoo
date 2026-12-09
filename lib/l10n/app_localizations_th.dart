@@ -416,6 +416,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'แสดงรายการที่เก็บถาวร';
+
+  @override
   String get accentGreen => 'เขียว';
 
   @override

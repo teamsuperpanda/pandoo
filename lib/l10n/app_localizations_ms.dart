@@ -417,6 +417,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Tunjukkan yang diarkibkan';
+
+  @override
   String get accentGreen => 'Hijau';
 
   @override

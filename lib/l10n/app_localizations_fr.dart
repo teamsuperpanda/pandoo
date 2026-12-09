@@ -419,6 +419,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Afficher les archivés';
+
+  @override
   String get accentGreen => 'Vert';
 
   @override
@@ -659,6 +662,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get noResultsTitle => 'Aucun résultat';
 
   @override
+  String get showArchived => 'Afficher les archivés';
+
+  @override
   String get accentGreen => 'Vert';
 
   @override
@@ -897,6 +903,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get noResultsTitle => 'Aucun résultat';
+
+  @override
+  String get showArchived => 'Afficher les archivés';
 
   @override
   String get accentGreen => 'Vert';

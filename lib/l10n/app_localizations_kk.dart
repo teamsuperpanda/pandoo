@@ -419,6 +419,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Мұрағатталғандарды көрсету';
+
+  @override
   String get accentGreen => 'Жасыл';
 
   @override

@@ -419,6 +419,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Näita arhiveerituid';
+
+  @override
   String get accentGreen => 'Roheline';
 
   @override

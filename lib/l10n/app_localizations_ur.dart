@@ -417,6 +417,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'محفوظ شدہ دکھائیں';
+
+  @override
   String get accentGreen => 'سبز';
 
   @override

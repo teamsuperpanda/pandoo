@@ -418,6 +418,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Архивласануудыг харуулах';
+
+  @override
   String get accentGreen => 'Ногоон';
 
   @override

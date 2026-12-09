@@ -417,6 +417,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Vis arkiverte';
+
+  @override
   String get accentGreen => 'Grønn';
 
   @override

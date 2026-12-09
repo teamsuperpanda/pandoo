@@ -7,6 +7,7 @@ import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/screens/global_search.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -97,6 +98,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         isScrollControlled: true,
         useSafeArea: true,
         builder: (context) => const SettingsSheet(),
+      ),
+    );
+  }
+
+  void _openSearch() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => const GlobalSearchScreen(),
+        settings: const RouteSettings(name: '/search'),
       ),
     );
   }
@@ -230,6 +241,17 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              icon: Icon(
+                Icons.search,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: context.l10n.searchItems,
+              onPressed: _openSearch,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: IconButton(

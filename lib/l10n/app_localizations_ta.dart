@@ -418,6 +418,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'காப்பகப்படுத்தியவற்றைக் காட்டு';
+
+  @override
   String get accentGreen => 'பச்சை';
 
   @override

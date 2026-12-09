@@ -417,6 +417,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Show archived';
+
+  @override
   String get accentGreen => 'Green';
 
   @override
@@ -640,6 +643,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get showArchived => 'Show archived';
 
   @override
   String get accentGreen => 'Green';
@@ -867,6 +873,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get showArchived => 'Show archived';
+
+  @override
   String get accentGreen => 'Green';
 
   @override
@@ -1090,6 +1099,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get showArchived => 'Show archived';
 
   @override
   String get accentGreen => 'Green';
@@ -1317,6 +1329,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get showArchived => 'Show archived';
+
+  @override
   String get accentGreen => 'Green';
 
   @override
@@ -1542,6 +1557,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get showArchived => 'Show archived';
+
+  @override
   String get accentGreen => 'Green';
 
   @override
@@ -1765,6 +1783,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get showArchived => 'Show archived';
 
   @override
   String get accentGreen => 'Green';

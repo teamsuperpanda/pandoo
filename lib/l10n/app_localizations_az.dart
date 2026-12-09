@@ -418,6 +418,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Arxivlənmişləri göstər';
+
+  @override
   String get accentGreen => 'Yaşıl';
 
   @override

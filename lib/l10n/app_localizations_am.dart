@@ -416,6 +416,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'የተቀመጡ አሳይ';
+
+  @override
   String get accentGreen => 'አረንጓዴ';
 
   @override

@@ -22,6 +22,7 @@ class DetailScreen extends StatefulWidget {
   const DetailScreen({
     required this.listTitle,
     this.heroTag,
+    this.focusItemId,
     this.exportCsv,
     this.shareCsv,
     super.key,
@@ -33,6 +34,10 @@ class DetailScreen extends StatefulWidget {
   /// title across. Null for an entry point that is not a card tap, such as the
   /// first-run sample list or a deep link.
   final Object? heroTag;
+
+  /// When set, the list scrolls to this item after its first frame. Global
+  /// search uses it to land on the item the user tapped.
+  final String? focusItemId;
 
   /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no
   /// file is written.
@@ -188,6 +193,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
+                  focusItemId: widget.focusItemId,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
                 ),
@@ -384,11 +390,13 @@ class _TodoListView extends StatefulWidget {
     required this.searchQuery,
     required this.onAddItem,
     required this.onClearSearch,
+    this.focusItemId,
   });
 
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
+  final String? focusItemId;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
 
@@ -402,6 +410,8 @@ class _TodoListViewState extends State<_TodoListView> {
   /// Replaced on every non-animated sync: a new key remounts the list so it
   /// starts at the new contents instead of animating a bulk change.
   GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
+  final ScrollController _scrollController = ScrollController();
+  final GlobalKey _focusKey = GlobalKey();
   late final ValueListenable<Box<ListModel>> _notifier;
   List<TodoItem> _items = const [];
 
@@ -410,6 +420,7 @@ class _TodoListViewState extends State<_TodoListView> {
     super.initState();
     _notifier = widget.storage.getBoxNotifier()..addListener(_onItemsChanged);
     _items = _visibleItems();
+    _scheduleFocus();
   }
 
   @override
@@ -424,13 +435,48 @@ class _TodoListViewState extends State<_TodoListView> {
   @override
   void dispose() {
     _notifier.removeListener(_onItemsChanged);
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Brings the focused item into view once the list has laid out. Rows wrap,
+  /// so their height varies: jump on the height the list has measured and
+  /// repeat until the row is built, then align it.
+  void _scheduleFocus() {
+    final id = widget.focusItemId;
+    if (id == null) return;
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index < 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealAt(index));
+  }
+
+  Future<void> _revealAt(int index) async {
+    for (var attempt = 0; attempt < 8; attempt++) {
+      if (!mounted) return;
+      final built = _focusKey.currentContext;
+      if (built != null && built.mounted) {
+        await Scrollable.ensureVisible(built, alignment: 0.2);
+        return;
+      }
+      if (!_scrollController.hasClients) return;
+      final position = _scrollController.position;
+      final extent = position.maxScrollExtent + position.viewportDimension;
+      final height = extent / _items.length;
+      final target = (index * height).clamp(0.0, position.maxScrollExtent);
+      if ((target - position.pixels).abs() < 1) return;
+      _scrollController.jumpTo(target);
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   List<TodoItem> _visibleItems() {
     final list = widget.storage.getList(widget.listTitle);
     if (list == null) return const [];
-    final visible = list.items.where((item) => !item.isArchived);
+    // The item global search landed on stays visible even when it is archived,
+    // so the tap always has a row to land on.
+    final visible = list.items.where(
+      (item) => !item.isArchived || item.id == widget.focusItemId,
+    );
     final ordered = <TodoItem>[
       ...visible.where((item) => !item.isCompleted),
       ...visible.where((item) => item.isCompleted),
@@ -557,7 +603,7 @@ class _TodoListViewState extends State<_TodoListView> {
 
   Widget _buildTile(TodoItem item) {
     return _TodoItemTile(
-      key: ValueKey(item.id),
+      key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
       title: item.text,
       isCompleted: item.isCompleted,
       itemId: item.id,
@@ -582,6 +628,7 @@ class _TodoListViewState extends State<_TodoListView> {
     if (_items.isEmpty) return _buildState();
     return AnimatedList(
       key: _listKey,
+      controller: _scrollController,
       initialItemCount: _items.length,
       itemBuilder: (context, index, animation) =>
           _animate(_items[index], animation),

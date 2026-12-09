@@ -419,6 +419,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Erakutsi artxibatuak';
+
+  @override
   String get accentGreen => 'Berdea';
 
   @override

@@ -418,6 +418,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'ಆರ್ಕೈವ್ ಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ';
+
+  @override
   String get accentGreen => 'ಹಸಿರು';
 
   @override

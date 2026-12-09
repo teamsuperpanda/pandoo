@@ -418,6 +418,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'ఆర్కైవ్ చేసినవి చూపించు';
+
+  @override
   String get accentGreen => 'ఆకుపచ్చ';
 
   @override

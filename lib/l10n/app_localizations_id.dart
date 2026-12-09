@@ -417,6 +417,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Tampilkan yang diarsipkan';
+
+  @override
   String get accentGreen => 'Hijau';
 
   @override

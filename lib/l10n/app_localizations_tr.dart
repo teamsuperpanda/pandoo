@@ -416,6 +416,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Arşivlenenleri göster';
+
+  @override
   String get accentGreen => 'Yeşil';
 
   @override

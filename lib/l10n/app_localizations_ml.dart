@@ -417,6 +417,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'ആർക്കൈവ് ചെയ്തവ കാണിക്കുക';
+
+  @override
   String get accentGreen => 'പച്ച';
 
   @override

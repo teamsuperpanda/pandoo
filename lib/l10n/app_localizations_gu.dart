@@ -417,6 +417,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'આર્કાઇવ કરેલા બતાવો';
+
+  @override
   String get accentGreen => 'લીલો';
 
   @override

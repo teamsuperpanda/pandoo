@@ -417,6 +417,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Ցուցադրել արխիվացվածները';
+
+  @override
   String get accentGreen => 'Կանաչ';
 
   @override

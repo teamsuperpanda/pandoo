@@ -415,6 +415,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'アーカイブ済みを表示';
+
+  @override
   String get accentGreen => '緑';
 
   @override

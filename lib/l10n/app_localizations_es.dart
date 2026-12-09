@@ -419,6 +419,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'Mostrar archivados';
+
+  @override
   String get accentGreen => 'Verde';
 
   @override
@@ -657,6 +660,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get noResultsTitle => 'Sin resultados';
+
+  @override
+  String get showArchived => 'Mostrar archivados';
 
   @override
   String get accentGreen => 'Verde';

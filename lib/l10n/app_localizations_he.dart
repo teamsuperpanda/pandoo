@@ -416,6 +416,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get showArchived => 'הצג פריטים בארכיון';
+
+  @override
   String get accentGreen => 'ירוק';
 
   @override
