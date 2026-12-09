@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pandoo/dialog/settings.dart';
+import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -18,8 +19,23 @@ import 'package:pandoo/services/storage_service.dart';
 import '../helpers/test_helpers.dart';
 import '../helpers/widget_wrapper.dart';
 
+/// The passphrase dialog's own fields: the sheet also contains a search
+/// field, so a bare [TextField] finder is ambiguous.
+Finder _passphraseFields() => find.descendant(
+  of: find.byType(PassphraseDialog),
+  matching: find.byType(TextField),
+);
+
+/// Scrolls the sheet to a tile before tapping it: the sheet is taller than the
+/// 600px test viewport, so a bare tap would land outside the render tree.
+Future<void> _tapSetting(WidgetTester tester, String label) async {
+  await tester.ensureVisible(find.text(label));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label));
+}
+
 void main() {
-  group('SettingsDialog', () {
+  group('SettingsSheet', () {
     Directory? hiveDir;
 
     setUpAll(() async {
@@ -50,7 +66,7 @@ void main() {
     });
 
     testWidgets('renders theme and language sections', (tester) async {
-      await tester.pumpWidget(wrapWithMaterialApp(const SettingsDialog()));
+      await tester.pumpWidget(wrapWithMaterialApp(const SettingsSheet()));
       await tester.pumpAndSettle();
 
       expect(find.text('Settings'), findsOneWidget);
@@ -74,7 +90,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               exportBackup: (passphrase) => exported.future,
               shareBackup: (file) async {
                 shared = file;
@@ -85,7 +101,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Export backup'));
+      await _tapSetting(tester, 'Export backup');
       await tester.pump();
       // While the export runs the tile is disabled and shows a spinner.
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -122,7 +138,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               exportBackup: (passphrase) async => throw StateError('boom'),
               shareBackup: (file) async {
                 shared = true;
@@ -133,7 +149,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Export backup'));
+      await _tapSetting(tester, 'Export backup');
       await tester.pump();
       await tester.pump();
 
@@ -147,14 +163,136 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     });
 
-    testWidgets('close button pops dialog', (tester) async {
+    testWidgets('shows the export snackbar above the open sheet', (
+      tester,
+    ) async {
+      final file = File('${hiveDir!.path}/pandoo-backup-open-sheet.json');
+
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Builder(
             builder: (context) => TextButton(
-              onPressed: () => showDialog<void>(
+              onPressed: () => showModalBottomSheet<void>(
                 context: context,
-                builder: (context) => const SettingsDialog(),
+                isScrollControlled: true,
+                useSafeArea: true,
+                builder: (context) => SettingsSheet(
+                  exportBackup: (passphrase) async => file,
+                  shareBackup: (file) async {},
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await _tapSetting(tester, 'Export backup');
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Close'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(SettingsSheet),
+          matching: find.text('Backup saved'),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('pads the sheet by the keyboard inset', (tester) async {
+      tester.view.physicalSize = const Size(800, 600);
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetViewInsets();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(wrapWithMaterialApp(const SettingsSheet()));
+      await tester.pumpAndSettle();
+
+      final padding = tester
+          .widgetList<AnimatedPadding>(find.byType(AnimatedPadding))
+          .map((widget) => widget.padding)
+          .whereType<EdgeInsets>()
+          .map((padding) => padding.bottom);
+      expect(padding, contains(300));
+
+      const inset = 300.0;
+      final viewportHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      // A full-height sheet leaves nothing above the keyboard for the content.
+      expect(
+        tester.getRect(find.byType(Scaffold)).height,
+        lessThan(viewportHeight),
+      );
+      expect(
+        tester.getRect(find.byType(SingleChildScrollView)).bottom,
+        lessThanOrEqualTo(viewportHeight - inset),
+      );
+      expect(
+        tester
+            .getRect(
+              find.byKey(const Key('languageSearch'), skipOffstage: false),
+            )
+            .top,
+        lessThan(viewportHeight - inset),
+      );
+    });
+
+    testWidgets(
+      'sizes the sheet to 92 percent and keeps the barrier tappable',
+      (tester) async {
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  builder: (context) => const SettingsSheet(),
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        final viewport =
+            tester.view.physicalSize / tester.view.devicePixelRatio;
+        final sheet = tester.getRect(find.byType(BottomSheet));
+        expect(sheet.height, lessThan(viewport.height));
+        expect(sheet.top, greaterThan(0));
+
+        await tester.tapAt(Offset(viewport.width / 2, sheet.top / 2));
+        await tester.pumpAndSettle();
+        expect(find.text('Close'), findsNothing);
+      },
+    );
+
+    testWidgets('close button pops the sheet', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                builder: (context) => const SettingsSheet(),
               ),
               child: const Text('Open'),
             ),
@@ -174,6 +312,71 @@ void main() {
       expect(find.text('Close'), findsNothing);
     });
 
+    testWidgets('shows the current language without opening a dropdown', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: SettingsSheet())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byType(DropdownButtonFormField<String>),
+        findsNothing,
+        reason: 'the language picker is a list, not a dropdown',
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('currentLanguageName'))).data,
+        'System',
+      );
+    });
+
+    testWidgets('search filters the language list down to matching names', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: SettingsSheet())),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('languageSearch')), 'deu');
+      await tester.pump();
+
+      expect(find.text('Deutsch'), findsOneWidget);
+      expect(find.byType(RadioListTile<String>), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('languageSearch')), 'zzz');
+      await tester.pump();
+
+      expect(find.byType(RadioListTile<String>), findsNothing);
+      expect(find.text('No results'), findsOneWidget);
+    });
+
+    testWidgets('fits a small landscape screen without overflowing', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(480, 320);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: SettingsSheet())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Close'), findsOneWidget);
+      const viewport = Rect.fromLTWH(0, 0, 480, 320);
+      final searchRect = tester.getRect(
+        find.byKey(const Key('languageSearch'), skipOffstage: false),
+      );
+      expect(viewport.contains(searchRect.topLeft), isTrue);
+      expect(viewport.contains(searchRect.bottomRight), isTrue);
+    });
+
     // Note: widget tests for dropdown/switch persistence are not feasible in
     // testWidgets because Hive's I/O is incompatible with the fakeAsync zone.
     // Those persistence paths are covered in test/services/settings_service_test.dart.
@@ -182,7 +385,7 @@ void main() {
       SettingsService.setTestInstance(box);
 
       await tester.pumpWidget(
-        wrapWithMaterialApp(const Scaffold(body: SettingsDialog())),
+        wrapWithMaterialApp(const Scaffold(body: SettingsSheet())),
       );
       await tester.pumpAndSettle();
 
@@ -222,7 +425,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               pickBackup: () async => PickedBackup(
                 name: 'pandoo-backup.json',
                 contents: jsonEncode(document),
@@ -242,7 +445,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -268,7 +471,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               pickBackup: () async =>
                   const PickedBackup(name: 'broken.json', contents: '{'),
               importBackup: (picked, mode) async {
@@ -286,7 +489,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump();
 
@@ -312,7 +515,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               shareBackup: (file) async {
                 shared = file;
               },
@@ -330,7 +533,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -352,7 +555,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               pickBackup: () async => PickedBackup(
                 name: 'pandoo-backup.json',
                 contents: jsonEncode(
@@ -371,7 +574,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.text('Merge'));
@@ -393,7 +596,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               pickBackup: () async => PickedBackup(
                 name: 'pandoo-backup.json',
                 contents: jsonEncode(
@@ -413,7 +616,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.text('Merge'));
@@ -439,7 +642,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               exportBackup: (passphrase) async {
                 used = passphrase;
                 return file;
@@ -452,18 +655,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Encrypt export'), findsOneWidget);
-      await tester.tap(find.text('Encrypt export'));
+      await _tapSetting(tester, 'Encrypt export');
       await tester.pumpAndSettle();
       expect(find.textContaining('no way to recover'), findsOneWidget);
 
-      await tester.tap(find.text('Export backup'));
+      await _tapSetting(tester, 'Export backup');
       await tester.pumpAndSettle();
 
-      expect(find.byType(TextField), findsNWidgets(2));
+      expect(_passphraseFields(), findsNWidgets(2));
       expect(find.textContaining('no way to recover'), findsNWidgets(2));
 
-      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
-      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.enterText(_passphraseFields().at(0), 'secret phrase');
+      await tester.enterText(_passphraseFields().at(1), 'secret phrase');
       await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
       await tester.pumpAndSettle();
 
@@ -481,7 +684,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               exportBackup: (passphrase) async {
                 exported = true;
                 return File('${hiveDir!.path}/pandoo-backup-encrypted.json');
@@ -493,25 +696,25 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Encrypt export'));
+      await _tapSetting(tester, 'Encrypt export');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Export backup'));
+      await _tapSetting(tester, 'Export backup');
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField).at(0), 'secret phrase');
-      await tester.enterText(find.byType(TextField).at(1), 'secret phras');
+      await tester.enterText(_passphraseFields().at(0), 'secret phrase');
+      await tester.enterText(_passphraseFields().at(1), 'secret phras');
       await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
       await tester.pump();
 
       expect(exported, isFalse);
       expect(find.text('Passphrases do not match.'), findsOneWidget);
-      expect(find.byType(TextField), findsNWidgets(2));
+      expect(_passphraseFields(), findsNWidgets(2));
       expect(
-        tester.widget<TextField>(find.byType(TextField).at(0)).controller?.text,
+        tester.widget<TextField>(_passphraseFields().at(0)).controller?.text,
         'secret phrase',
       );
 
-      await tester.enterText(find.byType(TextField).at(1), 'secret phrase');
+      await tester.enterText(_passphraseFields().at(1), 'secret phrase');
       await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
       await tester.pumpAndSettle();
 
@@ -530,7 +733,7 @@ void main() {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Scaffold(
-            body: SettingsDialog(
+            body: SettingsSheet(
               pickBackup: () async => const PickedBackup(
                 name: 'pandoo-backup.json',
                 contents: encrypted,
@@ -550,12 +753,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Import backup'));
+      await _tapSetting(tester, 'Import backup');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.textContaining('no way to recover'), findsNWidgets(2));
 
-      await tester.enterText(find.byType(TextField), 'any passphrase');
+      await tester.enterText(_passphraseFields(), 'any passphrase');
       await tester.tap(find.widgetWithText(FilledButton, 'Import backup'));
       await tester.pump();
       await tester.pump();

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
+import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
@@ -44,6 +45,44 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
     supportedLocales: AppLocalizations.supportedLocales,
     home: const HomeScreen(),
   );
+}
+
+/// Hosts the sheet behind a button so the goldens capture the real
+/// `showModalBottomSheet` route, including its surface and drag handle.
+Widget _buildSettingsSheet({required ThemeMode themeMode}) {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    darkTheme: AppTheme.dark(),
+    themeMode: themeMode,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: Center(
+          child: TextButton(
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              builder: (context) => const SettingsSheet(),
+            ),
+            child: const Text('Open settings'),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Future<void> _pumpSettingsSheet(
+  WidgetTester tester,
+  ThemeMode themeMode,
+) async {
+  await tester.pumpWidget(_buildSettingsSheet(themeMode: themeMode));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Open settings'));
+  await tester.pumpAndSettle();
 }
 
 /// Waits for the panda asset to decode before capturing, so the golden does
@@ -202,6 +241,30 @@ void main() {
         await expectLater(
           find.byType(Scaffold),
           matchesGoldenFile('$_goldenDir/$deviceName/raw/home_screen_dark.png'),
+        );
+      });
+
+      testWidgets('settings_sheet', (tester) async {
+        await setViewport(tester);
+
+        await _pumpSettingsSheet(tester, ThemeMode.light);
+
+        await expectLater(
+          find.byType(BottomSheet),
+          matchesGoldenFile('$_goldenDir/$deviceName/raw/settings_sheet.png'),
+        );
+      });
+
+      testWidgets('settings_sheet_dark', (tester) async {
+        await setViewport(tester);
+
+        await _pumpSettingsSheet(tester, ThemeMode.dark);
+
+        await expectLater(
+          find.byType(BottomSheet),
+          matchesGoldenFile(
+            '$_goldenDir/$deviceName/raw/settings_sheet_dark.png',
+          ),
         );
       });
 

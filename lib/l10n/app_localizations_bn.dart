@@ -406,7 +406,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'কোনো ফলাফল নেই';
 
   @override
   String noResultsMessage(Object query) {

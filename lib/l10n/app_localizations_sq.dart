@@ -407,7 +407,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Nuk ka rezultate';
 
   @override
   String noResultsMessage(Object query) {
