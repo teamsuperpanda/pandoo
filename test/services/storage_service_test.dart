@@ -284,6 +284,105 @@ void main() {
     expect(items.single.text, 'padded');
   });
 
+  group('updateItemText', () {
+    test('changes only the text and keeps fields and position', () async {
+      final completedAt = DateTime(2026, 5, 1, 12, 30);
+      final target = TodoItem(
+        text: 'Milk',
+        id: 'target',
+        isCompleted: true,
+        completedAt: completedAt,
+        isArchived: true,
+      );
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [
+            TodoItem(text: 'A', id: 'a'),
+            target,
+            TodoItem(text: 'B', id: 'b'),
+          ],
+        ),
+      );
+
+      final result = await storage.updateItemText(
+        'Test',
+        'target',
+        '  Oat milk  ',
+      );
+
+      expect(result, isTrue);
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.text), ['A', 'Oat milk', 'B']);
+      final updated = items[1];
+      expect(updated.id, 'target');
+      expect(updated.isCompleted, isTrue);
+      expect(updated.completedAt, completedAt);
+      expect(updated.isArchived, isTrue);
+    });
+
+    test('rejects empty text without changing the item', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [TodoItem(text: 'Milk', id: 'm')],
+        ),
+      );
+
+      expect(await storage.updateItemText('Test', 'm', '   '), isFalse);
+      expect(storage.getList('Test')!.items.single.text, 'Milk');
+    });
+
+    test('rejects text over the limit', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [TodoItem(text: 'Milk', id: 'm')],
+        ),
+      );
+
+      final tooLong = 'x' * (TodoItem.maxTextLength + 1);
+      expect(await storage.updateItemText('Test', 'm', tooLong), isFalse);
+      expect(storage.getList('Test')!.items.single.text, 'Milk');
+    });
+
+    test('returns false for a missing list', () async {
+      expect(await storage.updateItemText('NoList', 'm', 'Milk'), isFalse);
+    });
+
+    test('returns false for a missing item', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [TodoItem(text: 'Milk', id: 'm')],
+        ),
+      );
+
+      expect(
+        await storage.updateItemText('Test', 'nonexistent', 'Oat'),
+        isFalse,
+      );
+      expect(storage.getList('Test')!.items.single.text, 'Milk');
+    });
+
+    test('unchanged text succeeds without rewriting the item', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [TodoItem(text: 'Milk', id: 'm')],
+        ),
+      );
+
+      expect(await storage.updateItemText('Test', 'm', 'Milk'), isTrue);
+      expect(storage.getList('Test')!.items.single.text, 'Milk');
+    });
+  });
+
   test('restoreList brings back a deleted list with its items', () async {
     await storage.addList('Test');
     await storage.addItemToList('Test', 'Milk');

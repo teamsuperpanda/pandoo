@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
@@ -520,6 +521,15 @@ class _TodoListViewState extends State<_TodoListView> {
     return true;
   }
 
+  void _showStorageError() {
+    if (!mounted) return;
+    showErrorSnackBar(
+      context,
+      title: context.l10n.storageErrorTitle,
+      message: context.l10n.storageErrorMessage,
+    );
+  }
+
   /// Saves an inline edit and offers an undo that restores the previous text.
   Future<bool> _saveItemText(TodoItem item, String newText) async {
     final previousText = item.text;
@@ -529,15 +539,12 @@ class _TodoListViewState extends State<_TodoListView> {
         item.id,
         newText,
       );
-      if (!saved) return false;
-    } on Object {
-      if (mounted) {
-        showErrorSnackBar(
-          context,
-          title: context.l10n.storageErrorTitle,
-          message: context.l10n.storageErrorMessage,
-        );
+      if (!saved) {
+        _showStorageError();
+        return false;
       }
+    } on Object {
+      _showStorageError();
       return false;
     }
     unawaited(HapticFeedback.lightImpact());
@@ -552,18 +559,18 @@ class _TodoListViewState extends State<_TodoListView> {
         label: l10n.undo,
         onPressed: () async {
           try {
-            await widget.storage.updateItemText(
+            final restored = await widget.storage.updateItemText(
               widget.listTitle,
               item.id,
               previousText,
             );
+            if (!restored) {
+              _showStorageError();
+              return;
+            }
           } on Object {
-            if (!mounted) return;
-            showErrorSnackBar(
-              context,
-              title: context.l10n.storageErrorTitle,
-              message: context.l10n.storageErrorMessage,
-            );
+            _showStorageError();
+            return;
           }
           if (mounted) setState(() {});
         },
@@ -612,15 +619,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
   }
 
   @override
-  void didUpdateWidget(_TodoItemTile oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Keep the field in step with an undo while the row is not being edited.
-    if (!_isEditing && widget.title != oldWidget.title) {
-      _controller.text = widget.title;
-    }
-  }
-
-  @override
   void dispose() {
     _controller.dispose();
     _editFocusNode.dispose();
@@ -643,10 +641,48 @@ class _TodoItemTileState extends State<_TodoItemTile> {
 
   Future<void> _save() async {
     final text = _controller.text.trim();
-    if (text.isEmpty || text.length > TodoItem.maxTextLength) return;
+    if (!_isValid(text)) return;
+    // An unchanged edit is a no-op: close the editor without writing or undo.
+    if (text == widget.title) {
+      _cancel();
+      return;
+    }
     final saved = await widget.onSaveText(text);
     if (!mounted || !saved) return;
     _cancel();
+  }
+
+  bool _isValid(String text) =>
+      text.isNotEmpty && text.length <= TodoItem.maxTextLength;
+
+  Future<void> _confirmDelete() async {
+    final confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Semantics(header: true, child: Text(context.l10n.delete)),
+            content: Text(
+              context.l10n.deleteConfirmation(widget.title),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.l10n.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                ),
+                child: Text(context.l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (confirmed) unawaited(widget.onDelete());
   }
 
   Widget _buildEditor(BuildContext context) {
@@ -672,7 +708,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
                       required isFocused,
                       required maxLength,
                     }) => null,
-                decoration: InputDecoration(hintText: l10n.rename),
                 onSubmitted: (_) => unawaited(_save()),
               ),
             ),
@@ -681,10 +716,15 @@ class _TodoItemTileState extends State<_TodoItemTile> {
               tooltip: l10n.cancel,
               onPressed: _cancel,
             ),
-            IconButton(
-              icon: const Icon(Icons.check),
-              tooltip: localizations.saveButtonLabel,
-              onPressed: () => unawaited(_save()),
+            ListenableBuilder(
+              listenable: _controller,
+              builder: (context, _) => IconButton(
+                icon: const Icon(Icons.check),
+                tooltip: localizations.saveButtonLabel,
+                onPressed: _isValid(_controller.text.trim())
+                    ? () => unawaited(_save())
+                    : null,
+              ),
             ),
           ],
         ),
@@ -714,6 +754,10 @@ class _TodoItemTileState extends State<_TodoItemTile> {
         checked: widget.isCompleted,
         onTap: widget.onToggle,
         onLongPress: _startEditing,
+        customSemanticsActions: {
+          CustomSemanticsAction(label: context.l10n.delete): () =>
+              unawaited(_confirmDelete()),
+        },
         excludeSemantics: true,
         child: Material(
           type: MaterialType.transparency,
