@@ -56,6 +56,27 @@ void main() {
       expect(highlightRanges('Groceries', 'milk'), isEmpty);
       expect(highlightRanges('Groceries', '   '), isEmpty);
     });
+
+    test('highlights past emoji without shifting or overrunning', () {
+      expect(highlightRanges('party 🎉🎉 milk', 'milk'), [
+        [11, 15],
+      ]);
+    });
+
+    test('highlights an emoji query over a row holding emoji', () {
+      expect(highlightRanges('Cake 🎉', '🎉'), [
+        [5, 7],
+      ]);
+      expect(highlightRanges('🎉🎉 milk', '🎉'), [
+        [0, 4],
+      ]);
+    });
+
+    test('highlights a typo word in a row holding emoji', () {
+      expect(highlightRanges('party 🎉 receipt', 'receit'), [
+        [9, 16],
+      ]);
+    });
   });
 
   group('searchLists', () {
@@ -167,6 +188,13 @@ void main() {
 
       expect(groups.single.items, isEmpty);
       expect(groups.single.nameMatch, isTrue);
+    });
+
+    test('keeps list order when name matches tie', () {
+      final lists = [_list('Milk one', []), _list('Milk two', [])];
+      final groups = searchLists(lists: lists, query: 'milk');
+
+      expect(groups.map((group) => group.list.name), ['Milk one', 'Milk two']);
     });
 
     test('orders item matches newest first and groups by recency', () {

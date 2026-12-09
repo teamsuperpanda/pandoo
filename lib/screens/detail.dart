@@ -406,7 +406,6 @@ class _TodoListView extends StatefulWidget {
 
 class _TodoListViewState extends State<_TodoListView> {
   static const _duration = Duration(milliseconds: 300);
-  static const _estimatedTileHeight = 56.0;
 
   /// Replaced on every non-animated sync: a new key remounts the list so it
   /// starts at the new contents instead of animating a bulk change.
@@ -462,9 +461,7 @@ class _TodoListViewState extends State<_TodoListView> {
       if (!_scrollController.hasClients) return;
       final position = _scrollController.position;
       final extent = position.maxScrollExtent + position.viewportDimension;
-      final height = _items.isEmpty
-          ? _estimatedTileHeight
-          : extent / _items.length;
+      final height = extent / _items.length;
       final target = (index * height).clamp(0.0, position.maxScrollExtent);
       if ((target - position.pixels).abs() < 1) return;
       _scrollController.jumpTo(target);

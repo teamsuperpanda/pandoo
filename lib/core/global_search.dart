@@ -145,7 +145,8 @@ class SearchIndex {
     final tokens = searchTokens(query);
     if (tokens.isEmpty) return const [];
 
-    final groups = <SearchGroup>[];
+    final groups = <({int order, SearchGroup group})>[];
+    var order = 0;
     for (final list in _lists) {
       final nameMatch = tokens.every(
         (token) => _matches(token, list.name, list.nameWords),
@@ -165,16 +166,25 @@ class SearchIndex {
 
       if (!nameMatch && matches.isEmpty) continue;
       matches.sort((a, b) => b.position.compareTo(a.position));
-      groups.add(
-        SearchGroup(list: list.list, nameMatch: nameMatch, items: matches),
-      );
+      groups.add((
+        order: order++,
+        group: SearchGroup(
+          list: list.list,
+          nameMatch: nameMatch,
+          items: matches,
+        ),
+      ));
     }
 
     groups.sort((a, b) {
-      if (a.nameMatch != b.nameMatch) return a.nameMatch ? -1 : 1;
-      return b.bestPosition.compareTo(a.bestPosition);
+      if (a.group.nameMatch != b.group.nameMatch) {
+        return a.group.nameMatch ? -1 : 1;
+      }
+      final byPosition = b.group.bestPosition.compareTo(a.group.bestPosition);
+      if (byPosition != 0) return byPosition;
+      return a.order.compareTo(b.order);
     });
-    return groups;
+    return [for (final entry in groups) entry.group];
   }
 }
 
@@ -267,8 +277,12 @@ class _MappedText {
             spaceStart = -1;
           }
           buffer.write(out);
-          _starts.add(charStart);
-          _ends.add(offset);
+          // One entry per output code unit: locate() indexes these lists with
+          // indexOf offsets, so an astral character must consume two entries.
+          for (var unit = 0; unit < out.length; unit++) {
+            _starts.add(charStart);
+            _ends.add(offset);
+          }
         }
       }
     }
