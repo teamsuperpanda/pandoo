@@ -6,7 +6,7 @@ import 'package:pandoo/widgets/shared/add_input_bar.dart';
 
 import '../../helpers/widget_wrapper.dart';
 
-Future<void> _noop(String text) async {}
+Future<bool> _noop(String text) async => true;
 
 void main() {
   group('AddInputBar Widget', () {
@@ -31,6 +31,7 @@ void main() {
             hintText: 'Add new item',
             onSubmit: (text) async {
               submitted = text;
+              return true;
             },
           ),
         ),
@@ -54,6 +55,7 @@ void main() {
             hintText: 'Add new item',
             onSubmit: (text) async {
               submitted = text;
+              return true;
             },
           ),
         ),
@@ -75,6 +77,7 @@ void main() {
             hintText: 'Add new item',
             onSubmit: (_) async {
               wasCalled = true;
+              return true;
             },
           ),
         ),
@@ -106,7 +109,7 @@ void main() {
     });
 
     testWidgets('does not touch its controller after disposal', (tester) async {
-      final submitted = Completer<void>();
+      final submitted = Completer<bool>();
       await tester.pumpWidget(
         wrapWithMaterialApp(
           AddInputBar(
@@ -120,19 +123,18 @@ void main() {
       await tester.tap(find.byType(IconButton));
       await tester.pumpWidget(const SizedBox());
 
-      submitted.complete();
+      submitted.complete(true);
       await tester.pump();
 
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('keeps the text when the submit fails', (tester) async {
+    testWidgets('keeps the text when the submit is not accepted', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
-          AddInputBar(
-            hintText: 'Add new item',
-            onSubmit: (_) async => throw StateError('write failed'),
-          ),
+          AddInputBar(hintText: 'Add new item', onSubmit: (_) async => false),
         ),
       );
 

@@ -149,7 +149,10 @@ void main() {
     final storage = StorageService();
     final before = storage.getList('Work')!;
 
-    expect(await storage.renameList('Work', 'Work renamed'), isTrue);
+    expect(
+      await storage.renameList('Work', 'Work renamed'),
+      isA<StorageSuccess>(),
+    );
 
     final after = storage.getList('Work renamed')!;
     expect(after.id, before.id);

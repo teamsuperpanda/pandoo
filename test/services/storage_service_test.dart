@@ -20,7 +20,7 @@ void main() {
 
   test('Add list successfully', () async {
     final result = await storage.addList('Test List');
-    expect(result, isTrue);
+    expect(result, isA<StorageSuccess>());
     final list = storage.getList('Test List');
     expect(list, isNotNull);
     expect(mockBox.keys, [list!.id]);
@@ -29,7 +29,7 @@ void main() {
   test('Cannot add duplicate list', () async {
     await storage.addList('Test List');
     final result = await storage.addList('Test List');
-    expect(result, isFalse);
+    expect(result, isA<StorageRejected>());
   });
 
   test('Add list writes every item in the same operation', () async {
@@ -38,7 +38,7 @@ void main() {
       items: ['Milk', 'Eggs', 'Bread'],
     );
 
-    expect(result, isTrue);
+    expect(result, isA<StorageSuccess>());
     final list = storage.getList('Groceries');
     expect(list?.items.map((item) => item.text), ['Milk', 'Eggs', 'Bread']);
   });
@@ -146,8 +146,10 @@ void main() {
       ..putError = StateError('batch failed')
       ..putErrorKey = storage.getList('Second')!.id;
 
-    await expectLater(storage.togglePin('First'), throwsStateError);
+    final result = await storage.togglePin('First');
 
+    expect(result, isA<StorageFailure>());
+    expect((result as StorageFailure).error, isA<StateError>());
     final lists = storage.getAllLists();
     expect(lists.map((list) => list.name), ['First', 'Second', 'Third']);
     expect(lists.map((list) => list.pinned), [isFalse, isFalse, isFalse]);
@@ -181,42 +183,44 @@ void main() {
     expect(updated.items.length, equals(1));
   });
 
-  test('Delete item from missing list does not throw', () async {
-    await expectLater(
-      storage.deleteItemFromList('NoSuchList', 'any-id'),
-      completes,
+  test('Delete item from missing list rejects instead of throwing', () async {
+    expect(
+      await storage.deleteItemFromList('NoSuchList', 'any-id'),
+      isA<StorageRejected>(),
     );
   });
 
   test('Rename trims and rejects empty names', () async {
     await storage.addList('Test');
     final result = await storage.renameList('Test', '  ');
-    expect(result, isFalse);
+    expect(result, isA<StorageRejected>());
     expect(storage.getList('Test'), isNotNull);
   });
 
-  test('Rename to same trimmed name returns false', () async {
+  test('Rename to same trimmed name is rejected', () async {
     await storage.addList('Test');
     final result = await storage.renameList('Test', 'Test');
-    expect(result, isFalse);
+    expect(result, isA<StorageRejected>());
   });
 
   test('Rename trims whitespace from new name', () async {
     await storage.addList('Old');
     final result = await storage.renameList('Old', '  New  ');
-    expect(result, isTrue);
+    expect(result, isA<StorageSuccess>());
     expect(storage.getList('New'), isNotNull);
     expect(storage.getList('Old'), isNull);
   });
 
-  test('Rename put failure retains the source list', () async {
+  test('Rename put failure is returned and retains the source list', () async {
     await storage.addList('Old');
     mockBox
       ..putError = StateError('put failed')
       ..putErrorKey = storage.getList('Old')!.id;
 
-    await expectLater(storage.renameList('Old', 'New'), throwsStateError);
+    final result = await storage.renameList('Old', 'New');
 
+    expect(result, isA<StorageFailure>());
+    expect((result as StorageFailure).error, isA<StateError>());
     expect(storage.getList('Old'), isNotNull);
     expect(storage.getList('New'), isNull);
   });
@@ -225,7 +229,7 @@ void main() {
     await storage.addList('Old');
     final before = storage.getList('Old')!;
 
-    expect(await storage.renameList('Old', 'New'), isTrue);
+    expect(await storage.renameList('Old', 'New'), isA<StorageSuccess>());
 
     final after = storage.getList('New')!;
     expect(after.id, before.id);
@@ -237,7 +241,7 @@ void main() {
     await storage.addList('Old');
     await storage.addList('Taken');
 
-    expect(await storage.renameList('Old', 'Taken'), isFalse);
+    expect(await storage.renameList('Old', 'Taken'), isA<StorageRejected>());
     expect(storage.getList('Old'), isNotNull);
     expect(storage.getList('Taken')!.items, isEmpty);
   });
@@ -260,8 +264,14 @@ void main() {
   });
 
   test('List names longer than the limit are rejected', () async {
-    expect(await storage.addList('a' * ListModel.maxNameLength), isTrue);
-    expect(await storage.addList('b' * (ListModel.maxNameLength + 1)), isFalse);
+    expect(
+      await storage.addList('a' * ListModel.maxNameLength),
+      isA<StorageSuccess>(),
+    );
+    expect(
+      await storage.addList('b' * (ListModel.maxNameLength + 1)),
+      isA<StorageRejected>(),
+    );
   });
 
   test('Rename to an over-long name is rejected', () async {
@@ -270,7 +280,7 @@ void main() {
       'Test',
       'b' * (ListModel.maxNameLength + 1),
     );
-    expect(result, isFalse);
+    expect(result, isA<StorageRejected>());
     expect(storage.getList('Test'), isNotNull);
   });
 
@@ -312,7 +322,7 @@ void main() {
         '  Oat milk  ',
       );
 
-      expect(result, isTrue);
+      expect(result, isA<StorageSuccess>());
       final items = storage.getList('Test')!.items;
       expect(items.map((item) => item.text), ['A', 'Oat milk', 'B']);
       final updated = items[1];
@@ -331,7 +341,10 @@ void main() {
         ),
       );
 
-      expect(await storage.updateItemText('Test', 'm', '   '), isFalse);
+      expect(
+        await storage.updateItemText('Test', 'm', '   '),
+        isA<StorageRejected>(),
+      );
       expect(storage.getList('Test')!.items.single.text, 'Milk');
     });
 
@@ -345,15 +358,21 @@ void main() {
       );
 
       final tooLong = 'x' * (TodoItem.maxTextLength + 1);
-      expect(await storage.updateItemText('Test', 'm', tooLong), isFalse);
+      expect(
+        await storage.updateItemText('Test', 'm', tooLong),
+        isA<StorageRejected>(),
+      );
       expect(storage.getList('Test')!.items.single.text, 'Milk');
     });
 
-    test('returns false for a missing list', () async {
-      expect(await storage.updateItemText('NoList', 'm', 'Milk'), isFalse);
+    test('rejects a missing list', () async {
+      expect(
+        await storage.updateItemText('NoList', 'm', 'Milk'),
+        isA<StorageRejected>(),
+      );
     });
 
-    test('returns false for a missing item', () async {
+    test('rejects a missing item', () async {
       await mockBox.putList(
         ListModel(
           name: 'Test',
@@ -364,7 +383,7 @@ void main() {
 
       expect(
         await storage.updateItemText('Test', 'nonexistent', 'Oat'),
-        isFalse,
+        isA<StorageRejected>(),
       );
       expect(storage.getList('Test')!.items.single.text, 'Milk');
     });
@@ -378,7 +397,10 @@ void main() {
         ),
       );
 
-      expect(await storage.updateItemText('Test', 'm', 'Milk'), isTrue);
+      expect(
+        await storage.updateItemText('Test', 'm', 'Milk'),
+        isA<StorageSuccess>(),
+      );
       expect(storage.getList('Test')!.items.single.text, 'Milk');
     });
   });

@@ -656,6 +656,11 @@ Future<BackupImportResult> importBackup({
       hiveSchemaVersion: storage.schemaVersion ?? 0,
     );
   }
-  await storage.importLists(snapshot.lists, replace: replace);
+  final result = await storage.importLists(snapshot.lists, replace: replace);
+  if (result case StorageFailure(:final error)) {
+    if (error is LibraryRestoreException) throw error;
+    // Anything else is a write error, and the dialog shows a generic message.
+    throw StateError('$error');
+  }
   return BackupImportResult(preview: preview, preImportBackup: preImportBackup);
 }

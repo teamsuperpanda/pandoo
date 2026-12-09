@@ -105,7 +105,7 @@ void main() {
       expect(quarantineCopies().single.readAsBytesSync(), equals(rawBefore));
 
       // A later write never derives a value from the failed decode.
-      expect(await storage.addList('After'), isTrue);
+      expect(await storage.addList('After'), isA<StorageSuccess>());
       expect(storage.getList('Broken'), isNull);
       expect(quarantineCopies().single.readAsBytesSync(), equals(rawBefore));
     },
@@ -229,7 +229,7 @@ void main() {
     expect(quarantineCopies(), hasLength(1));
     expect(quarantineCopies().single.readAsBytesSync(), equals(bytes));
     expect(storage.entireBoxUnreadable, isTrue);
-    expect(await storage.addList('After'), isTrue);
+    expect(await storage.addList('After'), isA<StorageSuccess>());
   });
 
   test('a missing box is rebuilt from the newest quarantine copy', () async {

@@ -37,6 +37,28 @@ class LibraryRestoreException implements Exception {
   String toString() => message;
 }
 
+/// Outcome of a storage mutation. A failed write is returned, never thrown, so
+/// every caller decides how to tell the user.
+sealed class StorageResult {
+  const StorageResult();
+}
+
+final class StorageSuccess extends StorageResult {
+  const StorageSuccess();
+}
+
+/// The input was refused before any write: empty or over-long text, a
+/// duplicate or missing list, or a missing item. Not an error.
+final class StorageRejected extends StorageResult {
+  const StorageRejected();
+}
+
+final class StorageFailure extends StorageResult {
+  const StorageFailure(this.error);
+
+  final Object error;
+}
+
 /// Outcome of reading a scratch copy of the lists box.
 class _Probe {
   const _Probe({
@@ -591,15 +613,26 @@ class StorageService {
   /// launch has run the migrations.
   int? get schemaVersion => _metaBox.get('schema_version') as int?;
 
-  Future<bool> addList(String name, {List<String> items = const []}) {
+  /// Runs [write] and turns any write error into [StorageFailure], so a caller
+  /// never sees a storage exception.
+  Future<StorageResult> _guard(Future<void> Function() write) async {
+    try {
+      await write();
+      return const StorageSuccess();
+    } on Object catch (error) {
+      return StorageFailure(error);
+    }
+  }
+
+  Future<StorageResult> addList(String name, {List<String> items = const []}) {
     final trimmed = name.trim();
     return _lock.synchronized(() async {
-      try {
-        if (trimmed.isEmpty ||
-            trimmed.length > ListModel.maxNameLength ||
-            _nameTaken(trimmed)) {
-          return false;
-        }
+      if (trimmed.isEmpty ||
+          trimmed.length > ListModel.maxNameLength ||
+          _nameTaken(trimmed)) {
+        return const StorageRejected();
+      }
+      return await _guard(() async {
         final unpinnedCount = getAllLists().where((l) => !l.pinned).length;
         final list = ListModel(
           name: trimmed,
@@ -612,11 +645,7 @@ class StorageService {
           ],
         );
         await _listsBox.put(list.id, list);
-        return true;
-      } catch (e) {
-        debugPrint('StorageService.addList error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
@@ -640,26 +669,25 @@ class StorageService {
     return orderedLists(lists);
   }
 
-  Future<void> addItemToList(String listName, String item) {
+  Future<StorageResult> addItemToList(String listName, String item) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        final trimmed = item.trim();
-        if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) return;
-        if (list != null) {
-          final updatedItems = [...list.items, TodoItem(text: trimmed)];
-          await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-        }
-      } catch (e) {
-        debugPrint('StorageService.addItemToList error: $e');
-        rethrow;
+      final list = _listByName(listName);
+      final trimmed = item.trim();
+      if (list == null ||
+          trimmed.isEmpty ||
+          trimmed.length > TodoItem.maxTextLength) {
+        return const StorageRejected();
       }
+      return await _guard(() async {
+        final updatedItems = [...list.items, TodoItem(text: trimmed)];
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
+      });
     });
   }
 
-  Future<void> reorderLists(int oldIndex, int newIndex) {
+  Future<StorageResult> reorderLists(int oldIndex, int newIndex) {
     return _lock.synchronized(() async {
-      try {
+      return await _guard(() async {
         final lists = getAllLists();
         final pinnedCount = lists.where((list) => list.pinned).length;
         final adjustedOld = oldIndex - pinnedCount;
@@ -670,16 +698,13 @@ class StorageService {
           for (final list in normalizedUnpinned(moved)) list.id: list,
         };
         await _putAllIfNotEmpty(updates);
-      } catch (e) {
-        debugPrint('StorageService.reorderLists error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
-  Future<void> deleteList(String name) {
+  Future<StorageResult> deleteList(String name) {
     return _lock.synchronized(() async {
-      try {
+      return await _guard(() async {
         final list = _listByName(name);
         if (list != null) await _listsBox.delete(list.id);
         await _putAllIfNotEmpty(
@@ -687,64 +712,53 @@ class StorageService {
             getAllLists().where((candidate) => !candidate.pinned),
           ),
         );
-      } catch (e) {
-        debugPrint('StorageService.deleteList error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
   /// Renames [oldName] in place: the record keeps its id and its key.
-  Future<bool> renameList(String oldName, String newName) {
+  Future<StorageResult> renameList(String oldName, String newName) {
     return _lock.synchronized(() async {
-      try {
-        final trimmed = newName.trim();
-        if (trimmed.isEmpty ||
-            trimmed.length > ListModel.maxNameLength ||
-            trimmed == oldName) {
-          return false;
-        }
-        final list = _listByName(oldName);
-        if (list == null || _nameTaken(trimmed)) {
-          return false;
-        }
-        await _listsBox.put(list.id, list.copyWith(name: trimmed));
-        return true;
-      } catch (e) {
-        debugPrint('StorageService.renameList error: $e');
-        rethrow;
+      final trimmed = newName.trim();
+      if (trimmed.isEmpty ||
+          trimmed.length > ListModel.maxNameLength ||
+          trimmed == oldName) {
+        return const StorageRejected();
       }
+      final list = _listByName(oldName);
+      if (list == null || _nameTaken(trimmed)) {
+        return const StorageRejected();
+      }
+      return await _guard(() async {
+        await _listsBox.put(list.id, list.copyWith(name: trimmed));
+      });
     });
   }
 
-  Future<void> togglePin(String listName) {
+  Future<StorageResult> togglePin(String listName) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list != null) {
-          final unpinnedLists = getAllLists()
-              .where((candidate) => !candidate.pinned)
-              .toList();
-          if (list.pinned) {
-            final unpinned = list.copyWith(
-              pinned: false,
-              order: unpinnedLists.length,
-            );
-            final updates = _normalizedUnpinnedUpdates(unpinnedLists);
-            updates[list.id] = unpinned;
-            await _listsBox.putAll(updates);
-          } else {
-            final updates = _normalizedUnpinnedUpdates(
-              unpinnedLists.where((candidate) => candidate.id != list.id),
-            );
-            updates[list.id] = list.copyWith(pinned: true);
-            await _listsBox.putAll(updates);
-          }
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
+        final unpinnedLists = getAllLists()
+            .where((candidate) => !candidate.pinned)
+            .toList();
+        if (list.pinned) {
+          final unpinned = list.copyWith(
+            pinned: false,
+            order: unpinnedLists.length,
+          );
+          final updates = _normalizedUnpinnedUpdates(unpinnedLists);
+          updates[list.id] = unpinned;
+          await _listsBox.putAll(updates);
+        } else {
+          final updates = _normalizedUnpinnedUpdates(
+            unpinnedLists.where((candidate) => candidate.id != list.id),
+          );
+          updates[list.id] = list.copyWith(pinned: true);
+          await _listsBox.putAll(updates);
         }
-      } catch (e) {
-        debugPrint('StorageService.togglePin error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
@@ -778,12 +792,11 @@ class StorageService {
     }
   }
 
-  Future<void> toggleItemCompletion(String listName, String itemId) {
+  Future<StorageResult> toggleItemCompletion(String listName, String itemId) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list == null) return;
-
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
         final updatedItems = list.items.map((item) {
           if (item.id == itemId) {
             final completed = !item.isCompleted;
@@ -797,102 +810,92 @@ class StorageService {
         }).toList();
 
         await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-      } catch (e) {
-        debugPrint('StorageService.toggleItemCompletion error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
-  Future<void> deleteItemFromList(String listName, String itemId) {
+  Future<StorageResult> deleteItemFromList(String listName, String itemId) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list == null) return;
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
         final updatedItems = list.items
             .where((item) => item.id != itemId)
             .toList();
         await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-      } catch (e) {
-        debugPrint('StorageService.deleteItemFromList error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
   /// Replaces only an item's text, keeping completion, id, completion time,
   /// archive state and its position in the list unchanged.
   ///
-  /// Returns false when the text is empty or too long, or the list or item is
-  /// gone, so the caller can keep the field open for a retry.
-  Future<bool> updateItemText(String listName, String itemId, String newText) {
+  /// [StorageRejected] means the text is empty or too long, or the list or item
+  /// is gone, so the caller can keep the field open for a retry.
+  Future<StorageResult> updateItemText(
+    String listName,
+    String itemId,
+    String newText,
+  ) {
     return _lock.synchronized(() async {
-      try {
-        final trimmed = newText.trim();
-        if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) {
-          return false;
-        }
-        final list = _listByName(listName);
-        if (list == null) return false;
-        var found = false;
-        final updatedItems = list.items.map((item) {
-          if (item.id != itemId) return item;
-          found = true;
-          return item.text == trimmed ? item : item.copyWith(text: trimmed);
-        }).toList();
-        if (!found) return false;
-        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-        return true;
-      } catch (e) {
-        debugPrint('StorageService.updateItemText error: $e');
-        rethrow;
+      final trimmed = newText.trim();
+      if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) {
+        return const StorageRejected();
       }
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _guard(() async {
+        final updatedItems = list.items
+            .map(
+              (item) => item.id == itemId && item.text != trimmed
+                  ? item.copyWith(text: trimmed)
+                  : item,
+            )
+            .toList();
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
+      });
     });
   }
 
   /// Puts a deleted list back under its id, so an undo restores the same list.
-  Future<void> restoreList(ListModel list) {
+  Future<StorageResult> restoreList(ListModel list) {
     return _lock.synchronized(() async {
-      try {
+      return await _guard(() async {
         await _listsBox.put(list.id, list);
         await _putAllIfNotEmpty(
           _normalizedUnpinnedUpdates(
             getAllLists().where((candidate) => !candidate.pinned),
           ),
         );
-      } catch (e) {
-        debugPrint('StorageService.restoreList error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
   /// Restores [item] into the underlying list at [index].
   ///
   /// Used by undo. The index is clamped so a concurrent change cannot throw.
-  Future<void> restoreItem(String listName, TodoItem item, int index) {
+  Future<StorageResult> restoreItem(String listName, TodoItem item, int index) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list == null) return;
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
         final items = [...list.items]
           ..removeWhere((candidate) => candidate.id == item.id);
         items.insert(index.clamp(0, items.length), item);
         await _listsBox.put(list.id, list.copyWith(items: items));
-      } catch (e) {
-        debugPrint('StorageService.restoreItem error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
   /// Moves every completed item in [listName] to the archive.
-  Future<void> archiveCompletedItems(String listName) {
+  Future<StorageResult> archiveCompletedItems(String listName) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list == null) return;
-
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
         final now = DateTime.now();
         final updatedItems = list.items.map((item) {
           if (!item.isCompleted || item.isArchived) return item;
@@ -903,31 +906,25 @@ class StorageService {
         }).toList();
 
         await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-      } catch (e) {
-        debugPrint('StorageService.archiveCompletedItems error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
-  Future<void> setItemArchived(
+  Future<StorageResult> setItemArchived(
     String listName,
     String itemId, {
     required bool archived,
   }) {
     return _lock.synchronized(() async {
-      try {
-        final list = _listByName(listName);
-        if (list == null) return;
+      final list = _listByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _guard(() async {
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;
           return item.copyWith(isArchived: archived);
         }).toList();
         await _listsBox.put(list.id, list.copyWith(items: updatedItems));
-      } catch (e) {
-        debugPrint('StorageService.setItemArchived error: $e');
-        rethrow;
-      }
+      });
     });
   }
 
@@ -942,15 +939,18 @@ class StorageService {
   /// Refuses a replace with no lists: deleting the whole library is not what
   /// an empty import means. The box is captured first and restored if any
   /// write fails, so a partial import never leaves the library half replaced.
-  /// A failed restore throws [LibraryRestoreException] for the caller to
-  /// report.
-  Future<void> importLists(List<ListModel> lists, {required bool replace}) {
-    return _lock.synchronized(() async {
-      if (replace && lists.isEmpty) {
-        throw StateError(
-          'Refusing to replace the library with an empty import',
-        );
-      }
+  /// A failed rollback comes back as a [StorageFailure] wrapping
+  /// [LibraryRestoreException] for the caller to report.
+  Future<StorageResult> importLists(
+    List<ListModel> lists, {
+    required bool replace,
+  }) async {
+    if (replace && lists.isEmpty) {
+      return StorageFailure(
+        StateError('Refusing to replace the library with an empty import'),
+      );
+    }
+    return await _lock.synchronized(() async {
       final before = Map<dynamic, ListModel>.from(_listsBox.toMap());
       try {
         if (replace) {
@@ -975,10 +975,14 @@ class StorageService {
           }
           await _listsBox.putAll(merged);
         }
-      } on Object catch (e) {
-        debugPrint('StorageService.importLists error: $e; restoring');
-        await _restoreLists(before);
-        rethrow;
+        return const StorageSuccess();
+      } on Object catch (error) {
+        try {
+          await _restoreLists(before);
+        } on LibraryRestoreException catch (restoreError) {
+          return StorageFailure(restoreError);
+        }
+        return StorageFailure(error);
       }
     });
   }

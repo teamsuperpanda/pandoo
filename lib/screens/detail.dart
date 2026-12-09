@@ -206,7 +206,7 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  Future<void> _addItem(String text) async {
+  Future<bool> _addItem(String text) async {
     // A new item that does not match the filter would otherwise be invisible.
     if (_searchQuery.isNotEmpty) {
       _searchController.clear();
@@ -214,14 +214,14 @@ class _DetailScreenState extends State<DetailScreen> {
         _searchQuery = '';
       });
     }
-    try {
-      await _storage.addItemToList(_currentListTitle, text);
-    } on Object {
-      if (!mounted) return;
+    final result = await _storage.addItemToList(_currentListTitle, text);
+    if (result is StorageFailure) {
+      if (!mounted) return false;
       _showStorageError();
-      rethrow;
+      return false;
     }
     unawaited(HapticFeedback.lightImpact());
+    return result is StorageSuccess;
   }
 
   Future<void> _openArchive() async {
@@ -293,9 +293,8 @@ class _DetailScreenState extends State<DetailScreen> {
           if (item.isCompleted && !item.isArchived) item,
     ];
 
-    try {
-      await storage.archiveCompletedItems(_currentListTitle);
-    } on Object {
+    final cleanResult = await storage.archiveCompletedItems(_currentListTitle);
+    if (cleanResult is StorageFailure) {
       if (!context.mounted) return;
       showErrorSnackBar(
         context,
@@ -318,24 +317,24 @@ class _DetailScreenState extends State<DetailScreen> {
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () async {
-              try {
-                for (final item in archived) {
-                  await storage.setItemArchived(
-                    _currentListTitle,
-                    item.id,
-                    archived: false,
-                  );
-                }
-                if (mounted) setState(() {});
-              } on Object {
-                if (context.mounted) {
-                  showErrorSnackBar(
-                    context,
-                    title: context.l10n.storageErrorTitle,
-                    message: context.l10n.storageErrorMessage,
-                  );
+              for (final item in archived) {
+                final result = await storage.setItemArchived(
+                  _currentListTitle,
+                  item.id,
+                  archived: false,
+                );
+                if (result is StorageFailure) {
+                  if (context.mounted) {
+                    showErrorSnackBar(
+                      context,
+                      title: context.l10n.storageErrorTitle,
+                      message: context.l10n.storageErrorMessage,
+                    );
+                  }
+                  return;
                 }
               }
+              if (mounted) setState(() {});
             },
           ),
         ),
@@ -353,30 +352,25 @@ class _DetailScreenState extends State<DetailScreen> {
     );
 
     if (newName != null && newName != _currentListTitle && context.mounted) {
-      bool success;
-      try {
-        success = await _storage.renameList(_currentListTitle, newName);
-      } on Object {
-        if (context.mounted) {
+      final result = await _storage.renameList(_currentListTitle, newName);
+      if (!context.mounted) return;
+      switch (result) {
+        case StorageFailure():
           showErrorSnackBar(
             context,
             title: context.l10n.storageErrorTitle,
             message: context.l10n.storageErrorMessage,
           );
-        }
-        return;
-      }
-      if (!context.mounted) return;
-      if (!success) {
-        showErrorSnackBar(
-          context,
-          title: context.l10n.listExists,
-          message: context.l10n.listExistsMessage(newName),
-        );
-      } else {
-        setState(() {
-          _currentListTitle = newName;
-        });
+        case StorageRejected():
+          showErrorSnackBar(
+            context,
+            title: context.l10n.listExists,
+            message: context.l10n.listExistsMessage(newName),
+          );
+        case StorageSuccess():
+          setState(() {
+            _currentListTitle = newName;
+          });
       }
     }
   }
@@ -452,12 +446,11 @@ class _TodoListViewState extends State<_TodoListView> {
               onDelete: () => _deleteItem(context, list, item, originalIndex),
               onSaveText: (newText) => _saveItemText(item, newText),
               onToggle: () async {
-                try {
-                  await widget.storage.toggleItemCompletion(
-                    widget.listTitle,
-                    item.id,
-                  );
-                } on Object {
+                final result = await widget.storage.toggleItemCompletion(
+                  widget.listTitle,
+                  item.id,
+                );
+                if (result is StorageFailure) {
                   if (!context.mounted) return;
                   showErrorSnackBar(
                     context,
@@ -481,9 +474,11 @@ class _TodoListViewState extends State<_TodoListView> {
     TodoItem item,
     int originalIndex,
   ) async {
-    try {
-      await widget.storage.deleteItemFromList(widget.listTitle, item.id);
-    } on Object {
+    final result = await widget.storage.deleteItemFromList(
+      widget.listTitle,
+      item.id,
+    );
+    if (result is StorageFailure) {
       if (context.mounted) {
         showErrorSnackBar(
           context,
@@ -505,13 +500,12 @@ class _TodoListViewState extends State<_TodoListView> {
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () async {
-              try {
-                await widget.storage.restoreItem(
-                  widget.listTitle,
-                  item,
-                  originalIndex < 0 ? list.items.length : originalIndex,
-                );
-              } on Object {
+              final result = await widget.storage.restoreItem(
+                widget.listTitle,
+                item,
+                originalIndex < 0 ? list.items.length : originalIndex,
+              );
+              if (result is StorageFailure) {
                 if (context.mounted) {
                   showErrorSnackBar(
                     context,
@@ -541,17 +535,12 @@ class _TodoListViewState extends State<_TodoListView> {
   /// Saves an inline edit and offers an undo that restores the previous text.
   Future<bool> _saveItemText(TodoItem item, String newText) async {
     final previousText = item.text;
-    try {
-      final saved = await widget.storage.updateItemText(
-        widget.listTitle,
-        item.id,
-        newText,
-      );
-      if (!saved) {
-        _showStorageError();
-        return false;
-      }
-    } on Object {
+    final result = await widget.storage.updateItemText(
+      widget.listTitle,
+      item.id,
+      newText,
+    );
+    if (result is! StorageSuccess) {
       _showStorageError();
       return false;
     }
@@ -566,17 +555,12 @@ class _TodoListViewState extends State<_TodoListView> {
       action: SnackBarAction(
         label: l10n.undo,
         onPressed: () async {
-          try {
-            final restored = await widget.storage.updateItemText(
-              widget.listTitle,
-              item.id,
-              previousText,
-            );
-            if (!restored) {
-              _showStorageError();
-              return;
-            }
-          } on Object {
+          final restored = await widget.storage.updateItemText(
+            widget.listTitle,
+            item.id,
+            previousText,
+          );
+          if (restored is! StorageSuccess) {
             _showStorageError();
             return;
           }

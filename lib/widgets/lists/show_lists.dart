@@ -29,9 +29,8 @@ class ShowListsState extends State<ShowLists> {
   }
 
   Future<void> _move(int oldIndex, int newIndex) async {
-    try {
-      await _storage.reorderLists(oldIndex, newIndex);
-    } on Object {
+    final result = await _storage.reorderLists(oldIndex, newIndex);
+    if (result is StorageFailure) {
       if (!mounted) return;
       showErrorSnackBar(
         context,
@@ -57,7 +56,7 @@ class ShowListsState extends State<ShowLists> {
               _showPinnedBoundaryMessage();
               return;
             }
-            await _storage.reorderLists(oldIndex, newIndex);
+            await _move(oldIndex, newIndex);
           },
           itemBuilder: (context, index) {
             final list = lists[index];
@@ -92,9 +91,8 @@ class ShowListsState extends State<ShowLists> {
               },
               onDelete: () async {
                 final removed = _storage.getList(list.name);
-                try {
-                  await _storage.deleteList(list.name);
-                } on Object {
+                final deleteResult = await _storage.deleteList(list.name);
+                if (deleteResult is StorageFailure) {
                   if (!mounted) return;
                   showErrorSnackBar(
                     this.context,
@@ -116,17 +114,19 @@ class ShowListsState extends State<ShowLists> {
                       action: SnackBarAction(
                         label: l10n.undo,
                         onPressed: () async {
-                          try {
-                            await _storage.restoreList(removed);
-                            if (mounted) setState(() {});
-                          } on Object {
+                          final restoreResult = await _storage.restoreList(
+                            removed,
+                          );
+                          if (restoreResult is StorageFailure) {
                             if (!mounted) return;
                             showErrorSnackBar(
                               this.context,
                               title: this.context.l10n.storageErrorTitle,
                               message: this.context.l10n.storageErrorMessage,
                             );
+                            return;
                           }
+                          if (mounted) setState(() {});
                         },
                       ),
                     ),
@@ -134,25 +134,23 @@ class ShowListsState extends State<ShowLists> {
               },
               onRename: (newName) async {
                 final l10n = context.l10n;
-                bool success;
-                try {
-                  success = await _storage.renameList(list.name, newName);
-                } on Object {
-                  if (mounted) {
+                final result = await _storage.renameList(list.name, newName);
+                if (!mounted) return;
+                switch (result) {
+                  case StorageFailure():
                     showErrorSnackBar(
                       this.context,
                       title: l10n.storageErrorTitle,
                       message: l10n.storageErrorMessage,
                     );
-                  }
-                  return;
-                }
-                if (!success && mounted) {
-                  showErrorSnackBar(
-                    this.context,
-                    title: l10n.listExists,
-                    message: l10n.listExistsMessage(newName),
-                  );
+                  case StorageRejected():
+                    showErrorSnackBar(
+                      this.context,
+                      title: l10n.listExists,
+                      message: l10n.listExistsMessage(newName),
+                    );
+                  case StorageSuccess():
+                    break;
                 }
               },
             );
