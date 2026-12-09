@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -396,90 +397,178 @@ class _TodoListView extends StatefulWidget {
 }
 
 class _TodoListViewState extends State<_TodoListView> {
-  /// Bumped after an undo so the restored row is rebuilt from scratch instead
-  /// of reusing a Dismissible that has already collapsed.
-  int _revision = 0;
+  static const _duration = Duration(milliseconds: 300);
+
+  /// Replaced on every non-animated sync: a new key remounts the list so it
+  /// starts at the new contents instead of animating a bulk change.
+  GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
+  late final ValueListenable<Box<ListModel>> _notifier;
+  List<TodoItem> _items = const [];
 
   @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<Box<ListModel>>(
-      valueListenable: widget.storage.getBoxNotifier(),
-      builder: (context, box, _) {
-        final list = widget.storage.getList(widget.listTitle);
-        if (list == null) return const SizedBox();
+  void initState() {
+    super.initState();
+    _notifier = widget.storage.getBoxNotifier()..addListener(_onItemsChanged);
+    _items = _visibleItems();
+  }
 
-        var sortedItems = [
-          ...list.items.where((item) => !item.isArchived && !item.isCompleted),
-          ...list.items.where((item) => !item.isArchived && item.isCompleted),
-        ];
+  @override
+  void didUpdateWidget(covariant _TodoListView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.listTitle != widget.listTitle ||
+        oldWidget.searchQuery != widget.searchQuery) {
+      _reset(_visibleItems());
+    }
+  }
 
-        if (widget.searchQuery.isNotEmpty) {
-          final query = widget.searchQuery.trim().toLowerCase();
-          sortedItems = sortedItems
-              .where((item) => item.text.toLowerCase().contains(query))
-              .toList();
-          if (sortedItems.isEmpty) {
-            return NoResultsState(
-              query: widget.searchQuery.trim(),
-              onClearSearch: widget.onClearSearch,
-            );
-          }
-        } else if (sortedItems.isEmpty) {
-          return EmptyListState(onAddItem: widget.onAddItem);
-        }
+  @override
+  void dispose() {
+    _notifier.removeListener(_onItemsChanged);
+    super.dispose();
+  }
 
-        return ListView.builder(
-          key: ValueKey(_revision),
-          itemCount: sortedItems.length,
-          itemBuilder: (context, index) {
-            final item = sortedItems[index];
-            final originalIndex = list.items.indexWhere(
-              (candidate) => candidate.id == item.id,
-            );
-            return _TodoItemTile(
-              key: ValueKey(item.id),
-              title: item.text,
-              isCompleted: item.isCompleted,
-              itemId: item.id,
-              listTitle: widget.listTitle,
-              storage: widget.storage,
-              onDelete: () => _deleteItem(context, list, item, originalIndex),
-              onSaveText: (newText) => _saveItemText(item, newText),
-              onToggle: () async {
-                final result = await widget.storage.toggleItemCompletion(
-                  widget.listTitle,
-                  item.id,
-                );
-                if (result is StorageFailure) {
-                  if (!context.mounted) return;
-                  showErrorSnackBar(
-                    context,
-                    title: context.l10n.storageErrorTitle,
-                    message: context.l10n.storageErrorMessage,
-                  );
-                  return;
-                }
-                unawaited(HapticFeedback.lightImpact());
-              },
-            );
-          },
+  List<TodoItem> _visibleItems() {
+    final list = widget.storage.getList(widget.listTitle);
+    if (list == null) return const [];
+    final visible = list.items.where((item) => !item.isArchived);
+    final ordered = <TodoItem>[
+      ...visible.where((item) => !item.isCompleted),
+      ...visible.where((item) => item.isCompleted),
+    ];
+    final query = widget.searchQuery.trim().toLowerCase();
+    if (query.isEmpty) return ordered;
+    return ordered
+        .where((item) => item.text.toLowerCase().contains(query))
+        .toList();
+  }
+
+  void _reset(List<TodoItem> items) {
+    _items = items;
+    _listKey = GlobalKey<AnimatedListState>();
+  }
+
+  void _onItemsChanged() {
+    if (!mounted) return;
+    final next = _visibleItems();
+    final state = _listKey.currentState;
+    if (state == null || _items.isEmpty || next.isEmpty) {
+      setState(() => _reset(next));
+      return;
+    }
+
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        MediaQuery.reduceMotionOf(context);
+    final duration = reduceMotion ? Duration.zero : _duration;
+
+    // Remove rows that left the list before placing the rest, so the indexes
+    // used below line up with the shrinking logical list.
+    for (var index = _items.length - 1; index >= 0; index--) {
+      final item = _items[index];
+      if (next.any((candidate) => candidate.id == item.id)) continue;
+      _items.removeAt(index);
+      state.removeItem(
+        index,
+        (context, animation) => _animateRemoved(item, animation),
+        duration: duration,
+      );
+    }
+
+    for (var index = 0; index < next.length; index++) {
+      final item = next[index];
+      if (index < _items.length && _items[index].id == item.id) {
+        _items[index] = item;
+        continue;
+      }
+      final current = _items.indexWhere((candidate) => candidate.id == item.id);
+      if (current != -1) {
+        final moved = _items.removeAt(current);
+        state.removeItem(
+          current,
+          (context, animation) => _animateRemoved(moved, animation),
+          duration: duration,
         );
-      },
+      }
+      _items.insert(index, item);
+      state.insertItem(index, duration: duration);
+    }
+    setState(() {});
+  }
+
+  Widget _animate(TodoItem item, Animation<double> animation) {
+    return FadeTransition(opacity: animation, child: _buildTile(item));
+  }
+
+  /// Collapses the removed row's height so the rows below close the gap.
+  /// Size transitions on incoming rows make the sliver lay out every row to an
+  /// inserted index, so only removals resize.
+  Widget _animateRemoved(TodoItem item, Animation<double> animation) {
+    return SizeTransition(
+      sizeFactor: animation,
+      axisAlignment: -1,
+      child: FadeTransition(opacity: animation, child: _buildTile(item)),
     );
   }
 
-  Future<bool> _deleteItem(
-    BuildContext context,
-    ListModel list,
-    TodoItem item,
-    int originalIndex,
-  ) async {
+  Widget _buildTile(TodoItem item) {
+    return _TodoItemTile(
+      key: ValueKey(item.id),
+      title: item.text,
+      isCompleted: item.isCompleted,
+      itemId: item.id,
+      listTitle: widget.listTitle,
+      storage: widget.storage,
+      onDelete: () => _deleteItem(item),
+      onSaveText: (newText) => _saveItemText(item, newText),
+      onToggle: () => _toggleItem(item),
+    );
+  }
+
+  Widget _buildState() {
+    final query = widget.searchQuery.trim();
+    if (query.isNotEmpty) {
+      return NoResultsState(query: query, onClearSearch: widget.onClearSearch);
+    }
+    return EmptyListState(onAddItem: widget.onAddItem);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_items.isEmpty) return _buildState();
+    return AnimatedList(
+      key: _listKey,
+      initialItemCount: _items.length,
+      itemBuilder: (context, index, animation) =>
+          _animate(_items[index], animation),
+    );
+  }
+
+  Future<bool> _toggleItem(TodoItem item) async {
+    final result = await widget.storage.toggleItemCompletion(
+      widget.listTitle,
+      item.id,
+    );
+    if (result is StorageFailure) {
+      _showStorageError();
+      return false;
+    }
+    unawaited(HapticFeedback.lightImpact());
+    return true;
+  }
+
+  Future<bool> _deleteItem(TodoItem item) async {
+    final originalIndex =
+        widget.storage
+            .getList(widget.listTitle)
+            ?.items
+            .indexWhere((candidate) => candidate.id == item.id) ??
+        -1;
     final result = await widget.storage.deleteItemFromList(
       widget.listTitle,
       item.id,
     );
     if (result is StorageFailure) {
-      if (context.mounted) {
+      if (mounted) {
         showErrorSnackBar(
           context,
           title: context.l10n.storageErrorTitle,
@@ -489,7 +578,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     unawaited(HapticFeedback.mediumImpact());
-    if (!context.mounted) return false;
+    if (!mounted) return false;
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -503,19 +592,20 @@ class _TodoListViewState extends State<_TodoListView> {
               final result = await widget.storage.restoreItem(
                 widget.listTitle,
                 item,
-                originalIndex < 0 ? list.items.length : originalIndex,
+                originalIndex < 0
+                    ? widget.storage.getList(widget.listTitle)?.items.length ??
+                          0
+                    : originalIndex,
               );
               if (result is StorageFailure) {
-                if (context.mounted) {
+                if (mounted) {
                   showErrorSnackBar(
                     context,
                     title: context.l10n.storageErrorTitle,
                     message: context.l10n.storageErrorMessage,
                   );
                 }
-                return;
               }
-              if (mounted) setState(() => _revision++);
             },
           ),
         ),
@@ -590,7 +680,7 @@ class _TodoItemTile extends StatefulWidget {
   final String itemId;
   final String listTitle;
   final StorageService storage;
-  final VoidCallback onToggle;
+  final Future<bool> Function() onToggle;
   final Future<bool> Function() onDelete;
   final Future<bool> Function(String newText) onSaveText;
 
@@ -598,23 +688,49 @@ class _TodoItemTile extends StatefulWidget {
   State<_TodoItemTile> createState() => _TodoItemTileState();
 }
 
-class _TodoItemTileState extends State<_TodoItemTile> {
+class _TodoItemTileState extends State<_TodoItemTile>
+    with SingleTickerProviderStateMixin {
+  static const _completionDuration = Duration(milliseconds: 250);
+
   bool _isEditing = false;
   late final TextEditingController _controller;
   late final FocusNode _editFocusNode;
+  late final AnimationController _completion;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.title);
     _editFocusNode = FocusNode();
+    _completion = AnimationController(
+      vsync: this,
+      duration: _completionDuration,
+    );
   }
 
   @override
   void dispose() {
+    _completion.dispose();
     _controller.dispose();
     _editFocusNode.dispose();
     super.dispose();
+  }
+
+  /// Checks and strikes the row through in place before the list moves it into
+  /// the completed section. Taps that un-complete, or a platform asking for
+  /// reduced motion, skip straight to the write.
+  Future<void> _toggle() async {
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        MediaQuery.reduceMotionOf(context);
+    if (widget.isCompleted || reduceMotion) {
+      await widget.onToggle();
+      return;
+    }
+    if (_completion.isAnimating) return;
+    await _completion.forward();
+    final saved = await widget.onToggle();
+    if (!saved && mounted) _completion.value = 0;
   }
 
   void _startEditing() {
@@ -732,6 +848,8 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     return Dismissible(
       key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
+      // The list owns the removal animation; the tile only reports the delete.
+      resizeDuration: null,
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
@@ -739,38 +857,46 @@ class _TodoItemTileState extends State<_TodoItemTile> {
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
       confirmDismiss: (_) => widget.onDelete(),
-      child: Semantics(
-        label: widget.isCompleted
-            ? context.l10n.completedItemLabel(widget.title)
-            : context.l10n.incompleteItemLabel(widget.title),
-        checked: widget.isCompleted,
-        onTap: widget.onToggle,
-        onLongPress: _startEditing,
-        customSemanticsActions: {
-          CustomSemanticsAction(label: context.l10n.delete): () =>
-              unawaited(_confirmDelete()),
-        },
-        excludeSemantics: true,
-        child: Material(
-          type: MaterialType.transparency,
-          child: ListTile(
-            onTap: widget.onToggle,
+      child: AnimatedBuilder(
+        animation: _completion,
+        builder: (context, _) {
+          final completed = widget.isCompleted || _completion.value > 0;
+          return Semantics(
+            label: completed
+                ? context.l10n.completedItemLabel(widget.title)
+                : context.l10n.incompleteItemLabel(widget.title),
+            checked: completed,
+            onTap: () => unawaited(_toggle()),
             onLongPress: _startEditing,
-            leading: Checkbox(
-              value: widget.isCompleted,
-              onChanged: (_) => widget.onToggle(),
-            ),
-            title: Text(
-              widget.title,
-              style: TextStyle(
-                color: theme.colorScheme.onSurface,
-                decoration: widget.isCompleted
-                    ? TextDecoration.lineThrough
-                    : null,
+            customSemanticsActions: {
+              CustomSemanticsAction(label: context.l10n.delete): () =>
+                  unawaited(_confirmDelete()),
+            },
+            excludeSemantics: true,
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                onTap: () => unawaited(_toggle()),
+                onLongPress: _startEditing,
+                leading: Checkbox(
+                  value: completed,
+                  onChanged: (_) => unawaited(_toggle()),
+                ),
+                title: Builder(
+                  builder: (titleContext) => AnimatedDefaultTextStyle(
+                    duration: _completionDuration,
+                    style: DefaultTextStyle.of(titleContext).style.copyWith(
+                      decoration: completed
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                    ),
+                    child: Text(widget.title),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

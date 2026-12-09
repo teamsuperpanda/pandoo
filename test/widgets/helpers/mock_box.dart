@@ -10,6 +10,8 @@ class MockBox extends Fake implements Box<ListModel> {
   }
 
   final Map<dynamic, ListModel> _store = {};
+  final StreamController<BoxEvent> _events =
+      StreamController<BoxEvent>.broadcast();
   bool _isOpen = true;
   late final _MockValueListenable _listenable;
   Error? putError;
@@ -27,6 +29,7 @@ class MockBox extends Fake implements Box<ListModel> {
     _throwIfPutFails(key);
     _store[key] = value;
     _listenable.notifyListeners();
+    _events.add(BoxEvent(key, value, false));
   }
 
   /// Seeds [list] under the key the storage layer uses: its id.
@@ -37,6 +40,7 @@ class MockBox extends Fake implements Box<ListModel> {
     entries.keys.forEach(_throwIfPutFails);
     _store.addAll(entries);
     _listenable.notifyListeners();
+    entries.forEach((key, value) => _events.add(BoxEvent(key, value, false)));
   }
 
   void _throwIfPutFails(dynamic key) {
@@ -57,8 +61,12 @@ class MockBox extends Fake implements Box<ListModel> {
   @override
   Future<int> clear() async {
     final count = _store.length;
+    final keys = _store.keys.toList();
     _store.clear();
     _listenable.notifyListeners();
+    for (final key in keys) {
+      _events.add(BoxEvent(key, null, true));
+    }
     return count;
   }
 
@@ -70,6 +78,7 @@ class MockBox extends Fake implements Box<ListModel> {
     }
     _store.remove(key);
     _listenable.notifyListeners();
+    _events.add(BoxEvent(key, null, true));
   }
 
   @override
@@ -88,9 +97,7 @@ class MockBox extends Fake implements Box<ListModel> {
   }
 
   @override
-  Stream<BoxEvent> watch({dynamic key}) {
-    return const Stream.empty();
-  }
+  Stream<BoxEvent> watch({dynamic key}) => _events.stream;
 
   // Helper method for creating mock lists
   static ListModel createMockList(
