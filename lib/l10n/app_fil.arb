@@ -97,5 +97,9 @@
     "sampleItemMilk": "Gatas",
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
-    "firstRunSkip": "Laktawan"
+    "firstRunSkip": "Laktawan",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

@@ -97,5 +97,9 @@
     "sampleItemMilk": "Llet",
     "sampleItemEggs": "Ous",
     "sampleItemBread": "Pa",
-    "firstRunSkip": "Omet"
+    "firstRunSkip": "Omet",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

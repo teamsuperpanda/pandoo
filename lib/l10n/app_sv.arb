@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mjölk",
     "sampleItemEggs": "Ägg",
     "sampleItemBread": "Bröd",
-    "firstRunSkip": "Hoppa över"
+    "firstRunSkip": "Hoppa över",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

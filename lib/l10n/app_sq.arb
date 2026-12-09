@@ -97,5 +97,9 @@
     "sampleItemMilk": "Qumësht",
     "sampleItemEggs": "Vezë",
     "sampleItemBread": "Bukë",
-    "firstRunSkip": "Kalo"
+    "firstRunSkip": "Kalo",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

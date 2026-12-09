@@ -97,5 +97,9 @@
     "sampleItemMilk": "ወተት",
     "sampleItemEggs": "እንቁላል",
     "sampleItemBread": "ዳቦ",
-    "firstRunSkip": "ዝለል"
+    "firstRunSkip": "ዝለል",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

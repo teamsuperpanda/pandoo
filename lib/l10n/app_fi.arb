@@ -97,5 +97,9 @@
     "sampleItemMilk": "Maito",
     "sampleItemEggs": "Munat",
     "sampleItemBread": "Leipä",
-    "firstRunSkip": "Ohita"
+    "firstRunSkip": "Ohita",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

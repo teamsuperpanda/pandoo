@@ -97,5 +97,9 @@
     "sampleItemMilk": "Esnea",
     "sampleItemEggs": "Arrautzak",
     "sampleItemBread": "Ogia",
-    "firstRunSkip": "Saltatu"
+    "firstRunSkip": "Saltatu",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

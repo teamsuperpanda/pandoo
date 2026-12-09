@@ -97,5 +97,9 @@
     "sampleItemMilk": "Կաթ",
     "sampleItemEggs": "Ձու",
     "sampleItemBread": "Հաց",
-    "firstRunSkip": "Բաց թողնել"
+    "firstRunSkip": "Բաց թողնել",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

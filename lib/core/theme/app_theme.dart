@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
 
 class AppTheme {
@@ -8,22 +9,21 @@ class AppTheme {
   static const _pandaWhite = Color(0xFFFAFAFA);
   static const _pandaDarkGrey = Color(0xFF1A1A1A);
   static const _pandaSurfaceGrey = Color(0xFF242424);
-  static const _bambooGreen = Color(0xFF4CAF50);
-  static const _bambooGreenVivid = Color(0xFF66BB6A);
 
-  static ThemeData light() {
-    const colorScheme = ColorScheme(
+  static ThemeData light({AppAccent accent = AppAccent.green}) {
+    final seeded = ColorScheme.fromSeed(seedColor: accent.seed);
+    final colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: _bambooGreen,
-      onPrimary: _pandaWhite,
-      secondary: Color(0xFF757575),
+      primary: seeded.primary,
+      onPrimary: seeded.onPrimary,
+      secondary: const Color(0xFF757575),
       onSecondary: _pandaWhite,
       surface: _pandaWhite,
       onSurface: _pandaBlack,
-      error: Color(0xFFD32F2F),
+      error: const Color(0xFFD32F2F),
       onError: _pandaWhite,
-      outline: Color(0xFFBDBDBD),
-      outlineVariant: Color(0xFFE0E0E0),
+      outline: const Color(0xFFBDBDBD),
+      outlineVariant: const Color(0xFFE0E0E0),
       scrim: Colors.black54,
     );
 
@@ -36,19 +36,23 @@ class AppTheme {
     );
   }
 
-  static ThemeData dark() {
-    const colorScheme = ColorScheme(
+  static ThemeData dark({AppAccent accent = AppAccent.green}) {
+    final seeded = ColorScheme.fromSeed(
+      seedColor: accent.seed,
       brightness: Brightness.dark,
-      primary: _bambooGreenVivid,
-      onPrimary: _pandaBlack,
-      secondary: Color(0xFF9E9E9E),
+    );
+    final colorScheme = ColorScheme(
+      brightness: Brightness.dark,
+      primary: seeded.primary,
+      onPrimary: seeded.onPrimary,
+      secondary: const Color(0xFF9E9E9E),
       onSecondary: _pandaBlack,
       surface: _pandaSurfaceGrey,
       onSurface: _pandaWhite,
-      error: Color(0xFFEF5350),
+      error: const Color(0xFFEF5350),
       onError: _pandaBlack,
-      outline: Color(0xFF616161),
-      outlineVariant: Color(0xFF424242),
+      outline: const Color(0xFF616161),
+      outlineVariant: const Color(0xFF424242),
       scrim: Colors.black87,
     );
 

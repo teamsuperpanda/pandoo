@@ -97,5 +97,9 @@
     "sampleItemMilk": "দুধ",
     "sampleItemEggs": "ডিম",
     "sampleItemBread": "রুটি",
-    "firstRunSkip": "এড়িয়ে যান"
+    "firstRunSkip": "এড়িয়ে যান",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

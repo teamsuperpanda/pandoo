@@ -97,5 +97,9 @@
     "sampleItemMilk": "Сүт",
     "sampleItemEggs": "Жұмыртқа",
     "sampleItemBread": "Нан",
-    "firstRunSkip": "Өткізіп жіберу"
+    "firstRunSkip": "Өткізіп жіберу",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

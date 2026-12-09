@@ -97,5 +97,9 @@
     "sampleItemMilk": "Süd",
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Çörək",
-    "firstRunSkip": "Keç"
+    "firstRunSkip": "Keç",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

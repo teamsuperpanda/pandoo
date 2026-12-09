@@ -97,5 +97,9 @@
     "sampleItemMilk": "Γάλα",
     "sampleItemEggs": "Αυγά",
     "sampleItemBread": "Ψωμί",
-    "firstRunSkip": "Παράλειψη"
+    "firstRunSkip": "Παράλειψη",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

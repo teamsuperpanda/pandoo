@@ -97,5 +97,9 @@
     "sampleItemMilk": "Сүү",
     "sampleItemEggs": "Өндөг",
     "sampleItemBread": "Талх",
-    "firstRunSkip": "Алгасах"
+    "firstRunSkip": "Алгасах",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

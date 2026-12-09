@@ -97,5 +97,9 @@
     "sampleItemMilk": "Млеко",
     "sampleItemEggs": "Јајца",
     "sampleItemBread": "Леб",
-    "firstRunSkip": "Прескокни"
+    "firstRunSkip": "Прескокни",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

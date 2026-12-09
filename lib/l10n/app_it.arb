@@ -97,5 +97,9 @@
     "sampleItemMilk": "Latte",
     "sampleItemEggs": "Uova",
     "sampleItemBread": "Pane",
-    "firstRunSkip": "Salta"
+    "firstRunSkip": "Salta",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

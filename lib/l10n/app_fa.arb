@@ -97,5 +97,9 @@
     "sampleItemMilk": "شیر",
     "sampleItemEggs": "تخم‌مرغ",
     "sampleItemBread": "نان",
-    "firstRunSkip": "رد کردن"
+    "firstRunSkip": "رد کردن",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

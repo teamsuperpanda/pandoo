@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/dialog/settings/import_preview_dialog.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
 import 'package:pandoo/dialog/settings/settings_backup_section.dart';
@@ -61,6 +62,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     AppLocalizations.supportedLocales,
   );
   late ThemeMode _themeMode;
+  late AppAccent _accent;
   late String _languageTag;
   late bool _fabAnimation;
   bool _exporting = false;
@@ -72,6 +74,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
     super.initState();
     final service = SettingsService();
     _themeMode = service.getThemeMode();
+    _accent = service.getAccent();
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
   }
@@ -115,6 +118,17 @@ class _SettingsDialogState extends State<SettingsDialog> {
     );
   }
 
+  void _onAccentChanged(AppAccent value) {
+    final previous = _accent;
+    setState(() => _accent = value);
+    unawaited(
+      _persist(
+        write: () => SettingsService().setAccent(value),
+        revert: () => setState(() => _accent = previous),
+      ),
+    );
+  }
+
   void _onLanguageChanged(String tag) {
     final previous = _languageTag;
     final locale = tag == 'system' ? null : localeFromTag(tag);
@@ -146,6 +160,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
         locale: settings.getLocale(),
         theme: settings.getThemeMode(),
         fabAnimation: settings.getFabAnimation(),
+        accent: settings.getAccent().name,
       ),
       directory: widget.backupDirectory,
       hiveSchemaVersion: StorageService().schemaVersion ?? 0,
@@ -199,6 +214,7 @@ class _SettingsDialogState extends State<SettingsDialog> {
         locale: settings.getLocale(),
         theme: settings.getThemeMode(),
         fabAnimation: settings.getFabAnimation(),
+        accent: settings.getAccent().name,
       ),
       mode: mode,
       backupDirectory: widget.backupDirectory,
@@ -310,7 +326,12 @@ class _SettingsDialogState extends State<SettingsDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SettingsThemeSection(value: _themeMode, onChanged: _onThemeChanged),
+            SettingsThemeSection(
+              value: _themeMode,
+              onChanged: _onThemeChanged,
+              accent: _accent,
+              onAccentChanged: _onAccentChanged,
+            ),
             const SizedBox(height: 24),
             SettingsLanguageSection(
               options: [

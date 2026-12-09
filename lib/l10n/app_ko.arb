@@ -97,5 +97,9 @@
     "sampleItemMilk": "우유",
     "sampleItemEggs": "달걀",
     "sampleItemBread": "빵",
-    "firstRunSkip": "건너뛰기"
+    "firstRunSkip": "건너뛰기",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

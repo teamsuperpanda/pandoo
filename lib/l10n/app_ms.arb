@@ -97,5 +97,9 @@
     "sampleItemMilk": "Susu",
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
-    "firstRunSkip": "Langkau"
+    "firstRunSkip": "Langkau",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

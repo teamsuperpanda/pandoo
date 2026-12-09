@@ -97,5 +97,9 @@
     "sampleItemMilk": "牛奶",
     "sampleItemEggs": "鸡蛋",
     "sampleItemBread": "面包",
-    "firstRunSkip": "跳过"
+    "firstRunSkip": "跳过",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

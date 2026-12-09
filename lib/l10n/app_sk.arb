@@ -97,5 +97,9 @@
     "sampleItemMilk": "Mlieko",
     "sampleItemEggs": "Vajcia",
     "sampleItemBread": "Chlieb",
-    "firstRunSkip": "Preskočiť"
+    "firstRunSkip": "Preskočiť",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

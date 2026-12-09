@@ -97,5 +97,9 @@
     "sampleItemMilk": "რძე",
     "sampleItemEggs": "კვერცხი",
     "sampleItemBread": "პური",
-    "firstRunSkip": "გამოტოვება"
+    "firstRunSkip": "გამოტოვება",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

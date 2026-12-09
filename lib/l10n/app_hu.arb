@@ -97,5 +97,9 @@
     "sampleItemMilk": "Tej",
     "sampleItemEggs": "Tojás",
     "sampleItemBread": "Kenyér",
-    "firstRunSkip": "Kihagyás"
+    "firstRunSkip": "Kihagyás",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

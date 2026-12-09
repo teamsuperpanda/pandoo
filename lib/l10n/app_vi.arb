@@ -97,5 +97,9 @@
     "sampleItemMilk": "Sữa",
     "sampleItemEggs": "Trứng",
     "sampleItemBread": "Bánh mì",
-    "firstRunSkip": "Bỏ qua"
+    "firstRunSkip": "Bỏ qua",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

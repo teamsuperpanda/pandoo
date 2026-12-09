@@ -97,5 +97,9 @@
     "sampleItemMilk": "Piens",
     "sampleItemEggs": "Olas",
     "sampleItemBread": "Maize",
-    "firstRunSkip": "Izlaist"
+    "firstRunSkip": "Izlaist",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

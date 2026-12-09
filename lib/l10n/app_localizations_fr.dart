@@ -417,6 +417,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Green';
+
+  @override
+  String get accentBlue => 'Blue';
+
+  @override
+  String get accentPurple => 'Purple';
+
+  @override
+  String get accentOrange => 'Orange';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -642,6 +654,18 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get accentGreen => 'Green';
+
+  @override
+  String get accentBlue => 'Blue';
+
+  @override
+  String get accentPurple => 'Purple';
+
+  @override
+  String get accentOrange => 'Orange';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -867,4 +891,16 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get accentGreen => 'Green';
+
+  @override
+  String get accentBlue => 'Blue';
+
+  @override
+  String get accentPurple => 'Purple';
+
+  @override
+  String get accentOrange => 'Orange';
 }

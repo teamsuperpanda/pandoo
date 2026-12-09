@@ -97,5 +97,9 @@
     "sampleItemMilk": "દૂધ",
     "sampleItemEggs": "ઇંડા",
     "sampleItemBread": "બ્રેડ",
-    "firstRunSkip": "છોડી દો"
+    "firstRunSkip": "છોડી દો",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

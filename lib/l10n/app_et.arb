@@ -97,5 +97,9 @@
     "sampleItemMilk": "Piim",
     "sampleItemEggs": "Munad",
     "sampleItemBread": "Leib",
-    "firstRunSkip": "Jäta vahele"
+    "firstRunSkip": "Jäta vahele",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

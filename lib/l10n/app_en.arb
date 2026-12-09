@@ -211,5 +211,9 @@
             "query": {}
         }
     },
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }
