@@ -194,12 +194,10 @@ class ListCard extends StatelessWidget {
                             onTap: () => _startRename(context),
                             child: HeroTitle(
                               tag: heroTag,
-                              child: Text(
-                                title,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                              text: title,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),

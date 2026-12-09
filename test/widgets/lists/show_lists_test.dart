@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
@@ -218,50 +219,68 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('flies the list title into the detail app bar', (tester) async {
-      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+    for (final (name, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      testWidgets('flies the list title into the detail app bar in $name', (
+        tester,
+      ) async {
+        await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
-      await tester.pumpWidget(
-        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          wrapWithMaterialApp(const Scaffold(body: ShowLists()), theme: theme),
+        );
+        await tester.pumpAndSettle();
 
-      final listId = StorageService().getList('Shopping')!.id;
-      final cardRect = tester.getRect(find.text('Shopping'));
-      final cardHero = tester.widget<Hero>(
-        find.descendant(of: find.byType(ListCard), matching: find.byType(Hero)),
-      );
-      expect(cardHero.tag, listId);
+        final listId = StorageService().getList('Shopping')!.id;
+        final cardRect = tester.getRect(find.text('Shopping'));
+        final cardHero = tester.widget<Hero>(
+          find.descendant(
+            of: find.byType(ListCard),
+            matching: find.byType(Hero),
+          ),
+        );
+        expect(cardHero.tag, listId);
 
-      await tester.tap(find.byType(LinearProgressIndicator));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(find.byType(LinearProgressIndicator));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
 
-      // Mid-flight only the shuttle shows the title: both routes hold a
-      // placeholder in place of their Hero.
-      expect(find.text('Shopping'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('Shopping'),
-        ),
-        findsNothing,
-      );
+        // Mid-flight only the shuttle shows the title: both routes hold a
+        // placeholder in place of their Hero.
+        expect(find.text('Shopping'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.text('Shopping'),
+          ),
+          findsNothing,
+        );
 
-      await tester.pumpAndSettle();
+        // The flight crosses the card and page, so the title must carry the
+        // page-relative onSurface colour, not the app bar foreground.
+        final shuttleStyle = tester
+            .renderObject<RenderParagraph>(find.text('Shopping'))
+            .text
+            .style;
+        expect(shuttleStyle?.color, theme.colorScheme.onSurface);
 
-      final appBarHero = tester.widget<Hero>(
-        find.descendant(of: find.byType(AppBar), matching: find.byType(Hero)),
-      );
-      expect(appBarHero.tag, listId);
+        await tester.pumpAndSettle();
 
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+        final appBarHero = tester.widget<Hero>(
+          find.descendant(of: find.byType(AppBar), matching: find.byType(Hero)),
+        );
+        expect(appBarHero.tag, listId);
 
-      expect(find.text('Shopping'), findsOneWidget);
-      expect(find.byType(Hero), findsOneWidget);
-      expect(tester.getRect(find.text('Shopping')), cardRect);
-    });
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+
+        expect(find.text('Shopping'), findsOneWidget);
+        expect(find.byType(Hero), findsOneWidget);
+        expect(tester.getRect(find.text('Shopping')), cardRect);
+      });
+    }
 
     testWidgets('skips the title Hero when animations are disabled', (
       tester,

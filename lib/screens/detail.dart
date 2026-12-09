@@ -94,10 +94,8 @@ class _DetailScreenState extends State<DetailScreen> {
             onTap: () => _showRenameDialog(context),
             child: HeroTitle(
               tag: widget.heroTag,
-              child: Text(
-                _currentListTitle,
-                style: theme.appBarTheme.titleTextStyle,
-              ),
+              text: _currentListTitle,
+              style: theme.appBarTheme.titleTextStyle,
             ),
           ),
         ),
