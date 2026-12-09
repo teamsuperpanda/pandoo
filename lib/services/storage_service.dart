@@ -820,6 +820,36 @@ class StorageService {
     });
   }
 
+  /// Replaces only an item's text, keeping completion, id, completion time,
+  /// archive state and its position in the list unchanged.
+  ///
+  /// Returns false when the text is empty or too long, or the list or item is
+  /// gone, so the caller can keep the field open for a retry.
+  Future<bool> updateItemText(String listName, String itemId, String newText) {
+    return _lock.synchronized(() async {
+      try {
+        final trimmed = newText.trim();
+        if (trimmed.isEmpty || trimmed.length > TodoItem.maxTextLength) {
+          return false;
+        }
+        final list = _listByName(listName);
+        if (list == null) return false;
+        var found = false;
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          found = true;
+          return item.text == trimmed ? item : item.copyWith(text: trimmed);
+        }).toList();
+        if (!found) return false;
+        await _listsBox.put(list.id, list.copyWith(items: updatedItems));
+        return true;
+      } catch (e) {
+        debugPrint('StorageService.updateItemText error: $e');
+        rethrow;
+      }
+    });
+  }
+
   /// Puts a deleted list back under its id, so an undo restores the same list.
   Future<void> restoreList(ListModel list) {
     return _lock.synchronized(() async {

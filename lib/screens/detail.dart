@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
@@ -434,12 +435,14 @@ class _TodoListViewState extends State<_TodoListView> {
               (candidate) => candidate.id == item.id,
             );
             return _TodoItemTile(
+              key: ValueKey(item.id),
               title: item.text,
               isCompleted: item.isCompleted,
               itemId: item.id,
               listTitle: widget.listTitle,
               storage: widget.storage,
               onDelete: () => _deleteItem(context, list, item, originalIndex),
+              onSaveText: (newText) => _saveItemText(item, newText),
               onToggle: () async {
                 try {
                   await widget.storage.toggleItemCompletion(
@@ -517,9 +520,67 @@ class _TodoListViewState extends State<_TodoListView> {
       );
     return true;
   }
+
+  void _showStorageError() {
+    if (!mounted) return;
+    showErrorSnackBar(
+      context,
+      title: context.l10n.storageErrorTitle,
+      message: context.l10n.storageErrorMessage,
+    );
+  }
+
+  /// Saves an inline edit and offers an undo that restores the previous text.
+  Future<bool> _saveItemText(TodoItem item, String newText) async {
+    final previousText = item.text;
+    try {
+      final saved = await widget.storage.updateItemText(
+        widget.listTitle,
+        item.id,
+        newText,
+      );
+      if (!saved) {
+        _showStorageError();
+        return false;
+      }
+    } on Object {
+      _showStorageError();
+      return false;
+    }
+    unawaited(HapticFeedback.lightImpact());
+    if (!mounted) return false;
+    setState(() {});
+    final l10n = context.l10n;
+    showAppSnackBar(
+      context,
+      title: l10n.rename,
+      message: newText,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          try {
+            final restored = await widget.storage.updateItemText(
+              widget.listTitle,
+              item.id,
+              previousText,
+            );
+            if (!restored) {
+              _showStorageError();
+              return;
+            }
+          } on Object {
+            _showStorageError();
+            return;
+          }
+          if (mounted) setState(() {});
+        },
+      ),
+    );
+    return true;
+  }
 }
 
-class _TodoItemTile extends StatelessWidget {
+class _TodoItemTile extends StatefulWidget {
   const _TodoItemTile({
     required this.title,
     required this.isCompleted,
@@ -528,6 +589,8 @@ class _TodoItemTile extends StatelessWidget {
     required this.storage,
     required this.onToggle,
     required this.onDelete,
+    required this.onSaveText,
+    super.key,
   });
 
   final String title;
@@ -537,17 +600,69 @@ class _TodoItemTile extends StatelessWidget {
   final StorageService storage;
   final VoidCallback onToggle;
   final Future<bool> Function() onDelete;
+  final Future<bool> Function(String newText) onSaveText;
 
-  /// Long-press deletes only after a confirmation, because a held finger on a
-  /// row (or a screen-reader long-press) is easy to trigger by accident.
-  Future<void> _confirmDelete(BuildContext context) async {
+  @override
+  State<_TodoItemTile> createState() => _TodoItemTileState();
+}
+
+class _TodoItemTileState extends State<_TodoItemTile> {
+  bool _isEditing = false;
+  late final TextEditingController _controller;
+  late final FocusNode _editFocusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.title);
+    _editFocusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _editFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _startEditing() {
+    _controller.text = widget.title;
+    _controller.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: _controller.text.length,
+    );
+    setState(() => _isEditing = true);
+  }
+
+  void _cancel() {
+    _editFocusNode.unfocus();
+    setState(() => _isEditing = false);
+  }
+
+  Future<void> _save() async {
+    final text = _controller.text.trim();
+    if (!_isValid(text)) return;
+    // An unchanged edit is a no-op: close the editor without writing or undo.
+    if (text == widget.title) {
+      _cancel();
+      return;
+    }
+    final saved = await widget.onSaveText(text);
+    if (!mounted || !saved) return;
+    _cancel();
+  }
+
+  bool _isValid(String text) =>
+      text.isNotEmpty && text.length <= TodoItem.maxTextLength;
+
+  Future<void> _confirmDelete() async {
     final confirmed =
         await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             title: Semantics(header: true, child: Text(context.l10n.delete)),
             content: Text(
-              context.l10n.deleteConfirmation(title),
+              context.l10n.deleteConfirmation(widget.title),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             actions: [
@@ -567,14 +682,63 @@ class _TodoItemTile extends StatelessWidget {
           ),
         ) ??
         false;
-    if (confirmed) await onDelete();
+    if (confirmed) unawaited(widget.onDelete());
+  }
+
+  Widget _buildEditor(BuildContext context) {
+    final l10n = context.l10n;
+    final localizations = MaterialLocalizations.of(context);
+    return Material(
+      type: MaterialType.transparency,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                key: Key('editItemField-${widget.itemId}'),
+                controller: _controller,
+                focusNode: _editFocusNode,
+                autofocus: true,
+                maxLength: TodoItem.maxTextLength,
+                buildCounter:
+                    (
+                      context, {
+                      required currentLength,
+                      required isFocused,
+                      required maxLength,
+                    }) => null,
+                onSubmitted: (_) => unawaited(_save()),
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.close),
+              tooltip: l10n.cancel,
+              onPressed: _cancel,
+            ),
+            ListenableBuilder(
+              listenable: _controller,
+              builder: (context, _) => IconButton(
+                icon: const Icon(Icons.check),
+                tooltip: localizations.saveButtonLabel,
+                onPressed: _isValid(_controller.text.trim())
+                    ? () => unawaited(_save())
+                    : null,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_isEditing) return _buildEditor(context);
+
     final theme = Theme.of(context);
     return Dismissible(
-      key: ValueKey(itemId),
+      key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
       background: Container(
         alignment: Alignment.centerRight,
@@ -582,26 +746,35 @@ class _TodoItemTile extends StatelessWidget {
         decoration: BoxDecoration(color: theme.colorScheme.error.withAlpha(26)),
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
-      confirmDismiss: (_) => onDelete(),
+      confirmDismiss: (_) => widget.onDelete(),
       child: Semantics(
-        label: isCompleted
-            ? context.l10n.completedItemLabel(title)
-            : context.l10n.incompleteItemLabel(title),
-        checked: isCompleted,
-        onTap: onToggle,
-        onLongPress: () => unawaited(_confirmDelete(context)),
+        label: widget.isCompleted
+            ? context.l10n.completedItemLabel(widget.title)
+            : context.l10n.incompleteItemLabel(widget.title),
+        checked: widget.isCompleted,
+        onTap: widget.onToggle,
+        onLongPress: _startEditing,
+        customSemanticsActions: {
+          CustomSemanticsAction(label: context.l10n.delete): () =>
+              unawaited(_confirmDelete()),
+        },
         excludeSemantics: true,
         child: Material(
           type: MaterialType.transparency,
           child: ListTile(
-            onTap: onToggle,
-            onLongPress: () => unawaited(_confirmDelete(context)),
-            leading: Checkbox(value: isCompleted, onChanged: (_) => onToggle()),
+            onTap: widget.onToggle,
+            onLongPress: _startEditing,
+            leading: Checkbox(
+              value: widget.isCompleted,
+              onChanged: (_) => widget.onToggle(),
+            ),
             title: Text(
-              title,
+              widget.title,
               style: TextStyle(
                 color: theme.colorScheme.onSurface,
-                decoration: isCompleted ? TextDecoration.lineThrough : null,
+                decoration: widget.isCompleted
+                    ? TextDecoration.lineThrough
+                    : null,
               ),
             ),
           ),
