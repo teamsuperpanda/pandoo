@@ -60,7 +60,8 @@ pandoo/
 │       │   └── first_run_view.dart # Empty-library welcome, CTA and sample list
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
-│           └── app_snackbar.dart   # Error snackbar helper
+│           ├── app_snackbar.dart   # Error snackbar helper
+│           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
 ├── test/                   # 48 Dart files: 43 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
@@ -187,8 +188,10 @@ and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
 ### 3.4. UI / Navigation
 
 No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
-from the home list to the detail screen. Settings open as an `AlertDialog` via
-`showDialog`, not a bottom sheet.
+from the home list to the detail screen. Pushing a list card flies its title
+into the detail app bar through matching `Hero` widgets tagged with the list
+id, and the flight is skipped when the platform asks for reduced motion.
+Settings open as an `AlertDialog` via `showDialog`, not a bottom sheet.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a

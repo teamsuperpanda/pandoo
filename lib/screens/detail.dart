@@ -15,16 +15,23 @@ import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/hero_title.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({
     required this.listTitle,
+    this.heroTag,
     this.exportCsv,
     this.shareCsv,
     super.key,
   });
 
   final String listTitle;
+
+  /// Matches the tag on the home card title, so pushing this screen flies the
+  /// title across. Null for an entry point that is not a card tap, such as the
+  /// first-run sample list or a deep link.
+  final Object? heroTag;
 
   /// Runs the CSV export. Defaults to [exportListCsv]; tests replace it so no
   /// file is written.
@@ -86,8 +93,9 @@ class _DetailScreenState extends State<DetailScreen> {
           onTap: () => _showRenameDialog(context),
           child: GestureDetector(
             onTap: () => _showRenameDialog(context),
-            child: Text(
-              _currentListTitle,
+            child: HeroTitle(
+              tag: widget.heroTag,
+              text: _currentListTitle,
               style: theme.appBarTheme.titleTextStyle,
             ),
           ),

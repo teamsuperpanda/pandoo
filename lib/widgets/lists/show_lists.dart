@@ -73,6 +73,7 @@ class ShowListsState extends State<ShowLists> {
             return ListCard(
               key: ValueKey(list.name),
               title: list.name,
+              heroTag: list.id,
               itemCount: totalItems,
               completedCount: completedItems,
               index: index,
@@ -83,7 +84,8 @@ class ShowListsState extends State<ShowLists> {
                 Navigator.push(
                   context,
                   MaterialPageRoute<DetailScreen>(
-                    builder: (context) => DetailScreen(listTitle: list.name),
+                    builder: (context) =>
+                        DetailScreen(listTitle: list.name, heroTag: list.id),
                     settings: RouteSettings(name: '/detail/${list.name}'),
                   ),
                 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
@@ -217,5 +218,158 @@ void main() {
       expect(find.byType(ReorderableListView), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    for (final (name, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      testWidgets('flies the list title into the detail app bar in $name', (
+        tester,
+      ) async {
+        await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+        await tester.pumpWidget(
+          wrapWithMaterialApp(const Scaffold(body: ShowLists()), theme: theme),
+        );
+        await tester.pumpAndSettle();
+
+        final listId = StorageService().getList('Shopping')!.id;
+        final cardRect = tester.getRect(find.text('Shopping'));
+        final cardHero = tester.widget<Hero>(
+          find.descendant(
+            of: find.byType(ListCard),
+            matching: find.byType(Hero),
+          ),
+        );
+        expect(cardHero.tag, listId);
+
+        await tester.tap(find.byType(LinearProgressIndicator));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        // Mid-flight only the shuttle shows the title: both routes hold a
+        // placeholder in place of their Hero.
+        expect(find.text('Shopping'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.text('Shopping'),
+          ),
+          findsNothing,
+        );
+
+        // The flight blends the card colour into the app bar foreground, so it
+        // stays legible over the page until the title reaches the bar.
+        final pageColour = theme.colorScheme.onSurface;
+        final barColour = theme.appBarTheme.foregroundColor!;
+        final span = _colourDistance(pageColour, barColour);
+
+        final early = _shuttleColour(tester);
+        expect(
+          _colourDistance(early, pageColour) +
+              _colourDistance(early, barColour),
+          closeTo(span, 0.01),
+        );
+        expect(
+          _colourDistance(early, pageColour),
+          lessThanOrEqualTo(_colourDistance(early, barColour)),
+        );
+
+        await tester.pump(const Duration(milliseconds: 170));
+        final late = _shuttleColour(tester);
+        expect(
+          _colourDistance(late, barColour),
+          lessThanOrEqualTo(_colourDistance(late, pageColour)),
+        );
+
+        await tester.pumpAndSettle();
+
+        final appBarHero = tester.widget<Hero>(
+          find.descendant(of: find.byType(AppBar), matching: find.byType(Hero)),
+        );
+        expect(appBarHero.tag, listId);
+
+        await tester.pageBack();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 30));
+
+        // The pop starts on the bar, so the title leaves as the bar foreground.
+        final popStart = _shuttleColour(tester);
+        expect(
+          _colourDistance(popStart, barColour),
+          lessThanOrEqualTo(_colourDistance(popStart, pageColour)),
+        );
+
+        await tester.pumpAndSettle();
+
+        expect(find.text('Shopping'), findsOneWidget);
+        expect(find.byType(Hero), findsOneWidget);
+        expect(tester.getRect(find.text('Shopping')), cardRect);
+      });
+    }
+
+    testWidgets('skips the title Hero when animations are disabled', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Hero), findsNothing);
+
+      await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pump();
+      expect(find.byType(Hero), findsNothing);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(find.byType(Hero), findsNothing);
+    });
+
+    testWidgets('skips the title Hero under iOS reduce motion', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(reduceMotion: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Hero), findsNothing);
+
+      await tester.tap(find.byType(LinearProgressIndicator));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(Hero), findsNothing);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shopping'), findsOneWidget);
+      expect(find.byType(Hero), findsNothing);
+    });
   });
 }
+
+/// The colour the flying title is painted with, read from its rendered style.
+Color _shuttleColour(WidgetTester tester) {
+  final style = tester
+      .renderObject<RenderParagraph>(find.text('Shopping'))
+      .text
+      .style;
+  return style!.color!;
+}
+
+/// Sum of the channel gaps, enough to compare two colours along one blend.
+double _colourDistance(Color a, Color b) =>
+    (a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs();
