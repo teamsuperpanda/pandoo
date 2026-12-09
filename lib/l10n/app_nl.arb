@@ -98,5 +98,6 @@
     "sampleItemEggs": "Eieren",
     "sampleItemBread": "Brood",
     "firstRunSkip": "Overslaan",
-    "showArchived": "Gearchiveerde tonen"
+    "showArchived": "Gearchiveerde tonen",
+    "noResultsTitle": "Geen resultaten"
 }

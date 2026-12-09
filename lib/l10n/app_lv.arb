@@ -98,5 +98,6 @@
     "sampleItemEggs": "Olas",
     "sampleItemBread": "Maize",
     "firstRunSkip": "Izlaist",
-    "showArchived": "Rādīt arhivētos"
+    "showArchived": "Rādīt arhivētos",
+    "noResultsTitle": "Nav rezultātu"
 }

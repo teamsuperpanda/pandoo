@@ -403,7 +403,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '결과 없음';
 
   @override
   String noResultsMessage(Object query) {

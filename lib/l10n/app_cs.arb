@@ -98,5 +98,6 @@
     "sampleItemEggs": "Vejce",
     "sampleItemBread": "Chléb",
     "firstRunSkip": "Přeskočit",
-    "showArchived": "Zobrazit archivované"
+    "showArchived": "Zobrazit archivované",
+    "noResultsTitle": "Žádné výsledky"
 }

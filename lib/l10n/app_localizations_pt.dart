@@ -408,7 +408,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Nenhum resultado';
 
   @override
   String noResultsMessage(Object query) {
@@ -647,6 +647,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get firstRunSkip => 'Pular';
 
   @override
+  String get noResultsTitle => 'Nenhum resultado';
+
+  @override
   String get showArchived => 'Mostrar arquivados';
 }
 
@@ -873,6 +876,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get firstRunSkip => 'Ignorar';
+
+  @override
+  String get noResultsTitle => 'Nenhum resultado';
 
   @override
   String get showArchived => 'Mostrar arquivados';

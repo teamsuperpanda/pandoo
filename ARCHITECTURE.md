@@ -20,8 +20,8 @@ pandoo/
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
-│   │   ├── settings.dart            # Settings dialog: state, persistence, section composition
-│   │   └── settings/                # Settings dialog pieces
+│   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
+│   │   └── settings/                # Settings bottom sheet pieces
 │   │       ├── settings_section.dart        # Section heading and shared field padding
 │   │       ├── settings_theme_section.dart  # System / light / dark picker
 │   │       ├── settings_language_section.dart # Language picker
@@ -167,7 +167,7 @@ The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
-so an earlier backup is never overwritten. The settings dialog exposes it as
+so an earlier backup is never overwritten. The settings sheet exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
 and shows the path in a snackbar (or an error snackbar if writing or sharing
 fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
@@ -198,7 +198,8 @@ No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Pushing a list card flies its title
 into the detail app bar through matching `Hero` widgets tagged with the list
 id, and the flight is skipped when the platform asks for reduced motion.
-Settings open as an `AlertDialog` via `showDialog`, not a bottom sheet.
+Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
+dialog, so a searchable language list fits.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a
@@ -345,7 +346,7 @@ row here when that feature lands.
 Named routes are tracked as v3 work rather than implemented here. Lists already
 carry stable ids and schema migrations are in place (see 5.2).
 
-Backup export ships from the settings dialog (see 3.2). Import and the in-app
+Backup export ships from the settings sheet (see 3.2). Import and the in-app
 restore flow are future work.
 
 ## 11. Project Identification

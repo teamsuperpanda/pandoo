@@ -98,5 +98,6 @@
     "sampleItemEggs": "Яйца",
     "sampleItemBread": "Хлеб",
     "firstRunSkip": "Пропустить",
-    "showArchived": "Показать архивные"
+    "showArchived": "Показать архивные",
+    "noResultsTitle": "Нет результатов"
 }

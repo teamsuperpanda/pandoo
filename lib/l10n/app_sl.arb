@@ -98,5 +98,6 @@
     "sampleItemEggs": "Jajca",
     "sampleItemBread": "Kruh",
     "firstRunSkip": "Preskoči",
-    "showArchived": "Prikaži arhivirane"
+    "showArchived": "Prikaži arhivirane",
+    "noResultsTitle": "Ni rezultatov"
 }

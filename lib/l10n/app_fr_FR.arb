@@ -98,5 +98,6 @@
     "sampleItemEggs": "Œufs",
     "sampleItemBread": "Pain",
     "firstRunSkip": "Ignorer",
-    "showArchived": "Afficher les archivés"
+    "showArchived": "Afficher les archivés",
+    "noResultsTitle": "Aucun résultat"
 }

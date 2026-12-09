@@ -98,5 +98,6 @@
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
     "firstRunSkip": "Lewati",
-    "showArchived": "Tampilkan yang diarsipkan"
+    "showArchived": "Tampilkan yang diarsipkan",
+    "noResultsTitle": "Tidak ada hasil"
 }

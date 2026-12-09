@@ -98,5 +98,6 @@
     "sampleItemEggs": "卵",
     "sampleItemBread": "パン",
     "firstRunSkip": "スキップ",
-    "showArchived": "アーカイブ済みを表示"
+    "showArchived": "アーカイブ済みを表示",
+    "noResultsTitle": "結果なし"
 }

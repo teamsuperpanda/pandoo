@@ -98,5 +98,6 @@
     "sampleItemEggs": "Uova",
     "sampleItemBread": "Pane",
     "firstRunSkip": "Salta",
-    "showArchived": "Mostra gli archiviati"
+    "showArchived": "Mostra gli archiviati",
+    "noResultsTitle": "Nessun risultato"
 }

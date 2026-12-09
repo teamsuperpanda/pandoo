@@ -98,5 +98,6 @@
     "sampleItemEggs": "Munat",
     "sampleItemBread": "Leipä",
     "firstRunSkip": "Ohita",
-    "showArchived": "Näytä arkistoidut"
+    "showArchived": "Näytä arkistoidut",
+    "noResultsTitle": "Ei tuloksia"
 }

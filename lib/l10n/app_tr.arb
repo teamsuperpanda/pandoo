@@ -98,5 +98,6 @@
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Ekmek",
     "firstRunSkip": "Atla",
-    "showArchived": "Arşivlenenleri göster"
+    "showArchived": "Arşivlenenleri göster",
+    "noResultsTitle": "Sonuç yok"
 }

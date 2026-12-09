@@ -98,5 +98,6 @@
     "sampleItemEggs": "달걀",
     "sampleItemBread": "빵",
     "firstRunSkip": "건너뛰기",
-    "showArchived": "보관된 항목 표시"
+    "showArchived": "보관된 항목 표시",
+    "noResultsTitle": "결과 없음"
 }

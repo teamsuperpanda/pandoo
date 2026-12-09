@@ -98,5 +98,6 @@
     "sampleItemEggs": "Ous",
     "sampleItemBread": "Pa",
     "firstRunSkip": "Omet",
-    "showArchived": "Mostra els arxivats"
+    "showArchived": "Mostra els arxivats",
+    "noResultsTitle": "Sense resultats"
 }

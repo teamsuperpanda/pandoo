@@ -98,5 +98,6 @@
     "sampleItemEggs": "Huevos",
     "sampleItemBread": "Pan",
     "firstRunSkip": "Omitir",
-    "showArchived": "Mostrar archivados"
+    "showArchived": "Mostrar archivados",
+    "noResultsTitle": "Sin resultados"
 }

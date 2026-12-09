@@ -98,5 +98,6 @@
     "sampleItemEggs": "Vezë",
     "sampleItemBread": "Bukë",
     "firstRunSkip": "Kalo",
-    "showArchived": "Shfaq të arkivuara"
+    "showArchived": "Shfaq të arkivuara",
+    "noResultsTitle": "Nuk ka rezultate"
 }

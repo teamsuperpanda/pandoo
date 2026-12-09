@@ -98,5 +98,6 @@
     "sampleItemEggs": "Jajka",
     "sampleItemBread": "Chleb",
     "firstRunSkip": "Pomiń",
-    "showArchived": "Pokaż zarchiwizowane"
+    "showArchived": "Pokaż zarchiwizowane",
+    "noResultsTitle": "Brak wyników"
 }

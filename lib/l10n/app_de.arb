@@ -98,5 +98,6 @@
     "sampleItemEggs": "Eier",
     "sampleItemBread": "Brot",
     "firstRunSkip": "Überspringen",
-    "showArchived": "Archivierte anzeigen"
+    "showArchived": "Archivierte anzeigen",
+    "noResultsTitle": "Keine Ergebnisse"
 }

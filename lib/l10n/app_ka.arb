@@ -98,5 +98,6 @@
     "sampleItemEggs": "კვერცხი",
     "sampleItemBread": "პური",
     "firstRunSkip": "გამოტოვება",
-    "showArchived": "დაარქივებულების ჩვენება"
+    "showArchived": "დაარქივებულების ჩვენება",
+    "noResultsTitle": "შედეგი არ არის"
 }

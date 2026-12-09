@@ -98,5 +98,6 @@
     "sampleItemEggs": "Vajcia",
     "sampleItemBread": "Chlieb",
     "firstRunSkip": "Preskočiť",
-    "showArchived": "Zobraziť archivované"
+    "showArchived": "Zobraziť archivované",
+    "noResultsTitle": "Žiadne výsledky"
 }

@@ -98,5 +98,6 @@
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
     "firstRunSkip": "Laktawan",
-    "showArchived": "Ipakita ang naka-archive"
+    "showArchived": "Ipakita ang naka-archive",
+    "noResultsTitle": "Walang resulta"
 }

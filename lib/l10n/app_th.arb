@@ -98,5 +98,6 @@
     "sampleItemEggs": "ไข่",
     "sampleItemBread": "ขนมปัง",
     "firstRunSkip": "ข้าม",
-    "showArchived": "แสดงรายการที่เก็บถาวร"
+    "showArchived": "แสดงรายการที่เก็บถาวร",
+    "noResultsTitle": "ไม่พบผลลัพธ์"
 }

@@ -93,9 +93,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   void _openSettings(BuildContext context) {
     unawaited(
-      showDialog<void>(
+      showModalBottomSheet<void>(
         context: context,
-        builder: (context) => const SettingsDialog(),
+        isScrollControlled: true,
+        useSafeArea: true,
+        builder: (context) => const SettingsSheet(),
       ),
     );
   }

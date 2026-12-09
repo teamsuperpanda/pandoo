@@ -408,7 +408,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Aucun résultat';
 
   @override
   String noResultsMessage(Object query) {
@@ -647,6 +647,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get firstRunSkip => 'Ignorer';
 
   @override
+  String get noResultsTitle => 'Aucun résultat';
+
+  @override
   String get showArchived => 'Afficher les archivés';
 }
 
@@ -873,6 +876,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get noResultsTitle => 'Aucun résultat';
 
   @override
   String get showArchived => 'Afficher les archivés';

@@ -98,5 +98,6 @@
     "sampleItemEggs": "Јајца",
     "sampleItemBread": "Леб",
     "firstRunSkip": "Прескокни",
-    "showArchived": "Прикажи архивирани"
+    "showArchived": "Прикажи архивирани",
+    "noResultsTitle": "Нема резултати"
 }

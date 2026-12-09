@@ -98,5 +98,6 @@
     "sampleItemEggs": "Ouă",
     "sampleItemBread": "Pâine",
     "firstRunSkip": "Omite",
-    "showArchived": "Afișează arhivate"
+    "showArchived": "Afișează arhivate",
+    "noResultsTitle": "Niciun rezultat"
 }

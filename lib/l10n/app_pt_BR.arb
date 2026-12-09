@@ -98,5 +98,6 @@
     "sampleItemEggs": "Ovos",
     "sampleItemBread": "Pão",
     "firstRunSkip": "Pular",
-    "showArchived": "Mostrar arquivados"
+    "showArchived": "Mostrar arquivados",
+    "noResultsTitle": "Nenhum resultado"
 }

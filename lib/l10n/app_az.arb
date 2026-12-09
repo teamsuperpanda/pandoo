@@ -98,5 +98,6 @@
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Çörək",
     "firstRunSkip": "Keç",
-    "showArchived": "Arxivlənmişləri göstər"
+    "showArchived": "Arxivlənmişləri göstər",
+    "noResultsTitle": "Nəticə yoxdur"
 }

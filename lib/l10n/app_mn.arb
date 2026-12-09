@@ -98,5 +98,6 @@
     "sampleItemEggs": "Өндөг",
     "sampleItemBread": "Талх",
     "firstRunSkip": "Алгасах",
-    "showArchived": "Архивласануудыг харуулах"
+    "showArchived": "Архивласануудыг харуулах",
+    "noResultsTitle": "Үр дүн алга"
 }

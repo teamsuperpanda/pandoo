@@ -98,5 +98,6 @@
     "sampleItemEggs": "鸡蛋",
     "sampleItemBread": "面包",
     "firstRunSkip": "跳过",
-    "showArchived": "显示已归档"
+    "showArchived": "显示已归档",
+    "noResultsTitle": "无结果"
 }

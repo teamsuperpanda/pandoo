@@ -98,5 +98,6 @@
     "sampleItemEggs": "እንቁላል",
     "sampleItemBread": "ዳቦ",
     "firstRunSkip": "ዝለል",
-    "showArchived": "የተቀመጡ አሳይ"
+    "showArchived": "የተቀመጡ አሳይ",
+    "noResultsTitle": "ምንም ውጤት አልተገኘም"
 }

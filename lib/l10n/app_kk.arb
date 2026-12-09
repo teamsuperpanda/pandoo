@@ -98,5 +98,6 @@
     "sampleItemEggs": "Жұмыртқа",
     "sampleItemBread": "Нан",
     "firstRunSkip": "Өткізіп жіберу",
-    "showArchived": "Мұрағатталғандарды көрсету"
+    "showArchived": "Мұрағатталғандарды көрсету",
+    "noResultsTitle": "Нәтиже жоқ"
 }

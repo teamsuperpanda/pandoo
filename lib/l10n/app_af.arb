@@ -98,5 +98,6 @@
     "sampleItemEggs": "Eiers",
     "sampleItemBread": "Brood",
     "firstRunSkip": "Slaan oor",
-    "showArchived": "Wys geargiveerde"
+    "showArchived": "Wys geargiveerde",
+    "noResultsTitle": "Geen resultate"
 }

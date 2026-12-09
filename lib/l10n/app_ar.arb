@@ -98,5 +98,6 @@
     "sampleItemEggs": "بيض",
     "sampleItemBread": "خبز",
     "firstRunSkip": "تخطٍّ",
-    "showArchived": "إظهار المؤرشفة"
+    "showArchived": "إظهار المؤرشفة",
+    "noResultsTitle": "لا توجد نتائج"
 }

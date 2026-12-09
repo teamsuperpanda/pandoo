@@ -98,5 +98,6 @@
     "sampleItemEggs": "Tojás",
     "sampleItemBread": "Kenyér",
     "firstRunSkip": "Kihagyás",
-    "showArchived": "Az archiváltak megjelenítése"
+    "showArchived": "Az archiváltak megjelenítése",
+    "noResultsTitle": "Nincs találat"
 }

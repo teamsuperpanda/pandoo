@@ -98,5 +98,6 @@
     "sampleItemEggs": "ကြက်ဥ",
     "sampleItemBread": "ပေါင်မုန့်",
     "firstRunSkip": "ကျော်မည်",
-    "showArchived": "သိမ်းဆည်းထားသည်များကို ပြရန်"
+    "showArchived": "သိမ်းဆည်းထားသည်များကို ပြရန်",
+    "noResultsTitle": "ရလဒ်များ မရှိပါ"
 }

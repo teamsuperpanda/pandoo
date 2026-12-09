@@ -401,7 +401,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '无结果';
 
   @override
   String noResultsMessage(Object query) {
@@ -633,6 +633,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get firstRunSkip => '跳过';
 
   @override
+  String get noResultsTitle => '无结果';
+
+  @override
   String get showArchived => '显示已归档';
 }
 
@@ -854,6 +857,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
+  String get noResultsTitle => '沒有結果';
+
+  @override
   String get showArchived => '顯示已封存';
 }
 
@@ -1073,6 +1079,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '略過';
+
+  @override
+  String get noResultsTitle => '沒有結果';
 
   @override
   String get showArchived => '顯示已封存';

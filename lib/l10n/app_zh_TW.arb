@@ -98,5 +98,6 @@
     "sampleItemEggs": "雞蛋",
     "sampleItemBread": "麵包",
     "firstRunSkip": "略過",
-    "showArchived": "顯示已封存"
+    "showArchived": "顯示已封存",
+    "noResultsTitle": "沒有結果"
 }

@@ -98,5 +98,6 @@
     "sampleItemEggs": "Munad",
     "sampleItemBread": "Leib",
     "firstRunSkip": "Jäta vahele",
-    "showArchived": "Näita arhiveerituid"
+    "showArchived": "Näita arhiveerituid",
+    "noResultsTitle": "Tulemusi ei ole"
 }

@@ -408,7 +408,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Sin resultados';
 
   @override
   String noResultsMessage(Object query) {
@@ -645,6 +645,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get firstRunSkip => 'Omitir';
+
+  @override
+  String get noResultsTitle => 'Sin resultados';
 
   @override
   String get showArchived => 'Mostrar archivados';

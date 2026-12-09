@@ -98,5 +98,6 @@
     "sampleItemEggs": "Arrautzak",
     "sampleItemBread": "Ogia",
     "firstRunSkip": "Saltatu",
-    "showArchived": "Erakutsi artxibatuak"
+    "showArchived": "Erakutsi artxibatuak",
+    "noResultsTitle": "Emaitzarik ez"
 }

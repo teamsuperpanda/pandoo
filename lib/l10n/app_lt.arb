@@ -98,5 +98,6 @@
     "sampleItemEggs": "Kiaušiniai",
     "sampleItemBread": "Duona",
     "firstRunSkip": "Praleisti",
-    "showArchived": "Rodyti archyvuotus"
+    "showArchived": "Rodyti archyvuotus",
+    "noResultsTitle": "Rezultatų nėra"
 }

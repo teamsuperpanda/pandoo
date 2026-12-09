@@ -98,5 +98,6 @@
     "sampleItemEggs": "Ձու",
     "sampleItemBread": "Հաց",
     "firstRunSkip": "Բաց թողնել",
-    "showArchived": "Ցուցադրել արխիվացվածները"
+    "showArchived": "Ցուցադրել արխիվացվածները",
+    "noResultsTitle": "Արդյունքներ չկան"
 }

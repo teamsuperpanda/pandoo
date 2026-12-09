@@ -98,5 +98,6 @@
     "sampleItemEggs": "Αυγά",
     "sampleItemBread": "Ψωμί",
     "firstRunSkip": "Παράλειψη",
-    "showArchived": "Εμφάνιση αρχειοθετημένων"
+    "showArchived": "Εμφάνιση αρχειοθετημένων",
+    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα"
 }

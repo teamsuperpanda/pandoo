@@ -98,5 +98,6 @@
     "sampleItemEggs": "Æg",
     "sampleItemBread": "Brød",
     "firstRunSkip": "Spring over",
-    "showArchived": "Vis arkiverede"
+    "showArchived": "Vis arkiverede",
+    "noResultsTitle": "Ingen resultater"
 }
