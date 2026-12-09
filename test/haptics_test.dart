@@ -141,7 +141,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(AnimatedList), const Offset(0, -600));
       await tester.pumpAndSettle();
 
       expect(haptics, isEmpty);

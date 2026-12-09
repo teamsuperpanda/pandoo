@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
@@ -11,6 +12,39 @@ import 'package:pandoo/widgets/empty/empty_states.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
+
+/// Whether any row inside the list is mid insert or remove animation.
+bool _hasFadingRow(WidgetTester tester) {
+  final fades = tester.widgetList<FadeTransition>(
+    find.descendant(
+      of: find.byType(AnimatedList),
+      matching: find.byType(FadeTransition),
+    ),
+  );
+  return fades.any((fade) => fade.opacity.value < 1 && fade.opacity.value > 0);
+}
+
+List<String?> _tileTitles(WidgetTester tester) {
+  return tester
+      .widgetList<Text>(
+        find.descendant(of: find.byType(ListTile), matching: find.byType(Text)),
+      )
+      .map((text) => text.data)
+      .toList();
+}
+
+Widget _wrapWithReducedMotion(Widget child) {
+  return MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Builder(
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: true),
+        child: Material(child: child),
+      ),
+    ),
+  );
+}
 
 void main() {
   group('DetailScreen Widget', () {
@@ -834,6 +868,225 @@ void main() {
         find.text('The file could not be written. Try again.'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('completion checks and strikes the row before it moves', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+            TodoItem(text: 'Done', isCompleted: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+      expect(_tileTitles(tester), ['Milk', 'Bread', 'Done']);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Milk'),
+        matching: find.byType(Checkbox),
+      );
+      await tester.tap(checkbox);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      // The row draws its check and strike-through in place, unstored so far.
+      expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+      final title = tester
+          .widgetList<AnimatedDefaultTextStyle>(
+            find.ancestor(
+              of: find.text('Milk'),
+              matching: find.byType(AnimatedDefaultTextStyle),
+            ),
+          )
+          .first;
+      expect(title.style.decoration, TextDecoration.lineThrough);
+      expect(
+        StorageService().getList('Shopping')!.items.first.isCompleted,
+        isFalse,
+      );
+      expect(_tileTitles(tester), ['Milk', 'Bread', 'Done']);
+
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.first.isCompleted,
+        isTrue,
+      );
+      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
+    });
+
+    testWidgets('toggling the last row twice clears the check and strike', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Bread'),
+        matching: find.byType(Checkbox),
+      );
+      final title = find.ancestor(
+        of: find.text('Bread'),
+        matching: find.byType(AnimatedDefaultTextStyle),
+      );
+
+      // The last row keeps its slot when it completes, so nothing else moves.
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+      expect(
+        StorageService().getList('Shopping')!.items.last.isCompleted,
+        isTrue,
+      );
+      expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+      expect(
+        tester.widget<AnimatedDefaultTextStyle>(title.first).style.decoration,
+        TextDecoration.lineThrough,
+      );
+
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+      expect(
+        StorageService().getList('Shopping')!.items.last.isCompleted,
+        isFalse,
+      );
+      expect(tester.widget<Checkbox>(checkbox).value, isFalse);
+      expect(
+        tester.widget<AnimatedDefaultTextStyle>(title.first).style.decoration,
+        TextDecoration.none,
+      );
+      expect(_tileTitles(tester), ['Milk', 'Bread']);
+    });
+
+    testWidgets('adding an item animates it in', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('addItemField')), 'Bread');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.text('Bread'), findsOneWidget);
+      expect(_hasFadingRow(tester), isTrue);
+
+      await tester.pumpAndSettle();
+      expect(find.text('Bread'), findsOneWidget);
+      expect(_hasFadingRow(tester), isFalse);
+    });
+
+    testWidgets('deleting an item animates it out', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.drag(find.text('Milk'), const Offset(-500, 0));
+      var fading = false;
+      for (var frame = 0; frame < 40 && !fading; frame++) {
+        await tester.pump(const Duration(milliseconds: 20));
+        fading =
+            _hasFadingRow(tester) && find.text('Milk').evaluate().isNotEmpty;
+      }
+
+      expect(fading, isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text('Milk'), findsNothing);
+      expect(StorageService().getList('Shopping')!.items.single.text, 'Bread');
+    });
+
+    testWidgets('reduce motion skips the completion delay', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+            TodoItem(text: 'Done', isCompleted: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        _wrapWithReducedMotion(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Milk'),
+        matching: find.byType(Checkbox),
+      );
+      await tester.tap(checkbox);
+      await tester.pump();
+      await tester.pump();
+
+      // No animation clock advanced, yet the write already happened.
+      expect(
+        StorageService().getList('Shopping')!.items.first.isCompleted,
+        isTrue,
+      );
+      await tester.pumpAndSettle();
+      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
+    });
+
+    testWidgets('reduce motion skips the add animation', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        _wrapWithReducedMotion(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('addItemField')), 'Bread');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Bread'), findsOneWidget);
+      expect(_hasFadingRow(tester), isFalse);
     });
   });
 }
