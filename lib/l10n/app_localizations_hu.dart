@@ -415,4 +415,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Zöld';
+
+  @override
+  String get accentBlue => 'Kék';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Narancssárga';
 }

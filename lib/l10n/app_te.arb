@@ -98,5 +98,9 @@
     "sampleItemEggs": "గుడ్లు",
     "sampleItemBread": "బ్రెడ్",
     "firstRunSkip": "దాటవేయి",
-    "noResultsTitle": "ఫలితాలు లేవు"
+    "noResultsTitle": "ఫలితాలు లేవు",
+    "accentGreen": "ఆకుపచ్చ",
+    "accentBlue": "నీలం",
+    "accentPurple": "ఊదా",
+    "accentOrange": "నారింజ"
 }

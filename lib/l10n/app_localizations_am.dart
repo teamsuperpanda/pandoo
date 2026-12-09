@@ -414,4 +414,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'አረንጓዴ';
+
+  @override
+  String get accentBlue => 'ሰማያዊ';
+
+  @override
+  String get accentPurple => 'ወይን ጠጅ';
+
+  @override
+  String get accentOrange => 'ብርቱካናማ';
 }

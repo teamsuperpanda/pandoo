@@ -415,4 +415,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'সবুজ';
+
+  @override
+  String get accentBlue => 'নীল';
+
+  @override
+  String get accentPurple => 'বেগুনি';
+
+  @override
+  String get accentOrange => 'কমলা';
 }

@@ -413,4 +413,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => '緑';
+
+  @override
+  String get accentBlue => '青';
+
+  @override
+  String get accentPurple => '紫';
+
+  @override
+  String get accentOrange => 'オレンジ';
 }

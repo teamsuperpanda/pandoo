@@ -98,5 +98,9 @@
     "sampleItemEggs": "മുട്ട",
     "sampleItemBread": "ബ്രെഡ്",
     "firstRunSkip": "ഒഴിവാക്കുക",
-    "noResultsTitle": "ഫലങ്ങളില്ല"
+    "noResultsTitle": "ഫലങ്ങളില്ല",
+    "accentGreen": "പച്ച",
+    "accentBlue": "നീല",
+    "accentPurple": "പർപ്പിൾ",
+    "accentOrange": "ഓറഞ്ച്"
 }

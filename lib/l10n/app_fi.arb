@@ -98,5 +98,9 @@
     "sampleItemEggs": "Munat",
     "sampleItemBread": "Leipä",
     "firstRunSkip": "Ohita",
-    "noResultsTitle": "Ei tuloksia"
+    "noResultsTitle": "Ei tuloksia",
+    "accentGreen": "Vihreä",
+    "accentBlue": "Sininen",
+    "accentPurple": "Violetti",
+    "accentOrange": "Oranssi"
 }

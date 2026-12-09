@@ -416,4 +416,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'हिरवा';
+
+  @override
+  String get accentBlue => 'निळा';
+
+  @override
+  String get accentPurple => 'जांभळा';
+
+  @override
+  String get accentOrange => 'नारिंगी';
 }

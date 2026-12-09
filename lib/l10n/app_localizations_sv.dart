@@ -415,4 +415,16 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Grön';
+
+  @override
+  String get accentBlue => 'Blå';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Orange';
 }

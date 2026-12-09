@@ -98,5 +98,9 @@
     "sampleItemEggs": "Telur",
     "sampleItemBread": "Roti",
     "firstRunSkip": "Langkau",
-    "noResultsTitle": "Tiada hasil"
+    "noResultsTitle": "Tiada hasil",
+    "accentGreen": "Hijau",
+    "accentBlue": "Biru",
+    "accentPurple": "Ungu",
+    "accentOrange": "Jingga"
 }

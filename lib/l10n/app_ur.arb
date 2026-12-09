@@ -98,5 +98,9 @@
     "sampleItemEggs": "انڈے",
     "sampleItemBread": "روٹی",
     "firstRunSkip": "چھوڑیں",
-    "noResultsTitle": "کوئی نتیجہ نہیں"
+    "noResultsTitle": "کوئی نتیجہ نہیں",
+    "accentGreen": "سبز",
+    "accentBlue": "نیلا",
+    "accentPurple": "جامنی",
+    "accentOrange": "نارنجی"
 }

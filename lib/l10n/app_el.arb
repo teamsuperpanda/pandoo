@@ -98,5 +98,9 @@
     "sampleItemEggs": "Αυγά",
     "sampleItemBread": "Ψωμί",
     "firstRunSkip": "Παράλειψη",
-    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα"
+    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα",
+    "accentGreen": "Πράσινο",
+    "accentBlue": "Μπλε",
+    "accentPurple": "Μοβ",
+    "accentOrange": "Πορτοκάλι"
 }

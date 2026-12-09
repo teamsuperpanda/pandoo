@@ -98,5 +98,9 @@
     "sampleItemEggs": "Eier",
     "sampleItemBread": "Brot",
     "firstRunSkip": "Überspringen",
-    "noResultsTitle": "Keine Ergebnisse"
+    "noResultsTitle": "Keine Ergebnisse",
+    "accentGreen": "Grün",
+    "accentBlue": "Blau",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

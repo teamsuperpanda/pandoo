@@ -95,5 +95,9 @@
     "sampleItemMilk": "Milk",
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
-    "firstRunSkip": "Skip"
+    "firstRunSkip": "Skip",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

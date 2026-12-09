@@ -415,4 +415,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Hijau';
+
+  @override
+  String get accentBlue => 'Biru';
+
+  @override
+  String get accentPurple => 'Ungu';
+
+  @override
+  String get accentOrange => 'Oranye';
 }

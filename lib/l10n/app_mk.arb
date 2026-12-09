@@ -98,5 +98,9 @@
     "sampleItemEggs": "Јајца",
     "sampleItemBread": "Леб",
     "firstRunSkip": "Прескокни",
-    "noResultsTitle": "Нема резултати"
+    "noResultsTitle": "Нема резултати",
+    "accentGreen": "Зелена",
+    "accentBlue": "Сина",
+    "accentPurple": "Виолетова",
+    "accentOrange": "Портокалова"
 }

@@ -98,5 +98,9 @@
     "sampleItemEggs": "እንቁላል",
     "sampleItemBread": "ዳቦ",
     "firstRunSkip": "ዝለል",
-    "noResultsTitle": "ምንም ውጤት አልተገኘም"
+    "noResultsTitle": "ምንም ውጤት አልተገኘም",
+    "accentGreen": "አረንጓዴ",
+    "accentBlue": "ሰማያዊ",
+    "accentPurple": "ወይን ጠጅ",
+    "accentOrange": "ብርቱካናማ"
 }

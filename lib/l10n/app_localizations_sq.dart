@@ -416,4 +416,16 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Jeshile';
+
+  @override
+  String get accentBlue => 'Blu';
+
+  @override
+  String get accentPurple => 'Vjollcë';
+
+  @override
+  String get accentOrange => 'Portokalli';
 }

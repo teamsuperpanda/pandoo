@@ -417,4 +417,16 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Albastru';
+
+  @override
+  String get accentPurple => 'Violet';
+
+  @override
+  String get accentOrange => 'Portocaliu';
 }

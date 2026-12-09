@@ -412,4 +412,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => '녹색';
+
+  @override
+  String get accentBlue => '파란색';
+
+  @override
+  String get accentPurple => '보라색';
+
+  @override
+  String get accentOrange => '주황색';
 }

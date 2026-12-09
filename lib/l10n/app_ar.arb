@@ -98,5 +98,9 @@
     "sampleItemEggs": "بيض",
     "sampleItemBread": "خبز",
     "firstRunSkip": "تخطٍّ",
-    "noResultsTitle": "لا توجد نتائج"
+    "noResultsTitle": "لا توجد نتائج",
+    "accentGreen": "أخضر",
+    "accentBlue": "أزرق",
+    "accentPurple": "بنفسجي",
+    "accentOrange": "برتقالي"
 }

@@ -98,5 +98,9 @@
     "sampleItemEggs": "卵",
     "sampleItemBread": "パン",
     "firstRunSkip": "スキップ",
-    "noResultsTitle": "結果なし"
+    "noResultsTitle": "結果なし",
+    "accentGreen": "緑",
+    "accentBlue": "青",
+    "accentPurple": "紫",
+    "accentOrange": "オレンジ"
 }

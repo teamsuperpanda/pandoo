@@ -98,5 +98,9 @@
     "sampleItemEggs": "Ägg",
     "sampleItemBread": "Bröd",
     "firstRunSkip": "Hoppa över",
-    "noResultsTitle": "Inga resultat"
+    "noResultsTitle": "Inga resultat",
+    "accentGreen": "Grön",
+    "accentBlue": "Blå",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

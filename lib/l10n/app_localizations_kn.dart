@@ -416,4 +416,16 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'ಹಸಿರು';
+
+  @override
+  String get accentBlue => 'ನೀಲಿ';
+
+  @override
+  String get accentPurple => 'ನೇರಳೆ';
+
+  @override
+  String get accentOrange => 'ಕಿತ್ತಳೆ';
 }

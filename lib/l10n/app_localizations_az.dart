@@ -416,4 +416,16 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Yaşıl';
+
+  @override
+  String get accentBlue => 'Mavi';
+
+  @override
+  String get accentPurple => 'Bənövşəyi';
+
+  @override
+  String get accentOrange => 'Narıncı';
 }

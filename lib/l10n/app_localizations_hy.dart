@@ -415,4 +415,16 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Կանաչ';
+
+  @override
+  String get accentBlue => 'Կապույտ';
+
+  @override
+  String get accentPurple => 'Մանուշակագույն';
+
+  @override
+  String get accentOrange => 'Նարնջագույն';
 }

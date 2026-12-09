@@ -98,5 +98,9 @@
     "sampleItemEggs": "Vezë",
     "sampleItemBread": "Bukë",
     "firstRunSkip": "Kalo",
-    "noResultsTitle": "Nuk ka rezultate"
+    "noResultsTitle": "Nuk ka rezultate",
+    "accentGreen": "Jeshile",
+    "accentBlue": "Blu",
+    "accentPurple": "Vjollcë",
+    "accentOrange": "Portokalli"
 }

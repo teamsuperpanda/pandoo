@@ -414,4 +414,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'أخضر';
+
+  @override
+  String get accentBlue => 'أزرق';
+
+  @override
+  String get accentPurple => 'بنفسجي';
+
+  @override
+  String get accentOrange => 'برتقالي';
 }

@@ -98,5 +98,9 @@
     "sampleItemEggs": "Arrautzak",
     "sampleItemBread": "Ogia",
     "firstRunSkip": "Saltatu",
-    "noResultsTitle": "Emaitzarik ez"
+    "noResultsTitle": "Emaitzarik ez",
+    "accentGreen": "Berdea",
+    "accentBlue": "Urdina",
+    "accentPurple": "Morea",
+    "accentOrange": "Laranja"
 }

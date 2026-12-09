@@ -98,5 +98,9 @@
     "sampleItemEggs": "Яйкі",
     "sampleItemBread": "Хлеб",
     "firstRunSkip": "Прапусціць",
-    "noResultsTitle": "Няма вынікаў"
+    "noResultsTitle": "Няма вынікаў",
+    "accentGreen": "Зялёны",
+    "accentBlue": "Сіні",
+    "accentPurple": "Фіялетавы",
+    "accentOrange": "Аранжавы"
 }

@@ -98,5 +98,9 @@
     "sampleItemEggs": "Uova",
     "sampleItemBread": "Pane",
     "firstRunSkip": "Salta",
-    "noResultsTitle": "Nessun risultato"
+    "noResultsTitle": "Nessun risultato",
+    "accentGreen": "Verde",
+    "accentBlue": "Blu",
+    "accentPurple": "Viola",
+    "accentOrange": "Arancione"
 }

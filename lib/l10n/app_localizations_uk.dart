@@ -416,4 +416,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Зелений';
+
+  @override
+  String get accentBlue => 'Синій';
+
+  @override
+  String get accentPurple => 'Фіолетовий';
+
+  @override
+  String get accentOrange => 'Помаранчевий';
 }

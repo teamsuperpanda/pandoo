@@ -98,5 +98,9 @@
     "sampleItemEggs": "ઇંડા",
     "sampleItemBread": "બ્રેડ",
     "firstRunSkip": "છોડી દો",
-    "noResultsTitle": "કોઈ પરિણામ નથી"
+    "noResultsTitle": "કોઈ પરિણામ નથી",
+    "accentGreen": "લીલો",
+    "accentBlue": "વાદળી",
+    "accentPurple": "જાંબલી",
+    "accentOrange": "નારંગી"
 }

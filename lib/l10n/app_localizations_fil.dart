@@ -415,4 +415,16 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Berde';
+
+  @override
+  String get accentBlue => 'Asul';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Kahel';
 }

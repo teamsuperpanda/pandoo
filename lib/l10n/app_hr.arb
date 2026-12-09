@@ -98,5 +98,9 @@
     "sampleItemEggs": "Jaja",
     "sampleItemBread": "Kruh",
     "firstRunSkip": "Preskoči",
-    "noResultsTitle": "Nema rezultata"
+    "noResultsTitle": "Nema rezultata",
+    "accentGreen": "Zelena",
+    "accentBlue": "Plava",
+    "accentPurple": "Ljubičasta",
+    "accentOrange": "Narančasta"
 }

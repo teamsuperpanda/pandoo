@@ -98,5 +98,9 @@
     "sampleItemEggs": "Eieren",
     "sampleItemBread": "Brood",
     "firstRunSkip": "Overslaan",
-    "noResultsTitle": "Geen resultaten"
+    "noResultsTitle": "Geen resultaten",
+    "accentGreen": "Groen",
+    "accentBlue": "Blauw",
+    "accentPurple": "Paars",
+    "accentOrange": "Oranje"
 }

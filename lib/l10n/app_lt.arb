@@ -98,5 +98,9 @@
     "sampleItemEggs": "Kiaušiniai",
     "sampleItemBread": "Duona",
     "firstRunSkip": "Praleisti",
-    "noResultsTitle": "Rezultatų nėra"
+    "noResultsTitle": "Rezultatų nėra",
+    "accentGreen": "Žalia",
+    "accentBlue": "Mėlyna",
+    "accentPurple": "Violetinė",
+    "accentOrange": "Oranžinė"
 }

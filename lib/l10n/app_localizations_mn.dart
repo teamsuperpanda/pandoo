@@ -416,4 +416,16 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Ногоон';
+
+  @override
+  String get accentBlue => 'Цэнхэр';
+
+  @override
+  String get accentPurple => 'Ягаан';
+
+  @override
+  String get accentOrange => 'Улбар шар';
 }

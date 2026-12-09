@@ -98,5 +98,9 @@
     "sampleItemEggs": "달걀",
     "sampleItemBread": "빵",
     "firstRunSkip": "건너뛰기",
-    "noResultsTitle": "결과 없음"
+    "noResultsTitle": "결과 없음",
+    "accentGreen": "녹색",
+    "accentBlue": "파란색",
+    "accentPurple": "보라색",
+    "accentOrange": "주황색"
 }

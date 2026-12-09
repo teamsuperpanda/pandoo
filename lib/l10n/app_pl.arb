@@ -98,5 +98,9 @@
     "sampleItemEggs": "Jajka",
     "sampleItemBread": "Chleb",
     "firstRunSkip": "Pomiń",
-    "noResultsTitle": "Brak wyników"
+    "noResultsTitle": "Brak wyników",
+    "accentGreen": "Zielony",
+    "accentBlue": "Niebieski",
+    "accentPurple": "Fioletowy",
+    "accentOrange": "Pomarańczowy"
 }

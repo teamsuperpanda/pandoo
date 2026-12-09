@@ -415,4 +415,16 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'લીલો';
+
+  @override
+  String get accentBlue => 'વાદળી';
+
+  @override
+  String get accentPurple => 'જાંબલી';
+
+  @override
+  String get accentOrange => 'નારંગી';
 }

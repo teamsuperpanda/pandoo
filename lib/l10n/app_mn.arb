@@ -98,5 +98,9 @@
     "sampleItemEggs": "Өндөг",
     "sampleItemBread": "Талх",
     "firstRunSkip": "Алгасах",
-    "noResultsTitle": "Үр дүн алга"
+    "noResultsTitle": "Үр дүн алга",
+    "accentGreen": "Ногоон",
+    "accentBlue": "Цэнхэр",
+    "accentPurple": "Ягаан",
+    "accentOrange": "Улбар шар"
 }

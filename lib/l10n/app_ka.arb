@@ -98,5 +98,9 @@
     "sampleItemEggs": "კვერცხი",
     "sampleItemBread": "პური",
     "firstRunSkip": "გამოტოვება",
-    "noResultsTitle": "შედეგი არ არის"
+    "noResultsTitle": "შედეგი არ არის",
+    "accentGreen": "მწვანე",
+    "accentBlue": "ლურჯი",
+    "accentPurple": "იისფერი",
+    "accentOrange": "ნარინჯისფერი"
 }

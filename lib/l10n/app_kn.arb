@@ -98,5 +98,9 @@
     "sampleItemEggs": "ಮೊಟ್ಟೆ",
     "sampleItemBread": "ಬ್ರೆಡ್",
     "firstRunSkip": "ಬಿಟ್ಟುಬಿಡಿ",
-    "noResultsTitle": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
+    "noResultsTitle": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
+    "accentGreen": "ಹಸಿರು",
+    "accentBlue": "ನೀಲಿ",
+    "accentPurple": "ನೇರಳೆ",
+    "accentOrange": "ಕಿತ್ತಳೆ"
 }

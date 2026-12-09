@@ -415,4 +415,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'हरा';
+
+  @override
+  String get accentBlue => 'नीला';
+
+  @override
+  String get accentPurple => 'बैंगनी';
+
+  @override
+  String get accentOrange => 'नारंगी';
 }

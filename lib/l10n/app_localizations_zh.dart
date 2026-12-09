@@ -410,6 +410,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => '绿色';
+
+  @override
+  String get accentBlue => '蓝色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -631,6 +643,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '无结果';
+
+  @override
+  String get accentGreen => '绿色';
+
+  @override
+  String get accentBlue => '蓝色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -852,6 +876,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String get accentGreen => '綠色';
+
+  @override
+  String get accentBlue => '藍色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1073,4 +1109,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String get accentGreen => '綠色';
+
+  @override
+  String get accentBlue => '藍色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }

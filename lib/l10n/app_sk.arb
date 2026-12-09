@@ -98,5 +98,9 @@
     "sampleItemEggs": "Vajcia",
     "sampleItemBread": "Chlieb",
     "firstRunSkip": "Preskočiť",
-    "noResultsTitle": "Žiadne výsledky"
+    "noResultsTitle": "Žiadne výsledky",
+    "accentGreen": "Zelená",
+    "accentBlue": "Modrá",
+    "accentPurple": "Fialová",
+    "accentOrange": "Oranžová"
 }

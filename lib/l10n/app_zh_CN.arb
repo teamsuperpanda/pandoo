@@ -98,5 +98,9 @@
     "sampleItemEggs": "鸡蛋",
     "sampleItemBread": "面包",
     "firstRunSkip": "跳过",
-    "noResultsTitle": "无结果"
+    "noResultsTitle": "无结果",
+    "accentGreen": "绿色",
+    "accentBlue": "蓝色",
+    "accentPurple": "紫色",
+    "accentOrange": "橙色"
 }

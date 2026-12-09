@@ -98,5 +98,9 @@
     "sampleItemEggs": "Huevos",
     "sampleItemBread": "Pan",
     "firstRunSkip": "Omitir",
-    "noResultsTitle": "Sin resultados"
+    "noResultsTitle": "Sin resultados",
+    "accentGreen": "Verde",
+    "accentBlue": "Azul",
+    "accentPurple": "Morado",
+    "accentOrange": "Naranja"
 }

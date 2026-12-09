@@ -417,4 +417,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Groen';
+
+  @override
+  String get accentBlue => 'Blauw';
+
+  @override
+  String get accentPurple => 'Paars';
+
+  @override
+  String get accentOrange => 'Oranje';
 }

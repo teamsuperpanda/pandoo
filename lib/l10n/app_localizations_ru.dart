@@ -417,4 +417,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Зелёный';
+
+  @override
+  String get accentBlue => 'Синий';
+
+  @override
+  String get accentPurple => 'Фиолетовый';
+
+  @override
+  String get accentOrange => 'Оранжевый';
 }

@@ -416,4 +416,16 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'பச்சை';
+
+  @override
+  String get accentBlue => 'நீலம்';
+
+  @override
+  String get accentPurple => 'ஊதா';
+
+  @override
+  String get accentOrange => 'ஆரஞ்சு';
 }

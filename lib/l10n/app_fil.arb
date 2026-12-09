@@ -98,5 +98,9 @@
     "sampleItemEggs": "Itlog",
     "sampleItemBread": "Tinapay",
     "firstRunSkip": "Laktawan",
-    "noResultsTitle": "Walang resulta"
+    "noResultsTitle": "Walang resulta",
+    "accentGreen": "Berde",
+    "accentBlue": "Asul",
+    "accentPurple": "Lila",
+    "accentOrange": "Kahel"
 }

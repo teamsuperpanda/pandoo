@@ -417,4 +417,16 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Verd';
+
+  @override
+  String get accentBlue => 'Blau';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Taronja';
 }

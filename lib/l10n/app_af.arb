@@ -98,5 +98,9 @@
     "sampleItemEggs": "Eiers",
     "sampleItemBread": "Brood",
     "firstRunSkip": "Slaan oor",
-    "noResultsTitle": "Geen resultate"
+    "noResultsTitle": "Geen resultate",
+    "accentGreen": "Groen",
+    "accentBlue": "Blou",
+    "accentPurple": "Pers",
+    "accentOrange": "Oranje"
 }

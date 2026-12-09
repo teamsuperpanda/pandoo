@@ -98,5 +98,9 @@
     "sampleItemEggs": "Ձու",
     "sampleItemBread": "Հաց",
     "firstRunSkip": "Բաց թողնել",
-    "noResultsTitle": "Արդյունքներ չկան"
+    "noResultsTitle": "Արդյունքներ չկան",
+    "accentGreen": "Կանաչ",
+    "accentBlue": "Կապույտ",
+    "accentPurple": "Մանուշակագույն",
+    "accentOrange": "Նարնջագույն"
 }

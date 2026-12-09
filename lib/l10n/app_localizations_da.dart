@@ -415,4 +415,16 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Grøn';
+
+  @override
+  String get accentBlue => 'Blå';
+
+  @override
+  String get accentPurple => 'Lilla';
+
+  @override
+  String get accentOrange => 'Orange';
 }

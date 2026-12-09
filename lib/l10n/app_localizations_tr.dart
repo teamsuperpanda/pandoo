@@ -414,4 +414,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String get accentGreen => 'Yeşil';
+
+  @override
+  String get accentBlue => 'Mavi';
+
+  @override
+  String get accentPurple => 'Mor';
+
+  @override
+  String get accentOrange => 'Turuncu';
 }

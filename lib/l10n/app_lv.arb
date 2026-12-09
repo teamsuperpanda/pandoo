@@ -98,5 +98,9 @@
     "sampleItemEggs": "Olas",
     "sampleItemBread": "Maize",
     "firstRunSkip": "Izlaist",
-    "noResultsTitle": "Nav rezultātu"
+    "noResultsTitle": "Nav rezultātu",
+    "accentGreen": "Zaļa",
+    "accentBlue": "Zila",
+    "accentPurple": "Violeta",
+    "accentOrange": "Oranža"
 }

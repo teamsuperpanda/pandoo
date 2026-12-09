@@ -98,5 +98,9 @@
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Ekmek",
     "firstRunSkip": "Atla",
-    "noResultsTitle": "Sonuç yok"
+    "noResultsTitle": "Sonuç yok",
+    "accentGreen": "Yeşil",
+    "accentBlue": "Mavi",
+    "accentPurple": "Mor",
+    "accentOrange": "Turuncu"
 }

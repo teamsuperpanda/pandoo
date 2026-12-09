@@ -97,5 +97,9 @@
     "sampleItemMilk": "חלב",
     "sampleItemEggs": "ביצים",
     "sampleItemBread": "לחם",
-    "firstRunSkip": "דלג"
+    "firstRunSkip": "דלג",
+    "accentGreen": "ירוק",
+    "accentBlue": "כחול",
+    "accentPurple": "סגול",
+    "accentOrange": "כתום"
 }
