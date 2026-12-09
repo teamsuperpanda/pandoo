@@ -419,14 +419,14 @@ class AppLocalizationsSk extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Zelená';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Modrá';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Fialová';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Oranžová';
 }

@@ -419,16 +419,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Verde';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Azul';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Morado';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Naranja';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -656,14 +656,14 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get firstRunSkip => 'Omitir';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Verde';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Azul';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Morado';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Naranja';
 }

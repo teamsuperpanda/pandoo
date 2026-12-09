@@ -418,14 +418,14 @@ class AppLocalizationsKa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'მწვანე';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'ლურჯი';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'იისფერი';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'ნარინჯისფერი';
 }

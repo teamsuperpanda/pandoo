@@ -419,13 +419,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Vert';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Bleu';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Violet';
 
   @override
   String get accentOrange => 'Orange';
@@ -656,13 +656,13 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get firstRunSkip => 'Ignorer';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Vert';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Bleu';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Violet';
 
   @override
   String get accentOrange => 'Orange';
@@ -893,13 +893,13 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get firstRunSkip => 'Ignorer';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Vert';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Bleu';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Violet';
 
   @override
   String get accentOrange => 'Orange';

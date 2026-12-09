@@ -418,14 +418,14 @@ class AppLocalizationsTe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'ఆకుపచ్చ';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'నీలం';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'ఊదా';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'నారింజ';
 }

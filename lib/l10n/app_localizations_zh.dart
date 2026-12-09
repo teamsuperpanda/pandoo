@@ -412,16 +412,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => '绿色';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => '蓝色';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => '紫色';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -642,16 +642,16 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get firstRunSkip => '跳过';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => '绿色';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => '蓝色';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => '紫色';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -872,16 +872,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => '綠色';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => '藍色';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => '紫色';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1102,14 +1102,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => '綠色';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => '藍色';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => '紫色';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => '橙色';
 }

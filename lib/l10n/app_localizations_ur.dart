@@ -417,14 +417,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'سبز';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'نیلا';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'جامنی';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'نارنجی';
 }

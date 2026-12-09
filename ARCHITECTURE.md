@@ -15,6 +15,7 @@ pandoo/
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
+│   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
@@ -23,7 +24,7 @@ pandoo/
 │   │   ├── settings.dart            # Settings dialog: state, persistence, section composition
 │   │   └── settings/                # Settings dialog pieces
 │   │       ├── settings_section.dart        # Section heading and shared field padding
-│   │       ├── settings_theme_section.dart  # System / light / dark picker
+│   │       ├── settings_theme_section.dart  # System / light / dark and accent pickers
 │   │       ├── settings_language_section.dart # Language picker
 │   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
 │   │       ├── settings_other_section.dart  # FAB animation and About
@@ -154,7 +155,8 @@ adapters are committed, so `build_runner` is not part of the build.
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
   `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
-- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`
+- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
+  `accent` (the `AppAccent` name, defaulting to `green`)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -174,8 +176,8 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 and 2 (the current `backupSchemaVersion` is 2, adding the
-item archive fields) and reads the document back; it powers the round-trip
+`schemaVersion` 1, 2 and 3 (the current `backupSchemaVersion` is 3, adding the
+item archive fields and then the accent) and reads the document back; it powers the round-trip
 test and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
@@ -191,6 +193,12 @@ the restore format; CSV is the one-way exit and carries no ids or timestamps
 `AppTheme` builds Material 3 light and dark `ThemeData` from a bamboo-green
 palette and sets `fontFamily: 'Inter'`. Inter is bundled under `assets/fonts/`
 and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
+
+`AppAccent` offers green, blue, purple and orange seeds. Every accent other
+than green derives its `primary`/`onPrimary` pair with `ColorScheme.fromSeed`;
+green keeps the shipped `#4CAF50` light and `#66BB6A` dark pair so the default
+look is unchanged. Schemes are memoised per accent and brightness, so a
+settings change reuses them instead of reseeding.
 
 ### 3.4. UI / Navigation
 

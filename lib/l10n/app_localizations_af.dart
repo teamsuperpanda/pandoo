@@ -419,14 +419,14 @@ class AppLocalizationsAf extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Groen';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Blou';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Pers';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Oranje';
 }

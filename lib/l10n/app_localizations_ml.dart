@@ -417,14 +417,14 @@ class AppLocalizationsMl extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'പച്ച';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'നീല';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'പർപ്പിൾ';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'ഓറഞ്ച്';
 }

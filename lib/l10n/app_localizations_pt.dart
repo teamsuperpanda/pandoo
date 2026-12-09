@@ -419,16 +419,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Verde';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Azul';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Roxo';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -656,16 +656,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get firstRunSkip => 'Pular';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Verde';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Azul';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Roxo';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -893,14 +893,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get firstRunSkip => 'Ignorar';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Verde';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Azul';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Roxo';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Laranja';
 }

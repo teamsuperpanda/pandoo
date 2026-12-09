@@ -416,14 +416,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'เขียว';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'น้ำเงิน';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'ม่วง';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'ส้ม';
 }

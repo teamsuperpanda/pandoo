@@ -40,15 +40,15 @@ class SettingsThemeSection extends StatelessWidget {
                   items: [
                     DropdownMenuItem(
                       value: ThemeMode.system,
-                      child: Text(l10n.system),
+                      child: Text(l10n.system, overflow: TextOverflow.ellipsis),
                     ),
                     DropdownMenuItem(
                       value: ThemeMode.light,
-                      child: Text(l10n.light),
+                      child: Text(l10n.light, overflow: TextOverflow.ellipsis),
                     ),
                     DropdownMenuItem(
                       value: ThemeMode.dark,
-                      child: Text(l10n.dark),
+                      child: Text(l10n.dark, overflow: TextOverflow.ellipsis),
                     ),
                   ],
                   onChanged: (selected) {

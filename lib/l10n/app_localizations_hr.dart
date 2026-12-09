@@ -418,14 +418,14 @@ class AppLocalizationsHr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Zelena';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Plava';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Ljubičasta';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Narančasta';
 }

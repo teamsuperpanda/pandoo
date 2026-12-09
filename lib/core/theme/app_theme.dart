@@ -9,24 +9,46 @@ class AppTheme {
   static const _pandaWhite = Color(0xFFFAFAFA);
   static const _pandaDarkGrey = Color(0xFF1A1A1A);
   static const _pandaSurfaceGrey = Color(0xFF242424);
+  static const _bambooGreen = Color(0xFF4CAF50);
+  static const _bambooGreenVivid = Color(0xFF66BB6A);
+
+  static final Map<(AppAccent, Brightness), ColorScheme> _schemes = {};
+
+  /// The shipped green keeps its exact primary/onPrimary pair so the default
+  /// look does not shift; every other accent derives its pair from the seed.
+  static ColorScheme _colorScheme(AppAccent accent, Brightness brightness) {
+    return _schemes.putIfAbsent((accent, brightness), () {
+      final isLight = brightness == Brightness.light;
+      final seeded = ColorScheme.fromSeed(
+        seedColor: accent.seed,
+        brightness: brightness,
+      );
+      final shippedGreen = accent == AppAccent.green;
+      return ColorScheme(
+        brightness: brightness,
+        primary: shippedGreen
+            ? (isLight ? _bambooGreen : _bambooGreenVivid)
+            : seeded.primary,
+        onPrimary: shippedGreen
+            ? (isLight ? _pandaWhite : _pandaBlack)
+            : seeded.onPrimary,
+        secondary: isLight ? const Color(0xFF757575) : const Color(0xFF9E9E9E),
+        onSecondary: isLight ? _pandaWhite : _pandaBlack,
+        surface: isLight ? _pandaWhite : _pandaSurfaceGrey,
+        onSurface: isLight ? _pandaBlack : _pandaWhite,
+        error: isLight ? const Color(0xFFD32F2F) : const Color(0xFFEF5350),
+        onError: isLight ? _pandaWhite : _pandaBlack,
+        outline: isLight ? const Color(0xFFBDBDBD) : const Color(0xFF616161),
+        outlineVariant: isLight
+            ? const Color(0xFFE0E0E0)
+            : const Color(0xFF424242),
+        scrim: isLight ? Colors.black54 : Colors.black87,
+      );
+    });
+  }
 
   static ThemeData light({AppAccent accent = AppAccent.green}) {
-    final seeded = ColorScheme.fromSeed(seedColor: accent.seed);
-    final colorScheme = ColorScheme(
-      brightness: Brightness.light,
-      primary: seeded.primary,
-      onPrimary: seeded.onPrimary,
-      secondary: const Color(0xFF757575),
-      onSecondary: _pandaWhite,
-      surface: _pandaWhite,
-      onSurface: _pandaBlack,
-      error: const Color(0xFFD32F2F),
-      onError: _pandaWhite,
-      outline: const Color(0xFFBDBDBD),
-      outlineVariant: const Color(0xFFE0E0E0),
-      scrim: Colors.black54,
-    );
-
+    final colorScheme = _colorScheme(accent, Brightness.light);
     return _build(
       colorScheme: colorScheme,
       scaffoldBackground: _pandaWhite,
@@ -37,25 +59,7 @@ class AppTheme {
   }
 
   static ThemeData dark({AppAccent accent = AppAccent.green}) {
-    final seeded = ColorScheme.fromSeed(
-      seedColor: accent.seed,
-      brightness: Brightness.dark,
-    );
-    final colorScheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: seeded.primary,
-      onPrimary: seeded.onPrimary,
-      secondary: const Color(0xFF9E9E9E),
-      onSecondary: _pandaBlack,
-      surface: _pandaSurfaceGrey,
-      onSurface: _pandaWhite,
-      error: const Color(0xFFEF5350),
-      onError: _pandaBlack,
-      outline: const Color(0xFF616161),
-      outlineVariant: const Color(0xFF424242),
-      scrim: Colors.black87,
-    );
-
+    final colorScheme = _colorScheme(accent, Brightness.dark);
     return _build(
       colorScheme: colorScheme,
       scaffoldBackground: _pandaDarkGrey,

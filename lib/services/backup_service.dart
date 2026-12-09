@@ -6,6 +6,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -17,7 +18,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 2;
+const int backupSchemaVersion = 3;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -63,6 +64,7 @@ Map<String, Object?> buildBackupDocument({
           : tagFromLocale(settings.locale!),
       'theme': settings.theme.name,
       'fabAnimation': settings.fabAnimation,
+      'accent': settings.accent,
     },
     'lists': [
       for (final list in lists)
@@ -414,6 +416,10 @@ Settings _settingsFromJson(Object? value) {
   if (fabAnimation is! bool) {
     throw const FormatException('Backup settings.fabAnimation must be a bool');
   }
+  final accentRaw = json['accent'] ?? AppAccent.green.name;
+  if (accentRaw is! String) {
+    throw const FormatException('Backup settings.accent must be a string');
+  }
   return Settings(
     locale: localeRaw == null
         ? null
@@ -422,6 +428,7 @@ Settings _settingsFromJson(Object? value) {
         ThemeMode.values.asNameMap()[themeRaw] ??
         (throw FormatException('Unknown backup theme: $themeRaw')),
     fabAnimation: fabAnimation,
+    accent: accentRaw,
   );
 }
 

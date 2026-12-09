@@ -417,14 +417,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Xanh lá';
 
   @override
-  String get accentBlue => 'Blue';
+  String get accentBlue => 'Xanh dương';
 
   @override
-  String get accentPurple => 'Purple';
+  String get accentPurple => 'Tím';
 
   @override
-  String get accentOrange => 'Orange';
+  String get accentOrange => 'Cam';
 }
