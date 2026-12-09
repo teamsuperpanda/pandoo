@@ -207,9 +207,11 @@ void main() {
     });
 
     testWidgets('pads the sheet by the keyboard inset', (tester) async {
+      tester.view.physicalSize = const Size(800, 600);
       tester.view.devicePixelRatio = 1;
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       addTearDown(() {
+        tester.view.resetPhysicalSize();
         tester.view.resetViewInsets();
         tester.view.resetDevicePixelRatio();
       });
@@ -223,7 +225,63 @@ void main() {
           .whereType<EdgeInsets>()
           .map((padding) => padding.bottom);
       expect(padding, contains(300));
+
+      const inset = 300.0;
+      final viewportHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      // A full-height sheet leaves nothing above the keyboard for the content.
+      expect(
+        tester.getRect(find.byType(Scaffold)).height,
+        lessThan(viewportHeight),
+      );
+      expect(
+        tester.getRect(find.byType(SingleChildScrollView)).bottom,
+        lessThanOrEqualTo(viewportHeight - inset),
+      );
+      expect(
+        tester
+            .getRect(
+              find.byKey(const Key('languageSearch'), skipOffstage: false),
+            )
+            .top,
+        lessThan(viewportHeight - inset),
+      );
     });
+
+    testWidgets(
+      'sizes the sheet to 92 percent and keeps the barrier tappable',
+      (tester) async {
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  builder: (context) => const SettingsSheet(),
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        final viewport =
+            tester.view.physicalSize / tester.view.devicePixelRatio;
+        final sheet = tester.getRect(find.byType(BottomSheet));
+        expect(sheet.height, lessThan(viewport.height));
+        expect(sheet.top, greaterThan(0));
+
+        await tester.tapAt(Offset(viewport.width / 2, sheet.top / 2));
+        await tester.pumpAndSettle();
+        expect(find.text('Close'), findsNothing);
+      },
+    );
 
     testWidgets('close button pops the sheet', (tester) async {
       await tester.pumpWidget(
@@ -311,10 +369,12 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Close'), findsOneWidget);
-      expect(
+      const viewport = Rect.fromLTWH(0, 0, 480, 320);
+      final searchRect = tester.getRect(
         find.byKey(const Key('languageSearch'), skipOffstage: false),
-        findsOneWidget,
       );
+      expect(viewport.contains(searchRect.topLeft), isTrue);
+      expect(viewport.contains(searchRect.bottomRight), isTrue);
     });
 
     // Note: widget tests for dropdown/switch persistence are not feasible in

@@ -310,21 +310,25 @@ class _SettingsSheetState extends State<SettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // Read the inset above the scaffold: a Scaffold strips it from its body.
+    // The scaffold sets resizeToAvoidBottomInset to false, so it will not
+    // shrink its body for the keyboard: the body pads itself by this inset.
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    // The sheet is a route of its own, so it hosts its own messenger: a
-    // snackbar from the page beneath would paint behind the sheet.
-    return ScaffoldMessenger(
-      key: _messengerKey,
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        resizeToAvoidBottomInset: false,
-        body: AnimatedPadding(
-          duration: const Duration(milliseconds: 150),
-          curve: Curves.easeOut,
-          padding: EdgeInsets.only(bottom: keyboardInset),
-          child: FractionallySizedBox(
-            heightFactor: 0.92,
+    // Sizing above the scaffold keeps the route at 92 percent of the viewport,
+    // so the modal barrier above the sheet stays tappable.
+    return FractionallySizedBox(
+      heightFactor: 0.92,
+      alignment: Alignment.bottomCenter,
+      // The sheet is a route of its own, so it hosts its own messenger: a
+      // snackbar from the page beneath would paint behind the sheet.
+      child: ScaffoldMessenger(
+        key: _messengerKey,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          resizeToAvoidBottomInset: false,
+          body: AnimatedPadding(
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeOut,
+            padding: EdgeInsets.only(bottom: keyboardInset),
             child: SafeArea(
               top: false,
               child: Column(
