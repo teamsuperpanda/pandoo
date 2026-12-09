@@ -109,30 +109,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ),
     );
     if (name == null || !mounted) return;
-    bool success;
-    try {
-      success = await StorageService().addList(name);
-    } on Object {
-      if (mounted) {
+    final result = await StorageService().addList(name);
+    if (!mounted) return;
+    switch (result) {
+      case StorageFailure():
         showErrorSnackBar(
           context,
           title: l10n.storageErrorTitle,
           message: l10n.storageErrorMessage,
         );
-      }
-      return;
+      case StorageRejected():
+        showErrorSnackBar(
+          context,
+          title: l10n.listExists,
+          message: l10n.listExistsMessage(name),
+        );
+      case StorageSuccess():
+        await _dismissOnboarding();
+        unawaited(HapticFeedback.lightImpact());
     }
-    if (!mounted) return;
-    if (!success) {
-      showErrorSnackBar(
-        context,
-        title: l10n.listExists,
-        message: l10n.listExistsMessage(name),
-      );
-      return;
-    }
-    await _dismissOnboarding();
-    unawaited(HapticFeedback.lightImpact());
   }
 
   Future<void> _startSampleList() async {
@@ -140,19 +135,28 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _creatingSample = true;
     final l10n = context.l10n;
     try {
-      final created = await StorageService().addList(
+      final result = await StorageService().addList(
         l10n.sampleListName,
         items: [l10n.sampleItemMilk, l10n.sampleItemEggs, l10n.sampleItemBread],
       );
-      if (!created) {
-        if (mounted) {
+      if (!mounted) return;
+      switch (result) {
+        case StorageFailure():
+          showErrorSnackBar(
+            context,
+            title: l10n.storageErrorTitle,
+            message: l10n.storageErrorMessage,
+          );
+          return;
+        case StorageRejected():
           showErrorSnackBar(
             context,
             title: l10n.listExists,
             message: l10n.listExistsMessage(l10n.sampleListName),
           );
-        }
-        return;
+          return;
+        case StorageSuccess():
+          break;
       }
       await _dismissOnboarding();
       if (!mounted) return;
@@ -164,14 +168,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           settings: RouteSettings(name: '/detail/${l10n.sampleListName}'),
         ),
       );
-    } on Object {
-      if (mounted) {
-        showErrorSnackBar(
-          context,
-          title: l10n.storageErrorTitle,
-          message: l10n.storageErrorMessage,
-        );
-      }
     } finally {
       _creatingSample = false;
     }

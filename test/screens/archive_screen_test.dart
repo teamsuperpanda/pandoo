@@ -72,6 +72,33 @@ void main() {
       expect(items.single.isArchived, isFalse);
     });
 
+    testWidgets('surfaces a restore failure and keeps the item archived', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Archived milk', isArchived: true)],
+        ),
+      );
+      mockBox.putError = StateError('write failed');
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const ArchiveScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Restore'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isArchived,
+        isTrue,
+      );
+    });
+
     testWidgets('permanent delete removes the item after confirmation', (
       tester,
     ) async {

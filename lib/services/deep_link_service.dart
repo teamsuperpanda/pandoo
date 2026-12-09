@@ -75,9 +75,8 @@ class DeepLinkService {
           );
           return;
         }
-        try {
-          await storage.addItemToList(listName, text);
-        } on Object {
+        final result = await storage.addItemToList(listName, text);
+        if (result is StorageFailure) {
           _showMessage(l10n.storageErrorTitle, l10n.storageErrorMessage);
           return;
         }

@@ -11,7 +11,10 @@ class AddInputBar extends StatefulWidget {
   });
 
   final String hintText;
-  final Future<void> Function(String text) onSubmit;
+
+  /// Returns true when the text was accepted, so the field clears only then.
+  final Future<bool> Function(String text) onSubmit;
+
   final int maxLength;
   final FocusNode? focusNode;
 
@@ -31,13 +34,8 @@ class _AddInputBarState extends State<AddInputBar> {
   Future<void> _handleSubmit({bool clearFocus = false}) async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
-    try {
-      await widget.onSubmit(text);
-    } on Object {
-      // The caller surfaces the failure. Keep the text so the user can retry.
-      return;
-    }
-    if (!mounted) return;
+    final submitted = await widget.onSubmit(text);
+    if (!mounted || !submitted) return;
     _controller.clear();
     if (clearFocus) {
       FocusScope.of(context).unfocus();

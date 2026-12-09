@@ -661,9 +661,9 @@ void main() {
       expect(backupDir.listSync(), isEmpty);
 
       // The storage layer refuses the destructive write on its own too.
-      await expectLater(
-        storage.importLists(const [], replace: true),
-        throwsStateError,
+      expect(
+        await storage.importLists(const [], replace: true),
+        isA<StorageFailure>(),
       );
       expect(storage.getAllLists().map((list) => list.name), before);
     });
@@ -677,13 +677,12 @@ void main() {
       final box = _FailOnceBox({'Groceries': original});
       StorageService.setTestInstance(box);
 
-      await expectLater(
-        StorageService().importLists([
-          ListModel(name: 'New', order: 0),
-        ], replace: true),
-        throwsStateError,
-      );
+      final result = await StorageService().importLists([
+        ListModel(name: 'New', order: 0),
+      ], replace: true);
 
+      expect(result, isA<StorageFailure>());
+      expect((result as StorageFailure).error, isA<StateError>());
       expect(box.snapshot.keys, ['Groceries']);
       expect(box.snapshot['Groceries']!.items.single.text, 'Milk');
     });
@@ -696,12 +695,12 @@ void main() {
       );
       StorageService.setTestInstance(_FailAllBox({'Groceries': original}));
 
-      await expectLater(
-        StorageService().importLists([
-          ListModel(name: 'New', order: 0),
-        ], replace: true),
-        throwsA(isA<LibraryRestoreException>()),
-      );
+      final result = await StorageService().importLists([
+        ListModel(name: 'New', order: 0),
+      ], replace: true);
+
+      expect(result, isA<StorageFailure>());
+      expect((result as StorageFailure).error, isA<LibraryRestoreException>());
     });
   });
 }

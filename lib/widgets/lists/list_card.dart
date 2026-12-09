@@ -119,9 +119,8 @@ class ListCard extends StatelessWidget {
         if (direction == DismissDirection.endToStart) {
           return await _confirmDelete(context);
         }
-        try {
-          await StorageService().togglePin(title);
-        } on Object {
+        final result = await StorageService().togglePin(title);
+        if (result is StorageFailure) {
           if (context.mounted) {
             showErrorSnackBar(
               context,
@@ -273,7 +272,17 @@ class ListCard extends StatelessWidget {
                           onDelete();
                         }
                       } else if (value == 'pin') {
-                        await StorageService().togglePin(title);
+                        final result = await StorageService().togglePin(title);
+                        if (result is StorageFailure) {
+                          if (context.mounted) {
+                            showErrorSnackBar(
+                              context,
+                              title: context.l10n.storageErrorTitle,
+                              message: context.l10n.storageErrorMessage,
+                            );
+                          }
+                          return;
+                        }
                         unawaited(HapticFeedback.lightImpact());
                       }
                     },

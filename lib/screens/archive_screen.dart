@@ -17,11 +17,12 @@ class ArchiveScreen extends StatelessWidget {
   StorageService get _storage => StorageService();
 
   Future<void> _restore(BuildContext context, TodoItem item) async {
-    try {
-      await _storage.setItemArchived(listTitle, item.id, archived: false);
-    } on Object {
-      if (context.mounted) _showStorageError(context);
-    }
+    final result = await _storage.setItemArchived(
+      listTitle,
+      item.id,
+      archived: false,
+    );
+    if (result is StorageFailure && context.mounted) _showStorageError(context);
   }
 
   Future<void> _delete(BuildContext context, TodoItem item) async {
@@ -53,9 +54,8 @@ class ArchiveScreen extends StatelessWidget {
         ) ??
         false;
     if (!confirmed || !context.mounted) return;
-    try {
-      await _storage.deleteItemFromList(listTitle, item.id);
-    } on Object {
+    final result = await _storage.deleteItemFromList(listTitle, item.id);
+    if (result is StorageFailure) {
       if (context.mounted) _showStorageError(context);
       return;
     }
