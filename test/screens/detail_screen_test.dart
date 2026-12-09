@@ -926,6 +926,61 @@ void main() {
       expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
     });
 
+    testWidgets('toggling the last row twice clears the check and strike', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Bread'),
+        matching: find.byType(Checkbox),
+      );
+      final title = find.ancestor(
+        of: find.text('Bread'),
+        matching: find.byType(AnimatedDefaultTextStyle),
+      );
+
+      // The last row keeps its slot when it completes, so nothing else moves.
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+      expect(
+        StorageService().getList('Shopping')!.items.last.isCompleted,
+        isTrue,
+      );
+      expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+      expect(
+        tester.widget<AnimatedDefaultTextStyle>(title.first).style.decoration,
+        TextDecoration.lineThrough,
+      );
+
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+      expect(
+        StorageService().getList('Shopping')!.items.last.isCompleted,
+        isFalse,
+      );
+      expect(tester.widget<Checkbox>(checkbox).value, isFalse);
+      expect(
+        tester.widget<AnimatedDefaultTextStyle>(title.first).style.decoration,
+        TextDecoration.none,
+      );
+      expect(_tileTitles(tester), ['Milk', 'Bread']);
+    });
+
     testWidgets('adding an item animates it in', (tester) async {
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),

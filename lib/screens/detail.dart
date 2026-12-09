@@ -474,6 +474,22 @@ class _TodoListViewState extends State<_TodoListView> {
       );
     }
 
+    // Completing a row moves only that row, so only it is removed and
+    // re-inserted. Re-inserting every shifted row rebuilt each of them
+    // mid-animation and made the completed row appear to jump.
+    final moved = _movedRow(_items, next);
+    if (moved != null) {
+      final item = next[moved.to];
+      _items.removeAt(moved.from);
+      state.removeItem(
+        moved.from,
+        (context, animation) => _animateRemoved(item, animation),
+        duration: duration,
+      );
+      _items.insert(moved.to, item);
+      state.insertItem(moved.to, duration: duration);
+    }
+
     for (var index = 0; index < next.length; index++) {
       final item = next[index];
       if (index < _items.length && _items[index].id == item.id) {
@@ -482,17 +498,46 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       final current = _items.indexWhere((candidate) => candidate.id == item.id);
       if (current != -1) {
-        final moved = _items.removeAt(current);
-        state.removeItem(
-          current,
-          (context, animation) => _animateRemoved(moved, animation),
-          duration: duration,
-        );
+        // Any other reorder remounts the list rather than animating rows twice.
+        setState(() => _reset(next));
+        return;
       }
       _items.insert(index, item);
       state.insertItem(index, duration: duration);
     }
     setState(() {});
+  }
+
+  /// The row that changed slot between [current] and [next], when the only
+  /// order change is that single row shifting. Null for any other difference.
+  static ({int from, int to})? _movedRow(
+    List<TodoItem> current,
+    List<TodoItem> next,
+  ) {
+    final currentIds = current.map((item) => item.id).toList();
+    final nextIds = next.map((item) => item.id).toList();
+    final before = [
+      for (final id in currentIds)
+        if (nextIds.contains(id)) id,
+    ];
+    final after = [
+      for (final id in nextIds)
+        if (currentIds.contains(id)) id,
+    ];
+    final offset = _firstDifference(before, after);
+    if (offset == -1) return null;
+    final id = before[offset];
+    final withoutBefore = [...before]..removeAt(offset);
+    final withoutAfter = [...after]..removeAt(after.indexOf(id));
+    if (!listEquals(withoutBefore, withoutAfter)) return null;
+    return (from: currentIds.indexOf(id), to: nextIds.indexOf(id));
+  }
+
+  static int _firstDifference(List<String> before, List<String> after) {
+    for (var index = 0; index < before.length; index++) {
+      if (before[index] != after[index]) return index;
+    }
+    return -1;
   }
 
   Widget _animate(TodoItem item, Animation<double> animation) {
@@ -709,6 +754,14 @@ class _TodoItemTileState extends State<_TodoItemTile>
   }
 
   @override
+  void didUpdateWidget(covariant _TodoItemTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isCompleted != widget.isCompleted) {
+      _completion.value = widget.isCompleted ? 1 : 0;
+    }
+  }
+
+  @override
   void dispose() {
     _completion.dispose();
     _controller.dispose();
@@ -728,7 +781,12 @@ class _TodoItemTileState extends State<_TodoItemTile>
       return;
     }
     if (_completion.isAnimating) return;
-    await _completion.forward();
+    try {
+      await _completion.forward().orCancel;
+    } on TickerCanceled {
+      // Disposed mid-animation: the row is gone, so nothing left to write.
+      return;
+    }
     final saved = await widget.onToggle();
     if (!saved && mounted) _completion.value = 0;
   }
@@ -845,6 +903,9 @@ class _TodoItemTileState extends State<_TodoItemTile>
     if (_isEditing) return _buildEditor(context);
 
     final theme = Theme.of(context);
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        MediaQuery.reduceMotionOf(context);
     return Dismissible(
       key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
@@ -884,7 +945,9 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 ),
                 title: Builder(
                   builder: (titleContext) => AnimatedDefaultTextStyle(
-                    duration: _completionDuration,
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : _completionDuration,
                     style: DefaultTextStyle.of(titleContext).style.copyWith(
                       decoration: completed
                           ? TextDecoration.lineThrough
