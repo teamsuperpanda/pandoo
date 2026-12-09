@@ -258,13 +258,29 @@ void main() {
           findsNothing,
         );
 
-        // The flight crosses the card and page, so the title must carry the
-        // page-relative onSurface colour, not the app bar foreground.
-        final shuttleStyle = tester
-            .renderObject<RenderParagraph>(find.text('Shopping'))
-            .text
-            .style;
-        expect(shuttleStyle?.color, theme.colorScheme.onSurface);
+        // The flight blends the card colour into the app bar foreground, so it
+        // stays legible over the page until the title reaches the bar.
+        final pageColour = theme.colorScheme.onSurface;
+        final barColour = theme.appBarTheme.foregroundColor!;
+        final span = _colourDistance(pageColour, barColour);
+
+        final early = _shuttleColour(tester);
+        expect(
+          _colourDistance(early, pageColour) +
+              _colourDistance(early, barColour),
+          closeTo(span, 0.01),
+        );
+        expect(
+          _colourDistance(early, pageColour),
+          lessThanOrEqualTo(_colourDistance(early, barColour)),
+        );
+
+        await tester.pump(const Duration(milliseconds: 170));
+        final late = _shuttleColour(tester);
+        expect(
+          _colourDistance(late, barColour),
+          lessThanOrEqualTo(_colourDistance(late, pageColour)),
+        );
 
         await tester.pumpAndSettle();
 
@@ -274,6 +290,16 @@ void main() {
         expect(appBarHero.tag, listId);
 
         await tester.pageBack();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 30));
+
+        // The pop starts on the bar, so the title leaves as the bar foreground.
+        final popStart = _shuttleColour(tester);
+        expect(
+          _colourDistance(popStart, barColour),
+          lessThanOrEqualTo(_colourDistance(popStart, pageColour)),
+        );
+
         await tester.pumpAndSettle();
 
         expect(find.text('Shopping'), findsOneWidget);
@@ -334,3 +360,16 @@ void main() {
     });
   });
 }
+
+/// The colour the flying title is painted with, read from its rendered style.
+Color _shuttleColour(WidgetTester tester) {
+  final style = tester
+      .renderObject<RenderParagraph>(find.text('Shopping'))
+      .text
+      .style;
+  return style!.color!;
+}
+
+/// Sum of the channel gaps, enough to compare two colours along one blend.
+double _colourDistance(Color a, Color b) =>
+    (a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs();
