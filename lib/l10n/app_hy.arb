@@ -97,5 +97,6 @@
     "sampleItemMilk": "Կաթ",
     "sampleItemEggs": "Ձու",
     "sampleItemBread": "Հաց",
-    "firstRunSkip": "Բաց թողնել"
+    "firstRunSkip": "Բաց թողնել",
+    "noResultsTitle": "Արդյունքներ չկան"
 }

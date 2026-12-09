@@ -97,5 +97,6 @@
     "sampleItemMilk": "Сүт",
     "sampleItemEggs": "Жұмыртқа",
     "sampleItemBread": "Нан",
-    "firstRunSkip": "Өткізіп жіберу"
+    "firstRunSkip": "Өткізіп жіберу",
+    "noResultsTitle": "Нәтиже жоқ"
 }

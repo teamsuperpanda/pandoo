@@ -401,7 +401,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '无结果';
 
   @override
   String noResultsMessage(Object query) {
@@ -628,6 +628,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '跳过';
+
+  @override
+  String get noResultsTitle => '无结果';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -846,6 +849,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '略過';
+
+  @override
+  String get noResultsTitle => '沒有結果';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1064,4 +1070,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get firstRunSkip => '略過';
+
+  @override
+  String get noResultsTitle => '沒有結果';
 }

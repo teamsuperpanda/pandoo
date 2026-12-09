@@ -97,5 +97,6 @@
     "sampleItemMilk": "Leite",
     "sampleItemEggs": "Ovos",
     "sampleItemBread": "Pão",
-    "firstRunSkip": "Pular"
+    "firstRunSkip": "Pular",
+    "noResultsTitle": "Nenhum resultado"
 }

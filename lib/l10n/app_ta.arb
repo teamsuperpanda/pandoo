@@ -97,5 +97,6 @@
     "sampleItemMilk": "பால்",
     "sampleItemEggs": "முட்டை",
     "sampleItemBread": "ரொட்டி",
-    "firstRunSkip": "தவிர்"
+    "firstRunSkip": "தவிர்",
+    "noResultsTitle": "முடிவுகள் இல்லை"
 }

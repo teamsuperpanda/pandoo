@@ -97,5 +97,6 @@
     "sampleItemMilk": "Esnea",
     "sampleItemEggs": "Arrautzak",
     "sampleItemBread": "Ogia",
-    "firstRunSkip": "Saltatu"
+    "firstRunSkip": "Saltatu",
+    "noResultsTitle": "Emaitzarik ez"
 }

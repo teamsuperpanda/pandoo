@@ -97,5 +97,6 @@
     "sampleItemMilk": "Piens",
     "sampleItemEggs": "Olas",
     "sampleItemBread": "Maize",
-    "firstRunSkip": "Izlaist"
+    "firstRunSkip": "Izlaist",
+    "noResultsTitle": "Nav rezultātu"
 }

@@ -97,5 +97,6 @@
     "sampleItemMilk": "นม",
     "sampleItemEggs": "ไข่",
     "sampleItemBread": "ขนมปัง",
-    "firstRunSkip": "ข้าม"
+    "firstRunSkip": "ข้าม",
+    "noResultsTitle": "ไม่พบผลลัพธ์"
 }

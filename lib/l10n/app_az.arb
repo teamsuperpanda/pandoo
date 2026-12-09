@@ -97,5 +97,6 @@
     "sampleItemMilk": "Süd",
     "sampleItemEggs": "Yumurta",
     "sampleItemBread": "Çörək",
-    "firstRunSkip": "Keç"
+    "firstRunSkip": "Keç",
+    "noResultsTitle": "Nəticə yoxdur"
 }

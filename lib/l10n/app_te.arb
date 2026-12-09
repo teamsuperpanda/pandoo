@@ -97,5 +97,6 @@
     "sampleItemMilk": "పాలు",
     "sampleItemEggs": "గుడ్లు",
     "sampleItemBread": "బ్రెడ్",
-    "firstRunSkip": "దాటవేయి"
+    "firstRunSkip": "దాటవేయి",
+    "noResultsTitle": "ఫలితాలు లేవు"
 }

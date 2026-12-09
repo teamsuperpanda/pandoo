@@ -408,7 +408,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Tulemusi ei ole';
 
   @override
   String noResultsMessage(Object query) {

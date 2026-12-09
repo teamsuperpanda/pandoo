@@ -97,5 +97,6 @@
     "sampleItemMilk": "દૂધ",
     "sampleItemEggs": "ઇંડા",
     "sampleItemBread": "બ્રેડ",
-    "firstRunSkip": "છોડી દો"
+    "firstRunSkip": "છોડી દો",
+    "noResultsTitle": "કોઈ પરિણામ નથી"
 }

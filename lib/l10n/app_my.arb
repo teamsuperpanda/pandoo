@@ -97,5 +97,6 @@
     "sampleItemMilk": "နို့",
     "sampleItemEggs": "ကြက်ဥ",
     "sampleItemBread": "ပေါင်မုန့်",
-    "firstRunSkip": "ကျော်မည်"
+    "firstRunSkip": "ကျော်မည်",
+    "noResultsTitle": "ရလဒ်များ မရှိပါ"
 }

@@ -97,5 +97,6 @@
     "sampleItemMilk": "ወተት",
     "sampleItemEggs": "እንቁላል",
     "sampleItemBread": "ዳቦ",
-    "firstRunSkip": "ዝለል"
+    "firstRunSkip": "ዝለል",
+    "noResultsTitle": "ምንም ውጤት አልተገኘም"
 }

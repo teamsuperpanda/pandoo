@@ -408,7 +408,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Aucun résultat';
 
   @override
   String noResultsMessage(Object query) {
@@ -642,6 +642,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get noResultsTitle => 'Aucun résultat';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -867,4 +870,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get firstRunSkip => 'Ignorer';
+
+  @override
+  String get noResultsTitle => 'Aucun résultat';
 }

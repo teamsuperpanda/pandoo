@@ -97,5 +97,6 @@
     "sampleItemMilk": "حليب",
     "sampleItemEggs": "بيض",
     "sampleItemBread": "خبز",
-    "firstRunSkip": "تخطٍّ"
+    "firstRunSkip": "تخطٍّ",
+    "noResultsTitle": "لا توجد نتائج"
 }

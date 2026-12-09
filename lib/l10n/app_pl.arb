@@ -97,5 +97,6 @@
     "sampleItemMilk": "Mleko",
     "sampleItemEggs": "Jajka",
     "sampleItemBread": "Chleb",
-    "firstRunSkip": "Pomiń"
+    "firstRunSkip": "Pomiń",
+    "noResultsTitle": "Brak wyników"
 }
