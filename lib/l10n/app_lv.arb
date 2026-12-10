@@ -129,5 +129,20 @@
     "todayTab": "Šodien",
     "upcomingTab": "Gaidāmie",
     "nothingDueToday": "Šodien nekas nav jādara",
-    "noUpcomingItems": "Nav gaidāmo vienumu"
+    "noUpcomingItems": "Nav gaidāmo vienumu",
+    "quickAddTitle": "Ātrā pievienošana",
+    "quickAddHint": "Uzdevums, piem. rīt 17:00",
+    "quickAddList": "Saraksts",
+    "quickAddNoDate": "Bez datuma",
+    "quickAddSave": "Pievienot",
+    "customizeList": "Pielāgot sarakstu",
+    "listIcon": "Ikona",
+    "listColor": "Krāsa",
+    "listDefault": "Noklusējums",
+    "save": "Saglabāt",
+    "addSubtask": "Pievienot apakšuzdevumu",
+    "completeSubtasksTitle": "Pabeigt apakšuzdevumus?",
+    "completeSubtasksAll": "Pabeigt apakšuzdevumus",
+    "completeOnlyItem": "Tikai šis elements",
+    "subtasksWillBeDeleted": "{count, plural, =1{Arī 1 apakšuzdevums tiks dzēsts.} other{Arī {count} apakšuzdevumi tiks dzēsti.}}"
 }

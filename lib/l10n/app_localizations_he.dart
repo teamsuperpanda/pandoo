@@ -505,4 +505,57 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'אין פריטים קרובים';
+
+  @override
+  String get quickAddTitle => 'הוספה מהירה';
+
+  @override
+  String get quickAddHint => 'משימה, למשל מחר 17:00';
+
+  @override
+  String get quickAddList => 'רשימה';
+
+  @override
+  String get quickAddNoDate => 'ללא תאריך';
+
+  @override
+  String get quickAddSave => 'הוסף';
+
+  @override
+  String get customizeList => 'התאמת רשימה';
+
+  @override
+  String get listIcon => 'סמל';
+
+  @override
+  String get listColor => 'צבע';
+
+  @override
+  String get listDefault => 'ברירת מחדל';
+
+  @override
+  String get save => 'שמור';
+
+  @override
+  String get addSubtask => 'הוספת תת-משימה';
+
+  @override
+  String get completeSubtasksTitle => 'להשלים תת-משימות?';
+
+  @override
+  String get completeSubtasksAll => 'השלם תת-משימות';
+
+  @override
+  String get completeOnlyItem => 'רק פריט זה';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count תת-משימות יימחקו גם כן.',
+      one: 'תת-משימה אחת תימחק גם כן.',
+    );
+    return '$_temp0';
+  }
 }

@@ -506,6 +506,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customize list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Color';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -810,6 +863,59 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customise list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -1114,6 +1220,59 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customize list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1418,6 +1577,59 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customise list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1722,6 +1934,59 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customise list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -2026,6 +2291,59 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customise list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -2330,4 +2648,57 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
+
+  @override
+  String get customizeList => 'Customise list';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Colour';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addSubtask => 'Add subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Complete subtasks?';
+
+  @override
+  String get completeSubtasksAll => 'Complete subtasks';
+
+  @override
+  String get completeOnlyItem => 'Only this item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasks will also be deleted.',
+      one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
 }

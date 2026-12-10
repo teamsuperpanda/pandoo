@@ -129,5 +129,20 @@
     "todayTab": "Täna",
     "upcomingTab": "Tulemas",
     "nothingDueToday": "Täna pole midagi tähta",
-    "noUpcomingItems": "Tulevasi üksusi pole"
+    "noUpcomingItems": "Tulevasi üksusi pole",
+    "quickAddTitle": "Kiirlisamine",
+    "quickAddHint": "Ülesanne, nt homme 17:00",
+    "quickAddList": "Nimekiri",
+    "quickAddNoDate": "Kuupäev puudub",
+    "quickAddSave": "Lisa",
+    "customizeList": "Kohanda nimekirja",
+    "listIcon": "Ikoon",
+    "listColor": "Värv",
+    "listDefault": "Vaikeväärtus",
+    "save": "Salvesta",
+    "addSubtask": "Lisa alamülesanne",
+    "completeSubtasksTitle": "Lõpetada alamülesanded?",
+    "completeSubtasksAll": "Lõpeta alamülesanded",
+    "completeOnlyItem": "Ainult see üksus",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alamülesanne kustutatakse samuti.} other{{count} alamülesannet kustutatakse samuti.}}"
 }

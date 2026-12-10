@@ -509,4 +509,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Keine anstehenden Einträge';
+
+  @override
+  String get quickAddTitle => 'Schnell hinzufügen';
+
+  @override
+  String get quickAddHint => 'Aufgabe, z. B. morgen 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Kein Datum';
+
+  @override
+  String get quickAddSave => 'Hinzufügen';
+
+  @override
+  String get customizeList => 'Liste anpassen';
+
+  @override
+  String get listIcon => 'Symbol';
+
+  @override
+  String get listColor => 'Farbe';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Speichern';
+
+  @override
+  String get addSubtask => 'Unteraufgabe hinzufügen';
+
+  @override
+  String get completeSubtasksTitle => 'Unteraufgaben abschließen?';
+
+  @override
+  String get completeSubtasksAll => 'Unteraufgaben abschließen';
+
+  @override
+  String get completeOnlyItem => 'Nur dieses Element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Unteraufgaben werden ebenfalls gelöscht.',
+      one: '1 Unteraufgabe wird ebenfalls gelöscht.',
+    );
+    return '$_temp0';
+  }
 }

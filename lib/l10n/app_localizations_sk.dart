@@ -508,4 +508,57 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Žiadne nadchádzajúce položky';
+
+  @override
+  String get quickAddTitle => 'Rýchle pridanie';
+
+  @override
+  String get quickAddHint => 'Úloha, napr. zajtra 17:00';
+
+  @override
+  String get quickAddList => 'Zoznam';
+
+  @override
+  String get quickAddNoDate => 'Bez dátumu';
+
+  @override
+  String get quickAddSave => 'Pridať';
+
+  @override
+  String get customizeList => 'Prispôsobiť zoznam';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Farba';
+
+  @override
+  String get listDefault => 'Predvolené';
+
+  @override
+  String get save => 'Uložiť';
+
+  @override
+  String get addSubtask => 'Pridať podúlohu';
+
+  @override
+  String get completeSubtasksTitle => 'Dokončiť podúlohy?';
+
+  @override
+  String get completeSubtasksAll => 'Dokončiť podúlohy';
+
+  @override
+  String get completeOnlyItem => 'Iba táto položka';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podúloh bude tiež odstránených.',
+      one: '1 podúloha bude tiež odstránená.',
+    );
+    return '$_temp0';
+  }
 }

@@ -506,4 +506,57 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'موردی برای آینده نیست';
+
+  @override
+  String get quickAddTitle => 'افزودن سریع';
+
+  @override
+  String get quickAddHint => 'کار، مثلاً فردا ۱۷:۰۰';
+
+  @override
+  String get quickAddList => 'فهرست';
+
+  @override
+  String get quickAddNoDate => 'بدون تاریخ';
+
+  @override
+  String get quickAddSave => 'افزودن';
+
+  @override
+  String get customizeList => 'سفارشی‌سازی فهرست';
+
+  @override
+  String get listIcon => 'نماد';
+
+  @override
+  String get listColor => 'رنگ';
+
+  @override
+  String get listDefault => 'پیش‌فرض';
+
+  @override
+  String get save => 'ذخیره';
+
+  @override
+  String get addSubtask => 'افزودن زیرکار';
+
+  @override
+  String get completeSubtasksTitle => 'زیرکارها تکمیل شوند؟';
+
+  @override
+  String get completeSubtasksAll => 'تکمیل زیرکارها';
+
+  @override
+  String get completeOnlyItem => 'فقط این مورد';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زیرکار هم حذف می‌شوند.',
+      one: '۱ زیرکار هم حذف می‌شود.',
+    );
+    return '$_temp0';
+  }
 }

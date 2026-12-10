@@ -507,4 +507,57 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nav gaidāmo vienumu';
+
+  @override
+  String get quickAddTitle => 'Ātrā pievienošana';
+
+  @override
+  String get quickAddHint => 'Uzdevums, piem. rīt 17:00';
+
+  @override
+  String get quickAddList => 'Saraksts';
+
+  @override
+  String get quickAddNoDate => 'Bez datuma';
+
+  @override
+  String get quickAddSave => 'Pievienot';
+
+  @override
+  String get customizeList => 'Pielāgot sarakstu';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Krāsa';
+
+  @override
+  String get listDefault => 'Noklusējums';
+
+  @override
+  String get save => 'Saglabāt';
+
+  @override
+  String get addSubtask => 'Pievienot apakšuzdevumu';
+
+  @override
+  String get completeSubtasksTitle => 'Pabeigt apakšuzdevumus?';
+
+  @override
+  String get completeSubtasksAll => 'Pabeigt apakšuzdevumus';
+
+  @override
+  String get completeOnlyItem => 'Tikai šis elements';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Arī $count apakšuzdevumi tiks dzēsti.',
+      one: 'Arī 1 apakšuzdevums tiks dzēsts.',
+    );
+    return '$_temp0';
+  }
 }

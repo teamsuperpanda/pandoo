@@ -129,5 +129,20 @@
     "todayTab": "Ma",
     "upcomingTab": "Közelgő",
     "nothingDueToday": "Mára nincs teendő",
-    "noUpcomingItems": "Nincsenek közelgő elemek"
+    "noUpcomingItems": "Nincsenek közelgő elemek",
+    "quickAddTitle": "Gyors hozzáadás",
+    "quickAddHint": "Feladat, pl. holnap 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Nincs dátum",
+    "quickAddSave": "Hozzáadás",
+    "customizeList": "Lista testreszabása",
+    "listIcon": "Ikon",
+    "listColor": "Szín",
+    "listDefault": "Alapértelmezett",
+    "save": "Mentés",
+    "addSubtask": "Részfeladat hozzáadása",
+    "completeSubtasksTitle": "Részfeladatok befejezése?",
+    "completeSubtasksAll": "Részfeladatok befejezése",
+    "completeOnlyItem": "Csak ez az elem",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 részfeladat is törlődik.} other{{count} részfeladat is törlődik.}}"
 }

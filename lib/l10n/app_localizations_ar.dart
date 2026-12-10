@@ -505,4 +505,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'لا توجد عناصر قادمة';
+
+  @override
+  String get quickAddTitle => 'إضافة سريعة';
+
+  @override
+  String get quickAddHint => 'مهمة، مثل غدًا 17:00';
+
+  @override
+  String get quickAddList => 'قائمة';
+
+  @override
+  String get quickAddNoDate => 'بلا تاريخ';
+
+  @override
+  String get quickAddSave => 'إضافة';
+
+  @override
+  String get customizeList => 'تخصيص القائمة';
+
+  @override
+  String get listIcon => 'أيقونة';
+
+  @override
+  String get listColor => 'لون';
+
+  @override
+  String get listDefault => 'افتراضي';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get addSubtask => 'إضافة مهمة فرعية';
+
+  @override
+  String get completeSubtasksTitle => 'إكمال المهام الفرعية؟';
+
+  @override
+  String get completeSubtasksAll => 'إكمال المهام الفرعية';
+
+  @override
+  String get completeOnlyItem => 'هذا العنصر فقط';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ستُحذف $count مهام فرعية أيضًا.',
+      one: 'ستُحذف مهمة فرعية واحدة أيضًا.',
+    );
+    return '$_temp0';
+  }
 }

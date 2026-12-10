@@ -129,5 +129,20 @@
     "todayTab": "आज",
     "upcomingTab": "आगामी",
     "nothingDueToday": "आज कुछ भी बाकी नहीं",
-    "noUpcomingItems": "कोई आगामी आइटम नहीं"
+    "noUpcomingItems": "कोई आगामी आइटम नहीं",
+    "quickAddTitle": "त्वरित जोड़ें",
+    "quickAddHint": "कार्य, जैसे कल 17:00",
+    "quickAddList": "सूची",
+    "quickAddNoDate": "कोई तारीख नहीं",
+    "quickAddSave": "जोड़ें",
+    "customizeList": "सूची अनुकूलित करें",
+    "listIcon": "आइकन",
+    "listColor": "रंग",
+    "listDefault": "डिफ़ॉल्ट",
+    "save": "सहेजें",
+    "addSubtask": "उप-कार्य जोड़ें",
+    "completeSubtasksTitle": "उप-कार्य पूरे करें?",
+    "completeSubtasksAll": "उप-कार्य पूरे करें",
+    "completeOnlyItem": "केवल यह आइटम",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 उप-कार्य भी हटा दिया जाएगा।} other{{count} उप-कार्य भी हटा दिए जाएंगे।}}"
 }

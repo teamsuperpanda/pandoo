@@ -129,5 +129,20 @@
     "todayTab": "Сёння",
     "upcomingTab": "Хутка",
     "nothingDueToday": "На сёння нічога няма",
-    "noUpcomingItems": "Няма будучых спраў"
+    "noUpcomingItems": "Няма будучых спраў",
+    "quickAddTitle": "Хуткае даданне",
+    "quickAddHint": "Задача, напр. заўтра 17:00",
+    "quickAddList": "Спіс",
+    "quickAddNoDate": "Без даты",
+    "quickAddSave": "Дадаць",
+    "customizeList": "Наладзіць спіс",
+    "listIcon": "Значок",
+    "listColor": "Колер",
+    "listDefault": "Прадвызначана",
+    "save": "Захаваць",
+    "addSubtask": "Дадаць падзадачу",
+    "completeSubtasksTitle": "Завяршыць падзадачы?",
+    "completeSubtasksAll": "Завяршыць падзадачы",
+    "completeOnlyItem": "Толькі гэты элемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 падзадача таксама будзе выдалена.} other{{count} падзадач таксама будзе выдалена.}}"
 }

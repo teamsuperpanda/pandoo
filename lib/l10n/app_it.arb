@@ -129,5 +129,20 @@
     "todayTab": "Oggi",
     "upcomingTab": "Prossimi",
     "nothingDueToday": "Niente in scadenza oggi",
-    "noUpcomingItems": "Nessun elemento prossimo"
+    "noUpcomingItems": "Nessun elemento prossimo",
+    "quickAddTitle": "Aggiunta rapida",
+    "quickAddHint": "Attività, ad es. domani 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Nessuna data",
+    "quickAddSave": "Aggiungi",
+    "customizeList": "Personalizza elenco",
+    "listIcon": "Icona",
+    "listColor": "Colore",
+    "listDefault": "Predefinito",
+    "save": "Salva",
+    "addSubtask": "Aggiungi sottoattività",
+    "completeSubtasksTitle": "Completare le sottoattività?",
+    "completeSubtasksAll": "Completa le sottoattività",
+    "completeOnlyItem": "Solo questo elemento",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 sottoattività verrà eliminata anch'essa.} other{{count} sottoattività verranno eliminate anch'esse.}}"
 }

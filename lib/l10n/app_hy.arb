@@ -129,5 +129,20 @@
     "todayTab": "Այսօր",
     "upcomingTab": "Առաջիկա",
     "nothingDueToday": "Այսօր ոչինչ չկա",
-    "noUpcomingItems": "Առաջիկա տարրեր չկան"
+    "noUpcomingItems": "Առաջիկա տարրեր չկան",
+    "quickAddTitle": "Արագ ավելացում",
+    "quickAddHint": "Առաջադրանք, օր. վաղը 17:00",
+    "quickAddList": "Ցանկ",
+    "quickAddNoDate": "Ամսաթիվ չկա",
+    "quickAddSave": "Ավելացնել",
+    "customizeList": "Հարմարեցնել ցանկը",
+    "listIcon": "Պատկերակ",
+    "listColor": "Գույն",
+    "listDefault": "Լռելյայն",
+    "save": "Պահել",
+    "addSubtask": "Ավելացնել ենթաառաջադրանք",
+    "completeSubtasksTitle": "Ավարտե՞լ ենթաառաջադրանքները",
+    "completeSubtasksAll": "Ավարտել ենթաառաջադրանքները",
+    "completeOnlyItem": "Միայն այս տարրը",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ենթաառաջադրանք նույնպես կջնջվի։} other{{count} ենթաառաջադրանք նույնպես կջնջվի։}}"
 }

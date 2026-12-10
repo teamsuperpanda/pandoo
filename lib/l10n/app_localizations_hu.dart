@@ -507,4 +507,57 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nincsenek közelgő elemek';
+
+  @override
+  String get quickAddTitle => 'Gyors hozzáadás';
+
+  @override
+  String get quickAddHint => 'Feladat, pl. holnap 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Nincs dátum';
+
+  @override
+  String get quickAddSave => 'Hozzáadás';
+
+  @override
+  String get customizeList => 'Lista testreszabása';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Szín';
+
+  @override
+  String get listDefault => 'Alapértelmezett';
+
+  @override
+  String get save => 'Mentés';
+
+  @override
+  String get addSubtask => 'Részfeladat hozzáadása';
+
+  @override
+  String get completeSubtasksTitle => 'Részfeladatok befejezése?';
+
+  @override
+  String get completeSubtasksAll => 'Részfeladatok befejezése';
+
+  @override
+  String get completeOnlyItem => 'Csak ez az elem';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count részfeladat is törlődik.',
+      one: '1 részfeladat is törlődik.',
+    );
+    return '$_temp0';
+  }
 }

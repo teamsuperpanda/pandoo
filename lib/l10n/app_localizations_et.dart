@@ -509,4 +509,57 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Tulevasi üksusi pole';
+
+  @override
+  String get quickAddTitle => 'Kiirlisamine';
+
+  @override
+  String get quickAddHint => 'Ülesanne, nt homme 17:00';
+
+  @override
+  String get quickAddList => 'Nimekiri';
+
+  @override
+  String get quickAddNoDate => 'Kuupäev puudub';
+
+  @override
+  String get quickAddSave => 'Lisa';
+
+  @override
+  String get customizeList => 'Kohanda nimekirja';
+
+  @override
+  String get listIcon => 'Ikoon';
+
+  @override
+  String get listColor => 'Värv';
+
+  @override
+  String get listDefault => 'Vaikeväärtus';
+
+  @override
+  String get save => 'Salvesta';
+
+  @override
+  String get addSubtask => 'Lisa alamülesanne';
+
+  @override
+  String get completeSubtasksTitle => 'Lõpetada alamülesanded?';
+
+  @override
+  String get completeSubtasksAll => 'Lõpeta alamülesanded';
+
+  @override
+  String get completeOnlyItem => 'Ainult see üksus';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alamülesannet kustutatakse samuti.',
+      one: '1 alamülesanne kustutatakse samuti.',
+    );
+    return '$_temp0';
+  }
 }

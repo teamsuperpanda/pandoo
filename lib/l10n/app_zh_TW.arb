@@ -129,5 +129,20 @@
     "todayTab": "今天",
     "upcomingTab": "即將到來",
     "nothingDueToday": "今天沒有到期事項",
-    "noUpcomingItems": "沒有即將到來的事項"
+    "noUpcomingItems": "沒有即將到來的事項",
+    "quickAddTitle": "快速新增",
+    "quickAddHint": "任務，例如明天 17:00",
+    "quickAddList": "列表",
+    "quickAddNoDate": "無日期",
+    "quickAddSave": "新增",
+    "customizeList": "自訂清單",
+    "listIcon": "圖示",
+    "listColor": "顏色",
+    "listDefault": "預設",
+    "save": "儲存",
+    "addSubtask": "新增子任務",
+    "completeSubtasksTitle": "完成子任務？",
+    "completeSubtasksAll": "完成子任務",
+    "completeOnlyItem": "僅此項目",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 個子任務也會被刪除。} other{{count} 個子任務也會被刪除。}}"
 }

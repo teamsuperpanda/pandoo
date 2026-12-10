@@ -507,4 +507,57 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Дараагийн зүйл байхгүй';
+
+  @override
+  String get quickAddTitle => 'Хурдан нэмэх';
+
+  @override
+  String get quickAddHint => 'Даалгавар, жишээ нь маргааш 17:00';
+
+  @override
+  String get quickAddList => 'Жагсаалт';
+
+  @override
+  String get quickAddNoDate => 'Огноогүй';
+
+  @override
+  String get quickAddSave => 'Нэмэх';
+
+  @override
+  String get customizeList => 'Жагсаалтыг тохируулах';
+
+  @override
+  String get listIcon => 'Дүрс';
+
+  @override
+  String get listColor => 'Өнгө';
+
+  @override
+  String get listDefault => 'Өгөгдмөл';
+
+  @override
+  String get save => 'Хадгалах';
+
+  @override
+  String get addSubtask => 'Дэд даалгавар нэмэх';
+
+  @override
+  String get completeSubtasksTitle => 'Дэд даалгавруудыг дуусгах уу?';
+
+  @override
+  String get completeSubtasksAll => 'Дэд даалгавруудыг дуусгах';
+
+  @override
+  String get completeOnlyItem => 'Зөвхөн энэ зүйл';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дэд даалгавар ч бас устана.',
+      one: '1 дэд даалгавар ч бас устана.',
+    );
+    return '$_temp0';
+  }
 }

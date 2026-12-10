@@ -10,6 +10,7 @@ import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
+import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -65,6 +66,38 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
+    });
+
+    testWidgets('shows the list icon in the app bar', (tester) async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Shopping',
+          order: 0,
+          icon: 'shopping',
+          color: 0xFF2196F3,
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final badge = tester.widget<ListIconBadge>(find.byType(ListIconBadge));
+      expect(badge.icon, 'shopping');
+      expect(badge.color, 0xFF2196F3);
+      expect(find.byIcon(Icons.shopping_cart_outlined), findsOneWidget);
+    });
+
+    testWidgets('an unstyled list has no icon in the app bar', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListIconBadge), findsNothing);
     });
 
     testWidgets('announces the list name as the screen heading', (
@@ -2137,6 +2170,428 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('tagTile-work')), findsOneWidget);
+    });
+  });
+
+  group('DetailScreen subtasks', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Chores')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> seed({List<TodoItem>? items}) async {
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: items));
+    }
+
+    testWidgets('a child renders indented under its parent', (tester) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+          TodoItem(id: 'bins', text: 'Bins', order: 2),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final parentTop = tester.getTopLeft(find.text('Clean the flat')).dy;
+      final childTop = tester.getTopLeft(find.text('Kitchen')).dy;
+      final binsTop = tester.getTopLeft(find.text('Bins')).dy;
+      expect(childTop, greaterThan(parentTop));
+      expect(binsTop, greaterThan(childTop));
+      expect(
+        tester.getTopLeft(find.text('Kitchen')).dx,
+        greaterThan(tester.getTopLeft(find.text('Clean the flat')).dx),
+      );
+    });
+
+    testWidgets('a parent shows how many children are completed', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(
+            id: 'kitchen',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+            isCompleted: true,
+          ),
+          TodoItem(id: 'bath', text: 'Bathroom', parentId: 'parent', order: 2),
+        ],
+      );
+      await pumpDetail(tester);
+
+      expect(find.text('1 of 2 completed'), findsOneWidget);
+    });
+
+    testWidgets('only a top-level item offers to add a subtask', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(const Key('itemMenu-parent')), findsOneWidget);
+      expect(find.byKey(const Key('itemMenu-child')), findsNothing);
+      expect(find.byKey(const Key('dragHandle-parent')), findsOneWidget);
+      expect(find.byKey(const Key('dragHandle-child')), findsNothing);
+    });
+
+    testWidgets('the item menu adds a subtask to a top-level item', (
+      tester,
+    ) async {
+      await seed(
+        items: [TodoItem(id: 'parent', text: 'Clean the flat')],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('itemMenu-parent')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('subtaskField')), 'Kitchen');
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.text), ['Clean the flat', 'Kitchen']);
+      expect(items.last.parentId, 'parent');
+      expect(find.text('Kitchen'), findsOneWidget);
+    });
+
+    testWidgets('a subtask added to a completed parent keeps it completed', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat', isCompleted: true),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('itemMenu-parent')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('subtaskField')), 'Kitchen');
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+
+      final list = StorageService().getList('Chores')!;
+      expect(list.items.first.isCompleted, isTrue);
+      expect(list.items.last.isCompleted, isFalse);
+      expect(find.text('0 of 1 completed'), findsOneWidget);
+    });
+
+    testWidgets('completing a parent asks before completing its children', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.text('Clean the flat'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsOneWidget);
+      expect(
+        StorageService().getList('Chores')!.items.first.isCompleted,
+        isFalse,
+      );
+
+      await tester.tap(find.text('Complete subtasks'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.isCompleted), [true, true]);
+      expect(find.text('1 of 1 completed'), findsOneWidget);
+    });
+
+    testWidgets('the prompt can complete only the parent', (tester) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.text('Clean the flat'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Only this item'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.first.isCompleted, isTrue);
+      expect(items.last.isCompleted, isFalse);
+    });
+
+    testWidgets('cancelling the prompt leaves everything unchanged', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.text('Clean the flat'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.isCompleted), [false, false]);
+      final checkbox = tester.widget<Checkbox>(find.byType(Checkbox).first);
+      expect(checkbox.value, isFalse);
+    });
+
+    testWidgets('un-completing a parent leaves the children alone', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat', isCompleted: true),
+          TodoItem(
+            id: 'child',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+            isCompleted: true,
+          ),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.text('Clean the flat'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsNothing);
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.isCompleted), [false, true]);
+    });
+
+    testWidgets('deleting a parent names and deletes its children', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(
+            id: 'kitchen',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+          ),
+          TodoItem(id: 'bath', text: 'Bathroom', parentId: 'parent', order: 2),
+          TodoItem(id: 'bins', text: 'Bins', order: 3),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.drag(find.text('Clean the flat'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 subtasks will also be deleted.'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Chores')!.items.map((i) => i.text), [
+        'Bins',
+      ]);
+    });
+
+    testWidgets('deleting a parent and undoing restores ids and order', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(
+            id: 'kitchen',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+          ),
+          TodoItem(id: 'bath', text: 'Bathroom', parentId: 'parent', order: 2),
+          TodoItem(id: 'bins', text: 'Bins', order: 3),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.drag(find.text('Clean the flat'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Chores')!.items.map((i) => i.id), [
+        'bins',
+      ]);
+
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((i) => i.id), ['parent', 'kitchen', 'bath', 'bins']);
+      expect(items.map((i) => i.order), [0, 1, 2, 3]);
+      expect(items[1].parentId, 'parent');
+      expect(items[2].parentId, 'parent');
+    });
+
+    testWidgets('deleting a child keeps its parent', (tester) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.drag(find.text('Kitchen'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Chores')!.items.map((i) => i.text), [
+        'Clean the flat',
+      ]);
+    });
+
+    testWidgets('a matching child stays under its parent in a search', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+          TodoItem(id: 'bins', text: 'Bins', order: 2),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'Kitchen');
+      await tester.pumpAndSettle();
+
+      // The query itself and the row both read "Kitchen".
+      expect(find.text('Kitchen'), findsNWidgets(2));
+      expect(find.text('Clean the flat'), findsOneWidget);
+      expect(find.text('Bins'), findsNothing);
+      final row = find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text('Kitchen'),
+      );
+      expect(
+        tester.getTopLeft(row).dx,
+        greaterThan(tester.getTopLeft(find.text('Clean the flat')).dx),
+      );
+    });
+
+    testWidgets('a child of a filtered-out parent shows as a top-level row', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(
+            id: 'child',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+            priorityIndex: 3,
+          ),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('priorityFilter-high')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Kitchen'), findsOneWidget);
+      expect(find.text('Clean the flat'), findsNothing);
+      // The orphaned child is a row with a parent, so it offers no subtask menu
+      // and cannot be dragged even though it renders at the top level.
+      expect(find.byKey(const Key('itemMenu-child')), findsNothing);
+      expect(find.byKey(const Key('dragHandle-child')), findsNothing);
+    });
+
+    testWidgets('dragging a parent moves its children with it', (tester) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+          TodoItem(id: 'bins', text: 'Bins', order: 2),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byKey(const Key('dragHandle-parent'))),
+      );
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.text('Bins')));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.text), [
+        'Bins',
+        'Clean the flat',
+        'Kitchen',
+      ]);
+      expect(items.last.parentId, 'parent');
+      expect(items.map((item) => item.order), [0, 1, 2]);
+    });
+
+    testWidgets('a subtask row fits at a large text scale', (tester) async {
+      await seed(
+        items: [
+          TodoItem(
+            id: 'parent',
+            text: 'Clean the flat',
+            note: 'Every room',
+            priorityIndex: 3,
+          ),
+          TodoItem(
+            id: 'child',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+            note: 'Wipe the counters',
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(3)),
+              child: const DetailScreen(listTitle: 'Chores'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('0 of 1 completed'), findsOneWidget);
+      expect(find.byKey(const Key('itemMenu-parent')), findsOneWidget);
     });
   });
 }

@@ -129,5 +129,20 @@
     "todayTab": "今日",
     "upcomingTab": "今後",
     "nothingDueToday": "今日が期限の項目はありません",
-    "noUpcomingItems": "今後の項目はありません"
+    "noUpcomingItems": "今後の項目はありません",
+    "quickAddTitle": "クイック追加",
+    "quickAddHint": "タスク、例: 明日 17:00",
+    "quickAddList": "リスト",
+    "quickAddNoDate": "日付なし",
+    "quickAddSave": "追加",
+    "customizeList": "リストをカスタマイズ",
+    "listIcon": "アイコン",
+    "listColor": "色",
+    "listDefault": "デフォルト",
+    "save": "保存",
+    "addSubtask": "サブタスクを追加",
+    "completeSubtasksTitle": "サブタスクも完了しますか？",
+    "completeSubtasksAll": "サブタスクを完了",
+    "completeOnlyItem": "この項目のみ",
+    "subtasksWillBeDeleted": "{count, plural, =1{サブタスク1件も削除されます。} other{サブタスク{count}件も削除されます。}}"
 }

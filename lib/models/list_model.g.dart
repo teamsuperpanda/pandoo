@@ -22,13 +22,15 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       order: fields[2] as int,
       pinned: fields[3] as bool,
       id: fields[4] as String?,
+      icon: fields[5] as String?,
+      color: fields[6] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ListModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
@@ -38,7 +40,11 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       ..writeByte(3)
       ..write(obj.pinned)
       ..writeByte(4)
-      ..write(obj.id);
+      ..write(obj.id)
+      ..writeByte(5)
+      ..write(obj.icon)
+      ..writeByte(6)
+      ..write(obj.color);
   }
 
   @override
@@ -74,13 +80,14 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       note: fields[8] as String? ?? '',
       order: fields[9] as int? ?? 0,
       tags: (fields[10] as List?)?.cast<String>() ?? const [],
+      parentId: fields[11] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, TodoItem obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(12)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -102,7 +109,9 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..writeByte(9)
       ..write(obj.order)
       ..writeByte(10)
-      ..write(obj.tags);
+      ..write(obj.tags)
+      ..writeByte(11)
+      ..write(obj.parentId);
   }
 
   @override

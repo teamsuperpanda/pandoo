@@ -509,4 +509,57 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Geen komende items';
+
+  @override
+  String get quickAddTitle => 'Snel toevoegen';
+
+  @override
+  String get quickAddHint => 'Taak, bijv. morgen 17:00';
+
+  @override
+  String get quickAddList => 'Lijst';
+
+  @override
+  String get quickAddNoDate => 'Geen datum';
+
+  @override
+  String get quickAddSave => 'Toevoegen';
+
+  @override
+  String get customizeList => 'Lijst aanpassen';
+
+  @override
+  String get listIcon => 'Pictogram';
+
+  @override
+  String get listColor => 'Kleur';
+
+  @override
+  String get listDefault => 'Standaard';
+
+  @override
+  String get save => 'Opslaan';
+
+  @override
+  String get addSubtask => 'Subtaak toevoegen';
+
+  @override
+  String get completeSubtasksTitle => 'Subtaken voltooien?';
+
+  @override
+  String get completeSubtasksAll => 'Subtaken voltooien';
+
+  @override
+  String get completeOnlyItem => 'Alleen dit item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtaken worden ook verwijderd.',
+      one: '1 subtaak wordt ook verwijderd.',
+    );
+    return '$_temp0';
+  }
 }

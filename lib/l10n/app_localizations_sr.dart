@@ -507,4 +507,57 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Нема предстојећих ставки';
+
+  @override
+  String get quickAddTitle => 'Брзо додавање';
+
+  @override
+  String get quickAddHint => 'Задатак, нпр. сутра 17:00';
+
+  @override
+  String get quickAddList => 'Листа';
+
+  @override
+  String get quickAddNoDate => 'Без датума';
+
+  @override
+  String get quickAddSave => 'Додај';
+
+  @override
+  String get customizeList => 'Прилагоди листу';
+
+  @override
+  String get listIcon => 'Икона';
+
+  @override
+  String get listColor => 'Боја';
+
+  @override
+  String get listDefault => 'Подразумевано';
+
+  @override
+  String get save => 'Сачувај';
+
+  @override
+  String get addSubtask => 'Додај подзадатак';
+
+  @override
+  String get completeSubtasksTitle => 'Завршити подзадатке?';
+
+  @override
+  String get completeSubtasksAll => 'Заврши подзадатке';
+
+  @override
+  String get completeOnlyItem => 'Само ова ставка';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count подзадатака ће такође бити избрисано.',
+      one: '1 подзадатак ће такође бити избрисан.',
+    );
+    return '$_temp0';
+  }
 }

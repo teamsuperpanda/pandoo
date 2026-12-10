@@ -508,4 +508,57 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Алдағы элементтер жоқ';
+
+  @override
+  String get quickAddTitle => 'Жылдам қосу';
+
+  @override
+  String get quickAddHint => 'Тапсырма, мыс. ертең 17:00';
+
+  @override
+  String get quickAddList => 'Тізім';
+
+  @override
+  String get quickAddNoDate => 'Күнсіз';
+
+  @override
+  String get quickAddSave => 'Қосу';
+
+  @override
+  String get customizeList => 'Тізімді теңшеу';
+
+  @override
+  String get listIcon => 'Белгіше';
+
+  @override
+  String get listColor => 'Түс';
+
+  @override
+  String get listDefault => 'Әдепкі';
+
+  @override
+  String get save => 'Сақтау';
+
+  @override
+  String get addSubtask => 'Ішкі тапсырма қосу';
+
+  @override
+  String get completeSubtasksTitle => 'Ішкі тапсырмаларды аяқтау керек пе?';
+
+  @override
+  String get completeSubtasksAll => 'Ішкі тапсырмаларды аяқтау';
+
+  @override
+  String get completeOnlyItem => 'Тек осы элемент';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ішкі тапсырма да жойылады.',
+      one: '1 ішкі тапсырма да жойылады.',
+    );
+    return '$_temp0';
+  }
 }

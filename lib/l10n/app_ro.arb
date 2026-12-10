@@ -129,5 +129,20 @@
     "todayTab": "Astăzi",
     "upcomingTab": "Următoare",
     "nothingDueToday": "Nimic pentru astăzi",
-    "noUpcomingItems": "Niciun element viitor"
+    "noUpcomingItems": "Niciun element viitor",
+    "quickAddTitle": "Adăugare rapidă",
+    "quickAddHint": "Sarcină, ex. mâine 17:00",
+    "quickAddList": "Listă",
+    "quickAddNoDate": "Fără dată",
+    "quickAddSave": "Adaugă",
+    "customizeList": "Personalizează lista",
+    "listIcon": "Pictogramă",
+    "listColor": "Culoare",
+    "listDefault": "Implicit",
+    "save": "Salvează",
+    "addSubtask": "Adaugă o subtask",
+    "completeSubtasksTitle": "Finalizezi subtask-urile?",
+    "completeSubtasksAll": "Finalizează subtask-urile",
+    "completeOnlyItem": "Doar acest element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtask va fi șters și el.} other{{count} subtask-uri vor fi șterse și ele.}}"
 }

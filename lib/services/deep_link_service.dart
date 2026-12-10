@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
@@ -81,6 +82,13 @@ class DeepLinkService {
           return;
         }
         _openList(navigator, listName);
+      case QuickAddLink(:final text):
+        navigator.push(
+          MaterialPageRoute<bool>(
+            builder: (_) => QuickAddScreen(initialText: text),
+            settings: const RouteSettings(name: '/quick-add'),
+          ),
+        );
       case OpenTodayLink():
         final target = todayListName.toLowerCase();
         final today = [

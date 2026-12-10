@@ -129,5 +129,20 @@
     "todayTab": "இன்று",
     "upcomingTab": "வரவிருக்கும்",
     "nothingDueToday": "இன்று எதுவும் இல்லை",
-    "noUpcomingItems": "வரவிருக்கும் உருப்படிகள் இல்லை"
+    "noUpcomingItems": "வரவிருக்கும் உருப்படிகள் இல்லை",
+    "quickAddTitle": "விரைவாகச் சேர்",
+    "quickAddHint": "பணி, எ.கா. நாளை 17:00",
+    "quickAddList": "பட்டியல்",
+    "quickAddNoDate": "தேதி இல்லை",
+    "quickAddSave": "சேர்",
+    "customizeList": "பட்டியலைத் தனிப்பயனாக்கு",
+    "listIcon": "ஐகான்",
+    "listColor": "நிறம்",
+    "listDefault": "இயல்புநிலை",
+    "save": "சேமி",
+    "addSubtask": "துணைப்பணியைச் சேர்",
+    "completeSubtasksTitle": "துணைப்பணிகளை முடிக்கவா?",
+    "completeSubtasksAll": "துணைப்பணிகளை முடி",
+    "completeOnlyItem": "இந்த உருப்படி மட்டும்",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 துணைப்பணியும் நீக்கப்படும்.} other{{count} துணைப்பணிகளும் நீக்கப்படும்.}}"
 }

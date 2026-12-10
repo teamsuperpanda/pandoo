@@ -129,5 +129,20 @@
     "todayTab": "Bugün",
     "upcomingTab": "Yaxınlaşan",
     "nothingDueToday": "Bu gün üçün heç nə yoxdur",
-    "noUpcomingItems": "Yaxınlaşan element yoxdur"
+    "noUpcomingItems": "Yaxınlaşan element yoxdur",
+    "quickAddTitle": "Sürətli əlavə",
+    "quickAddHint": "Tapşırıq, məs. sabah 17:00",
+    "quickAddList": "Siyahı",
+    "quickAddNoDate": "Tarix yoxdur",
+    "quickAddSave": "Əlavə et",
+    "customizeList": "Siyahını fərdiləşdir",
+    "listIcon": "İkon",
+    "listColor": "Rəng",
+    "listDefault": "Standart",
+    "save": "Yadda saxla",
+    "addSubtask": "Alt tapşırıq əlavə et",
+    "completeSubtasksTitle": "Alt tapşırıqlar tamamlansın?",
+    "completeSubtasksAll": "Alt tapşırıqları tamamla",
+    "completeOnlyItem": "Yalnız bu element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alt tapşırıq da silinəcək.} other{{count} alt tapşırıq da silinəcək.}}"
 }

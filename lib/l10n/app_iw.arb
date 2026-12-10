@@ -128,5 +128,20 @@
     "todayTab": "היום",
     "upcomingTab": "בהמשך",
     "nothingDueToday": "אין מה לעשות היום",
-    "noUpcomingItems": "אין פריטים קרובים"
+    "noUpcomingItems": "אין פריטים קרובים",
+    "quickAddTitle": "הוספה מהירה",
+    "quickAddHint": "משימה, למשל מחר 17:00",
+    "quickAddList": "רשימה",
+    "quickAddNoDate": "ללא תאריך",
+    "quickAddSave": "הוסף",
+    "customizeList": "התאמת רשימה",
+    "listIcon": "סמל",
+    "listColor": "צבע",
+    "listDefault": "ברירת מחדל",
+    "save": "שמור",
+    "addSubtask": "הוספת תת-משימה",
+    "completeSubtasksTitle": "להשלים תת-משימות?",
+    "completeSubtasksAll": "השלם תת-משימות",
+    "completeOnlyItem": "רק פריט זה",
+    "subtasksWillBeDeleted": "{count, plural, =1{תת-משימה אחת תימחק גם כן.} other{{count} תת-משימות יימחקו גם כן.}}"
 }

@@ -31,6 +31,24 @@ class OpenTodayLink extends DeepLink {
   const OpenTodayLink();
 }
 
+/// `pandoo://quick-add?text=<item>`
+class QuickAddLink extends DeepLink {
+  const QuickAddLink(this.text);
+
+  /// Empty when the screen is opened without a shared or typed line.
+  final String text;
+}
+
+/// The host of the quick-add route.
+const String quickAddHost = 'quick-add';
+
+/// Builds the link that opens the quick-add preview with [text].
+Uri buildQuickAddLink(String text) => Uri(
+  scheme: deepLinkScheme,
+  host: quickAddHost,
+  queryParameters: {'text': text},
+);
+
 /// The only URL scheme Pandoo registers.
 const String deepLinkScheme = 'pandoo';
 
@@ -47,6 +65,9 @@ DeepLink? parseDeepLink(Uri uri) {
   switch (uri.host) {
     case 'today':
       return segments.isEmpty ? const OpenTodayLink() : null;
+    case quickAddHost:
+      if (segments.isNotEmpty) return null;
+      return QuickAddLink(uri.queryParameters['text']?.trim() ?? '');
     case 'list':
       final parts = segments.toList();
       if (parts.isEmpty) return null;

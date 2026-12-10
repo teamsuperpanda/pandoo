@@ -509,6 +509,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'No hay elementos próximos';
+
+  @override
+  String get quickAddTitle => 'Añadir rápido';
+
+  @override
+  String get quickAddHint => 'Tarea, p. ej. mañana 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sin fecha';
+
+  @override
+  String get quickAddSave => 'Añadir';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Icono';
+
+  @override
+  String get listColor => 'Color';
+
+  @override
+  String get listDefault => 'Predeterminado';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get addSubtask => 'Añadir subtarea';
+
+  @override
+  String get completeSubtasksTitle => '¿Completar las subtareas?';
+
+  @override
+  String get completeSubtasksAll => 'Completar las subtareas';
+
+  @override
+  String get completeOnlyItem => 'Solo este elemento';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtareas también se eliminarán.',
+      one: '1 subtarea también se eliminará.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -829,4 +882,57 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get noUpcomingItems => 'No hay elementos próximos';
+
+  @override
+  String get quickAddTitle => 'Agregar rápido';
+
+  @override
+  String get quickAddHint => 'Tarea, p. ej. mañana 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sin fecha';
+
+  @override
+  String get quickAddSave => 'Agregar';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Icono';
+
+  @override
+  String get listColor => 'Color';
+
+  @override
+  String get listDefault => 'Predeterminado';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get addSubtask => 'Agregar subtarea';
+
+  @override
+  String get completeSubtasksTitle => '¿Completar las subtareas?';
+
+  @override
+  String get completeSubtasksAll => 'Completar las subtareas';
+
+  @override
+  String get completeOnlyItem => 'Solo este elemento';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtareas también se eliminarán.',
+      one: '1 subtarea también se eliminará.',
+    );
+    return '$_temp0';
+  }
 }

@@ -506,4 +506,57 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'কোনো আসন্ন আইটেম নেই';
+
+  @override
+  String get quickAddTitle => 'দ্রুত যোগ করুন';
+
+  @override
+  String get quickAddHint => 'কাজ, যেমন আগামীকাল 17:00';
+
+  @override
+  String get quickAddList => 'তালিকা';
+
+  @override
+  String get quickAddNoDate => 'তারিখ নেই';
+
+  @override
+  String get quickAddSave => 'যোগ করুন';
+
+  @override
+  String get customizeList => 'তালিকা কাস্টমাইজ করুন';
+
+  @override
+  String get listIcon => 'আইকন';
+
+  @override
+  String get listColor => 'রং';
+
+  @override
+  String get listDefault => 'ডিফল্ট';
+
+  @override
+  String get save => 'সংরক্ষণ';
+
+  @override
+  String get addSubtask => 'সাবটাস্ক যোগ করুন';
+
+  @override
+  String get completeSubtasksTitle => 'সাবটাস্ক সম্পূর্ণ করবেন?';
+
+  @override
+  String get completeSubtasksAll => 'সাবটাস্ক সম্পূর্ণ করুন';
+
+  @override
+  String get completeOnlyItem => 'শুধু এই আইটেম';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি সাবটাস্কও মুছে যাবে।',
+      one: '1টি সাবটাস্কও মুছে যাবে।',
+    );
+    return '$_temp0';
+  }
 }

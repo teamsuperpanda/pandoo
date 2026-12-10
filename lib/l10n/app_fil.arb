@@ -129,5 +129,20 @@
     "todayTab": "Ngayon",
     "upcomingTab": "Paparating",
     "nothingDueToday": "Walang nakatakda ngayon",
-    "noUpcomingItems": "Walang paparating na item"
+    "noUpcomingItems": "Walang paparating na item",
+    "quickAddTitle": "Mabilis na pagdaragdag",
+    "quickAddHint": "Gawain, hal. bukas 17:00",
+    "quickAddList": "Listahan",
+    "quickAddNoDate": "Walang petsa",
+    "quickAddSave": "Idagdag",
+    "customizeList": "I-customize ang listahan",
+    "listIcon": "Icon",
+    "listColor": "Kulay",
+    "listDefault": "Default",
+    "save": "I-save",
+    "addSubtask": "Magdagdag ng subtask",
+    "completeSubtasksTitle": "Kumpletuhin ang mga subtask?",
+    "completeSubtasksAll": "Kumpletuhin ang mga subtask",
+    "completeOnlyItem": "Item na ito lang",
+    "subtasksWillBeDeleted": "{count, plural, =1{Buburahin din ang 1 subtask.} other{Buburahin din ang {count} subtask.}}"
 }

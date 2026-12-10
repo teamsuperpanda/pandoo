@@ -507,4 +507,57 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Немає майбутніх завдань';
+
+  @override
+  String get quickAddTitle => 'Швидке додавання';
+
+  @override
+  String get quickAddHint => 'Завдання, напр. завтра 17:00';
+
+  @override
+  String get quickAddList => 'Список';
+
+  @override
+  String get quickAddNoDate => 'Без дати';
+
+  @override
+  String get quickAddSave => 'Додати';
+
+  @override
+  String get customizeList => 'Налаштувати список';
+
+  @override
+  String get listIcon => 'Значок';
+
+  @override
+  String get listColor => 'Колір';
+
+  @override
+  String get listDefault => 'Типовий';
+
+  @override
+  String get save => 'Зберегти';
+
+  @override
+  String get addSubtask => 'Додати підзавдання';
+
+  @override
+  String get completeSubtasksTitle => 'Завершити підзавдання?';
+
+  @override
+  String get completeSubtasksAll => 'Завершити підзавдання';
+
+  @override
+  String get completeOnlyItem => 'Лише цей елемент';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count підзавдань також буде видалено.',
+      one: '1 підзавдання також буде видалено.',
+    );
+    return '$_temp0';
+  }
 }

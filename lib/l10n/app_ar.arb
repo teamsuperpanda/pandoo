@@ -129,5 +129,20 @@
     "todayTab": "اليوم",
     "upcomingTab": "القادم",
     "nothingDueToday": "لا شيء مستحق اليوم",
-    "noUpcomingItems": "لا توجد عناصر قادمة"
+    "noUpcomingItems": "لا توجد عناصر قادمة",
+    "quickAddTitle": "إضافة سريعة",
+    "quickAddHint": "مهمة، مثل غدًا 17:00",
+    "quickAddList": "قائمة",
+    "quickAddNoDate": "بلا تاريخ",
+    "quickAddSave": "إضافة",
+    "customizeList": "تخصيص القائمة",
+    "listIcon": "أيقونة",
+    "listColor": "لون",
+    "listDefault": "افتراضي",
+    "save": "حفظ",
+    "addSubtask": "إضافة مهمة فرعية",
+    "completeSubtasksTitle": "إكمال المهام الفرعية؟",
+    "completeSubtasksAll": "إكمال المهام الفرعية",
+    "completeOnlyItem": "هذا العنصر فقط",
+    "subtasksWillBeDeleted": "{count, plural, =1{ستُحذف مهمة فرعية واحدة أيضًا.} other{ستُحذف {count} مهام فرعية أيضًا.}}"
 }

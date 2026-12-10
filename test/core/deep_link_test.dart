@@ -56,6 +56,33 @@ void main() {
       expect(parseDeepLink(Uri.parse('pandoo://today/')), isA<OpenTodayLink>());
     });
 
+    test('opens quick add with the shared text', () {
+      expect(
+        parseDeepLink(Uri.parse('pandoo://quick-add?text=Milk%20and%20eggs')),
+        isA<QuickAddLink>().having((l) => l.text, 'text', 'Milk and eggs'),
+      );
+    });
+
+    test('opens an empty quick add', () {
+      expect(
+        parseDeepLink(Uri.parse('pandoo://quick-add')),
+        isA<QuickAddLink>().having((l) => l.text, 'text', ''),
+      );
+    });
+
+    test('builds the link the intent handler opens', () {
+      final link = parseDeepLink(buildQuickAddLink('Pay rent 5pm'));
+
+      expect(
+        link,
+        isA<QuickAddLink>().having((l) => l.text, 'text', 'Pay rent 5pm'),
+      );
+    });
+
+    test('rejects a quick add with a path', () {
+      expect(parseDeepLink(Uri.parse('pandoo://quick-add/x')), isNull);
+    });
+
     test('rejects a missing list name', () {
       expect(parseDeepLink(Uri.parse('pandoo://list')), isNull);
       expect(parseDeepLink(Uri.parse('pandoo://list/')), isNull);

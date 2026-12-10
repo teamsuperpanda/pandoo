@@ -507,4 +507,57 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'လာမည့်အရာများ မရှိပါ';
+
+  @override
+  String get quickAddTitle => 'အမြန်ထည့်ရန်';
+
+  @override
+  String get quickAddHint => 'လုပ်ငန်း၊ ဥပမာ မနက်ဖြန် 17:00';
+
+  @override
+  String get quickAddList => 'စာရင်း';
+
+  @override
+  String get quickAddNoDate => 'ရက်စွဲမရှိ';
+
+  @override
+  String get quickAddSave => 'ထည့်ရန်';
+
+  @override
+  String get customizeList => 'စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်';
+
+  @override
+  String get listIcon => 'အိုင်ကွန်';
+
+  @override
+  String get listColor => 'အရောင်';
+
+  @override
+  String get listDefault => 'မူလ';
+
+  @override
+  String get save => 'သိမ်းရန်';
+
+  @override
+  String get addSubtask => 'ခွဲတာဝန် ထည့်ရန်';
+
+  @override
+  String get completeSubtasksTitle => 'ခွဲတာဝန်များ ပြီးစီးမည်လား။';
+
+  @override
+  String get completeSubtasksAll => 'ခွဲတာဝန်များ ပြီးစီးရန်';
+
+  @override
+  String get completeOnlyItem => 'ဤအရာသာ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ခွဲတာဝန် $count ခုလည်း ဖျက်ပါမည်။',
+      one: 'ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။',
+    );
+    return '$_temp0';
+  }
 }

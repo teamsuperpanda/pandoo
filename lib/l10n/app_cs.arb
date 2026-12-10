@@ -129,5 +129,20 @@
     "todayTab": "Dnes",
     "upcomingTab": "Nadcházející",
     "nothingDueToday": "Dnes nic není splatné",
-    "noUpcomingItems": "Žádné nadcházející položky"
+    "noUpcomingItems": "Žádné nadcházející položky",
+    "quickAddTitle": "Rychlé přidání",
+    "quickAddHint": "Úkol, např. zítra 17:00",
+    "quickAddList": "Seznam",
+    "quickAddNoDate": "Bez data",
+    "quickAddSave": "Přidat",
+    "customizeList": "Přizpůsobit seznam",
+    "listIcon": "Ikona",
+    "listColor": "Barva",
+    "listDefault": "Výchozí",
+    "save": "Uložit",
+    "addSubtask": "Přidat podúkol",
+    "completeSubtasksTitle": "Dokončit podúkoly?",
+    "completeSubtasksAll": "Dokončit podúkoly",
+    "completeOnlyItem": "Pouze tato položka",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podúkol bude také smazán.} other{{count} podúkolů bude také smazáno.}}"
 }

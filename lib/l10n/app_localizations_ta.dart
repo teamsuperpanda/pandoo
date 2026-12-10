@@ -509,4 +509,57 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'வரவிருக்கும் உருப்படிகள் இல்லை';
+
+  @override
+  String get quickAddTitle => 'விரைவாகச் சேர்';
+
+  @override
+  String get quickAddHint => 'பணி, எ.கா. நாளை 17:00';
+
+  @override
+  String get quickAddList => 'பட்டியல்';
+
+  @override
+  String get quickAddNoDate => 'தேதி இல்லை';
+
+  @override
+  String get quickAddSave => 'சேர்';
+
+  @override
+  String get customizeList => 'பட்டியலைத் தனிப்பயனாக்கு';
+
+  @override
+  String get listIcon => 'ஐகான்';
+
+  @override
+  String get listColor => 'நிறம்';
+
+  @override
+  String get listDefault => 'இயல்புநிலை';
+
+  @override
+  String get save => 'சேமி';
+
+  @override
+  String get addSubtask => 'துணைப்பணியைச் சேர்';
+
+  @override
+  String get completeSubtasksTitle => 'துணைப்பணிகளை முடிக்கவா?';
+
+  @override
+  String get completeSubtasksAll => 'துணைப்பணிகளை முடி';
+
+  @override
+  String get completeOnlyItem => 'இந்த உருப்படி மட்டும்';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count துணைப்பணிகளும் நீக்கப்படும்.',
+      one: '1 துணைப்பணியும் நீக்கப்படும்.',
+    );
+    return '$_temp0';
+  }
 }

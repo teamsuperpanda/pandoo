@@ -506,4 +506,57 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Tidak ada item mendatang';
+
+  @override
+  String get quickAddTitle => 'Tambah cepat';
+
+  @override
+  String get quickAddHint => 'Tugas, mis. besok 17.00';
+
+  @override
+  String get quickAddList => 'Daftar';
+
+  @override
+  String get quickAddNoDate => 'Tanpa tanggal';
+
+  @override
+  String get quickAddSave => 'Tambah';
+
+  @override
+  String get customizeList => 'Sesuaikan daftar';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Warna';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get addSubtask => 'Tambah subtugas';
+
+  @override
+  String get completeSubtasksTitle => 'Selesaikan subtugas?';
+
+  @override
+  String get completeSubtasksAll => 'Selesaikan subtugas';
+
+  @override
+  String get completeOnlyItem => 'Hanya item ini';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtugas juga akan dihapus.',
+      one: '1 subtugas juga akan dihapus.',
+    );
+    return '$_temp0';
+  }
 }

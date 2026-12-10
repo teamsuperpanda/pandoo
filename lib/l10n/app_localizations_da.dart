@@ -507,4 +507,57 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ingen kommende elementer';
+
+  @override
+  String get quickAddTitle => 'Hurtig tilføjelse';
+
+  @override
+  String get quickAddHint => 'Opgave, f.eks. i morgen 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Ingen dato';
+
+  @override
+  String get quickAddSave => 'Tilføj';
+
+  @override
+  String get customizeList => 'Tilpas liste';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Farve';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Gem';
+
+  @override
+  String get addSubtask => 'Tilføj delopgave';
+
+  @override
+  String get completeSubtasksTitle => 'Fuldfør delopgaver?';
+
+  @override
+  String get completeSubtasksAll => 'Fuldfør delopgaver';
+
+  @override
+  String get completeOnlyItem => 'Kun dette element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count delopgaver slettes også.',
+      one: '1 delopgave slettes også.',
+    );
+    return '$_temp0';
+  }
 }

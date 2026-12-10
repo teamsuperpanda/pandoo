@@ -506,4 +506,57 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'કોઈ આગામી આઇટમ નથી';
+
+  @override
+  String get quickAddTitle => 'ઝડપી ઉમેરો';
+
+  @override
+  String get quickAddHint => 'કાર્ય, દા.ત. આવતીકાલે 17:00';
+
+  @override
+  String get quickAddList => 'યાદી';
+
+  @override
+  String get quickAddNoDate => 'તારીખ નથી';
+
+  @override
+  String get quickAddSave => 'ઉમેરો';
+
+  @override
+  String get customizeList => 'સૂચિ કસ્ટમાઇઝ કરો';
+
+  @override
+  String get listIcon => 'આઇકન';
+
+  @override
+  String get listColor => 'રંગ';
+
+  @override
+  String get listDefault => 'ડિફોલ્ટ';
+
+  @override
+  String get save => 'સાચવો';
+
+  @override
+  String get addSubtask => 'પેટા કાર્ય ઉમેરો';
+
+  @override
+  String get completeSubtasksTitle => 'પેટા કાર્યો પૂર્ણ કરવા?';
+
+  @override
+  String get completeSubtasksAll => 'પેટા કાર્યો પૂર્ણ કરો';
+
+  @override
+  String get completeOnlyItem => 'ફક્ત આ આઇટમ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count પેટા કાર્યો પણ ડિલીટ થશે.',
+      one: '1 પેટા કાર્ય પણ ડિલીટ થશે.',
+    );
+    return '$_temp0';
+  }
 }

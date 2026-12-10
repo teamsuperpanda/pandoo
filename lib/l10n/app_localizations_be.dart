@@ -508,4 +508,57 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Няма будучых спраў';
+
+  @override
+  String get quickAddTitle => 'Хуткае даданне';
+
+  @override
+  String get quickAddHint => 'Задача, напр. заўтра 17:00';
+
+  @override
+  String get quickAddList => 'Спіс';
+
+  @override
+  String get quickAddNoDate => 'Без даты';
+
+  @override
+  String get quickAddSave => 'Дадаць';
+
+  @override
+  String get customizeList => 'Наладзіць спіс';
+
+  @override
+  String get listIcon => 'Значок';
+
+  @override
+  String get listColor => 'Колер';
+
+  @override
+  String get listDefault => 'Прадвызначана';
+
+  @override
+  String get save => 'Захаваць';
+
+  @override
+  String get addSubtask => 'Дадаць падзадачу';
+
+  @override
+  String get completeSubtasksTitle => 'Завяршыць падзадачы?';
+
+  @override
+  String get completeSubtasksAll => 'Завяршыць падзадачы';
+
+  @override
+  String get completeOnlyItem => 'Толькі гэты элемент';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count падзадач таксама будзе выдалена.',
+      one: '1 падзадача таксама будзе выдалена.',
+    );
+    return '$_temp0';
+  }
 }

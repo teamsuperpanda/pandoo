@@ -129,5 +129,20 @@
     "todayTab": "Hoxe",
     "upcomingTab": "Próximos",
     "nothingDueToday": "Nada para hoxe",
-    "noUpcomingItems": "Non hai elementos próximos"
+    "noUpcomingItems": "Non hai elementos próximos",
+    "quickAddTitle": "Engadir rápido",
+    "quickAddHint": "Tarefa, p. ex. mañá ás 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Sen data",
+    "quickAddSave": "Engadir",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Icona",
+    "listColor": "Cor",
+    "listDefault": "Predeterminado",
+    "save": "Gardar",
+    "addSubtask": "Engadir subtarefa",
+    "completeSubtasksTitle": "Completar as subtarefas?",
+    "completeSubtasksAll": "Completar as subtarefas",
+    "completeOnlyItem": "Só este elemento",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarefa tamén se eliminará.} other{{count} subtarefas tamén se eliminarán.}}"
 }

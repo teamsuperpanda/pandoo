@@ -129,5 +129,20 @@
     "todayTab": "Бүгін",
     "upcomingTab": "Алдағы",
     "nothingDueToday": "Бүгін ештеңе жоқ",
-    "noUpcomingItems": "Алдағы элементтер жоқ"
+    "noUpcomingItems": "Алдағы элементтер жоқ",
+    "quickAddTitle": "Жылдам қосу",
+    "quickAddHint": "Тапсырма, мыс. ертең 17:00",
+    "quickAddList": "Тізім",
+    "quickAddNoDate": "Күнсіз",
+    "quickAddSave": "Қосу",
+    "customizeList": "Тізімді теңшеу",
+    "listIcon": "Белгіше",
+    "listColor": "Түс",
+    "listDefault": "Әдепкі",
+    "save": "Сақтау",
+    "addSubtask": "Ішкі тапсырма қосу",
+    "completeSubtasksTitle": "Ішкі тапсырмаларды аяқтау керек пе?",
+    "completeSubtasksAll": "Ішкі тапсырмаларды аяқтау",
+    "completeOnlyItem": "Тек осы элемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ішкі тапсырма да жойылады.} other{{count} ішкі тапсырма да жойылады.}}"
 }

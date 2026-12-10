@@ -509,4 +509,57 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Niciun element viitor';
+
+  @override
+  String get quickAddTitle => 'Adăugare rapidă';
+
+  @override
+  String get quickAddHint => 'Sarcină, ex. mâine 17:00';
+
+  @override
+  String get quickAddList => 'Listă';
+
+  @override
+  String get quickAddNoDate => 'Fără dată';
+
+  @override
+  String get quickAddSave => 'Adaugă';
+
+  @override
+  String get customizeList => 'Personalizează lista';
+
+  @override
+  String get listIcon => 'Pictogramă';
+
+  @override
+  String get listColor => 'Culoare';
+
+  @override
+  String get listDefault => 'Implicit';
+
+  @override
+  String get save => 'Salvează';
+
+  @override
+  String get addSubtask => 'Adaugă o subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Finalizezi subtask-urile?';
+
+  @override
+  String get completeSubtasksAll => 'Finalizează subtask-urile';
+
+  @override
+  String get completeOnlyItem => 'Doar acest element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtask-uri vor fi șterse și ele.',
+      one: '1 subtask va fi șters și el.',
+    );
+    return '$_temp0';
+  }
 }

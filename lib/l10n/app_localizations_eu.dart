@@ -509,4 +509,57 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ez dago hurrengo elementurik';
+
+  @override
+  String get quickAddTitle => 'Gehitu azkar';
+
+  @override
+  String get quickAddHint => 'Zeregina, adib. bihar 17:00';
+
+  @override
+  String get quickAddList => 'Zerrenda';
+
+  @override
+  String get quickAddNoDate => 'Datirik ez';
+
+  @override
+  String get quickAddSave => 'Gehitu';
+
+  @override
+  String get customizeList => 'Pertsonalizatu zerrenda';
+
+  @override
+  String get listIcon => 'Ikonoa';
+
+  @override
+  String get listColor => 'Kolorea';
+
+  @override
+  String get listDefault => 'Lehenetsia';
+
+  @override
+  String get save => 'Gorde';
+
+  @override
+  String get addSubtask => 'Gehitu azpiataza';
+
+  @override
+  String get completeSubtasksTitle => 'Azpiatazak osatu?';
+
+  @override
+  String get completeSubtasksAll => 'Osatu azpiatazak';
+
+  @override
+  String get completeOnlyItem => 'Elementu hau soilik';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count azpiataza ere ezabatuko dira.',
+      one: '1 azpiataza ere ezabatuko da.',
+    );
+    return '$_temp0';
+  }
 }

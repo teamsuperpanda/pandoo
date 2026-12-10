@@ -129,5 +129,20 @@
     "todayTab": "Денес",
     "upcomingTab": "Претстојни",
     "nothingDueToday": "Денес ништо нема",
-    "noUpcomingItems": "Нема претстојни ставки"
+    "noUpcomingItems": "Нема претстојни ставки",
+    "quickAddTitle": "Брзо додавање",
+    "quickAddHint": "Задача, на пр. утре 17:00",
+    "quickAddList": "Список",
+    "quickAddNoDate": "Без датум",
+    "quickAddSave": "Додај",
+    "customizeList": "Приспособи ја листата",
+    "listIcon": "Икона",
+    "listColor": "Боја",
+    "listDefault": "Стандардно",
+    "save": "Зачувај",
+    "addSubtask": "Додај подзадача",
+    "completeSubtasksTitle": "Да се завршат подзадачите?",
+    "completeSubtasksAll": "Заврши подзадачи",
+    "completeOnlyItem": "Само оваа ставка",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача исто така ќе биде избришана.} other{{count} подзадачи исто така ќе бидат избришани.}}"
 }

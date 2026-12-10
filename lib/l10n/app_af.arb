@@ -129,5 +129,20 @@
     "todayTab": "Vandag",
     "upcomingTab": "Binnekort",
     "nothingDueToday": "Niks wat vandag gedoen moet word nie",
-    "noUpcomingItems": "Geen komende items nie"
+    "noUpcomingItems": "Geen komende items nie",
+    "quickAddTitle": "Vinnig byvoeg",
+    "quickAddHint": "Taak, bv. môre 17:00",
+    "quickAddList": "Lys",
+    "quickAddNoDate": "Geen datum",
+    "quickAddSave": "Voeg by",
+    "customizeList": "Pas lys aan",
+    "listIcon": "Ikoon",
+    "listColor": "Kleur",
+    "listDefault": "Verstek",
+    "save": "Stoor",
+    "addSubtask": "Voeg subtaak by",
+    "completeSubtasksTitle": "Voltooi subtake?",
+    "completeSubtasksAll": "Voltooi subtake",
+    "completeOnlyItem": "Slegs hierdie item",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak sal ook uitgevee word.} other{{count} subtake sal ook uitgevee word.}}"
 }

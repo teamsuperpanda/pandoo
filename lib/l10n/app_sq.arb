@@ -129,5 +129,20 @@
     "todayTab": "Sot",
     "upcomingTab": "Në vijim",
     "nothingDueToday": "Asgjë për sot",
-    "noUpcomingItems": "Nuk ka artikuj në vijim"
+    "noUpcomingItems": "Nuk ka artikuj në vijim",
+    "quickAddTitle": "Shtim i shpejtë",
+    "quickAddHint": "Detyrë, p.sh. nesër 17:00",
+    "quickAddList": "Listë",
+    "quickAddNoDate": "Pa datë",
+    "quickAddSave": "Shto",
+    "customizeList": "Personalizo listën",
+    "listIcon": "Ikona",
+    "listColor": "Ngjyra",
+    "listDefault": "Parazgjedhur",
+    "save": "Ruaj",
+    "addSubtask": "Shto nëndetyrë",
+    "completeSubtasksTitle": "Të plotësohen nëndetyrat?",
+    "completeSubtasksAll": "Plotëso nëndetyrat",
+    "completeOnlyItem": "Vetëm ky element",
+    "subtasksWillBeDeleted": "{count, plural, =1{Edhe 1 nëndetyrë do të fshihet.} other{Edhe {count} nëndetyra do të fshihen.}}"
 }

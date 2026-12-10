@@ -129,5 +129,20 @@
     "todayTab": "Сегодня",
     "upcomingTab": "Предстоящие",
     "nothingDueToday": "На сегодня ничего нет",
-    "noUpcomingItems": "Нет предстоящих задач"
+    "noUpcomingItems": "Нет предстоящих задач",
+    "quickAddTitle": "Быстрое добавление",
+    "quickAddHint": "Задача, напр. завтра 17:00",
+    "quickAddList": "Список",
+    "quickAddNoDate": "Без даты",
+    "quickAddSave": "Добавить",
+    "customizeList": "Настроить список",
+    "listIcon": "Значок",
+    "listColor": "Цвет",
+    "listDefault": "По умолчанию",
+    "save": "Сохранить",
+    "addSubtask": "Добавить подзадачу",
+    "completeSubtasksTitle": "Завершить подзадачи?",
+    "completeSubtasksAll": "Завершить подзадачи",
+    "completeOnlyItem": "Только этот элемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача также будет удалена.} other{{count} подзадач также будет удалено.}}"
 }

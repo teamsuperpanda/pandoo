@@ -504,4 +504,57 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '今後の項目はありません';
+
+  @override
+  String get quickAddTitle => 'クイック追加';
+
+  @override
+  String get quickAddHint => 'タスク、例: 明日 17:00';
+
+  @override
+  String get quickAddList => 'リスト';
+
+  @override
+  String get quickAddNoDate => '日付なし';
+
+  @override
+  String get quickAddSave => '追加';
+
+  @override
+  String get customizeList => 'リストをカスタマイズ';
+
+  @override
+  String get listIcon => 'アイコン';
+
+  @override
+  String get listColor => '色';
+
+  @override
+  String get listDefault => 'デフォルト';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get addSubtask => 'サブタスクを追加';
+
+  @override
+  String get completeSubtasksTitle => 'サブタスクも完了しますか？';
+
+  @override
+  String get completeSubtasksAll => 'サブタスクを完了';
+
+  @override
+  String get completeOnlyItem => 'この項目のみ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'サブタスク$count件も削除されます。',
+      one: 'サブタスク1件も削除されます。',
+    );
+    return '$_temp0';
+  }
 }

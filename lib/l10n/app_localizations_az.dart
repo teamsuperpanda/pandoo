@@ -507,4 +507,57 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Yaxınlaşan element yoxdur';
+
+  @override
+  String get quickAddTitle => 'Sürətli əlavə';
+
+  @override
+  String get quickAddHint => 'Tapşırıq, məs. sabah 17:00';
+
+  @override
+  String get quickAddList => 'Siyahı';
+
+  @override
+  String get quickAddNoDate => 'Tarix yoxdur';
+
+  @override
+  String get quickAddSave => 'Əlavə et';
+
+  @override
+  String get customizeList => 'Siyahını fərdiləşdir';
+
+  @override
+  String get listIcon => 'İkon';
+
+  @override
+  String get listColor => 'Rəng';
+
+  @override
+  String get listDefault => 'Standart';
+
+  @override
+  String get save => 'Yadda saxla';
+
+  @override
+  String get addSubtask => 'Alt tapşırıq əlavə et';
+
+  @override
+  String get completeSubtasksTitle => 'Alt tapşırıqlar tamamlansın?';
+
+  @override
+  String get completeSubtasksAll => 'Alt tapşırıqları tamamla';
+
+  @override
+  String get completeOnlyItem => 'Yalnız bu element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alt tapşırıq da silinəcək.',
+      one: '1 alt tapşırıq da silinəcək.',
+    );
+    return '$_temp0';
+  }
 }

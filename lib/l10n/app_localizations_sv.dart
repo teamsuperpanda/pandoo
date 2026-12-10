@@ -507,4 +507,57 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Inga kommande objekt';
+
+  @override
+  String get quickAddTitle => 'Snabbtillägg';
+
+  @override
+  String get quickAddHint => 'Uppgift, t.ex. i morgon 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Inget datum';
+
+  @override
+  String get quickAddSave => 'Lägg till';
+
+  @override
+  String get customizeList => 'Anpassa lista';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Färg';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Spara';
+
+  @override
+  String get addSubtask => 'Lägg till deluppgift';
+
+  @override
+  String get completeSubtasksTitle => 'Slutför deluppgifter?';
+
+  @override
+  String get completeSubtasksAll => 'Slutför deluppgifter';
+
+  @override
+  String get completeOnlyItem => 'Endast det här objektet';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deluppgifter tas också bort.',
+      one: '1 deluppgift tas också bort.',
+    );
+    return '$_temp0';
+  }
 }

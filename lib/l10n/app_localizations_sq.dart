@@ -507,4 +507,57 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nuk ka artikuj në vijim';
+
+  @override
+  String get quickAddTitle => 'Shtim i shpejtë';
+
+  @override
+  String get quickAddHint => 'Detyrë, p.sh. nesër 17:00';
+
+  @override
+  String get quickAddList => 'Listë';
+
+  @override
+  String get quickAddNoDate => 'Pa datë';
+
+  @override
+  String get quickAddSave => 'Shto';
+
+  @override
+  String get customizeList => 'Personalizo listën';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Ngjyra';
+
+  @override
+  String get listDefault => 'Parazgjedhur';
+
+  @override
+  String get save => 'Ruaj';
+
+  @override
+  String get addSubtask => 'Shto nëndetyrë';
+
+  @override
+  String get completeSubtasksTitle => 'Të plotësohen nëndetyrat?';
+
+  @override
+  String get completeSubtasksAll => 'Plotëso nëndetyrat';
+
+  @override
+  String get completeOnlyItem => 'Vetëm ky element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Edhe $count nëndetyra do të fshihen.',
+      one: 'Edhe 1 nëndetyrë do të fshihet.',
+    );
+    return '$_temp0';
+  }
 }

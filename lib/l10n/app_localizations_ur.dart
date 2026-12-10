@@ -506,4 +506,57 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'کوئی آنے والی اشیاء نہیں';
+
+  @override
+  String get quickAddTitle => 'فوری شامل کریں';
+
+  @override
+  String get quickAddHint => 'کام، مثلاً کل 17:00';
+
+  @override
+  String get quickAddList => 'فہرست';
+
+  @override
+  String get quickAddNoDate => 'کوئی تاریخ نہیں';
+
+  @override
+  String get quickAddSave => 'شامل کریں';
+
+  @override
+  String get customizeList => 'فہرست کو حسب ضرورت بنائیں';
+
+  @override
+  String get listIcon => 'آئیکن';
+
+  @override
+  String get listColor => 'رنگ';
+
+  @override
+  String get listDefault => 'ڈیفالٹ';
+
+  @override
+  String get save => 'محفوظ کریں';
+
+  @override
+  String get addSubtask => 'ذیلی کام شامل کریں';
+
+  @override
+  String get completeSubtasksTitle => 'ذیلی کام مکمل کریں؟';
+
+  @override
+  String get completeSubtasksAll => 'ذیلی کام مکمل کریں';
+
+  @override
+  String get completeOnlyItem => 'صرف یہ آئٹم';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ذیلی کام بھی حذف ہو جائیں گے۔',
+      one: '1 ذیلی کام بھی حذف ہو جائے گا۔',
+    );
+    return '$_temp0';
+  }
 }

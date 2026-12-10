@@ -129,5 +129,20 @@
     "todayTab": "ယနေ့",
     "upcomingTab": "လာမည့်",
     "nothingDueToday": "ယနေ့ ဘာမှမရှိပါ",
-    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ"
+    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ",
+    "quickAddTitle": "အမြန်ထည့်ရန်",
+    "quickAddHint": "လုပ်ငန်း၊ ဥပမာ မနက်ဖြန် 17:00",
+    "quickAddList": "စာရင်း",
+    "quickAddNoDate": "ရက်စွဲမရှိ",
+    "quickAddSave": "ထည့်ရန်",
+    "customizeList": "စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်",
+    "listIcon": "အိုင်ကွန်",
+    "listColor": "အရောင်",
+    "listDefault": "မူလ",
+    "save": "သိမ်းရန်",
+    "addSubtask": "ခွဲတာဝန် ထည့်ရန်",
+    "completeSubtasksTitle": "ခွဲတာဝန်များ ပြီးစီးမည်လား။",
+    "completeSubtasksAll": "ခွဲတာဝန်များ ပြီးစီးရန်",
+    "completeOnlyItem": "ဤအရာသာ",
+    "subtasksWillBeDeleted": "{count, plural, =1{ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။} other{ခွဲတာဝန် {count} ခုလည်း ဖျက်ပါမည်။}}"
 }

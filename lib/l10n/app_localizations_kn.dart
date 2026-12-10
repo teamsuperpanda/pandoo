@@ -508,4 +508,57 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ';
+
+  @override
+  String get quickAddTitle => 'ತ್ವರಿತ ಸೇರಿಸಿ';
+
+  @override
+  String get quickAddHint => 'ಕಾರ್ಯ, ಉದಾ. ನಾಳೆ 17:00';
+
+  @override
+  String get quickAddList => 'ಪಟ್ಟಿ';
+
+  @override
+  String get quickAddNoDate => 'ದಿನಾಂಕವಿಲ್ಲ';
+
+  @override
+  String get quickAddSave => 'ಸೇರಿಸಿ';
+
+  @override
+  String get customizeList => 'ಪಟ್ಟಿಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ';
+
+  @override
+  String get listIcon => 'ಐಕಾನ್';
+
+  @override
+  String get listColor => 'ಬಣ್ಣ';
+
+  @override
+  String get listDefault => 'ಡೀಫಾಲ್ಟ್';
+
+  @override
+  String get save => 'ಉಳಿಸಿ';
+
+  @override
+  String get addSubtask => 'ಉಪಕಾರ್ಯ ಸೇರಿಸಿ';
+
+  @override
+  String get completeSubtasksTitle => 'ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದೇ?';
+
+  @override
+  String get completeSubtasksAll => 'ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ';
+
+  @override
+  String get completeOnlyItem => 'ಈ ಐಟಂ ಮಾತ್ರ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಉಪಕಾರ್ಯಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.',
+      one: '1 ಉಪಕಾರ್ಯವೂ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.',
+    );
+    return '$_temp0';
+  }
 }

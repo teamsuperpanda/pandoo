@@ -505,4 +505,57 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ไม่มีรายการที่จะมาถึง';
+
+  @override
+  String get quickAddTitle => 'เพิ่มด่วน';
+
+  @override
+  String get quickAddHint => 'งาน เช่น พรุ่งนี้ 17:00';
+
+  @override
+  String get quickAddList => 'รายการ';
+
+  @override
+  String get quickAddNoDate => 'ไม่มีวันที่';
+
+  @override
+  String get quickAddSave => 'เพิ่ม';
+
+  @override
+  String get customizeList => 'ปรับแต่งรายการ';
+
+  @override
+  String get listIcon => 'ไอคอน';
+
+  @override
+  String get listColor => 'สี';
+
+  @override
+  String get listDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get save => 'บันทึก';
+
+  @override
+  String get addSubtask => 'เพิ่มงานย่อย';
+
+  @override
+  String get completeSubtasksTitle => 'ทำเครื่องหมายงานย่อยว่าเสร็จสิ้นหรือไม่';
+
+  @override
+  String get completeSubtasksAll => 'ทำเครื่องหมายงานย่อยว่าเสร็จสิ้น';
+
+  @override
+  String get completeOnlyItem => 'เฉพาะรายการนี้';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'งานย่อย $count รายการจะถูกลบด้วย',
+      one: 'งานย่อย 1 รายการจะถูกลบด้วย',
+    );
+    return '$_temp0';
+  }
 }

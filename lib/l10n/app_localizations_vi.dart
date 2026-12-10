@@ -506,4 +506,57 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Không có mục sắp tới';
+
+  @override
+  String get quickAddTitle => 'Thêm nhanh';
+
+  @override
+  String get quickAddHint => 'Nhiệm vụ, vd. mai 17:00';
+
+  @override
+  String get quickAddList => 'Danh sách';
+
+  @override
+  String get quickAddNoDate => 'Không có ngày';
+
+  @override
+  String get quickAddSave => 'Thêm';
+
+  @override
+  String get customizeList => 'Tùy chỉnh danh sách';
+
+  @override
+  String get listIcon => 'Biểu tượng';
+
+  @override
+  String get listColor => 'Màu';
+
+  @override
+  String get listDefault => 'Mặc định';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get addSubtask => 'Thêm tác vụ con';
+
+  @override
+  String get completeSubtasksTitle => 'Hoàn thành các tác vụ con?';
+
+  @override
+  String get completeSubtasksAll => 'Hoàn thành tác vụ con';
+
+  @override
+  String get completeOnlyItem => 'Chỉ mục này';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tác vụ con cũng sẽ bị xóa.',
+      one: '1 tác vụ con cũng sẽ bị xóa.',
+    );
+    return '$_temp0';
+  }
 }

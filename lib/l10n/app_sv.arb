@@ -129,5 +129,20 @@
     "todayTab": "Idag",
     "upcomingTab": "Kommande",
     "nothingDueToday": "Inget för idag",
-    "noUpcomingItems": "Inga kommande objekt"
+    "noUpcomingItems": "Inga kommande objekt",
+    "quickAddTitle": "Snabbtillägg",
+    "quickAddHint": "Uppgift, t.ex. i morgon 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Inget datum",
+    "quickAddSave": "Lägg till",
+    "customizeList": "Anpassa lista",
+    "listIcon": "Ikon",
+    "listColor": "Färg",
+    "listDefault": "Standard",
+    "save": "Spara",
+    "addSubtask": "Lägg till deluppgift",
+    "completeSubtasksTitle": "Slutför deluppgifter?",
+    "completeSubtasksAll": "Slutför deluppgifter",
+    "completeOnlyItem": "Endast det här objektet",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 deluppgift tas också bort.} other{{count} deluppgifter tas också bort.}}"
 }

@@ -508,4 +508,57 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ni prihajajočih elementov';
+
+  @override
+  String get quickAddTitle => 'Hitro dodajanje';
+
+  @override
+  String get quickAddHint => 'Opravilo, npr. jutri 17:00';
+
+  @override
+  String get quickAddList => 'Seznam';
+
+  @override
+  String get quickAddNoDate => 'Brez datuma';
+
+  @override
+  String get quickAddSave => 'Dodaj';
+
+  @override
+  String get customizeList => 'Prilagodi seznam';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Barva';
+
+  @override
+  String get listDefault => 'Privzeto';
+
+  @override
+  String get save => 'Shrani';
+
+  @override
+  String get addSubtask => 'Dodaj podopravilo';
+
+  @override
+  String get completeSubtasksTitle => 'Dokončati podopravila?';
+
+  @override
+  String get completeSubtasksAll => 'Dokončaj podopravila';
+
+  @override
+  String get completeOnlyItem => 'Samo ta element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podopravil bo prav tako izbrisanih.',
+      one: '1 podopravilo bo prav tako izbrisano.',
+    );
+    return '$_temp0';
+  }
 }

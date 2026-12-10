@@ -505,4 +505,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Yaklaşan öğe yok';
+
+  @override
+  String get quickAddTitle => 'Hızlı ekle';
+
+  @override
+  String get quickAddHint => 'Görev, ör. yarın 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Tarih yok';
+
+  @override
+  String get quickAddSave => 'Ekle';
+
+  @override
+  String get customizeList => 'Listeyi özelleştir';
+
+  @override
+  String get listIcon => 'Simge';
+
+  @override
+  String get listColor => 'Renk';
+
+  @override
+  String get listDefault => 'Varsayılan';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get addSubtask => 'Alt görev ekle';
+
+  @override
+  String get completeSubtasksTitle => 'Alt görevler tamamlansın mı?';
+
+  @override
+  String get completeSubtasksAll => 'Alt görevleri tamamla';
+
+  @override
+  String get completeOnlyItem => 'Yalnızca bu öğe';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alt görev de silinecek.',
+      one: '1 alt görev de silinecek.',
+    );
+    return '$_temp0';
+  }
 }

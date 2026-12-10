@@ -509,4 +509,57 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Non hai elementos próximos';
+
+  @override
+  String get quickAddTitle => 'Engadir rápido';
+
+  @override
+  String get quickAddHint => 'Tarefa, p. ex. mañá ás 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sen data';
+
+  @override
+  String get quickAddSave => 'Engadir';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Icona';
+
+  @override
+  String get listColor => 'Cor';
+
+  @override
+  String get listDefault => 'Predeterminado';
+
+  @override
+  String get save => 'Gardar';
+
+  @override
+  String get addSubtask => 'Engadir subtarefa';
+
+  @override
+  String get completeSubtasksTitle => 'Completar as subtarefas?';
+
+  @override
+  String get completeSubtasksAll => 'Completar as subtarefas';
+
+  @override
+  String get completeOnlyItem => 'Só este elemento';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtarefas tamén se eliminarán.',
+      one: '1 subtarefa tamén se eliminará.',
+    );
+    return '$_temp0';
+  }
 }

@@ -125,5 +125,20 @@
     "todayTab": "Today",
     "upcomingTab": "Upcoming",
     "nothingDueToday": "Nothing due today",
-    "noUpcomingItems": "No upcoming items"
+    "noUpcomingItems": "No upcoming items",
+    "quickAddTitle": "Quick add",
+    "quickAddHint": "Task, e.g. tomorrow 5pm",
+    "quickAddList": "List",
+    "quickAddNoDate": "No date",
+    "quickAddSave": "Add",
+    "customizeList": "Customise list",
+    "listIcon": "Icon",
+    "listColor": "Colour",
+    "listDefault": "Default",
+    "save": "Save",
+    "addSubtask": "Add subtask",
+    "completeSubtasksTitle": "Complete subtasks?",
+    "completeSubtasksAll": "Complete subtasks",
+    "completeOnlyItem": "Only this item",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtask will also be deleted.} other{{count} subtasks will also be deleted.}}"
 }

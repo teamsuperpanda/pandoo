@@ -507,4 +507,57 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Walang paparating na item';
+
+  @override
+  String get quickAddTitle => 'Mabilis na pagdaragdag';
+
+  @override
+  String get quickAddHint => 'Gawain, hal. bukas 17:00';
+
+  @override
+  String get quickAddList => 'Listahan';
+
+  @override
+  String get quickAddNoDate => 'Walang petsa';
+
+  @override
+  String get quickAddSave => 'Idagdag';
+
+  @override
+  String get customizeList => 'I-customize ang listahan';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Kulay';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'I-save';
+
+  @override
+  String get addSubtask => 'Magdagdag ng subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Kumpletuhin ang mga subtask?';
+
+  @override
+  String get completeSubtasksAll => 'Kumpletuhin ang mga subtask';
+
+  @override
+  String get completeOnlyItem => 'Item na ito lang';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buburahin din ang $count subtask.',
+      one: 'Buburahin din ang 1 subtask.',
+    );
+    return '$_temp0';
+  }
 }

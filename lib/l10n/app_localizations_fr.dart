@@ -508,6 +508,59 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get addSubtask => 'Ajouter une sous-tâche';
+
+  @override
+  String get completeSubtasksTitle => 'Terminer les sous-tâches ?';
+
+  @override
+  String get completeSubtasksAll => 'Terminer les sous-tâches';
+
+  @override
+  String get completeOnlyItem => 'Cet élément uniquement';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sous-tâches seront aussi supprimées.',
+      one: '1 sous-tâche sera aussi supprimée.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -827,6 +880,59 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get addSubtask => 'Ajouter une sous-tâche';
+
+  @override
+  String get completeSubtasksTitle => 'Terminer les sous-tâches ?';
+
+  @override
+  String get completeSubtasksAll => 'Terminer les sous-tâches';
+
+  @override
+  String get completeOnlyItem => 'Cet élément uniquement';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sous-tâches seront aussi supprimées.',
+      one: '1 sous-tâche sera aussi supprimée.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1146,4 +1252,57 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get addSubtask => 'Ajouter une sous-tâche';
+
+  @override
+  String get completeSubtasksTitle => 'Terminer les sous-tâches ?';
+
+  @override
+  String get completeSubtasksAll => 'Terminer les sous-tâches';
+
+  @override
+  String get completeOnlyItem => 'Cet élément uniquement';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sous-tâches seront aussi supprimées.',
+      one: '1 sous-tâche sera aussi supprimée.',
+    );
+    return '$_temp0';
+  }
 }

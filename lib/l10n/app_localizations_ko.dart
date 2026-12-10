@@ -503,4 +503,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '예정된 항목이 없습니다';
+
+  @override
+  String get quickAddTitle => '빠른 추가';
+
+  @override
+  String get quickAddHint => '할 일, 예: 내일 17:00';
+
+  @override
+  String get quickAddList => '목록';
+
+  @override
+  String get quickAddNoDate => '날짜 없음';
+
+  @override
+  String get quickAddSave => '추가';
+
+  @override
+  String get customizeList => '목록 맞춤설정';
+
+  @override
+  String get listIcon => '아이콘';
+
+  @override
+  String get listColor => '색상';
+
+  @override
+  String get listDefault => '기본값';
+
+  @override
+  String get save => '저장';
+
+  @override
+  String get addSubtask => '하위 작업 추가';
+
+  @override
+  String get completeSubtasksTitle => '하위 작업도 완료할까요?';
+
+  @override
+  String get completeSubtasksAll => '하위 작업 완료';
+
+  @override
+  String get completeOnlyItem => '이 항목만';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '하위 작업 $count개도 삭제됩니다.',
+      one: '하위 작업 1개도 삭제됩니다.',
+    );
+    return '$_temp0';
+  }
 }

@@ -13,12 +13,14 @@ pandoo/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
 │   │   ├── tags.dart               # Tag normalisation, parsing and counting
+│   │   ├── subtasks.dart           # Child lookup, parent progress and block reorder
 │   │   ├── agenda.dart             # Today and upcoming selection by due day
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── item_order.dart        # Manual item ordering and normalization
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
@@ -53,12 +55,14 @@ pandoo/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search (with an
 │   │   │                            # optional note match), add item, due dates,
-│   │   │                            # priorities, notes, tags, drag-to-reorder,
-│   │   │                            # sorting and priority and tag filter chips
+│   │   │                            # priorities, notes, tags, subtasks,
+│   │   │                            # drag-to-reorder, sorting and priority and
+│   │   │                            # tag filter chips
 │   │   ├── tag_list_screen.dart     # Every tag with its item count, and the
 │   │   │                            # items carrying one across all lists
 │   │   ├── agenda_screen.dart       # Today and Upcoming tabs across all lists
 │   │   ├── about_screen.dart        # Version, licenses and source links
+│   │   ├── quick_add_screen.dart    # Preview a typed or shared line before saving
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
 │   │   ├── storage_service.dart     # Thin facade over the lists-store repositories
@@ -69,6 +73,7 @@ pandoo/
 │   │   │   └── storage_result.dart  # StorageResult outcomes and LibraryRestoreException
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
+│   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
@@ -92,7 +97,7 @@ pandoo/
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
-│   ├── core/               # Due date, list ordering, deep link, startup and theme tests
+│   ├── core/               # Due date, list ordering, list style, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
@@ -141,7 +146,10 @@ dependency, no analytics SDK and no account system.
 **Description:** A local-first, offline todo list. Multiple lists with pinning,
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; a manual per-item order that a drag handle rewrites while the list is
-unsorted, with open rows always above completed ones; per-item due dates with an
+unsorted, with open rows always above completed ones; one level of subtasks, a
+child rendered indented under its parent with a `2 of 5 completed` progress
+line, a parent completion that offers to complete its children and a parent
+delete that removes them after naming how many; per-item due dates with an
 optional time and overdue, today and upcoming
 styling; none, low, medium and high priorities with a marker, an optional sort
 and filter chips; an optional multi-line note per item, hinted on the row and
@@ -180,10 +188,12 @@ adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
-  `order`, `pinned`
+  `order`, `pinned`, `icon` (a Material icon key from `core/list_style.dart`, an
+  emoji, or null), `color` (an ARGB int, or null)
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
-  `order`, `tags`
+  `order`, `tags`, `parentId` (the id of the item this one is a subtask of, or
+  null at the top level; one level only)
 
 **Tags:** `core/tags.dart` owns the canonical form. A tag is trimmed, its inner
 whitespace collapsed to one space and lower-cased, so `Work`, ` work ` and
@@ -204,7 +214,7 @@ highest order, and the undo path renumbers on restore.
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
-with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
+with `name`, `order`, `pinned`, `icon`, `color` and its items' `id`, `text`, `isCompleted`,
 `isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note`,
 `order` and `tags`) and encodes it with `compute`, so both mapping and `jsonEncode` run
 off the UI thread. `hiveSchemaVersion` records the storage schema version the
@@ -221,11 +231,13 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 7 (the current `backupSchemaVersion` is 7, adding the item
-archive fields, the accent, the item priority, the item note, the item order
-and then the item tags; an item without a `priority` reads as none, one
-without a `note` as no note, one without an `order` takes its position in the
-document and one without `tags` as no tags) and reads the document back; it
+`schemaVersion` 1 to 9 (the current `backupSchemaVersion` is 9, adding the item
+archive fields, the accent, the item priority, the item note, the item order,
+the item tags, the list icon and colour and then the item `parentId`; an item
+without a `priority` reads as none, one without a `note` as no note, one
+without an `order` takes its position in the document, one without `tags` as no
+tags, one without a `parentId` as top level, and a list without an `icon` or
+`color` as the default look) and reads the document back; it
 powers the round-trip test and is the base for import. Imported tags go
 through `normalizeTags`, so a hand-edited file cannot store duplicates or an
 over-long tag.
@@ -261,7 +273,13 @@ settings change reuses them instead of reseeding.
 No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Pushing a list card flies its title
 into the detail app bar through matching `Hero` widgets tagged with the list
-id, and the flight is skipped when the platform asks for reduced motion.
+id, and the flight is skipped when the platform asks for reduced motion. A
+list with a custom icon or colour also shows a round badge on its card and in
+the detail app bar, flown between them by a second Hero tagged `<id>-icon`; an
+unstyled list renders no badge, so the default look is unchanged. The card menu
+and the create flow open `ListStyleDialog` to pick an icon, an emoji or one of
+the app accent colours, and the foreground of the badge is chosen from the
+colour's luminance so it stays readable in both themes.
 Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
 dialog, so a searchable language list fits.
 
@@ -287,6 +305,19 @@ URI into a route, and `DeepLinkService.handleUri` in
 detail screen through the app-level navigator key, or shows a snackbar when the
 target is gone. The scheme is registered in `AndroidManifest.xml` and
 `Info.plist`; the routes are documented in the README.
+
+**Quick add.** The home app bar button (the overflow menu on a narrow screen),
+`pandoo://quick-add?text=<item>`, the Android launcher shortcut and the Android
+share sheet all open `QuickAddScreen`, which previews a line before saving it.
+`core/quick_add_parser.dart` is the only reading logic: pure Dart, no network,
+English words only, and a phrase it does not recognise stays in the title, so a
+failed parse saves the raw text with no due date. A bare time that has already
+passed means tomorrow. The field stops at `TodoItem.maxTextLength`, and a longer
+shared line is cut to it. Android delivers a share or a text selection through
+`MainActivity` on the `pandoo/quick_add_intent` channel
+(`services/quick_add_intent_service.dart`), which turns the text into the same
+`pandoo://quick-add` link. There is no iOS share extension; an extension target
+needs Xcode, so iOS uses the in-app button and the link.
 
 ### 3.5. State Management
 
@@ -378,7 +409,10 @@ item note field; all of them decode as empty when absent, so none has anything
 to rewrite. Version 7 fills in the item `order` field, rewriting each list's
 items with their current insertion index so an existing list keeps its order.
 Version 8 added the item `tags` field, which decodes as an empty list when
-absent, so it has nothing to rewrite.
+absent, so it has nothing to rewrite. Version 9 added the list `icon` and
+`color` fields, which decode as null (the default look) when absent, so it has
+nothing to rewrite either. Version 10 added the item `parentId` field, which
+decodes as null (top level) when absent, so it has nothing to rewrite.
 
 Rules for changing a model:
 
@@ -429,7 +463,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 60 Dart files under `test/`: 55 `*_test.dart` suites covering
+- **Tests:** 62 Dart files under `test/`: 57 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 5 support files (the

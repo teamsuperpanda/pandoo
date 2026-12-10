@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:mockito/mockito.dart';
@@ -125,6 +127,41 @@ void main() {
     expect(item.note, 'note');
   });
 
+  test('ListModelAdapter reads a record saved before icons and colours', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 3, 4]);
+    when(
+      reader.read(),
+    ).thenReturnInOrder(['Older list', <TodoItem>[], 0, false, 'list_older']);
+
+    final list = ListModelAdapter().read(reader);
+
+    expect(list.name, 'Older list');
+    expect(list.icon, isNull);
+    expect(list.color, isNull);
+    expect(list.hasStyle, isFalse);
+  });
+
+  test('ListModelAdapter reads the stored icon and colour', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 3, 4, 5, 6]);
+    when(reader.read()).thenReturnInOrder([
+      'Styled list',
+      <TodoItem>[],
+      0,
+      false,
+      'list_styled',
+      'star',
+      0xFF2196F3,
+    ]);
+
+    final list = ListModelAdapter().read(reader);
+
+    expect(list.icon, 'star');
+    expect(list.color, 0xFF2196F3);
+    expect(list.hasStyle, isTrue);
+  });
+
   group('ListModel', () {
     test('creates list model with required parameters', () {
       final list = ListModel(name: 'Test List', order: 0);
@@ -160,6 +197,46 @@ void main() {
       expect(list.order, equals(5));
       expect(list.items, equals(items));
       expect(list.pinned, isTrue);
+    });
+
+    test('copyWith sets an icon and a colour', () {
+      final list = ListModel(name: 'Plain', order: 0);
+
+      final styled = list.copyWith(icon: 'work', color: 0xFF9C27B0);
+
+      expect(styled.icon, 'work');
+      expect(styled.color, 0xFF9C27B0);
+      expect(styled.hasStyle, isTrue);
+      expect(list.hasStyle, isFalse);
+    });
+
+    test('copyWith keeps the style when the arguments are omitted', () {
+      final list = ListModel(
+        name: 'Styled',
+        order: 0,
+        icon: 'star',
+        color: 0xFF2196F3,
+      );
+
+      final renamed = list.copyWith(name: 'Renamed');
+
+      expect(renamed.icon, 'star');
+      expect(renamed.color, 0xFF2196F3);
+    });
+
+    test('copyWith clears the icon and the colour on request', () {
+      final list = ListModel(
+        name: 'Styled',
+        order: 0,
+        icon: 'star',
+        color: 0xFF2196F3,
+      );
+
+      final cleared = list.copyWith(clearIcon: true, clearColor: true);
+
+      expect(cleared.icon, isNull);
+      expect(cleared.color, isNull);
+      expect(cleared.hasStyle, isFalse);
     });
   });
 
@@ -452,5 +529,75 @@ void main() {
     final item = TodoItem(text: 'legacy', id: 'item_1700000000000000');
     expect(item.id, 'item_1700000000000000');
     expect(item.copyWith(text: 'changed').id, 'item_1700000000000000');
+  });
+
+  test('TodoItemAdapter reads a record saved before the subtask field', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([2, 0, 1]);
+    when(reader.read()).thenReturnInOrder(['Parent item', false]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.parentId, isNull);
+    expect(item.isSubtask, isFalse);
+  });
+
+  test('TodoItemAdapter reads a stored parent id', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([3, 0, 1, 11]);
+    when(reader.read()).thenReturnInOrder(['Child item', false, 'parent-id']);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.parentId, 'parent-id');
+    expect(item.isSubtask, isTrue);
+  });
+
+  test('copyWith keeps the parent id and clears it on request', () {
+    final child = TodoItem(text: 'Child', parentId: 'parent-id');
+
+    expect(child.copyWith(text: 'Renamed').parentId, 'parent-id');
+    expect(child.copyWith(clearParentId: true).parentId, isNull);
+  });
+
+  test('a parent id takes part in equality and hashCode', () {
+    final child = TodoItem(text: 'Item', id: 'same', parentId: 'parent-id');
+    final root = TodoItem(text: 'Item', id: 'same');
+
+    expect(child, isNot(equals(root)));
+    expect(child.copyWith().hashCode, child.hashCode);
+  });
+
+  test('round-trips a subtask through a real Hive box', () async {
+    final hiveDir = Directory.systemTemp.createTempSync('pandoo_subtask_');
+    addTearDown(() async {
+      await Hive.close();
+      hiveDir.deleteSync(recursive: true);
+    });
+    Hive.init(hiveDir.path);
+    if (!Hive.isAdapterRegistered(0)) {
+      Hive.registerAdapter(ListModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(TodoItemAdapter());
+    }
+
+    final box = await Hive.openBox<ListModel>('lists');
+    final list = ListModel(
+      id: 'list_chores',
+      name: 'Chores',
+      order: 0,
+      items: [
+        TodoItem(id: 'parent', text: 'Clean the flat'),
+        TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent'),
+      ],
+    );
+    await box.put(list.id, list);
+    await box.close();
+
+    final read = (await Hive.openBox<ListModel>('lists')).get(list.id)!;
+
+    expect(read.items[0].parentId, isNull);
+    expect(read.items[1].parentId, 'parent');
   });
 }

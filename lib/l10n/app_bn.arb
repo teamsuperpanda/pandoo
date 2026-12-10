@@ -129,5 +129,20 @@
     "todayTab": "আজ",
     "upcomingTab": "আসন্ন",
     "nothingDueToday": "আজ কিছু বাকি নেই",
-    "noUpcomingItems": "কোনো আসন্ন আইটেম নেই"
+    "noUpcomingItems": "কোনো আসন্ন আইটেম নেই",
+    "quickAddTitle": "দ্রুত যোগ করুন",
+    "quickAddHint": "কাজ, যেমন আগামীকাল 17:00",
+    "quickAddList": "তালিকা",
+    "quickAddNoDate": "তারিখ নেই",
+    "quickAddSave": "যোগ করুন",
+    "customizeList": "তালিকা কাস্টমাইজ করুন",
+    "listIcon": "আইকন",
+    "listColor": "রং",
+    "listDefault": "ডিফল্ট",
+    "save": "সংরক্ষণ",
+    "addSubtask": "সাবটাস্ক যোগ করুন",
+    "completeSubtasksTitle": "সাবটাস্ক সম্পূর্ণ করবেন?",
+    "completeSubtasksAll": "সাবটাস্ক সম্পূর্ণ করুন",
+    "completeOnlyItem": "শুধু এই আইটেম",
+    "subtasksWillBeDeleted": "{count, plural, =1{1টি সাবটাস্কও মুছে যাবে।} other{{count}টি সাবটাস্কও মুছে যাবে।}}"
 }

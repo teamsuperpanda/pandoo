@@ -129,5 +129,20 @@
     "todayTab": "Сьогодні",
     "upcomingTab": "Наступні",
     "nothingDueToday": "На сьогодні нічого немає",
-    "noUpcomingItems": "Немає майбутніх завдань"
+    "noUpcomingItems": "Немає майбутніх завдань",
+    "quickAddTitle": "Швидке додавання",
+    "quickAddHint": "Завдання, напр. завтра 17:00",
+    "quickAddList": "Список",
+    "quickAddNoDate": "Без дати",
+    "quickAddSave": "Додати",
+    "customizeList": "Налаштувати список",
+    "listIcon": "Значок",
+    "listColor": "Колір",
+    "listDefault": "Типовий",
+    "save": "Зберегти",
+    "addSubtask": "Додати підзавдання",
+    "completeSubtasksTitle": "Завершити підзавдання?",
+    "completeSubtasksAll": "Завершити підзавдання",
+    "completeOnlyItem": "Лише цей елемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 підзавдання також буде видалено.} other{{count} підзавдань також буде видалено.}}"
 }

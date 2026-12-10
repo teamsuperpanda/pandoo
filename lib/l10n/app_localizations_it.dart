@@ -508,4 +508,57 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nessun elemento prossimo';
+
+  @override
+  String get quickAddTitle => 'Aggiunta rapida';
+
+  @override
+  String get quickAddHint => 'Attività, ad es. domani 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Nessuna data';
+
+  @override
+  String get quickAddSave => 'Aggiungi';
+
+  @override
+  String get customizeList => 'Personalizza elenco';
+
+  @override
+  String get listIcon => 'Icona';
+
+  @override
+  String get listColor => 'Colore';
+
+  @override
+  String get listDefault => 'Predefinito';
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get addSubtask => 'Aggiungi sottoattività';
+
+  @override
+  String get completeSubtasksTitle => 'Completare le sottoattività?';
+
+  @override
+  String get completeSubtasksAll => 'Completa le sottoattività';
+
+  @override
+  String get completeOnlyItem => 'Solo questo elemento';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sottoattività verranno eliminate anch\'esse.',
+      one: '1 sottoattività verrà eliminata anch\'essa.',
+    );
+    return '$_temp0';
+  }
 }

@@ -129,5 +129,20 @@
     "todayTab": "วันนี้",
     "upcomingTab": "กำลังจะมาถึง",
     "nothingDueToday": "ไม่มีรายการครบกำหนดวันนี้",
-    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง"
+    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง",
+    "quickAddTitle": "เพิ่มด่วน",
+    "quickAddHint": "งาน เช่น พรุ่งนี้ 17:00",
+    "quickAddList": "รายการ",
+    "quickAddNoDate": "ไม่มีวันที่",
+    "quickAddSave": "เพิ่ม",
+    "customizeList": "ปรับแต่งรายการ",
+    "listIcon": "ไอคอน",
+    "listColor": "สี",
+    "listDefault": "ค่าเริ่มต้น",
+    "save": "บันทึก",
+    "addSubtask": "เพิ่มงานย่อย",
+    "completeSubtasksTitle": "ทำเครื่องหมายงานย่อยว่าเสร็จสิ้นหรือไม่",
+    "completeSubtasksAll": "ทำเครื่องหมายงานย่อยว่าเสร็จสิ้น",
+    "completeOnlyItem": "เฉพาะรายการนี้",
+    "subtasksWillBeDeleted": "{count, plural, =1{งานย่อย 1 รายการจะถูกลบด้วย} other{งานย่อย {count} รายการจะถูกลบด้วย}}"
 }

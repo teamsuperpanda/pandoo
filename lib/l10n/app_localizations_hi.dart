@@ -506,4 +506,57 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'कोई आगामी आइटम नहीं';
+
+  @override
+  String get quickAddTitle => 'त्वरित जोड़ें';
+
+  @override
+  String get quickAddHint => 'कार्य, जैसे कल 17:00';
+
+  @override
+  String get quickAddList => 'सूची';
+
+  @override
+  String get quickAddNoDate => 'कोई तारीख नहीं';
+
+  @override
+  String get quickAddSave => 'जोड़ें';
+
+  @override
+  String get customizeList => 'सूची अनुकूलित करें';
+
+  @override
+  String get listIcon => 'आइकन';
+
+  @override
+  String get listColor => 'रंग';
+
+  @override
+  String get listDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get save => 'सहेजें';
+
+  @override
+  String get addSubtask => 'उप-कार्य जोड़ें';
+
+  @override
+  String get completeSubtasksTitle => 'उप-कार्य पूरे करें?';
+
+  @override
+  String get completeSubtasksAll => 'उप-कार्य पूरे करें';
+
+  @override
+  String get completeOnlyItem => 'केवल यह आइटम';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उप-कार्य भी हटा दिए जाएंगे।',
+      one: '1 उप-कार्य भी हटा दिया जाएगा।',
+    );
+    return '$_temp0';
+  }
 }

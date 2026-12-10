@@ -507,4 +507,57 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'വരാനിരിക്കുന്ന ഇനങ്ങളില്ല';
+
+  @override
+  String get quickAddTitle => 'വേഗത്തിൽ ചേർക്കുക';
+
+  @override
+  String get quickAddHint => 'ജോലി, ഉദാ. നാളെ 17:00';
+
+  @override
+  String get quickAddList => 'പട്ടിക';
+
+  @override
+  String get quickAddNoDate => 'തീയതിയില്ല';
+
+  @override
+  String get quickAddSave => 'ചേർക്കുക';
+
+  @override
+  String get customizeList => 'ലിസ്റ്റ് ഇഷ്ടാനുസൃതമാക്കുക';
+
+  @override
+  String get listIcon => 'ഐക്കൺ';
+
+  @override
+  String get listColor => 'നിറം';
+
+  @override
+  String get listDefault => 'സ്ഥിരസ്ഥിതി';
+
+  @override
+  String get save => 'സംരക്ഷിക്കുക';
+
+  @override
+  String get addSubtask => 'ഉപടാസ്ക് ചേർക്കുക';
+
+  @override
+  String get completeSubtasksTitle => 'ഉപടാസ്കുകൾ പൂർത്തിയാക്കണോ?';
+
+  @override
+  String get completeSubtasksAll => 'ഉപടാസ്കുകൾ പൂർത്തിയാക്കുക';
+
+  @override
+  String get completeOnlyItem => 'ഈ ഇനം മാത്രം';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഉപടാസ്കുകളും ഇല്ലാതാക്കും.',
+      one: '1 ഉപടാസ്കും ഇല്ലാതാക്കും.',
+    );
+    return '$_temp0';
+  }
 }

@@ -129,5 +129,20 @@
     "todayTab": "I dag",
     "upcomingTab": "Kommende",
     "nothingDueToday": "Ingenting forfaller i dag",
-    "noUpcomingItems": "Ingen kommende elementer"
+    "noUpcomingItems": "Ingen kommende elementer",
+    "quickAddTitle": "Hurtigtillegg",
+    "quickAddHint": "Oppgave, f.eks. i morgen 17:00",
+    "quickAddList": "Liste",
+    "quickAddNoDate": "Ingen dato",
+    "quickAddSave": "Legg til",
+    "customizeList": "Tilpass liste",
+    "listIcon": "Ikon",
+    "listColor": "Farge",
+    "listDefault": "Standard",
+    "save": "Lagre",
+    "addSubtask": "Legg til deloppgave",
+    "completeSubtasksTitle": "Fullfør deloppgaver?",
+    "completeSubtasksAll": "Fullfør deloppgaver",
+    "completeOnlyItem": "Bare dette elementet",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 deloppgave slettes også.} other{{count} deloppgaver slettes også.}}"
 }

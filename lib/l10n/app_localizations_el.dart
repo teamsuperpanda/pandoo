@@ -509,4 +509,57 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Κανένα επερχόμενο στοιχείο';
+
+  @override
+  String get quickAddTitle => 'Γρήγορη προσθήκη';
+
+  @override
+  String get quickAddHint => 'Εργασία, π.χ. αύριο 17:00';
+
+  @override
+  String get quickAddList => 'Λίστα';
+
+  @override
+  String get quickAddNoDate => 'Χωρίς ημερομηνία';
+
+  @override
+  String get quickAddSave => 'Προσθήκη';
+
+  @override
+  String get customizeList => 'Προσαρμογή λίστας';
+
+  @override
+  String get listIcon => 'Εικονίδιο';
+
+  @override
+  String get listColor => 'Χρώμα';
+
+  @override
+  String get listDefault => 'Προεπιλογή';
+
+  @override
+  String get save => 'Αποθήκευση';
+
+  @override
+  String get addSubtask => 'Προσθήκη υποεργασίας';
+
+  @override
+  String get completeSubtasksTitle => 'Ολοκλήρωση υποεργασιών;';
+
+  @override
+  String get completeSubtasksAll => 'Ολοκλήρωση υποεργασιών';
+
+  @override
+  String get completeOnlyItem => 'Μόνο αυτό το στοιχείο';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count υποεργασίες θα διαγραφούν επίσης.',
+      one: '1 υποεργασία θα διαγραφεί επίσης.',
+    );
+    return '$_temp0';
+  }
 }

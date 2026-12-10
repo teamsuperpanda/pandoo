@@ -129,5 +129,20 @@
     "todayTab": "Hoje",
     "upcomingTab": "Próximos",
     "nothingDueToday": "Nada para hoje",
-    "noUpcomingItems": "Nenhum item próximo"
+    "noUpcomingItems": "Nenhum item próximo",
+    "quickAddTitle": "Adição rápida",
+    "quickAddHint": "Tarefa, ex. amanhã 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Sem data",
+    "quickAddSave": "Adicionar",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Ícone",
+    "listColor": "Cor",
+    "listDefault": "Padrão",
+    "save": "Guardar",
+    "addSubtask": "Adicionar subtarefa",
+    "completeSubtasksTitle": "Concluir subtarefas?",
+    "completeSubtasksAll": "Concluir subtarefas",
+    "completeOnlyItem": "Apenas este item",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarefa também será excluída.} other{{count} subtarefas também serão excluídas.}}"
 }

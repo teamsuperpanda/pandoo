@@ -507,4 +507,57 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nėra artėjančių elementų';
+
+  @override
+  String get quickAddTitle => 'Greitas pridėjimas';
+
+  @override
+  String get quickAddHint => 'Užduotis, pvz. rytoj 17:00';
+
+  @override
+  String get quickAddList => 'Sąrašas';
+
+  @override
+  String get quickAddNoDate => 'Be datos';
+
+  @override
+  String get quickAddSave => 'Pridėti';
+
+  @override
+  String get customizeList => 'Tinkinti sąrašą';
+
+  @override
+  String get listIcon => 'Piktograma';
+
+  @override
+  String get listColor => 'Spalva';
+
+  @override
+  String get listDefault => 'Numatytasis';
+
+  @override
+  String get save => 'Išsaugoti';
+
+  @override
+  String get addSubtask => 'Pridėti antrinę užduotį';
+
+  @override
+  String get completeSubtasksTitle => 'Užbaigti antrines užduotis?';
+
+  @override
+  String get completeSubtasksAll => 'Užbaigti antrines užduotis';
+
+  @override
+  String get completeOnlyItem => 'Tik šis elementas';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count antrinių užduočių taip pat bus ištrinta.',
+      one: '1 antrinė užduotis taip pat bus ištrinta.',
+    );
+    return '$_temp0';
+  }
 }

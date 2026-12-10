@@ -505,4 +505,57 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ምንም መጪ እቃዎች የሉም';
+
+  @override
+  String get quickAddTitle => 'ፈጣን ጨምር';
+
+  @override
+  String get quickAddHint => 'ተግባር፣ ለምሳሌ ነገ 17:00';
+
+  @override
+  String get quickAddList => 'ዝርዝር';
+
+  @override
+  String get quickAddNoDate => 'ቀን የለም';
+
+  @override
+  String get quickAddSave => 'ጨምር';
+
+  @override
+  String get customizeList => 'ዝርዝሩን አብጅ';
+
+  @override
+  String get listIcon => 'አዶ';
+
+  @override
+  String get listColor => 'ቀለም';
+
+  @override
+  String get listDefault => 'ነባሪ';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get addSubtask => 'ንዑስ ተግባር ጨምር';
+
+  @override
+  String get completeSubtasksTitle => 'ንዑስ ተግባራትን ይጨርሱ?';
+
+  @override
+  String get completeSubtasksAll => 'ንዑስ ተግባራትን ጨርስ';
+
+  @override
+  String get completeOnlyItem => 'ይህ ንጥል ብቻ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ንዑስ ተግባራትም ይሰረዛሉ።',
+      one: '1 ንዑስ ተግባርም ይሰረዛል።',
+    );
+    return '$_temp0';
+  }
 }
