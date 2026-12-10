@@ -9,6 +9,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
+import 'package:pandoo/widgets/shared/content_width.dart';
 
 /// Searches every list by list name and item text.
 class GlobalSearchScreen extends StatefulWidget {
@@ -100,16 +101,18 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            SwitchListTile(
-              key: const Key('includeArchivedToggle'),
-              title: Text(context.l10n.showArchived),
-              value: _includeArchived,
-              onChanged: (value) => setState(() => _includeArchived = value),
-            ),
-            Expanded(child: _results(context)),
-          ],
+        child: ContentWidth(
+          child: Column(
+            children: [
+              SwitchListTile(
+                key: const Key('includeArchivedToggle'),
+                title: Text(context.l10n.showArchived),
+                value: _includeArchived,
+                onChanged: (value) => setState(() => _includeArchived = value),
+              ),
+              Expanded(child: _results(context)),
+            ],
+          ),
         ),
       ),
     );
