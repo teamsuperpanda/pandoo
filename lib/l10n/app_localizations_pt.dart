@@ -491,6 +491,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
+
+  @override
+  String get agendaTitle => 'Hoje e próximos';
+
+  @override
+  String get todayTab => 'Hoje';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoje';
+
+  @override
+  String get noUpcomingItems => 'Nenhum item próximo';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -792,6 +807,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
+
+  @override
+  String get agendaTitle => 'Hoje e próximos';
+
+  @override
+  String get todayTab => 'Hoje';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoje';
+
+  @override
+  String get noUpcomingItems => 'Nenhum item próximo';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1094,4 +1124,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
+
+  @override
+  String get agendaTitle => 'Hoje e próximos';
+
+  @override
+  String get todayTab => 'Hoje';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoje';
+
+  @override
+  String get noUpcomingItems => 'Nenhum item próximo';
 }

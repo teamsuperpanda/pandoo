@@ -488,4 +488,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'اطلاعات آن کریں';
+
+  @override
+  String get agendaTitle => 'آج اور آنے والے';
+
+  @override
+  String get todayTab => 'آج';
+
+  @override
+  String get upcomingTab => 'آنے والے';
+
+  @override
+  String get nothingDueToday => 'آج کچھ باقی نہیں';
+
+  @override
+  String get noUpcomingItems => 'کوئی آنے والی اشیاء نہیں';
 }

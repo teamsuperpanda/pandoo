@@ -122,5 +122,10 @@
     "noTagsYet": "Δεν υπάρχουν ετικέτες ακόμη",
     "notificationPermissionTitle": "Ενεργοποίηση υπενθυμίσεων προθεσμίας",
     "notificationPermissionMessage": "Το Pandoo μπορεί να σας υπενθυμίσει όταν φτάνει η ώρα ενός στοιχείου με ώρα. Οι υπενθυμίσεις παραμένουν σε αυτή τη συσκευή.",
-    "notificationPermissionAction": "Ενεργοποίηση ειδοποιήσεων"
+    "notificationPermissionAction": "Ενεργοποίηση ειδοποιήσεων",
+    "agendaTitle": "Σήμερα και επερχόμενα",
+    "todayTab": "Σήμερα",
+    "upcomingTab": "Επερχόμενα",
+    "nothingDueToday": "Τίποτα για σήμερα",
+    "noUpcomingItems": "Κανένα επερχόμενο στοιχείο"
 }

@@ -490,4 +490,19 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Вклучи известувања';
+
+  @override
+  String get agendaTitle => 'Денес и претстојни';
+
+  @override
+  String get todayTab => 'Денес';
+
+  @override
+  String get upcomingTab => 'Претстојни';
+
+  @override
+  String get nothingDueToday => 'Денес ништо нема';
+
+  @override
+  String get noUpcomingItems => 'Нема претстојни ставки';
 }

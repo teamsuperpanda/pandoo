@@ -122,5 +122,10 @@
     "noTagsYet": "Chưa có thẻ nào",
     "notificationPermissionTitle": "Bật nhắc nhở ngày đến hạn",
     "notificationPermissionMessage": "Pandoo có thể nhắc bạn khi đến giờ của một mục có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.",
-    "notificationPermissionAction": "Bật thông báo"
+    "notificationPermissionAction": "Bật thông báo",
+    "agendaTitle": "Hôm nay và sắp tới",
+    "todayTab": "Hôm nay",
+    "upcomingTab": "Sắp tới",
+    "nothingDueToday": "Hôm nay không có gì",
+    "noUpcomingItems": "Không có mục sắp tới"
 }

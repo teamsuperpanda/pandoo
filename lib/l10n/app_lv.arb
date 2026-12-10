@@ -122,5 +122,10 @@
     "noTagsYet": "Vēl nav tagu",
     "notificationPermissionTitle": "Ieslēgt termiņu atgādinājumus",
     "notificationPermissionMessage": "Pandoo var atgādināt, kad pienācis laiks vienumam ar laiku. Atgādinājumi paliek šajā ierīcē.",
-    "notificationPermissionAction": "Ieslēgt paziņojumus"
+    "notificationPermissionAction": "Ieslēgt paziņojumus",
+    "agendaTitle": "Šodien un gaidāmie",
+    "todayTab": "Šodien",
+    "upcomingTab": "Gaidāmie",
+    "nothingDueToday": "Šodien nekas nav jādara",
+    "noUpcomingItems": "Nav gaidāmo vienumu"
 }

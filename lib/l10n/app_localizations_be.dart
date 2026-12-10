@@ -490,4 +490,19 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Уключыць апавяшчэнні';
+
+  @override
+  String get agendaTitle => 'Сёння і хутка';
+
+  @override
+  String get todayTab => 'Сёння';
+
+  @override
+  String get upcomingTab => 'Хутка';
+
+  @override
+  String get nothingDueToday => 'На сёння нічога няма';
+
+  @override
+  String get noUpcomingItems => 'Няма будучых спраў';
 }

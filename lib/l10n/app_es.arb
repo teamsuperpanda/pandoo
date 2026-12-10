@@ -122,5 +122,10 @@
     "noTagsYet": "Aún no hay etiquetas",
     "notificationPermissionTitle": "Activar recordatorios de vencimiento",
     "notificationPermissionMessage": "Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios permanecen en este dispositivo.",
-    "notificationPermissionAction": "Activar notificaciones"
+    "notificationPermissionAction": "Activar notificaciones",
+    "agendaTitle": "Hoy y próximos",
+    "todayTab": "Hoy",
+    "upcomingTab": "Próximos",
+    "nothingDueToday": "Nada para hoy",
+    "noUpcomingItems": "No hay elementos próximos"
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "لا توجد وسوم بعد",
     "notificationPermissionTitle": "تشغيل تذكيرات تاريخ الاستحقاق",
     "notificationPermissionMessage": "يمكن أن يذكّرك Pandoo عند حلول موعد عنصر له وقت استحقاق. تبقى التذكيرات على هذا الجهاز.",
-    "notificationPermissionAction": "تشغيل الإشعارات"
+    "notificationPermissionAction": "تشغيل الإشعارات",
+    "agendaTitle": "اليوم والقادم",
+    "todayTab": "اليوم",
+    "upcomingTab": "القادم",
+    "nothingDueToday": "لا شيء مستحق اليوم",
+    "noUpcomingItems": "لا توجد عناصر قادمة"
 }

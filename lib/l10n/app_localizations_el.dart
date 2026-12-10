@@ -491,4 +491,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Ενεργοποίηση ειδοποιήσεων';
+
+  @override
+  String get agendaTitle => 'Σήμερα και επερχόμενα';
+
+  @override
+  String get todayTab => 'Σήμερα';
+
+  @override
+  String get upcomingTab => 'Επερχόμενα';
+
+  @override
+  String get nothingDueToday => 'Τίποτα για σήμερα';
+
+  @override
+  String get noUpcomingItems => 'Κανένα επερχόμενο στοιχείο';
 }

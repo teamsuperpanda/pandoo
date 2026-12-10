@@ -491,6 +491,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Activar notificaciones';
+
+  @override
+  String get agendaTitle => 'Hoy y próximos';
+
+  @override
+  String get todayTab => 'Hoy';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoy';
+
+  @override
+  String get noUpcomingItems => 'No hay elementos próximos';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -793,4 +808,19 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get notificationPermissionAction => 'Activar notificaciones';
+
+  @override
+  String get agendaTitle => 'Hoy y próximos';
+
+  @override
+  String get todayTab => 'Hoy';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoy';
+
+  @override
+  String get noUpcomingItems => 'No hay elementos próximos';
 }

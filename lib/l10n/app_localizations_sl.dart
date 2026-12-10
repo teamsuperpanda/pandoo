@@ -490,4 +490,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Vklopi obvestila';
+
+  @override
+  String get agendaTitle => 'Danes in prihajajoče';
+
+  @override
+  String get todayTab => 'Danes';
+
+  @override
+  String get upcomingTab => 'Prihajajoče';
+
+  @override
+  String get nothingDueToday => 'Danes ni ničesar';
+
+  @override
+  String get noUpcomingItems => 'Ni prihajajočih elementov';
 }

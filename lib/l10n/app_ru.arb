@@ -122,5 +122,10 @@
     "noTagsYet": "Тегов пока нет",
     "notificationPermissionTitle": "Включить напоминания о сроках",
     "notificationPermissionMessage": "Pandoo может напомнить, когда наступит время элемента с указанным временем. Напоминания остаются на этом устройстве.",
-    "notificationPermissionAction": "Включить уведомления"
+    "notificationPermissionAction": "Включить уведомления",
+    "agendaTitle": "Сегодня и предстоящие",
+    "todayTab": "Сегодня",
+    "upcomingTab": "Предстоящие",
+    "nothingDueToday": "На сегодня ничего нет",
+    "noUpcomingItems": "Нет предстоящих задач"
 }

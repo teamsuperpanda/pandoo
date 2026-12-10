@@ -122,5 +122,10 @@
     "noTagsYet": "Nuk ka etiketa ende",
     "notificationPermissionTitle": "Aktivizo kujtuesat e afatit",
     "notificationPermissionMessage": "Pandoo mund t'ju kujtojë kur vjen koha e një elementi me orë. Kujtuesat qëndrojnë në këtë pajisje.",
-    "notificationPermissionAction": "Aktivizo njoftimet"
+    "notificationPermissionAction": "Aktivizo njoftimet",
+    "agendaTitle": "Sot dhe në vijim",
+    "todayTab": "Sot",
+    "upcomingTab": "Në vijim",
+    "nothingDueToday": "Asgjë për sot",
+    "noUpcomingItems": "Nuk ka artikuj në vijim"
 }

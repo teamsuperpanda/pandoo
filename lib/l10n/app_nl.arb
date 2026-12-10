@@ -122,5 +122,10 @@
     "noTagsYet": "Nog geen labels",
     "notificationPermissionTitle": "Herinneringen voor vervaldatums inschakelen",
     "notificationPermissionMessage": "Pandoo kan je eraan herinneren wanneer een item met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.",
-    "notificationPermissionAction": "Meldingen inschakelen"
+    "notificationPermissionAction": "Meldingen inschakelen",
+    "agendaTitle": "Vandaag en binnenkort",
+    "todayTab": "Vandaag",
+    "upcomingTab": "Binnenkort",
+    "nothingDueToday": "Niets voor vandaag",
+    "noUpcomingItems": "Geen komende items"
 }

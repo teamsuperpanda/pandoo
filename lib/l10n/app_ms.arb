@@ -122,5 +122,10 @@
     "noTagsYet": "Belum ada tag",
     "notificationPermissionTitle": "Hidupkan peringatan tarikh akhir",
     "notificationPermissionMessage": "Pandoo boleh mengingatkan anda apabila tiba masa item yang mempunyai masa. Peringatan kekal pada peranti ini.",
-    "notificationPermissionAction": "Hidupkan pemberitahuan"
+    "notificationPermissionAction": "Hidupkan pemberitahuan",
+    "agendaTitle": "Hari ini dan akan datang",
+    "todayTab": "Hari ini",
+    "upcomingTab": "Akan datang",
+    "nothingDueToday": "Tiada apa-apa untuk hari ini",
+    "noUpcomingItems": "Tiada item akan datang"
 }

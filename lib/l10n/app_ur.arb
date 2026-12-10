@@ -122,5 +122,10 @@
     "noTagsYet": "ابھی کوئی ٹیگ نہیں",
     "notificationPermissionTitle": "آخری تاریخ کی یاد دہانیاں آن کریں",
     "notificationPermissionMessage": "Pandoo آپ کو یاد دلا سکتا ہے جب وقت والے کسی آئٹم کا وقت آ جائے۔ یاد دہانیاں اسی ڈیوائس پر رہتی ہیں۔",
-    "notificationPermissionAction": "اطلاعات آن کریں"
+    "notificationPermissionAction": "اطلاعات آن کریں",
+    "agendaTitle": "آج اور آنے والے",
+    "todayTab": "آج",
+    "upcomingTab": "آنے والے",
+    "nothingDueToday": "آج کچھ باقی نہیں",
+    "noUpcomingItems": "کوئی آنے والی اشیاء نہیں"
 }

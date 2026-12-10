@@ -7,6 +7,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
+import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 
@@ -111,6 +112,20 @@ void main() {
       expect(data.hasAction(SemanticsAction.tap), isTrue);
       expect(data.hasFlag(SemanticsFlag.isButton), isTrue);
       handle.dispose();
+    });
+
+    testWidgets('the agenda action opens the Today and Upcoming views', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('agendaButton')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AgendaScreen), findsOneWidget);
+      expect(find.text('Today'), findsOneWidget);
+      expect(find.text('Upcoming'), findsOneWidget);
     });
   });
 }

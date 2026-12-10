@@ -122,5 +122,10 @@
     "noTagsYet": "Ainda não há etiquetas",
     "notificationPermissionTitle": "Ativar lembretes de data de vencimento",
     "notificationPermissionMessage": "O Pandoo pode lembrá-lo quando chegar a hora de um item com hora definida. Os lembretes ficam neste dispositivo.",
-    "notificationPermissionAction": "Ativar notificações"
+    "notificationPermissionAction": "Ativar notificações",
+    "agendaTitle": "Hoje e próximos",
+    "todayTab": "Hoje",
+    "upcomingTab": "Próximos",
+    "nothingDueToday": "Nada para hoje",
+    "noUpcomingItems": "Nenhum item próximo"
 }

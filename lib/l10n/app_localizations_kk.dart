@@ -490,4 +490,19 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Хабарламаларды қосу';
+
+  @override
+  String get agendaTitle => 'Бүгін және алдағы';
+
+  @override
+  String get todayTab => 'Бүгін';
+
+  @override
+  String get upcomingTab => 'Алдағы';
+
+  @override
+  String get nothingDueToday => 'Бүгін ештеңе жоқ';
+
+  @override
+  String get noUpcomingItems => 'Алдағы элементтер жоқ';
 }

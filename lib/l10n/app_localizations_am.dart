@@ -487,4 +487,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'ማሳወቂያዎችን አብራ';
+
+  @override
+  String get agendaTitle => 'ዛሬ እና መጪ';
+
+  @override
+  String get todayTab => 'ዛሬ';
+
+  @override
+  String get upcomingTab => 'መጪ';
+
+  @override
+  String get nothingDueToday => 'ዛሬ ምንም የሚጠበቅ ነገር የለም';
+
+  @override
+  String get noUpcomingItems => 'ምንም መጪ እቃዎች የሉም';
 }

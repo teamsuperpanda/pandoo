@@ -119,5 +119,10 @@
     "noTagsYet": "No tags yet",
     "notificationPermissionTitle": "Turn on due date reminders",
     "notificationPermissionMessage": "Pandoo can remind you when an item with a due time is due. Reminders stay on this device.",
-    "notificationPermissionAction": "Turn on notifications"
+    "notificationPermissionAction": "Turn on notifications",
+    "agendaTitle": "Today and upcoming",
+    "todayTab": "Today",
+    "upcomingTab": "Upcoming",
+    "nothingDueToday": "Nothing due today",
+    "noUpcomingItems": "No upcoming items"
 }

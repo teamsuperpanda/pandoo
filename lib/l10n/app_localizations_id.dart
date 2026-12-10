@@ -488,4 +488,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Aktifkan notifikasi';
+
+  @override
+  String get agendaTitle => 'Hari ini dan mendatang';
+
+  @override
+  String get todayTab => 'Hari ini';
+
+  @override
+  String get upcomingTab => 'Mendatang';
+
+  @override
+  String get nothingDueToday => 'Tidak ada yang jatuh tempo hari ini';
+
+  @override
+  String get noUpcomingItems => 'Tidak ada item mendatang';
 }

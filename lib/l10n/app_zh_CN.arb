@@ -122,5 +122,10 @@
     "noTagsYet": "还没有标签",
     "notificationPermissionTitle": "开启到期提醒",
     "notificationPermissionMessage": "当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。",
-    "notificationPermissionAction": "开启通知"
+    "notificationPermissionAction": "开启通知",
+    "agendaTitle": "今天和即将到来",
+    "todayTab": "今天",
+    "upcomingTab": "即将到来",
+    "nothingDueToday": "今天没有到期事项",
+    "noUpcomingItems": "没有即将到来的事项"
 }

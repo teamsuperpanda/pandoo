@@ -489,4 +489,19 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Мэдэгдэл асаах';
+
+  @override
+  String get agendaTitle => 'Өнөөдөр ба дараагийн';
+
+  @override
+  String get todayTab => 'Өнөөдөр';
+
+  @override
+  String get upcomingTab => 'Дараагийн';
+
+  @override
+  String get nothingDueToday => 'Өнөөдөр юу ч байхгүй';
+
+  @override
+  String get noUpcomingItems => 'Дараагийн зүйл байхгүй';
 }

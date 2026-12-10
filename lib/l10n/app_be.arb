@@ -122,5 +122,10 @@
     "noTagsYet": "Тэгаў пакуль няма",
     "notificationPermissionTitle": "Уключыць напаміны аб тэрмінах",
     "notificationPermissionMessage": "Pandoo можа нагадаць, калі надыходзіць час элемента з тэрмінам. Напаміны застаюцца на гэтай прыладзе.",
-    "notificationPermissionAction": "Уключыць апавяшчэнні"
+    "notificationPermissionAction": "Уключыць апавяшчэнні",
+    "agendaTitle": "Сёння і хутка",
+    "todayTab": "Сёння",
+    "upcomingTab": "Хутка",
+    "nothingDueToday": "На сёння нічога няма",
+    "noUpcomingItems": "Няма будучых спраў"
 }

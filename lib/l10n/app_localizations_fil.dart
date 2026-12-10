@@ -489,4 +489,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'I-on ang mga notification';
+
+  @override
+  String get agendaTitle => 'Ngayon at paparating';
+
+  @override
+  String get todayTab => 'Ngayon';
+
+  @override
+  String get upcomingTab => 'Paparating';
+
+  @override
+  String get nothingDueToday => 'Walang nakatakda ngayon';
+
+  @override
+  String get noUpcomingItems => 'Walang paparating na item';
 }

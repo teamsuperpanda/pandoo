@@ -122,5 +122,10 @@
     "noTagsYet": "এখনও কোনো ট্যাগ নেই",
     "notificationPermissionTitle": "সময়সীমার রিমাইন্ডার চালু করুন",
     "notificationPermissionMessage": "সময়সহ কোনো আইটেমের সময় এলে Pandoo আপনাকে মনে করিয়ে দিতে পারে। রিমাইন্ডারগুলো এই ডিভাইসেই থাকে।",
-    "notificationPermissionAction": "বিজ্ঞপ্তি চালু করুন"
+    "notificationPermissionAction": "বিজ্ঞপ্তি চালু করুন",
+    "agendaTitle": "আজ এবং আসন্ন",
+    "todayTab": "আজ",
+    "upcomingTab": "আসন্ন",
+    "nothingDueToday": "আজ কিছু বাকি নেই",
+    "noUpcomingItems": "কোনো আসন্ন আইটেম নেই"
 }

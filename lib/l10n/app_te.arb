@@ -122,5 +122,10 @@
     "noTagsYet": "ఇంకా ట్యాగ్‌లు లేవు",
     "notificationPermissionTitle": "గడువు తేదీ రిమైండర్లను ఆన్ చేయండి",
     "notificationPermissionMessage": "సమయంతో ఉన్న అంశం సమయం వచ్చినప్పుడు Pandoo మీకు గుర్తు చేయగలదు. రిమైండర్లు ఈ పరికరంలోనే ఉంటాయి.",
-    "notificationPermissionAction": "నోటిఫికేషన్లను ఆన్ చేయండి"
+    "notificationPermissionAction": "నోటిఫికేషన్లను ఆన్ చేయండి",
+    "agendaTitle": "ఈరోజు మరియు రాబోయే",
+    "todayTab": "ఈరోజు",
+    "upcomingTab": "రాబోయే",
+    "nothingDueToday": "ఈరోజు ఏమీ లేదు",
+    "noUpcomingItems": "రాబోయే అంశాలు లేవు"
 }

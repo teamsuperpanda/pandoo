@@ -122,5 +122,10 @@
     "noTagsYet": "တဂ်များ မရှိသေးပါ",
     "notificationPermissionTitle": "သတ်မှတ်ရက်သတိပေးချက်များကို ဖွင့်ပါ",
     "notificationPermissionMessage": "အချိန်ပါသော အကြောင်းအရာတစ်ခု၏ အချိန်ရောက်သောအခါ Pandoo က သင့်ကို သတိပေးနိုင်သည်။ သတိပေးချက်များသည် ဤစက်ပစ္စည်းပေါ်တွင်သာ ရှိသည်။",
-    "notificationPermissionAction": "အသိပေးချက်များကို ဖွင့်ပါ"
+    "notificationPermissionAction": "အသိပေးချက်များကို ဖွင့်ပါ",
+    "agendaTitle": "ယနေ့နှင့် လာမည့်",
+    "todayTab": "ယနေ့",
+    "upcomingTab": "လာမည့်",
+    "nothingDueToday": "ယနေ့ ဘာမှမရှိပါ",
+    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ"
 }

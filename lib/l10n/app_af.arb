@@ -122,5 +122,10 @@
     "noTagsYet": "Nog geen etikette nie",
     "notificationPermissionTitle": "Skakel herinneringe vir sperdatums aan",
     "notificationPermissionMessage": "Pandoo kan jou herinner wanneer 'n item met 'n spertyd op die sperdatum is. Herinneringe bly op hierdie toestel.",
-    "notificationPermissionAction": "Skakel kennisgewings aan"
+    "notificationPermissionAction": "Skakel kennisgewings aan",
+    "agendaTitle": "Vandag en binnekort",
+    "todayTab": "Vandag",
+    "upcomingTab": "Binnekort",
+    "nothingDueToday": "Niks wat vandag gedoen moet word nie",
+    "noUpcomingItems": "Geen komende items nie"
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "ტეგები ჯერ არ არის",
     "notificationPermissionTitle": "ვადის შეხსენებების ჩართვა",
     "notificationPermissionMessage": "Pandoo შეგახსენებთ, როცა დროის მქონე ელემენტის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.",
-    "notificationPermissionAction": "შეტყობინებების ჩართვა"
+    "notificationPermissionAction": "შეტყობინებების ჩართვა",
+    "agendaTitle": "დღეს და მომავალი",
+    "todayTab": "დღეს",
+    "upcomingTab": "მომავალი",
+    "nothingDueToday": "დღეს არაფერია ვადიანი",
+    "noUpcomingItems": "მომავალი ელემენტები არ არის"
 }

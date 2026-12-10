@@ -122,5 +122,10 @@
     "noTagsYet": "Դեռ պիտակներ չկան",
     "notificationPermissionTitle": "Միացնել վերջնաժամկետի հիշեցումները",
     "notificationPermissionMessage": "Pandoo-ն կարող է հիշեցնել, երբ ժամ ունեցող տարրի ժամը հասնում է։ Հիշեցումները մնում են այս սարքում։",
-    "notificationPermissionAction": "Միացնել ծանուցումները"
+    "notificationPermissionAction": "Միացնել ծանուցումները",
+    "agendaTitle": "Այսօր և առաջիկա",
+    "todayTab": "Այսօր",
+    "upcomingTab": "Առաջիկա",
+    "nothingDueToday": "Այսօր ոչինչ չկա",
+    "noUpcomingItems": "Առաջիկա տարրեր չկան"
 }

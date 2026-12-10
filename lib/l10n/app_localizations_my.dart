@@ -489,4 +489,19 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'အသိပေးချက်များကို ဖွင့်ပါ';
+
+  @override
+  String get agendaTitle => 'ယနေ့နှင့် လာမည့်';
+
+  @override
+  String get todayTab => 'ယနေ့';
+
+  @override
+  String get upcomingTab => 'လာမည့်';
+
+  @override
+  String get nothingDueToday => 'ယနေ့ ဘာမှမရှိပါ';
+
+  @override
+  String get noUpcomingItems => 'လာမည့်အရာများ မရှိပါ';
 }

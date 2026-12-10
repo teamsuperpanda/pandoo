@@ -490,6 +490,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Activer les notifications';
+
+  @override
+  String get agendaTitle => 'Aujourd\'hui et à venir';
+
+  @override
+  String get todayTab => 'Aujourd\'hui';
+
+  @override
+  String get upcomingTab => 'À venir';
+
+  @override
+  String get nothingDueToday => 'Rien de prévu aujourd\'hui';
+
+  @override
+  String get noUpcomingItems => 'Aucun élément à venir';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -791,6 +806,21 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get notificationPermissionAction => 'Activer les notifications';
+
+  @override
+  String get agendaTitle => 'Aujourd\'hui et à venir';
+
+  @override
+  String get todayTab => 'Aujourd\'hui';
+
+  @override
+  String get upcomingTab => 'À venir';
+
+  @override
+  String get nothingDueToday => 'Rien de prévu aujourd\'hui';
+
+  @override
+  String get noUpcomingItems => 'Aucun élément à venir';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1092,4 +1122,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get notificationPermissionAction => 'Activer les notifications';
+
+  @override
+  String get agendaTitle => 'Aujourd\'hui et à venir';
+
+  @override
+  String get todayTab => 'Aujourd\'hui';
+
+  @override
+  String get upcomingTab => 'À venir';
+
+  @override
+  String get nothingDueToday => 'Rien de prévu aujourd\'hui';
+
+  @override
+  String get noUpcomingItems => 'Aucun élément à venir';
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "Noch keine Tags",
     "notificationPermissionTitle": "Erinnerungen für Fälligkeitstermine einschalten",
     "notificationPermissionMessage": "Pandoo kann dich erinnern, wenn ein Element mit Uhrzeit fällig wird. Erinnerungen bleiben auf diesem Gerät.",
-    "notificationPermissionAction": "Benachrichtigungen einschalten"
+    "notificationPermissionAction": "Benachrichtigungen einschalten",
+    "agendaTitle": "Heute und demnächst",
+    "todayTab": "Heute",
+    "upcomingTab": "Demnächst",
+    "nothingDueToday": "Heute nichts fällig",
+    "noUpcomingItems": "Keine anstehenden Einträge"
 }

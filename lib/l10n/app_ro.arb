@@ -122,5 +122,10 @@
     "noTagsYet": "Încă nu există etichete",
     "notificationPermissionTitle": "Activează memento-urile pentru termene",
     "notificationPermissionMessage": "Pandoo te poate anunța când sosește ora unui element cu oră. Memento-urile rămân pe acest dispozitiv.",
-    "notificationPermissionAction": "Activează notificările"
+    "notificationPermissionAction": "Activează notificările",
+    "agendaTitle": "Astăzi și următoare",
+    "todayTab": "Astăzi",
+    "upcomingTab": "Următoare",
+    "nothingDueToday": "Nimic pentru astăzi",
+    "noUpcomingItems": "Niciun element viitor"
 }

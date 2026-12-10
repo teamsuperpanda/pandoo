@@ -122,5 +122,10 @@
     "noTagsYet": "Encara no hi ha etiquetes",
     "notificationPermissionTitle": "Activa els recordatoris de data límit",
     "notificationPermissionMessage": "Pandoo et pot recordar quan arriba l'hora d'un element amb hora de venciment. Els recordatoris es queden en aquest dispositiu.",
-    "notificationPermissionAction": "Activa les notificacions"
+    "notificationPermissionAction": "Activa les notificacions",
+    "agendaTitle": "Avui i properes",
+    "todayTab": "Avui",
+    "upcomingTab": "Properes",
+    "nothingDueToday": "Res per avui",
+    "noUpcomingItems": "Cap element proper"
 }

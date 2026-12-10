@@ -121,5 +121,10 @@
     "noTagsYet": "אין תגיות עדיין",
     "notificationPermissionTitle": "הפעל תזכורות לתאריך יעד",
     "notificationPermissionMessage": "Pandoo יכול להזכיר לך כשמגיע הזמן של פריט עם שעה. התזכורות נשארות במכשיר הזה.",
-    "notificationPermissionAction": "הפעל התראות"
+    "notificationPermissionAction": "הפעל התראות",
+    "agendaTitle": "היום ובהמשך",
+    "todayTab": "היום",
+    "upcomingTab": "בהמשך",
+    "nothingDueToday": "אין מה לעשות היום",
+    "noUpcomingItems": "אין פריטים קרובים"
 }

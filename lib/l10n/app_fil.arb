@@ -122,5 +122,10 @@
     "noTagsYet": "Wala pang mga tag",
     "notificationPermissionTitle": "I-on ang mga paalala sa takdang petsa",
     "notificationPermissionMessage": "Maaaring paalalahanan ka ng Pandoo kapag oras na ng isang item na may takdang oras. Nananatili sa device na ito ang mga paalala.",
-    "notificationPermissionAction": "I-on ang mga notification"
+    "notificationPermissionAction": "I-on ang mga notification",
+    "agendaTitle": "Ngayon at paparating",
+    "todayTab": "Ngayon",
+    "upcomingTab": "Paparating",
+    "nothingDueToday": "Walang nakatakda ngayon",
+    "noUpcomingItems": "Walang paparating na item"
 }

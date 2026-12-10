@@ -122,5 +122,10 @@
     "noTagsYet": "Aínda non hai etiquetas",
     "notificationPermissionTitle": "Activar os recordatorios de vencemento",
     "notificationPermissionMessage": "Pandoo pode recordarche cando chega a hora dun elemento con hora de vencemento. Os recordatorios quedan neste dispositivo.",
-    "notificationPermissionAction": "Activar as notificacións"
+    "notificationPermissionAction": "Activar as notificacións",
+    "agendaTitle": "Hoxe e próximos",
+    "todayTab": "Hoxe",
+    "upcomingTab": "Próximos",
+    "nothingDueToday": "Nada para hoxe",
+    "noUpcomingItems": "Non hai elementos próximos"
 }

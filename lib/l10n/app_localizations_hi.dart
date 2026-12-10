@@ -488,4 +488,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'सूचनाएँ चालू करें';
+
+  @override
+  String get agendaTitle => 'आज और आगामी';
+
+  @override
+  String get todayTab => 'आज';
+
+  @override
+  String get upcomingTab => 'आगामी';
+
+  @override
+  String get nothingDueToday => 'आज कुछ भी बाकी नहीं';
+
+  @override
+  String get noUpcomingItems => 'कोई आगामी आइटम नहीं';
 }

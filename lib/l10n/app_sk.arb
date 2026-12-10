@@ -122,5 +122,10 @@
     "noTagsYet": "Zatiaľ žiadne štítky",
     "notificationPermissionTitle": "Zapnúť pripomienky termínov",
     "notificationPermissionMessage": "Pandoo vám môže pripomenúť, keď nastane čas položky s časom. Pripomienky zostávajú v tomto zariadení.",
-    "notificationPermissionAction": "Zapnúť oznámenia"
+    "notificationPermissionAction": "Zapnúť oznámenia",
+    "agendaTitle": "Dnes a nadchádzajúce",
+    "todayTab": "Dnes",
+    "upcomingTab": "Nadchádzajúce",
+    "nothingDueToday": "Dnes nič nie je",
+    "noUpcomingItems": "Žiadne nadchádzajúce položky"
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "Одоогоор шошго байхгүй",
     "notificationPermissionTitle": "Хугацааны сануулгыг асаах",
     "notificationPermissionMessage": "Цагтай зүйлийн цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.",
-    "notificationPermissionAction": "Мэдэгдэл асаах"
+    "notificationPermissionAction": "Мэдэгдэл асаах",
+    "agendaTitle": "Өнөөдөр ба дараагийн",
+    "todayTab": "Өнөөдөр",
+    "upcomingTab": "Дараагийн",
+    "nothingDueToday": "Өнөөдөр юу ч байхгүй",
+    "noUpcomingItems": "Дараагийн зүйл байхгүй"
 }

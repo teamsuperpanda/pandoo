@@ -122,5 +122,10 @@
     "noTagsYet": "Žymų dar nėra",
     "notificationPermissionTitle": "Įjungti terminų priminimus",
     "notificationPermissionMessage": "Pandoo gali priminti, kai ateina laiką turinčio elemento laikas. Priminimai lieka šiame įrenginyje.",
-    "notificationPermissionAction": "Įjungti pranešimus"
+    "notificationPermissionAction": "Įjungti pranešimus",
+    "agendaTitle": "Šiandien ir artėjantys",
+    "todayTab": "Šiandien",
+    "upcomingTab": "Artėjantys",
+    "nothingDueToday": "Šiandien nieko nėra",
+    "noUpcomingItems": "Nėra artėjančių elementų"
 }

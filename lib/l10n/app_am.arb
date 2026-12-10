@@ -122,5 +122,10 @@
     "noTagsYet": "እስካሁን ምንም መለያ የለም",
     "notificationPermissionTitle": "የመጨረሻ ቀን ማስታወሻዎችን አብራ",
     "notificationPermissionMessage": "Pandoo የመጨረሻ ሰዓት ያለው ንጥል ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።",
-    "notificationPermissionAction": "ማሳወቂያዎችን አብራ"
+    "notificationPermissionAction": "ማሳወቂያዎችን አብራ",
+    "agendaTitle": "ዛሬ እና መጪ",
+    "todayTab": "ዛሬ",
+    "upcomingTab": "መጪ",
+    "nothingDueToday": "ዛሬ ምንም የሚጠበቅ ነገር የለም",
+    "noUpcomingItems": "ምንም መጪ እቃዎች የሉም"
 }

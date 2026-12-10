@@ -491,4 +491,19 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Skakel kennisgewings aan';
+
+  @override
+  String get agendaTitle => 'Vandag en binnekort';
+
+  @override
+  String get todayTab => 'Vandag';
+
+  @override
+  String get upcomingTab => 'Binnekort';
+
+  @override
+  String get nothingDueToday => 'Niks wat vandag gedoen moet word nie';
+
+  @override
+  String get noUpcomingItems => 'Geen komende items nie';
 }

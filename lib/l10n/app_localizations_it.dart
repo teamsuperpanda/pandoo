@@ -490,4 +490,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Attiva le notifiche';
+
+  @override
+  String get agendaTitle => 'Oggi e prossimi';
+
+  @override
+  String get todayTab => 'Oggi';
+
+  @override
+  String get upcomingTab => 'Prossimi';
+
+  @override
+  String get nothingDueToday => 'Niente in scadenza oggi';
+
+  @override
+  String get noUpcomingItems => 'Nessun elemento prossimo';
 }

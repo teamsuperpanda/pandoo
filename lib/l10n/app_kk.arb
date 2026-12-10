@@ -122,5 +122,10 @@
     "noTagsYet": "Әзірге тегтер жоқ",
     "notificationPermissionTitle": "Мерзім еске салғыштарын қосу",
     "notificationPermissionMessage": "Pandoo уақыты бар элементтің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.",
-    "notificationPermissionAction": "Хабарламаларды қосу"
+    "notificationPermissionAction": "Хабарламаларды қосу",
+    "agendaTitle": "Бүгін және алдағы",
+    "todayTab": "Бүгін",
+    "upcomingTab": "Алдағы",
+    "nothingDueToday": "Бүгін ештеңе жоқ",
+    "noUpcomingItems": "Алдағы элементтер жоқ"
 }

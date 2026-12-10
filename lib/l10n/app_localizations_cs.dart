@@ -490,4 +490,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Zapnout oznámení';
+
+  @override
+  String get agendaTitle => 'Dnes a nadcházející';
+
+  @override
+  String get todayTab => 'Dnes';
+
+  @override
+  String get upcomingTab => 'Nadcházející';
+
+  @override
+  String get nothingDueToday => 'Dnes nic není splatné';
+
+  @override
+  String get noUpcomingItems => 'Žádné nadcházející položky';
 }

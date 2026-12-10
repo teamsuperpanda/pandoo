@@ -487,4 +487,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'تشغيل الإشعارات';
+
+  @override
+  String get agendaTitle => 'اليوم والقادم';
+
+  @override
+  String get todayTab => 'اليوم';
+
+  @override
+  String get upcomingTab => 'القادم';
+
+  @override
+  String get nothingDueToday => 'لا شيء مستحق اليوم';
+
+  @override
+  String get noUpcomingItems => 'لا توجد عناصر قادمة';
 }

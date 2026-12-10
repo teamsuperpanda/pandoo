@@ -491,4 +491,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Activa les notificacions';
+
+  @override
+  String get agendaTitle => 'Avui i properes';
+
+  @override
+  String get todayTab => 'Avui';
+
+  @override
+  String get upcomingTab => 'Properes';
+
+  @override
+  String get nothingDueToday => 'Res per avui';
+
+  @override
+  String get noUpcomingItems => 'Cap element proper';
 }

@@ -489,4 +489,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Slå på varsler';
+
+  @override
+  String get agendaTitle => 'I dag og kommende';
+
+  @override
+  String get todayTab => 'I dag';
+
+  @override
+  String get upcomingTab => 'Kommende';
+
+  @override
+  String get nothingDueToday => 'Ingenting forfaller i dag';
+
+  @override
+  String get noUpcomingItems => 'Ingen kommende elementer';
 }

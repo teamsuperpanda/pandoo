@@ -122,5 +122,10 @@
     "noTagsYet": "Още няма етикети",
     "notificationPermissionTitle": "Включване на напомняния за срокове",
     "notificationPermissionMessage": "Pandoo може да ви напомни, когато настъпи часът на елемент със срок. Напомнянията остават на това устройство.",
-    "notificationPermissionAction": "Включване на известията"
+    "notificationPermissionAction": "Включване на известията",
+    "agendaTitle": "Днес и предстоящи",
+    "todayTab": "Днес",
+    "upcomingTab": "Предстоящи",
+    "nothingDueToday": "Няма задачи за днес",
+    "noUpcomingItems": "Няма предстоящи задачи"
 }

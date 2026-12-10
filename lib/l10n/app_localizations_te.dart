@@ -489,4 +489,19 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'నోటిఫికేషన్లను ఆన్ చేయండి';
+
+  @override
+  String get agendaTitle => 'ఈరోజు మరియు రాబోయే';
+
+  @override
+  String get todayTab => 'ఈరోజు';
+
+  @override
+  String get upcomingTab => 'రాబోయే';
+
+  @override
+  String get nothingDueToday => 'ఈరోజు ఏమీ లేదు';
+
+  @override
+  String get noUpcomingItems => 'రాబోయే అంశాలు లేవు';
 }

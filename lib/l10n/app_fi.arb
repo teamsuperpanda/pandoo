@@ -122,5 +122,10 @@
     "noTagsYet": "Ei vielä tunnisteita",
     "notificationPermissionTitle": "Ota eräpäivämuistutukset käyttöön",
     "notificationPermissionMessage": "Pandoo voi muistuttaa, kun kellonajan sisältävän kohteen aika koittaa. Muistutukset pysyvät tällä laitteella.",
-    "notificationPermissionAction": "Ota ilmoitukset käyttöön"
+    "notificationPermissionAction": "Ota ilmoitukset käyttöön",
+    "agendaTitle": "Tänään ja tulevat",
+    "todayTab": "Tänään",
+    "upcomingTab": "Tulevat",
+    "nothingDueToday": "Ei mitään tänään",
+    "noUpcomingItems": "Ei tulevia kohteita"
 }

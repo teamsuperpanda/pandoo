@@ -122,5 +122,10 @@
     "noTagsYet": "Hələ teq yoxdur",
     "notificationPermissionTitle": "Son tarix xatırlatmalarını yandır",
     "notificationPermissionMessage": "Pandoo vaxtı olan elementin vaxtı çatanda sizə xatırlada bilər. Xatırlatmalar bu cihazda qalır.",
-    "notificationPermissionAction": "Bildirişləri yandır"
+    "notificationPermissionAction": "Bildirişləri yandır",
+    "agendaTitle": "Bugün və yaxınlaşan",
+    "todayTab": "Bugün",
+    "upcomingTab": "Yaxınlaşan",
+    "nothingDueToday": "Bu gün üçün heç nə yoxdur",
+    "noUpcomingItems": "Yaxınlaşan element yoxdur"
 }

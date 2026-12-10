@@ -488,4 +488,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'روشن کردن اعلان‌ها';
+
+  @override
+  String get agendaTitle => 'امروز و آینده';
+
+  @override
+  String get todayTab => 'امروز';
+
+  @override
+  String get upcomingTab => 'آینده';
+
+  @override
+  String get nothingDueToday => 'امروز چیزی سررسید نیست';
+
+  @override
+  String get noUpcomingItems => 'موردی برای آینده نیست';
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "अजून टॅग नाहीत",
     "notificationPermissionTitle": "देय तारखेच्या स्मरणपत्रांची सुरुवात करा",
     "notificationPermissionMessage": "वेळ असलेल्या आयटमची वेळ आल्यावर Pandoo तुम्हाला आठवण करून देऊ शकते. स्मरणपत्रे याच डिव्हाइसवर राहतात.",
-    "notificationPermissionAction": "सूचना सुरू करा"
+    "notificationPermissionAction": "सूचना सुरू करा",
+    "agendaTitle": "आज आणि आगामी",
+    "todayTab": "आज",
+    "upcomingTab": "आगामी",
+    "nothingDueToday": "आज काहीही बाकी नाही",
+    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत"
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "Inga taggar ännu",
     "notificationPermissionTitle": "Slå på påminnelser för förfallodatum",
     "notificationPermissionMessage": "Pandoo kan påminna dig när tiden för ett objekt med klockslag är inne. Påminnelser stannar på den här enheten.",
-    "notificationPermissionAction": "Slå på aviseringar"
+    "notificationPermissionAction": "Slå på aviseringar",
+    "agendaTitle": "Idag och kommande",
+    "todayTab": "Idag",
+    "upcomingTab": "Kommande",
+    "nothingDueToday": "Inget för idag",
+    "noUpcomingItems": "Inga kommande objekt"
 }

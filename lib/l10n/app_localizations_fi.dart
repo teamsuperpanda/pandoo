@@ -490,4 +490,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Ota ilmoitukset käyttöön';
+
+  @override
+  String get agendaTitle => 'Tänään ja tulevat';
+
+  @override
+  String get todayTab => 'Tänään';
+
+  @override
+  String get upcomingTab => 'Tulevat';
+
+  @override
+  String get nothingDueToday => 'Ei mitään tänään';
+
+  @override
+  String get noUpcomingItems => 'Ei tulevia kohteita';
 }

@@ -489,4 +489,19 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Uključi obavijesti';
+
+  @override
+  String get agendaTitle => 'Danas i nadolazeće';
+
+  @override
+  String get todayTab => 'Danas';
+
+  @override
+  String get upcomingTab => 'Nadolazeće';
+
+  @override
+  String get nothingDueToday => 'Danas ništa nije dospjelo';
+
+  @override
+  String get noUpcomingItems => 'Nema nadolazećih stavki';
 }

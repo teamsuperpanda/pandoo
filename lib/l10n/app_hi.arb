@@ -122,5 +122,10 @@
     "noTagsYet": "अभी कोई टैग नहीं",
     "notificationPermissionTitle": "देय तिथि अनुस्मारक चालू करें",
     "notificationPermissionMessage": "जब समय वाले किसी आइटम का समय आए तो Pandoo आपको याद दिला सकता है। अनुस्मारक इस डिवाइस पर ही रहते हैं।",
-    "notificationPermissionAction": "सूचनाएँ चालू करें"
+    "notificationPermissionAction": "सूचनाएँ चालू करें",
+    "agendaTitle": "आज और आगामी",
+    "todayTab": "आज",
+    "upcomingTab": "आगामी",
+    "nothingDueToday": "आज कुछ भी बाकी नहीं",
+    "noUpcomingItems": "कोई आगामी आइटम नहीं"
 }

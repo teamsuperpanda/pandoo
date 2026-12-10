@@ -122,5 +122,10 @@
     "noTagsYet": "هنوز برچسبی وجود ندارد",
     "notificationPermissionTitle": "روشن کردن یادآورهای سررسید",
     "notificationPermissionMessage": "Pandoo می‌تواند وقتی زمان یک مورد با ساعت فرامی‌رسد به شما یادآوری کند. یادآورها روی این دستگاه می‌مانند.",
-    "notificationPermissionAction": "روشن کردن اعلان‌ها"
+    "notificationPermissionAction": "روشن کردن اعلان‌ها",
+    "agendaTitle": "امروز و آینده",
+    "todayTab": "امروز",
+    "upcomingTab": "آینده",
+    "nothingDueToday": "امروز چیزی سررسید نیست",
+    "noUpcomingItems": "موردی برای آینده نیست"
 }

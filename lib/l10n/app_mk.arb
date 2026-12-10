@@ -122,5 +122,10 @@
     "noTagsYet": "Сè уште нема ознаки",
     "notificationPermissionTitle": "Вклучи потсетници за рокови",
     "notificationPermissionMessage": "Pandoo може да ве потсети кога доаѓа времето на ставка со време. Потсетниците остануваат на овој уред.",
-    "notificationPermissionAction": "Вклучи известувања"
+    "notificationPermissionAction": "Вклучи известувања",
+    "agendaTitle": "Денес и претстојни",
+    "todayTab": "Денес",
+    "upcomingTab": "Претстојни",
+    "nothingDueToday": "Денес ништо нема",
+    "noUpcomingItems": "Нема претстојни ставки"
 }

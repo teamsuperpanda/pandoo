@@ -489,4 +489,19 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'Միացնել ծանուցումները';
+
+  @override
+  String get agendaTitle => 'Այսօր և առաջիկա';
+
+  @override
+  String get todayTab => 'Այսօր';
+
+  @override
+  String get upcomingTab => 'Առաջիկա';
+
+  @override
+  String get nothingDueToday => 'Այսօր ոչինչ չկա';
+
+  @override
+  String get noUpcomingItems => 'Առաջիկա տարրեր չկան';
 }

@@ -122,5 +122,10 @@
     "noTagsYet": "Nie ma jeszcze tagów",
     "notificationPermissionTitle": "Włącz przypomnienia o terminach",
     "notificationPermissionMessage": "Pandoo może przypomnieć, gdy nadejdzie czas elementu z godziną. Przypomnienia pozostają na tym urządzeniu.",
-    "notificationPermissionAction": "Włącz powiadomienia"
+    "notificationPermissionAction": "Włącz powiadomienia",
+    "agendaTitle": "Dzisiaj i nadchodzące",
+    "todayTab": "Dzisiaj",
+    "upcomingTab": "Nadchodzące",
+    "nothingDueToday": "Nic na dzisiaj",
+    "noUpcomingItems": "Brak nadchodzących elementów"
 }

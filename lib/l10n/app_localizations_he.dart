@@ -487,4 +487,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'הפעל התראות';
+
+  @override
+  String get agendaTitle => 'היום ובהמשך';
+
+  @override
+  String get todayTab => 'היום';
+
+  @override
+  String get upcomingTab => 'בהמשך';
+
+  @override
+  String get nothingDueToday => 'אין מה לעשות היום';
+
+  @override
+  String get noUpcomingItems => 'אין פריטים קרובים';
 }

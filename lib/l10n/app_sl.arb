@@ -122,5 +122,10 @@
     "noTagsYet": "Ni še oznak",
     "notificationPermissionTitle": "Vklopi opomnike za roke",
     "notificationPermissionMessage": "Pandoo vas lahko opomni, ko nastopi čas elementa z uro. Opomniki ostanejo v tej napravi.",
-    "notificationPermissionAction": "Vklopi obvestila"
+    "notificationPermissionAction": "Vklopi obvestila",
+    "agendaTitle": "Danes in prihajajoče",
+    "todayTab": "Danes",
+    "upcomingTab": "Prihajajoče",
+    "nothingDueToday": "Danes ni ničesar",
+    "noUpcomingItems": "Ni prihajajočih elementov"
 }

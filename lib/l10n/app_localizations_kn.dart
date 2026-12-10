@@ -490,4 +490,19 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get notificationPermissionAction => 'ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get agendaTitle => 'ಇಂದು ಮತ್ತು ಮುಂಬರುವ';
+
+  @override
+  String get todayTab => 'ಇಂದು';
+
+  @override
+  String get upcomingTab => 'ಮುಂಬರುವ';
+
+  @override
+  String get nothingDueToday => 'ಇಂದು ಏನೂ ಬಾಕಿ ಇಲ್ಲ';
+
+  @override
+  String get noUpcomingItems => 'ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ';
 }

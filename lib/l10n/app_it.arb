@@ -122,5 +122,10 @@
     "noTagsYet": "Ancora nessuna etichetta",
     "notificationPermissionTitle": "Attiva i promemoria per le scadenze",
     "notificationPermissionMessage": "Pandoo può ricordarti quando arriva l'ora di un elemento con un orario. I promemoria restano su questo dispositivo.",
-    "notificationPermissionAction": "Attiva le notifiche"
+    "notificationPermissionAction": "Attiva le notifiche",
+    "agendaTitle": "Oggi e prossimi",
+    "todayTab": "Oggi",
+    "upcomingTab": "Prossimi",
+    "nothingDueToday": "Niente in scadenza oggi",
+    "noUpcomingItems": "Nessun elemento prossimo"
 }

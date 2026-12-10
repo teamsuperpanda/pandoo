@@ -122,5 +122,10 @@
     "noTagsYet": "ยังไม่มีแท็ก",
     "notificationPermissionTitle": "เปิดการเตือนวันครบกำหนด",
     "notificationPermissionMessage": "Pandoo สามารถเตือนคุณเมื่อถึงเวลาของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น",
-    "notificationPermissionAction": "เปิดการแจ้งเตือน"
+    "notificationPermissionAction": "เปิดการแจ้งเตือน",
+    "agendaTitle": "วันนี้และกำลังจะมาถึง",
+    "todayTab": "วันนี้",
+    "upcomingTab": "กำลังจะมาถึง",
+    "nothingDueToday": "ไม่มีรายการครบกำหนดวันนี้",
+    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง"
 }

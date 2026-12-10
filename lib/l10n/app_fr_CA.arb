@@ -122,5 +122,10 @@
     "noTagsYet": "Aucune étiquette pour l'instant",
     "notificationPermissionTitle": "Activer les rappels d'échéance",
     "notificationPermissionMessage": "Pandoo peut vous rappeler quand un élément avec une heure arrive à échéance. Les rappels restent sur cet appareil.",
-    "notificationPermissionAction": "Activer les notifications"
+    "notificationPermissionAction": "Activer les notifications",
+    "agendaTitle": "Aujourd'hui et à venir",
+    "todayTab": "Aujourd'hui",
+    "upcomingTab": "À venir",
+    "nothingDueToday": "Rien de prévu aujourd'hui",
+    "noUpcomingItems": "Aucun élément à venir"
 }

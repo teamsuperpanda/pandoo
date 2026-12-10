@@ -122,5 +122,10 @@
     "noTagsYet": "இன்னும் குறிச்சொற்கள் இல்லை",
     "notificationPermissionTitle": "நிலுவைத் தேதி நினைவூட்டல்களை இயக்கு",
     "notificationPermissionMessage": "நேரத்துடன் கூடிய உருப்படியின் நேரம் வரும்போது Pandoo உங்களை நினைவூட்டும். நினைவூட்டல்கள் இந்தச் சாதனத்திலேயே இருக்கும்.",
-    "notificationPermissionAction": "அறிவிப்புகளை இயக்கு"
+    "notificationPermissionAction": "அறிவிப்புகளை இயக்கு",
+    "agendaTitle": "இன்று மற்றும் வரவிருக்கும்",
+    "todayTab": "இன்று",
+    "upcomingTab": "வரவிருக்கும்",
+    "nothingDueToday": "இன்று எதுவும் இல்லை",
+    "noUpcomingItems": "வரவிருக்கும் உருப்படிகள் இல்லை"
 }

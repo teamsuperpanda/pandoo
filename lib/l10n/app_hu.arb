@@ -122,5 +122,10 @@
     "noTagsYet": "Még nincsenek címkék",
     "notificationPermissionTitle": "Határidő-emlékeztetők bekapcsolása",
     "notificationPermissionMessage": "A Pandoo emlékeztethet, amikor egy időponttal rendelkező elem ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.",
-    "notificationPermissionAction": "Értesítések bekapcsolása"
+    "notificationPermissionAction": "Értesítések bekapcsolása",
+    "agendaTitle": "Ma és közelgő",
+    "todayTab": "Ma",
+    "upcomingTab": "Közelgő",
+    "nothingDueToday": "Mára nincs teendő",
+    "noUpcomingItems": "Nincsenek közelgő elemek"
 }
