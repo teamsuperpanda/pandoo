@@ -18,6 +18,7 @@ import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/content_width.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 
 /// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
@@ -34,6 +35,7 @@ class DetailScreen extends StatefulWidget {
     this.focusItemId,
     this.exportCsv,
     this.shareCsv,
+    this.embedded = false,
     super.key,
   });
 
@@ -55,6 +57,10 @@ class DetailScreen extends StatefulWidget {
   /// Hands the written file to the OS. Defaults to [shareCsvFile]; tests inject
   /// a spy so no platform channel is touched.
   final Future<void> Function(File file)? shareCsv;
+
+  /// Renders inside the two-pane layout: no [Scaffold] and no back button,
+  /// because the home screen owns the pane and the list sits beside it.
+  final bool embedded;
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -80,6 +86,16 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   @override
+  void didUpdateWidget(covariant DetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The list pane resolves the open list by id, so a rename made on a card
+    // arrives as a new title on the same state rather than a new screen.
+    if (oldWidget.listTitle != widget.listTitle) {
+      _currentListTitle = widget.listTitle;
+    }
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _addFocusNode.dispose();
@@ -99,87 +115,88 @@ class _DetailScreenState extends State<DetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        foregroundColor: theme.appBarTheme.foregroundColor,
-        elevation: theme.appBarTheme.elevation,
-        centerTitle: theme.appBarTheme.centerTitle,
-        title: Semantics(
-          button: true,
-          header: true,
-          label: '${context.l10n.renameList}: $_currentListTitle',
-          excludeSemantics: true,
+    final appBar = AppBar(
+      automaticallyImplyLeading: false,
+      backgroundColor: theme.appBarTheme.backgroundColor,
+      foregroundColor: theme.appBarTheme.foregroundColor,
+      elevation: theme.appBarTheme.elevation,
+      centerTitle: theme.appBarTheme.centerTitle,
+      title: Semantics(
+        button: true,
+        header: true,
+        label: '${context.l10n.renameList}: $_currentListTitle',
+        excludeSemantics: true,
+        onTap: () => _showRenameDialog(context),
+        child: GestureDetector(
           onTap: () => _showRenameDialog(context),
-          child: GestureDetector(
-            onTap: () => _showRenameDialog(context),
-            child: HeroTitle(
-              tag: widget.heroTag,
-              text: _currentListTitle,
-              style: theme.appBarTheme.titleTextStyle,
-            ),
+          child: HeroTitle(
+            tag: widget.heroTag,
+            text: _currentListTitle,
+            style: theme.appBarTheme.titleTextStyle,
           ),
         ),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: theme.appBarTheme.foregroundColor,
-          ),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.pop(context),
-        ),
-        actions: [
-          ValueListenableBuilder<Box<ListModel>>(
-            valueListenable: _storage.getBoxNotifier(),
-            builder: (context, box, _) {
-              final list = _storage.getList(_currentListTitle);
-              final hasCompletedItems =
-                  list?.items.any(
-                    (item) => item.isCompleted && !item.isArchived,
-                  ) ??
-                  false;
-
-              return IconButton(
-                icon: Icon(
-                  Icons.cleaning_services_rounded,
-                  color: hasCompletedItems
-                      ? theme.appBarTheme.foregroundColor
-                      : theme.appBarTheme.foregroundColor?.withAlpha(
-                          (255 * 0.38).round(),
-                        ),
-                ),
-                tooltip: context.l10n.cleanCompleted,
-                onPressed: hasCompletedItems
-                    ? () => _showCleanDialog(context, _storage)
-                    : null,
-              );
-            },
-          ),
-          PopupMenuButton<void>(
-            icon: Icon(
-              Icons.more_vert,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            tooltip: context.l10n.moreOptions,
-            itemBuilder: (context) => [
-              CheckedPopupMenuItem<void>(
-                checked: _sortByDueDate,
-                onTap: _toggleSortByDueDate,
-                child: Text(context.l10n.sortByDueDate),
-              ),
-              PopupMenuItem<void>(
-                onTap: () => unawaited(_exportCsv()),
-                child: Text(context.l10n.exportCsv),
-              ),
-              PopupMenuItem<void>(
-                onTap: () => unawaited(_openArchive()),
-                child: Text(context.l10n.archive),
-              ),
-            ],
-          ),
-        ],
       ),
-      body: SafeArea(
+      leading: widget.embedded
+          ? null
+          : IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: () => Navigator.pop(context),
+            ),
+      actions: [
+        ValueListenableBuilder<Box<ListModel>>(
+          valueListenable: _storage.getBoxNotifier(),
+          builder: (context, box, _) {
+            final list = _storage.getList(_currentListTitle);
+            final hasCompletedItems =
+                list?.items.any(
+                  (item) => item.isCompleted && !item.isArchived,
+                ) ??
+                false;
+
+            return IconButton(
+              icon: Icon(
+                Icons.cleaning_services_rounded,
+                color: hasCompletedItems
+                    ? theme.appBarTheme.foregroundColor
+                    : theme.appBarTheme.foregroundColor?.withAlpha(
+                        (255 * 0.38).round(),
+                      ),
+              ),
+              tooltip: context.l10n.cleanCompleted,
+              onPressed: hasCompletedItems
+                  ? () => _showCleanDialog(context, _storage)
+                  : null,
+            );
+          },
+        ),
+        PopupMenuButton<void>(
+          icon: Icon(Icons.more_vert, color: theme.appBarTheme.foregroundColor),
+          tooltip: context.l10n.moreOptions,
+          itemBuilder: (context) => [
+            CheckedPopupMenuItem<void>(
+              checked: _sortByDueDate,
+              onTap: _toggleSortByDueDate,
+              child: Text(context.l10n.sortByDueDate),
+            ),
+            PopupMenuItem<void>(
+              onTap: () => unawaited(_exportCsv()),
+              child: Text(context.l10n.exportCsv),
+            ),
+            PopupMenuItem<void>(
+              onTap: () => unawaited(_openArchive()),
+              child: Text(context.l10n.archive),
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final body = SafeArea(
+      child: ContentWidth(
         child: Column(
           children: [
             Padding(
@@ -230,6 +247,15 @@ class _DetailScreenState extends State<DetailScreen> {
           ],
         ),
       ),
+    );
+
+    if (!widget.embedded) return Scaffold(appBar: appBar, body: body);
+
+    return Column(
+      children: [
+        SizedBox(height: appBar.preferredSize.height, child: appBar),
+        Expanded(child: body),
+      ],
     );
   }
 

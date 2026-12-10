@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
 import 'package:pandoo/services/backup_service.dart';
@@ -15,6 +17,7 @@ import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/content_width.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -31,6 +34,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   bool _isRotatingForward = true;
   bool _reduceMotion = false;
   bool _creatingSample = false;
+  String? _selectedListId;
 
   bool get _shouldAnimateFab =>
       !_reduceMotion && SettingsService().getFabAnimation();
@@ -210,62 +214,62 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: theme.appBarTheme.backgroundColor,
-        foregroundColor: theme.appBarTheme.foregroundColor,
-        elevation: theme.appBarTheme.elevation,
-        centerTitle: theme.appBarTheme.centerTitle,
-        title: Semantics(
-          header: true,
-          child: Text(
-            context.l10n.appTitle,
-            style: theme.appBarTheme.titleTextStyle,
-          ),
+    final appBar = AppBar(
+      backgroundColor: theme.appBarTheme.backgroundColor,
+      foregroundColor: theme.appBarTheme.foregroundColor,
+      elevation: theme.appBarTheme.elevation,
+      centerTitle: theme.appBarTheme.centerTitle,
+      title: Semantics(
+        header: true,
+        child: Text(
+          context.l10n.appTitle,
+          style: theme.appBarTheme.titleTextStyle,
         ),
-        leading: ExcludeSemantics(
-          child: RotationTransition(
-            turns: _animation,
-            child: IconButton(
-              icon: Image.asset('assets/images/icon/icon.png', height: 36),
-              onPressed: () {
-                if (_reduceMotion) return;
-                if (_isRotatingForward) {
-                  _animationController.forward(from: 0);
-                } else {
-                  _animationController.reverse(from: 1);
-                }
-                _isRotatingForward = !_isRotatingForward;
-              },
-            ),
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: IconButton(
-              icon: Icon(
-                Icons.search,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.searchItems,
-              onPressed: _openSearch,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: IconButton(
-              icon: Icon(
-                Icons.settings,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.settings,
-              onPressed: () => _openSettings(context),
-            ),
-          ),
-        ],
       ),
-      body: SafeArea(
+      leading: ExcludeSemantics(
+        child: RotationTransition(
+          turns: _animation,
+          child: IconButton(
+            icon: Image.asset('assets/images/icon/icon.png', height: 36),
+            onPressed: () {
+              if (_reduceMotion) return;
+              if (_isRotatingForward) {
+                _animationController.forward(from: 0);
+              } else {
+                _animationController.reverse(from: 1);
+              }
+              _isRotatingForward = !_isRotatingForward;
+            },
+          ),
+        ),
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton(
+            icon: Icon(Icons.search, color: theme.appBarTheme.foregroundColor),
+            tooltip: context.l10n.searchItems,
+            onPressed: _openSearch,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton(
+            icon: Icon(
+              Icons.settings,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.settings,
+            onPressed: () => _openSettings(context),
+          ),
+        ),
+      ],
+    );
+
+    final onOpenListInPane = isTwoPane(context) ? _selectList : null;
+
+    final body = SafeArea(
+      child: ContentWidth(
         child: Column(
           children: [
             const _UnreadableRecordsBanner(),
@@ -276,7 +280,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   valueListenable: StorageService().getBoxNotifier(),
                   builder: (context, _, _) {
                     final isEmpty = StorageService().getAllLists().isEmpty;
-                    if (!isEmpty) return const ShowLists();
+                    if (!isEmpty) {
+                      return ShowLists(onOpenList: onOpenListInPane);
+                    }
                     if (!SettingsService().getOnboardingDismissed()) {
                       return FirstRunView(
                         onCreateList: _createList,
@@ -292,18 +298,113 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ],
         ),
       ),
-      floatingActionButton: AnimatedBuilder(
-        animation: _fabAnimation,
-        builder: (context, child) =>
-            Transform.rotate(angle: _fabAnimation.value, child: child),
-        child: FloatingActionButton(
-          tooltip: context.l10n.addNewList,
-          onPressed: _createList,
-          child: Semantics(
-            label: context.l10n.addNewList,
-            child: const Icon(Icons.add),
+    );
+
+    final fab = AnimatedBuilder(
+      animation: _fabAnimation,
+      builder: (context, child) =>
+          Transform.rotate(angle: _fabAnimation.value, child: child),
+      child: FloatingActionButton(
+        tooltip: context.l10n.addNewList,
+        onPressed: _createList,
+        child: Semantics(
+          label: context.l10n.addNewList,
+          child: const Icon(Icons.add),
+        ),
+      ),
+    );
+
+    if (!isTwoPane(context)) {
+      return Scaffold(appBar: appBar, body: body, floatingActionButton: fab);
+    }
+
+    return PopScope(
+      canPop: _selectedListId == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() => _selectedListId = null);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Row(
+            children: [
+              SizedBox(
+                width: listPaneWidth,
+                child: Stack(
+                  children: [
+                    Column(
+                      children: [
+                        SizedBox(
+                          height: appBar.preferredSize.height,
+                          child: appBar,
+                        ),
+                        Expanded(child: body),
+                      ],
+                    ),
+                    Positioned(right: 16, bottom: 16, child: fab),
+                  ],
+                ),
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: _buildDetailPane(context)),
+            ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _selectList(String name) {
+    final list = StorageService().getList(name);
+    if (list == null) return;
+    setState(() => _selectedListId = list.id);
+  }
+
+  ListModel? _listById(String id) {
+    for (final list in StorageService().getAllLists()) {
+      if (list.id == id) return list;
+    }
+    return null;
+  }
+
+  /// Drops a selection whose list was deleted, so a new list cannot inherit it.
+  void _clearSelectionAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _selectedListId = null);
+    });
+  }
+
+  Widget _buildDetailPane(BuildContext context) {
+    final selectedId = _selectedListId;
+    return ValueListenableBuilder(
+      valueListenable: StorageService().getBoxNotifier(),
+      builder: (context, _, _) {
+        final list = selectedId == null ? null : _listById(selectedId);
+        if (list == null) {
+          if (selectedId != null) _clearSelectionAfterFrame();
+          return const _EmptyDetailPane();
+        }
+        return DetailScreen(
+          key: ValueKey(list.id),
+          listTitle: list.name,
+          embedded: true,
+        );
+      },
+    );
+  }
+}
+
+/// Holds the detail pane before a list is opened.
+class _EmptyDetailPane extends StatelessWidget {
+  const _EmptyDetailPane();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Icon(
+        Icons.checklist_rounded,
+        size: 72,
+        color: Theme.of(context).colorScheme.outlineVariant,
       ),
     );
   }
