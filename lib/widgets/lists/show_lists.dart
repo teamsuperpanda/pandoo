@@ -111,6 +111,12 @@ class ShowListsState extends State<ShowLists> {
                   );
                   return;
                 }
+                if (removed != null) {
+                  final notifications = NotificationService();
+                  for (final item in removed.items) {
+                    await notifications.cancelItem(item.id);
+                  }
+                }
                 unawaited(HapticFeedback.mediumImpact());
                 if (!mounted || removed == null) return;
                 setState(() {});
@@ -160,10 +166,7 @@ class ShowListsState extends State<ShowLists> {
                       message: l10n.listExistsMessage(newName),
                     );
                   case StorageSuccess():
-                    final renamed = _storage.getList(newName);
-                    if (renamed != null) {
-                      await NotificationService().syncList(renamed);
-                    }
+                    await NotificationService().syncWindow();
                 }
               },
             );

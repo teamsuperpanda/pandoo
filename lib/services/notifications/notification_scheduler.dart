@@ -44,15 +44,36 @@ int notificationIdForItem(String itemId) {
   return hash & 0x7FFFFFFF;
 }
 
+/// iOS keeps only the 64 soonest pending notifications per app, so the window
+/// never schedules more than this.
+const int maxPendingNotifications = 64;
+
+/// Reminders are only scheduled this far ahead. The window is re-armed on each
+/// open, so an item due later still gets a reminder once it comes into range.
+const Duration reminderWindow = Duration(days: 14);
+
 /// Everything the app needs from the notification backend.
 abstract class NotificationScheduler {
   Future<void> initialize();
 
   Future<bool> requestPermission();
 
+  /// Whether the platform can deliver exact alarms. Android denies this by
+  /// default on API 31+, so a sweep reads it once and passes the answer to
+  /// [schedule], which falls back to inexact when it is false.
+  Future<bool> canScheduleExact();
+
+  /// Asks Android for the exact-alarm permission; a no-op elsewhere.
+  Future<bool> requestExactPermission();
+
   Future<bool> notificationsEnabled();
 
-  Future<void> schedule(ItemDueNotification notification);
+  /// [exact] is [canScheduleExact]'s answer for the sweep this reminder
+  /// belongs to, so a batch costs one platform read rather than one each.
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  });
 
   Future<void> cancel(int id);
 

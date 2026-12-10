@@ -5,12 +5,16 @@ import 'package:pandoo/services/notifications/notification_scheduler.dart';
 /// In-memory [NotificationScheduler]: no device or platform channel needed.
 class FakeNotificationScheduler implements NotificationScheduler {
   final List<ItemDueNotification> scheduled = [];
+  final List<bool> scheduledExact = [];
   final List<int> cancelled = [];
   final StreamController<String> _taps = StreamController<String>.broadcast();
 
   bool initialized = false;
   bool permissionGranted = true;
   bool enabled = true;
+  bool exactAllowed = false;
+  int exactChecks = 0;
+  bool exactPermissionRequested = false;
   bool settingsOpened = false;
   String? launchPayload;
 
@@ -24,11 +28,28 @@ class FakeNotificationScheduler implements NotificationScheduler {
   Future<bool> requestPermission() async => permissionGranted;
 
   @override
+  Future<bool> canScheduleExact() async {
+    exactChecks++;
+    return exactAllowed;
+  }
+
+  @override
+  Future<bool> requestExactPermission() async {
+    exactPermissionRequested = true;
+    return exactAllowed;
+  }
+
+  @override
   Future<bool> notificationsEnabled() async => enabled;
 
   @override
-  Future<void> schedule(ItemDueNotification notification) async =>
-      scheduled.add(notification);
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async {
+    scheduled.add(notification);
+    scheduledExact.add(exact);
+  }
 
   @override
   Future<void> cancel(int id) async => cancelled.add(id);

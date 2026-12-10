@@ -3,20 +3,35 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/notifications/notification_scheduler.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
 
+import '../../helpers/fake_notification_scheduler.dart';
 import '../../helpers/widget_wrapper.dart';
 import '../helpers/mock_box.dart';
 
 void main() {
   group('ShowLists Widget', () {
     late MockBox mockBox;
+    late FakeNotificationScheduler scheduler;
+    late NotificationService previousService;
 
     setUp(() {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      scheduler = FakeNotificationScheduler();
+      previousService = NotificationService.overrideInstance;
+      NotificationService.overrideInstance = NotificationService.withScheduler(
+        scheduler,
+      );
+    });
+
+    tearDown(() async {
+      NotificationService.overrideInstance = previousService;
+      await scheduler.dispose();
     });
 
     testWidgets('renders empty list when no lists exist', (tester) async {
@@ -206,6 +221,33 @@ void main() {
       expect(restored.pinned, isTrue);
       expect(restored.items.map((item) => item.text), ['Milk', 'Bread']);
       expect(find.text('Shopping'), findsOneWidget);
+    });
+
+    testWidgets("deleting a list cancels its items' reminders", (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10, 10)),
+            TodoItem(text: 'Bread', dueDate: DateTime(2026, 12, 10, 11)),
+          ],
+        ),
+      );
+      final ids = StorageService()
+          .getList('Shopping')!
+          .items
+          .map((item) => notificationIdForItem(item.id));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      tester.widget<ListCard>(find.byType(ListCard)).onDelete();
+      await tester.pumpAndSettle();
+
+      expect(scheduler.cancelled, unorderedEquals(ids));
     });
 
     testWidgets('first launch with an empty box renders no cards', (

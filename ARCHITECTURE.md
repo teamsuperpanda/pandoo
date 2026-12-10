@@ -72,6 +72,7 @@ pandoo/
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
+│   │   │   ├── notification_window_keeper.dart # Re-arms the window when the app resumes
 │   │   │   └── notification_service.dart  # Which items get a reminder, and tap to list routing
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
@@ -291,6 +292,52 @@ target is gone. The scheme is registered in `AndroidManifest.xml` and
 
 No state management package. Widgets subscribe to Hive through
 `ValueListenableBuilder` and to settings through `SettingsService().notifier`.
+
+### 3.6. Due Reminders
+
+`NotificationService` owns which items get a reminder. An item earns one when
+it has a due time, is open, its due instant is still ahead, and it falls inside
+a rolling 14-day window (`reminderWindow`). Nothing further out is ever
+scheduled: a due date can move, and a pending alarm for a date months away
+would only waste one of the platform's limited slots.
+
+The window is re-armed, not merely topped up. `syncWindow` gathers every
+earned reminder, sorts by due instant, keeps the soonest
+`maxPendingNotifications` (64, the iOS cap), and cancels the rest. It is the
+only reminder path, so the cap has one owner: it runs on app start (`main`), on
+every return to the foreground (`NotificationWindowKeeper` observing
+`AppLifecycleState.resumed`), after a backup import, and after any edit that
+changes a reminder (a due time, a completion, a delete undo or a list rename).
+The soonest-first order is what makes the cap safe on iOS: the
+OS drops pending notifications past 64, so the ones that survive are the ones
+due first.
+
+Android exact alarms are optional. `syncWindow` reads
+`NotificationService.canScheduleExact()` once per sweep and passes the answer to
+`LocalNotificationScheduler.schedule`, which uses `exactAllowWhileIdle` when
+granted and `inexactAllowWhileIdle` otherwise, so a missing
+`SCHEDULE_EXACT_ALARM` grant degrades the reminder time instead of dropping the
+reminder, and a batch of reminders costs one platform read rather than one
+each. The permission is declared in the manifest, requested once notification
+permission is granted, and offered again from the settings row when an earlier
+grant left it missing. Android 13+ `POST_NOTIFICATIONS` is requested through
+the same flow, and a denial falls back to the notification settings screen.
+Exact alarm availability is exposed by `NotificationService.canScheduleExact()`.
+
+Reboots need no Dart work. The manifest registers the plugin's
+`ScheduledNotificationBootReceiver` for `BOOT_COMPLETED` and
+`MY_PACKAGE_REPLACED`, and the plugin re-registers the alarms it persisted,
+with the exact or inexact mode each was scheduled with. The Dart side only
+re-arms the rolling window, which is why app start and resume are the
+mechanism and a separate boot handler would duplicate the plugin.
+
+iOS behaviour to document, not to code around: only the next 64 pending
+notifications survive, so the window caps at 64 and orders soonest first; a
+denied permission leaves reminders unscheduled until it is re-enabled, and the
+app never reschedules behind the user's back; delivery can drift by seconds to
+minutes because the system coalesces alarms, which inexact mode widens. A
+timezone change does not move a reminder because due instants are scheduled in
+UTC.
 
 ## 4. Module Boundary Convention
 

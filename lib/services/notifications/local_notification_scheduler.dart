@@ -53,10 +53,7 @@ class LocalNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<bool> requestPermission() async {
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
+    final android = _android;
     if (android != null) {
       return await android.requestNotificationsPermission() ?? false;
     }
@@ -76,11 +73,27 @@ class LocalNotificationScheduler implements NotificationScheduler {
   }
 
   @override
+  Future<bool> canScheduleExact() async {
+    final android = _android;
+    if (android == null) return false;
+    return await android.canScheduleExactNotifications() ?? false;
+  }
+
+  @override
+  Future<bool> requestExactPermission() async {
+    final android = _android;
+    if (android == null) return false;
+    return await android.requestExactAlarmsPermission() ?? false;
+  }
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  @override
   Future<bool> notificationsEnabled() async {
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
+    final android = _android;
     if (android != null) return await android.areNotificationsEnabled() ?? true;
     final ios = _plugin
         .resolvePlatformSpecificImplementation<
@@ -91,7 +104,10 @@ class LocalNotificationScheduler implements NotificationScheduler {
   }
 
   @override
-  Future<void> schedule(ItemDueNotification notification) async {
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async {
     await initialize();
     await _plugin.zonedSchedule(
       id: notification.id,
@@ -102,9 +118,9 @@ class LocalNotificationScheduler implements NotificationScheduler {
         android: _androidDetails,
         iOS: DarwinNotificationDetails(),
       ),
-      // Inexact avoids the exact-alarm permission; the rolling window that
-      // needs it is a separate change.
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: exact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
       payload: notification.payload,
     );
   }

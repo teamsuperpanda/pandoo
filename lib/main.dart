@@ -13,6 +13,7 @@ import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/screens/startup_error_screen.dart';
 import 'package:pandoo/services/deep_link_service.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
+import 'package:pandoo/services/notifications/notification_window_keeper.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -33,7 +34,7 @@ void main() async {
 
   if (startupError == null) {
     await NotificationService().init();
-    unawaited(NotificationService().syncAll());
+    unawaited(NotificationService().syncWindow());
     runApp(const MyApp());
   } else {
     runApp(StartupErrorApp(diagnostics: startupError));
@@ -130,20 +131,22 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     final links = DeepLinkService();
-    return ValueListenableBuilder<Settings>(
-      valueListenable: SettingsService().notifier,
-      builder: (context, settings, _) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Pandoo',
-        navigatorKey: links.navigatorKey,
-        theme: AppTheme.light(accent: AppAccent.fromName(settings.accent)),
-        darkTheme: AppTheme.dark(accent: AppAccent.fromName(settings.accent)),
-        themeMode: settings.theme,
-        locale: settings.locale,
-        localeListResolutionCallback: resolveAppLocale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const HomeScreen(),
+    return NotificationWindowKeeper(
+      child: ValueListenableBuilder<Settings>(
+        valueListenable: SettingsService().notifier,
+        builder: (context, settings, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Pandoo',
+          navigatorKey: links.navigatorKey,
+          theme: AppTheme.light(accent: AppAccent.fromName(settings.accent)),
+          darkTheme: AppTheme.dark(accent: AppAccent.fromName(settings.accent)),
+          themeMode: settings.theme,
+          locale: settings.locale,
+          localeListResolutionCallback: resolveAppLocale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const HomeScreen(),
+        ),
       ),
     );
   }
