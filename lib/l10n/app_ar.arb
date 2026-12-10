@@ -134,5 +134,10 @@
     "quickAddHint": "مهمة، مثل غدًا 17:00",
     "quickAddList": "قائمة",
     "quickAddNoDate": "بلا تاريخ",
-    "quickAddSave": "إضافة"
+    "quickAddSave": "إضافة",
+    "customizeList": "تخصيص القائمة",
+    "listIcon": "أيقونة",
+    "listColor": "لون",
+    "listDefault": "افتراضي",
+    "save": "حفظ"
 }

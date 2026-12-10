@@ -134,5 +134,10 @@
     "quickAddHint": "Tâche, ex. demain 17:00",
     "quickAddList": "Liste",
     "quickAddNoDate": "Sans date",
-    "quickAddSave": "Ajouter"
+    "quickAddSave": "Ajouter",
+    "customizeList": "Personnaliser la liste",
+    "listIcon": "Icône",
+    "listColor": "Couleur",
+    "listDefault": "Par défaut",
+    "save": "Enregistrer"
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "Úloha, napr. zajtra 17:00",
     "quickAddList": "Zoznam",
     "quickAddNoDate": "Bez dátumu",
-    "quickAddSave": "Pridať"
+    "quickAddSave": "Pridať",
+    "customizeList": "Prispôsobiť zoznam",
+    "listIcon": "Ikona",
+    "listColor": "Farba",
+    "listDefault": "Predvolené",
+    "save": "Uložiť"
 }

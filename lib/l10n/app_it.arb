@@ -134,5 +134,10 @@
     "quickAddHint": "Attività, ad es. domani 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Nessuna data",
-    "quickAddSave": "Aggiungi"
+    "quickAddSave": "Aggiungi",
+    "customizeList": "Personalizza elenco",
+    "listIcon": "Icona",
+    "listColor": "Colore",
+    "listDefault": "Predefinito",
+    "save": "Salva"
 }

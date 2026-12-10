@@ -522,4 +522,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Hozzáadás';
+
+  @override
+  String get customizeList => 'Lista testreszabása';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Szín';
+
+  @override
+  String get listDefault => 'Alapértelmezett';
+
+  @override
+  String get save => 'Mentés';
 }

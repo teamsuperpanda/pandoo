@@ -522,4 +522,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Lägg till';
+
+  @override
+  String get customizeList => 'Anpassa lista';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Färg';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Spara';
 }

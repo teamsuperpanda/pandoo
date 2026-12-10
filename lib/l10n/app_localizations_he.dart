@@ -520,4 +520,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get quickAddSave => 'הוסף';
+
+  @override
+  String get customizeList => 'התאמת רשימה';
+
+  @override
+  String get listIcon => 'סמל';
+
+  @override
+  String get listColor => 'צבע';
+
+  @override
+  String get listDefault => 'ברירת מחדל';
+
+  @override
+  String get save => 'שמור';
 }

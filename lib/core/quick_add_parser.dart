@@ -88,8 +88,9 @@ class _DateHit {
 ///
 /// Recognises `today`, `tomorrow`, `in N days`, an English weekday name (the
 /// next such weekday, never today) and an optional time (`5pm`, `9am`,
-/// `17:30`, with an optional leading `at`). A time without a date means today.
-/// The recognised phrase is removed from the title.
+/// `17:30`, with an optional leading `at`). A time without a date means today,
+/// or tomorrow when that time has already passed. The recognised phrase is
+/// removed from the title.
 QuickAddResult parseQuickAdd(String raw, {required DateTime now}) {
   final collapsed = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
   if (collapsed.isEmpty) {
@@ -125,9 +126,19 @@ QuickAddResult parseQuickAdd(String raw, {required DateTime now}) {
 
   final offset = date?.dayOffset ?? 0;
   final day = DateTime(today.year, today.month, today.day + offset);
-  final dueDate = time == null
+  var dueDate = time == null
       ? day
       : DateTime(day.year, day.month, day.day, time.hour, time.minute);
+  // A bare time that has already gone means the next one, not an overdue item.
+  if (time != null && date == null && !dueDate.isAfter(now)) {
+    dueDate = DateTime(
+      dueDate.year,
+      dueDate.month,
+      dueDate.day + 1,
+      dueDate.hour,
+      dueDate.minute,
+    );
+  }
   final title = _cleanTitle(remaining);
 
   return QuickAddResult(

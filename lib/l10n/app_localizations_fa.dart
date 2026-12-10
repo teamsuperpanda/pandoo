@@ -521,4 +521,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get quickAddSave => 'افزودن';
+
+  @override
+  String get customizeList => 'سفارشی‌سازی فهرست';
+
+  @override
+  String get listIcon => 'نماد';
+
+  @override
+  String get listColor => 'رنگ';
+
+  @override
+  String get listDefault => 'پیش‌فرض';
+
+  @override
+  String get save => 'ذخیره';
 }

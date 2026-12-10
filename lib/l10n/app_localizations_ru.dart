@@ -523,4 +523,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Добавить';
+
+  @override
+  String get customizeList => 'Настроить список';
+
+  @override
+  String get listIcon => 'Значок';
+
+  @override
+  String get listColor => 'Цвет';
+
+  @override
+  String get listDefault => 'По умолчанию';
+
+  @override
+  String get save => 'Сохранить';
 }

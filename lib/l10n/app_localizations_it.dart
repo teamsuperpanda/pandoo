@@ -523,4 +523,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Aggiungi';
+
+  @override
+  String get customizeList => 'Personalizza elenco';
+
+  @override
+  String get listIcon => 'Icona';
+
+  @override
+  String get listColor => 'Colore';
+
+  @override
+  String get listDefault => 'Predefinito';
+
+  @override
+  String get save => 'Salva';
 }

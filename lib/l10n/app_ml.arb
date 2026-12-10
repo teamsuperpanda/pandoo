@@ -134,5 +134,10 @@
     "quickAddHint": "ജോലി, ഉദാ. നാളെ 17:00",
     "quickAddList": "പട്ടിക",
     "quickAddNoDate": "തീയതിയില്ല",
-    "quickAddSave": "ചേർക്കുക"
+    "quickAddSave": "ചേർക്കുക",
+    "customizeList": "ലിസ്റ്റ് ഇഷ്ടാനുസൃതമാക്കുക",
+    "listIcon": "ഐക്കൺ",
+    "listColor": "നിറം",
+    "listDefault": "സ്ഥിരസ്ഥിതി",
+    "save": "സംരക്ഷിക്കുക"
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "Feladat, pl. holnap 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Nincs dátum",
-    "quickAddSave": "Hozzáadás"
+    "quickAddSave": "Hozzáadás",
+    "customizeList": "Lista testreszabása",
+    "listIcon": "Ikon",
+    "listColor": "Szín",
+    "listDefault": "Alapértelmezett",
+    "save": "Mentés"
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "Görev, ör. yarın 17:00",
     "quickAddList": "Liste",
     "quickAddNoDate": "Tarih yok",
-    "quickAddSave": "Ekle"
+    "quickAddSave": "Ekle",
+    "customizeList": "Listeyi özelleştir",
+    "listIcon": "Simge",
+    "listColor": "Renk",
+    "listDefault": "Varsayılan",
+    "save": "Kaydet"
 }

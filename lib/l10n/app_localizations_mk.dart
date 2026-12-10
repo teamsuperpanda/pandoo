@@ -523,4 +523,19 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Додај';
+
+  @override
+  String get customizeList => 'Приспособи ја листата';
+
+  @override
+  String get listIcon => 'Икона';
+
+  @override
+  String get listColor => 'Боја';
+
+  @override
+  String get listDefault => 'Стандардно';
+
+  @override
+  String get save => 'Зачувај';
 }

@@ -99,7 +99,8 @@ words are recognised:
 - `today`, `tomorrow`
 - `in N days`
 - a weekday name or abbreviation (`fri`, `friday`), meaning the next one
-- an optional time: `5pm`, `9am`, `17:30`, with an optional leading `at`
+- an optional time: `5pm`, `9am`, `17:30`, with an optional leading `at`; a
+  time on its own means today, or tomorrow once that time has passed
 
 The recognised phrase is removed from the title and the due date is shown
 beside it. Anything the parser does not recognise stays in the title, so an

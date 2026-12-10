@@ -7,6 +7,16 @@ const double twoPaneBreakpoint = 840;
 /// Width of the list pane while the detail pane is beside it.
 const double listPaneWidth = 360;
 
+/// Width below which, or text scale above which, the home app bar moves the
+/// quick-add and settings actions into an overflow menu so the title keeps its
+/// room.
+const double compactAppBarWidth = 400;
+const double compactAppBarTextScale = 1.1;
+
+bool useCompactAppBar(BuildContext context) =>
+    MediaQuery.sizeOf(context).width < compactAppBarWidth ||
+    MediaQuery.textScalerOf(context).scale(1) > compactAppBarTextScale;
+
 /// Longest a single column of content grows. Anything wider is centred instead
 /// of stretched across the screen.
 const double maxContentWidth = 600;

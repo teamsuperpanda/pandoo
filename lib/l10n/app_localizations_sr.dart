@@ -522,4 +522,19 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Додај';
+
+  @override
+  String get customizeList => 'Прилагоди листу';
+
+  @override
+  String get listIcon => 'Икона';
+
+  @override
+  String get listColor => 'Боја';
+
+  @override
+  String get listDefault => 'Подразумевано';
+
+  @override
+  String get save => 'Сачувај';
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "कार्य, उदा. उद्या 17:00",
     "quickAddList": "यादी",
     "quickAddNoDate": "तारीख नाही",
-    "quickAddSave": "जोडा"
+    "quickAddSave": "जोडा",
+    "customizeList": "यादी सानुकूलित करा",
+    "listIcon": "चिन्ह",
+    "listColor": "रंग",
+    "listDefault": "डीफॉल्ट",
+    "save": "जतन करा"
 }

@@ -376,6 +376,49 @@ void main() {
       expect(find.byType(Hero), findsNothing);
     });
 
+    testWidgets('customizing a card stores the icon and colour', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Customize list'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('listStyleColor-purple')));
+      await tester.tap(find.byKey(const Key('listStyleIcon-book')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      final list = StorageService().getList('Shopping')!;
+      expect(list.icon, 'book');
+      expect(list.color, const Color(0xFF9C27B0).toARGB32());
+      expect(find.byIcon(Icons.menu_book_outlined), findsOneWidget);
+    });
+
+    testWidgets('a card with an icon carries an icon Hero', (tester) async {
+      await mockBox.putList(
+        ListModel(name: 'Shopping', order: 0, icon: 'star'),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final heros = tester.widgetList<Hero>(find.byType(Hero));
+      expect(
+        heros.map((hero) => hero.tag),
+        contains('${StorageService().getList('Shopping')!.id}-icon'),
+      );
+    });
+
     testWidgets('skips the title Hero under iOS reduce motion', (tester) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(reduceMotion: true);

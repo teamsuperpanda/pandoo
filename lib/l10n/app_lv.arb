@@ -134,5 +134,10 @@
     "quickAddHint": "Uzdevums, piem. rīt 17:00",
     "quickAddList": "Saraksts",
     "quickAddNoDate": "Bez datuma",
-    "quickAddSave": "Pievienot"
+    "quickAddSave": "Pievienot",
+    "customizeList": "Pielāgot sarakstu",
+    "listIcon": "Ikona",
+    "listColor": "Krāsa",
+    "listDefault": "Noklusējums",
+    "save": "Saglabāt"
 }

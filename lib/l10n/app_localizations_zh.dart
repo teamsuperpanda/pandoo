@@ -516,6 +516,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quickAddSave => '添加';
+
+  @override
+  String get customizeList => '自定义列表';
+
+  @override
+  String get listIcon => '图标';
+
+  @override
+  String get listColor => '颜色';
+
+  @override
+  String get listDefault => '默认';
+
+  @override
+  String get save => '保存';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -843,6 +858,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get quickAddSave => '添加';
+
+  @override
+  String get customizeList => '自定义列表';
+
+  @override
+  String get listIcon => '图标';
+
+  @override
+  String get listColor => '颜色';
+
+  @override
+  String get listDefault => '默认';
+
+  @override
+  String get save => '保存';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1170,6 +1200,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get quickAddSave => '新增';
+
+  @override
+  String get customizeList => '自訂列表';
+
+  @override
+  String get listIcon => '圖示';
+
+  @override
+  String get listColor => '顏色';
+
+  @override
+  String get listDefault => '預設';
+
+  @override
+  String get save => '儲存';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1497,4 +1542,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get quickAddSave => '新增';
+
+  @override
+  String get customizeList => '自訂清單';
+
+  @override
+  String get listIcon => '圖示';
+
+  @override
+  String get listColor => '顏色';
+
+  @override
+  String get listDefault => '預設';
+
+  @override
+  String get save => '儲存';
 }

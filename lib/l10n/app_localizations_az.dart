@@ -522,4 +522,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Əlavə et';
+
+  @override
+  String get customizeList => 'Siyahını fərdiləşdir';
+
+  @override
+  String get listIcon => 'İkon';
+
+  @override
+  String get listColor => 'Rəng';
+
+  @override
+  String get listDefault => 'Standart';
+
+  @override
+  String get save => 'Yadda saxla';
 }

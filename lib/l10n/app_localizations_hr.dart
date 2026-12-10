@@ -522,4 +522,19 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Dodaj';
+
+  @override
+  String get customizeList => 'Prilagodi popis';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Boja';
+
+  @override
+  String get listDefault => 'Zadano';
+
+  @override
+  String get save => 'Spremi';
 }

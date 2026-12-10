@@ -14,11 +14,16 @@ class ListModel {
     List<TodoItem>? items,
     this.pinned = false,
     String? id,
+    this.icon,
+    this.color,
   }) : id = id ?? newListId(),
        items = items ?? [];
 
   /// Maximum length of a list name after trimming.
   static const int maxNameLength = 80;
+
+  /// Longest stored icon value: a Material icon key or a few emoji.
+  static const int maxIconLength = 16;
 
   /// The `lists` box key. Names are not unique identifiers: renaming a list
   /// must not move it, so every record carries a stable id instead.
@@ -37,12 +42,31 @@ class ListModel {
   @HiveField(3)
   final bool pinned;
 
+  /// A Material icon key from `core/list_style.dart`, an emoji, or null for
+  /// the default look. A record written before lists had icons (no field 5)
+  /// decodes as null.
+  @HiveField(5)
+  final String? icon;
+
+  /// The list accent as an ARGB int, or null for the theme primary. A record
+  /// written before lists had colours (no field 6) decodes as null.
+  @HiveField(6)
+  final int? color;
+
+  /// Whether the list carries a custom look, so an unstyled list renders
+  /// exactly as it did before this existed.
+  bool get hasStyle => icon != null || color != null;
+
   ListModel copyWith({
     String? id,
     String? name,
     List<TodoItem>? items,
     int? order,
     bool? pinned,
+    String? icon,
+    bool clearIcon = false,
+    int? color,
+    bool clearColor = false,
   }) {
     return ListModel(
       id: id ?? this.id,
@@ -50,6 +74,8 @@ class ListModel {
       order: order ?? this.order,
       items: items ?? this.items,
       pinned: pinned ?? this.pinned,
+      icon: clearIcon ? null : icon ?? this.icon,
+      color: clearColor ? null : color ?? this.color,
     );
   }
 }

@@ -22,12 +22,20 @@ void main() {
       expect(result.dueDate, DateTime(2026, 12, 10, 17, 30));
     });
 
-    test('reads a time without a date as today', () {
-      final result = parseQuickAdd('Standup 9am', now: now);
+    test('reads a future time without a date as today', () {
+      final result = parseQuickAdd('Standup 11am', now: now);
 
       expect(result.title, 'Standup');
       expect(result.hasDueTime, isTrue);
-      expect(result.dueDate, DateTime(2026, 12, 10, 9));
+      expect(result.dueDate, DateTime(2026, 12, 10, 11));
+    });
+
+    test('rolls a bare time that already passed to tomorrow', () {
+      final result = parseQuickAdd('Walk 5pm', now: DateTime(2026, 12, 10, 18));
+
+      expect(result.title, 'Walk');
+      expect(result.dueDate, DateTime(2026, 12, 11, 17));
+      expect(result.hasDueTime, isTrue);
     });
 
     test('drops a leading "at" from the time phrase', () {

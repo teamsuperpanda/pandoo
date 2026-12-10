@@ -134,5 +134,10 @@
     "quickAddHint": "Uppgift, t.ex. i morgon 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Inget datum",
-    "quickAddSave": "Lägg till"
+    "quickAddSave": "Lägg till",
+    "customizeList": "Anpassa lista",
+    "listIcon": "Ikon",
+    "listColor": "Färg",
+    "listDefault": "Standard",
+    "save": "Spara"
 }

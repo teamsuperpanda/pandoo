@@ -134,5 +134,10 @@
     "quickAddHint": "დავალება, მაგ. ხვალ 17:00",
     "quickAddList": "სია",
     "quickAddNoDate": "თარიღის გარეშე",
-    "quickAddSave": "დამატება"
+    "quickAddSave": "დამატება",
+    "customizeList": "სიის მორგება",
+    "listIcon": "ხატულა",
+    "listColor": "ფერი",
+    "listDefault": "ნაგულისხმევი",
+    "save": "შენახვა"
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -20,16 +21,9 @@ void main() {
   Future<void> pumpQuickAdd(
     WidgetTester tester, {
     String initialText = '',
-    String? initialListName,
   }) async {
     await tester.pumpWidget(
-      wrapWithMaterialApp(
-        QuickAddScreen(
-          initialText: initialText,
-          initialListName: initialListName,
-          now: now,
-        ),
-      ),
+      wrapWithMaterialApp(QuickAddScreen(initialText: initialText, now: now)),
     );
     await tester.pumpAndSettle();
   }
@@ -99,13 +93,46 @@ void main() {
     expect(StorageService().getList('Beta')!.items.single.text, 'Call mum');
   });
 
-  testWidgets('preselects the requested list', (tester) async {
-    await pumpQuickAdd(tester, initialText: 'Milk', initialListName: 'Beta');
+  testWidgets('a shared line longer than an item is cut before it is shown', (
+    tester,
+  ) async {
+    final long = 'a' * (TodoItem.maxTextLength + 40);
+    await pumpQuickAdd(tester, initialText: long);
+
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('quickAddField')))
+          .controller!
+          .text,
+      hasLength(TodoItem.maxTextLength),
+    );
 
     await tester.tap(find.byKey(const Key('quickAddSave')));
     await tester.pumpAndSettle();
 
-    expect(StorageService().getList('Beta')!.items.single.text, 'Milk');
+    expect(
+      StorageService().getList('Alpha')!.items.single.text,
+      hasLength(TodoItem.maxTextLength),
+    );
+    expect(find.text('Could not save'), findsNothing);
+  });
+
+  testWidgets('cannot save more than the item limit', (tester) async {
+    await pumpQuickAdd(tester);
+
+    await tester.enterText(
+      find.byKey(const Key('quickAddField')),
+      'b' * (TodoItem.maxTextLength + 1),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('quickAddField')))
+          .controller!
+          .text,
+      hasLength(TodoItem.maxTextLength),
+    );
   });
 
   testWidgets('shows an error and stays open when the save fails', (

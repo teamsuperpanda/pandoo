@@ -134,5 +134,10 @@
     "quickAddHint": "할 일, 예: 내일 17:00",
     "quickAddList": "목록",
     "quickAddNoDate": "날짜 없음",
-    "quickAddSave": "추가"
+    "quickAddSave": "추가",
+    "customizeList": "목록 맞춤설정",
+    "listIcon": "아이콘",
+    "listColor": "색상",
+    "listDefault": "기본값",
+    "save": "저장"
 }

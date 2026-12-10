@@ -524,4 +524,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Lisa';
+
+  @override
+  String get customizeList => 'Kohanda nimekirja';
+
+  @override
+  String get listIcon => 'Ikoon';
+
+  @override
+  String get listColor => 'Värv';
+
+  @override
+  String get listDefault => 'Vaikeväärtus';
+
+  @override
+  String get save => 'Salvesta';
 }

@@ -524,6 +524,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Adicionar';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Ícone';
+
+  @override
+  String get listColor => 'Cor';
+
+  @override
+  String get listDefault => 'Padrão';
+
+  @override
+  String get save => 'Guardar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -858,6 +873,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get quickAddSave => 'Adicionar';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Ícone';
+
+  @override
+  String get listColor => 'Cor';
+
+  @override
+  String get listDefault => 'Padrão';
+
+  @override
+  String get save => 'Salvar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1193,4 +1223,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get quickAddSave => 'Adicionar';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Ícone';
+
+  @override
+  String get listColor => 'Cor';
+
+  @override
+  String get listDefault => 'Padrão';
+
+  @override
+  String get save => 'Guardar';
 }

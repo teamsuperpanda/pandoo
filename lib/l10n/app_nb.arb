@@ -134,5 +134,10 @@
     "quickAddHint": "Oppgave, f.eks. i morgen 17:00",
     "quickAddList": "Liste",
     "quickAddNoDate": "Ingen dato",
-    "quickAddSave": "Legg til"
+    "quickAddSave": "Legg til",
+    "customizeList": "Tilpass liste",
+    "listIcon": "Ikon",
+    "listColor": "Farge",
+    "listDefault": "Standard",
+    "save": "Lagre"
 }

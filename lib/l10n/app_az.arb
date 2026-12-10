@@ -134,5 +134,10 @@
     "quickAddHint": "Tapşırıq, məs. sabah 17:00",
     "quickAddList": "Siyahı",
     "quickAddNoDate": "Tarix yoxdur",
-    "quickAddSave": "Əlavə et"
+    "quickAddSave": "Əlavə et",
+    "customizeList": "Siyahını fərdiləşdir",
+    "listIcon": "İkon",
+    "listColor": "Rəng",
+    "listDefault": "Standart",
+    "save": "Yadda saxla"
 }

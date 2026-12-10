@@ -134,5 +134,10 @@
     "quickAddHint": "Úkol, např. zítra 17:00",
     "quickAddList": "Seznam",
     "quickAddNoDate": "Bez data",
-    "quickAddSave": "Přidat"
+    "quickAddSave": "Přidat",
+    "customizeList": "Přizpůsobit seznam",
+    "listIcon": "Ikona",
+    "listColor": "Barva",
+    "listDefault": "Výchozí",
+    "save": "Uložit"
 }

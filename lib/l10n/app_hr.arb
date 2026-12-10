@@ -134,5 +134,10 @@
     "quickAddHint": "Zadatak, npr. sutra 17:00",
     "quickAddList": "Popis",
     "quickAddNoDate": "Bez datuma",
-    "quickAddSave": "Dodaj"
+    "quickAddSave": "Dodaj",
+    "customizeList": "Prilagodi popis",
+    "listIcon": "Ikona",
+    "listColor": "Boja",
+    "listDefault": "Zadano",
+    "save": "Spremi"
 }

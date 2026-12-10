@@ -134,5 +134,10 @@
     "quickAddHint": "பணி, எ.கா. நாளை 17:00",
     "quickAddList": "பட்டியல்",
     "quickAddNoDate": "தேதி இல்லை",
-    "quickAddSave": "சேர்"
+    "quickAddSave": "சேர்",
+    "customizeList": "பட்டியலைத் தனிப்பயனாக்கு",
+    "listIcon": "ஐகான்",
+    "listColor": "நிறம்",
+    "listDefault": "இயல்புநிலை",
+    "save": "சேமி"
 }

@@ -511,6 +511,98 @@ void main() {
       expect(parsed.lists.single.items.single.tags, isEmpty);
     });
 
+    test('round-trips a list icon and colour', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(name: 'Styled', order: 0, icon: 'star', color: 0xFF2196F3),
+          ListModel(name: 'Plain', order: 1),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported = document['lists']! as List;
+      expect((exported.first as Map)['icon'], 'star');
+      expect((exported.first as Map)['color'], 0xFF2196F3);
+      expect((exported.last as Map)['icon'], isNull);
+      expect((exported.last as Map)['color'], isNull);
+      expect(document['schemaVersion'], backupSchemaVersion);
+
+      final lists = parseBackup(jsonEncode(document)).lists;
+      expect(lists.first.icon, 'star');
+      expect(lists.first.color, 0xFF2196F3);
+      expect(lists.last.hasStyle, isFalse);
+    });
+
+    test('imports a backup written before list styles as the default look', () {
+      final document = {
+        'schemaVersion': 7,
+        'hiveSchemaVersion': 8,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+            ],
+          },
+        ],
+      };
+
+      final parsed = parseBackup(jsonEncode(document));
+
+      expect(parsed.lists.single.hasStyle, isFalse);
+      expect(parsed.lists.single.icon, isNull);
+      expect(parsed.lists.single.color, isNull);
+    });
+
+    test('rejects a colour that is not an ARGB value', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Styled',
+            'order': 0,
+            'pinned': false,
+            'color': -1,
+            'items': <Object>[],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
+    test('rejects a colour that is not opaque', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Styled',
+            'order': 0,
+            'pinned': false,
+            'color': 0x80FF2196,
+            'items': <Object>[],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('canonicalises imported tags and drops duplicate or long ones', () {
       final document = {
         'schemaVersion': backupSchemaVersion,
@@ -1099,6 +1191,26 @@ void main() {
       ]);
       expect(groceries.items.map((item) => item.order), [0, 1, 2]);
       expect(lists['Work']!.items, hasLength(1));
+    });
+
+    test('importBackup merge applies the style the backup carries', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final document = documentWith([
+        ListModel(name: 'Groceries', order: 1, icon: 'star', color: 0xFF2196F3),
+        ListModel(name: 'Errands', order: 2, icon: '🏠'),
+      ]);
+
+      await importBackup(
+        picked: pickedBackup(document),
+        storage: storage,
+        settings: Settings(),
+      );
+
+      final lists = {for (final list in storage.getAllLists()) list.name: list};
+      expect(lists['Groceries']!.icon, 'star');
+      expect(lists['Groceries']!.color, 0xFF2196F3);
+      expect(lists['Errands']!.icon, '🏠');
     });
 
     test(

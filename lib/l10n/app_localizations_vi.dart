@@ -521,4 +521,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Thêm';
+
+  @override
+  String get customizeList => 'Tùy chỉnh danh sách';
+
+  @override
+  String get listIcon => 'Biểu tượng';
+
+  @override
+  String get listColor => 'Màu';
+
+  @override
+  String get listDefault => 'Mặc định';
+
+  @override
+  String get save => 'Lưu';
 }

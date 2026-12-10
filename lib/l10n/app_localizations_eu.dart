@@ -524,4 +524,19 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Gehitu';
+
+  @override
+  String get customizeList => 'Pertsonalizatu zerrenda';
+
+  @override
+  String get listIcon => 'Ikonoa';
+
+  @override
+  String get listColor => 'Kolorea';
+
+  @override
+  String get listDefault => 'Lehenetsia';
+
+  @override
+  String get save => 'Gorde';
 }

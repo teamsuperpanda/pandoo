@@ -134,5 +134,10 @@
     "quickAddHint": "Zadanie, np. jutro 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Bez daty",
-    "quickAddSave": "Dodaj"
+    "quickAddSave": "Dodaj",
+    "customizeList": "Dostosuj listę",
+    "listIcon": "Ikona",
+    "listColor": "Kolor",
+    "listDefault": "Domyślny",
+    "save": "Zapisz"
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "Taak, bijv. morgen 17:00",
     "quickAddList": "Lijst",
     "quickAddNoDate": "Geen datum",
-    "quickAddSave": "Toevoegen"
+    "quickAddSave": "Toevoegen",
+    "customizeList": "Lijst aanpassen",
+    "listIcon": "Pictogram",
+    "listColor": "Kleur",
+    "listDefault": "Standaard",
+    "save": "Opslaan"
 }

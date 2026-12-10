@@ -134,5 +134,10 @@
     "quickAddHint": "Zeregina, adib. bihar 17:00",
     "quickAddList": "Zerrenda",
     "quickAddNoDate": "Datirik ez",
-    "quickAddSave": "Gehitu"
+    "quickAddSave": "Gehitu",
+    "customizeList": "Pertsonalizatu zerrenda",
+    "listIcon": "Ikonoa",
+    "listColor": "Kolorea",
+    "listDefault": "Lehenetsia",
+    "save": "Gorde"
 }

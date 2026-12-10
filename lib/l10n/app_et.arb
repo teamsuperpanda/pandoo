@@ -134,5 +134,10 @@
     "quickAddHint": "Ülesanne, nt homme 17:00",
     "quickAddList": "Nimekiri",
     "quickAddNoDate": "Kuupäev puudub",
-    "quickAddSave": "Lisa"
+    "quickAddSave": "Lisa",
+    "customizeList": "Kohanda nimekirja",
+    "listIcon": "Ikoon",
+    "listColor": "Värv",
+    "listDefault": "Vaikeväärtus",
+    "save": "Salvesta"
 }

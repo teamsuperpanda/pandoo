@@ -522,4 +522,19 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get quickAddSave => 'జోడించు';
+
+  @override
+  String get customizeList => 'జాబితాను అనుకూలీకరించండి';
+
+  @override
+  String get listIcon => 'ఐకాన్';
+
+  @override
+  String get listColor => 'రంగు';
+
+  @override
+  String get listDefault => 'డిఫాల్ట్';
+
+  @override
+  String get save => 'సేవ్ చేయి';
 }

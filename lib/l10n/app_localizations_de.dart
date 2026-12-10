@@ -524,4 +524,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Hinzufügen';
+
+  @override
+  String get customizeList => 'Liste anpassen';
+
+  @override
+  String get listIcon => 'Symbol';
+
+  @override
+  String get listColor => 'Farbe';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Speichern';
 }

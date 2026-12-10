@@ -134,5 +134,10 @@
     "quickAddHint": "ಕಾರ್ಯ, ಉದಾ. ನಾಳೆ 17:00",
     "quickAddList": "ಪಟ್ಟಿ",
     "quickAddNoDate": "ದಿನಾಂಕವಿಲ್ಲ",
-    "quickAddSave": "ಸೇರಿಸಿ"
+    "quickAddSave": "ಸೇರಿಸಿ",
+    "customizeList": "ಪಟ್ಟಿಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ",
+    "listIcon": "ಐಕಾನ್",
+    "listColor": "ಬಣ್ಣ",
+    "listDefault": "ಡೀಫಾಲ್ಟ್",
+    "save": "ಉಳಿಸಿ"
 }

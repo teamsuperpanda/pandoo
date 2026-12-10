@@ -134,5 +134,10 @@
     "quickAddHint": "Detyrë, p.sh. nesër 17:00",
     "quickAddList": "Listë",
     "quickAddNoDate": "Pa datë",
-    "quickAddSave": "Shto"
+    "quickAddSave": "Shto",
+    "customizeList": "Personalizo listën",
+    "listIcon": "Ikona",
+    "listColor": "Ngjyra",
+    "listDefault": "Parazgjedhur",
+    "save": "Ruaj"
 }

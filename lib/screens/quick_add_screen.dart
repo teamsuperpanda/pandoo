@@ -15,17 +15,9 @@ import 'package:pandoo/widgets/shared/content_width.dart';
 /// the title with the date phrase removed and the due date it found; a line
 /// with no recognised date keeps its raw text as the title and no due date.
 class QuickAddScreen extends StatefulWidget {
-  const QuickAddScreen({
-    this.initialText = '',
-    this.initialListName,
-    this.now,
-    super.key,
-  });
+  const QuickAddScreen({this.initialText = '', this.now, super.key});
 
   final String initialText;
-
-  /// The list to preselect; the first list when absent or gone.
-  final String? initialListName;
 
   /// Test clock; defaults to the current local time.
   final DateTime? now;
@@ -47,9 +39,10 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
   void initState() {
     super.initState();
     _now = widget.now ?? DateTime.now();
-    _controller = TextEditingController(text: widget.initialText);
+    _controller = TextEditingController(text: _clamped(widget.initialText));
     _lists = StorageService().getAllLists();
-    _selectedList = _initialSelection();
+    // The first list, so a shared line has a home.
+    _selectedList = _lists.isEmpty ? null : _lists.first.name;
   }
 
   @override
@@ -58,14 +51,11 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
     super.dispose();
   }
 
-  /// The chosen list, else the first one, so a shared line has a home.
-  String? _initialSelection() {
-    if (_lists.isEmpty) return null;
-    for (final list in _lists) {
-      if (list.name == widget.initialListName) return list.name;
-    }
-    return _lists.first.name;
-  }
+  /// A shared line can be longer than an item may be, so it is cut before the
+  /// field sees it and the save is refused for length.
+  String _clamped(String text) => text.length > TodoItem.maxTextLength
+      ? text.substring(0, TodoItem.maxTextLength)
+      : text;
 
   QuickAddResult get _result => parseQuickAdd(_controller.text, now: _now);
 
@@ -114,7 +104,11 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final result = _result;
-    final canSave = _selectedList != null && result.title.trim().isNotEmpty;
+    final titleLength = result.title.trim().length;
+    final canSave =
+        _selectedList != null &&
+        titleLength > 0 &&
+        titleLength <= TodoItem.maxTextLength;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.quickAddTitle)),
@@ -129,6 +123,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
                 autofocus: true,
                 minLines: 1,
                 maxLines: 4,
+                maxLength: TodoItem.maxTextLength,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
                   hintText: l10n.quickAddHint,

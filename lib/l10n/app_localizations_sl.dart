@@ -523,4 +523,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Dodaj';
+
+  @override
+  String get customizeList => 'Prilagodi seznam';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Barva';
+
+  @override
+  String get listDefault => 'Privzeto';
+
+  @override
+  String get save => 'Shrani';
 }

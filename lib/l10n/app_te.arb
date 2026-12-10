@@ -134,5 +134,10 @@
     "quickAddHint": "పని, ఉదా. రేపు 17:00",
     "quickAddList": "జాబితా",
     "quickAddNoDate": "తేదీ లేదు",
-    "quickAddSave": "జోడించు"
+    "quickAddSave": "జోడించు",
+    "customizeList": "జాబితాను అనుకూలీకరించండి",
+    "listIcon": "ఐకాన్",
+    "listColor": "రంగు",
+    "listDefault": "డిఫాల్ట్",
+    "save": "సేవ్ చేయి"
 }

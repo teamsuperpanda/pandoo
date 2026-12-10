@@ -522,4 +522,19 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get quickAddSave => 'დამატება';
+
+  @override
+  String get customizeList => 'სიის მორგება';
+
+  @override
+  String get listIcon => 'ხატულა';
+
+  @override
+  String get listColor => 'ფერი';
+
+  @override
+  String get listDefault => 'ნაგულისხმევი';
+
+  @override
+  String get save => 'შენახვა';
 }

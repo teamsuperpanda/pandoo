@@ -523,4 +523,19 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get quickAddSave => 'जोडा';
+
+  @override
+  String get customizeList => 'यादी सानुकूलित करा';
+
+  @override
+  String get listIcon => 'चिन्ह';
+
+  @override
+  String get listColor => 'रंग';
+
+  @override
+  String get listDefault => 'डीफॉल्ट';
+
+  @override
+  String get save => 'जतन करा';
 }

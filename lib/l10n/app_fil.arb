@@ -134,5 +134,10 @@
     "quickAddHint": "Gawain, hal. bukas 17:00",
     "quickAddList": "Listahan",
     "quickAddNoDate": "Walang petsa",
-    "quickAddSave": "Idagdag"
+    "quickAddSave": "Idagdag",
+    "customizeList": "I-customize ang listahan",
+    "listIcon": "Icon",
+    "listColor": "Kulay",
+    "listDefault": "Default",
+    "save": "I-save"
 }

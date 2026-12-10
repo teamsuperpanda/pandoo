@@ -134,5 +134,10 @@
     "quickAddHint": "কাজ, যেমন আগামীকাল 17:00",
     "quickAddList": "তালিকা",
     "quickAddNoDate": "তারিখ নেই",
-    "quickAddSave": "যোগ করুন"
+    "quickAddSave": "যোগ করুন",
+    "customizeList": "তালিকা কাস্টমাইজ করুন",
+    "listIcon": "আইকন",
+    "listColor": "রং",
+    "listDefault": "ডিফল্ট",
+    "save": "সংরক্ষণ"
 }

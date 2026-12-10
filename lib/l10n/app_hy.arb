@@ -134,5 +134,10 @@
     "quickAddHint": "Առաջադրանք, օր. վաղը 17:00",
     "quickAddList": "Ցանկ",
     "quickAddNoDate": "Ամսաթիվ չկա",
-    "quickAddSave": "Ավելացնել"
+    "quickAddSave": "Ավելացնել",
+    "customizeList": "Հարմարեցնել ցանկը",
+    "listIcon": "Պատկերակ",
+    "listColor": "Գույն",
+    "listDefault": "Լռելյայն",
+    "save": "Պահել"
 }

@@ -134,5 +134,10 @@
     "quickAddHint": "Sarcină, ex. mâine 17:00",
     "quickAddList": "Listă",
     "quickAddNoDate": "Fără dată",
-    "quickAddSave": "Adaugă"
+    "quickAddSave": "Adaugă",
+    "customizeList": "Personalizează lista",
+    "listIcon": "Pictogramă",
+    "listColor": "Culoare",
+    "listDefault": "Implicit",
+    "save": "Salvează"
 }

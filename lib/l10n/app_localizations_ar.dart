@@ -520,4 +520,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickAddSave => 'إضافة';
+
+  @override
+  String get customizeList => 'تخصيص القائمة';
+
+  @override
+  String get listIcon => 'أيقونة';
+
+  @override
+  String get listColor => 'لون';
+
+  @override
+  String get listDefault => 'افتراضي';
+
+  @override
+  String get save => 'حفظ';
 }

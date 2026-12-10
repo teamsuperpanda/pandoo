@@ -134,5 +134,10 @@
     "quickAddHint": "Tugas, mis. besok 17.00",
     "quickAddList": "Daftar",
     "quickAddNoDate": "Tanpa tanggal",
-    "quickAddSave": "Tambah"
+    "quickAddSave": "Tambah",
+    "customizeList": "Sesuaikan daftar",
+    "listIcon": "Ikon",
+    "listColor": "Warna",
+    "listDefault": "Default",
+    "save": "Simpan"
 }

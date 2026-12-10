@@ -134,5 +134,10 @@
     "quickAddHint": "Tasca, p. ex. demà a les 17:00",
     "quickAddList": "Llista",
     "quickAddNoDate": "Sense data",
-    "quickAddSave": "Afegeix"
+    "quickAddSave": "Afegeix",
+    "customizeList": "Personalitza la llista",
+    "listIcon": "Icona",
+    "listColor": "Color",
+    "listDefault": "Predeterminat",
+    "save": "Desa"
 }

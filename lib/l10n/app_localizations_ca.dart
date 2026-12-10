@@ -524,4 +524,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Afegeix';
+
+  @override
+  String get customizeList => 'Personalitza la llista';
+
+  @override
+  String get listIcon => 'Icona';
+
+  @override
+  String get listColor => 'Color';
+
+  @override
+  String get listDefault => 'Predeterminat';
+
+  @override
+  String get save => 'Desa';
 }

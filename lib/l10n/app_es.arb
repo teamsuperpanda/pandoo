@@ -134,5 +134,10 @@
     "quickAddHint": "Tarea, p. ej. mañana 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Sin fecha",
-    "quickAddSave": "Añadir"
+    "quickAddSave": "Añadir",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Icono",
+    "listColor": "Color",
+    "listDefault": "Predeterminado",
+    "save": "Guardar"
 }

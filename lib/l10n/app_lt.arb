@@ -134,5 +134,10 @@
     "quickAddHint": "Užduotis, pvz. rytoj 17:00",
     "quickAddList": "Sąrašas",
     "quickAddNoDate": "Be datos",
-    "quickAddSave": "Pridėti"
+    "quickAddSave": "Pridėti",
+    "customizeList": "Tinkinti sąrašą",
+    "listIcon": "Piktograma",
+    "listColor": "Spalva",
+    "listDefault": "Numatytasis",
+    "save": "Išsaugoti"
 }

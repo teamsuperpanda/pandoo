@@ -134,5 +134,10 @@
     "quickAddHint": "タスク、例: 明日 17:00",
     "quickAddList": "リスト",
     "quickAddNoDate": "日付なし",
-    "quickAddSave": "追加"
+    "quickAddSave": "追加",
+    "customizeList": "リストをカスタマイズ",
+    "listIcon": "アイコン",
+    "listColor": "色",
+    "listDefault": "デフォルト",
+    "save": "保存"
 }

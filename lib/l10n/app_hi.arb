@@ -134,5 +134,10 @@
     "quickAddHint": "कार्य, जैसे कल 17:00",
     "quickAddList": "सूची",
     "quickAddNoDate": "कोई तारीख नहीं",
-    "quickAddSave": "जोड़ें"
+    "quickAddSave": "जोड़ें",
+    "customizeList": "सूची अनुकूलित करें",
+    "listIcon": "आइकन",
+    "listColor": "रंग",
+    "listDefault": "डिफ़ॉल्ट",
+    "save": "सहेजें"
 }

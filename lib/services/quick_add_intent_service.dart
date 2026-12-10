@@ -43,9 +43,4 @@ class QuickAddIntentService {
     if (trimmed.isEmpty) return;
     _shared.add(trimmed);
   }
-
-  Future<void> stop() async {
-    channel.setMethodCallHandler(null);
-    _started = false;
-  }
 }

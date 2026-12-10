@@ -45,9 +45,9 @@ class MainActivity : FlutterActivity() {
 
     private fun textFrom(intent: Intent?): String? = when (intent?.action) {
         Intent.ACTION_SEND ->
-            intent.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }
+            intent?.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }
         Intent.ACTION_PROCESS_TEXT ->
-            intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()?.takeIf { it.isNotBlank() }
+            intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()?.takeIf { it.isNotBlank() }
         else -> null
     }
 

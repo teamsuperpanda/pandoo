@@ -518,4 +518,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quickAddSave => '추가';
+
+  @override
+  String get customizeList => '목록 맞춤설정';
+
+  @override
+  String get listIcon => '아이콘';
+
+  @override
+  String get listColor => '색상';
+
+  @override
+  String get listDefault => '기본값';
+
+  @override
+  String get save => '저장';
 }

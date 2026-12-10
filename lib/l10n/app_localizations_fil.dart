@@ -522,4 +522,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Idagdag';
+
+  @override
+  String get customizeList => 'I-customize ang listahan';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Kulay';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'I-save';
 }

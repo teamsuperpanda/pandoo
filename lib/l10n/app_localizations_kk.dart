@@ -523,4 +523,19 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Қосу';
+
+  @override
+  String get customizeList => 'Тізімді теңшеу';
+
+  @override
+  String get listIcon => 'Белгіше';
+
+  @override
+  String get listColor => 'Түс';
+
+  @override
+  String get listDefault => 'Әдепкі';
+
+  @override
+  String get save => 'Сақтау';
 }

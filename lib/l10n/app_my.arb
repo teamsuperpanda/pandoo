@@ -134,5 +134,10 @@
     "quickAddHint": "လုပ်ငန်း၊ ဥပမာ မနက်ဖြန် 17:00",
     "quickAddList": "စာရင်း",
     "quickAddNoDate": "ရက်စွဲမရှိ",
-    "quickAddSave": "ထည့်ရန်"
+    "quickAddSave": "ထည့်ရန်",
+    "customizeList": "စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်",
+    "listIcon": "အိုင်ကွန်",
+    "listColor": "အရောင်",
+    "listDefault": "မူလ",
+    "save": "သိမ်းရန်"
 }

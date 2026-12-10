@@ -116,6 +116,57 @@ void main() {
     },
   );
 
+  test(
+    'the list style migration needs no box, because the fields decode empty',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () =>
+            throw UnimplementedError('the fields decode as the default look'),
+      );
+
+      await migrations[9]!();
+    },
+  );
+
+  test('walks 8 to 9 over a real box and keeps the list style', () async {
+    final hiveDir = Directory.systemTemp.createTempSync('pandoo_schema_style_');
+    addTearDown(() async {
+      await Hive.close();
+      hiveDir.deleteSync(recursive: true);
+    });
+    Hive.init(hiveDir.path);
+    if (!Hive.isAdapterRegistered(0)) {
+      Hive.registerAdapter(ListModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(TodoItemAdapter());
+    }
+
+    final box = await Hive.openBox<ListModel>('lists');
+    final list = ListModel(
+      id: 'list_styled',
+      name: 'Styled',
+      order: 0,
+      icon: 'star',
+      color: 0xFF2196F3,
+    );
+    await box.put(list.id, list);
+
+    final persisted = <int>[];
+    final reached = await runSchemaMigrations(
+      fromVersion: 8,
+      targetVersion: 9,
+      migrations: buildSchemaMigrations(listsBox: () => box),
+      persistVersion: (version) async => persisted.add(version),
+    );
+
+    expect(reached, 9);
+    expect(persisted, [9]);
+    final read = box.values.single;
+    expect(read.icon, 'star');
+    expect(read.color, 0xFF2196F3);
+  });
+
   group('the order migration', () {
     test('numbers each list by its current insertion order', () async {
       final box = MockBox();

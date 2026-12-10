@@ -134,5 +134,10 @@
     "quickAddHint": "Задатак, нпр. сутра 17:00",
     "quickAddList": "Листа",
     "quickAddNoDate": "Без датума",
-    "quickAddSave": "Додај"
+    "quickAddSave": "Додај",
+    "customizeList": "Прилагоди листу",
+    "listIcon": "Икона",
+    "listColor": "Боја",
+    "listDefault": "Подразумевано",
+    "save": "Сачувај"
 }

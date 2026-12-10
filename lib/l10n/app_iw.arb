@@ -133,5 +133,10 @@
     "quickAddHint": "משימה, למשל מחר 17:00",
     "quickAddList": "רשימה",
     "quickAddNoDate": "ללא תאריך",
-    "quickAddSave": "הוסף"
+    "quickAddSave": "הוסף",
+    "customizeList": "התאמת רשימה",
+    "listIcon": "סמל",
+    "listColor": "צבע",
+    "listDefault": "ברירת מחדל",
+    "save": "שמור"
 }

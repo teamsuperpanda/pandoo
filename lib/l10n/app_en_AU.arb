@@ -130,5 +130,10 @@
     "quickAddHint": "Task, e.g. tomorrow 5pm",
     "quickAddList": "List",
     "quickAddNoDate": "No date",
-    "quickAddSave": "Add"
+    "quickAddSave": "Add",
+    "customizeList": "Customise list",
+    "listIcon": "Icon",
+    "listColor": "Colour",
+    "listDefault": "Default",
+    "save": "Save"
 }

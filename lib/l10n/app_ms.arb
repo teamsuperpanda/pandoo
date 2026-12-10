@@ -134,5 +134,10 @@
     "quickAddHint": "Tugasan, cth. esok 17:00",
     "quickAddList": "Senarai",
     "quickAddNoDate": "Tiada tarikh",
-    "quickAddSave": "Tambah"
+    "quickAddSave": "Tambah",
+    "customizeList": "Sesuaikan senarai",
+    "listIcon": "Ikon",
+    "listColor": "Warna",
+    "listDefault": "Lalai",
+    "save": "Simpan"
 }

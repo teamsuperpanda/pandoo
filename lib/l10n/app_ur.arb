@@ -134,5 +134,10 @@
     "quickAddHint": "کام، مثلاً کل 17:00",
     "quickAddList": "فہرست",
     "quickAddNoDate": "کوئی تاریخ نہیں",
-    "quickAddSave": "شامل کریں"
+    "quickAddSave": "شامل کریں",
+    "customizeList": "فہرست کو حسب ضرورت بنائیں",
+    "listIcon": "آئیکن",
+    "listColor": "رنگ",
+    "listDefault": "ڈیفالٹ",
+    "save": "محفوظ کریں"
 }

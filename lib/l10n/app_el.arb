@@ -134,5 +134,10 @@
     "quickAddHint": "Εργασία, π.χ. αύριο 17:00",
     "quickAddList": "Λίστα",
     "quickAddNoDate": "Χωρίς ημερομηνία",
-    "quickAddSave": "Προσθήκη"
+    "quickAddSave": "Προσθήκη",
+    "customizeList": "Προσαρμογή λίστας",
+    "listIcon": "Εικονίδιο",
+    "listColor": "Χρώμα",
+    "listDefault": "Προεπιλογή",
+    "save": "Αποθήκευση"
 }

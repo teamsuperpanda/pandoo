@@ -134,5 +134,10 @@
     "quickAddHint": "Tarefa, p. ex. mañá ás 17:00",
     "quickAddList": "Lista",
     "quickAddNoDate": "Sen data",
-    "quickAddSave": "Engadir"
+    "quickAddSave": "Engadir",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Icona",
+    "listColor": "Cor",
+    "listDefault": "Predeterminado",
+    "save": "Gardar"
 }

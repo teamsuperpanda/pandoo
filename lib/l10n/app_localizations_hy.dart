@@ -522,4 +522,19 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Ավելացնել';
+
+  @override
+  String get customizeList => 'Հարմարեցնել ցանկը';
+
+  @override
+  String get listIcon => 'Պատկերակ';
+
+  @override
+  String get listColor => 'Գույն';
+
+  @override
+  String get listDefault => 'Լռելյայն';
+
+  @override
+  String get save => 'Պահել';
 }

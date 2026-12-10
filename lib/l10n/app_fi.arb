@@ -134,5 +134,10 @@
     "quickAddHint": "Tehtävä, esim. huomenna klo 17",
     "quickAddList": "Lista",
     "quickAddNoDate": "Ei päivämäärää",
-    "quickAddSave": "Lisää"
+    "quickAddSave": "Lisää",
+    "customizeList": "Mukauta luetteloa",
+    "listIcon": "Kuvake",
+    "listColor": "Väri",
+    "listDefault": "Oletus",
+    "save": "Tallenna"
 }

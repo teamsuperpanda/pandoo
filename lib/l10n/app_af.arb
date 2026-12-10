@@ -134,5 +134,10 @@
     "quickAddHint": "Taak, bv. môre 17:00",
     "quickAddList": "Lys",
     "quickAddNoDate": "Geen datum",
-    "quickAddSave": "Voeg by"
+    "quickAddSave": "Voeg by",
+    "customizeList": "Pas lys aan",
+    "listIcon": "Ikoon",
+    "listColor": "Kleur",
+    "listDefault": "Verstek",
+    "save": "Stoor"
 }

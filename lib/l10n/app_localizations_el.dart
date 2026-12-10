@@ -524,4 +524,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Προσθήκη';
+
+  @override
+  String get customizeList => 'Προσαρμογή λίστας';
+
+  @override
+  String get listIcon => 'Εικονίδιο';
+
+  @override
+  String get listColor => 'Χρώμα';
+
+  @override
+  String get listDefault => 'Προεπιλογή';
+
+  @override
+  String get save => 'Αποθήκευση';
 }

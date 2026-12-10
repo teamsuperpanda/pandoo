@@ -523,4 +523,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Lisää';
+
+  @override
+  String get customizeList => 'Mukauta luetteloa';
+
+  @override
+  String get listIcon => 'Kuvake';
+
+  @override
+  String get listColor => 'Väri';
+
+  @override
+  String get listDefault => 'Oletus';
+
+  @override
+  String get save => 'Tallenna';
 }

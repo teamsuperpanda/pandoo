@@ -134,5 +134,10 @@
     "quickAddHint": "Завдання, напр. завтра 17:00",
     "quickAddList": "Список",
     "quickAddNoDate": "Без дати",
-    "quickAddSave": "Додати"
+    "quickAddSave": "Додати",
+    "customizeList": "Налаштувати список",
+    "listIcon": "Значок",
+    "listColor": "Колір",
+    "listDefault": "Типовий",
+    "save": "Зберегти"
 }

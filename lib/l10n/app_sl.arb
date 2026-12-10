@@ -134,5 +134,10 @@
     "quickAddHint": "Opravilo, npr. jutri 17:00",
     "quickAddList": "Seznam",
     "quickAddNoDate": "Brez datuma",
-    "quickAddSave": "Dodaj"
+    "quickAddSave": "Dodaj",
+    "customizeList": "Prilagodi seznam",
+    "listIcon": "Ikona",
+    "listColor": "Barva",
+    "listDefault": "Privzeto",
+    "save": "Shrani"
 }

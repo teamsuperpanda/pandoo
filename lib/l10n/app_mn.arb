@@ -134,5 +134,10 @@
     "quickAddHint": "Даалгавар, жишээ нь маргааш 17:00",
     "quickAddList": "Жагсаалт",
     "quickAddNoDate": "Огноогүй",
-    "quickAddSave": "Нэмэх"
+    "quickAddSave": "Нэмэх",
+    "customizeList": "Жагсаалтыг тохируулах",
+    "listIcon": "Дүрс",
+    "listColor": "Өнгө",
+    "listDefault": "Өгөгдмөл",
+    "save": "Хадгалах"
 }

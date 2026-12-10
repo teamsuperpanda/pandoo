@@ -134,5 +134,10 @@
     "quickAddHint": "Nhiệm vụ, vd. mai 17:00",
     "quickAddList": "Danh sách",
     "quickAddNoDate": "Không có ngày",
-    "quickAddSave": "Thêm"
+    "quickAddSave": "Thêm",
+    "customizeList": "Tùy chỉnh danh sách",
+    "listIcon": "Biểu tượng",
+    "listColor": "Màu",
+    "listDefault": "Mặc định",
+    "save": "Lưu"
 }

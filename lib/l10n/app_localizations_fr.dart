@@ -523,6 +523,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -857,6 +872,21 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1191,4 +1221,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get quickAddSave => 'Ajouter';
+
+  @override
+  String get customizeList => 'Personnaliser la liste';
+
+  @override
+  String get listIcon => 'Icône';
+
+  @override
+  String get listColor => 'Couleur';
+
+  @override
+  String get listDefault => 'Par défaut';
+
+  @override
+  String get save => 'Enregistrer';
 }

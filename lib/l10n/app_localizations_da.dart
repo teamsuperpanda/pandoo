@@ -522,4 +522,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get quickAddSave => 'Tilføj';
+
+  @override
+  String get customizeList => 'Tilpas liste';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Farve';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Gem';
 }

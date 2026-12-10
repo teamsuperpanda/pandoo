@@ -134,5 +134,10 @@
     "quickAddHint": "任務，例如明天 17:00",
     "quickAddList": "列表",
     "quickAddNoDate": "無日期",
-    "quickAddSave": "新增"
+    "quickAddSave": "新增",
+    "customizeList": "自訂清單",
+    "listIcon": "圖示",
+    "listColor": "顏色",
+    "listDefault": "預設",
+    "save": "儲存"
 }
