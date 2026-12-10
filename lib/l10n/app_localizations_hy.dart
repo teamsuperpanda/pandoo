@@ -537,4 +537,27 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get save => 'Պահել';
+
+  @override
+  String get addSubtask => 'Ավելացնել ենթաառաջադրանք';
+
+  @override
+  String get completeSubtasksTitle => 'Ավարտե՞լ ենթաառաջադրանքները';
+
+  @override
+  String get completeSubtasksAll => 'Ավարտել ենթաառաջադրանքները';
+
+  @override
+  String get completeOnlyItem => 'Միայն այս տարրը';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ենթաառաջադրանք նույնպես կջնջվի։',
+      one: '1 ենթաառաջադրանք նույնպես կջնջվի։',
+    );
+    return '$_temp0';
+  }
 }

@@ -139,5 +139,10 @@
     "listIcon": "Икона",
     "listColor": "Боја",
     "listDefault": "Подразумевано",
-    "save": "Сачувај"
+    "save": "Сачувај",
+    "addSubtask": "Додај подзадатак",
+    "completeSubtasksTitle": "Завршити подзадатке?",
+    "completeSubtasksAll": "Заврши подзадатке",
+    "completeOnlyItem": "Само ова ставка",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадатак ће такође бити избрисан.} other{{count} подзадатака ће такође бити избрисано.}}"
 }

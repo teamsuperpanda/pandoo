@@ -139,5 +139,10 @@
     "listIcon": "İkon",
     "listColor": "Rəng",
     "listDefault": "Standart",
-    "save": "Yadda saxla"
+    "save": "Yadda saxla",
+    "addSubtask": "Alt tapşırıq əlavə et",
+    "completeSubtasksTitle": "Alt tapşırıqlar tamamlansın?",
+    "completeSubtasksAll": "Alt tapşırıqları tamamla",
+    "completeOnlyItem": "Yalnız bu element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alt tapşırıq da silinəcək.} other{{count} alt tapşırıq da silinəcək.}}"
 }

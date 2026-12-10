@@ -536,4 +536,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get save => 'Simpan';
+
+  @override
+  String get addSubtask => 'Tambah subtugas';
+
+  @override
+  String get completeSubtasksTitle => 'Selesaikan subtugas?';
+
+  @override
+  String get completeSubtasksAll => 'Selesaikan subtugas';
+
+  @override
+  String get completeOnlyItem => 'Hanya item ini';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtugas juga akan dihapus.',
+      one: '1 subtugas juga akan dihapus.',
+    );
+    return '$_temp0';
+  }
 }

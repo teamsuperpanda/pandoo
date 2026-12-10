@@ -139,5 +139,10 @@
     "listIcon": "चिन्ह",
     "listColor": "रंग",
     "listDefault": "डीफॉल्ट",
-    "save": "जतन करा"
+    "save": "जतन करा",
+    "addSubtask": "उपकार्य जोडा",
+    "completeSubtasksTitle": "उपकार्य पूर्ण करायचे?",
+    "completeSubtasksAll": "उपकार्य पूर्ण करा",
+    "completeOnlyItem": "फक्त हा आयटम",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 उपकार्य देखील हटवले जाईल.} other{{count} उपकार्य देखील हटवले जातील.}}"
 }

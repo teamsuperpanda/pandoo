@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Boja",
     "listDefault": "Zadano",
-    "save": "Spremi"
+    "save": "Spremi",
+    "addSubtask": "Dodaj podzadatak",
+    "completeSubtasksTitle": "Dovršiti podzadatke?",
+    "completeSubtasksAll": "Dovrši podzadatke",
+    "completeOnlyItem": "Samo ova stavka",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadatak bit će također izbrisan.} other{{count} podzadataka bit će također izbrisano.}}"
 }

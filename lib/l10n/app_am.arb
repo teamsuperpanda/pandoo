@@ -139,5 +139,10 @@
     "listIcon": "አዶ",
     "listColor": "ቀለም",
     "listDefault": "ነባሪ",
-    "save": "አስቀምጥ"
+    "save": "አስቀምጥ",
+    "addSubtask": "ንዑስ ተግባር ጨምር",
+    "completeSubtasksTitle": "ንዑስ ተግባራትን ይጨርሱ?",
+    "completeSubtasksAll": "ንዑስ ተግባራትን ጨርስ",
+    "completeOnlyItem": "ይህ ንጥል ብቻ",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ንዑስ ተግባርም ይሰረዛል።} other{{count} ንዑስ ተግባራትም ይሰረዛሉ።}}"
 }

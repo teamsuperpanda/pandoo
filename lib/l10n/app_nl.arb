@@ -139,5 +139,10 @@
     "listIcon": "Pictogram",
     "listColor": "Kleur",
     "listDefault": "Standaard",
-    "save": "Opslaan"
+    "save": "Opslaan",
+    "addSubtask": "Subtaak toevoegen",
+    "completeSubtasksTitle": "Subtaken voltooien?",
+    "completeSubtasksAll": "Subtaken voltooien",
+    "completeOnlyItem": "Alleen dit item",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak wordt ook verwijderd.} other{{count} subtaken worden ook verwijderd.}}"
 }

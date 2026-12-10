@@ -537,4 +537,27 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get save => 'შენახვა';
+
+  @override
+  String get addSubtask => 'ქვეამოცანის დამატება';
+
+  @override
+  String get completeSubtasksTitle => 'ქვეამოცანების დასრულება?';
+
+  @override
+  String get completeSubtasksAll => 'ქვეამოცანების დასრულება';
+
+  @override
+  String get completeOnlyItem => 'მხოლოდ ეს ელემენტი';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ქვეამოცანაც წაიშლება.',
+      one: '1 ქვეამოცანაც წაიშლება.',
+    );
+    return '$_temp0';
+  }
 }

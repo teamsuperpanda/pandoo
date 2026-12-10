@@ -7,7 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 9;
+const int currentSchemaVersion = 10;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -22,7 +22,8 @@ typedef SchemaMigration = Future<void> Function();
 /// when absent, so existing lists need their insertion order made explicit.
 /// Version 8 added `TodoItem.tags`, which decodes as an empty list when absent.
 /// Version 9 added `ListModel.icon` and `ListModel.color`, which decode as null
-/// (the default look) when absent, so it has nothing to rewrite.
+/// (the default look) when absent, so it has nothing to rewrite. Version 10
+/// added `TodoItem.parentId`, which decodes as null (top level) when absent.
 ///
 /// The box must already be open: versions 3 and 7 need decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.
@@ -39,6 +40,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     7: () => migrateItemsToOrder(listsBox()),
     8: () async {},
     9: () async {},
+    10: () async {},
   };
 }
 

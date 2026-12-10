@@ -139,5 +139,10 @@
     "listIcon": "Պատկերակ",
     "listColor": "Գույն",
     "listDefault": "Լռելյայն",
-    "save": "Պահել"
+    "save": "Պահել",
+    "addSubtask": "Ավելացնել ենթաառաջադրանք",
+    "completeSubtasksTitle": "Ավարտե՞լ ենթաառաջադրանքները",
+    "completeSubtasksAll": "Ավարտել ենթաառաջադրանքները",
+    "completeOnlyItem": "Միայն այս տարրը",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ենթաառաջադրանք նույնպես կջնջվի։} other{{count} ենթաառաջադրանք նույնպես կջնջվի։}}"
 }

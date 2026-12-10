@@ -537,4 +537,27 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get save => 'Spremi';
+
+  @override
+  String get addSubtask => 'Dodaj podzadatak';
+
+  @override
+  String get completeSubtasksTitle => 'Dovršiti podzadatke?';
+
+  @override
+  String get completeSubtasksAll => 'Dovrši podzadatke';
+
+  @override
+  String get completeOnlyItem => 'Samo ova stavka';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podzadataka bit će također izbrisano.',
+      one: '1 podzadatak bit će također izbrisan.',
+    );
+    return '$_temp0';
+  }
 }

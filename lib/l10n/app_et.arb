@@ -139,5 +139,10 @@
     "listIcon": "Ikoon",
     "listColor": "Värv",
     "listDefault": "Vaikeväärtus",
-    "save": "Salvesta"
+    "save": "Salvesta",
+    "addSubtask": "Lisa alamülesanne",
+    "completeSubtasksTitle": "Lõpetada alamülesanded?",
+    "completeSubtasksAll": "Lõpeta alamülesanded",
+    "completeOnlyItem": "Ainult see üksus",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alamülesanne kustutatakse samuti.} other{{count} alamülesannet kustutatakse samuti.}}"
 }

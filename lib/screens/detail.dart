@@ -11,10 +11,12 @@ import 'package:intl/intl.dart';
 import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/priority.dart';
+import 'package:pandoo/core/subtasks.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/notification_permission_dialog.dart';
+import 'package:pandoo/dialog/subtask_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
@@ -370,6 +372,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   focusItemId: widget.focusItemId,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
+                  onClearView: _clearView,
                 ),
               ),
             ),
@@ -396,20 +399,22 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
+  /// Clears the search and the filter chips, so a new row is never added out of
+  /// sight of the current view.
+  void _clearView() {
+    if (_searchQuery.isEmpty && _priorityFilter.isEmpty && _tagFilter.isEmpty) {
+      return;
+    }
+    _searchController.clear();
+    setState(() {
+      _searchQuery = '';
+      _priorityFilter = <ItemPriority>{};
+      _tagFilter = <String>{};
+    });
+  }
+
   Future<bool> _addItem(String text) async {
-    // A new item that does not match the filter would otherwise be invisible.
-    if (_searchQuery.isNotEmpty) {
-      _searchController.clear();
-      setState(() {
-        _searchQuery = '';
-      });
-    }
-    if (_priorityFilter.isNotEmpty || _tagFilter.isNotEmpty) {
-      setState(() {
-        _priorityFilter = <ItemPriority>{};
-        _tagFilter = <String>{};
-      });
-    }
+    _clearView();
     final result = await _storage.addItemToList(_currentListTitle, text);
     if (result is StorageFailure) {
       if (!mounted) return false;
@@ -594,6 +599,7 @@ class _TodoListView extends StatefulWidget {
     required this.onToggleTagFilter,
     required this.onAddItem,
     required this.onClearSearch,
+    required this.onClearView,
     this.focusItemId,
   });
 
@@ -610,6 +616,7 @@ class _TodoListView extends StatefulWidget {
   final String? focusItemId;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
+  final VoidCallback onClearView;
 
   @override
   State<_TodoListView> createState() => _TodoListViewState();
@@ -696,35 +703,78 @@ class _TodoListViewState extends State<_TodoListView> {
     }
   }
 
+  /// Which rows are rendered as children of the row above them.
+  Set<String> _childIds = const {};
+
+  /// Completed and total child counts keyed by parent id, for the progress
+  /// line. Empty for an item without children.
+  Map<String, ({int completed, int total})> _progress = const {};
+
   List<TodoItem> _visibleItems() {
     final list = widget.storage.getList(widget.listTitle);
     _present = _prioritiesIn(list);
     _presentTags = _tagsIn(list);
+    _childIds = const {};
+    _progress = const {};
     if (list == null) return const [];
     // The item global search landed on stays visible even when it is archived,
     // so the tap always has a row to land on.
     final activeFilter = widget.priorityFilter.intersection(_present);
     final activeTags = widget.tagFilter.intersection(_presentTags);
-    final visible = list.items.where(
-      (item) =>
-          (!item.isArchived || item.id == widget.focusItemId) &&
-          (activeFilter.isEmpty || activeFilter.contains(item.priority)) &&
-          (activeTags.isEmpty || item.tags.any(activeTags.contains)),
-    );
-    final ordered = <TodoItem>[
-      ..._sortGroup(visible.where((item) => !item.isCompleted)),
-      ..._sortGroup(visible.where((item) => item.isCompleted)),
+    final filtered = [
+      for (final item in list.items)
+        if ((!item.isArchived || item.id == widget.focusItemId) &&
+            (activeFilter.isEmpty || activeFilter.contains(item.priority)) &&
+            (activeTags.isEmpty || item.tags.any(activeTags.contains)))
+          item,
     ];
+    final byId = {for (final item in filtered) item.id: item};
+
     final query = widget.searchQuery.trim().toLowerCase();
-    if (query.isEmpty) return ordered;
-    return ordered
-        .where(
-          (item) =>
-              item.text.toLowerCase().contains(query) ||
-              (widget.searchIncludesNotes &&
-                  item.note.toLowerCase().contains(query)),
-        )
-        .toList();
+    bool matches(TodoItem item) =>
+        query.isEmpty ||
+        item.text.toLowerCase().contains(query) ||
+        (widget.searchIncludesNotes && item.note.toLowerCase().contains(query));
+
+    final childIds = <String>{};
+    final shown = <String, List<TodoItem>>{};
+    final progress = <String, ({int completed, int total})>{};
+    final roots = <TodoItem>[];
+    for (final block in itemBlocks(filtered)) {
+      final root = byId[block.first]!;
+      final family = [
+        for (final child in _sortGroup([
+          for (final id in block.skip(1)) byId[id]!,
+        ]))
+          if (matches(child)) child,
+      ];
+      // A parent that does not match stays as the container of a matching
+      // child, so a search never hides where the child belongs.
+      if (query.isNotEmpty && !matches(root) && family.isEmpty) continue;
+      childIds.addAll(family.map((child) => child.id));
+      shown[root.id] = family;
+      roots.add(root);
+      final counts = subtaskProgress(list.items, root.id);
+      if (counts.total > 0) progress[root.id] = counts;
+    }
+
+    final open = [
+      for (final root in roots)
+        if (!root.isCompleted) root,
+    ];
+    final completed = [
+      for (final root in roots)
+        if (root.isCompleted) root,
+    ];
+    final rows = <TodoItem>[];
+    for (final root in [..._sortGroup(open), ..._sortGroup(completed)]) {
+      rows
+        ..add(root)
+        ..addAll(shown[root.id]!);
+    }
+    _childIds = childIds;
+    _progress = progress;
+    return rows;
   }
 
   Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) {
@@ -857,6 +907,11 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   Widget _buildTile(TodoItem item) {
+    final isSubtask = _childIds.contains(item.id);
+    // A row with a parent never takes part in a drag or owns a subtask, even
+    // when its parent is filtered out and it renders as a top-level row.
+    final hasParent = item.parentId != null;
+    final counts = _progress[item.id];
     final tile = _TodoItemTile(
       key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
       title: item.text,
@@ -866,9 +921,14 @@ class _TodoListViewState extends State<_TodoListView> {
       priority: item.priority,
       tags: item.tags,
       note: item.note,
+      isSubtask: isSubtask,
+      progressLabel: counts == null
+          ? null
+          : context.l10n.listProgress(counts.completed, counts.total),
       isNoteExpanded: _expandedNotes.contains(item.id),
       onToggleNote: () => _toggleNote(item.id),
-      dragHandle: _canReorder ? _buildDragHandle(item) : null,
+      dragHandle: _canReorder && !hasParent ? _buildDragHandle(item) : null,
+      onAddSubtask: hasParent ? null : () => unawaited(_addSubtask(item)),
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -881,7 +941,7 @@ class _TodoListViewState extends State<_TodoListView> {
           _setDueDate(item, dueDate, hasTime: hasTime),
       onSetPriority: (priority) => _setPriority(item, priority),
     );
-    if (!_canReorder) return tile;
+    if (!_canReorder || hasParent) return tile;
     return DragTarget<String>(
       onWillAcceptWithDetails: (details) => _canDropOn(details.data, item.id),
       onAcceptWithDetails: (details) =>
@@ -933,37 +993,32 @@ class _TodoListViewState extends State<_TodoListView> {
       if (item.id == targetId) target = item;
     }
     if (dragged == null || target == null) return false;
+    // A child keeps its stored order inside its parent, so only top-level rows
+    // take part in a drag. A row with a parent stays out even when its parent is
+    // filtered out and it renders as a top-level row.
+    if (dragged.parentId != null || target.parentId != null) return false;
     return dragged.isCompleted == target.isCompleted;
   }
 
-  /// Moves [draggedId] to [targetId]'s slot and rewrites the whole list's
-  /// order compactly. Hidden rows keep their slots, and a completed row is
-  /// refused a slot in the open section (and vice versa).
+  /// Moves the block holding [draggedId] next to [targetId]'s block, so a
+  /// parent travels with its children. Rows a filter hides keep their slots.
   Future<void> _moveItem(String draggedId, String targetId) async {
     if (!_canDropOn(draggedId, targetId)) return;
     final list = widget.storage.getList(widget.listTitle);
     if (list == null) return;
-    final fullIds = [for (final item in sortedByOrder(list.items)) item.id];
     final visibleIds = [for (final item in _items) item.id];
     if (!visibleIds.contains(draggedId) || !visibleIds.contains(targetId)) {
       return;
     }
 
-    final reordered = [...visibleIds]..remove(draggedId);
-    final targetIndex = reordered.indexOf(targetId);
-    // A drop on a row inserts before it when moving up, so dragging downward
-    // lands after the target and the last slot of a section is reachable.
-    final insertAt =
-        visibleIds.indexOf(draggedId) < visibleIds.indexOf(targetId)
-        ? targetIndex + 1
-        : targetIndex;
-    reordered.insert(insertAt, draggedId);
-    final visible = visibleIds.toSet();
-    var slot = 0;
-    final merged = <String>[
-      for (final id in fullIds)
-        if (visible.contains(id)) reordered[slot++] else id,
-    ];
+    final merged = movedBlockOrder(
+      list.items,
+      draggedId: draggedId,
+      targetId: targetId,
+      // A drop on a row inserts before it when moving up, so dragging downward
+      // lands after the target and the last slot of a section is reachable.
+      after: visibleIds.indexOf(draggedId) < visibleIds.indexOf(targetId),
+    );
 
     final result = await widget.storage.reorderItems(widget.listTitle, merged);
     if (result is! StorageSuccess) {
@@ -1091,11 +1146,66 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   Future<bool> _toggleItem(TodoItem item) async {
-    final result = await widget.storage.toggleItemCompletion(
+    if (item.isCompleted) {
+      return await _setCompletion(item, completed: false);
+    }
+    final list = widget.storage.getList(widget.listTitle);
+    final openChildren = list == null
+        ? const <TodoItem>[]
+        : [
+            for (final child in childrenOf(list.items, item.id))
+              if (!child.isCompleted && !child.isArchived) child,
+          ];
+    var includeChildren = false;
+    if (openChildren.isNotEmpty) {
+      final choice = await _askAboutChildren();
+      if (choice == null) return false;
+      includeChildren = choice;
+    }
+    return await _setCompletion(
+      item,
+      completed: true,
+      includeChildren: includeChildren,
+    );
+  }
+
+  /// Asks how far a completion reaches. Null means the user cancelled.
+  Future<bool?> _askAboutChildren() {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Semantics(header: true, child: Text(l10n.completeSubtasksTitle)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.completeOnlyItem),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.completeSubtasksAll),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<bool> _setCompletion(
+    TodoItem item, {
+    required bool completed,
+    bool includeChildren = false,
+  }) async {
+    final result = await widget.storage.setItemCompletion(
       widget.listTitle,
       item.id,
+      completed: completed,
+      includeChildren: includeChildren,
     );
-    if (result is StorageFailure) {
+    if (result is! StorageSuccess) {
       _showStorageError();
       return false;
     }
@@ -1104,13 +1214,40 @@ class _TodoListViewState extends State<_TodoListView> {
     return true;
   }
 
+  Future<void> _addSubtask(TodoItem parent) async {
+    final text = await showDialog<String>(
+      context: context,
+      builder: (context) => const SubtaskDialog(),
+    );
+    if (text == null || !mounted) return;
+    // A child with no priority or tags would otherwise land behind a filter.
+    widget.onClearView();
+    final result = await widget.storage.addSubtask(
+      widget.listTitle,
+      parent.id,
+      text,
+    );
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return;
+    }
+    unawaited(HapticFeedback.lightImpact());
+  }
+
   Future<bool> _deleteItem(TodoItem item) async {
+    final list = widget.storage.getList(widget.listTitle);
+    final children = list == null
+        ? const <TodoItem>[]
+        : childrenOf(list.items, item.id);
+    if (children.isNotEmpty) {
+      final confirmed = await _confirmDeleteWithChildren(
+        item.text,
+        children.length,
+      );
+      if (!mounted || !confirmed) return false;
+    }
     final originalIndex =
-        widget.storage
-            .getList(widget.listTitle)
-            ?.items
-            .indexWhere((candidate) => candidate.id == item.id) ??
-        -1;
+        list?.items.indexWhere((candidate) => candidate.id == item.id) ?? -1;
     final result = await widget.storage.deleteItemFromList(
       widget.listTitle,
       item.id,
@@ -1126,6 +1263,9 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     await NotificationService().cancelItem(item.id);
+    for (final child in children) {
+      await NotificationService().cancelItem(child.id);
+    }
     unawaited(HapticFeedback.mediumImpact());
     if (!mounted) return false;
     final l10n = context.l10n;
@@ -1138,23 +1278,28 @@ class _TodoListViewState extends State<_TodoListView> {
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () async {
-              final result = await widget.storage.restoreItem(
-                widget.listTitle,
-                item,
-                originalIndex < 0
+              // Restoring in reverse puts the parent and its children back in
+              // their original slots.
+              for (final deleted in [item, ...children].reversed) {
+                final index = originalIndex < 0
                     ? widget.storage.getList(widget.listTitle)?.items.length ??
                           0
-                    : originalIndex,
-              );
-              if (result is StorageFailure) {
-                if (mounted) {
-                  showErrorSnackBar(
-                    context,
-                    title: context.l10n.storageErrorTitle,
-                    message: context.l10n.storageErrorMessage,
-                  );
+                    : originalIndex;
+                final result = await widget.storage.restoreItem(
+                  widget.listTitle,
+                  deleted,
+                  index,
+                );
+                if (result is StorageFailure) {
+                  if (mounted) {
+                    showErrorSnackBar(
+                      context,
+                      title: context.l10n.storageErrorTitle,
+                      message: context.l10n.storageErrorMessage,
+                    );
+                  }
+                  return;
                 }
-                return;
               }
               await _syncNotification();
             },
@@ -1162,6 +1307,41 @@ class _TodoListViewState extends State<_TodoListView> {
         ),
       );
     return true;
+  }
+
+  /// Names how many subtasks a delete removes with their parent.
+  Future<bool> _confirmDeleteWithChildren(String title, int count) async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Semantics(header: true, child: Text(l10n.delete)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.deleteConfirmation(title)),
+            const SizedBox(height: 8),
+            Text(l10n.subtasksWillBeDeleted(count)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
   }
 
   void _showStorageError() {
@@ -1307,6 +1487,9 @@ class _TodoItemTile extends StatefulWidget {
     required this.onSetDueDate,
     required this.onSetPriority,
     this.dragHandle,
+    this.onAddSubtask,
+    this.progressLabel,
+    this.isSubtask = false,
     this.dueDate,
     this.hasDueTime = false,
     this.priority = ItemPriority.none,
@@ -1324,6 +1507,16 @@ class _TodoItemTile extends StatefulWidget {
   final List<String> tags;
   final String note;
   final bool isNoteExpanded;
+
+  /// Rendered indented under its parent. A subtask never offers a subtask of
+  /// its own, and it keeps its stored order, so it has no drag handle.
+  final bool isSubtask;
+
+  /// How many children are complete, shown on a parent row.
+  final String? progressLabel;
+
+  /// Adds a subtask to this row. Null on a row that is already a subtask.
+  final VoidCallback? onAddSubtask;
 
   /// The manual-order drag handle, shown only while the list is in manual
   /// order.
@@ -1815,6 +2008,15 @@ class _TodoItemTileState extends State<_TodoItemTile>
     ThemeData theme,
   ) {
     final lines = <Widget>[
+      if (widget.progressLabel != null)
+        Text(
+          widget.progressLabel!,
+          key: Key('subtaskProgress-${widget.itemId}'),
+          style: TextStyle(
+            color: theme.colorScheme.onSurfaceVariant,
+            decoration: completed ? TextDecoration.lineThrough : null,
+          ),
+        ),
       if (widget.dueDate != null)
         Text(
           _formatDueDate(context),
@@ -1899,6 +2101,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
             // here as an action instead.
             label: [
               base,
+              if (widget.progressLabel != null) widget.progressLabel!,
               if (widget.dueDate != null)
                 '${l10n.dueDate} ${_formatDueDate(context)}',
               if (widget.priority != ItemPriority.none)
@@ -1923,56 +2126,72 @@ class _TodoItemTileState extends State<_TodoItemTile>
             excludeSemantics: true,
             child: Material(
               type: MaterialType.transparency,
-              child: ListTile(
-                onTap: () => unawaited(_toggle()),
-                onLongPress: _startEditing,
-                leading: Checkbox(
-                  value: completed,
-                  onChanged: (_) => unawaited(_toggle()),
-                ),
-                title: Builder(
-                  builder: (titleContext) => AnimatedDefaultTextStyle(
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : _completionDuration,
-                    style: DefaultTextStyle.of(titleContext).style.copyWith(
-                      decoration: completed
-                          ? TextDecoration.lineThrough
-                          : TextDecoration.none,
-                    ),
-                    child: Text(widget.title),
+              child: Padding(
+                padding: widget.isSubtask
+                    ? const EdgeInsetsDirectional.only(start: 32)
+                    : EdgeInsets.zero,
+                child: ListTile(
+                  onTap: () => unawaited(_toggle()),
+                  onLongPress: _startEditing,
+                  leading: Checkbox(
+                    value: completed,
+                    onChanged: (_) => unawaited(_toggle()),
                   ),
-                ),
-                subtitle: _buildSubtitle(context, completed, theme),
-                trailing:
-                    widget.dragHandle == null &&
-                        widget.note.isEmpty &&
-                        widget.priority == ItemPriority.none
-                    ? null
-                    : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ?widget.dragHandle,
-                          if (widget.note.isNotEmpty)
-                            IconButton(
-                              key: Key('noteToggle-${widget.itemId}'),
-                              icon: Icon(
-                                showNote ? Icons.expand_less : Icons.notes,
-                              ),
-                              tooltip: l10n.note,
-                              onPressed: widget.onToggleNote,
-                            ),
-                          if (widget.priority != ItemPriority.none)
-                            Icon(
-                              _priorityIcon,
-                              key: Key('priorityMarker-${widget.itemId}'),
-                              size: 20,
-                              color: _priorityColor(
-                                theme.colorScheme,
-                              ).withValues(alpha: completed ? 0.5 : 1),
-                            ),
-                        ],
+                  title: Builder(
+                    builder: (titleContext) => AnimatedDefaultTextStyle(
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : _completionDuration,
+                      style: DefaultTextStyle.of(titleContext).style.copyWith(
+                        decoration: completed
+                            ? TextDecoration.lineThrough
+                            : TextDecoration.none,
                       ),
+                      child: Text(widget.title),
+                    ),
+                  ),
+                  subtitle: _buildSubtitle(context, completed, theme),
+                  trailing:
+                      widget.dragHandle == null &&
+                          widget.note.isEmpty &&
+                          widget.priority == ItemPriority.none &&
+                          widget.onAddSubtask == null
+                      ? null
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ?widget.dragHandle,
+                            if (widget.note.isNotEmpty)
+                              IconButton(
+                                key: Key('noteToggle-${widget.itemId}'),
+                                icon: Icon(
+                                  showNote ? Icons.expand_less : Icons.notes,
+                                ),
+                                tooltip: l10n.note,
+                                onPressed: widget.onToggleNote,
+                              ),
+                            if (widget.priority != ItemPriority.none)
+                              Icon(
+                                _priorityIcon,
+                                key: Key('priorityMarker-${widget.itemId}'),
+                                size: 20,
+                                color: _priorityColor(
+                                  theme.colorScheme,
+                                ).withValues(alpha: completed ? 0.5 : 1),
+                              ),
+                            if (widget.onAddSubtask != null)
+                              IconButton(
+                                key: Key('itemMenu-${widget.itemId}'),
+                                icon: const Icon(
+                                  Icons.subdirectory_arrow_right,
+                                  size: 20,
+                                ),
+                                tooltip: l10n.addSubtask,
+                                onPressed: widget.onAddSubtask,
+                              ),
+                          ],
+                        ),
+                ),
               ),
             ),
           );

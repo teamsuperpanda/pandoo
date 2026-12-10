@@ -139,5 +139,10 @@
     "listIcon": "Икона",
     "listColor": "Цвят",
     "listDefault": "По подразбиране",
-    "save": "Запази"
+    "save": "Запази",
+    "addSubtask": "Добавяне на подзадача",
+    "completeSubtasksTitle": "Завършване на подзадачите?",
+    "completeSubtasksAll": "Завърши подзадачите",
+    "completeOnlyItem": "Само този елемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача също ще бъде изтрита.} other{{count} подзадачи също ще бъдат изтрити.}}"
 }

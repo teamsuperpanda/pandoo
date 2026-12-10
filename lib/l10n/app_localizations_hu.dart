@@ -537,4 +537,27 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get save => 'Mentés';
+
+  @override
+  String get addSubtask => 'Részfeladat hozzáadása';
+
+  @override
+  String get completeSubtasksTitle => 'Részfeladatok befejezése?';
+
+  @override
+  String get completeSubtasksAll => 'Részfeladatok befejezése';
+
+  @override
+  String get completeOnlyItem => 'Csak ez az elem';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count részfeladat is törlődik.',
+      one: '1 részfeladat is törlődik.',
+    );
+    return '$_temp0';
+  }
 }

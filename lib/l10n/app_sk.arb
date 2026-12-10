@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Farba",
     "listDefault": "Predvolené",
-    "save": "Uložiť"
+    "save": "Uložiť",
+    "addSubtask": "Pridať podúlohu",
+    "completeSubtasksTitle": "Dokončiť podúlohy?",
+    "completeSubtasksAll": "Dokončiť podúlohy",
+    "completeOnlyItem": "Iba táto položka",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podúloha bude tiež odstránená.} other{{count} podúloh bude tiež odstránených.}}"
 }

@@ -539,4 +539,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get save => 'Speichern';
+
+  @override
+  String get addSubtask => 'Unteraufgabe hinzufügen';
+
+  @override
+  String get completeSubtasksTitle => 'Unteraufgaben abschließen?';
+
+  @override
+  String get completeSubtasksAll => 'Unteraufgaben abschließen';
+
+  @override
+  String get completeOnlyItem => 'Nur dieses Element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Unteraufgaben werden ebenfalls gelöscht.',
+      one: '1 Unteraufgabe wird ebenfalls gelöscht.',
+    );
+    return '$_temp0';
+  }
 }

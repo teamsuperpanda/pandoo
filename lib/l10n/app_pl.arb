@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Kolor",
     "listDefault": "Domyślny",
-    "save": "Zapisz"
+    "save": "Zapisz",
+    "addSubtask": "Dodaj podzadanie",
+    "completeSubtasksTitle": "Ukończyć podzadania?",
+    "completeSubtasksAll": "Ukończ podzadania",
+    "completeOnlyItem": "Tylko ten element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadanie również zostanie usunięte.} other{{count} podzadań również zostanie usuniętych.}}"
 }

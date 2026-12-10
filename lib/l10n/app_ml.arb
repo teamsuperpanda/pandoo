@@ -139,5 +139,10 @@
     "listIcon": "ഐക്കൺ",
     "listColor": "നിറം",
     "listDefault": "സ്ഥിരസ്ഥിതി",
-    "save": "സംരക്ഷിക്കുക"
+    "save": "സംരക്ഷിക്കുക",
+    "addSubtask": "ഉപടാസ്ക് ചേർക്കുക",
+    "completeSubtasksTitle": "ഉപടാസ്കുകൾ പൂർത്തിയാക്കണോ?",
+    "completeSubtasksAll": "ഉപടാസ്കുകൾ പൂർത്തിയാക്കുക",
+    "completeOnlyItem": "ഈ ഇനം മാത്രം",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ഉപടാസ്കും ഇല്ലാതാക്കും.} other{{count} ഉപടാസ്കുകളും ഇല്ലാതാക്കും.}}"
 }

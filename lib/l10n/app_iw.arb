@@ -138,5 +138,10 @@
     "listIcon": "סמל",
     "listColor": "צבע",
     "listDefault": "ברירת מחדל",
-    "save": "שמור"
+    "save": "שמור",
+    "addSubtask": "הוספת תת-משימה",
+    "completeSubtasksTitle": "להשלים תת-משימות?",
+    "completeSubtasksAll": "השלם תת-משימות",
+    "completeOnlyItem": "רק פריט זה",
+    "subtasksWillBeDeleted": "{count, plural, =1{תת-משימה אחת תימחק גם כן.} other{{count} תת-משימות יימחקו גם כן.}}"
 }

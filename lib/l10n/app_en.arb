@@ -252,5 +252,17 @@
     "listIcon": "Icon",
     "listColor": "Color",
     "listDefault": "Default",
-    "save": "Save"
+    "save": "Save",
+    "addSubtask": "Add subtask",
+    "completeSubtasksTitle": "Complete subtasks?",
+    "completeSubtasksAll": "Complete subtasks",
+    "completeOnlyItem": "Only this item",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtask will also be deleted.} other{{count} subtasks will also be deleted.}}",
+    "@subtasksWillBeDeleted": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

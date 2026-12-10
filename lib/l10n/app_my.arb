@@ -139,5 +139,10 @@
     "listIcon": "အိုင်ကွန်",
     "listColor": "အရောင်",
     "listDefault": "မူလ",
-    "save": "သိမ်းရန်"
+    "save": "သိမ်းရန်",
+    "addSubtask": "ခွဲတာဝန် ထည့်ရန်",
+    "completeSubtasksTitle": "ခွဲတာဝန်များ ပြီးစီးမည်လား။",
+    "completeSubtasksAll": "ခွဲတာဝန်များ ပြီးစီးရန်",
+    "completeOnlyItem": "ဤအရာသာ",
+    "subtasksWillBeDeleted": "{count, plural, =1{ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။} other{ခွဲတာဝန် {count} ခုလည်း ဖျက်ပါမည်။}}"
 }

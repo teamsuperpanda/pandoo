@@ -539,4 +539,27 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get save => 'Stoor';
+
+  @override
+  String get addSubtask => 'Voeg subtaak by';
+
+  @override
+  String get completeSubtasksTitle => 'Voltooi subtake?';
+
+  @override
+  String get completeSubtasksAll => 'Voltooi subtake';
+
+  @override
+  String get completeOnlyItem => 'Slegs hierdie item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtake sal ook uitgevee word.',
+      one: '1 subtaak sal ook uitgevee word.',
+    );
+    return '$_temp0';
+  }
 }

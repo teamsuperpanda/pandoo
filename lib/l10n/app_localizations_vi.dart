@@ -536,4 +536,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get save => 'Lưu';
+
+  @override
+  String get addSubtask => 'Thêm tác vụ con';
+
+  @override
+  String get completeSubtasksTitle => 'Hoàn thành các tác vụ con?';
+
+  @override
+  String get completeSubtasksAll => 'Hoàn thành tác vụ con';
+
+  @override
+  String get completeOnlyItem => 'Chỉ mục này';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tác vụ con cũng sẽ bị xóa.',
+      one: '1 tác vụ con cũng sẽ bị xóa.',
+    );
+    return '$_temp0';
+  }
 }

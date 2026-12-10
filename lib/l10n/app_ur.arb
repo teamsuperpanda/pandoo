@@ -139,5 +139,10 @@
     "listIcon": "آئیکن",
     "listColor": "رنگ",
     "listDefault": "ڈیفالٹ",
-    "save": "محفوظ کریں"
+    "save": "محفوظ کریں",
+    "addSubtask": "ذیلی کام شامل کریں",
+    "completeSubtasksTitle": "ذیلی کام مکمل کریں؟",
+    "completeSubtasksAll": "ذیلی کام مکمل کریں",
+    "completeOnlyItem": "صرف یہ آئٹم",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ذیلی کام بھی حذف ہو جائے گا۔} other{{count} ذیلی کام بھی حذف ہو جائیں گے۔}}"
 }

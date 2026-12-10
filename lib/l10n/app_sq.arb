@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Ngjyra",
     "listDefault": "Parazgjedhur",
-    "save": "Ruaj"
+    "save": "Ruaj",
+    "addSubtask": "Shto nëndetyrë",
+    "completeSubtasksTitle": "Të plotësohen nëndetyrat?",
+    "completeSubtasksAll": "Plotëso nëndetyrat",
+    "completeOnlyItem": "Vetëm ky element",
+    "subtasksWillBeDeleted": "{count, plural, =1{Edhe 1 nëndetyrë do të fshihet.} other{Edhe {count} nëndetyra do të fshihen.}}"
 }

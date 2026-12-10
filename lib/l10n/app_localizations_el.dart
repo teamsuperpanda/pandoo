@@ -539,4 +539,27 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get save => 'Αποθήκευση';
+
+  @override
+  String get addSubtask => 'Προσθήκη υποεργασίας';
+
+  @override
+  String get completeSubtasksTitle => 'Ολοκλήρωση υποεργασιών;';
+
+  @override
+  String get completeSubtasksAll => 'Ολοκλήρωση υποεργασιών';
+
+  @override
+  String get completeOnlyItem => 'Μόνο αυτό το στοιχείο';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count υποεργασίες θα διαγραφούν επίσης.',
+      one: '1 υποεργασία θα διαγραφεί επίσης.',
+    );
+    return '$_temp0';
+  }
 }

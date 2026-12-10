@@ -537,4 +537,27 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get save => 'Spara';
+
+  @override
+  String get addSubtask => 'Lägg till deluppgift';
+
+  @override
+  String get completeSubtasksTitle => 'Slutför deluppgifter?';
+
+  @override
+  String get completeSubtasksAll => 'Slutför deluppgifter';
+
+  @override
+  String get completeOnlyItem => 'Endast det här objektet';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deluppgifter tas också bort.',
+      one: '1 deluppgift tas också bort.',
+    );
+    return '$_temp0';
+  }
 }

@@ -538,4 +538,27 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get save => 'Zapisz';
+
+  @override
+  String get addSubtask => 'Dodaj podzadanie';
+
+  @override
+  String get completeSubtasksTitle => 'Ukończyć podzadania?';
+
+  @override
+  String get completeSubtasksAll => 'Ukończ podzadania';
+
+  @override
+  String get completeOnlyItem => 'Tylko ten element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podzadań również zostanie usuniętych.',
+      one: '1 podzadanie również zostanie usunięte.',
+    );
+    return '$_temp0';
+  }
 }

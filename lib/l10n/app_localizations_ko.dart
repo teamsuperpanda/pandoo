@@ -533,4 +533,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get save => '저장';
+
+  @override
+  String get addSubtask => '하위 작업 추가';
+
+  @override
+  String get completeSubtasksTitle => '하위 작업도 완료할까요?';
+
+  @override
+  String get completeSubtasksAll => '하위 작업 완료';
+
+  @override
+  String get completeOnlyItem => '이 항목만';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '하위 작업 $count개도 삭제됩니다.',
+      one: '하위 작업 1개도 삭제됩니다.',
+    );
+    return '$_temp0';
+  }
 }
