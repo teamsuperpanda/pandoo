@@ -478,4 +478,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ഇതുവരെ ടാഗുകളില്ല';
+
+  @override
+  String get agendaTitle => 'ഇന്നും വരാനിരിക്കുന്നതും';
+
+  @override
+  String get todayTab => 'ഇന്ന്';
+
+  @override
+  String get upcomingTab => 'വരാനിരിക്കുന്നത്';
+
+  @override
+  String get nothingDueToday => 'ഇന്ന് ഒന്നും ബാക്കിയില്ല';
+
+  @override
+  String get noUpcomingItems => 'വരാനിരിക്കുന്ന ഇനങ്ങളില്ല';
 }

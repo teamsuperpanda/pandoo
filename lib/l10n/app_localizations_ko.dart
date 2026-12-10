@@ -475,4 +475,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noTagsYet => '아직 태그가 없습니다';
+
+  @override
+  String get agendaTitle => '오늘 및 예정';
+
+  @override
+  String get todayTab => '오늘';
+
+  @override
+  String get upcomingTab => '예정';
+
+  @override
+  String get nothingDueToday => '오늘 마감된 항목이 없습니다';
+
+  @override
+  String get noUpcomingItems => '예정된 항목이 없습니다';
 }

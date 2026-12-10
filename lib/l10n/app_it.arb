@@ -119,5 +119,10 @@
     "dragToReorder": "Trascina per riordinare",
     "tags": "Etichette",
     "addTagsHint": "Aggiungi etichette separate da virgole",
-    "noTagsYet": "Ancora nessuna etichetta"
+    "noTagsYet": "Ancora nessuna etichetta",
+    "agendaTitle": "Oggi e prossimi",
+    "todayTab": "Oggi",
+    "upcomingTab": "Prossimi",
+    "nothingDueToday": "Niente in scadenza oggi",
+    "noUpcomingItems": "Nessun elemento prossimo"
 }

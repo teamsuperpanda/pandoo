@@ -1,0 +1,158 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/agenda_screen.dart';
+import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/storage_service.dart';
+
+import '../helpers/widget_wrapper.dart';
+import '../widgets/helpers/mock_box.dart';
+
+void main() {
+  group('AgendaScreen', () {
+    final now = DateTime(2026, 12, 10, 9);
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpAgenda(WidgetTester tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(AgendaScreen(now: now)));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> openUpcoming(WidgetTester tester) async {
+      await tester.tap(find.text('Upcoming'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the Today tab lists every open item due today with its list', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [
+            TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+            TodoItem(
+              text: 'Bread',
+              dueDate: DateTime(2026, 12, 10),
+              isCompleted: true,
+            ),
+            TodoItem(
+              text: 'Eggs',
+              dueDate: DateTime(2026, 12, 10),
+              isArchived: true,
+            ),
+            TodoItem(text: 'Butter', dueDate: DateTime(2026, 12, 11)),
+          ],
+        ),
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Chores',
+          1,
+          items: [TodoItem(text: 'Vacuum', dueDate: DateTime(2026, 12, 10))],
+        ),
+      );
+
+      await pumpAgenda(tester);
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Vacuum'), findsOneWidget);
+      expect(find.text('Groceries'), findsOneWidget);
+      expect(find.text('Chores'), findsOneWidget);
+      expect(find.text('Bread'), findsNothing);
+      expect(find.text('Eggs'), findsNothing);
+      expect(find.text('Butter'), findsNothing);
+    });
+
+    testWidgets('the Today tab shows an empty state when nothing is due', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [TodoItem(text: 'Butter', dueDate: DateTime(2026, 12, 11))],
+        ),
+      );
+
+      await pumpAgenda(tester);
+
+      expect(find.byKey(const Key('agendaEmptyToday')), findsOneWidget);
+      expect(find.text('Nothing due today'), findsOneWidget);
+      expect(find.byType(ListTile), findsNothing);
+    });
+
+    testWidgets('the Upcoming tab groups the next 7 days by day', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 11)),
+            TodoItem(
+              id: 'bread',
+              text: 'Bread',
+              dueDate: DateTime(2026, 12, 13),
+            ),
+            TodoItem(id: 'eggs', text: 'Eggs', dueDate: DateTime(2026, 12, 10)),
+            TodoItem(id: 'jam', text: 'Jam', dueDate: DateTime(2026, 12, 18)),
+          ],
+        ),
+      );
+
+      await pumpAgenda(tester);
+      await openUpcoming(tester);
+
+      expect(find.byKey(const Key('agendaDay-2026-12-11')), findsOneWidget);
+      expect(find.byKey(const Key('agendaDay-2026-12-13')), findsOneWidget);
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Bread'), findsOneWidget);
+      expect(find.byKey(const Key('agendaItem-eggs')), findsNothing);
+      expect(find.byKey(const Key('agendaItem-jam')), findsNothing);
+    });
+
+    testWidgets('the Upcoming tab shows an empty state when nothing is ahead', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10))],
+        ),
+      );
+
+      await pumpAgenda(tester);
+      await openUpcoming(tester);
+
+      expect(find.byKey(const Key('agendaEmptyUpcoming')), findsOneWidget);
+      expect(find.text('No upcoming items'), findsOneWidget);
+    });
+
+    testWidgets('tapping an item opens its list', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+          ],
+        ),
+      );
+
+      await pumpAgenda(tester);
+      await tester.tap(find.byKey(const Key('agendaItem-milk')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+    });
+  });
+}

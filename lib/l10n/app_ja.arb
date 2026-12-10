@@ -119,5 +119,10 @@
     "dragToReorder": "ドラッグして並べ替え",
     "tags": "タグ",
     "addTagsHint": "タグをカンマ区切りで追加",
-    "noTagsYet": "タグはまだありません"
+    "noTagsYet": "タグはまだありません",
+    "agendaTitle": "今日と今後",
+    "todayTab": "今日",
+    "upcomingTab": "今後",
+    "nothingDueToday": "今日が期限の項目はありません",
+    "noUpcomingItems": "今後の項目はありません"
 }

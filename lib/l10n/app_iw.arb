@@ -118,5 +118,10 @@
     "dragToReorder": "גרור כדי לסדר מחדש",
     "tags": "תגיות",
     "addTagsHint": "הוסיפו תגיות מופרדות בפסיקים",
-    "noTagsYet": "אין תגיות עדיין"
+    "noTagsYet": "אין תגיות עדיין",
+    "agendaTitle": "היום ובהמשך",
+    "todayTab": "היום",
+    "upcomingTab": "בהמשך",
+    "nothingDueToday": "אין מה לעשות היום",
+    "noUpcomingItems": "אין פריטים קרובים"
 }

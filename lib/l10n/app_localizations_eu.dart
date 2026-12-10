@@ -480,4 +480,19 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Oraindik ez dago etiketarik';
+
+  @override
+  String get agendaTitle => 'Gaur eta hurrengoak';
+
+  @override
+  String get todayTab => 'Gaur';
+
+  @override
+  String get upcomingTab => 'Hurrengoak';
+
+  @override
+  String get nothingDueToday => 'Ez dago ezer gaurko';
+
+  @override
+  String get noUpcomingItems => 'Ez dago hurrengo elementurik';
 }

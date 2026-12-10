@@ -119,5 +119,10 @@
     "dragToReorder": "क्रम बदलण्यासाठी ओढा",
     "tags": "टॅग",
     "addTagsHint": "स्वल्पविरामांनी वेगळे करून टॅग जोडा",
-    "noTagsYet": "अजून टॅग नाहीत"
+    "noTagsYet": "अजून टॅग नाहीत",
+    "agendaTitle": "आज आणि आगामी",
+    "todayTab": "आज",
+    "upcomingTab": "आगामी",
+    "nothingDueToday": "आज काहीही बाकी नाही",
+    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत"
 }

@@ -479,4 +479,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Žymų dar nėra';
+
+  @override
+  String get agendaTitle => 'Šiandien ir artėjantys';
+
+  @override
+  String get todayTab => 'Šiandien';
+
+  @override
+  String get upcomingTab => 'Artėjantys';
+
+  @override
+  String get nothingDueToday => 'Šiandien nieko nėra';
+
+  @override
+  String get noUpcomingItems => 'Nėra artėjančių elementų';
 }

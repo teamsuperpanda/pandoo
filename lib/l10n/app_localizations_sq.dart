@@ -479,4 +479,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Nuk ka etiketa ende';
+
+  @override
+  String get agendaTitle => 'Sot dhe në vijim';
+
+  @override
+  String get todayTab => 'Sot';
+
+  @override
+  String get upcomingTab => 'Në vijim';
+
+  @override
+  String get nothingDueToday => 'Asgjë për sot';
+
+  @override
+  String get noUpcomingItems => 'Nuk ka artikuj në vijim';
 }

@@ -478,4 +478,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Inga taggar ännu';
+
+  @override
+  String get agendaTitle => 'Idag och kommande';
+
+  @override
+  String get todayTab => 'Idag';
+
+  @override
+  String get upcomingTab => 'Kommande';
+
+  @override
+  String get nothingDueToday => 'Inget för idag';
+
+  @override
+  String get noUpcomingItems => 'Inga kommande objekt';
 }

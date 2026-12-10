@@ -119,5 +119,10 @@
     "dragToReorder": "Arrastatu berrantolatzeko",
     "tags": "Etiketak",
     "addTagsHint": "Gehitu etiketak komaz bereizita",
-    "noTagsYet": "Oraindik ez dago etiketarik"
+    "noTagsYet": "Oraindik ez dago etiketarik",
+    "agendaTitle": "Gaur eta hurrengoak",
+    "todayTab": "Gaur",
+    "upcomingTab": "Hurrengoak",
+    "nothingDueToday": "Ez dago ezer gaurko",
+    "noUpcomingItems": "Ez dago hurrengo elementurik"
 }

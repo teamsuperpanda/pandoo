@@ -480,4 +480,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Ni še oznak';
+
+  @override
+  String get agendaTitle => 'Danes in prihajajoče';
+
+  @override
+  String get todayTab => 'Danes';
+
+  @override
+  String get upcomingTab => 'Prihajajoče';
+
+  @override
+  String get nothingDueToday => 'Danes ni ničesar';
+
+  @override
+  String get noUpcomingItems => 'Ni prihajajočih elementov';
 }

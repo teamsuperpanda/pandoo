@@ -480,4 +480,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Nog geen labels';
+
+  @override
+  String get agendaTitle => 'Vandaag en binnenkort';
+
+  @override
+  String get todayTab => 'Vandaag';
+
+  @override
+  String get upcomingTab => 'Binnenkort';
+
+  @override
+  String get nothingDueToday => 'Niets voor vandaag';
+
+  @override
+  String get noUpcomingItems => 'Geen komende items';
 }

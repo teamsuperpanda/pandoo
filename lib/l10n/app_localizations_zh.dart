@@ -473,6 +473,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noTagsYet => '还没有标签';
+
+  @override
+  String get agendaTitle => '今天和即将到来';
+
+  @override
+  String get todayTab => '今天';
+
+  @override
+  String get upcomingTab => '即将到来';
+
+  @override
+  String get nothingDueToday => '今天没有到期事项';
+
+  @override
+  String get noUpcomingItems => '没有即将到来的事项';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -757,6 +772,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '还没有标签';
+
+  @override
+  String get agendaTitle => '今天和即将到来';
+
+  @override
+  String get todayTab => '今天';
+
+  @override
+  String get upcomingTab => '即将到来';
+
+  @override
+  String get nothingDueToday => '今天没有到期事项';
+
+  @override
+  String get noUpcomingItems => '没有即将到来的事项';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1041,6 +1071,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '還沒有標籤';
+
+  @override
+  String get agendaTitle => '今天和即將到來';
+
+  @override
+  String get todayTab => '今天';
+
+  @override
+  String get upcomingTab => '即將到來';
+
+  @override
+  String get nothingDueToday => '今天沒有到期事項';
+
+  @override
+  String get noUpcomingItems => '沒有即將到來的事項';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1325,4 +1370,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '還沒有標籤';
+
+  @override
+  String get agendaTitle => '今天和即將到來';
+
+  @override
+  String get todayTab => '今天';
+
+  @override
+  String get upcomingTab => '即將到來';
+
+  @override
+  String get nothingDueToday => '今天沒有到期事項';
+
+  @override
+  String get noUpcomingItems => '沒有即將到來的事項';
 }

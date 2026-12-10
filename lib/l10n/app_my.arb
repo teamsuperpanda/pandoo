@@ -119,5 +119,10 @@
     "dragToReorder": "အစီအစဉ်ပြန်ချိန်ရန် ဆွဲပါ",
     "tags": "တဂ်များ",
     "addTagsHint": "တဂ်များကို ကော်မာဖြင့် ခွဲ၍ ထည့်ပါ",
-    "noTagsYet": "တဂ်များ မရှိသေးပါ"
+    "noTagsYet": "တဂ်များ မရှိသေးပါ",
+    "agendaTitle": "ယနေ့နှင့် လာမည့်",
+    "todayTab": "ယနေ့",
+    "upcomingTab": "လာမည့်",
+    "nothingDueToday": "ယနေ့ ဘာမှမရှိပါ",
+    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ"
 }

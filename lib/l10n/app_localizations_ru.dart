@@ -480,4 +480,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Тегов пока нет';
+
+  @override
+  String get agendaTitle => 'Сегодня и предстоящие';
+
+  @override
+  String get todayTab => 'Сегодня';
+
+  @override
+  String get upcomingTab => 'Предстоящие';
+
+  @override
+  String get nothingDueToday => 'На сегодня ничего нет';
+
+  @override
+  String get noUpcomingItems => 'Нет предстоящих задач';
 }

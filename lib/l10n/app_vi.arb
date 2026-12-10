@@ -119,5 +119,10 @@
     "dragToReorder": "Kéo để sắp xếp lại",
     "tags": "Thẻ",
     "addTagsHint": "Thêm thẻ, phân tách bằng dấu phẩy",
-    "noTagsYet": "Chưa có thẻ nào"
+    "noTagsYet": "Chưa có thẻ nào",
+    "agendaTitle": "Hôm nay và sắp tới",
+    "todayTab": "Hôm nay",
+    "upcomingTab": "Sắp tới",
+    "nothingDueToday": "Hôm nay không có gì",
+    "noUpcomingItems": "Không có mục sắp tới"
 }

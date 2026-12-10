@@ -478,4 +478,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Még nincsenek címkék';
+
+  @override
+  String get agendaTitle => 'Ma és közelgő';
+
+  @override
+  String get todayTab => 'Ma';
+
+  @override
+  String get upcomingTab => 'Közelgő';
+
+  @override
+  String get nothingDueToday => 'Mára nincs teendő';
+
+  @override
+  String get noUpcomingItems => 'Nincsenek közelgő elemek';
 }

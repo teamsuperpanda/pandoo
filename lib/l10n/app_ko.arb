@@ -119,5 +119,10 @@
     "dragToReorder": "드래그하여 순서 변경",
     "tags": "태그",
     "addTagsHint": "태그를 쉼표로 구분해 추가",
-    "noTagsYet": "아직 태그가 없습니다"
+    "noTagsYet": "아직 태그가 없습니다",
+    "agendaTitle": "오늘 및 예정",
+    "todayTab": "오늘",
+    "upcomingTab": "예정",
+    "nothingDueToday": "오늘 마감된 항목이 없습니다",
+    "noUpcomingItems": "예정된 항목이 없습니다"
 }

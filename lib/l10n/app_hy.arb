@@ -119,5 +119,10 @@
     "dragToReorder": "Քաշեք՝ վերադասավորելու համար",
     "tags": "Պիտակներ",
     "addTagsHint": "Ավելացրեք պիտակներ՝ բաժանված ստորակետերով",
-    "noTagsYet": "Դեռ պիտակներ չկան"
+    "noTagsYet": "Դեռ պիտակներ չկան",
+    "agendaTitle": "Այսօր և առաջիկա",
+    "todayTab": "Այսօր",
+    "upcomingTab": "Առաջիկա",
+    "nothingDueToday": "Այսօր ոչինչ չկա",
+    "noUpcomingItems": "Առաջիկա տարրեր չկան"
 }

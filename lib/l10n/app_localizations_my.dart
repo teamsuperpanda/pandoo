@@ -478,4 +478,19 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get noTagsYet => 'တဂ်များ မရှိသေးပါ';
+
+  @override
+  String get agendaTitle => 'ယနေ့နှင့် လာမည့်';
+
+  @override
+  String get todayTab => 'ယနေ့';
+
+  @override
+  String get upcomingTab => 'လာမည့်';
+
+  @override
+  String get nothingDueToday => 'ယနေ့ ဘာမှမရှိပါ';
+
+  @override
+  String get noUpcomingItems => 'လာမည့်အရာများ မရှိပါ';
 }

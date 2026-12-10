@@ -119,5 +119,10 @@
     "dragToReorder": "Yeniden sıralamak için sürükleyin",
     "tags": "Etiketler",
     "addTagsHint": "Etiketleri virgülle ayırarak ekleyin",
-    "noTagsYet": "Henüz etiket yok"
+    "noTagsYet": "Henüz etiket yok",
+    "agendaTitle": "Bugün ve yaklaşan",
+    "todayTab": "Bugün",
+    "upcomingTab": "Yaklaşan",
+    "nothingDueToday": "Bugün için bir şey yok",
+    "noUpcomingItems": "Yaklaşan öğe yok"
 }

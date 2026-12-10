@@ -480,4 +480,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Noch keine Tags';
+
+  @override
+  String get agendaTitle => 'Heute und demnächst';
+
+  @override
+  String get todayTab => 'Heute';
+
+  @override
+  String get upcomingTab => 'Demnächst';
+
+  @override
+  String get nothingDueToday => 'Heute nichts fällig';
+
+  @override
+  String get noUpcomingItems => 'Keine anstehenden Einträge';
 }

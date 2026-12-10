@@ -8,6 +8,7 @@ import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
 import 'package:pandoo/services/backup_service.dart';
@@ -102,6 +103,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         isScrollControlled: true,
         useSafeArea: true,
         builder: (context) => const SettingsSheet(),
+      ),
+    );
+  }
+
+  void _openAgenda() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => const AgendaScreen(),
+        settings: const RouteSettings(name: '/agenda'),
       ),
     );
   }
@@ -244,6 +255,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
       ),
       actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton(
+            key: const Key('agendaButton'),
+            icon: Icon(
+              Icons.event_note,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.agendaTitle,
+            onPressed: _openAgenda,
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: IconButton(

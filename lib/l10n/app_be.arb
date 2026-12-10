@@ -119,5 +119,10 @@
     "dragToReorder": "Перацягніце, каб змяніць парадак",
     "tags": "Тэгі",
     "addTagsHint": "Дадайце тэгі, падзяляючы іх коскамі",
-    "noTagsYet": "Тэгаў пакуль няма"
+    "noTagsYet": "Тэгаў пакуль няма",
+    "agendaTitle": "Сёння і хутка",
+    "todayTab": "Сёння",
+    "upcomingTab": "Хутка",
+    "nothingDueToday": "На сёння нічога няма",
+    "noUpcomingItems": "Няма будучых спраў"
 }

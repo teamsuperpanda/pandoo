@@ -119,5 +119,10 @@
     "dragToReorder": "Povlecite za preureditev",
     "tags": "Oznake",
     "addTagsHint": "Dodajte oznake, ločene z vejicami",
-    "noTagsYet": "Ni še oznak"
+    "noTagsYet": "Ni še oznak",
+    "agendaTitle": "Danes in prihajajoče",
+    "todayTab": "Danes",
+    "upcomingTab": "Prihajajoče",
+    "nothingDueToday": "Danes ni ničesar",
+    "noUpcomingItems": "Ni prihajajočih elementov"
 }

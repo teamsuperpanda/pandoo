@@ -119,5 +119,10 @@
     "dragToReorder": "I-drag upang muling ayusin",
     "tags": "Mga tag",
     "addTagsHint": "Magdagdag ng mga tag na pinaghihiwalay ng kuwit",
-    "noTagsYet": "Wala pang mga tag"
+    "noTagsYet": "Wala pang mga tag",
+    "agendaTitle": "Ngayon at paparating",
+    "todayTab": "Ngayon",
+    "upcomingTab": "Paparating",
+    "nothingDueToday": "Walang nakatakda ngayon",
+    "noUpcomingItems": "Walang paparating na item"
 }

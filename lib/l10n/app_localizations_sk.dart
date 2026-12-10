@@ -480,4 +480,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Zatiaľ žiadne štítky';
+
+  @override
+  String get agendaTitle => 'Dnes a nadchádzajúce';
+
+  @override
+  String get todayTab => 'Dnes';
+
+  @override
+  String get upcomingTab => 'Nadchádzajúce';
+
+  @override
+  String get nothingDueToday => 'Dnes nič nie je';
+
+  @override
+  String get noUpcomingItems => 'Žiadne nadchádzajúce položky';
 }

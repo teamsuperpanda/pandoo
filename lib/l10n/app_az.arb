@@ -119,5 +119,10 @@
     "dragToReorder": "Yenidən sıralamaq üçün sürükləyin",
     "tags": "Teqlər",
     "addTagsHint": "Teqləri vergüllə ayıraraq əlavə edin",
-    "noTagsYet": "Hələ teq yoxdur"
+    "noTagsYet": "Hələ teq yoxdur",
+    "agendaTitle": "Bugün və yaxınlaşan",
+    "todayTab": "Bugün",
+    "upcomingTab": "Yaxınlaşan",
+    "nothingDueToday": "Bu gün üçün heç nə yoxdur",
+    "noUpcomingItems": "Yaxınlaşan element yoxdur"
 }

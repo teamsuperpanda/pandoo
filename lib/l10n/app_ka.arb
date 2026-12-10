@@ -119,5 +119,10 @@
     "dragToReorder": "გადაათრიეთ გადასაწყობად",
     "tags": "ტეგები",
     "addTagsHint": "დაამატეთ ტეგები მძიმეებით გამოყოფილი",
-    "noTagsYet": "ტეგები ჯერ არ არის"
+    "noTagsYet": "ტეგები ჯერ არ არის",
+    "agendaTitle": "დღეს და მომავალი",
+    "todayTab": "დღეს",
+    "upcomingTab": "მომავალი",
+    "nothingDueToday": "დღეს არაფერია ვადიანი",
+    "noUpcomingItems": "მომავალი ელემენტები არ არის"
 }

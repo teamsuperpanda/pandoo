@@ -119,5 +119,10 @@
     "dragToReorder": "Перетащите, чтобы изменить порядок",
     "tags": "Теги",
     "addTagsHint": "Добавьте теги через запятую",
-    "noTagsYet": "Тегов пока нет"
+    "noTagsYet": "Тегов пока нет",
+    "agendaTitle": "Сегодня и предстоящие",
+    "todayTab": "Сегодня",
+    "upcomingTab": "Предстоящие",
+    "nothingDueToday": "На сегодня ничего нет",
+    "noUpcomingItems": "Нет предстоящих задач"
 }

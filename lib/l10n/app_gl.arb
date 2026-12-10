@@ -119,5 +119,10 @@
     "dragToReorder": "Arrastra para reordenar",
     "tags": "Etiquetas",
     "addTagsHint": "Engade etiquetas separadas por comas",
-    "noTagsYet": "Aínda non hai etiquetas"
+    "noTagsYet": "Aínda non hai etiquetas",
+    "agendaTitle": "Hoxe e próximos",
+    "todayTab": "Hoxe",
+    "upcomingTab": "Próximos",
+    "nothingDueToday": "Nada para hoxe",
+    "noUpcomingItems": "Non hai elementos próximos"
 }

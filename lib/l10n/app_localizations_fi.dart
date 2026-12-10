@@ -480,4 +480,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Ei vielä tunnisteita';
+
+  @override
+  String get agendaTitle => 'Tänään ja tulevat';
+
+  @override
+  String get todayTab => 'Tänään';
+
+  @override
+  String get upcomingTab => 'Tulevat';
+
+  @override
+  String get nothingDueToday => 'Ei mitään tänään';
+
+  @override
+  String get noUpcomingItems => 'Ei tulevia kohteita';
 }

@@ -478,4 +478,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Wala pang mga tag';
+
+  @override
+  String get agendaTitle => 'Ngayon at paparating';
+
+  @override
+  String get todayTab => 'Ngayon';
+
+  @override
+  String get upcomingTab => 'Paparating';
+
+  @override
+  String get nothingDueToday => 'Walang nakatakda ngayon';
+
+  @override
+  String get noUpcomingItems => 'Walang paparating na item';
 }

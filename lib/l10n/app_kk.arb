@@ -119,5 +119,10 @@
     "dragToReorder": "Ретін өзгерту үшін сүйреңіз",
     "tags": "Тегтер",
     "addTagsHint": "Тегтерді үтірмен бөліп қосыңыз",
-    "noTagsYet": "Әзірге тегтер жоқ"
+    "noTagsYet": "Әзірге тегтер жоқ",
+    "agendaTitle": "Бүгін және алдағы",
+    "todayTab": "Бүгін",
+    "upcomingTab": "Алдағы",
+    "nothingDueToday": "Бүгін ештеңе жоқ",
+    "noUpcomingItems": "Алдағы элементтер жоқ"
 }

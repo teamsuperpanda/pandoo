@@ -479,4 +479,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Тегів ще немає';
+
+  @override
+  String get agendaTitle => 'Сьогодні й наступні';
+
+  @override
+  String get todayTab => 'Сьогодні';
+
+  @override
+  String get upcomingTab => 'Наступні';
+
+  @override
+  String get nothingDueToday => 'На сьогодні нічого немає';
+
+  @override
+  String get noUpcomingItems => 'Немає майбутніх завдань';
 }

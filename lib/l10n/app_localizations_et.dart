@@ -480,4 +480,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Silte veel pole';
+
+  @override
+  String get agendaTitle => 'Täna ja tulemas';
+
+  @override
+  String get todayTab => 'Täna';
+
+  @override
+  String get upcomingTab => 'Tulemas';
+
+  @override
+  String get nothingDueToday => 'Täna pole midagi tähta';
+
+  @override
+  String get noUpcomingItems => 'Tulevasi üksusi pole';
 }
