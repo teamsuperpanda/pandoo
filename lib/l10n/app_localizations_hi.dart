@@ -469,4 +469,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dragToReorder => 'क्रम बदलने के लिए खींचें';
+
+  @override
+  String get tags => 'टैग';
+
+  @override
+  String get addTagsHint => 'कॉमा से अलग करके टैग जोड़ें';
+
+  @override
+  String get noTagsYet => 'अभी कोई टैग नहीं';
 }

@@ -468,4 +468,13 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ለመደርደር ይጎትቱ';
+
+  @override
+  String get tags => 'መለያዎች';
+
+  @override
+  String get addTagsHint => 'መለያዎችን በነጠላ ሰረዞች ለያዩ በመጨመር ያክሉ';
+
+  @override
+  String get noTagsYet => 'እስካሁን ምንም መለያ የለም';
 }

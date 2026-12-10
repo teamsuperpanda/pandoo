@@ -468,4 +468,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Yeniden sıralamak için sürükleyin';
+
+  @override
+  String get tags => 'Etiketler';
+
+  @override
+  String get addTagsHint => 'Etiketleri virgülle ayırarak ekleyin';
+
+  @override
+  String get noTagsYet => 'Henüz etiket yok';
 }

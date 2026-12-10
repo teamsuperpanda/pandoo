@@ -470,4 +470,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get dragToReorder => 'క్రమాన్ని మార్చడానికి లాగండి';
+
+  @override
+  String get tags => 'ట్యాగ్‌లు';
+
+  @override
+  String get addTagsHint => 'కామాలతో వేరు చేసి ట్యాగ్‌లను జోడించండి';
+
+  @override
+  String get noTagsYet => 'ఇంకా ట్యాగ్‌లు లేవు';
 }

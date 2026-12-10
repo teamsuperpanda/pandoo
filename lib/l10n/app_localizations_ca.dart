@@ -471,4 +471,13 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Arrossega per reordenar';
+
+  @override
+  String get tags => 'Etiquetes';
+
+  @override
+  String get addTagsHint => 'Afegeix etiquetes separades per comes';
+
+  @override
+  String get noTagsYet => 'Encara no hi ha etiquetes';
 }

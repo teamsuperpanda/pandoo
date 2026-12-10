@@ -470,4 +470,13 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'क्रम बदलण्यासाठी ओढा';
+
+  @override
+  String get tags => 'टॅग';
+
+  @override
+  String get addTagsHint => 'स्वल्पविरामांनी वेगळे करून टॅग जोडा';
+
+  @override
+  String get noTagsYet => 'अजून टॅग नाहीत';
 }

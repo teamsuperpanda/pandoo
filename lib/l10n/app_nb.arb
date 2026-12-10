@@ -116,5 +116,8 @@
     "sortByPriority": "Sorter etter prioritet",
     "note": "Notat",
     "searchIncludeNotes": "Søk i notater",
-    "dragToReorder": "Dra for å endre rekkefølge"
+    "dragToReorder": "Dra for å endre rekkefølge",
+    "tags": "Etiketter",
+    "addTagsHint": "Legg til etiketter atskilt med komma",
+    "noTagsYet": "Ingen etiketter ennå"
 }

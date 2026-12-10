@@ -116,5 +116,8 @@
     "sortByPriority": "प्राथमिकता के अनुसार क्रमबद्ध करें",
     "note": "नोट",
     "searchIncludeNotes": "नोट में खोजें",
-    "dragToReorder": "क्रम बदलने के लिए खींचें"
+    "dragToReorder": "क्रम बदलने के लिए खींचें",
+    "tags": "टैग",
+    "addTagsHint": "कॉमा से अलग करके टैग जोड़ें",
+    "noTagsYet": "अभी कोई टैग नहीं"
 }

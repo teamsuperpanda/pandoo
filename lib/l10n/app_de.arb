@@ -116,5 +116,8 @@
     "sortByPriority": "Nach Priorität sortieren",
     "note": "Notiz",
     "searchIncludeNotes": "In Notizen suchen",
-    "dragToReorder": "Zum Neuanordnen ziehen"
+    "dragToReorder": "Zum Neuanordnen ziehen",
+    "tags": "Tags",
+    "addTagsHint": "Tags durch Kommas getrennt hinzufügen",
+    "noTagsYet": "Noch keine Tags"
 }

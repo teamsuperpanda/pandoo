@@ -469,4 +469,13 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get dragToReorder => 'အစီအစဉ်ပြန်ချိန်ရန် ဆွဲပါ';
+
+  @override
+  String get tags => 'တဂ်များ';
+
+  @override
+  String get addTagsHint => 'တဂ်များကို ကော်မာဖြင့် ခွဲ၍ ထည့်ပါ';
+
+  @override
+  String get noTagsYet => 'တဂ်များ မရှိသေးပါ';
 }

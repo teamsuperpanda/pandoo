@@ -116,5 +116,8 @@
     "sortByPriority": "按優先級排序",
     "note": "備註",
     "searchIncludeNotes": "搜尋備註",
-    "dragToReorder": "拖曳以重新排序"
+    "dragToReorder": "拖曳以重新排序",
+    "tags": "標籤",
+    "addTagsHint": "新增標籤，以逗號分隔",
+    "noTagsYet": "還沒有標籤"
 }

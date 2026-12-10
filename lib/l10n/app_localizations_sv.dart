@@ -469,4 +469,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Dra för att ändra ordning';
+
+  @override
+  String get tags => 'Taggar';
+
+  @override
+  String get addTagsHint => 'Lägg till taggar åtskilda av kommatecken';
+
+  @override
+  String get noTagsYet => 'Inga taggar ännu';
 }

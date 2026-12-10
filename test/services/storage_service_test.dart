@@ -717,6 +717,51 @@ void main() {
     });
   });
 
+  group('setItemTags', () {
+    test('stores the canonical tags and keeps every other field', () async {
+      final original = TodoItem(
+        text: 'Milk',
+        isCompleted: true,
+        priorityIndex: ItemPriority.high.index,
+        note: 'keep me',
+      );
+      await mockBox.putList(
+        ListModel(name: 'Test', order: 0, items: [original]),
+      );
+
+      final result = await storage.setItemTags('Test', original.id, [
+        ' Work ',
+        'work',
+        'Home   Depot',
+      ]);
+
+      expect(result, isA<StorageSuccess>());
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.tags, ['work', 'home depot']);
+      expect(updated.text, 'Milk');
+      expect(updated.isCompleted, isTrue);
+      expect(updated.note, 'keep me');
+      expect(updated.priority, ItemPriority.high);
+    });
+
+    test('an empty list clears the tags the item already had', () async {
+      final item = TodoItem(text: 'Milk', tags: const ['work']);
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      await storage.setItemTags('Test', item.id, const []);
+
+      expect(storage.getList('Test')!.items.single.tags, isEmpty);
+    });
+
+    test('rejects a missing item without rewriting the list', () async {
+      await storage.addList('Test');
+
+      final result = await storage.setItemTags('Test', 'missing', ['work']);
+
+      expect(result, isA<StorageRejected>());
+    });
+  });
+
   group('manual item order', () {
     test('new items are appended after the highest order', () async {
       await storage.addList('Test', items: ['A', 'B']);

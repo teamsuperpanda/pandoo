@@ -469,6 +469,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -736,6 +745,15 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -1003,6 +1021,15 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1270,6 +1297,15 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1537,6 +1573,15 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -1804,6 +1849,15 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -2071,4 +2125,13 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get dragToReorder => 'Drag to reorder';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Add tags, separated by commas';
+
+  @override
+  String get noTagsYet => 'No tags yet';
 }

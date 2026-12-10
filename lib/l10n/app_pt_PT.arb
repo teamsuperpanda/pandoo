@@ -116,5 +116,8 @@
     "sortByPriority": "Ordenar por prioridade",
     "note": "Nota",
     "searchIncludeNotes": "Pesquisar nas notas",
-    "dragToReorder": "Arraste para reordenar"
+    "dragToReorder": "Arraste para reordenar",
+    "tags": "Etiquetas",
+    "addTagsHint": "Adicione etiquetas separadas por vírgulas",
+    "noTagsYet": "Ainda não existem etiquetas"
 }

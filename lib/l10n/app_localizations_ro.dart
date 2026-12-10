@@ -471,4 +471,13 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Trageți pentru a reordona';
+
+  @override
+  String get tags => 'Etichete';
+
+  @override
+  String get addTagsHint => 'Adaugă etichete separate prin virgule';
+
+  @override
+  String get noTagsYet => 'Încă nu există etichete';
 }

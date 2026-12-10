@@ -116,5 +116,8 @@
     "sortByPriority": "Сортирај по приоритету",
     "note": "Белешка",
     "searchIncludeNotes": "Претражи белешке",
-    "dragToReorder": "Prevucite da promenite redosled"
+    "dragToReorder": "Prevucite da promenite redosled",
+    "tags": "Ознаке",
+    "addTagsHint": "Додајте ознаке одвојене зарезима",
+    "noTagsYet": "Још нема ознака"
 }

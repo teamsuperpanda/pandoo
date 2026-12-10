@@ -470,4 +470,13 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Эрэмбэлэхийн тулд чирнэ үү';
+
+  @override
+  String get tags => 'Шошго';
+
+  @override
+  String get addTagsHint => 'Шошгыг таслалаар тусгаарлан нэмнэ үү';
+
+  @override
+  String get noTagsYet => 'Одоогоор шошго байхгүй';
 }

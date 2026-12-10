@@ -470,4 +470,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'மறுவரிசைப்படுத்த இழுக்கவும்';
+
+  @override
+  String get tags => 'குறிச்சொற்கள்';
+
+  @override
+  String get addTagsHint =>
+      'காற்புள்ளிகளால் பிரித்து குறிச்சொற்களைச் சேர்க்கவும்';
+
+  @override
+  String get noTagsYet => 'இன்னும் குறிச்சொற்கள் இல்லை';
 }

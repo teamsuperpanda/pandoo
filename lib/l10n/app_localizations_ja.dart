@@ -467,4 +467,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ドラッグして並べ替え';
+
+  @override
+  String get tags => 'タグ';
+
+  @override
+  String get addTagsHint => 'タグをカンマ区切りで追加';
+
+  @override
+  String get noTagsYet => 'タグはまだありません';
 }

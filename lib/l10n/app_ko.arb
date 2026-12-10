@@ -116,5 +116,8 @@
     "sortByPriority": "우선순위로 정렬",
     "note": "메모",
     "searchIncludeNotes": "메모 검색",
-    "dragToReorder": "드래그하여 순서 변경"
+    "dragToReorder": "드래그하여 순서 변경",
+    "tags": "태그",
+    "addTagsHint": "태그를 쉼표로 구분해 추가",
+    "noTagsYet": "아직 태그가 없습니다"
 }

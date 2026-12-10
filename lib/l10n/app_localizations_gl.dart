@@ -471,4 +471,13 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Engade etiquetas separadas por comas';
+
+  @override
+  String get noTagsYet => 'Aínda non hai etiquetas';
 }

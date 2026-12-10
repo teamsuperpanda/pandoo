@@ -71,6 +71,41 @@ void main() {
     expect(item.order, 0);
   });
 
+  test('TodoItemAdapter reads a record saved before the tags field', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 4, 7, 8, 9]);
+    when(reader.read()).thenReturnInOrder([
+      'Untagged item',
+      false,
+      'untagged-id',
+      false,
+      2,
+      'note',
+      4,
+    ]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.tags, isEmpty);
+  });
+
+  test('TodoItemAdapter reads and writes the stored tags', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([4, 0, 1, 2, 10]);
+    when(reader.read()).thenReturnInOrder([
+      'Tagged item',
+      false,
+      'tagged-id',
+      ['work', 'urgent'],
+    ]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.tags, ['work', 'urgent']);
+    expect(item.note, isEmpty);
+    expect(item.order, 0);
+  });
+
   test('TodoItemAdapter reads the stored order', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 4, 7, 8, 9]);
@@ -396,6 +431,21 @@ void main() {
       ids.add(TodoItem(text: 'item $i').id);
     }
     expect(ids, hasLength(5000));
+  });
+
+  test('copyWith keeps the tags unless a new list is given', () {
+    final item = TodoItem(text: 'tagged', tags: const ['work']);
+    expect(item.copyWith(text: 'changed').tags, ['work']);
+    expect(item.copyWith(tags: const []).tags, isEmpty);
+  });
+
+  test('equality and hashCode include the tags', () {
+    final tagged = TodoItem(text: 'tagged', id: 'x', tags: const ['work']);
+    final same = TodoItem(text: 'tagged', id: 'x', tags: const ['work']);
+    final untagged = TodoItem(text: 'tagged', id: 'x');
+    expect(tagged, same);
+    expect(tagged.hashCode, same.hashCode);
+    expect(tagged, isNot(untagged));
   });
 
   test('accepts and preserves an existing legacy id', () {

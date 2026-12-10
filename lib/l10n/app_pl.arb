@@ -116,5 +116,8 @@
     "sortByPriority": "Sortuj według priorytetu",
     "note": "Notatka",
     "searchIncludeNotes": "Szukaj w notatkach",
-    "dragToReorder": "Przeciągnij, aby zmienić kolejność"
+    "dragToReorder": "Przeciągnij, aby zmienić kolejność",
+    "tags": "Tagi",
+    "addTagsHint": "Dodaj tagi oddzielone przecinkami",
+    "noTagsYet": "Nie ma jeszcze tagów"
 }

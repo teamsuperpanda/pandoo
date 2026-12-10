@@ -116,5 +116,8 @@
     "sortByPriority": "Pagbukud-bukurin ayon sa priyoridad",
     "note": "Tala",
     "searchIncludeNotes": "Maghanap sa mga tala",
-    "dragToReorder": "I-drag upang muling ayusin"
+    "dragToReorder": "I-drag upang muling ayusin",
+    "tags": "Mga tag",
+    "addTagsHint": "Magdagdag ng mga tag na pinaghihiwalay ng kuwit",
+    "noTagsYet": "Wala pang mga tag"
 }

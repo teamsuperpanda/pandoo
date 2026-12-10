@@ -469,4 +469,13 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ફરીથી ગોઠવવા માટે ખેંચો';
+
+  @override
+  String get tags => 'ટૅગ્સ';
+
+  @override
+  String get addTagsHint => 'અલ્પવિરામથી અલગ કરીને ટૅગ્સ ઉમેરો';
+
+  @override
+  String get noTagsYet => 'હજી કોઈ ટૅગ નથી';
 }

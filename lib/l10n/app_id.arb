@@ -116,5 +116,8 @@
     "sortByPriority": "Urutkan menurut prioritas",
     "note": "Catatan",
     "searchIncludeNotes": "Cari di catatan",
-    "dragToReorder": "Seret untuk mengurutkan ulang"
+    "dragToReorder": "Seret untuk mengurutkan ulang",
+    "tags": "Tag",
+    "addTagsHint": "Tambahkan tag yang dipisahkan koma",
+    "noTagsYet": "Belum ada tag"
 }

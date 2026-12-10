@@ -469,4 +469,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Seret untuk mengurutkan ulang';
+
+  @override
+  String get tags => 'Tag';
+
+  @override
+  String get addTagsHint => 'Tambahkan tag yang dipisahkan koma';
+
+  @override
+  String get noTagsYet => 'Belum ada tag';
 }

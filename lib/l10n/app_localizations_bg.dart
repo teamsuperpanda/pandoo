@@ -471,4 +471,13 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Плъзнете за пренареждане';
+
+  @override
+  String get tags => 'Етикети';
+
+  @override
+  String get addTagsHint => 'Добавете етикети, разделени със запетаи';
+
+  @override
+  String get noTagsYet => 'Още няма етикети';
 }

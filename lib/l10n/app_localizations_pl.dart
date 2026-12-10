@@ -471,4 +471,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Przeciągnij, aby zmienić kolejność';
+
+  @override
+  String get tags => 'Tagi';
+
+  @override
+  String get addTagsHint => 'Dodaj tagi oddzielone przecinkami';
+
+  @override
+  String get noTagsYet => 'Nie ma jeszcze tagów';
 }

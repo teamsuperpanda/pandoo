@@ -469,4 +469,13 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Dra for å endre rekkefølge';
+
+  @override
+  String get tags => 'Etiketter';
+
+  @override
+  String get addTagsHint => 'Legg til etiketter atskilt med komma';
+
+  @override
+  String get noTagsYet => 'Ingen etiketter ennå';
 }

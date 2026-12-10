@@ -116,5 +116,8 @@
     "sortByPriority": "Sortează după prioritate",
     "note": "Notă",
     "searchIncludeNotes": "Caută în note",
-    "dragToReorder": "Trageți pentru a reordona"
+    "dragToReorder": "Trageți pentru a reordona",
+    "tags": "Etichete",
+    "addTagsHint": "Adaugă etichete separate prin virgule",
+    "noTagsYet": "Încă nu există etichete"
 }

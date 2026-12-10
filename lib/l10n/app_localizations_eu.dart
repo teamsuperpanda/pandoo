@@ -471,4 +471,13 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Arrastatu berrantolatzeko';
+
+  @override
+  String get tags => 'Etiketak';
+
+  @override
+  String get addTagsHint => 'Gehitu etiketak komaz bereizita';
+
+  @override
+  String get noTagsYet => 'Oraindik ez dago etiketarik';
 }

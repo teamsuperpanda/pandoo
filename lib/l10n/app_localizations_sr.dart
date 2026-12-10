@@ -470,4 +470,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Prevucite da promenite redosled';
+
+  @override
+  String get tags => 'Ознаке';
+
+  @override
+  String get addTagsHint => 'Додајте ознаке одвојене зарезима';
+
+  @override
+  String get noTagsYet => 'Још нема ознака';
 }

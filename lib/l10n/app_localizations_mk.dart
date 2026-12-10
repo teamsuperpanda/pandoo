@@ -471,4 +471,13 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Повлечете за прередување';
+
+  @override
+  String get tags => 'Ознаки';
+
+  @override
+  String get addTagsHint => 'Додајте ознаки одделени со запирки';
+
+  @override
+  String get noTagsYet => 'Сè уште нема ознаки';
 }

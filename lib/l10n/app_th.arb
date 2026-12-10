@@ -116,5 +116,8 @@
     "sortByPriority": "เรียงตามลำดับความสำคัญ",
     "note": "บันทึก",
     "searchIncludeNotes": "ค้นหาในบันทึก",
-    "dragToReorder": "ลากเพื่อจัดลำดับใหม่"
+    "dragToReorder": "ลากเพื่อจัดลำดับใหม่",
+    "tags": "แท็ก",
+    "addTagsHint": "เพิ่มแท็กโดยคั่นด้วยจุลภาค",
+    "noTagsYet": "ยังไม่มีแท็ก"
 }

@@ -469,4 +469,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dragToReorder => 'পুনরায় সাজাতে টেনে নিন';
+
+  @override
+  String get tags => 'ট্যাগ';
+
+  @override
+  String get addTagsHint => 'কমা দিয়ে আলাদা করে ট্যাগ যোগ করুন';
+
+  @override
+  String get noTagsYet => 'এখনও কোনো ট্যাগ নেই';
 }

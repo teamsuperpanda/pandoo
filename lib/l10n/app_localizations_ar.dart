@@ -468,4 +468,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'اسحب لإعادة الترتيب';
+
+  @override
+  String get tags => 'الوسوم';
+
+  @override
+  String get addTagsHint => 'أضف وسومًا مفصولة بفواصل';
+
+  @override
+  String get noTagsYet => 'لا توجد وسوم بعد';
 }

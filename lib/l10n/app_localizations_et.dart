@@ -471,4 +471,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Järjestamiseks lohista';
+
+  @override
+  String get tags => 'Sildid';
+
+  @override
+  String get addTagsHint => 'Lisa silte komadega eraldatuna';
+
+  @override
+  String get noTagsYet => 'Silte veel pole';
 }

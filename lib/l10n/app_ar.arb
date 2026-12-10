@@ -116,5 +116,8 @@
     "sortByPriority": "الترتيب حسب الأولوية",
     "note": "ملاحظة",
     "searchIncludeNotes": "البحث في الملاحظات",
-    "dragToReorder": "اسحب لإعادة الترتيب"
+    "dragToReorder": "اسحب لإعادة الترتيب",
+    "tags": "الوسوم",
+    "addTagsHint": "أضف وسومًا مفصولة بفواصل",
+    "noTagsYet": "لا توجد وسوم بعد"
 }

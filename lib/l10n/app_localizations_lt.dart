@@ -470,4 +470,13 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Vilkite, kad pakeistumėte tvarką';
+
+  @override
+  String get tags => 'Žymos';
+
+  @override
+  String get addTagsHint => 'Pridėkite žymas, atskirtas kableliais';
+
+  @override
+  String get noTagsYet => 'Žymų dar nėra';
 }

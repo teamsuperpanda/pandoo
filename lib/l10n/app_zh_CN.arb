@@ -116,5 +116,8 @@
     "sortByPriority": "按优先级排序",
     "note": "备注",
     "searchIncludeNotes": "搜索备注",
-    "dragToReorder": "拖动以重新排序"
+    "dragToReorder": "拖动以重新排序",
+    "tags": "标签",
+    "addTagsHint": "添加标签，用逗号分隔",
+    "noTagsYet": "还没有标签"
 }

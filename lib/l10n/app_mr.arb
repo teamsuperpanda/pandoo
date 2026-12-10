@@ -116,5 +116,8 @@
     "sortByPriority": "प्राधान्यानुसार क्रमवारी लावा",
     "note": "टीप",
     "searchIncludeNotes": "टिपांमध्ये शोधा",
-    "dragToReorder": "क्रम बदलण्यासाठी ओढा"
+    "dragToReorder": "क्रम बदलण्यासाठी ओढा",
+    "tags": "टॅग",
+    "addTagsHint": "स्वल्पविरामांनी वेगळे करून टॅग जोडा",
+    "noTagsYet": "अजून टॅग नाहीत"
 }

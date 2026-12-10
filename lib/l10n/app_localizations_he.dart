@@ -468,4 +468,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get dragToReorder => 'גרור כדי לסדר מחדש';
+
+  @override
+  String get tags => 'תגיות';
+
+  @override
+  String get addTagsHint => 'הוסיפו תגיות מופרדות בפסיקים';
+
+  @override
+  String get noTagsYet => 'אין תגיות עדיין';
 }

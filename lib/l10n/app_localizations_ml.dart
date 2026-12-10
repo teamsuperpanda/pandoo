@@ -469,4 +469,13 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'പുനഃക്രമീകരിക്കാൻ വലിച്ചിടുക';
+
+  @override
+  String get tags => 'ടാഗുകൾ';
+
+  @override
+  String get addTagsHint => 'കോമകൾ ഉപയോഗിച്ച് വേർതിരിച്ച് ടാഗുകൾ ചേർക്കുക';
+
+  @override
+  String get noTagsYet => 'ഇതുവരെ ടാഗുകളില്ല';
 }

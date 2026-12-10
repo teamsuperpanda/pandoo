@@ -471,6 +471,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Arraste para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Adicione etiquetas separadas por vírgulas';
+
+  @override
+  String get noTagsYet => 'Ainda não há etiquetas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -753,6 +762,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get dragToReorder => 'Arraste para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Adicione etiquetas separadas por vírgulas';
+
+  @override
+  String get noTagsYet => 'Ainda não há etiquetas';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1035,4 +1053,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get dragToReorder => 'Arraste para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Adicione etiquetas separadas por vírgulas';
+
+  @override
+  String get noTagsYet => 'Ainda não existem etiquetas';
 }

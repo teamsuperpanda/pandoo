@@ -470,4 +470,13 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Povucite za promjenu redoslijeda';
+
+  @override
+  String get tags => 'Oznake';
+
+  @override
+  String get addTagsHint => 'Dodajte oznake odvojene zarezima';
+
+  @override
+  String get noTagsYet => 'Još nema oznaka';
 }

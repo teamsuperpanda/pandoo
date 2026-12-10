@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
@@ -1905,6 +1906,235 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('dragHandle-milk')), findsNothing);
+    });
+  });
+
+  group('DetailScreen tags', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a tagged row shows compact tag chips', (tester) async {
+      final tagged = TodoItem(text: 'Milk', tags: const ['work']);
+      final plain = TodoItem(text: 'Bread');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [tagged, plain]),
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(Key('tagChip-${tagged.id}-work')), findsOneWidget);
+      expect(find.byKey(Key('tagChip-${plain.id}-work')), findsNothing);
+    });
+
+    testWidgets('the editor adds tags from the text field and saves them', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editTagsField-${item.id}')),
+        ' Work, Home',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('editTagChip-${item.id}-work')), findsOneWidget);
+      expect(find.byKey(Key('editTagChip-${item.id}-home')), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.single.tags, [
+        'work',
+        'home',
+      ]);
+      expect(find.byKey(Key('tagChip-${item.id}-work')), findsOneWidget);
+    });
+
+    testWidgets('the editor removes a tag the item already has', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk', tags: const ['work', 'home']);
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(Key('editTagChip-${item.id}-work')),
+          matching: find.byIcon(Icons.clear),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.single.tags, ['home']);
+      expect(find.byKey(Key('tagChip-${item.id}-work')), findsNothing);
+      expect(find.byKey(Key('tagChip-${item.id}-home')), findsOneWidget);
+    });
+
+    testWidgets('tag chips filter the list and clear again', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', tags: const ['work']),
+            TodoItem(text: 'Bread', tags: const ['home']),
+            TodoItem(text: 'Eggs'),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('tagFilter-work')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Bread'), findsNothing);
+      expect(find.text('Eggs'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('tagFilter-work')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Bread'), findsOneWidget);
+      expect(find.text('Eggs'), findsOneWidget);
+    });
+
+    testWidgets('two selected tags show items carrying either', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', tags: const ['work']),
+            TodoItem(text: 'Bread', tags: const ['home']),
+            TodoItem(text: 'Eggs'),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('tagFilter-work')));
+      await tester.tap(find.byKey(const Key('tagFilter-home')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('Bread'), findsOneWidget);
+      expect(find.text('Eggs'), findsNothing);
+    });
+
+    testWidgets('tag chips are hidden when no item has a tag', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(const Key('tagFilter-work')), findsNothing);
+    });
+
+    testWidgets('adding an item clears the tag filter', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', tags: const ['work']),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('tagFilter-work')));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('addItemField')), 'Eggs');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Eggs'), findsOneWidget);
+    });
+
+    testWidgets('a multi-word tag stays one tag', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editTagsField-${item.id}')),
+        'Home Depot',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(Key('editTagChip-${item.id}-home depot')),
+        findsOneWidget,
+      );
+      expect(find.byKey(Key('editTagChip-${item.id}-home')), findsNothing);
+    });
+
+    testWidgets('a rejected tag stays in the field', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      final tooLong = 'x' * (maxTagLength + 1);
+      final field = find.byKey(Key('editTagsField-${item.id}'));
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(field, tooLong);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(field).controller!.text, tooLong);
+    });
+
+    testWidgets('the overflow menu opens the tag list', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', tags: const ['work']),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tags').last);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('tagTile-work')), findsOneWidget);
     });
   });
 }

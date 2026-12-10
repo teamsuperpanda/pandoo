@@ -471,4 +471,13 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Перацягніце, каб змяніць парадак';
+
+  @override
+  String get tags => 'Тэгі';
+
+  @override
+  String get addTagsHint => 'Дадайце тэгі, падзяляючы іх коскамі';
+
+  @override
+  String get noTagsYet => 'Тэгаў пакуль няма';
 }

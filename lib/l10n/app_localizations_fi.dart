@@ -471,4 +471,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Järjestä uudelleen vetämällä';
+
+  @override
+  String get tags => 'Tunnisteet';
+
+  @override
+  String get addTagsHint => 'Lisää tunnisteet pilkuilla eroteltuina';
+
+  @override
+  String get noTagsYet => 'Ei vielä tunnisteita';
 }
