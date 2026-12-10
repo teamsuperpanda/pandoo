@@ -97,6 +97,21 @@ void main() {
         ['milk'],
       ]);
     });
+
+    test(
+      'treats a looping parent link as its own block, so nothing vanishes',
+      () {
+        final items = [
+          _item('a', parentId: 'b'),
+          _item('b', parentId: 'a', order: 1),
+        ];
+
+        expect(itemBlocks(items), [
+          ['a'],
+          ['b'],
+        ]);
+      },
+    );
   });
 
   group('movedBlockOrder', () {

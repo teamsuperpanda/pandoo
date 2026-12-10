@@ -2261,8 +2261,6 @@ void main() {
 
       await tester.tap(find.byKey(const Key('itemMenu-parent')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Add subtask'));
-      await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('subtaskField')), 'Kitchen');
       await tester.tap(find.text('Add'));
       await tester.pumpAndSettle();
@@ -2284,8 +2282,6 @@ void main() {
       await pumpDetail(tester);
 
       await tester.tap(find.byKey(const Key('itemMenu-parent')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Add subtask'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('subtaskField')), 'Kitchen');
       await tester.tap(find.text('Add'));
@@ -2421,6 +2417,43 @@ void main() {
       ]);
     });
 
+    testWidgets('deleting a parent and undoing restores ids and order', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(
+            id: 'kitchen',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+          ),
+          TodoItem(id: 'bath', text: 'Bathroom', parentId: 'parent', order: 2),
+          TodoItem(id: 'bins', text: 'Bins', order: 3),
+        ],
+      );
+      await pumpDetail(tester);
+
+      await tester.drag(find.text('Clean the flat'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Chores')!.items.map((i) => i.id), [
+        'bins',
+      ]);
+
+      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((i) => i.id), ['parent', 'kitchen', 'bath', 'bins']);
+      expect(items.map((i) => i.order), [0, 1, 2, 3]);
+      expect(items[1].parentId, 'parent');
+      expect(items[2].parentId, 'parent');
+    });
+
     testWidgets('deleting a child keeps its parent', (tester) async {
       await seed(
         items: [
@@ -2489,6 +2522,10 @@ void main() {
 
       expect(find.text('Kitchen'), findsOneWidget);
       expect(find.text('Clean the flat'), findsNothing);
+      // The orphaned child is a row with a parent, so it offers no subtask menu
+      // and cannot be dragged even though it renders at the top level.
+      expect(find.byKey(const Key('itemMenu-child')), findsNothing);
+      expect(find.byKey(const Key('dragHandle-child')), findsNothing);
     });
 
     testWidgets('dragging a parent moves its children with it', (tester) async {

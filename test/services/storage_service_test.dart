@@ -949,6 +949,37 @@ void main() {
       expect(storage.getList('Test')!.items.map((item) => item.text), ['Bins']);
     });
 
+    test('deleting an archived parent keeps its live children', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [
+            TodoItem(id: 'parent', text: 'Clean the flat', isArchived: true),
+            TodoItem(
+              id: 'child',
+              text: 'Kitchen',
+              parentId: 'parent',
+              order: 1,
+            ),
+            TodoItem(
+              id: 'gone',
+              text: 'Bathroom',
+              parentId: 'parent',
+              order: 2,
+              isArchived: true,
+            ),
+          ],
+        ),
+      );
+
+      await storage.deleteItemFromList('Test', 'parent');
+
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.text), ['Kitchen']);
+      expect(items.single.parentId, 'parent');
+    });
+
     test('deleting a child keeps its parent and siblings', () async {
       await storage.addList('Test', items: ['Clean the flat']);
       final parent = storage.getList('Test')!.items.single;

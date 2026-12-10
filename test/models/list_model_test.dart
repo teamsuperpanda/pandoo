@@ -593,6 +593,7 @@ void main() {
       ],
     );
     await box.put(list.id, list);
+    await box.close();
 
     final read = (await Hive.openBox<ListModel>('lists')).get(list.id)!;
 

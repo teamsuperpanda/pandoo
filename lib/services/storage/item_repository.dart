@@ -192,16 +192,24 @@ class HiveItemRepository implements ItemRepository {
     });
   }
 
-  /// Removes [itemId] and, when it is a parent, its children in one write.
+  /// Removes [itemId] and, when it is a live parent, its children in one write.
+  ///
+  /// A permanent delete from the archive names only the parent, so a live child
+  /// survives it; only archived children leave with an archived parent.
   @override
   Future<StorageResult> deleteItem(String listName, String itemId) {
     return _store.synchronized(() async {
       final list = _store.listByName(listName);
       if (list == null) return const StorageRejected();
+      final parentIsArchived = list.items.any(
+        (item) => item.id == itemId && item.isArchived,
+      );
       return await _store.guard(() async {
-        final updatedItems = list.items
-            .where((item) => item.id != itemId && item.parentId != itemId)
-            .toList();
+        final updatedItems = list.items.where((item) {
+          if (item.id == itemId) return false;
+          if (item.parentId != itemId) return true;
+          return parentIsArchived && !item.isArchived;
+        }).toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });
     });

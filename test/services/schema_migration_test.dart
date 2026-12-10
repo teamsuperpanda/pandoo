@@ -175,7 +175,8 @@ void main() {
 
     expect(reached, 10);
     expect(persisted, [10]);
-    final read = box.values.single;
+    await box.close();
+    final read = (await Hive.openBox<ListModel>('lists')).values.single;
     expect(read.items[0].parentId, isNull);
     expect(read.items[1].parentId, 'parent');
   });

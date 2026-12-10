@@ -724,12 +724,7 @@ class _TodoListViewState extends State<_TodoListView> {
             (activeTags.isEmpty || item.tags.any(activeTags.contains)))
           item,
     ];
-    final ids = {for (final item in filtered) item.id};
-    String? visibleParent(TodoItem item) {
-      final parentId = item.parentId;
-      if (parentId == null || parentId == item.id) return null;
-      return ids.contains(parentId) ? parentId : null;
-    }
+    final byId = {for (final item in filtered) item.id: item};
 
     final query = widget.searchQuery.trim().toLowerCase();
     bool matches(TodoItem item) =>
@@ -737,23 +732,16 @@ class _TodoListViewState extends State<_TodoListView> {
         item.text.toLowerCase().contains(query) ||
         (widget.searchIncludesNotes && item.note.toLowerCase().contains(query));
 
-    final children = <String, List<TodoItem>>{};
-    final roots = <TodoItem>[];
-    for (final item in filtered) {
-      final parentId = visibleParent(item);
-      if (parentId == null) {
-        roots.add(item);
-      } else {
-        children.putIfAbsent(parentId, () => []).add(item);
-      }
-    }
-
     final childIds = <String>{};
     final shown = <String, List<TodoItem>>{};
     final progress = <String, ({int completed, int total})>{};
-    for (final root in roots) {
+    final roots = <TodoItem>[];
+    for (final block in itemBlocks(filtered)) {
+      final root = byId[block.first]!;
       final family = [
-        for (final child in _sortGroup(children[root.id] ?? const <TodoItem>[]))
+        for (final child in _sortGroup([
+          for (final id in block.skip(1)) byId[id]!,
+        ]))
           if (matches(child)) child,
       ];
       // A parent that does not match stays as the container of a matching
@@ -761,17 +749,18 @@ class _TodoListViewState extends State<_TodoListView> {
       if (query.isNotEmpty && !matches(root) && family.isEmpty) continue;
       childIds.addAll(family.map((child) => child.id));
       shown[root.id] = family;
+      roots.add(root);
       final counts = subtaskProgress(list.items, root.id);
       if (counts.total > 0) progress[root.id] = counts;
     }
 
     final open = [
       for (final root in roots)
-        if (!root.isCompleted && shown.containsKey(root.id)) root,
+        if (!root.isCompleted) root,
     ];
     final completed = [
       for (final root in roots)
-        if (root.isCompleted && shown.containsKey(root.id)) root,
+        if (root.isCompleted) root,
     ];
     final rows = <TodoItem>[];
     for (final root in [..._sortGroup(open), ..._sortGroup(completed)]) {
@@ -915,6 +904,9 @@ class _TodoListViewState extends State<_TodoListView> {
 
   Widget _buildTile(TodoItem item) {
     final isSubtask = _childIds.contains(item.id);
+    // A row with a parent never takes part in a drag or owns a subtask, even
+    // when its parent is filtered out and it renders as a top-level row.
+    final hasParent = item.parentId != null;
     final counts = _progress[item.id];
     final tile = _TodoItemTile(
       key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
@@ -931,8 +923,8 @@ class _TodoListViewState extends State<_TodoListView> {
           : context.l10n.listProgress(counts.completed, counts.total),
       isNoteExpanded: _expandedNotes.contains(item.id),
       onToggleNote: () => _toggleNote(item.id),
-      dragHandle: _canReorder && !isSubtask ? _buildDragHandle(item) : null,
-      onAddSubtask: isSubtask ? null : () => unawaited(_addSubtask(item)),
+      dragHandle: _canReorder && !hasParent ? _buildDragHandle(item) : null,
+      onAddSubtask: hasParent ? null : () => unawaited(_addSubtask(item)),
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -945,7 +937,7 @@ class _TodoListViewState extends State<_TodoListView> {
           _setDueDate(item, dueDate, hasTime: hasTime),
       onSetPriority: (priority) => _setPriority(item, priority),
     );
-    if (!_canReorder || isSubtask) return tile;
+    if (!_canReorder || hasParent) return tile;
     return DragTarget<String>(
       onWillAcceptWithDetails: (details) => _canDropOn(details.data, item.id),
       onAcceptWithDetails: (details) =>
@@ -990,11 +982,6 @@ class _TodoListViewState extends State<_TodoListView> {
 
   bool _canDropOn(String draggedId, String targetId) {
     if (draggedId == targetId) return false;
-    // A child keeps its stored order inside its parent, so only top-level rows
-    // take part in a drag.
-    if (_childIds.contains(draggedId) || _childIds.contains(targetId)) {
-      return false;
-    }
     TodoItem? dragged;
     TodoItem? target;
     for (final item in _items) {
@@ -1002,6 +989,10 @@ class _TodoListViewState extends State<_TodoListView> {
       if (item.id == targetId) target = item;
     }
     if (dragged == null || target == null) return false;
+    // A child keeps its stored order inside its parent, so only top-level rows
+    // take part in a drag. A row with a parent stays out even when its parent is
+    // filtered out and it renders as a top-level row.
+    if (dragged.parentId != null || target.parentId != null) return false;
     return dragged.isCompleted == target.isCompleted;
   }
 
@@ -2185,20 +2176,14 @@ class _TodoItemTileState extends State<_TodoItemTile>
                                 ).withValues(alpha: completed ? 0.5 : 1),
                               ),
                             if (widget.onAddSubtask != null)
-                              PopupMenuButton<String>(
+                              IconButton(
                                 key: Key('itemMenu-${widget.itemId}'),
                                 icon: const Icon(
                                   Icons.subdirectory_arrow_right,
                                   size: 20,
                                 ),
                                 tooltip: l10n.addSubtask,
-                                onSelected: (_) => widget.onAddSubtask!(),
-                                itemBuilder: (context) => [
-                                  PopupMenuItem<String>(
-                                    value: 'add',
-                                    child: Text(context.l10n.addSubtask),
-                                  ),
-                                ],
+                                onPressed: widget.onAddSubtask,
                               ),
                           ],
                         ),

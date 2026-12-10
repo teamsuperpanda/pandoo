@@ -31,15 +31,30 @@ List<TodoItem> childrenOf(List<TodoItem> items, String parentId) {
 /// Every item grouped as a parent followed by its children, in manual order.
 ///
 /// An item whose parent id is missing from [items] starts its own block, so a
-/// stale link never hides a row.
+/// stale link never hides a row. A link that loops back to itself starts a block
+/// too, so a corrupted cycle cannot make its items vanish.
 List<List<String>> itemBlocks(List<TodoItem> items) {
   final ordered = sortedByOrder(items);
   final ids = {for (final item in ordered) item.id};
+  final byId = {for (final item in ordered) item.id: item};
+  bool loopsBack(TodoItem item) {
+    final seen = <String>{item.id};
+    var parentId = item.parentId;
+    while (parentId != null && ids.contains(parentId)) {
+      if (!seen.add(parentId)) return true;
+      parentId = byId[parentId]?.parentId;
+    }
+    return false;
+  }
+
   final children = <String, List<String>>{};
   final roots = <String>[];
   for (final item in ordered) {
     final parentId = item.parentId;
-    if (parentId != null && parentId != item.id && ids.contains(parentId)) {
+    if (parentId != null &&
+        parentId != item.id &&
+        ids.contains(parentId) &&
+        !loopsBack(item)) {
       children.putIfAbsent(parentId, () => []).add(item.id);
     } else {
       roots.add(item.id);
