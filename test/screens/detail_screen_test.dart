@@ -1393,6 +1393,95 @@ void main() {
       expect(find.text('Urgent'), findsOneWidget);
     });
 
+    testWidgets('adding an item clears the priority filter', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Urgent', priorityIndex: 3)],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('priorityFilter-high')));
+      await tester.pumpAndSettle();
+      expect(find.text('Urgent'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('addItemField')), 'Milk');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
+    testWidgets('a filter whose chip disappears is pruned', (tester) async {
+      final urgent = TodoItem(text: 'Urgent', priorityIndex: 3);
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [urgent]),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('priorityFilter-high')));
+      await tester.pumpAndSettle();
+      expect(find.text('Urgent'), findsOneWidget);
+
+      await StorageService().deleteItemFromList('Shopping', urgent.id);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('priorityFilter-high')), findsNothing);
+
+      await StorageService().addItemToList('Shopping', 'Milk');
+      final added = StorageService().getList('Shopping')!.items.single;
+      await StorageService().setItemPriority(
+        'Shopping',
+        added.id,
+        ItemPriority.high,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
+    testWidgets('both sorts order by due date then priority', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Undated high', priorityIndex: 3),
+            TodoItem(
+              text: 'Late low',
+              priorityIndex: 1,
+              dueDate: DateTime(2026, 12, 20),
+            ),
+            TodoItem(
+              text: 'Late high',
+              priorityIndex: 3,
+              dueDate: DateTime(2026, 12, 20),
+            ),
+            TodoItem(text: 'Soon none', dueDate: DateTime(2026, 12, 10)),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      for (final label in ['Sort by due date', 'Sort by priority']) {
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(CheckedPopupMenuItem<void>, label),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      final order = ['Soon none', 'Late high', 'Late low', 'Undated high'];
+      for (var index = 1; index < order.length; index++) {
+        expect(
+          rowTop(tester, order[index - 1]),
+          lessThan(rowTop(tester, order[index])),
+        );
+      }
+    });
+
     testWidgets('chips are hidden when no item has a priority', (tester) async {
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),

@@ -46,5 +46,19 @@ void main() {
 
       expect(items.map((item) => item.text), ['none', 'high']);
     });
+
+    test('an out-of-range index sorts as the priority it renders as', () {
+      final items = [
+        TodoItem(text: 'over', priorityIndex: 9),
+        TodoItem(text: 'high', priorityIndex: 3),
+        TodoItem(text: 'medium', priorityIndex: 2),
+      ];
+
+      expect(sortedByPriority(items).map((item) => item.text), [
+        'over',
+        'high',
+        'medium',
+      ]);
+    });
   });
 }

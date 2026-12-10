@@ -25,15 +25,23 @@ DueDateStatus dueDateStatus(
 }
 
 /// Due-dated items first, earliest first; undated items after them in the order
-/// they came in.
+/// they came in. Equal due dates keep their incoming order, so a priority-sorted
+/// input yields a due date then priority order.
 List<TodoItem> sortedByDueDate(Iterable<TodoItem> items) {
-  final dated = items.where((item) => item.dueDate != null).toList()
-    ..sort((a, b) => a.dueDate!.compareTo(b.dueDate!));
-  return [
-    ...dated,
-    for (final item in items)
-      if (item.dueDate == null) item,
-  ];
+  final dated = <(int, TodoItem)>[];
+  final undated = <TodoItem>[];
+  for (final (index, item) in items.indexed) {
+    if (item.dueDate == null) {
+      undated.add(item);
+    } else {
+      dated.add((index, item));
+    }
+  }
+  dated.sort((a, b) {
+    final byDueDate = a.$2.dueDate!.compareTo(b.$2.dueDate!);
+    return byDueDate != 0 ? byDueDate : a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, item) in dated) item, ...undated];
 }
 
 /// The stored text for [dueDate], shared by the CSV export and the JSON backup.

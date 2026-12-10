@@ -72,6 +72,8 @@ class DetailScreen extends StatefulWidget {
 class _DetailScreenState extends State<DetailScreen> {
   late String _currentListTitle;
   final StorageService _storage = StorageService();
+  late final ValueListenable<Box<ListModel>> _boxNotifier = _storage
+      .getBoxNotifier();
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
@@ -91,13 +93,30 @@ class _DetailScreenState extends State<DetailScreen> {
         _searchQuery = _searchController.text;
       });
     });
+    _boxNotifier.addListener(_prunePriorityFilter);
   }
 
   @override
   void dispose() {
+    _boxNotifier.removeListener(_prunePriorityFilter);
     _searchController.dispose();
     _addFocusNode.dispose();
     super.dispose();
+  }
+
+  /// A selection whose chip no longer exists would otherwise hide in the filter
+  /// and re-engage when an item with that priority comes back.
+  void _prunePriorityFilter() {
+    if (_priorityFilter.isEmpty) return;
+    final list = _storage.getList(_currentListTitle);
+    final present = {
+      for (final item in list?.items ?? const <TodoItem>[])
+        if (!item.isArchived && item.priority != ItemPriority.none)
+          item.priority,
+    };
+    final pruned = _priorityFilter.intersection(present);
+    if (pruned.length == _priorityFilter.length) return;
+    setState(() => _priorityFilter = pruned);
   }
 
   void _clearSearch() {
@@ -273,6 +292,11 @@ class _DetailScreenState extends State<DetailScreen> {
       _searchController.clear();
       setState(() {
         _searchQuery = '';
+      });
+    }
+    if (_priorityFilter.isNotEmpty) {
+      setState(() {
+        _priorityFilter = <ItemPriority>{};
       });
     }
     final result = await _storage.addItemToList(_currentListTitle, text);
@@ -477,6 +501,10 @@ class _TodoListViewState extends State<_TodoListView> {
   late final ValueListenable<Box<ListModel>> _notifier;
   List<TodoItem> _items = const [];
 
+  /// The priorities the list holds, refreshed with [_items] so the chips do not
+  /// recompute them on every build.
+  Set<ItemPriority> _present = const {};
+
   @override
   void initState() {
     super.initState();
@@ -536,12 +564,17 @@ class _TodoListViewState extends State<_TodoListView> {
 
   List<TodoItem> _visibleItems() {
     final list = widget.storage.getList(widget.listTitle);
+    _present = list == null
+        ? const {}
+        : {
+            for (final item in list.items)
+              if (!item.isArchived && item.priority != ItemPriority.none)
+                item.priority,
+          };
     if (list == null) return const [];
     // The item global search landed on stays visible even when it is archived,
     // so the tap always has a row to land on.
-    final activeFilter = widget.priorityFilter.intersection(
-      _presentPriorities(),
-    );
+    final activeFilter = widget.priorityFilter.intersection(_present);
     final visible = list.items.where(
       (item) =>
           (!item.isArchived || item.id == widget.focusItemId) &&
@@ -739,21 +772,10 @@ class _TodoListViewState extends State<_TodoListView> {
 
   /// The priorities the list currently holds, so a chip only appears when
   /// selecting it can show something.
-  Set<ItemPriority> _presentPriorities() {
-    final list = widget.storage.getList(widget.listTitle);
-    if (list == null) return const {};
-    return {
-      for (final item in list.items)
-        if (!item.isArchived && item.priority != ItemPriority.none)
-          item.priority,
-    };
-  }
-
   List<ItemPriority> _filterChips() {
-    final present = _presentPriorities();
     return [
       for (final priority in ItemPriority.values)
-        if (present.contains(priority)) priority,
+        if (_present.contains(priority)) priority,
     ];
   }
 
@@ -1098,6 +1120,13 @@ class _TodoItemTileState extends State<_TodoItemTile>
     };
   }
 
+  /// High is a filled flag and everything else an outline, so the top level is
+  /// not told apart from medium by colour alone.
+  IconData get _priorityIcon => switch (widget.priority) {
+    ItemPriority.high => Icons.flag,
+    _ => Icons.flag_outlined,
+  };
+
   Widget _buildPriorityPicker(BuildContext context) {
     final l10n = context.l10n;
     return PopupMenuButton<ItemPriority>(
@@ -1119,7 +1148,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.flag,
+              _priorityIcon,
               color: widget.priority == ItemPriority.none
                   ? null
                   : _priorityColor(Theme.of(context).colorScheme),
@@ -1404,7 +1433,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 trailing: widget.priority == ItemPriority.none
                     ? null
                     : Icon(
-                        Icons.flag,
+                        _priorityIcon,
                         key: Key('priorityMarker-${widget.itemId}'),
                         size: 20,
                         color: _priorityColor(
