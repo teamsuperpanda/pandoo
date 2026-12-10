@@ -113,5 +113,7 @@
     "priorityLow": "Низький",
     "priorityMedium": "Середній",
     "priorityHigh": "Високий",
-    "sortByPriority": "Сортувати за пріоритетом"
+    "sortByPriority": "Сортувати за пріоритетом",
+    "note": "Нотатка",
+    "searchIncludeNotes": "Шукати в нотатках"
 }

@@ -460,4 +460,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Pagbukud-bukurin ayon sa priyoridad';
+
+  @override
+  String get note => 'Tala';
+
+  @override
+  String get searchIncludeNotes => 'Maghanap sa mga tala';
 }

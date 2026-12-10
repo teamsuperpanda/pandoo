@@ -113,5 +113,7 @@
     "priorityLow": "Rendah",
     "priorityMedium": "Sedang",
     "priorityHigh": "Tinggi",
-    "sortByPriority": "Urutkan menurut prioritas"
+    "sortByPriority": "Urutkan menurut prioritas",
+    "note": "Catatan",
+    "searchIncludeNotes": "Cari di catatan"
 }

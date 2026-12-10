@@ -461,4 +461,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Сортувати за пріоритетом';
+
+  @override
+  String get note => 'Нотатка';
+
+  @override
+  String get searchIncludeNotes => 'Шукати в нотатках';
 }

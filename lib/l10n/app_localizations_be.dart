@@ -462,4 +462,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Сартаваць па прыярытэце';
+
+  @override
+  String get note => 'Нататка';
+
+  @override
+  String get searchIncludeNotes => 'Шукаць у нататках';
 }

@@ -113,5 +113,7 @@
     "priorityLow": "کم",
     "priorityMedium": "متوسط",
     "priorityHigh": "زیاد",
-    "sortByPriority": "مرتب‌سازی بر اساس اولویت"
+    "sortByPriority": "مرتب‌سازی بر اساس اولویت",
+    "note": "یادداشت",
+    "searchIncludeNotes": "جستجو در یادداشت‌ها"
 }

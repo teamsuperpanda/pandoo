@@ -113,5 +113,7 @@
     "priorityLow": "Rendah",
     "priorityMedium": "Sederhana",
     "priorityHigh": "Tinggi",
-    "sortByPriority": "Isih mengikut keutamaan"
+    "sortByPriority": "Isih mengikut keutamaan",
+    "note": "Nota",
+    "searchIncludeNotes": "Cari dalam nota"
 }

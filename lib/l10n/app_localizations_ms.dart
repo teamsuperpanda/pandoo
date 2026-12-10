@@ -460,4 +460,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Isih mengikut keutamaan';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get searchIncludeNotes => 'Cari dalam nota';
 }

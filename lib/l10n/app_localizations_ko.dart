@@ -457,4 +457,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sortByPriority => '우선순위로 정렬';
+
+  @override
+  String get note => '메모';
+
+  @override
+  String get searchIncludeNotes => '메모 검색';
 }

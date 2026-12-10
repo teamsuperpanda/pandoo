@@ -113,5 +113,7 @@
     "priorityLow": "कमी",
     "priorityMedium": "मध्यम",
     "priorityHigh": "उच्च",
-    "sortByPriority": "प्राधान्यानुसार क्रमवारी लावा"
+    "sortByPriority": "प्राधान्यानुसार क्रमवारी लावा",
+    "note": "टीप",
+    "searchIncludeNotes": "टिपांमध्ये शोधा"
 }

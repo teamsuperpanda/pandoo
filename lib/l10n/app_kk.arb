@@ -113,5 +113,7 @@
     "priorityLow": "Төмен",
     "priorityMedium": "Орташа",
     "priorityHigh": "Жоғары",
-    "sortByPriority": "Басымдық бойынша сұрыптау"
+    "sortByPriority": "Басымдық бойынша сұрыптау",
+    "note": "Жазба",
+    "searchIncludeNotes": "Жазбалардан іздеу"
 }

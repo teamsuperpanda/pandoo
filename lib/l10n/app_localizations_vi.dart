@@ -460,4 +460,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sắp xếp theo mức ưu tiên';
+
+  @override
+  String get note => 'Ghi chú';
+
+  @override
+  String get searchIncludeNotes => 'Tìm trong ghi chú';
 }

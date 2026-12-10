@@ -113,5 +113,7 @@
     "priorityLow": "ಕಡಿಮೆ",
     "priorityMedium": "ಮಧ್ಯಮ",
     "priorityHigh": "ಹೆಚ್ಚು",
-    "sortByPriority": "ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
+    "sortByPriority": "ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ",
+    "note": "ಟಿಪ್ಪಣಿ",
+    "searchIncludeNotes": "ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ"
 }

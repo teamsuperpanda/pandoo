@@ -462,4 +462,10 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sorteeri prioriteedi järgi';
+
+  @override
+  String get note => 'Märkus';
+
+  @override
+  String get searchIncludeNotes => 'Otsi märkmetest';
 }

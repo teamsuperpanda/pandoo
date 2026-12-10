@@ -461,4 +461,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Prioritetə görə sırala';
+
+  @override
+  String get note => 'Qeyd';
+
+  @override
+  String get searchIncludeNotes => 'Qeydlərdə axtar';
 }

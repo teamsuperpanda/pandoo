@@ -462,4 +462,10 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Razvrsti po prioriteti';
+
+  @override
+  String get note => 'Opomba';
+
+  @override
+  String get searchIncludeNotes => 'Išči po opombah';
 }

@@ -462,4 +462,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Zoradiť podľa priority';
+
+  @override
+  String get note => 'Poznámka';
+
+  @override
+  String get searchIncludeNotes => 'Hľadať v poznámkach';
 }

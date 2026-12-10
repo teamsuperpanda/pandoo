@@ -462,4 +462,10 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Сортиране по приоритет';
+
+  @override
+  String get note => 'Бележка';
+
+  @override
+  String get searchIncludeNotes => 'Търсене в бележките';
 }

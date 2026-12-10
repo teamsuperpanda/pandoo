@@ -1506,4 +1506,222 @@ void main() {
       handle.dispose();
     });
   });
+
+  group('DetailScreen notes', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the row hints at a note only when there is one', (
+      tester,
+    ) async {
+      final noted = TodoItem(text: 'Milk', note: 'two\nlines');
+      final plain = TodoItem(text: 'Bread');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [noted, plain]),
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(Key('noteToggle-${noted.id}')), findsOneWidget);
+      expect(find.byKey(Key('noteToggle-${plain.id}')), findsNothing);
+      expect(find.text('two\nlines'), findsNothing);
+    });
+
+    testWidgets('the note expands in the row and collapses again', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk', note: 'two\nlines');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(Key('noteToggle-${item.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsOneWidget);
+      // The row keeps its title and checkbox; expanding must not complete it.
+      expect(find.text('Milk'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+
+      await tester.tap(find.byKey(Key('noteToggle-${item.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsNothing);
+    });
+
+    testWidgets('exposes the note toggle as a row semantics action', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(text: 'Milk', note: 'two\nlines');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      final row = find.bySemanticsLabel(RegExp('^Incomplete: Milk'));
+      List<String?> actionLabels() => tester
+          .getSemantics(row)
+          .getSemanticsData()
+          .customSemanticsActionIds!
+          .map((id) => CustomSemanticsAction.getAction(id)?.label)
+          .toList();
+
+      expect(actionLabels(), contains('Expand Note: two\nlines'));
+
+      final node = tester.getSemantics(row);
+      final data = node.getSemanticsData();
+      final expandId = data.customSemanticsActionIds!.firstWhere(
+        (id) =>
+            CustomSemanticsAction.getAction(id)!.label?.startsWith('Expand') ??
+            false,
+      );
+      tester.binding.pipelineOwner.semanticsOwner!.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        expandId,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsOneWidget);
+      expect(actionLabels(), contains('Collapse Note: two\nlines'));
+      handle.dispose();
+    });
+
+    testWidgets('an expanded note survives a list rebuild', (tester) async {
+      final item = TodoItem(text: 'Milk', note: 'two\nlines');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(Key('noteToggle-${item.id}')));
+      await tester.pumpAndSettle();
+      expect(find.text('two\nlines'), findsOneWidget);
+
+      // A search change remounts the rows, which used to drop the expansion.
+      await tester.enterText(find.byKey(const Key('searchField')), 'Mil');
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsOneWidget);
+    });
+
+    testWidgets('the editor saves a note', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editNoteField-${item.id}')),
+        'ask about\nMonday',
+      );
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.note,
+        'ask about\nMonday',
+      );
+      expect(find.byKey(Key('editNoteField-${item.id}')), findsNothing);
+      expect(find.byKey(Key('noteToggle-${item.id}')), findsOneWidget);
+    });
+
+    testWidgets('the editor offers an undo that restores the note', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk', note: 'old note');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editNoteField-${item.id}')),
+        'new note',
+      );
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.note,
+        'new note',
+      );
+
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.note,
+        'old note',
+      );
+    });
+
+    testWidgets('clearing the note in the editor removes it', (tester) async {
+      final item = TodoItem(text: 'Milk', note: 'old note');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('editNoteField-${item.id}')), findsOneWidget);
+      await tester.enterText(find.byKey(Key('editNoteField-${item.id}')), '');
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.single.note, isEmpty);
+      expect(find.byKey(Key('noteToggle-${item.id}')), findsNothing);
+    });
+
+    testWidgets('search reaches notes only when the toggle is on', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Milk', note: 'buy oat milk')],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'oat');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+      expect(find.byType(NoResultsState), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('searchNotesToggle')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.byType(NoResultsState), findsNothing);
+
+      await tester.tap(find.byKey(const Key('searchNotesToggle')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+    });
+  });
 }

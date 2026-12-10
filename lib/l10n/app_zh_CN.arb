@@ -113,5 +113,7 @@
     "priorityLow": "低",
     "priorityMedium": "中",
     "priorityHigh": "高",
-    "sortByPriority": "按优先级排序"
+    "sortByPriority": "按优先级排序",
+    "note": "备注",
+    "searchIncludeNotes": "搜索备注"
 }

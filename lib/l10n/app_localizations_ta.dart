@@ -461,4 +461,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sortByPriority => 'முன்னுரிமை வாரியாக வரிசைப்படுத்து';
+
+  @override
+  String get note => 'குறிப்பு';
+
+  @override
+  String get searchIncludeNotes => 'குறிப்புகளில் தேடு';
 }

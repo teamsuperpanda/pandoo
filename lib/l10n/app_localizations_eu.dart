@@ -462,4 +462,10 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Ordenatu lehentasunaren arabera';
+
+  @override
+  String get note => 'Oharra';
+
+  @override
+  String get searchIncludeNotes => 'Bilatu oharretan';
 }

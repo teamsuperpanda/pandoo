@@ -113,5 +113,7 @@
     "priorityLow": "Žemas",
     "priorityMedium": "Vidutinis",
     "priorityHigh": "Aukštas",
-    "sortByPriority": "Rikiuoti pagal prioritetą"
+    "sortByPriority": "Rikiuoti pagal prioritetą",
+    "note": "Pastaba",
+    "searchIncludeNotes": "Ieškoti pastabose"
 }

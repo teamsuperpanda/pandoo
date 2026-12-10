@@ -459,4 +459,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get sortByPriority => 'เรียงตามลำดับความสำคัญ';
+
+  @override
+  String get note => 'บันทึก';
+
+  @override
+  String get searchIncludeNotes => 'ค้นหาในบันทึก';
 }

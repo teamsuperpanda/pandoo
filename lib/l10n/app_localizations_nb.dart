@@ -460,4 +460,10 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sorter etter prioritet';
+
+  @override
+  String get note => 'Notat';
+
+  @override
+  String get searchIncludeNotes => 'Søk i notater';
 }

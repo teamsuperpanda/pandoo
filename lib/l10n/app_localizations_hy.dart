@@ -460,4 +460,10 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Դասավորել ըստ առաջնահերթության';
+
+  @override
+  String get note => 'Նշում';
+
+  @override
+  String get searchIncludeNotes => 'Փնտրել նշումներում';
 }

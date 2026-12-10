@@ -462,4 +462,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sortează după prioritate';
+
+  @override
+  String get note => 'Notă';
+
+  @override
+  String get searchIncludeNotes => 'Caută în note';
 }

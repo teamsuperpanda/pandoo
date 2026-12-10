@@ -460,4 +460,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sortByPriority => 'प्राथमिकता के अनुसार क्रमबद्ध करें';
+
+  @override
+  String get note => 'नोट';
+
+  @override
+  String get searchIncludeNotes => 'नोट में खोजें';
 }

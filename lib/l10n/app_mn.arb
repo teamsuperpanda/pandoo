@@ -113,5 +113,7 @@
     "priorityLow": "Бага",
     "priorityMedium": "Дунд",
     "priorityHigh": "Өндөр",
-    "sortByPriority": "Ач холбогдлоор эрэмбэлэх"
+    "sortByPriority": "Ач холбогдлоор эрэмбэлэх",
+    "note": "Тэмдэглэл",
+    "searchIncludeNotes": "Тэмдэглэлээс хайх"
 }

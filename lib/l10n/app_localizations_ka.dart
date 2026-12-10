@@ -461,4 +461,10 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get sortByPriority => 'პრიორიტეტის მიხედვით დალაგება';
+
+  @override
+  String get note => 'შენიშვნა';
+
+  @override
+  String get searchIncludeNotes => 'შენიშვნებში ძიება';
 }

@@ -113,5 +113,7 @@
     "priorityLow": "Nizak",
     "priorityMedium": "Srednji",
     "priorityHigh": "Visok",
-    "sortByPriority": "Sortiraj po prioritetu"
+    "sortByPriority": "Sortiraj po prioritetu",
+    "note": "Bilješka",
+    "searchIncludeNotes": "Pretraži bilješke"
 }

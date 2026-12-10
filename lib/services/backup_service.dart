@@ -19,7 +19,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 4;
+const int backupSchemaVersion = 5;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -87,6 +87,7 @@ Map<String, Object?> buildBackupDocument({
                 ),
                 'hasDueTime': item.hasDueTime,
                 'priority': item.priority.name,
+                'note': item.note,
               },
           ],
         },
@@ -484,6 +485,12 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       'Backup item text is longer than ${TodoItem.maxTextLength} characters',
     );
   }
+  final note = _optionalString(json['note'], 'Backup item note').trim();
+  if (note.length > TodoItem.maxNoteLength) {
+    throw const FormatException(
+      'Backup item note is longer than ${TodoItem.maxNoteLength} characters',
+    );
+  }
   final completedAtRaw = json['completedAt'];
   return TodoItem(
     id: _asString(json['id'], 'item id'),
@@ -497,7 +504,16 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       json['priority'],
       'Backup item priority',
     ).index,
+    note: note,
   );
+}
+
+/// A record written before a text field existed has no field, which reads as
+/// empty.
+String _optionalString(Object? value, String field) {
+  if (value == null) return '';
+  if (value is! String) throw FormatException('$field must be text');
+  return value;
 }
 
 /// A record written before priorities existed has no field, which reads as

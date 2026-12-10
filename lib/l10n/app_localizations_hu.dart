@@ -460,4 +460,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Rendezés prioritás szerint';
+
+  @override
+  String get note => 'Jegyzet';
+
+  @override
+  String get searchIncludeNotes => 'Keresés a jegyzetekben';
 }

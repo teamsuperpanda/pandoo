@@ -113,5 +113,7 @@
     "priorityLow": "낮음",
     "priorityMedium": "보통",
     "priorityHigh": "높음",
-    "sortByPriority": "우선순위로 정렬"
+    "sortByPriority": "우선순위로 정렬",
+    "note": "메모",
+    "searchIncludeNotes": "메모 검색"
 }

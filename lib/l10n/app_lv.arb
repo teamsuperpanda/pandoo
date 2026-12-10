@@ -113,5 +113,7 @@
     "priorityLow": "Zema",
     "priorityMedium": "Vidēja",
     "priorityHigh": "Augsta",
-    "sortByPriority": "Kārtot pēc prioritātes"
+    "sortByPriority": "Kārtot pēc prioritātes",
+    "note": "Piezīme",
+    "searchIncludeNotes": "Meklēt piezīmēs"
 }

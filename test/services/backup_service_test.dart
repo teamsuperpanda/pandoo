@@ -328,6 +328,101 @@ void main() {
       expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
     });
 
+    test('round-trips an item note', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Noted',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', note: 'two\nlines'),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['note'], 'two\nlines');
+      expect((exported.last as Map)['note'], isEmpty);
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(items.first.note, 'two\nlines');
+      expect(items.last.note, isEmpty);
+    });
+
+    test('rejects a note longer than the model allows', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Noted',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'note': 'x' * (TodoItem.maxNoteLength + 1),
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(
+        () => parseBackup(jsonEncode(document)),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('note'),
+          ),
+        ),
+      );
+    });
+
+    test('imports a backup written before notes as no note', () {
+      final document = {
+        'schemaVersion': 4,
+        'hiveSchemaVersion': 5,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'priority': 'high',
+              },
+            ],
+          },
+        ],
+      };
+
+      final parsed = parseBackup(jsonEncode(document));
+
+      expect(parsed.lists.single.items.single.note, isEmpty);
+      expect(parsed.lists.single.items.single.priority, ItemPriority.high);
+    });
+
     test('still imports a date-only due date saved as an instant', () {
       final due = DateTime(2026, 12, 9, 14, 30);
       final document = <String, Object?>{

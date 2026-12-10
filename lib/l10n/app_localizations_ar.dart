@@ -459,4 +459,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sortByPriority => 'الترتيب حسب الأولوية';
+
+  @override
+  String get note => 'ملاحظة';
+
+  @override
+  String get searchIncludeNotes => 'البحث في الملاحظات';
 }

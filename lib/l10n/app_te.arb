@@ -113,5 +113,7 @@
     "priorityLow": "తక్కువ",
     "priorityMedium": "మధ్యస్థం",
     "priorityHigh": "ఎక్కువ",
-    "sortByPriority": "ప్రాధాన్యత ప్రకారం క్రమబద్ధీకరించు"
+    "sortByPriority": "ప్రాధాన్యత ప్రకారం క్రమబద్ధీకరించు",
+    "note": "గమనిక",
+    "searchIncludeNotes": "గమనికల్లో వెతకండి"
 }

@@ -113,5 +113,7 @@
     "priorityLow": "കുറഞ്ഞത്",
     "priorityMedium": "ഇടത്തരം",
     "priorityHigh": "ഉയർന്നത്",
-    "sortByPriority": "മുൻഗണന അനുസരിച്ച് അടുക്കുക"
+    "sortByPriority": "മുൻഗണന അനുസരിച്ച് അടുക്കുക",
+    "note": "കുറിപ്പ്",
+    "searchIncludeNotes": "കുറിപ്പുകളിൽ തിരയുക"
 }

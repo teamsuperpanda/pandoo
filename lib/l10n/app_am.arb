@@ -113,5 +113,7 @@
     "priorityLow": "ዝቅተኛ",
     "priorityMedium": "መካከለኛ",
     "priorityHigh": "ከፍተኛ",
-    "sortByPriority": "በቅድሚያ ደረጃ አስተካክል"
+    "sortByPriority": "በቅድሚያ ደረጃ አስተካክል",
+    "note": "ማስታወሻ",
+    "searchIncludeNotes": "በማስታወሻዎች ውስጥ ፈልግ"
 }

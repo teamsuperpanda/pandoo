@@ -460,4 +460,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sortera efter prioritet';
+
+  @override
+  String get note => 'Anteckning';
+
+  @override
+  String get searchIncludeNotes => 'Sök i anteckningar';
 }

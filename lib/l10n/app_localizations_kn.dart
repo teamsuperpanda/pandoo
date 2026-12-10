@@ -461,4 +461,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get sortByPriority => 'ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ';
+
+  @override
+  String get note => 'ಟಿಪ್ಪಣಿ';
+
+  @override
+  String get searchIncludeNotes => 'ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ';
 }

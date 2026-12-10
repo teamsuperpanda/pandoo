@@ -113,5 +113,7 @@
     "priorityLow": "Düşük",
     "priorityMedium": "Orta",
     "priorityHigh": "Yüksek",
-    "sortByPriority": "Önceliğe göre sırala"
+    "sortByPriority": "Önceliğe göre sırala",
+    "note": "Not",
+    "searchIncludeNotes": "Notlarda ara"
 }

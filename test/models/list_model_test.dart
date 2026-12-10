@@ -39,6 +39,22 @@ void main() {
 
     expect(item.isArchived, isTrue);
     expect(item.priority, ItemPriority.none);
+    expect(item.note, isEmpty);
+  });
+
+  test('TodoItemAdapter reads a record saved before the note field', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 4, 7]);
+    when(
+      reader.read(),
+    ).thenReturnInOrder(['Legacy item', false, 'legacy-id', true, 2]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.text, 'Legacy item');
+    expect(item.isArchived, isTrue);
+    expect(item.priority, ItemPriority.medium);
+    expect(item.note, isEmpty);
   });
 
   group('ListModel', () {
@@ -202,6 +218,25 @@ void main() {
         urgent.copyWith(priority: ItemPriority.none).priority,
         ItemPriority.none,
       );
+    });
+
+    test('starts with no note and copyWith sets, keeps and clears it', () {
+      final item = TodoItem(text: 'Test');
+      expect(item.note, isEmpty);
+
+      final noted = item.copyWith(note: 'two\nlines');
+      expect(noted.note, 'two\nlines');
+      expect(noted.copyWith(text: 'Renamed').note, 'two\nlines');
+
+      expect(noted.copyWith(note: '').note, isEmpty);
+    });
+
+    test('a note takes part in equality and hashCode', () {
+      final noted = TodoItem(text: 'Test', id: 'same', note: 'milk');
+      final plain = TodoItem(text: 'Test', id: 'same');
+
+      expect(noted, isNot(equals(plain)));
+      expect(noted.copyWith().hashCode, noted.hashCode);
     });
 
     test('a priority takes part in equality and hashCode', () {
