@@ -503,6 +503,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noUpcomingItems => '没有即将到来的事项';
 
   @override
+  String get quickAddTitle => '快速添加';
+
+  @override
+  String get quickAddHint => '任务，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '无日期';
+
+  @override
+  String get quickAddSave => '添加';
+
+  @override
   String get customizeList => '自定义列表';
 
   @override
@@ -828,6 +843,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noUpcomingItems => '没有即将到来的事项';
+
+  @override
+  String get quickAddTitle => '快速添加';
+
+  @override
+  String get quickAddHint => '任务，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '无日期';
+
+  @override
+  String get quickAddSave => '添加';
 
   @override
   String get customizeList => '自定义列表';
@@ -1157,6 +1187,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get noUpcomingItems => '沒有即將到來的事項';
 
   @override
+  String get quickAddTitle => '快速新增';
+
+  @override
+  String get quickAddHint => '任務，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '無日期';
+
+  @override
+  String get quickAddSave => '新增';
+
+  @override
   String get customizeList => '自訂列表';
 
   @override
@@ -1482,6 +1527,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noUpcomingItems => '沒有即將到來的事項';
+
+  @override
+  String get quickAddTitle => '快速新增';
+
+  @override
+  String get quickAddHint => '任務，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '無日期';
+
+  @override
+  String get quickAddSave => '新增';
 
   @override
   String get customizeList => '自訂清單';

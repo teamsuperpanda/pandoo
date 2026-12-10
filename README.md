@@ -64,6 +64,7 @@ when Pandoo is closed (cold start) and when it is already running.
 | `pandoo://list/<name>/item/<itemId>` | The list that contains that item |
 | `pandoo://list/<name>/add?text=<item>` | Adds `<item>` to the list, then opens it |
 | `pandoo://today` | The list called `Today` |
+| `pandoo://quick-add?text=<item>` | Previews `<item>` as a new item before saving |
 
 Lists are keyed by name, so a link's id is the list name. Percent-encode
 anything that is not URL-safe: a space is `%20`.
@@ -85,6 +86,36 @@ the link). On Android, test from a shell with:
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "pandoo://list/Shopping"
 ```
+
+## Quick add
+
+The home screen's quick-add button, the `pandoo://quick-add` link, the Android
+launcher shortcut and Android's share sheet all open the same preview. Nothing
+is saved until you confirm.
+
+The line is read on the device, with no network call and no model. English
+words are recognised:
+
+- `today`, `tomorrow`
+- `in N days`
+- a weekday name or abbreviation (`fri`, `friday`), meaning the next one
+- an optional time: `5pm`, `9am`, `17:30`, with an optional leading `at`; a
+  time on its own means today, or tomorrow once that time has passed
+
+The recognised phrase is removed from the title and the due date is shown
+beside it. Anything the parser does not recognise stays in the title, so an
+unrecognised date word is never lost: the item is saved as typed, with no due
+date. Date words in other languages are not translated yet; English is the
+fallback for every locale.
+
+**Android capture:** an `ACTION_SEND` (`text/plain`) share and the text
+selection menu's `ACTION_PROCESS_TEXT` both open the preview with the shared
+text. The launcher shortcut is declared in
+`android/app/src/main/res/xml/shortcuts.xml`. No new permission is needed.
+
+**iOS gap:** there is no iOS share extension yet, because an extension target
+needs Xcode to build and sign. iOS gets the in-app button and the
+`pandoo://quick-add` link only.
 
 ---
 

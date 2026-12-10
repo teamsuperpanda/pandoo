@@ -511,6 +511,21 @@ class AppLocalizationsBg extends AppLocalizations {
   String get noUpcomingItems => 'Няма предстоящи задачи';
 
   @override
+  String get quickAddTitle => 'Бързо добавяне';
+
+  @override
+  String get quickAddHint => 'Задача, напр. утре 17:00';
+
+  @override
+  String get quickAddList => 'Списък';
+
+  @override
+  String get quickAddNoDate => 'Без дата';
+
+  @override
+  String get quickAddSave => 'Добави';
+
+  @override
   String get customizeList => 'Персонализиране на списък';
 
   @override

@@ -509,6 +509,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noUpcomingItems => 'Немає майбутніх завдань';
 
   @override
+  String get quickAddTitle => 'Швидке додавання';
+
+  @override
+  String get quickAddHint => 'Завдання, напр. завтра 17:00';
+
+  @override
+  String get quickAddList => 'Список';
+
+  @override
+  String get quickAddNoDate => 'Без дати';
+
+  @override
+  String get quickAddSave => 'Додати';
+
+  @override
   String get customizeList => 'Налаштувати список';
 
   @override

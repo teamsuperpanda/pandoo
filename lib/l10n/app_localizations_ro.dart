@@ -511,6 +511,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String get noUpcomingItems => 'Niciun element viitor';
 
   @override
+  String get quickAddTitle => 'Adăugare rapidă';
+
+  @override
+  String get quickAddHint => 'Sarcină, ex. mâine 17:00';
+
+  @override
+  String get quickAddList => 'Listă';
+
+  @override
+  String get quickAddNoDate => 'Fără dată';
+
+  @override
+  String get quickAddSave => 'Adaugă';
+
+  @override
   String get customizeList => 'Personalizează lista';
 
   @override

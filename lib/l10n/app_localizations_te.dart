@@ -509,6 +509,21 @@ class AppLocalizationsTe extends AppLocalizations {
   String get noUpcomingItems => 'రాబోయే అంశాలు లేవు';
 
   @override
+  String get quickAddTitle => 'శీఘ్ర జోడింపు';
+
+  @override
+  String get quickAddHint => 'పని, ఉదా. రేపు 17:00';
+
+  @override
+  String get quickAddList => 'జాబితా';
+
+  @override
+  String get quickAddNoDate => 'తేదీ లేదు';
+
+  @override
+  String get quickAddSave => 'జోడించు';
+
+  @override
   String get customizeList => 'జాబితాను అనుకూలీకరించండి';
 
   @override

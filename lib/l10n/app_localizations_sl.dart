@@ -510,6 +510,21 @@ class AppLocalizationsSl extends AppLocalizations {
   String get noUpcomingItems => 'Ni prihajajočih elementov';
 
   @override
+  String get quickAddTitle => 'Hitro dodajanje';
+
+  @override
+  String get quickAddHint => 'Opravilo, npr. jutri 17:00';
+
+  @override
+  String get quickAddList => 'Seznam';
+
+  @override
+  String get quickAddNoDate => 'Brez datuma';
+
+  @override
+  String get quickAddSave => 'Dodaj';
+
+  @override
   String get customizeList => 'Prilagodi seznam';
 
   @override

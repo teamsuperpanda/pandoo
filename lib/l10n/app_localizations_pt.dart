@@ -511,6 +511,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noUpcomingItems => 'Nenhum item próximo';
 
   @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
+
+  @override
   String get customizeList => 'Personalizar lista';
 
   @override
@@ -843,6 +858,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get noUpcomingItems => 'Nenhum item próximo';
+
+  @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
 
   @override
   String get customizeList => 'Personalizar lista';
@@ -1178,6 +1208,21 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get noUpcomingItems => 'Nenhum item próximo';
+
+  @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
 
   @override
   String get customizeList => 'Personalizar lista';

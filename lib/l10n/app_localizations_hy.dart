@@ -509,6 +509,21 @@ class AppLocalizationsHy extends AppLocalizations {
   String get noUpcomingItems => 'Առաջիկա տարրեր չկան';
 
   @override
+  String get quickAddTitle => 'Արագ ավելացում';
+
+  @override
+  String get quickAddHint => 'Առաջադրանք, օր. վաղը 17:00';
+
+  @override
+  String get quickAddList => 'Ցանկ';
+
+  @override
+  String get quickAddNoDate => 'Ամսաթիվ չկա';
+
+  @override
+  String get quickAddSave => 'Ավելացնել';
+
+  @override
   String get customizeList => 'Հարմարեցնել ցանկը';
 
   @override

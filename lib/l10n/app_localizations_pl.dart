@@ -510,6 +510,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get noUpcomingItems => 'Brak nadchodzących elementów';
 
   @override
+  String get quickAddTitle => 'Szybkie dodawanie';
+
+  @override
+  String get quickAddHint => 'Zadanie, np. jutro 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Bez daty';
+
+  @override
+  String get quickAddSave => 'Dodaj';
+
+  @override
   String get customizeList => 'Dostosuj listę';
 
   @override

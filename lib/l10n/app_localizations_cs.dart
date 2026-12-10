@@ -510,6 +510,21 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noUpcomingItems => 'Žádné nadcházející položky';
 
   @override
+  String get quickAddTitle => 'Rychlé přidání';
+
+  @override
+  String get quickAddHint => 'Úkol, např. zítra 17:00';
+
+  @override
+  String get quickAddList => 'Seznam';
+
+  @override
+  String get quickAddNoDate => 'Bez data';
+
+  @override
+  String get quickAddSave => 'Přidat';
+
+  @override
   String get customizeList => 'Přizpůsobit seznam';
 
   @override

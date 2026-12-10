@@ -511,6 +511,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get noUpcomingItems => 'Geen komende items';
 
   @override
+  String get quickAddTitle => 'Snel toevoegen';
+
+  @override
+  String get quickAddHint => 'Taak, bijv. morgen 17:00';
+
+  @override
+  String get quickAddList => 'Lijst';
+
+  @override
+  String get quickAddNoDate => 'Geen datum';
+
+  @override
+  String get quickAddSave => 'Toevoegen';
+
+  @override
   String get customizeList => 'Lijst aanpassen';
 
   @override

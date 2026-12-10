@@ -509,6 +509,21 @@ class AppLocalizationsMl extends AppLocalizations {
   String get noUpcomingItems => 'വരാനിരിക്കുന്ന ഇനങ്ങളില്ല';
 
   @override
+  String get quickAddTitle => 'വേഗത്തിൽ ചേർക്കുക';
+
+  @override
+  String get quickAddHint => 'ജോലി, ഉദാ. നാളെ 17:00';
+
+  @override
+  String get quickAddList => 'പട്ടിക';
+
+  @override
+  String get quickAddNoDate => 'തീയതിയില്ല';
+
+  @override
+  String get quickAddSave => 'ചേർക്കുക';
+
+  @override
   String get customizeList => 'ലിസ്റ്റ് ഇഷ്ടാനുസൃതമാക്കുക';
 
   @override

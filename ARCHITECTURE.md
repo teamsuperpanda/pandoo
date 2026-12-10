@@ -19,6 +19,7 @@ pandoo/
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
@@ -59,6 +60,7 @@ pandoo/
 │   │   │                            # items carrying one across all lists
 │   │   ├── agenda_screen.dart       # Today and Upcoming tabs across all lists
 │   │   ├── about_screen.dart        # Version, licenses and source links
+│   │   ├── quick_add_screen.dart    # Preview a typed or shared line before saving
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
 │   │   ├── storage_service.dart     # Thin facade over the lists-store repositories
@@ -69,6 +71,7 @@ pandoo/
 │   │   │   └── storage_result.dart  # StorageResult outcomes and LibraryRestoreException
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
+│   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
@@ -295,6 +298,19 @@ URI into a route, and `DeepLinkService.handleUri` in
 detail screen through the app-level navigator key, or shows a snackbar when the
 target is gone. The scheme is registered in `AndroidManifest.xml` and
 `Info.plist`; the routes are documented in the README.
+
+**Quick add.** The home app bar button (the overflow menu on a narrow screen),
+`pandoo://quick-add?text=<item>`, the Android launcher shortcut and the Android
+share sheet all open `QuickAddScreen`, which previews a line before saving it.
+`core/quick_add_parser.dart` is the only reading logic: pure Dart, no network,
+English words only, and a phrase it does not recognise stays in the title, so a
+failed parse saves the raw text with no due date. A bare time that has already
+passed means tomorrow. The field stops at `TodoItem.maxTextLength`, and a longer
+shared line is cut to it. Android delivers a share or a text selection through
+`MainActivity` on the `pandoo/quick_add_intent` channel
+(`services/quick_add_intent_service.dart`), which turns the text into the same
+`pandoo://quick-add` link. There is no iOS share extension; an extension target
+needs Xcode, so iOS uses the in-app button and the link.
 
 ### 3.5. State Management
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/core/startup.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
@@ -14,6 +15,7 @@ import 'package:pandoo/screens/startup_error_screen.dart';
 import 'package:pandoo/services/deep_link_service.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/notifications/notification_window_keeper.dart';
+import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -94,10 +96,13 @@ class StartupErrorApp extends StatelessWidget {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({this.linkStream, super.key});
+  const MyApp({this.linkStream, this.sharedTextStream, super.key});
 
   /// Overrides the platform `pandoo://` stream in tests.
   final Stream<Uri>? linkStream;
+
+  /// Overrides the shared-text stream in tests.
+  final Stream<String>? sharedTextStream;
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -105,19 +110,31 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   late final StreamSubscription<Uri> _linkSubscription;
+  late final StreamSubscription<Uri> _shareSubscription;
 
   @override
   void initState() {
     super.initState();
     final links = DeepLinkService();
     final notifications = NotificationService()..attach(links);
+    final intents = widget.sharedTextStream == null
+        ? QuickAddIntentService()
+        : null;
+    final sharedLinks = widget.sharedTextStream == null
+        ? intents!.sharedTexts.map(buildQuickAddLink)
+        : widget.sharedTextStream!.map(buildQuickAddLink);
     _linkSubscription = links.links.listen(
+      (uri) => unawaited(links.handleUri(uri)),
+    );
+    // A shared or selected line opens the quick-add preview instead of saving.
+    _shareSubscription = sharedLinks.listen(
       (uri) => unawaited(links.handleUri(uri)),
     );
     // Start after the first frame so a cold-start link finds a navigator.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       links.start(linkStream: widget.linkStream);
+      unawaited(intents?.start() ?? Future<void>.value());
       unawaited(notifications.deliverLaunchTap(links));
     });
   }
@@ -125,6 +142,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     unawaited(_linkSubscription.cancel());
+    unawaited(_shareSubscription.cancel());
     super.dispose();
   }
 

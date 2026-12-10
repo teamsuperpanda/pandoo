@@ -508,6 +508,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noUpcomingItems => 'কোনো আসন্ন আইটেম নেই';
 
   @override
+  String get quickAddTitle => 'দ্রুত যোগ করুন';
+
+  @override
+  String get quickAddHint => 'কাজ, যেমন আগামীকাল 17:00';
+
+  @override
+  String get quickAddList => 'তালিকা';
+
+  @override
+  String get quickAddNoDate => 'তারিখ নেই';
+
+  @override
+  String get quickAddSave => 'যোগ করুন';
+
+  @override
   String get customizeList => 'তালিকা কাস্টমাইজ করুন';
 
   @override

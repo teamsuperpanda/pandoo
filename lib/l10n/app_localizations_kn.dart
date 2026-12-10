@@ -510,6 +510,21 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noUpcomingItems => 'ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ';
 
   @override
+  String get quickAddTitle => 'ತ್ವರಿತ ಸೇರಿಸಿ';
+
+  @override
+  String get quickAddHint => 'ಕಾರ್ಯ, ಉದಾ. ನಾಳೆ 17:00';
+
+  @override
+  String get quickAddList => 'ಪಟ್ಟಿ';
+
+  @override
+  String get quickAddNoDate => 'ದಿನಾಂಕವಿಲ್ಲ';
+
+  @override
+  String get quickAddSave => 'ಸೇರಿಸಿ';
+
+  @override
   String get customizeList => 'ಪಟ್ಟಿಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ';
 
   @override

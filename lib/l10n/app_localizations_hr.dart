@@ -509,6 +509,21 @@ class AppLocalizationsHr extends AppLocalizations {
   String get noUpcomingItems => 'Nema nadolazećih stavki';
 
   @override
+  String get quickAddTitle => 'Brzo dodavanje';
+
+  @override
+  String get quickAddHint => 'Zadatak, npr. sutra 17:00';
+
+  @override
+  String get quickAddList => 'Popis';
+
+  @override
+  String get quickAddNoDate => 'Bez datuma';
+
+  @override
+  String get quickAddSave => 'Dodaj';
+
+  @override
   String get customizeList => 'Prilagodi popis';
 
   @override

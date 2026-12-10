@@ -508,6 +508,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get noUpcomingItems => 'موردی برای آینده نیست';
 
   @override
+  String get quickAddTitle => 'افزودن سریع';
+
+  @override
+  String get quickAddHint => 'کار، مثلاً فردا ۱۷:۰۰';
+
+  @override
+  String get quickAddList => 'فهرست';
+
+  @override
+  String get quickAddNoDate => 'بدون تاریخ';
+
+  @override
+  String get quickAddSave => 'افزودن';
+
+  @override
   String get customizeList => 'سفارشی‌سازی فهرست';
 
   @override

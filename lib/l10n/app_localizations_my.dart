@@ -509,6 +509,21 @@ class AppLocalizationsMy extends AppLocalizations {
   String get noUpcomingItems => 'လာမည့်အရာများ မရှိပါ';
 
   @override
+  String get quickAddTitle => 'အမြန်ထည့်ရန်';
+
+  @override
+  String get quickAddHint => 'လုပ်ငန်း၊ ဥပမာ မနက်ဖြန် 17:00';
+
+  @override
+  String get quickAddList => 'စာရင်း';
+
+  @override
+  String get quickAddNoDate => 'ရက်စွဲမရှိ';
+
+  @override
+  String get quickAddSave => 'ထည့်ရန်';
+
+  @override
   String get customizeList => 'စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်';
 
   @override

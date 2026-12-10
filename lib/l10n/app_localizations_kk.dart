@@ -510,6 +510,21 @@ class AppLocalizationsKk extends AppLocalizations {
   String get noUpcomingItems => 'Алдағы элементтер жоқ';
 
   @override
+  String get quickAddTitle => 'Жылдам қосу';
+
+  @override
+  String get quickAddHint => 'Тапсырма, мыс. ертең 17:00';
+
+  @override
+  String get quickAddList => 'Тізім';
+
+  @override
+  String get quickAddNoDate => 'Күнсіз';
+
+  @override
+  String get quickAddSave => 'Қосу';
+
+  @override
   String get customizeList => 'Тізімді теңшеу';
 
   @override

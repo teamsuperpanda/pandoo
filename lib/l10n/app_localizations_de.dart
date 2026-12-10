@@ -511,6 +511,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noUpcomingItems => 'Keine anstehenden Einträge';
 
   @override
+  String get quickAddTitle => 'Schnell hinzufügen';
+
+  @override
+  String get quickAddHint => 'Aufgabe, z. B. morgen 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Kein Datum';
+
+  @override
+  String get quickAddSave => 'Hinzufügen';
+
+  @override
   String get customizeList => 'Liste anpassen';
 
   @override

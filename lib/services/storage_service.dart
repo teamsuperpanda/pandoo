@@ -96,8 +96,13 @@ class StorageService {
     required bool replace,
   }) => _lists.importLists(lists, replace: replace);
 
-  Future<StorageResult> addItemToList(String listName, String item) =>
-      _items.addItem(listName, item);
+  Future<StorageResult> addItemToList(
+    String listName,
+    String item, {
+    DateTime? dueDate,
+    bool hasDueTime = false,
+  }) =>
+      _items.addItem(listName, item, dueDate: dueDate, hasDueTime: hasDueTime);
 
   Future<StorageResult> toggleItemCompletion(String listName, String itemId) =>
       _items.toggleCompletion(listName, itemId);

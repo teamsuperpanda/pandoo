@@ -511,6 +511,21 @@ class AppLocalizationsEt extends AppLocalizations {
   String get noUpcomingItems => 'Tulevasi üksusi pole';
 
   @override
+  String get quickAddTitle => 'Kiirlisamine';
+
+  @override
+  String get quickAddHint => 'Ülesanne, nt homme 17:00';
+
+  @override
+  String get quickAddList => 'Nimekiri';
+
+  @override
+  String get quickAddNoDate => 'Kuupäev puudub';
+
+  @override
+  String get quickAddSave => 'Lisa';
+
+  @override
   String get customizeList => 'Kohanda nimekirja';
 
   @override

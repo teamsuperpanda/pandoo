@@ -511,6 +511,21 @@ class AppLocalizationsEu extends AppLocalizations {
   String get noUpcomingItems => 'Ez dago hurrengo elementurik';
 
   @override
+  String get quickAddTitle => 'Gehitu azkar';
+
+  @override
+  String get quickAddHint => 'Zeregina, adib. bihar 17:00';
+
+  @override
+  String get quickAddList => 'Zerrenda';
+
+  @override
+  String get quickAddNoDate => 'Datirik ez';
+
+  @override
+  String get quickAddSave => 'Gehitu';
+
+  @override
   String get customizeList => 'Pertsonalizatu zerrenda';
 
   @override
