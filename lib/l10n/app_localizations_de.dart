@@ -482,6 +482,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noTagsYet => 'Noch keine Tags';
 
   @override
+  String get notificationPermissionTitle =>
+      'Erinnerungen für Fälligkeitstermine einschalten';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo kann dich erinnern, wenn ein Element mit Uhrzeit fällig wird. Erinnerungen bleiben auf diesem Gerät.';
+
+  @override
+  String get notificationPermissionAction => 'Benachrichtigungen einschalten';
+
+  @override
   String get agendaTitle => 'Heute und demnächst';
 
   @override

@@ -482,6 +482,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get noTagsYet => 'Δεν υπάρχουν ετικέτες ακόμη';
 
   @override
+  String get notificationPermissionTitle =>
+      'Ενεργοποίηση υπενθυμίσεων προθεσμίας';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Το Pandoo μπορεί να σας υπενθυμίσει όταν φτάνει η ώρα ενός στοιχείου με ώρα. Οι υπενθυμίσεις παραμένουν σε αυτή τη συσκευή.';
+
+  @override
+  String get notificationPermissionAction => 'Ενεργοποίηση ειδοποιήσεων';
+
+  @override
   String get agendaTitle => 'Σήμερα και επερχόμενα';
 
   @override

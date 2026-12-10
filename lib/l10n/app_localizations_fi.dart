@@ -482,6 +482,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noTagsYet => 'Ei vielä tunnisteita';
 
   @override
+  String get notificationPermissionTitle => 'Ota eräpäivämuistutukset käyttöön';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo voi muistuttaa, kun kellonajan sisältävän kohteen aika koittaa. Muistutukset pysyvät tällä laitteella.';
+
+  @override
+  String get notificationPermissionAction => 'Ota ilmoitukset käyttöön';
+
+  @override
   String get agendaTitle => 'Tänään ja tulevat';
 
   @override

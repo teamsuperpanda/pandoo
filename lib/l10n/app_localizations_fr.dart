@@ -482,6 +482,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noTagsYet => 'Aucune étiquette pour l\'instant';
 
   @override
+  String get notificationPermissionTitle => 'Activer les rappels d\'échéance';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo peut vous rappeler l\'échéance d\'un élément avec une heure. Les rappels restent sur cet appareil.';
+
+  @override
+  String get notificationPermissionAction => 'Activer les notifications';
+
+  @override
   String get agendaTitle => 'Aujourd\'hui et à venir';
 
   @override
@@ -788,6 +798,16 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get noTagsYet => 'Aucune étiquette pour l\'instant';
 
   @override
+  String get notificationPermissionTitle => 'Activer les rappels d\'échéance';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo peut vous rappeler quand un élément avec une heure arrive à échéance. Les rappels restent sur cet appareil.';
+
+  @override
+  String get notificationPermissionAction => 'Activer les notifications';
+
+  @override
   String get agendaTitle => 'Aujourd\'hui et à venir';
 
   @override
@@ -1092,6 +1112,16 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get noTagsYet => 'Aucune étiquette pour l\'instant';
+
+  @override
+  String get notificationPermissionTitle => 'Activer les rappels d\'échéance';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo peut vous rappeler l\'échéance d\'un élément avec une heure. Les rappels restent sur cet appareil.';
+
+  @override
+  String get notificationPermissionAction => 'Activer les notifications';
 
   @override
   String get agendaTitle => 'Aujourd\'hui et à venir';

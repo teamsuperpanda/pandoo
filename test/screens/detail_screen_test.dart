@@ -1109,7 +1109,7 @@ void main() {
     double rowTop(WidgetTester tester, String text) =>
         tester.getTopLeft(find.text(text)).dy;
 
-    testWidgets('a picked date is saved and shown on the row', (tester) async {
+    testWidgets('a picked date asks for a time and saves both', (tester) async {
       final item = TodoItem(text: 'Milk');
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [item]),
@@ -1122,11 +1122,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
 
       final today = DateTime.now();
       final saved = StorageService().getList('Shopping')!.items.single;
-      expect(saved.dueDate, DateTime(today.year, today.month, today.day));
-      expect(saved.hasDueTime, isFalse);
+      expect(saved.dueDate, DateTime(today.year, today.month, today.day, 9));
+      expect(saved.hasDueTime, isTrue);
 
       await tester.tap(find.byTooltip('Cancel'));
       await tester.pumpAndSettle();

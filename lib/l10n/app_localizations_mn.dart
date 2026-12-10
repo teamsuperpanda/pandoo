@@ -481,6 +481,16 @@ class AppLocalizationsMn extends AppLocalizations {
   String get noTagsYet => 'Одоогоор шошго байхгүй';
 
   @override
+  String get notificationPermissionTitle => 'Хугацааны сануулгыг асаах';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Цагтай зүйлийн цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.';
+
+  @override
+  String get notificationPermissionAction => 'Мэдэгдэл асаах';
+
+  @override
   String get agendaTitle => 'Өнөөдөр ба дараагийн';
 
   @override

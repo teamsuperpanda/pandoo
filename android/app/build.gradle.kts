@@ -32,10 +32,13 @@ val hasReleaseSigning =
 
 android {
     namespace = "com.teamsuperpanda.pandoo"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications declares compileSdk 37, and the Flutter
+    // tool refuses a plugin that targets a higher API level than the app.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -96,6 +99,7 @@ flutter {
 dependencies {
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.activity:activity-ktx:1.9.2")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 

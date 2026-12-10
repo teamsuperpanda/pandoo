@@ -482,6 +482,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String get noTagsYet => 'Още няма етикети';
 
   @override
+  String get notificationPermissionTitle =>
+      'Включване на напомняния за срокове';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo може да ви напомни, когато настъпи часът на елемент със срок. Напомнянията остават на това устройство.';
+
+  @override
+  String get notificationPermissionAction => 'Включване на известията';
+
+  @override
   String get agendaTitle => 'Днес и предстоящи';
 
   @override

@@ -481,6 +481,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get noTagsYet => 'Žymų dar nėra';
 
   @override
+  String get notificationPermissionTitle => 'Įjungti terminų priminimus';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo gali priminti, kai ateina laiką turinčio elemento laikas. Priminimai lieka šiame įrenginyje.';
+
+  @override
+  String get notificationPermissionAction => 'Įjungti pranešimus';
+
+  @override
   String get agendaTitle => 'Šiandien ir artėjantys';
 
   @override

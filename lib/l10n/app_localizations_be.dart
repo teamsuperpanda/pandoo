@@ -482,6 +482,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noTagsYet => 'Тэгаў пакуль няма';
 
   @override
+  String get notificationPermissionTitle => 'Уключыць напаміны аб тэрмінах';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo можа нагадаць, калі надыходзіць час элемента з тэрмінам. Напаміны застаюцца на гэтай прыладзе.';
+
+  @override
+  String get notificationPermissionAction => 'Уключыць апавяшчэнні';
+
+  @override
   String get agendaTitle => 'Сёння і хутка';
 
   @override

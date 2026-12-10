@@ -482,6 +482,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get noTagsYet => 'Nog geen labels';
 
   @override
+  String get notificationPermissionTitle =>
+      'Herinneringen voor vervaldatums inschakelen';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo kan je eraan herinneren wanneer een item met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.';
+
+  @override
+  String get notificationPermissionAction => 'Meldingen inschakelen';
+
+  @override
   String get agendaTitle => 'Vandaag en binnenkort';
 
   @override

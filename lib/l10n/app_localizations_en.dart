@@ -480,6 +480,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTagsYet => 'No tags yet';
 
   @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
+
+  @override
   String get agendaTitle => 'Today and upcoming';
 
   @override
@@ -769,6 +779,16 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get noTagsYet => 'No tags yet';
+
+  @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
 
   @override
   String get agendaTitle => 'Today and upcoming';
@@ -1062,6 +1082,16 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get noTagsYet => 'No tags yet';
 
   @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
+
+  @override
   String get agendaTitle => 'Today and upcoming';
 
   @override
@@ -1351,6 +1381,16 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get noTagsYet => 'No tags yet';
+
+  @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
 
   @override
   String get agendaTitle => 'Today and upcoming';
@@ -1644,6 +1684,16 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get noTagsYet => 'No tags yet';
 
   @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
+
+  @override
   String get agendaTitle => 'Today and upcoming';
 
   @override
@@ -1935,6 +1985,16 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get noTagsYet => 'No tags yet';
 
   @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
+
+  @override
   String get agendaTitle => 'Today and upcoming';
 
   @override
@@ -2224,6 +2284,16 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get noTagsYet => 'No tags yet';
+
+  @override
+  String get notificationPermissionTitle => 'Turn on due date reminders';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+
+  @override
+  String get notificationPermissionAction => 'Turn on notifications';
 
   @override
   String get agendaTitle => 'Today and upcoming';

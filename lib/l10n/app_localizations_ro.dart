@@ -482,6 +482,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get noTagsYet => 'Încă nu există etichete';
 
   @override
+  String get notificationPermissionTitle =>
+      'Activează memento-urile pentru termene';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo te poate anunța când sosește ora unui element cu oră. Memento-urile rămân pe acest dispozitiv.';
+
+  @override
+  String get notificationPermissionAction => 'Activează notificările';
+
+  @override
   String get agendaTitle => 'Astăzi și următoare';
 
   @override

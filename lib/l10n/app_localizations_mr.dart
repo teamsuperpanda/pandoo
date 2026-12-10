@@ -481,6 +481,17 @@ class AppLocalizationsMr extends AppLocalizations {
   String get noTagsYet => 'अजून टॅग नाहीत';
 
   @override
+  String get notificationPermissionTitle =>
+      'देय तारखेच्या स्मरणपत्रांची सुरुवात करा';
+
+  @override
+  String get notificationPermissionMessage =>
+      'वेळ असलेल्या आयटमची वेळ आल्यावर Pandoo तुम्हाला आठवण करून देऊ शकते. स्मरणपत्रे याच डिव्हाइसवर राहतात.';
+
+  @override
+  String get notificationPermissionAction => 'सूचना सुरू करा';
+
+  @override
   String get agendaTitle => 'आज आणि आगामी';
 
   @override

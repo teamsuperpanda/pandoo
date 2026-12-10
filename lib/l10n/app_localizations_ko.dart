@@ -477,6 +477,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noTagsYet => '아직 태그가 없습니다';
 
   @override
+  String get notificationPermissionTitle => '마감일 알림 켜기';
+
+  @override
+  String get notificationPermissionMessage =>
+      '시간이 있는 항목의 시간이 되면 Pandoo가 알려드립니다. 알림은 이 기기에만 저장됩니다.';
+
+  @override
+  String get notificationPermissionAction => '알림 켜기';
+
+  @override
   String get agendaTitle => '오늘 및 예정';
 
   @override

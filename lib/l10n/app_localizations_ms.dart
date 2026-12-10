@@ -480,6 +480,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get noTagsYet => 'Belum ada tag';
 
   @override
+  String get notificationPermissionTitle => 'Hidupkan peringatan tarikh akhir';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo boleh mengingatkan anda apabila tiba masa item yang mempunyai masa. Peringatan kekal pada peranti ini.';
+
+  @override
+  String get notificationPermissionAction => 'Hidupkan pemberitahuan';
+
+  @override
   String get agendaTitle => 'Hari ini dan akan datang';
 
   @override

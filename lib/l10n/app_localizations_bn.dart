@@ -480,6 +480,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noTagsYet => 'এখনও কোনো ট্যাগ নেই';
 
   @override
+  String get notificationPermissionTitle => 'সময়সীমার রিমাইন্ডার চালু করুন';
+
+  @override
+  String get notificationPermissionMessage =>
+      'সময়সহ কোনো আইটেমের সময় এলে Pandoo আপনাকে মনে করিয়ে দিতে পারে। রিমাইন্ডারগুলো এই ডিভাইসেই থাকে।';
+
+  @override
+  String get notificationPermissionAction => 'বিজ্ঞপ্তি চালু করুন';
+
+  @override
   String get agendaTitle => 'আজ এবং আসন্ন';
 
   @override

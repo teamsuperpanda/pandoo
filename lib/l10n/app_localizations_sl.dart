@@ -482,6 +482,16 @@ class AppLocalizationsSl extends AppLocalizations {
   String get noTagsYet => 'Ni še oznak';
 
   @override
+  String get notificationPermissionTitle => 'Vklopi opomnike za roke';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo vas lahko opomni, ko nastopi čas elementa z uro. Opomniki ostanejo v tej napravi.';
+
+  @override
+  String get notificationPermissionAction => 'Vklopi obvestila';
+
+  @override
   String get agendaTitle => 'Danes in prihajajoče';
 
   @override

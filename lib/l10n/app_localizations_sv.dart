@@ -480,6 +480,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noTagsYet => 'Inga taggar ännu';
 
   @override
+  String get notificationPermissionTitle =>
+      'Slå på påminnelser för förfallodatum';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo kan påminna dig när tiden för ett objekt med klockslag är inne. Påminnelser stannar på den här enheten.';
+
+  @override
+  String get notificationPermissionAction => 'Slå på aviseringar';
+
+  @override
   String get agendaTitle => 'Idag och kommande';
 
   @override

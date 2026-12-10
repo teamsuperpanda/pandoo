@@ -13,11 +13,13 @@ import 'package:pandoo/core/priority.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
+import 'package:pandoo/dialog/notification_permission_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/tag_list_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
@@ -544,6 +546,10 @@ class _DetailScreenState extends State<DetailScreen> {
           setState(() {
             _currentListTitle = newName;
           });
+          final renamed = _storage.getList(newName);
+          if (renamed != null) {
+            await NotificationService().syncList(renamed);
+          }
       }
     }
   }
@@ -970,7 +976,31 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
+    await _syncNotification(_itemById(item.id));
+    if (hasTime && dueDate != null) await _promptForNotifications();
     return true;
+  }
+
+  TodoItem? _itemById(String itemId) {
+    final items = widget.storage.getList(widget.listTitle)?.items ?? const [];
+    for (final item in items) {
+      if (item.id == itemId) return item;
+    }
+    return null;
+  }
+
+  Future<void> _syncNotification(TodoItem? item) async {
+    if (item == null) return;
+    await NotificationService().syncItem(
+      listName: widget.listTitle,
+      item: item,
+    );
+  }
+
+  /// Asks once a timed item is saved, unless the user has already declined.
+  Future<void> _promptForNotifications() async {
+    if (NotificationService().permissionDeclined) return;
+    await promptForNotificationPermission(context);
   }
 
   Widget _buildState() {
@@ -1057,6 +1087,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     unawaited(HapticFeedback.lightImpact());
+    await _syncNotification(_itemById(item.id));
     return true;
   }
 
@@ -1081,6 +1112,7 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       return false;
     }
+    await NotificationService().cancelItem(item.id);
     unawaited(HapticFeedback.mediumImpact());
     if (!mounted) return false;
     final l10n = context.l10n;
@@ -1109,7 +1141,9 @@ class _TodoListViewState extends State<_TodoListView> {
                     message: context.l10n.storageErrorMessage,
                   );
                 }
+                return;
               }
+              await _syncNotification(_itemById(item.id));
             },
           ),
         ),
@@ -1539,18 +1573,18 @@ class _TodoItemTileState extends State<_TodoItemTile>
       lastDate: lastDate,
     );
     if (picked == null || !mounted) return;
-    final time = widget.hasDueTime && current != null
-        ? TimeOfDay.fromDateTime(current)
-        : null;
+    // A due date earns a reminder only with a time, so the picker asks for one
+    // next and drops the edit when either step is cancelled.
+    final time = await showTimePicker(
+      context: context,
+      initialTime: widget.hasDueTime && current != null
+          ? TimeOfDay.fromDateTime(current)
+          : const TimeOfDay(hour: 9, minute: 0),
+    );
+    if (time == null || !mounted) return;
     await widget.onSetDueDate(
-      DateTime(
-        picked.year,
-        picked.month,
-        picked.day,
-        time?.hour ?? 0,
-        time?.minute ?? 0,
-      ),
-      hasTime: time != null,
+      DateTime(picked.year, picked.month, picked.day, time.hour, time.minute),
+      hasTime: true,
     );
   }
 

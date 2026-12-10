@@ -475,6 +475,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noTagsYet => '还没有标签';
 
   @override
+  String get notificationPermissionTitle => '开启到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+
+  @override
+  String get notificationPermissionAction => '开启通知';
+
+  @override
   String get agendaTitle => '今天和即将到来';
 
   @override
@@ -772,6 +782,16 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '还没有标签';
+
+  @override
+  String get notificationPermissionTitle => '开启到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+
+  @override
+  String get notificationPermissionAction => '开启通知';
 
   @override
   String get agendaTitle => '今天和即将到来';
@@ -1073,6 +1093,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get noTagsYet => '還沒有標籤';
 
   @override
+  String get notificationPermissionTitle => '開啟到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+
+  @override
+  String get notificationPermissionAction => '開啟通知';
+
+  @override
   String get agendaTitle => '今天和即將到來';
 
   @override
@@ -1370,6 +1400,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '還沒有標籤';
+
+  @override
+  String get notificationPermissionTitle => '開啟到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+
+  @override
+  String get notificationPermissionAction => '開啟通知';
 
   @override
   String get agendaTitle => '今天和即將到來';

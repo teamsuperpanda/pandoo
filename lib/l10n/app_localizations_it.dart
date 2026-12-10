@@ -481,6 +481,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get noTagsYet => 'Ancora nessuna etichetta';
 
   @override
+  String get notificationPermissionTitle =>
+      'Attiva i promemoria per le scadenze';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo può ricordarti quando arriva l\'ora di un elemento con un orario. I promemoria restano su questo dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Attiva le notifiche';
+
+  @override
   String get agendaTitle => 'Oggi e prossimi';
 
   @override

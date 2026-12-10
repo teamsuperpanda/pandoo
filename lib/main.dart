@@ -12,6 +12,7 @@ import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/screens/startup_error_screen.dart';
 import 'package:pandoo/services/deep_link_service.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -31,6 +32,8 @@ void main() async {
   }
 
   if (startupError == null) {
+    await NotificationService().init();
+    unawaited(NotificationService().syncAll());
     runApp(const MyApp());
   } else {
     runApp(StartupErrorApp(diagnostics: startupError));
@@ -106,12 +109,15 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     final links = DeepLinkService();
+    final notifications = NotificationService()..attach(links);
     _linkSubscription = links.links.listen(
       (uri) => unawaited(links.handleUri(uri)),
     );
     // Start after the first frame so a cold-start link finds a navigator.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) links.start(linkStream: widget.linkStream);
+      if (!mounted) return;
+      links.start(linkStream: widget.linkStream);
+      unawaited(notifications.deliverLaunchTap(links));
     });
   }
 

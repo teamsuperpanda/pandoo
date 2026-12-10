@@ -481,6 +481,16 @@ class AppLocalizationsSq extends AppLocalizations {
   String get noTagsYet => 'Nuk ka etiketa ende';
 
   @override
+  String get notificationPermissionTitle => 'Aktivizo kujtuesat e afatit';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo mund t\'ju kujtojë kur vjen koha e një elementi me orë. Kujtuesat qëndrojnë në këtë pajisje.';
+
+  @override
+  String get notificationPermissionAction => 'Aktivizo njoftimet';
+
+  @override
   String get agendaTitle => 'Sot dhe në vijim';
 
   @override

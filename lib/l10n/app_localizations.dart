@@ -1050,6 +1050,24 @@ abstract class AppLocalizations {
   /// **'No tags yet'**
   String get noTagsYet;
 
+  /// No description provided for @notificationPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on due date reminders'**
+  String get notificationPermissionTitle;
+
+  /// No description provided for @notificationPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.'**
+  String get notificationPermissionMessage;
+
+  /// No description provided for @notificationPermissionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get notificationPermissionAction;
+
   /// No description provided for @agendaTitle.
   ///
   /// In en, this message translates to:

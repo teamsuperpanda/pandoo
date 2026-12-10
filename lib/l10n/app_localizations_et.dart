@@ -482,6 +482,17 @@ class AppLocalizationsEt extends AppLocalizations {
   String get noTagsYet => 'Silte veel pole';
 
   @override
+  String get notificationPermissionTitle =>
+      'Lülita tähtaegade meeldetuletused sisse';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo saab teile meelde tuletada, kui kellaajaga üksuse tähtaeg saabub. Meeldetuletused jäävad sellesse seadmesse.';
+
+  @override
+  String get notificationPermissionAction => 'Lülita teatised sisse';
+
+  @override
   String get agendaTitle => 'Täna ja tulemas';
 
   @override

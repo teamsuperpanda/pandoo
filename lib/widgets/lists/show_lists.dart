@@ -6,6 +6,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -159,7 +160,10 @@ class ShowListsState extends State<ShowLists> {
                       message: l10n.listExistsMessage(newName),
                     );
                   case StorageSuccess():
-                    break;
+                    final renamed = _storage.getList(newName);
+                    if (renamed != null) {
+                      await NotificationService().syncList(renamed);
+                    }
                 }
               },
             );

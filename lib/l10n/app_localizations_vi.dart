@@ -480,6 +480,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noTagsYet => 'Chưa có thẻ nào';
 
   @override
+  String get notificationPermissionTitle => 'Bật nhắc nhở ngày đến hạn';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo có thể nhắc bạn khi đến giờ của một mục có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.';
+
+  @override
+  String get notificationPermissionAction => 'Bật thông báo';
+
+  @override
   String get agendaTitle => 'Hôm nay và sắp tới';
 
   @override

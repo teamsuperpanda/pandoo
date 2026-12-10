@@ -14,6 +14,7 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: false,
             onFabAnimationChanged: (value) => animated = value,
+            onOpenNotifications: () {},
             onOpenAbout: () {},
           ),
         ),
@@ -37,6 +38,7 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
+            onOpenNotifications: () {},
             onOpenAbout: () => opened++,
           ),
         ),
@@ -51,5 +53,27 @@ void main() {
       tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
       isTrue,
     );
+  });
+
+  testWidgets('offers the reminder prompt', (tester) async {
+    var opened = 0;
+
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Scaffold(
+          body: SettingsOtherSection(
+            fabAnimation: true,
+            onFabAnimationChanged: (_) {},
+            onOpenNotifications: () => opened++,
+            onOpenAbout: () {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Turn on due date reminders'));
+    await tester.pump();
+
+    expect(opened, 1);
   });
 }

@@ -480,6 +480,17 @@ class AppLocalizationsHy extends AppLocalizations {
   String get noTagsYet => 'Դեռ պիտակներ չկան';
 
   @override
+  String get notificationPermissionTitle =>
+      'Միացնել վերջնաժամկետի հիշեցումները';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo-ն կարող է հիշեցնել, երբ ժամ ունեցող տարրի ժամը հասնում է։ Հիշեցումները մնում են այս սարքում։';
+
+  @override
+  String get notificationPermissionAction => 'Միացնել ծանուցումները';
+
+  @override
   String get agendaTitle => 'Այսօր և առաջիկա';
 
   @override

@@ -481,6 +481,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noTagsYet => 'Vēl nav tagu';
 
   @override
+  String get notificationPermissionTitle => 'Ieslēgt termiņu atgādinājumus';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo var atgādināt, kad pienācis laiks vienumam ar laiku. Atgādinājumi paliek šajā ierīcē.';
+
+  @override
+  String get notificationPermissionAction => 'Ieslēgt paziņojumus';
+
+  @override
   String get agendaTitle => 'Šodien un gaidāmie';
 
   @override

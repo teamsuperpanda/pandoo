@@ -482,6 +482,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noTagsYet => 'Aún no hay etiquetas';
 
   @override
+  String get notificationPermissionTitle =>
+      'Activar recordatorios de vencimiento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios permanecen en este dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Activar notificaciones';
+
+  @override
   String get agendaTitle => 'Hoy y próximos';
 
   @override
@@ -786,6 +797,17 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get noTagsYet => 'Todavía no hay etiquetas';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Activar recordatorios de vencimiento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios se quedan en este dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Activar notificaciones';
 
   @override
   String get agendaTitle => 'Hoy y próximos';

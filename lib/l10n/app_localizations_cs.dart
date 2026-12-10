@@ -482,6 +482,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noTagsYet => 'Zatím žádné štítky';
 
   @override
+  String get notificationPermissionTitle => 'Zapnout připomínky termínů';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo vám může připomenout, až nastane čas položky s termínem. Připomínky zůstávají v tomto zařízení.';
+
+  @override
+  String get notificationPermissionAction => 'Zapnout oznámení';
+
+  @override
   String get agendaTitle => 'Dnes a nadcházející';
 
   @override

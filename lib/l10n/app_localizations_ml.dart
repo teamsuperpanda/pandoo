@@ -480,6 +480,17 @@ class AppLocalizationsMl extends AppLocalizations {
   String get noTagsYet => 'ഇതുവരെ ടാഗുകളില്ല';
 
   @override
+  String get notificationPermissionTitle =>
+      'സമയപരിധി ഓർമ്മപ്പെടുത്തലുകൾ ഓണാക്കുക';
+
+  @override
+  String get notificationPermissionMessage =>
+      'സമയമുള്ള ഒരു ഇനത്തിന്റെ സമയം വരുമ്പോൾ Pandoo നിങ്ങളെ ഓർമ്മിപ്പിക്കും. ഓർമ്മപ്പെടുത്തലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിലനിൽക്കും.';
+
+  @override
+  String get notificationPermissionAction => 'അറിയിപ്പുകൾ ഓണാക്കുക';
+
+  @override
   String get agendaTitle => 'ഇന്നും വരാനിരിക്കുന്നതും';
 
   @override
