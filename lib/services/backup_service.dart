@@ -590,6 +590,10 @@ int? _optionalColor(Object? value) {
   if (value < 0 || value > 0xFFFFFFFF) {
     throw FormatException('Backup list color is not an ARGB value: $value');
   }
+  final alpha = (value >> 24) & 0xFF;
+  if (alpha != 0xFF) {
+    throw FormatException('Backup list color is not opaque: $value');
+  }
   return value;
 }
 

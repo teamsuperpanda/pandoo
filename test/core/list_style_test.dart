@@ -73,6 +73,21 @@ void main() {
       });
     }
 
+    testWidgets('every colour choice clears AA against its foreground', (
+      tester,
+    ) async {
+      final context = await contextFor(tester, AppTheme.light());
+
+      for (final accent in listColorChoices) {
+        final color = accent.seed.toARGB32();
+        expect(
+          _contrastRatio(Color(color), listBadgeForeground(context, color)),
+          greaterThanOrEqualTo(4.5),
+          reason: accent.name,
+        );
+      }
+    });
+
     testWidgets('keeps the theme pairing when no colour is chosen', (
       tester,
     ) async {
@@ -95,4 +110,12 @@ void main() {
   test('the picker offers the accent palette', () {
     expect(listColorChoices, AppAccent.values);
   });
+}
+
+double _contrastRatio(Color background, Color foreground) {
+  final back = background.computeLuminance();
+  final front = foreground.computeLuminance();
+  final lighter = back > front ? back : front;
+  final darker = back > front ? front : back;
+  return (lighter + 0.05) / (darker + 0.05);
 }

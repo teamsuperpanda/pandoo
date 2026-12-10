@@ -174,12 +174,22 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       icon: selection.icon,
       color: selection.color,
     );
-    if (result is StorageFailure && mounted) {
-      showErrorSnackBar(
-        context,
-        title: context.l10n.storageErrorTitle,
-        message: context.l10n.storageErrorMessage,
-      );
+    if (!mounted) return;
+    switch (result) {
+      case StorageFailure():
+        showErrorSnackBar(
+          context,
+          title: context.l10n.storageErrorTitle,
+          message: context.l10n.storageErrorMessage,
+        );
+      case StorageRejected():
+        showErrorSnackBar(
+          context,
+          title: context.l10n.listExists,
+          message: context.l10n.listExistsMessage(name),
+        );
+      case StorageSuccess():
+        break;
     }
   }
 

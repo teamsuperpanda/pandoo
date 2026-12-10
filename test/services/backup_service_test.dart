@@ -584,6 +584,25 @@ void main() {
       expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
     });
 
+    test('rejects a colour that is not opaque', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Styled',
+            'order': 0,
+            'pinned': false,
+            'color': 0x80FF2196,
+            'items': <Object>[],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('canonicalises imported tags and drops duplicate or long ones', () {
       final document = {
         'schemaVersion': backupSchemaVersion,

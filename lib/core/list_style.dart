@@ -57,7 +57,8 @@ Color listBadgeColor(BuildContext context, int? color) =>
 /// a chosen colour the theme's own `onPrimary` pairing is kept.
 Color listBadgeForeground(BuildContext context, int? color) {
   if (color == null) return Theme.of(context).colorScheme.onPrimary;
-  return ThemeData.estimateBrightnessForColor(Color(color)) == Brightness.dark
-      ? Colors.white
-      : Colors.black;
+  final luminance = Color(color).computeLuminance();
+  final onBlack = (luminance + 0.05) / 0.05;
+  final onWhite = 1.05 / (luminance + 0.05);
+  return onBlack >= onWhite ? Colors.black : Colors.white;
 }

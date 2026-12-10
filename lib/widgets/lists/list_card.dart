@@ -191,15 +191,13 @@ class ListCard extends StatelessWidget {
                         color: theme.colorScheme.primary,
                       ),
                     ),
-                  if (icon != null || color != null) ...[
+                  if (icon != null || color != null)
                     ListIconBadge(
                       icon: icon,
                       color: color,
                       heroTag: heroTag == null ? null : '$heroTag-icon',
                       size: 32,
                     ),
-                    const SizedBox(width: 12),
-                  ],
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

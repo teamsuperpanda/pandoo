@@ -36,11 +36,13 @@ class ListIconBadge extends StatelessWidget {
       child = null;
     } else if (data != null) {
       child = Icon(data, color: foreground, size: size * 0.6);
-    } else {
+    } else if (listEmojiChoices.contains(glyph)) {
       child = Text(
         glyph,
         style: TextStyle(color: foreground, fontSize: size * 0.5),
       );
+    } else {
+      child = Icon(Icons.label_outline, color: foreground, size: size * 0.6);
     }
     final badge = Container(
       width: size,

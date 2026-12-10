@@ -65,7 +65,7 @@ class _ListStyleDialogState extends State<ListStyleDialog> {
                     key: Key('listStyleColor-${accent.name}'),
                     label: _accentLabel(accent),
                     color: accent.seed,
-                    selected: _color == accent.seed.toARGB32(),
+                    selected: listAccentFor(_color) == accent,
                     onTap: () =>
                         setState(() => _color = accent.seed.toARGB32()),
                   ),
@@ -85,10 +85,11 @@ class _ListStyleDialogState extends State<ListStyleDialog> {
                   onTap: () => setState(() => _icon = null),
                   child: const Icon(Icons.block),
                 ),
-                for (final (index, entry) in listIconChoices.entries.indexed)
+                for (final entry in listIconChoices.entries)
                   _IconChoice(
                     key: Key('listStyleIcon-${entry.key}'),
-                    label: '${l10n.listIcon} ${index + 1}',
+                    label:
+                        '${entry.key[0].toUpperCase()}${entry.key.substring(1)}',
                     selected: _icon == entry.key,
                     onTap: () => setState(() => _icon = entry.key),
                     child: Icon(entry.value),

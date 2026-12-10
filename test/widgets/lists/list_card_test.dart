@@ -366,6 +366,50 @@ void main() {
       );
     });
 
+    testWidgets(
+      'an emoji badge renders the character, an unknown key a label',
+      (tester) async {
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Material(
+              child: ListCard(
+                title: 'Emoji',
+                itemCount: 0,
+                icon: '🍎',
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 0,
+                pinned: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('🍎'), findsOneWidget);
+
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Material(
+              child: ListCard(
+                title: 'Unknown',
+                itemCount: 0,
+                icon: 'bogus',
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 0,
+                pinned: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('bogus'), findsNothing);
+        expect(find.byIcon(Icons.label_outline), findsOneWidget);
+      },
+    );
+
     testWidgets('an unstyled list renders no badge', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
