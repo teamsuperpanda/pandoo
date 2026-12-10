@@ -119,5 +119,10 @@
     "dragToReorder": "Povucite za promjenu redoslijeda",
     "tags": "Oznake",
     "addTagsHint": "Dodajte oznake odvojene zarezima",
-    "noTagsYet": "Još nema oznaka"
+    "noTagsYet": "Još nema oznaka",
+    "agendaTitle": "Danas i nadolazeće",
+    "todayTab": "Danas",
+    "upcomingTab": "Nadolazeće",
+    "nothingDueToday": "Danas ništa nije dospjelo",
+    "noUpcomingItems": "Nema nadolazećih stavki"
 }

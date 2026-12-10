@@ -232,5 +232,10 @@
     "dragToReorder": "Drag to reorder",
     "tags": "Tags",
     "addTagsHint": "Add tags, separated by commas",
-    "noTagsYet": "No tags yet"
+    "noTagsYet": "No tags yet",
+    "agendaTitle": "Today and upcoming",
+    "todayTab": "Today",
+    "upcomingTab": "Upcoming",
+    "nothingDueToday": "Nothing due today",
+    "noUpcomingItems": "No upcoming items"
 }

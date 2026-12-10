@@ -478,4 +478,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noTagsYet => 'এখনও কোনো ট্যাগ নেই';
+
+  @override
+  String get agendaTitle => 'আজ এবং আসন্ন';
+
+  @override
+  String get todayTab => 'আজ';
+
+  @override
+  String get upcomingTab => 'আসন্ন';
+
+  @override
+  String get nothingDueToday => 'আজ কিছু বাকি নেই';
+
+  @override
+  String get noUpcomingItems => 'কোনো আসন্ন আইটেম নেই';
 }

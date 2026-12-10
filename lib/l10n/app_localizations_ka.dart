@@ -479,4 +479,19 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ტეგები ჯერ არ არის';
+
+  @override
+  String get agendaTitle => 'დღეს და მომავალი';
+
+  @override
+  String get todayTab => 'დღეს';
+
+  @override
+  String get upcomingTab => 'მომავალი';
+
+  @override
+  String get nothingDueToday => 'დღეს არაფერია ვადიანი';
+
+  @override
+  String get noUpcomingItems => 'მომავალი ელემენტები არ არის';
 }

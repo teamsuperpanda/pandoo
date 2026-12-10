@@ -119,5 +119,10 @@
     "dragToReorder": "Vilkite, kad pakeistumėte tvarką",
     "tags": "Žymos",
     "addTagsHint": "Pridėkite žymas, atskirtas kableliais",
-    "noTagsYet": "Žymų dar nėra"
+    "noTagsYet": "Žymų dar nėra",
+    "agendaTitle": "Šiandien ir artėjantys",
+    "todayTab": "Šiandien",
+    "upcomingTab": "Artėjantys",
+    "nothingDueToday": "Šiandien nieko nėra",
+    "noUpcomingItems": "Nėra artėjančių elementų"
 }

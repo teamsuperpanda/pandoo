@@ -119,5 +119,10 @@
     "dragToReorder": "Sleep om te herordenen",
     "tags": "Labels",
     "addTagsHint": "Voeg labels toe, gescheiden door komma's",
-    "noTagsYet": "Nog geen labels"
+    "noTagsYet": "Nog geen labels",
+    "agendaTitle": "Vandaag en binnenkort",
+    "todayTab": "Vandaag",
+    "upcomingTab": "Binnenkort",
+    "nothingDueToday": "Niets voor vandaag",
+    "noUpcomingItems": "Geen komende items"
 }

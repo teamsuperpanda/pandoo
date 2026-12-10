@@ -480,4 +480,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Încă nu există etichete';
+
+  @override
+  String get agendaTitle => 'Astăzi și următoare';
+
+  @override
+  String get todayTab => 'Astăzi';
+
+  @override
+  String get upcomingTab => 'Următoare';
+
+  @override
+  String get nothingDueToday => 'Nimic pentru astăzi';
+
+  @override
+  String get noUpcomingItems => 'Niciun element viitor';
 }

@@ -477,4 +477,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noTagsYet => 'እስካሁን ምንም መለያ የለም';
+
+  @override
+  String get agendaTitle => 'ዛሬ እና መጪ';
+
+  @override
+  String get todayTab => 'ዛሬ';
+
+  @override
+  String get upcomingTab => 'መጪ';
+
+  @override
+  String get nothingDueToday => 'ዛሬ ምንም የሚጠበቅ ነገር የለም';
+
+  @override
+  String get noUpcomingItems => 'ምንም መጪ እቃዎች የሉም';
 }

@@ -119,5 +119,10 @@
     "dragToReorder": "क्रम बदलने के लिए खींचें",
     "tags": "टैग",
     "addTagsHint": "कॉमा से अलग करके टैग जोड़ें",
-    "noTagsYet": "अभी कोई टैग नहीं"
+    "noTagsYet": "अभी कोई टैग नहीं",
+    "agendaTitle": "आज और आगामी",
+    "todayTab": "आज",
+    "upcomingTab": "आगामी",
+    "nothingDueToday": "आज कुछ भी बाकी नहीं",
+    "noUpcomingItems": "कोई आगामी आइटम नहीं"
 }

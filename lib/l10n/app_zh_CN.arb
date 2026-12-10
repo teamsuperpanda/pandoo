@@ -119,5 +119,10 @@
     "dragToReorder": "拖动以重新排序",
     "tags": "标签",
     "addTagsHint": "添加标签，用逗号分隔",
-    "noTagsYet": "还没有标签"
+    "noTagsYet": "还没有标签",
+    "agendaTitle": "今天和即将到来",
+    "todayTab": "今天",
+    "upcomingTab": "即将到来",
+    "nothingDueToday": "今天没有到期事项",
+    "noUpcomingItems": "没有即将到来的事项"
 }

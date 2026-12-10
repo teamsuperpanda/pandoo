@@ -478,4 +478,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'હજી કોઈ ટૅગ નથી';
+
+  @override
+  String get agendaTitle => 'આજે અને આગામી';
+
+  @override
+  String get todayTab => 'આજે';
+
+  @override
+  String get upcomingTab => 'આગામી';
+
+  @override
+  String get nothingDueToday => 'આજે કંઈ બાકી નથી';
+
+  @override
+  String get noUpcomingItems => 'કોઈ આગામી આઇટમ નથી';
 }

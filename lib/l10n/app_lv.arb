@@ -119,5 +119,10 @@
     "dragToReorder": "Velciet, lai pārkārtotu",
     "tags": "Tagi",
     "addTagsHint": "Pievienojiet tagus, atdalot ar komatiem",
-    "noTagsYet": "Vēl nav tagu"
+    "noTagsYet": "Vēl nav tagu",
+    "agendaTitle": "Šodien un gaidāmie",
+    "todayTab": "Šodien",
+    "upcomingTab": "Gaidāmie",
+    "nothingDueToday": "Šodien nekas nav jādara",
+    "noUpcomingItems": "Nav gaidāmo vienumu"
 }

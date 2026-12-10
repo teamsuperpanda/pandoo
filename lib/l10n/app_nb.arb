@@ -119,5 +119,10 @@
     "dragToReorder": "Dra for å endre rekkefølge",
     "tags": "Etiketter",
     "addTagsHint": "Legg til etiketter atskilt med komma",
-    "noTagsYet": "Ingen etiketter ennå"
+    "noTagsYet": "Ingen etiketter ennå",
+    "agendaTitle": "I dag og kommende",
+    "todayTab": "I dag",
+    "upcomingTab": "Kommende",
+    "nothingDueToday": "Ingenting forfaller i dag",
+    "noUpcomingItems": "Ingen kommende elementer"
 }

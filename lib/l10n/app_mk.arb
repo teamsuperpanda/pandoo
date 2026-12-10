@@ -119,5 +119,10 @@
     "dragToReorder": "Повлечете за прередување",
     "tags": "Ознаки",
     "addTagsHint": "Додајте ознаки одделени со запирки",
-    "noTagsYet": "Сè уште нема ознаки"
+    "noTagsYet": "Сè уште нема ознаки",
+    "agendaTitle": "Денес и претстојни",
+    "todayTab": "Денес",
+    "upcomingTab": "Претстојни",
+    "nothingDueToday": "Денес ништо нема",
+    "noUpcomingItems": "Нема претстојни ставки"
 }

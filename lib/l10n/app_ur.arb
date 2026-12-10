@@ -119,5 +119,10 @@
     "dragToReorder": "ترتیب بدلنے کے لیے گھسیٹیں",
     "tags": "ٹیگز",
     "addTagsHint": "ٹیگز کو کوما سے الگ کر کے شامل کریں",
-    "noTagsYet": "ابھی کوئی ٹیگ نہیں"
+    "noTagsYet": "ابھی کوئی ٹیگ نہیں",
+    "agendaTitle": "آج اور آنے والے",
+    "todayTab": "آج",
+    "upcomingTab": "آنے والے",
+    "nothingDueToday": "آج کچھ باقی نہیں",
+    "noUpcomingItems": "کوئی آنے والی اشیاء نہیں"
 }

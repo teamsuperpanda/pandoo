@@ -119,5 +119,10 @@
     "dragToReorder": "Przeciągnij, aby zmienić kolejność",
     "tags": "Tagi",
     "addTagsHint": "Dodaj tagi oddzielone przecinkami",
-    "noTagsYet": "Nie ma jeszcze tagów"
+    "noTagsYet": "Nie ma jeszcze tagów",
+    "agendaTitle": "Dzisiaj i nadchodzące",
+    "todayTab": "Dzisiaj",
+    "upcomingTab": "Nadchodzące",
+    "nothingDueToday": "Nic na dzisiaj",
+    "noUpcomingItems": "Brak nadchodzących elementów"
 }

@@ -119,5 +119,10 @@
     "dragToReorder": "Плъзнете за пренареждане",
     "tags": "Етикети",
     "addTagsHint": "Добавете етикети, разделени със запетаи",
-    "noTagsYet": "Още няма етикети"
+    "noTagsYet": "Още няма етикети",
+    "agendaTitle": "Днес и предстоящи",
+    "todayTab": "Днес",
+    "upcomingTab": "Предстоящи",
+    "nothingDueToday": "Няма задачи за днес",
+    "noUpcomingItems": "Няма предстоящи задачи"
 }

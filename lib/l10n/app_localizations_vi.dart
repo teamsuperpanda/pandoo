@@ -478,4 +478,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Chưa có thẻ nào';
+
+  @override
+  String get agendaTitle => 'Hôm nay và sắp tới';
+
+  @override
+  String get todayTab => 'Hôm nay';
+
+  @override
+  String get upcomingTab => 'Sắp tới';
+
+  @override
+  String get nothingDueToday => 'Hôm nay không có gì';
+
+  @override
+  String get noUpcomingItems => 'Không có mục sắp tới';
 }

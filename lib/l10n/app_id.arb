@@ -119,5 +119,10 @@
     "dragToReorder": "Seret untuk mengurutkan ulang",
     "tags": "Tag",
     "addTagsHint": "Tambahkan tag yang dipisahkan koma",
-    "noTagsYet": "Belum ada tag"
+    "noTagsYet": "Belum ada tag",
+    "agendaTitle": "Hari ini dan mendatang",
+    "todayTab": "Hari ini",
+    "upcomingTab": "Mendatang",
+    "nothingDueToday": "Tidak ada yang jatuh tempo hari ini",
+    "noUpcomingItems": "Tidak ada item mendatang"
 }

@@ -1049,6 +1049,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tags yet'**
   String get noTagsYet;
+
+  /// No description provided for @agendaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today and upcoming'**
+  String get agendaTitle;
+
+  /// No description provided for @todayTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayTab;
+
+  /// No description provided for @upcomingTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcomingTab;
+
+  /// No description provided for @nothingDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get nothingDueToday;
+
+  /// No description provided for @noUpcomingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming items'**
+  String get noUpcomingItems;
 }
 
 class _AppLocalizationsDelegate

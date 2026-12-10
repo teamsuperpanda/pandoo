@@ -119,5 +119,10 @@
     "dragToReorder": "ફરીથી ગોઠવવા માટે ખેંચો",
     "tags": "ટૅગ્સ",
     "addTagsHint": "અલ્પવિરામથી અલગ કરીને ટૅગ્સ ઉમેરો",
-    "noTagsYet": "હજી કોઈ ટૅગ નથી"
+    "noTagsYet": "હજી કોઈ ટૅગ નથી",
+    "agendaTitle": "આજે અને આગામી",
+    "todayTab": "આજે",
+    "upcomingTab": "આગામી",
+    "nothingDueToday": "આજે કંઈ બાકી નથી",
+    "noUpcomingItems": "કોઈ આગામી આઇટમ નથી"
 }

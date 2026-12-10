@@ -119,5 +119,10 @@
     "dragToReorder": "Sleep om te herrangskik",
     "tags": "Etikette",
     "addTagsHint": "Voeg etikette by, geskei deur kommas",
-    "noTagsYet": "Nog geen etikette nie"
+    "noTagsYet": "Nog geen etikette nie",
+    "agendaTitle": "Vandag en binnekort",
+    "todayTab": "Vandag",
+    "upcomingTab": "Binnekort",
+    "nothingDueToday": "Niks wat vandag gedoen moet word nie",
+    "noUpcomingItems": "Geen komende items nie"
 }

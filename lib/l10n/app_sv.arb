@@ -119,5 +119,10 @@
     "dragToReorder": "Dra för att ändra ordning",
     "tags": "Taggar",
     "addTagsHint": "Lägg till taggar åtskilda av kommatecken",
-    "noTagsYet": "Inga taggar ännu"
+    "noTagsYet": "Inga taggar ännu",
+    "agendaTitle": "Idag och kommande",
+    "todayTab": "Idag",
+    "upcomingTab": "Kommande",
+    "nothingDueToday": "Inget för idag",
+    "noUpcomingItems": "Inga kommande objekt"
 }

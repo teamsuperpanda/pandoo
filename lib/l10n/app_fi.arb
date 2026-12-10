@@ -119,5 +119,10 @@
     "dragToReorder": "Järjestä uudelleen vetämällä",
     "tags": "Tunnisteet",
     "addTagsHint": "Lisää tunnisteet pilkuilla eroteltuina",
-    "noTagsYet": "Ei vielä tunnisteita"
+    "noTagsYet": "Ei vielä tunnisteita",
+    "agendaTitle": "Tänään ja tulevat",
+    "todayTab": "Tänään",
+    "upcomingTab": "Tulevat",
+    "nothingDueToday": "Ei mitään tänään",
+    "noUpcomingItems": "Ei tulevia kohteita"
 }

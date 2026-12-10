@@ -119,5 +119,10 @@
     "dragToReorder": "ลากเพื่อจัดลำดับใหม่",
     "tags": "แท็ก",
     "addTagsHint": "เพิ่มแท็กโดยคั่นด้วยจุลภาค",
-    "noTagsYet": "ยังไม่มีแท็ก"
+    "noTagsYet": "ยังไม่มีแท็ก",
+    "agendaTitle": "วันนี้และกำลังจะมาถึง",
+    "todayTab": "วันนี้",
+    "upcomingTab": "กำลังจะมาถึง",
+    "nothingDueToday": "ไม่มีรายการครบกำหนดวันนี้",
+    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง"
 }

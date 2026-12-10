@@ -119,5 +119,10 @@
     "dragToReorder": "Tërhiqni për të rirenditur",
     "tags": "Etiketa",
     "addTagsHint": "Shto etiketa të ndara me presje",
-    "noTagsYet": "Nuk ka etiketa ende"
+    "noTagsYet": "Nuk ka etiketa ende",
+    "agendaTitle": "Sot dhe në vijim",
+    "todayTab": "Sot",
+    "upcomingTab": "Në vijim",
+    "nothingDueToday": "Asgjë për sot",
+    "noUpcomingItems": "Nuk ka artikuj në vijim"
 }

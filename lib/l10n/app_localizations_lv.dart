@@ -479,4 +479,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Vēl nav tagu';
+
+  @override
+  String get agendaTitle => 'Šodien un gaidāmie';
+
+  @override
+  String get todayTab => 'Šodien';
+
+  @override
+  String get upcomingTab => 'Gaidāmie';
+
+  @override
+  String get nothingDueToday => 'Šodien nekas nav jādara';
+
+  @override
+  String get noUpcomingItems => 'Nav gaidāmo vienumu';
 }

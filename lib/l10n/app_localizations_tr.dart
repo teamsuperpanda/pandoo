@@ -477,4 +477,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Henüz etiket yok';
+
+  @override
+  String get agendaTitle => 'Bugün ve yaklaşan';
+
+  @override
+  String get todayTab => 'Bugün';
+
+  @override
+  String get upcomingTab => 'Yaklaşan';
+
+  @override
+  String get nothingDueToday => 'Bugün için bir şey yok';
+
+  @override
+  String get noUpcomingItems => 'Yaklaşan öğe yok';
 }

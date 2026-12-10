@@ -13,6 +13,7 @@ pandoo/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
 │   │   ├── tags.dart               # Tag normalisation, parsing and counting
+│   │   ├── agenda.dart             # Today and upcoming selection by due day
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── item_order.dart        # Manual item ordering and normalization
 │   │   ├── layout/
@@ -55,6 +56,7 @@ pandoo/
 │   │   │                            # sorting and priority and tag filter chips
 │   │   ├── tag_list_screen.dart     # Every tag with its item count, and the
 │   │   │                            # items carrying one across all lists
+│   │   ├── agenda_screen.dart       # Today and Upcoming tabs across all lists
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
@@ -266,6 +268,11 @@ list is addressed by its stable id so a rename keeps the pane open.
 set. On a single-pane screen a wide layout still caps a column of content at
 `maxContentWidth` (600) through `ContentWidth`, and the settings sheet keeps
 its safe area. Both layouts resize with the on-screen keyboard.
+
+The home screen app bar opens the agenda: a Today tab listing every open item
+due today and an Upcoming tab grouping the open items due in the next seven
+days by day, each with its list name. Tapping an item opens its list. Items due
+on an earlier day stay on their list, and undated ones stay there too.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a

@@ -480,4 +480,19 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Aínda non hai etiquetas';
+
+  @override
+  String get agendaTitle => 'Hoxe e próximos';
+
+  @override
+  String get todayTab => 'Hoxe';
+
+  @override
+  String get upcomingTab => 'Próximos';
+
+  @override
+  String get nothingDueToday => 'Nada para hoxe';
+
+  @override
+  String get noUpcomingItems => 'Non hai elementos próximos';
 }

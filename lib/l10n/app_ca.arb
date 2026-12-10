@@ -119,5 +119,10 @@
     "dragToReorder": "Arrossega per reordenar",
     "tags": "Etiquetes",
     "addTagsHint": "Afegeix etiquetes separades per comes",
-    "noTagsYet": "Encara no hi ha etiquetes"
+    "noTagsYet": "Encara no hi ha etiquetes",
+    "agendaTitle": "Avui i properes",
+    "todayTab": "Avui",
+    "upcomingTab": "Properes",
+    "nothingDueToday": "Res per avui",
+    "noUpcomingItems": "Cap element proper"
 }

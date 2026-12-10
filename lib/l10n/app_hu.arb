@@ -119,5 +119,10 @@
     "dragToReorder": "Húzza az átrendezéshez",
     "tags": "Címkék",
     "addTagsHint": "Címkék hozzáadása vesszővel elválasztva",
-    "noTagsYet": "Még nincsenek címkék"
+    "noTagsYet": "Még nincsenek címkék",
+    "agendaTitle": "Ma és közelgő",
+    "todayTab": "Ma",
+    "upcomingTab": "Közelgő",
+    "nothingDueToday": "Mára nincs teendő",
+    "noUpcomingItems": "Nincsenek közelgő elemek"
 }

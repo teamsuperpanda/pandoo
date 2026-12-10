@@ -477,4 +477,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ยังไม่มีแท็ก';
+
+  @override
+  String get agendaTitle => 'วันนี้และกำลังจะมาถึง';
+
+  @override
+  String get todayTab => 'วันนี้';
+
+  @override
+  String get upcomingTab => 'กำลังจะมาถึง';
+
+  @override
+  String get nothingDueToday => 'ไม่มีรายการครบกำหนดวันนี้';
+
+  @override
+  String get noUpcomingItems => 'ไม่มีรายการที่จะมาถึง';
 }

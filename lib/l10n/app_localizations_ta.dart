@@ -480,4 +480,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'இன்னும் குறிச்சொற்கள் இல்லை';
+
+  @override
+  String get agendaTitle => 'இன்று மற்றும் வரவிருக்கும்';
+
+  @override
+  String get todayTab => 'இன்று';
+
+  @override
+  String get upcomingTab => 'வரவிருக்கும்';
+
+  @override
+  String get nothingDueToday => 'இன்று எதுவும் இல்லை';
+
+  @override
+  String get noUpcomingItems => 'வரவிருக்கும் உருப்படிகள் இல்லை';
 }

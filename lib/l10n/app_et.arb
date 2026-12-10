@@ -119,5 +119,10 @@
     "dragToReorder": "Järjestamiseks lohista",
     "tags": "Sildid",
     "addTagsHint": "Lisa silte komadega eraldatuna",
-    "noTagsYet": "Silte veel pole"
+    "noTagsYet": "Silte veel pole",
+    "agendaTitle": "Täna ja tulemas",
+    "todayTab": "Täna",
+    "upcomingTab": "Tulemas",
+    "nothingDueToday": "Täna pole midagi tähta",
+    "noUpcomingItems": "Tulevasi üksusi pole"
 }

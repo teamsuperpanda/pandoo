@@ -119,5 +119,10 @@
     "dragToReorder": "Перетягніть, щоб змінити порядок",
     "tags": "Теги",
     "addTagsHint": "Додайте теги через кому",
-    "noTagsYet": "Тегів ще немає"
+    "noTagsYet": "Тегів ще немає",
+    "agendaTitle": "Сьогодні й наступні",
+    "todayTab": "Сьогодні",
+    "upcomingTab": "Наступні",
+    "nothingDueToday": "На сьогодні нічого немає",
+    "noUpcomingItems": "Немає майбутніх завдань"
 }

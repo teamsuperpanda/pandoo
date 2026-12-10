@@ -119,5 +119,10 @@
     "dragToReorder": "క్రమాన్ని మార్చడానికి లాగండి",
     "tags": "ట్యాగ్‌లు",
     "addTagsHint": "కామాలతో వేరు చేసి ట్యాగ్‌లను జోడించండి",
-    "noTagsYet": "ఇంకా ట్యాగ్‌లు లేవు"
+    "noTagsYet": "ఇంకా ట్యాగ్‌లు లేవు",
+    "agendaTitle": "ఈరోజు మరియు రాబోయే",
+    "todayTab": "ఈరోజు",
+    "upcomingTab": "రాబోయే",
+    "nothingDueToday": "ఈరోజు ఏమీ లేదు",
+    "noUpcomingItems": "రాబోయే అంశాలు లేవు"
 }

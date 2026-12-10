@@ -119,5 +119,10 @@
     "dragToReorder": "Trageți pentru a reordona",
     "tags": "Etichete",
     "addTagsHint": "Adaugă etichete separate prin virgule",
-    "noTagsYet": "Încă nu există etichete"
+    "noTagsYet": "Încă nu există etichete",
+    "agendaTitle": "Astăzi și următoare",
+    "todayTab": "Astăzi",
+    "upcomingTab": "Următoare",
+    "nothingDueToday": "Nimic pentru astăzi",
+    "noUpcomingItems": "Niciun element viitor"
 }

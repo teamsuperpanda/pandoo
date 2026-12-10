@@ -119,5 +119,10 @@
     "dragToReorder": "Faire glisser pour réorganiser",
     "tags": "Étiquettes",
     "addTagsHint": "Ajoutez des étiquettes séparées par des virgules",
-    "noTagsYet": "Aucune étiquette pour l'instant"
+    "noTagsYet": "Aucune étiquette pour l'instant",
+    "agendaTitle": "Aujourd'hui et à venir",
+    "todayTab": "Aujourd'hui",
+    "upcomingTab": "À venir",
+    "nothingDueToday": "Rien de prévu aujourd'hui",
+    "noUpcomingItems": "Aucun élément à venir"
 }

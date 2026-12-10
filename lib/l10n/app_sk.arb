@@ -119,5 +119,10 @@
     "dragToReorder": "Potiahnutím zmeníte poradie",
     "tags": "Štítky",
     "addTagsHint": "Pridajte štítky oddelené čiarkami",
-    "noTagsYet": "Zatiaľ žiadne štítky"
+    "noTagsYet": "Zatiaľ žiadne štítky",
+    "agendaTitle": "Dnes a nadchádzajúce",
+    "todayTab": "Dnes",
+    "upcomingTab": "Nadchádzajúce",
+    "nothingDueToday": "Dnes nič nie je",
+    "noUpcomingItems": "Žiadne nadchádzajúce položky"
 }

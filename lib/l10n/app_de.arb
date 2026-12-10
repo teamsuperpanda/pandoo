@@ -119,5 +119,10 @@
     "dragToReorder": "Zum Neuanordnen ziehen",
     "tags": "Tags",
     "addTagsHint": "Tags durch Kommas getrennt hinzufügen",
-    "noTagsYet": "Noch keine Tags"
+    "noTagsYet": "Noch keine Tags",
+    "agendaTitle": "Heute und demnächst",
+    "todayTab": "Heute",
+    "upcomingTab": "Demnächst",
+    "nothingDueToday": "Heute nichts fällig",
+    "noUpcomingItems": "Keine anstehenden Einträge"
 }

@@ -476,4 +476,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'タグはまだありません';
+
+  @override
+  String get agendaTitle => '今日と今後';
+
+  @override
+  String get todayTab => '今日';
+
+  @override
+  String get upcomingTab => '今後';
+
+  @override
+  String get nothingDueToday => '今日が期限の項目はありません';
+
+  @override
+  String get noUpcomingItems => '今後の項目はありません';
 }

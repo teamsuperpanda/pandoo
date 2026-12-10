@@ -119,5 +119,10 @@
     "dragToReorder": "Træk for at omarrangere",
     "tags": "Mærker",
     "addTagsHint": "Tilføj mærker adskilt af kommaer",
-    "noTagsYet": "Ingen mærker endnu"
+    "noTagsYet": "Ingen mærker endnu",
+    "agendaTitle": "I dag og kommende",
+    "todayTab": "I dag",
+    "upcomingTab": "Kommende",
+    "nothingDueToday": "Intet forfalder i dag",
+    "noUpcomingItems": "Ingen kommende elementer"
 }

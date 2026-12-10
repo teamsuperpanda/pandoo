@@ -479,4 +479,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Hələ teq yoxdur';
+
+  @override
+  String get agendaTitle => 'Bugün və yaxınlaşan';
+
+  @override
+  String get todayTab => 'Bugün';
+
+  @override
+  String get upcomingTab => 'Yaxınlaşan';
+
+  @override
+  String get nothingDueToday => 'Bu gün üçün heç nə yoxdur';
+
+  @override
+  String get noUpcomingItems => 'Yaxınlaşan element yoxdur';
 }
