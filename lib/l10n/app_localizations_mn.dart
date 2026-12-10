@@ -507,4 +507,34 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Дараагийн зүйл байхгүй';
+
+  @override
+  String get quickAddTitle => 'Хурдан нэмэх';
+
+  @override
+  String get quickAddHint => 'Даалгавар, жишээ нь маргааш 17:00';
+
+  @override
+  String get quickAddList => 'Жагсаалт';
+
+  @override
+  String get quickAddNoDate => 'Огноогүй';
+
+  @override
+  String get quickAddSave => 'Нэмэх';
+
+  @override
+  String get customizeList => 'Жагсаалтыг тохируулах';
+
+  @override
+  String get listIcon => 'Дүрс';
+
+  @override
+  String get listColor => 'Өнгө';
+
+  @override
+  String get listDefault => 'Өгөгдмөл';
+
+  @override
+  String get save => 'Хадгалах';
 }

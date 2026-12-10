@@ -129,5 +129,15 @@
     "todayTab": "Gaur",
     "upcomingTab": "Hurrengoak",
     "nothingDueToday": "Ez dago ezer gaurko",
-    "noUpcomingItems": "Ez dago hurrengo elementurik"
+    "noUpcomingItems": "Ez dago hurrengo elementurik",
+    "quickAddTitle": "Gehitu azkar",
+    "quickAddHint": "Zeregina, adib. bihar 17:00",
+    "quickAddList": "Zerrenda",
+    "quickAddNoDate": "Datirik ez",
+    "quickAddSave": "Gehitu",
+    "customizeList": "Pertsonalizatu zerrenda",
+    "listIcon": "Ikonoa",
+    "listColor": "Kolorea",
+    "listDefault": "Lehenetsia",
+    "save": "Gorde"
 }

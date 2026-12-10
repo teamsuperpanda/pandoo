@@ -129,5 +129,15 @@
     "todayTab": "Hoy",
     "upcomingTab": "Próximos",
     "nothingDueToday": "Nada para hoy",
-    "noUpcomingItems": "No hay elementos próximos"
+    "noUpcomingItems": "No hay elementos próximos",
+    "quickAddTitle": "Agregar rápido",
+    "quickAddHint": "Tarea, p. ej. mañana 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Sin fecha",
+    "quickAddSave": "Agregar",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Icono",
+    "listColor": "Color",
+    "listDefault": "Predeterminado",
+    "save": "Guardar"
 }

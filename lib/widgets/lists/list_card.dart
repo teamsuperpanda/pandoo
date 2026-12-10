@@ -9,6 +9,7 @@ import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
+import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 /// Space the progress bar keeps beside the completed count on a card.
 const double _minBarWidth = 56;
@@ -24,6 +25,9 @@ class ListCard extends StatelessWidget {
     required this.pinned,
     this.completedCount = 0,
     this.heroTag,
+    this.icon,
+    this.color,
+    this.onCustomize,
     this.onMoveUp,
     this.onMoveDown,
     super.key,
@@ -40,6 +44,14 @@ class ListCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onDelete;
   final void Function(String) onRename;
+
+  /// The list's stored icon or emoji and ARGB colour; null keeps the default
+  /// look, so a list that was never customised renders as it always did.
+  final String? icon;
+  final int? color;
+
+  /// Opens the icon and colour picker. Null leaves the menu entry out.
+  final VoidCallback? onCustomize;
   final int index;
   final bool pinned;
 
@@ -234,6 +246,13 @@ class ListCard extends StatelessWidget {
                         color: theme.colorScheme.primary,
                       ),
                     ),
+                  if (icon != null || color != null)
+                    ListIconBadge(
+                      icon: icon,
+                      color: color,
+                      heroTag: heroTag == null ? null : '$heroTag-icon',
+                      size: 32,
+                    ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -271,6 +290,11 @@ class ListCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     itemBuilder: (context) => [
+                      if (onCustomize != null)
+                        PopupMenuItem(
+                          value: 'customize',
+                          child: Text(context.l10n.customizeList),
+                        ),
                       PopupMenuItem(
                         value: 'pin',
                         child: Text(
@@ -286,7 +310,9 @@ class ListCard extends StatelessWidget {
                       ),
                     ],
                     onSelected: (value) async {
-                      if (value == 'delete') {
+                      if (value == 'customize') {
+                        onCustomize?.call();
+                      } else if (value == 'delete') {
                         if (await _confirmDelete(context)) {
                           onDelete();
                         }

@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
+import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 import '../../helpers/widget_wrapper.dart';
 import '../helpers/mock_box.dart';
@@ -325,6 +326,165 @@ void main() {
 
       expect(find.text('Pin'), findsOneWidget);
       expect(find.text('Delete'), findsOneWidget);
+    });
+
+    testWidgets('renders the chosen icon and colour as a badge', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              icon: 'star',
+              color: 0xFF2196F3,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.star_outline), findsOneWidget);
+      final badge = tester.widget<Container>(
+        find
+            .ancestor(
+              of: find.byIcon(Icons.star_outline),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect(badge.decoration, isA<BoxDecoration>());
+      expect(
+        (badge.decoration! as BoxDecoration).color,
+        const Color(0xFF2196F3),
+      );
+    });
+
+    testWidgets(
+      'an emoji badge renders the character, an unknown key a label',
+      (tester) async {
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Material(
+              child: ListCard(
+                title: 'Emoji',
+                itemCount: 0,
+                icon: '🍎',
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 0,
+                pinned: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('🍎'), findsOneWidget);
+
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Material(
+              child: ListCard(
+                title: 'Unknown',
+                itemCount: 0,
+                icon: 'bogus',
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 0,
+                pinned: false,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('bogus'), findsNothing);
+        expect(find.byIcon(Icons.label_outline), findsOneWidget);
+      },
+    );
+
+    testWidgets('an unstyled list renders no badge', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Plain',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListIconBadge), findsNothing);
+    });
+
+    testWidgets('the menu customizes the list when the callback is set', (
+      tester,
+    ) async {
+      var customized = 0;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              onCustomize: () => customized++,
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Customize list'));
+      await tester.pumpAndSettle();
+
+      expect(customized, 1);
+    });
+
+    testWidgets('the menu leaves out customize without a callback', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Customize list'), findsNothing);
     });
 
     testWidgets('renders title and item count for pinned lists', (

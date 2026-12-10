@@ -236,8 +236,10 @@ void main() {
 
         expect(_direction(tester), TextDirection.rtl);
         final agenda = tester.getCenter(find.byKey(const Key('agendaButton')));
-        final settings = tester.getCenter(find.byIcon(Icons.settings));
-        expect(agenda.dx, greaterThan(settings.dx));
+        final overflow = tester.getCenter(
+          find.byKey(const Key('homeOverflowButton')),
+        );
+        expect(agenda.dx, greaterThan(overflow.dx));
         final actionPadding = tester.widget<Padding>(
           find
               .ancestor(

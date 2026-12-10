@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
@@ -45,6 +46,27 @@ class ShowListsState extends State<ShowLists> {
     }
   }
 
+  Future<void> _customize(ListModel list) async {
+    final selection = await showDialog<ListStyleSelection>(
+      context: context,
+      builder: (context) =>
+          ListStyleDialog(initialIcon: list.icon, initialColor: list.color),
+    );
+    if (selection == null) return;
+    final result = await _storage.setListStyle(
+      list.name,
+      icon: selection.icon,
+      color: selection.color,
+    );
+    if (result is StorageFailure && mounted) {
+      showErrorSnackBar(
+        context,
+        title: context.l10n.storageErrorTitle,
+        message: context.l10n.storageErrorMessage,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<Box<ListModel>>(
@@ -78,6 +100,9 @@ class ShowListsState extends State<ShowLists> {
               key: ValueKey(list.name),
               title: list.name,
               heroTag: list.id,
+              icon: list.icon,
+              color: list.color,
+              onCustomize: () => _customize(list),
               itemCount: totalItems,
               completedCount: completedItems,
               index: index,

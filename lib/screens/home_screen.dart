@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
+import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
+import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -19,6 +21,8 @@ import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
+
+enum _OverflowAction { quickAdd, settings }
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -107,6 +111,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
+  void _openQuickAdd() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (context) => const QuickAddScreen(),
+        settings: const RouteSettings(name: '/quick-add'),
+      ),
+    );
+  }
+
   void _openAgenda() {
     Navigator.push(
       context,
@@ -155,6 +169,40 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       case StorageSuccess():
         await _dismissOnboarding();
         unawaited(HapticFeedback.lightImpact());
+        await _customizeList(name);
+    }
+  }
+
+  /// Offers the icon and colour picker right after a list is created, so a
+  /// new list can be made scannable without a second trip. Cancelling keeps
+  /// the default look.
+  Future<void> _customizeList(String name) async {
+    final selection = await showDialog<ListStyleSelection>(
+      context: context,
+      builder: (context) => const ListStyleDialog(),
+    );
+    if (selection == null || !mounted) return;
+    final result = await StorageService().setListStyle(
+      name,
+      icon: selection.icon,
+      color: selection.color,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case StorageFailure():
+        showErrorSnackBar(
+          context,
+          title: context.l10n.storageErrorTitle,
+          message: context.l10n.storageErrorMessage,
+        );
+      case StorageRejected():
+        showErrorSnackBar(
+          context,
+          title: context.l10n.listExists,
+          message: context.l10n.listExistsMessage(name),
+        );
+      case StorageSuccess():
+        break;
     }
   }
 
@@ -255,6 +303,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
       ),
       actions: [
+        if (!useCompactAppBar(context))
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: IconButton(
+              key: const Key('quickAddButton'),
+              icon: Icon(
+                Icons.add_task,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: context.l10n.quickAddTitle,
+              onPressed: _openQuickAdd,
+            ),
+          ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
           child: IconButton(
@@ -275,17 +336,42 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             onPressed: _openSearch,
           ),
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: IconButton(
+        if (useCompactAppBar(context))
+          PopupMenuButton<_OverflowAction>(
+            key: const Key('homeOverflowButton'),
             icon: Icon(
-              Icons.settings,
+              Icons.more_vert,
               color: theme.appBarTheme.foregroundColor,
             ),
-            tooltip: context.l10n.settings,
-            onPressed: () => _openSettings(context),
+            onSelected: (action) => switch (action) {
+              _OverflowAction.quickAdd => _openQuickAdd(),
+              _OverflowAction.settings => _openSettings(context),
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                key: const Key('homeOverflowQuickAdd'),
+                value: _OverflowAction.quickAdd,
+                child: Text(context.l10n.quickAddTitle),
+              ),
+              PopupMenuItem(
+                key: const Key('homeOverflowSettings'),
+                value: _OverflowAction.settings,
+                child: Text(context.l10n.settings),
+              ),
+            ],
+          )
+        else
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: IconButton(
+              icon: Icon(
+                Icons.settings,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: context.l10n.settings,
+              onPressed: () => _openSettings(context),
+            ),
           ),
-        ),
       ],
     );
 

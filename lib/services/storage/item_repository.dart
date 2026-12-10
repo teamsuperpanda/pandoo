@@ -7,7 +7,12 @@ import 'package:pandoo/services/storage/storage_result.dart';
 
 /// Item-level writes over the records in the `lists` box.
 abstract interface class ItemRepository {
-  Future<StorageResult> addItem(String listName, String text);
+  Future<StorageResult> addItem(
+    String listName,
+    String text, {
+    DateTime? dueDate,
+    bool hasDueTime = false,
+  });
   Future<StorageResult> toggleCompletion(String listName, String itemId);
   Future<StorageResult> deleteItem(String listName, String itemId);
   Future<StorageResult> updateText(
@@ -53,7 +58,12 @@ class HiveItemRepository implements ItemRepository {
   Box<ListModel> get _box => _store.listsBox;
 
   @override
-  Future<StorageResult> addItem(String listName, String text) {
+  Future<StorageResult> addItem(
+    String listName,
+    String text, {
+    DateTime? dueDate,
+    bool hasDueTime = false,
+  }) {
     return _store.synchronized(() async {
       final list = _store.listByName(listName);
       final trimmed = text.trim();
@@ -65,7 +75,12 @@ class HiveItemRepository implements ItemRepository {
       return await _store.guard(() async {
         final updatedItems = [
           ...list.items,
-          TodoItem(text: trimmed, order: _nextOrder(list.items)),
+          TodoItem(
+            text: trimmed,
+            order: _nextOrder(list.items),
+            dueDate: dueDate,
+            hasDueTime: dueDate != null && hasDueTime,
+          ),
         ];
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

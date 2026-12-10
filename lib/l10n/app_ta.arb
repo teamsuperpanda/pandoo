@@ -129,5 +129,15 @@
     "todayTab": "இன்று",
     "upcomingTab": "வரவிருக்கும்",
     "nothingDueToday": "இன்று எதுவும் இல்லை",
-    "noUpcomingItems": "வரவிருக்கும் உருப்படிகள் இல்லை"
+    "noUpcomingItems": "வரவிருக்கும் உருப்படிகள் இல்லை",
+    "quickAddTitle": "விரைவாகச் சேர்",
+    "quickAddHint": "பணி, எ.கா. நாளை 17:00",
+    "quickAddList": "பட்டியல்",
+    "quickAddNoDate": "தேதி இல்லை",
+    "quickAddSave": "சேர்",
+    "customizeList": "பட்டியலைத் தனிப்பயனாக்கு",
+    "listIcon": "ஐகான்",
+    "listColor": "நிறம்",
+    "listDefault": "இயல்புநிலை",
+    "save": "சேமி"
 }

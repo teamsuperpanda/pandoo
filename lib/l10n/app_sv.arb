@@ -129,5 +129,15 @@
     "todayTab": "Idag",
     "upcomingTab": "Kommande",
     "nothingDueToday": "Inget för idag",
-    "noUpcomingItems": "Inga kommande objekt"
+    "noUpcomingItems": "Inga kommande objekt",
+    "quickAddTitle": "Snabbtillägg",
+    "quickAddHint": "Uppgift, t.ex. i morgon 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Inget datum",
+    "quickAddSave": "Lägg till",
+    "customizeList": "Anpassa lista",
+    "listIcon": "Ikon",
+    "listColor": "Färg",
+    "listDefault": "Standard",
+    "save": "Spara"
 }

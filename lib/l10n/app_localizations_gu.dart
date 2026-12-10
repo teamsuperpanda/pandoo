@@ -506,4 +506,34 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'કોઈ આગામી આઇટમ નથી';
+
+  @override
+  String get quickAddTitle => 'ઝડપી ઉમેરો';
+
+  @override
+  String get quickAddHint => 'કાર્ય, દા.ત. આવતીકાલે 17:00';
+
+  @override
+  String get quickAddList => 'યાદી';
+
+  @override
+  String get quickAddNoDate => 'તારીખ નથી';
+
+  @override
+  String get quickAddSave => 'ઉમેરો';
+
+  @override
+  String get customizeList => 'સૂચિ કસ્ટમાઇઝ કરો';
+
+  @override
+  String get listIcon => 'આઇકન';
+
+  @override
+  String get listColor => 'રંગ';
+
+  @override
+  String get listDefault => 'ડિફોલ્ટ';
+
+  @override
+  String get save => 'સાચવો';
 }

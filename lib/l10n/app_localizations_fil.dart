@@ -507,4 +507,34 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Walang paparating na item';
+
+  @override
+  String get quickAddTitle => 'Mabilis na pagdaragdag';
+
+  @override
+  String get quickAddHint => 'Gawain, hal. bukas 17:00';
+
+  @override
+  String get quickAddList => 'Listahan';
+
+  @override
+  String get quickAddNoDate => 'Walang petsa';
+
+  @override
+  String get quickAddSave => 'Idagdag';
+
+  @override
+  String get customizeList => 'I-customize ang listahan';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Kulay';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'I-save';
 }

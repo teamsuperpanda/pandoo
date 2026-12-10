@@ -505,4 +505,34 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ไม่มีรายการที่จะมาถึง';
+
+  @override
+  String get quickAddTitle => 'เพิ่มด่วน';
+
+  @override
+  String get quickAddHint => 'งาน เช่น พรุ่งนี้ 17:00';
+
+  @override
+  String get quickAddList => 'รายการ';
+
+  @override
+  String get quickAddNoDate => 'ไม่มีวันที่';
+
+  @override
+  String get quickAddSave => 'เพิ่ม';
+
+  @override
+  String get customizeList => 'ปรับแต่งรายการ';
+
+  @override
+  String get listIcon => 'ไอคอน';
+
+  @override
+  String get listColor => 'สี';
+
+  @override
+  String get listDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get save => 'บันทึก';
 }

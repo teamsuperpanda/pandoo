@@ -507,4 +507,34 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ingen kommende elementer';
+
+  @override
+  String get quickAddTitle => 'Hurtig tilføjelse';
+
+  @override
+  String get quickAddHint => 'Opgave, f.eks. i morgen 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Ingen dato';
+
+  @override
+  String get quickAddSave => 'Tilføj';
+
+  @override
+  String get customizeList => 'Tilpas liste';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Farve';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Gem';
 }

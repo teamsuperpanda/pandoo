@@ -504,4 +504,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '今後の項目はありません';
+
+  @override
+  String get quickAddTitle => 'クイック追加';
+
+  @override
+  String get quickAddHint => 'タスク、例: 明日 17:00';
+
+  @override
+  String get quickAddList => 'リスト';
+
+  @override
+  String get quickAddNoDate => '日付なし';
+
+  @override
+  String get quickAddSave => '追加';
+
+  @override
+  String get customizeList => 'リストをカスタマイズ';
+
+  @override
+  String get listIcon => 'アイコン';
+
+  @override
+  String get listColor => '色';
+
+  @override
+  String get listDefault => 'デフォルト';
+
+  @override
+  String get save => '保存';
 }

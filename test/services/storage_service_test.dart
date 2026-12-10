@@ -53,6 +53,53 @@ void main() {
     expect(lists.map((e) => e.order), equals([0, 1, 2]));
   });
 
+  test('setListStyle stores an icon and a colour', () async {
+    await storage.addList('Groceries');
+
+    final result = await storage.setListStyle(
+      'Groceries',
+      icon: 'star',
+      color: 0xFF2196F3,
+    );
+
+    expect(result, isA<StorageSuccess>());
+    final list = storage.getList('Groceries')!;
+    expect(list.icon, 'star');
+    expect(list.color, 0xFF2196F3);
+    expect(list.name, 'Groceries');
+    expect(list.id, mockBox.keys.single);
+  });
+
+  test('setListStyle with nulls restores the default look', () async {
+    await storage.addList('Groceries');
+    await storage.setListStyle('Groceries', icon: 'star', color: 0xFF2196F3);
+
+    await storage.setListStyle('Groceries');
+
+    final list = storage.getList('Groceries')!;
+    expect(list.icon, isNull);
+    expect(list.color, isNull);
+    expect(list.hasStyle, isFalse);
+  });
+
+  test('setListStyle rejects an unknown list', () async {
+    final result = await storage.setListStyle('Missing', icon: 'star');
+
+    expect(result, isA<StorageRejected>());
+  });
+
+  test('setListStyle rejects an over-long icon', () async {
+    await storage.addList('Groceries');
+
+    final result = await storage.setListStyle(
+      'Groceries',
+      icon: 'x' * (ListModel.maxIconLength + 1),
+    );
+
+    expect(result, isA<StorageRejected>());
+    expect(storage.getList('Groceries')!.icon, isNull);
+  });
+
   test('Pinned lists sorted alphabetically', () async {
     await storage.addList('B List');
     await storage.addList('A List');

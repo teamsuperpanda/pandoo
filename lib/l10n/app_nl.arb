@@ -129,5 +129,15 @@
     "todayTab": "Vandaag",
     "upcomingTab": "Binnenkort",
     "nothingDueToday": "Niets voor vandaag",
-    "noUpcomingItems": "Geen komende items"
+    "noUpcomingItems": "Geen komende items",
+    "quickAddTitle": "Snel toevoegen",
+    "quickAddHint": "Taak, bijv. morgen 17:00",
+    "quickAddList": "Lijst",
+    "quickAddNoDate": "Geen datum",
+    "quickAddSave": "Toevoegen",
+    "customizeList": "Lijst aanpassen",
+    "listIcon": "Pictogram",
+    "listColor": "Kleur",
+    "listDefault": "Standaard",
+    "save": "Opslaan"
 }

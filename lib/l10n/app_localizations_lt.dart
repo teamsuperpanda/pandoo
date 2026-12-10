@@ -507,4 +507,34 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nėra artėjančių elementų';
+
+  @override
+  String get quickAddTitle => 'Greitas pridėjimas';
+
+  @override
+  String get quickAddHint => 'Užduotis, pvz. rytoj 17:00';
+
+  @override
+  String get quickAddList => 'Sąrašas';
+
+  @override
+  String get quickAddNoDate => 'Be datos';
+
+  @override
+  String get quickAddSave => 'Pridėti';
+
+  @override
+  String get customizeList => 'Tinkinti sąrašą';
+
+  @override
+  String get listIcon => 'Piktograma';
+
+  @override
+  String get listColor => 'Spalva';
+
+  @override
+  String get listDefault => 'Numatytasis';
+
+  @override
+  String get save => 'Išsaugoti';
 }

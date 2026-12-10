@@ -505,4 +505,34 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'אין פריטים קרובים';
+
+  @override
+  String get quickAddTitle => 'הוספה מהירה';
+
+  @override
+  String get quickAddHint => 'משימה, למשל מחר 17:00';
+
+  @override
+  String get quickAddList => 'רשימה';
+
+  @override
+  String get quickAddNoDate => 'ללא תאריך';
+
+  @override
+  String get quickAddSave => 'הוסף';
+
+  @override
+  String get customizeList => 'התאמת רשימה';
+
+  @override
+  String get listIcon => 'סמל';
+
+  @override
+  String get listColor => 'צבע';
+
+  @override
+  String get listDefault => 'ברירת מחדל';
+
+  @override
+  String get save => 'שמור';
 }
