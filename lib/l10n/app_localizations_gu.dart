@@ -406,7 +406,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'કોઈ પરિણામ નથી';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'સમયમર્યાદા પ્રમાણે ગોઠવો';
+
+  @override
+  String get showArchived => 'આર્કાઇવ કરેલા બતાવો';
+
+  @override
+  String get accentGreen => 'લીલો';
+
+  @override
+  String get accentBlue => 'વાદળી';
+
+  @override
+  String get accentPurple => 'જાંબલી';
+
+  @override
+  String get accentOrange => 'નારંગી';
 }

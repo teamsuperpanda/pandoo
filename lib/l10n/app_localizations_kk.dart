@@ -408,7 +408,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Нәтиже жоқ';
 
   @override
   String noResultsMessage(Object query) {
@@ -429,4 +429,19 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Мерзімі бойынша сұрыптау';
+
+  @override
+  String get showArchived => 'Мұрағатталғандарды көрсету';
+
+  @override
+  String get accentGreen => 'Жасыл';
+
+  @override
+  String get accentBlue => 'Көк';
+
+  @override
+  String get accentPurple => 'Күлгін';
+
+  @override
+  String get accentOrange => 'Қызғылт сары';
 }

@@ -406,7 +406,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Nincs találat';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Rendezés határidő szerint';
+
+  @override
+  String get showArchived => 'Az archiváltak megjelenítése';
+
+  @override
+  String get accentGreen => 'Zöld';
+
+  @override
+  String get accentBlue => 'Kék';
+
+  @override
+  String get accentPurple => 'Lila';
+
+  @override
+  String get accentOrange => 'Narancssárga';
 }

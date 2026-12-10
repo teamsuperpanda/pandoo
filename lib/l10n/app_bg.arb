@@ -101,5 +101,11 @@
     "dueDate": "Срок",
     "dueTime": "Час на срока",
     "clearDueDate": "Изчистване на срока",
-    "sortByDueDate": "Сортиране по срок"
+    "sortByDueDate": "Сортиране по срок",
+    "showArchived": "Показване на архивираните",
+    "noResultsTitle": "Няма резултати",
+    "accentGreen": "Зелено",
+    "accentBlue": "Синьо",
+    "accentPurple": "Лилаво",
+    "accentOrange": "Оранжево"
 }

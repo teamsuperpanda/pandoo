@@ -101,5 +101,11 @@
     "dueDate": "သတ်မှတ်ရက်",
     "dueTime": "သတ်မှတ်ချိန်",
     "clearDueDate": "သတ်မှတ်ရက် ရှင်းလင်းရန်",
-    "sortByDueDate": "သတ်မှတ်ရက်အလိုက် စီရန်"
+    "sortByDueDate": "သတ်မှတ်ရက်အလိုက် စီရန်",
+    "showArchived": "သိမ်းဆည်းထားသည်များကို ပြရန်",
+    "noResultsTitle": "ရလဒ်များ မရှိပါ",
+    "accentGreen": "အစိမ်း",
+    "accentBlue": "အပြာ",
+    "accentPurple": "ခရမ်းရောင်",
+    "accentOrange": "လိမ္မော်"
 }

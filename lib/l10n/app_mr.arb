@@ -101,5 +101,11 @@
     "dueDate": "देय तारीख",
     "dueTime": "देय वेळ",
     "clearDueDate": "देय तारीख साफ करा",
-    "sortByDueDate": "देय तारखेनुसार क्रमवारी लावा"
+    "sortByDueDate": "देय तारखेनुसार क्रमवारी लावा",
+    "showArchived": "संग्रहित दाखवा",
+    "noResultsTitle": "कोणतेही निकाल नाहीत",
+    "accentGreen": "हिरवा",
+    "accentBlue": "निळा",
+    "accentPurple": "जांभळा",
+    "accentOrange": "नारिंगी"
 }

@@ -101,5 +101,11 @@
     "dueDate": "Sperdatum",
     "dueTime": "Spertyd",
     "clearDueDate": "Vee sperdatum uit",
-    "sortByDueDate": "Sorteer volgens sperdatum"
+    "sortByDueDate": "Sorteer volgens sperdatum",
+    "showArchived": "Wys geargiveerde",
+    "noResultsTitle": "Geen resultate",
+    "accentGreen": "Groen",
+    "accentBlue": "Blou",
+    "accentPurple": "Pers",
+    "accentOrange": "Oranje"
 }

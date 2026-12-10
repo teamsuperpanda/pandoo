@@ -101,5 +101,11 @@
     "dueDate": "Rok zapadlosti",
     "dueTime": "Čas zapadlosti",
     "clearDueDate": "Počisti rok zapadlosti",
-    "sortByDueDate": "Razvrsti po roku zapadlosti"
+    "sortByDueDate": "Razvrsti po roku zapadlosti",
+    "showArchived": "Prikaži arhivirane",
+    "noResultsTitle": "Ni rezultatov",
+    "accentGreen": "Zelena",
+    "accentBlue": "Modra",
+    "accentPurple": "Vijolična",
+    "accentOrange": "Oranžna"
 }

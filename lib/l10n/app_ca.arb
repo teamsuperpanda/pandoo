@@ -101,5 +101,11 @@
     "dueDate": "Data de venciment",
     "dueTime": "Hora de venciment",
     "clearDueDate": "Esborra la data de venciment",
-    "sortByDueDate": "Ordena per data de venciment"
+    "sortByDueDate": "Ordena per data de venciment",
+    "showArchived": "Mostra els arxivats",
+    "noResultsTitle": "Sense resultats",
+    "accentGreen": "Verd",
+    "accentBlue": "Blau",
+    "accentPurple": "Lila",
+    "accentOrange": "Taronja"
 }

@@ -101,5 +101,11 @@
     "dueDate": "Data de vencemento",
     "dueTime": "Hora de vencemento",
     "clearDueDate": "Borrar a data de vencemento",
-    "sortByDueDate": "Ordenar por data de vencemento"
+    "sortByDueDate": "Ordenar por data de vencemento",
+    "showArchived": "Amosar os arquivados",
+    "noResultsTitle": "Sen resultados",
+    "accentGreen": "Verde",
+    "accentBlue": "Azul",
+    "accentPurple": "Morado",
+    "accentOrange": "Laranxa"
 }

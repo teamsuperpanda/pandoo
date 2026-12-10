@@ -406,7 +406,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'কোনো ফলাফল নেই';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'সময়সীমা অনুযায়ী সাজান';
+
+  @override
+  String get showArchived => 'সংরক্ষণাগারভুক্ত দেখান';
+
+  @override
+  String get accentGreen => 'সবুজ';
+
+  @override
+  String get accentBlue => 'নীল';
+
+  @override
+  String get accentPurple => 'বেগুনি';
+
+  @override
+  String get accentOrange => 'কমলা';
 }

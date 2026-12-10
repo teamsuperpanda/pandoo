@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -92,6 +93,7 @@ void main() {
           locale: const Locale('es', 'ES'),
           theme: ThemeMode.dark,
           fabAnimation: false,
+          accent: 'purple',
         ),
       );
       await settingsBox.close();
@@ -114,6 +116,7 @@ void main() {
           locale: settingsService.getLocale(),
           theme: settingsService.getThemeMode(),
           fabAnimation: settingsService.getFabAnimation(),
+          accent: settingsService.getAccent().name,
         ),
         directory: backupDir,
         now: DateTime(2026, 12, 6, 9, 30),
@@ -153,6 +156,7 @@ void main() {
       expect(snapshot.settings.locale, const Locale('es', 'ES'));
       expect(snapshot.settings.theme, ThemeMode.dark);
       expect(snapshot.settings.fabAnimation, isFalse);
+      expect(snapshot.settings.accent, 'purple');
     }, timeout: const Timeout(Duration(seconds: 30)));
 
     test('document is versioned and carries every expected key', () async {
@@ -169,7 +173,10 @@ void main() {
       );
 
       final settings = document['settings']! as Map<String, Object?>;
-      expect(settings.keys, containsAll(['locale', 'theme', 'fabAnimation']));
+      expect(
+        settings.keys,
+        containsAll(['locale', 'theme', 'fabAnimation', 'accent']),
+      );
 
       final lists = document['lists']! as List<Object?>;
       expect(lists, hasLength(3));
@@ -324,6 +331,31 @@ void main() {
         expect(backupDir.listSync(), isEmpty);
       },
     );
+
+    test('parseBackup defaults a missing accent to green', () {
+      final snapshot = parseBackup(
+        '{"schemaVersion": $backupSchemaVersion, '
+        '"exportedAt": "2026-12-06T00:00:00.000Z", '
+        '"settings": {"locale": null, "theme": "system", '
+        '"fabAnimation": true}, "lists": []}',
+      );
+      expect(snapshot.settings.accent, AppAccent.green.name);
+      expect(
+        () => parseBackup(
+          '{"schemaVersion": $backupSchemaVersion, '
+          '"exportedAt": "2026-12-06T00:00:00.000Z", '
+          '"settings": {"locale": null, "theme": "system", '
+          '"fabAnimation": true, "accent": 3}, "lists": []}',
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('accent'),
+          ),
+        ),
+      );
+    });
 
     test('parseBackup rejects malformed, older and newer documents', () {
       expect(

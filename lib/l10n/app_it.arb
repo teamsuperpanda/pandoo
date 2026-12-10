@@ -101,5 +101,11 @@
     "dueDate": "Data di scadenza",
     "dueTime": "Ora di scadenza",
     "clearDueDate": "Cancella data di scadenza",
-    "sortByDueDate": "Ordina per data di scadenza"
+    "sortByDueDate": "Ordina per data di scadenza",
+    "showArchived": "Mostra gli archiviati",
+    "noResultsTitle": "Nessun risultato",
+    "accentGreen": "Verde",
+    "accentBlue": "Blu",
+    "accentPurple": "Viola",
+    "accentOrange": "Arancione"
 }

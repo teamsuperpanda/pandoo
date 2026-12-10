@@ -16,15 +16,16 @@ pandoo/
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
+│   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
-│   │   ├── settings.dart            # Settings dialog: state, persistence, section composition
-│   │   └── settings/                # Settings dialog pieces
+│   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
+│   │   └── settings/                # Settings bottom sheet pieces
 │   │       ├── settings_section.dart        # Section heading and shared field padding
-│   │       ├── settings_theme_section.dart  # System / light / dark picker
+│   │       ├── settings_theme_section.dart  # System / light / dark and accent pickers
 │   │       ├── settings_language_section.dart # Language picker
 │   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
 │   │       ├── settings_other_section.dart  # FAB animation and About
@@ -158,7 +159,8 @@ adapters are committed, so `build_runner` is not part of the build.
   `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`
-- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`
+- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
+  `accent` (the `AppAccent` name, defaulting to `green`)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -171,15 +173,15 @@ The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
-so an earlier backup is never overwritten. The settings dialog exposes it as
+so an earlier backup is never overwritten. The settings sheet exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
 and shows the path in a snackbar (or an error snackbar if writing or sharing
 fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 and 2 (the current `backupSchemaVersion` is 2, adding the
-item archive fields) and reads the document back; it powers the round-trip
+`schemaVersion` 1, 2 and 3 (the current `backupSchemaVersion` is 3, adding the
+item archive fields and then the accent) and reads the document back; it powers the round-trip
 test and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
@@ -197,13 +199,20 @@ no ids or completion times and skips archived items.
 palette and sets `fontFamily: 'Inter'`. Inter is bundled under `assets/fonts/`
 and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
 
+`AppAccent` offers green, blue, purple and orange seeds. Every accent other
+than green derives its `primary`/`onPrimary` pair with `ColorScheme.fromSeed`;
+green keeps the shipped `#4CAF50` light and `#66BB6A` dark pair so the default
+look is unchanged. Schemes are memoised per accent and brightness, so a
+settings change reuses them instead of reseeding.
+
 ### 3.4. UI / Navigation
 
 No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Pushing a list card flies its title
 into the detail app bar through matching `Hero` widgets tagged with the list
 id, and the flight is skipped when the platform asks for reduced motion.
-Settings open as an `AlertDialog` via `showDialog`, not a bottom sheet.
+Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
+dialog, so a searchable language list fits.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a
@@ -352,7 +361,7 @@ row here when that feature lands.
 Named routes are tracked as v3 work rather than implemented here. Lists already
 carry stable ids and schema migrations are in place (see 5.2).
 
-Backup export ships from the settings dialog (see 3.2). Import and the in-app
+Backup export ships from the settings sheet (see 3.2). Import and the in-app
 restore flow are future work.
 
 ## 11. Project Identification

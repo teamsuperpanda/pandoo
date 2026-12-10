@@ -406,7 +406,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Không có kết quả';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Sắp xếp theo ngày đến hạn';
+
+  @override
+  String get showArchived => 'Hiển thị mục đã lưu trữ';
+
+  @override
+  String get accentGreen => 'Xanh lá';
+
+  @override
+  String get accentBlue => 'Xanh dương';
+
+  @override
+  String get accentPurple => 'Tím';
+
+  @override
+  String get accentOrange => 'Cam';
 }

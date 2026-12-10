@@ -406,7 +406,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Ingen resultater';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Sortér efter forfaldsdato';
+
+  @override
+  String get showArchived => 'Vis arkiverede';
+
+  @override
+  String get accentGreen => 'Grøn';
+
+  @override
+  String get accentBlue => 'Blå';
+
+  @override
+  String get accentPurple => 'Lilla';
+
+  @override
+  String get accentOrange => 'Orange';
 }

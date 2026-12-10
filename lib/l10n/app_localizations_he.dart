@@ -426,4 +426,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'מיון לפי תאריך יעד';
+
+  @override
+  String get showArchived => 'הצג פריטים בארכיון';
+
+  @override
+  String get accentGreen => 'ירוק';
+
+  @override
+  String get accentBlue => 'כחול';
+
+  @override
+  String get accentPurple => 'סגול';
+
+  @override
+  String get accentOrange => 'כתום';
 }

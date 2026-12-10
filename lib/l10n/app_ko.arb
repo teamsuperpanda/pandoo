@@ -101,5 +101,11 @@
     "dueDate": "마감일",
     "dueTime": "마감 시간",
     "clearDueDate": "마감일 지우기",
-    "sortByDueDate": "마감일순 정렬"
+    "sortByDueDate": "마감일순 정렬",
+    "showArchived": "보관된 항목 표시",
+    "noResultsTitle": "결과 없음",
+    "accentGreen": "녹색",
+    "accentBlue": "파란색",
+    "accentPurple": "보라색",
+    "accentOrange": "주황색"
 }

@@ -101,5 +101,11 @@
     "dueDate": "Vervaldatum",
     "dueTime": "Vervaltijd",
     "clearDueDate": "Vervaldatum wissen",
-    "sortByDueDate": "Sorteren op vervaldatum"
+    "sortByDueDate": "Sorteren op vervaldatum",
+    "showArchived": "Gearchiveerde tonen",
+    "noResultsTitle": "Geen resultaten",
+    "accentGreen": "Groen",
+    "accentBlue": "Blauw",
+    "accentPurple": "Paars",
+    "accentOrange": "Oranje"
 }

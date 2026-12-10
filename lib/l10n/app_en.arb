@@ -215,5 +215,10 @@
     "dueDate": "Due date",
     "dueTime": "Due time",
     "clearDueDate": "Clear due date",
-    "sortByDueDate": "Sort by due date"
+    "sortByDueDate": "Sort by due date",
+    "showArchived": "Show archived",
+    "accentGreen": "Green",
+    "accentBlue": "Blue",
+    "accentPurple": "Purple",
+    "accentOrange": "Orange"
 }

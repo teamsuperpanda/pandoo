@@ -406,7 +406,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'نتیجهای یافت نشد';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'مرتب‌سازی بر اساس تاریخ سررسید';
+
+  @override
+  String get showArchived => 'نمایش بایگانیشدهها';
+
+  @override
+  String get accentGreen => 'سبز';
+
+  @override
+  String get accentBlue => 'آبی';
+
+  @override
+  String get accentPurple => 'بنفش';
+
+  @override
+  String get accentOrange => 'نارنجی';
 }

@@ -406,7 +406,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Արդյունքներ չկան';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Դասավորել ըստ վերջնաժամկետի';
+
+  @override
+  String get showArchived => 'Ցուցադրել արխիվացվածները';
+
+  @override
+  String get accentGreen => 'Կանաչ';
+
+  @override
+  String get accentBlue => 'Կապույտ';
+
+  @override
+  String get accentPurple => 'Մանուշակագույն';
+
+  @override
+  String get accentOrange => 'Նարնջագույն';
 }

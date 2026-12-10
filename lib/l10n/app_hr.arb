@@ -101,5 +101,11 @@
     "dueDate": "Rok dospijeća",
     "dueTime": "Vrijeme dospijeća",
     "clearDueDate": "Očisti rok dospijeća",
-    "sortByDueDate": "Sortiraj po roku dospijeća"
+    "sortByDueDate": "Sortiraj po roku dospijeća",
+    "showArchived": "Prikaži arhivirane",
+    "noResultsTitle": "Nema rezultata",
+    "accentGreen": "Zelena",
+    "accentBlue": "Plava",
+    "accentPurple": "Ljubičasta",
+    "accentOrange": "Narančasta"
 }

@@ -405,7 +405,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'لا توجد نتائج';
 
   @override
   String noResultsMessage(Object query) {
@@ -426,4 +426,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'الترتيب حسب تاريخ الاستحقاق';
+
+  @override
+  String get showArchived => 'إظهار المؤرشفة';
+
+  @override
+  String get accentGreen => 'أخضر';
+
+  @override
+  String get accentBlue => 'أزرق';
+
+  @override
+  String get accentPurple => 'بنفسجي';
+
+  @override
+  String get accentOrange => 'برتقالي';
 }

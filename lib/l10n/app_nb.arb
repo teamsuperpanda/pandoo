@@ -101,5 +101,11 @@
     "dueDate": "Forfallsdato",
     "dueTime": "Forfallstid",
     "clearDueDate": "Fjern forfallsdato",
-    "sortByDueDate": "Sorter etter forfallsdato"
+    "sortByDueDate": "Sorter etter forfallsdato",
+    "showArchived": "Vis arkiverte",
+    "noResultsTitle": "Ingen resultater",
+    "accentGreen": "Grønn",
+    "accentBlue": "Blå",
+    "accentPurple": "Lilla",
+    "accentOrange": "Oransje"
 }

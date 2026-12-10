@@ -404,7 +404,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '結果なし';
 
   @override
   String noResultsMessage(Object query) {
@@ -425,4 +425,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sortByDueDate => '期日で並べ替え';
+
+  @override
+  String get showArchived => 'アーカイブ済みを表示';
+
+  @override
+  String get accentGreen => '緑';
+
+  @override
+  String get accentBlue => '青';
+
+  @override
+  String get accentPurple => '紫';
+
+  @override
+  String get accentOrange => 'オレンジ';
 }

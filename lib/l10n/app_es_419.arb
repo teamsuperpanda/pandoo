@@ -101,5 +101,11 @@
     "dueDate": "Fecha de vencimiento",
     "dueTime": "Hora de vencimiento",
     "clearDueDate": "Borrar fecha de vencimiento",
-    "sortByDueDate": "Ordenar por fecha de vencimiento"
+    "sortByDueDate": "Ordenar por fecha de vencimiento",
+    "showArchived": "Mostrar archivados",
+    "noResultsTitle": "Sin resultados",
+    "accentGreen": "Verde",
+    "accentBlue": "Azul",
+    "accentPurple": "Morado",
+    "accentOrange": "Naranja"
 }

@@ -101,5 +101,11 @@
     "dueDate": "Epemuga",
     "dueTime": "Epemugaren ordua",
     "clearDueDate": "Garbitu epemuga",
-    "sortByDueDate": "Ordenatu epemugaren arabera"
+    "sortByDueDate": "Ordenatu epemugaren arabera",
+    "showArchived": "Erakutsi artxibatuak",
+    "noResultsTitle": "Emaitzarik ez",
+    "accentGreen": "Berdea",
+    "accentBlue": "Urdina",
+    "accentPurple": "Morea",
+    "accentOrange": "Laranja"
 }

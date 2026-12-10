@@ -407,7 +407,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Nuk ka rezultate';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Rendit sipas datës së afatit';
+
+  @override
+  String get showArchived => 'Shfaq të arkivuara';
+
+  @override
+  String get accentGreen => 'Jeshile';
+
+  @override
+  String get accentBlue => 'Blu';
+
+  @override
+  String get accentPurple => 'Vjollcë';
+
+  @override
+  String get accentOrange => 'Portokalli';
 }

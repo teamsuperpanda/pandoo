@@ -101,5 +101,11 @@
     "dueDate": "Termín",
     "dueTime": "Čas termínu",
     "clearDueDate": "Vymazat termín",
-    "sortByDueDate": "Seřadit podle termínu"
+    "sortByDueDate": "Seřadit podle termínu",
+    "showArchived": "Zobrazit archivované",
+    "noResultsTitle": "Žádné výsledky",
+    "accentGreen": "Zelená",
+    "accentBlue": "Modrá",
+    "accentPurple": "Fialová",
+    "accentOrange": "Oranžová"
 }

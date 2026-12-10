@@ -407,7 +407,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'ఫలితాలు లేవు';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'గడువు తేదీ ప్రకారం క్రమబద్ధీకరించు';
+
+  @override
+  String get showArchived => 'ఆర్కైవ్ చేసినవి చూపించు';
+
+  @override
+  String get accentGreen => 'ఆకుపచ్చ';
+
+  @override
+  String get accentBlue => 'నీలం';
+
+  @override
+  String get accentPurple => 'ఊదా';
+
+  @override
+  String get accentOrange => 'నారింజ';
 }

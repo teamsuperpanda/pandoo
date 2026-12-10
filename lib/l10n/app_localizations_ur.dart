@@ -406,7 +406,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'کوئی نتیجہ نہیں';
 
   @override
   String noResultsMessage(Object query) {
@@ -427,4 +427,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'آخری تاریخ کے مطابق ترتیب دیں';
+
+  @override
+  String get showArchived => 'محفوظ شدہ دکھائیں';
+
+  @override
+  String get accentGreen => 'سبز';
+
+  @override
+  String get accentBlue => 'نیلا';
+
+  @override
+  String get accentPurple => 'جامنی';
+
+  @override
+  String get accentOrange => 'نارنجی';
 }

@@ -101,5 +101,11 @@
     "dueDate": "Termiņš",
     "dueTime": "Termiņa laiks",
     "clearDueDate": "Notīrīt termiņu",
-    "sortByDueDate": "Kārtot pēc termiņa"
+    "sortByDueDate": "Kārtot pēc termiņa",
+    "showArchived": "Rādīt arhivētos",
+    "noResultsTitle": "Nav rezultātu",
+    "accentGreen": "Zaļa",
+    "accentBlue": "Zila",
+    "accentPurple": "Violeta",
+    "accentOrange": "Oranža"
 }

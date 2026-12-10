@@ -405,7 +405,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'ไม่พบผลลัพธ์';
 
   @override
   String noResultsMessage(Object query) {
@@ -426,4 +426,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'เรียงตามกำหนดส่ง';
+
+  @override
+  String get showArchived => 'แสดงรายการที่เก็บถาวร';
+
+  @override
+  String get accentGreen => 'เขียว';
+
+  @override
+  String get accentBlue => 'น้ำเงิน';
+
+  @override
+  String get accentPurple => 'ม่วง';
+
+  @override
+  String get accentOrange => 'ส้ม';
 }

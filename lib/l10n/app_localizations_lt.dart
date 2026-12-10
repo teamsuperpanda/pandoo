@@ -407,7 +407,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Rezultatų nėra';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Rikiuoti pagal terminą';
+
+  @override
+  String get showArchived => 'Rodyti archyvuotus';
+
+  @override
+  String get accentGreen => 'Žalia';
+
+  @override
+  String get accentBlue => 'Mėlyna';
+
+  @override
+  String get accentPurple => 'Violetinė';
+
+  @override
+  String get accentOrange => 'Oranžinė';
 }

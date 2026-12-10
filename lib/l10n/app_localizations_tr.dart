@@ -405,7 +405,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Sonuç yok';
 
   @override
   String noResultsMessage(Object query) {
@@ -426,4 +426,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Bitiş tarihine göre sırala';
+
+  @override
+  String get showArchived => 'Arşivlenenleri göster';
+
+  @override
+  String get accentGreen => 'Yeşil';
+
+  @override
+  String get accentBlue => 'Mavi';
+
+  @override
+  String get accentPurple => 'Mor';
+
+  @override
+  String get accentOrange => 'Turuncu';
 }

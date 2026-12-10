@@ -101,5 +101,11 @@
     "dueDate": "Date d'échéance",
     "dueTime": "Heure d'échéance",
     "clearDueDate": "Effacer la date d'échéance",
-    "sortByDueDate": "Trier par date d'échéance"
+    "sortByDueDate": "Trier par date d'échéance",
+    "showArchived": "Afficher les archivés",
+    "noResultsTitle": "Aucun résultat",
+    "accentGreen": "Vert",
+    "accentBlue": "Bleu",
+    "accentPurple": "Violet",
+    "accentOrange": "Orange"
 }

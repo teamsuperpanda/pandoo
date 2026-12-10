@@ -407,7 +407,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'ಫಲಿತಾಂಶಗಳಿಲ್ಲ';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ';
+
+  @override
+  String get showArchived => 'ಆರ್ಕೈವ್ ಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ';
+
+  @override
+  String get accentGreen => 'ಹಸಿರು';
+
+  @override
+  String get accentBlue => 'ನೀಲಿ';
+
+  @override
+  String get accentPurple => 'ನೇರಳೆ';
+
+  @override
+  String get accentOrange => 'ಕಿತ್ತಳೆ';
 }

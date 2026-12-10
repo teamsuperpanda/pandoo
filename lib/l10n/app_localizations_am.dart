@@ -405,7 +405,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'ምንም ውጤት አልተገኘም';
 
   @override
   String noResultsMessage(Object query) {
@@ -426,4 +426,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'በመጨረሻ ቀን ደርድር';
+
+  @override
+  String get showArchived => 'የተቀመጡ አሳይ';
+
+  @override
+  String get accentGreen => 'አረንጓዴ';
+
+  @override
+  String get accentBlue => 'ሰማያዊ';
+
+  @override
+  String get accentPurple => 'ወይን ጠጅ';
+
+  @override
+  String get accentOrange => 'ብርቱካናማ';
 }

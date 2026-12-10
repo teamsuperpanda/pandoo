@@ -101,5 +101,11 @@
     "dueDate": "Хугацаа",
     "dueTime": "Хугацааны цаг",
     "clearDueDate": "Хугацааг арилгах",
-    "sortByDueDate": "Хугацаагаар эрэмбэлэх"
+    "sortByDueDate": "Хугацаагаар эрэмбэлэх",
+    "showArchived": "Архивласануудыг харуулах",
+    "noResultsTitle": "Үр дүн алга",
+    "accentGreen": "Ногоон",
+    "accentBlue": "Цэнхэр",
+    "accentPurple": "Ягаан",
+    "accentOrange": "Улбар шар"
 }

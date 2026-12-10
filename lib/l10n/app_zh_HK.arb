@@ -101,5 +101,11 @@
     "dueDate": "截止日期",
     "dueTime": "截止時間",
     "clearDueDate": "清除截止日期",
-    "sortByDueDate": "按截止日期排序"
+    "sortByDueDate": "按截止日期排序",
+    "showArchived": "顯示已封存",
+    "noResultsTitle": "沒有結果",
+    "accentGreen": "綠色",
+    "accentBlue": "藍色",
+    "accentPurple": "紫色",
+    "accentOrange": "橙色"
 }

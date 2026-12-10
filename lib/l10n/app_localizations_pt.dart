@@ -408,7 +408,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Nenhum resultado';
 
   @override
   String noResultsMessage(Object query) {
@@ -429,6 +429,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Ordenar por data de vencimento';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -656,6 +671,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get firstRunSkip => 'Pular';
 
   @override
+  String get noResultsTitle => 'Nenhum resultado';
+
+  @override
   String get dueDate => 'Data de vencimento';
 
   @override
@@ -666,6 +684,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get sortByDueDate => 'Ordenar por data de vencimento';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -893,6 +926,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get firstRunSkip => 'Ignorar';
 
   @override
+  String get noResultsTitle => 'Nenhum resultado';
+
+  @override
   String get dueDate => 'Data de vencimento';
 
   @override
@@ -903,4 +939,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get sortByDueDate => 'Ordenar por data de vencimento';
+
+  @override
+  String get showArchived => 'Mostrar arquivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Roxo';
+
+  @override
+  String get accentOrange => 'Laranja';
 }

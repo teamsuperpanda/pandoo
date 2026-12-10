@@ -101,5 +101,11 @@
     "dueDate": "Ngày đến hạn",
     "dueTime": "Giờ đến hạn",
     "clearDueDate": "Xóa ngày đến hạn",
-    "sortByDueDate": "Sắp xếp theo ngày đến hạn"
+    "sortByDueDate": "Sắp xếp theo ngày đến hạn",
+    "showArchived": "Hiển thị mục đã lưu trữ",
+    "noResultsTitle": "Không có kết quả",
+    "accentGreen": "Xanh lá",
+    "accentBlue": "Xanh dương",
+    "accentPurple": "Tím",
+    "accentOrange": "Cam"
 }

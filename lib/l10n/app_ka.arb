@@ -101,5 +101,11 @@
     "dueDate": "ვადა",
     "dueTime": "ვადის დრო",
     "clearDueDate": "ვადის გასუფთავება",
-    "sortByDueDate": "ვადის მიხედვით დალაგება"
+    "sortByDueDate": "ვადის მიხედვით დალაგება",
+    "showArchived": "დაარქივებულების ჩვენება",
+    "noResultsTitle": "შედეგი არ არის",
+    "accentGreen": "მწვანე",
+    "accentBlue": "ლურჯი",
+    "accentPurple": "იისფერი",
+    "accentOrange": "ნარინჯისფერი"
 }

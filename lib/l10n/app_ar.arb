@@ -101,5 +101,11 @@
     "dueDate": "تاريخ الاستحقاق",
     "dueTime": "وقت الاستحقاق",
     "clearDueDate": "مسح تاريخ الاستحقاق",
-    "sortByDueDate": "الترتيب حسب تاريخ الاستحقاق"
+    "sortByDueDate": "الترتيب حسب تاريخ الاستحقاق",
+    "showArchived": "إظهار المؤرشفة",
+    "noResultsTitle": "لا توجد نتائج",
+    "accentGreen": "أخضر",
+    "accentBlue": "أزرق",
+    "accentPurple": "بنفسجي",
+    "accentOrange": "برتقالي"
 }

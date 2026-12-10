@@ -101,5 +101,11 @@
     "dueDate": "กำหนดส่ง",
     "dueTime": "เวลากำหนดส่ง",
     "clearDueDate": "ล้างกำหนดส่ง",
-    "sortByDueDate": "เรียงตามกำหนดส่ง"
+    "sortByDueDate": "เรียงตามกำหนดส่ง",
+    "showArchived": "แสดงรายการที่เก็บถาวร",
+    "noResultsTitle": "ไม่พบผลลัพธ์",
+    "accentGreen": "เขียว",
+    "accentBlue": "น้ำเงิน",
+    "accentPurple": "ม่วง",
+    "accentOrange": "ส้ม"
 }

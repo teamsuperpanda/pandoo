@@ -101,5 +101,11 @@
     "dueDate": "期日",
     "dueTime": "期日の時刻",
     "clearDueDate": "期日をクリア",
-    "sortByDueDate": "期日で並べ替え"
+    "sortByDueDate": "期日で並べ替え",
+    "showArchived": "アーカイブ済みを表示",
+    "noResultsTitle": "結果なし",
+    "accentGreen": "緑",
+    "accentBlue": "青",
+    "accentPurple": "紫",
+    "accentOrange": "オレンジ"
 }

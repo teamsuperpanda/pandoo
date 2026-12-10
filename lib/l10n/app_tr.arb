@@ -101,5 +101,11 @@
     "dueDate": "Bitiş tarihi",
     "dueTime": "Bitiş saati",
     "clearDueDate": "Bitiş tarihini temizle",
-    "sortByDueDate": "Bitiş tarihine göre sırala"
+    "sortByDueDate": "Bitiş tarihine göre sırala",
+    "showArchived": "Arşivlenenleri göster",
+    "noResultsTitle": "Sonuç yok",
+    "accentGreen": "Yeşil",
+    "accentBlue": "Mavi",
+    "accentPurple": "Mor",
+    "accentOrange": "Turuncu"
 }

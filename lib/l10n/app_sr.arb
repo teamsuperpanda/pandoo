@@ -101,5 +101,11 @@
     "dueDate": "Рок",
     "dueTime": "Време рока",
     "clearDueDate": "Обриши рок",
-    "sortByDueDate": "Сортирај по року"
+    "sortByDueDate": "Сортирај по року",
+    "showArchived": "Прикажи архивиране",
+    "noResultsTitle": "Нема резултата",
+    "accentGreen": "Зелена",
+    "accentBlue": "Плава",
+    "accentPurple": "Љубичаста",
+    "accentOrange": "Наранџаста"
 }

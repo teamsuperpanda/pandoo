@@ -101,5 +101,11 @@
     "dueDate": "সময়সীমা",
     "dueTime": "সময়সীমার সময়",
     "clearDueDate": "সময়সীমা মুছুন",
-    "sortByDueDate": "সময়সীমা অনুযায়ী সাজান"
+    "sortByDueDate": "সময়সীমা অনুযায়ী সাজান",
+    "showArchived": "সংরক্ষণাগারভুক্ত দেখান",
+    "noResultsTitle": "কোনো ফলাফল নেই",
+    "accentGreen": "সবুজ",
+    "accentBlue": "নীল",
+    "accentPurple": "বেগুনি",
+    "accentOrange": "কমলা"
 }

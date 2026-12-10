@@ -101,5 +101,11 @@
     "dueDate": "Förfallodatum",
     "dueTime": "Förfallotid",
     "clearDueDate": "Rensa förfallodatum",
-    "sortByDueDate": "Sortera efter förfallodatum"
+    "sortByDueDate": "Sortera efter förfallodatum",
+    "showArchived": "Visa arkiverade",
+    "noResultsTitle": "Inga resultat",
+    "accentGreen": "Grön",
+    "accentBlue": "Blå",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

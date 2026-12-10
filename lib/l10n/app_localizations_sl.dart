@@ -408,7 +408,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Ni rezultatov';
 
   @override
   String noResultsMessage(Object query) {
@@ -429,4 +429,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Razvrsti po roku zapadlosti';
+
+  @override
+  String get showArchived => 'Prikaži arhivirane';
+
+  @override
+  String get accentGreen => 'Zelena';
+
+  @override
+  String get accentBlue => 'Modra';
+
+  @override
+  String get accentPurple => 'Vijolična';
+
+  @override
+  String get accentOrange => 'Oranžna';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
@@ -51,6 +52,17 @@ class SettingsService {
     await _mutateSettings(
       'setThemeMode',
       (settings) => settings.copyWith(theme: mode),
+    );
+  }
+
+  AppAccent getAccent() {
+    return AppAccent.fromName(_settings.accent);
+  }
+
+  Future<void> setAccent(AppAccent accent) async {
+    await _mutateSettings(
+      'setAccent',
+      (settings) => settings.copyWith(accent: accent.name),
     );
   }
 

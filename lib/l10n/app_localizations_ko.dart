@@ -403,7 +403,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '결과 없음';
 
   @override
   String noResultsMessage(Object query) {
@@ -424,4 +424,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sortByDueDate => '마감일순 정렬';
+
+  @override
+  String get showArchived => '보관된 항목 표시';
+
+  @override
+  String get accentGreen => '녹색';
+
+  @override
+  String get accentBlue => '파란색';
+
+  @override
+  String get accentPurple => '보라색';
+
+  @override
+  String get accentOrange => '주황색';
 }

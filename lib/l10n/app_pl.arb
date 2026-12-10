@@ -101,5 +101,11 @@
     "dueDate": "Termin",
     "dueTime": "Godzina terminu",
     "clearDueDate": "Wyczyść termin",
-    "sortByDueDate": "Sortuj według terminu"
+    "sortByDueDate": "Sortuj według terminu",
+    "showArchived": "Pokaż zarchiwizowane",
+    "noResultsTitle": "Brak wyników",
+    "accentGreen": "Zielony",
+    "accentBlue": "Niebieski",
+    "accentPurple": "Fioletowy",
+    "accentOrange": "Pomarańczowy"
 }

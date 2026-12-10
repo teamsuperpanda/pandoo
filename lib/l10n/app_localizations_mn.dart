@@ -407,7 +407,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Үр дүн алга';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Хугацаагаар эрэмбэлэх';
+
+  @override
+  String get showArchived => 'Архивласануудыг харуулах';
+
+  @override
+  String get accentGreen => 'Ногоон';
+
+  @override
+  String get accentBlue => 'Цэнхэр';
+
+  @override
+  String get accentPurple => 'Ягаан';
+
+  @override
+  String get accentOrange => 'Улбар шар';
 }

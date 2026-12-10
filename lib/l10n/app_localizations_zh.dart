@@ -401,7 +401,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => '无结果';
 
   @override
   String noResultsMessage(Object query) {
@@ -422,6 +422,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sortByDueDate => '按截止日期排序';
+
+  @override
+  String get showArchived => '显示已归档';
+
+  @override
+  String get accentGreen => '绿色';
+
+  @override
+  String get accentBlue => '蓝色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -642,6 +657,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get firstRunSkip => '跳过';
 
   @override
+  String get noResultsTitle => '无结果';
+
+  @override
   String get dueDate => '截止日期';
 
   @override
@@ -652,6 +670,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get sortByDueDate => '按截止日期排序';
+
+  @override
+  String get showArchived => '显示已归档';
+
+  @override
+  String get accentGreen => '绿色';
+
+  @override
+  String get accentBlue => '蓝色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -872,6 +905,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
+  String get noResultsTitle => '沒有結果';
+
+  @override
   String get dueDate => '截止日期';
 
   @override
@@ -882,6 +918,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get sortByDueDate => '按截止日期排序';
+
+  @override
+  String get showArchived => '顯示已封存';
+
+  @override
+  String get accentGreen => '綠色';
+
+  @override
+  String get accentBlue => '藍色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1102,6 +1153,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
+  String get noResultsTitle => '沒有結果';
+
+  @override
   String get dueDate => '截止日期';
 
   @override
@@ -1112,4 +1166,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sortByDueDate => '依截止日期排序';
+
+  @override
+  String get showArchived => '顯示已封存';
+
+  @override
+  String get accentGreen => '綠色';
+
+  @override
+  String get accentBlue => '藍色';
+
+  @override
+  String get accentPurple => '紫色';
+
+  @override
+  String get accentOrange => '橙色';
 }

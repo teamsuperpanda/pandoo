@@ -101,5 +101,11 @@
     "dueDate": "Tarikh akhir",
     "dueTime": "Masa tarikh akhir",
     "clearDueDate": "Kosongkan tarikh akhir",
-    "sortByDueDate": "Isih mengikut tarikh akhir"
+    "sortByDueDate": "Isih mengikut tarikh akhir",
+    "showArchived": "Tunjukkan yang diarkibkan",
+    "noResultsTitle": "Tiada hasil",
+    "accentGreen": "Hijau",
+    "accentBlue": "Biru",
+    "accentPurple": "Ungu",
+    "accentOrange": "Jingga"
 }

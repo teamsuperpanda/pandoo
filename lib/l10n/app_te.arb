@@ -101,5 +101,11 @@
     "dueDate": "గడువు తేదీ",
     "dueTime": "గడువు సమయం",
     "clearDueDate": "గడువు తేదీని తొలగించు",
-    "sortByDueDate": "గడువు తేదీ ప్రకారం క్రమబద్ధీకరించు"
+    "sortByDueDate": "గడువు తేదీ ప్రకారం క్రమబద్ధీకరించు",
+    "showArchived": "ఆర్కైవ్ చేసినవి చూపించు",
+    "noResultsTitle": "ఫలితాలు లేవు",
+    "accentGreen": "ఆకుపచ్చ",
+    "accentBlue": "నీలం",
+    "accentPurple": "ఊదా",
+    "accentOrange": "నారింజ"
 }

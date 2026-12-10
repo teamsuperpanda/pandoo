@@ -101,5 +101,11 @@
     "dueDate": "Terminas",
     "dueTime": "Termino laikas",
     "clearDueDate": "Išvalyti terminą",
-    "sortByDueDate": "Rikiuoti pagal terminą"
+    "sortByDueDate": "Rikiuoti pagal terminą",
+    "showArchived": "Rodyti archyvuotus",
+    "noResultsTitle": "Rezultatų nėra",
+    "accentGreen": "Žalia",
+    "accentBlue": "Mėlyna",
+    "accentPurple": "Violetinė",
+    "accentOrange": "Oranžinė"
 }

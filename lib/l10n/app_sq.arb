@@ -101,5 +101,11 @@
     "dueDate": "Data e afatit",
     "dueTime": "Ora e afatit",
     "clearDueDate": "Pastro datën e afatit",
-    "sortByDueDate": "Rendit sipas datës së afatit"
+    "sortByDueDate": "Rendit sipas datës së afatit",
+    "showArchived": "Shfaq të arkivuara",
+    "noResultsTitle": "Nuk ka rezultate",
+    "accentGreen": "Jeshile",
+    "accentBlue": "Blu",
+    "accentPurple": "Vjollcë",
+    "accentOrange": "Portokalli"
 }

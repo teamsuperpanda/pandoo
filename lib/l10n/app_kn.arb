@@ -101,5 +101,11 @@
     "dueDate": "ಗಡುವು",
     "dueTime": "ಗಡುವಿನ ಸಮಯ",
     "clearDueDate": "ಗಡುವು ತೆರವುಗೊಳಿಸಿ",
-    "sortByDueDate": "ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
+    "sortByDueDate": "ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ",
+    "showArchived": "ಆರ್ಕೈವ್ ಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ",
+    "noResultsTitle": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
+    "accentGreen": "ಹಸಿರು",
+    "accentBlue": "ನೀಲಿ",
+    "accentPurple": "ನೇರಳೆ",
+    "accentOrange": "ಕಿತ್ತಳೆ"
 }

@@ -9,52 +9,101 @@ void main() {
   const options = [
     LanguageOption(tag: 'system', locale: null, displayName: 'System'),
     LanguageOption(tag: 'en', locale: Locale('en'), displayName: 'English'),
-    LanguageOption(tag: 'de', locale: Locale('de'), displayName: 'Deutsch'),
+    LanguageOption(
+      tag: 'de',
+      locale: Locale('de'),
+      displayName: 'Deutsch',
+      englishName: 'German',
+    ),
+    LanguageOption(
+      tag: 'pt-BR',
+      locale: Locale.fromSubtags(languageCode: 'pt', countryCode: 'BR'),
+      displayName: 'Português (Brasil)',
+      englishName: 'Portuguese (Brazil)',
+    ),
   ];
 
-  testWidgets('lists the options and reports the chosen tag', (tester) async {
-    String? selected;
-
-    await tester.pumpWidget(
+  Future<void> pumpSection(
+    WidgetTester tester, {
+    required String value,
+    ValueChanged<String>? onChanged,
+  }) {
+    return tester.pumpWidget(
       wrapWithMaterialApp(
         Scaffold(
-          body: SettingsLanguageSection(
-            options: options,
-            value: 'system',
-            onChanged: (tag) => selected = tag,
+          body: SingleChildScrollView(
+            child: SettingsLanguageSection(
+              options: options,
+              value: value,
+              onChanged: onChanged ?? (_) {},
+            ),
           ),
         ),
       ),
     );
+  }
+
+  testWidgets('lists the options and reports the chosen tag', (tester) async {
+    String? selected;
+
+    await pumpSection(
+      tester,
+      value: 'system',
+      onChanged: (tag) => selected = tag,
+    );
 
     expect(find.text('Language'), findsOneWidget);
-    expect(find.text('System'), findsOneWidget);
+    expect(find.byType(RadioListTile<String>), findsNWidgets(options.length));
 
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Deutsch').last);
+    await tester.tap(find.text('Deutsch'));
     await tester.pumpAndSettle();
 
     expect(selected, 'de');
   });
 
   testWidgets('renders a regional tag as its own name', (tester) async {
-    await tester.pumpWidget(
-      wrapWithMaterialApp(
-        Scaffold(
-          body: SettingsLanguageSection(
-            options: options,
-            value: 'en',
-            onChanged: (_) {},
-          ),
-        ),
-      ),
-    );
+    await pumpSection(tester, value: 'pt-BR');
 
-    final field = tester.widget<DropdownButtonFormField<String>>(
-      find.byType(DropdownButtonFormField<String>),
+    expect(
+      tester.widget<Text>(find.byKey(const Key('currentLanguageName'))).data,
+      'Português (Brasil)',
     );
-    expect(field.initialValue, 'en');
-    expect(find.text('English'), findsOneWidget);
+  });
+
+  testWidgets('search narrows the list and reports an empty result', (
+    tester,
+  ) async {
+    await pumpSection(tester, value: 'system');
+
+    await tester.enterText(find.byKey(const Key('languageSearch')), 'deu');
+    await tester.pump();
+
+    expect(find.byType(RadioListTile<String>), findsOneWidget);
+    expect(find.text('Deutsch'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('languageSearch')), 'zzz');
+    await tester.pump();
+
+    expect(find.byType(RadioListTile<String>), findsNothing);
+    expect(find.text('No results'), findsOneWidget);
+  });
+
+  testWidgets('matches the English name and ignores accents', (tester) async {
+    await pumpSection(tester, value: 'system');
+
+    await tester.enterText(find.byKey(const Key('languageSearch')), 'German');
+    await tester.pump();
+
+    expect(find.text('Deutsch'), findsOneWidget);
+    expect(find.byType(RadioListTile<String>), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('languageSearch')),
+      'portugues',
+    );
+    await tester.pump();
+
+    expect(find.text('Português (Brasil)'), findsOneWidget);
+    expect(find.byType(RadioListTile<String>), findsOneWidget);
   });
 }

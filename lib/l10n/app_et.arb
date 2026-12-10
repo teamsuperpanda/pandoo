@@ -101,5 +101,11 @@
     "dueDate": "Tähtaeg",
     "dueTime": "Tähtaja kellaaeg",
     "clearDueDate": "Eemalda tähtaeg",
-    "sortByDueDate": "Sorteeri tähtaja järgi"
+    "sortByDueDate": "Sorteeri tähtaja järgi",
+    "showArchived": "Näita arhiveerituid",
+    "noResultsTitle": "Tulemusi ei ole",
+    "accentGreen": "Roheline",
+    "accentBlue": "Sinine",
+    "accentPurple": "Lilla",
+    "accentOrange": "Oranž"
 }

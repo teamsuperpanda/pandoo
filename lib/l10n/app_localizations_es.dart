@@ -408,7 +408,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Sin resultados';
 
   @override
   String noResultsMessage(Object query) {
@@ -429,6 +429,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Ordenar por fecha de vencimiento';
+
+  @override
+  String get showArchived => 'Mostrar archivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Morado';
+
+  @override
+  String get accentOrange => 'Naranja';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -656,6 +671,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get firstRunSkip => 'Omitir';
 
   @override
+  String get noResultsTitle => 'Sin resultados';
+
+  @override
   String get dueDate => 'Fecha de vencimiento';
 
   @override
@@ -666,4 +684,19 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get sortByDueDate => 'Ordenar por fecha de vencimiento';
+
+  @override
+  String get showArchived => 'Mostrar archivados';
+
+  @override
+  String get accentGreen => 'Verde';
+
+  @override
+  String get accentBlue => 'Azul';
+
+  @override
+  String get accentPurple => 'Morado';
+
+  @override
+  String get accentOrange => 'Naranja';
 }

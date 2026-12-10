@@ -101,5 +101,11 @@
     "dueDate": "Eräpäivä",
     "dueTime": "Eräpäivän kellonaika",
     "clearDueDate": "Poista eräpäivä",
-    "sortByDueDate": "Lajittele eräpäivän mukaan"
+    "sortByDueDate": "Lajittele eräpäivän mukaan",
+    "showArchived": "Näytä arkistoidut",
+    "noResultsTitle": "Ei tuloksia",
+    "accentGreen": "Vihreä",
+    "accentBlue": "Sininen",
+    "accentPurple": "Violetti",
+    "accentOrange": "Oranssi"
 }

@@ -101,5 +101,11 @@
     "dueDate": "Мерзімі",
     "dueTime": "Мерзім уақыты",
     "clearDueDate": "Мерзімді тазалау",
-    "sortByDueDate": "Мерзімі бойынша сұрыптау"
+    "sortByDueDate": "Мерзімі бойынша сұрыптау",
+    "showArchived": "Мұрағатталғандарды көрсету",
+    "noResultsTitle": "Нәтиже жоқ",
+    "accentGreen": "Жасыл",
+    "accentBlue": "Көк",
+    "accentPurple": "Күлгін",
+    "accentOrange": "Қызғылт сары"
 }

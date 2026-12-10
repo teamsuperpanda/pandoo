@@ -101,5 +101,11 @@
     "dueDate": "Fälligkeitsdatum",
     "dueTime": "Fälligkeitszeit",
     "clearDueDate": "Fälligkeitsdatum entfernen",
-    "sortByDueDate": "Nach Fälligkeitsdatum sortieren"
+    "sortByDueDate": "Nach Fälligkeitsdatum sortieren",
+    "showArchived": "Archivierte anzeigen",
+    "noResultsTitle": "Keine Ergebnisse",
+    "accentGreen": "Grün",
+    "accentBlue": "Blau",
+    "accentPurple": "Lila",
+    "accentOrange": "Orange"
 }

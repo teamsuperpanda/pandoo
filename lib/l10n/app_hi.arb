@@ -101,5 +101,11 @@
     "dueDate": "नियत तारीख",
     "dueTime": "नियत समय",
     "clearDueDate": "नियत तारीख हटाएं",
-    "sortByDueDate": "नियत तारीख के अनुसार क्रमबद्ध करें"
+    "sortByDueDate": "नियत तारीख के अनुसार क्रमबद्ध करें",
+    "showArchived": "संग्रहीत दिखाएं",
+    "noResultsTitle": "कोई परिणाम नहीं",
+    "accentGreen": "हरा",
+    "accentBlue": "नीला",
+    "accentPurple": "बैंगनी",
+    "accentOrange": "नारंगी"
 }

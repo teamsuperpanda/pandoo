@@ -101,5 +101,11 @@
     "dueDate": "Data scadenței",
     "dueTime": "Ora scadenței",
     "clearDueDate": "Șterge data scadenței",
-    "sortByDueDate": "Sortează după data scadenței"
+    "sortByDueDate": "Sortează după data scadenței",
+    "showArchived": "Afișează arhivate",
+    "noResultsTitle": "Niciun rezultat",
+    "accentGreen": "Verde",
+    "accentBlue": "Albastru",
+    "accentPurple": "Violet",
+    "accentOrange": "Portocaliu"
 }

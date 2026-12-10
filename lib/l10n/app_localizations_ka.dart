@@ -407,7 +407,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'შედეგი არ არის';
 
   @override
   String noResultsMessage(Object query) {
@@ -428,4 +428,19 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'ვადის მიხედვით დალაგება';
+
+  @override
+  String get showArchived => 'დაარქივებულების ჩვენება';
+
+  @override
+  String get accentGreen => 'მწვანე';
+
+  @override
+  String get accentBlue => 'ლურჯი';
+
+  @override
+  String get accentPurple => 'იისფერი';
+
+  @override
+  String get accentOrange => 'ნარინჯისფერი';
 }

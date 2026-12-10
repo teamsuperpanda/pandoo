@@ -101,5 +101,11 @@
     "dueDate": "የመጨረሻ ቀን",
     "dueTime": "የመጨረሻ ሰዓት",
     "clearDueDate": "የመጨረሻ ቀን አጽዳ",
-    "sortByDueDate": "በመጨረሻ ቀን ደርድር"
+    "sortByDueDate": "በመጨረሻ ቀን ደርድር",
+    "showArchived": "የተቀመጡ አሳይ",
+    "noResultsTitle": "ምንም ውጤት አልተገኘም",
+    "accentGreen": "አረንጓዴ",
+    "accentBlue": "ሰማያዊ",
+    "accentPurple": "ወይን ጠጅ",
+    "accentOrange": "ብርቱካናማ"
 }

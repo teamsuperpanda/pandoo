@@ -101,5 +101,11 @@
     "dueDate": "تاریخ سررسید",
     "dueTime": "زمان سررسید",
     "clearDueDate": "پاک کردن تاریخ سررسید",
-    "sortByDueDate": "مرتب‌سازی بر اساس تاریخ سررسید"
+    "sortByDueDate": "مرتب‌سازی بر اساس تاریخ سررسید",
+    "showArchived": "نمایش بایگانیشدهها",
+    "noResultsTitle": "نتیجهای یافت نشد",
+    "accentGreen": "سبز",
+    "accentBlue": "آبی",
+    "accentPurple": "بنفش",
+    "accentOrange": "نارنجی"
 }

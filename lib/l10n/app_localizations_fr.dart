@@ -408,7 +408,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyListCta => 'Add an item';
 
   @override
-  String get noResultsTitle => 'No results';
+  String get noResultsTitle => 'Aucun résultat';
 
   @override
   String noResultsMessage(Object query) {
@@ -429,6 +429,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sortByDueDate => 'Trier par date d\'échéance';
+
+  @override
+  String get showArchived => 'Afficher les archivés';
+
+  @override
+  String get accentGreen => 'Vert';
+
+  @override
+  String get accentBlue => 'Bleu';
+
+  @override
+  String get accentPurple => 'Violet';
+
+  @override
+  String get accentOrange => 'Orange';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -656,6 +671,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get firstRunSkip => 'Ignorer';
 
   @override
+  String get noResultsTitle => 'Aucun résultat';
+
+  @override
   String get dueDate => 'Date d\'échéance';
 
   @override
@@ -666,6 +684,21 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get sortByDueDate => 'Trier par date d\'échéance';
+
+  @override
+  String get showArchived => 'Afficher les archivés';
+
+  @override
+  String get accentGreen => 'Vert';
+
+  @override
+  String get accentBlue => 'Bleu';
+
+  @override
+  String get accentPurple => 'Violet';
+
+  @override
+  String get accentOrange => 'Orange';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -893,6 +926,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get firstRunSkip => 'Ignorer';
 
   @override
+  String get noResultsTitle => 'Aucun résultat';
+
+  @override
   String get dueDate => 'Date d\'échéance';
 
   @override
@@ -903,4 +939,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get sortByDueDate => 'Trier par date d\'échéance';
+
+  @override
+  String get showArchived => 'Afficher les archivés';
+
+  @override
+  String get accentGreen => 'Vert';
+
+  @override
+  String get accentBlue => 'Bleu';
+
+  @override
+  String get accentPurple => 'Violet';
+
+  @override
+  String get accentOrange => 'Orange';
 }

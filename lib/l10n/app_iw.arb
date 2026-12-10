@@ -101,5 +101,10 @@
     "dueDate": "תאריך יעד",
     "dueTime": "שעת יעד",
     "clearDueDate": "נקה תאריך יעד",
-    "sortByDueDate": "מיון לפי תאריך יעד"
+    "sortByDueDate": "מיון לפי תאריך יעד",
+    "showArchived": "הצג פריטים בארכיון",
+    "accentGreen": "ירוק",
+    "accentBlue": "כחול",
+    "accentPurple": "סגול",
+    "accentOrange": "כתום"
 }

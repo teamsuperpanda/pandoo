@@ -101,5 +101,11 @@
     "dueDate": "آخری تاریخ",
     "dueTime": "آخری وقت",
     "clearDueDate": "آخری تاریخ صاف کریں",
-    "sortByDueDate": "آخری تاریخ کے مطابق ترتیب دیں"
+    "sortByDueDate": "آخری تاریخ کے مطابق ترتیب دیں",
+    "showArchived": "محفوظ شدہ دکھائیں",
+    "noResultsTitle": "کوئی نتیجہ نہیں",
+    "accentGreen": "سبز",
+    "accentBlue": "نیلا",
+    "accentPurple": "جامنی",
+    "accentOrange": "نارنجی"
 }

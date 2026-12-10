@@ -101,5 +101,11 @@
     "dueDate": "Son tarix",
     "dueTime": "Son vaxt",
     "clearDueDate": "Son tarixi sil",
-    "sortByDueDate": "Son tarixə görə çeşidlə"
+    "sortByDueDate": "Son tarixə görə çeşidlə",
+    "showArchived": "Arxivlənmişləri göstər",
+    "noResultsTitle": "Nəticə yoxdur",
+    "accentGreen": "Yaşıl",
+    "accentBlue": "Mavi",
+    "accentPurple": "Bənövşəyi",
+    "accentOrange": "Narıncı"
 }

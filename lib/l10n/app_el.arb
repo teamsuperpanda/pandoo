@@ -101,5 +101,11 @@
     "dueDate": "Ημερομηνία λήξης",
     "dueTime": "Ώρα λήξης",
     "clearDueDate": "Εκκαθάριση ημερομηνίας λήξης",
-    "sortByDueDate": "Ταξινόμηση κατά ημερομηνία λήξης"
+    "sortByDueDate": "Ταξινόμηση κατά ημερομηνία λήξης",
+    "showArchived": "Εμφάνιση αρχειοθετημένων",
+    "noResultsTitle": "Δεν υπάρχουν αποτελέσματα",
+    "accentGreen": "Πράσινο",
+    "accentBlue": "Μπλε",
+    "accentPurple": "Μοβ",
+    "accentOrange": "Πορτοκάλι"
 }

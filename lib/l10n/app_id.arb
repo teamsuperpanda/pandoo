@@ -101,5 +101,11 @@
     "dueDate": "Tenggat waktu",
     "dueTime": "Waktu tenggat",
     "clearDueDate": "Hapus tenggat waktu",
-    "sortByDueDate": "Urutkan menurut tenggat waktu"
+    "sortByDueDate": "Urutkan menurut tenggat waktu",
+    "showArchived": "Tampilkan yang diarsipkan",
+    "noResultsTitle": "Tidak ada hasil",
+    "accentGreen": "Hijau",
+    "accentBlue": "Biru",
+    "accentPurple": "Ungu",
+    "accentOrange": "Oranye"
 }

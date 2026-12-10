@@ -101,5 +101,11 @@
     "dueDate": "Վերջնաժամկետ",
     "dueTime": "Վերջնաժամկետի ժամ",
     "clearDueDate": "Մաքրել վերջնաժամկետը",
-    "sortByDueDate": "Դասավորել ըստ վերջնաժամկետի"
+    "sortByDueDate": "Դասավորել ըստ վերջնաժամկետի",
+    "showArchived": "Ցուցադրել արխիվացվածները",
+    "noResultsTitle": "Արդյունքներ չկան",
+    "accentGreen": "Կանաչ",
+    "accentBlue": "Կապույտ",
+    "accentPurple": "Մանուշակագույն",
+    "accentOrange": "Նարնջագույն"
 }

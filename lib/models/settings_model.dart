@@ -10,6 +10,7 @@ class Settings {
     this.theme = ThemeMode.system,
     this.fabAnimation = true,
     this.onboardingDismissed = false,
+    this.accent = 'green',
   });
   @HiveField(0)
   final Locale? locale;
@@ -23,18 +24,24 @@ class Settings {
   @HiveField(3)
   final bool onboardingDismissed;
 
+  /// Name of the chosen accent; resolved by AppAccent.fromName.
+  @HiveField(4)
+  final String accent;
+
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
     ThemeMode? theme,
     bool? fabAnimation,
     bool? onboardingDismissed,
+    String? accent,
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
       theme: theme ?? this.theme,
       fabAnimation: fabAnimation ?? this.fabAnimation,
       onboardingDismissed: onboardingDismissed ?? this.onboardingDismissed,
+      accent: accent ?? this.accent,
     );
   }
 }

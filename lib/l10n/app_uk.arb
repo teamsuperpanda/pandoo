@@ -101,5 +101,11 @@
     "dueDate": "Термін",
     "dueTime": "Час терміну",
     "clearDueDate": "Очистити термін",
-    "sortByDueDate": "Сортувати за терміном"
+    "sortByDueDate": "Сортувати за терміном",
+    "showArchived": "Показати архівовані",
+    "noResultsTitle": "Немає результатів",
+    "accentGreen": "Зелений",
+    "accentBlue": "Синій",
+    "accentPurple": "Фіолетовий",
+    "accentOrange": "Помаранчевий"
 }

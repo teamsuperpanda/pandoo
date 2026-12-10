@@ -101,5 +101,11 @@
     "dueDate": "Тэрмін",
     "dueTime": "Час тэрміну",
     "clearDueDate": "Ачысціць тэрмін",
-    "sortByDueDate": "Сартаваць па тэрміне"
+    "sortByDueDate": "Сартаваць па тэрміне",
+    "showArchived": "Паказваць архіўныя",
+    "noResultsTitle": "Няма вынікаў",
+    "accentGreen": "Зялёны",
+    "accentBlue": "Сіні",
+    "accentPurple": "Фіялетавы",
+    "accentOrange": "Аранжавы"
 }
