@@ -86,6 +86,16 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   @override
+  void didUpdateWidget(covariant DetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The list pane resolves the open list by id, so a rename made on a card
+    // arrives as a new title on the same state rather than a new screen.
+    if (oldWidget.listTitle != widget.listTitle) {
+      _currentListTitle = widget.listTitle;
+    }
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _addFocusNode.dispose();

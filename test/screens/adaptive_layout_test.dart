@@ -130,6 +130,66 @@ void main() {
       expect(bar.bottom, lessThanOrEqualTo(1024 - 320));
       expect(tester.takeException(), isNull);
     });
+    testWidgets('keeps the pane open when the open list is renamed', (
+      tester,
+    ) async {
+      setViewport(tester, const Size(1366, 1024));
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openGroceries(tester);
+
+      // Renaming from the card reaches the pane as a new title on the list
+      // that keeps its id.
+      await tester.runAsync(
+        () => StorageService().renameList('Groceries', 'Shopping'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShowLists), findsOneWidget);
+      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(DetailScreen),
+          matching: find.text('Shopping'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('system back closes the pane and stays on the list', (
+      tester,
+    ) async {
+      setViewport(tester, const Size(1366, 1024));
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openGroceries(tester);
+
+      // The binding's system back path calls maybePop on the root route.
+      await tester.state<NavigatorState>(find.byType(Navigator)).maybePop();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsNothing);
+      expect(find.byType(ShowLists), findsOneWidget);
+    });
+
+    testWidgets('a deleted list clears the pane for good', (tester) async {
+      setViewport(tester, const Size(1366, 1024));
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openGroceries(tester);
+
+      await tester.runAsync(() => StorageService().deleteList('Groceries'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DetailScreen), findsNothing);
+
+      // A new list that happens to reuse the name must not reopen the pane.
+      await tester.runAsync(() => StorageService().addList('Groceries'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DetailScreen), findsNothing);
+    });
   });
 
   group('phone layout', () {

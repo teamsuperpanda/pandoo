@@ -7,6 +7,7 @@ import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
 import 'package:pandoo/services/backup_service.dart';
@@ -33,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   bool _isRotatingForward = true;
   bool _reduceMotion = false;
   bool _creatingSample = false;
-  String? _selectedListName;
+  String? _selectedListId;
 
   bool get _shouldAnimateFab =>
       !_reduceMotion && SettingsService().getFabAnimation();
@@ -265,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ],
     );
 
-    final openList = isTwoPane(context) ? _selectList : null;
+    final onOpenListInPane = isTwoPane(context) ? _selectList : null;
 
     final body = SafeArea(
       child: ContentWidth(
@@ -279,7 +280,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   valueListenable: StorageService().getBoxNotifier(),
                   builder: (context, _, _) {
                     final isEmpty = StorageService().getAllLists().isEmpty;
-                    if (!isEmpty) return ShowLists(onOpenList: openList);
+                    if (!isEmpty) {
+                      return ShowLists(onOpenList: onOpenListInPane);
+                    }
                     if (!SettingsService().getOnboardingDismissed()) {
                       return FirstRunView(
                         onCreateList: _createList,
@@ -315,49 +318,72 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       return Scaffold(appBar: appBar, body: body, floatingActionButton: fab);
     }
 
-    return Scaffold(
-      body: SafeArea(
-        child: Row(
-          children: [
-            SizedBox(
-              width: listPaneWidth,
-              child: Stack(
-                children: [
-                  Column(
-                    children: [
-                      SizedBox(
-                        height: appBar.preferredSize.height,
-                        child: appBar,
-                      ),
-                      Expanded(child: body),
-                    ],
-                  ),
-                  Positioned(right: 16, bottom: 16, child: fab),
-                ],
+    return PopScope(
+      canPop: _selectedListId == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() => _selectedListId = null);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Row(
+            children: [
+              SizedBox(
+                width: listPaneWidth,
+                child: Stack(
+                  children: [
+                    Column(
+                      children: [
+                        SizedBox(
+                          height: appBar.preferredSize.height,
+                          child: appBar,
+                        ),
+                        Expanded(child: body),
+                      ],
+                    ),
+                    Positioned(right: 16, bottom: 16, child: fab),
+                  ],
+                ),
               ),
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: _buildDetailPane(context)),
-          ],
+              const VerticalDivider(width: 1),
+              Expanded(child: _buildDetailPane(context)),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void _selectList(String name) {
-    setState(() => _selectedListName = name);
+    final list = StorageService().getList(name);
+    if (list == null) return;
+    setState(() => _selectedListId = list.id);
+  }
+
+  ListModel? _listById(String id) {
+    for (final list in StorageService().getAllLists()) {
+      if (list.id == id) return list;
+    }
+    return null;
+  }
+
+  /// Drops a selection whose list was deleted, so a new list cannot inherit it.
+  void _clearSelectionAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _selectedListId = null);
+    });
   }
 
   Widget _buildDetailPane(BuildContext context) {
-    final selectedName = _selectedListName;
+    final selectedId = _selectedListId;
     return ValueListenableBuilder(
       valueListenable: StorageService().getBoxNotifier(),
       builder: (context, _, _) {
-        // Resolving by name picks up a rename of the open list.
-        final list = selectedName == null
-            ? null
-            : StorageService().getList(selectedName);
-        if (list == null) return const _EmptyDetailPane();
+        final list = selectedId == null ? null : _listById(selectedId);
+        if (list == null) {
+          if (selectedId != null) _clearSelectionAfterFrame();
+          return const _EmptyDetailPane();
+        }
         return DetailScreen(
           key: ValueKey(list.id),
           listTitle: list.name,

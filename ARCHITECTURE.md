@@ -222,9 +222,9 @@ The app runs in every orientation. From `twoPaneBreakpoint` (840 logical
 pixels, `core/layout/app_layout.dart`) upward the home screen stops pushing the
 detail screen and puts it in a second pane beside a `listPaneWidth` list pane
 instead: `ShowLists` calls back in place of `Navigator.push`, and the opened
-list is addressed by name so a rename keeps the pane open. `DetailScreen`
-renders without a `Scaffold` or back button when `embedded` is set. On a
-single-pane screen a wide layout still caps a column of content at
+list is addressed by its stable id so a rename keeps the pane open.
+`DetailScreen` renders without a `Scaffold` or back button when `embedded` is
+set. On a single-pane screen a wide layout still caps a column of content at
 `maxContentWidth` (600) through `ContentWidth`, and the settings sheet keeps
 its safe area. Both layouts resize with the on-screen keyboard.
 
