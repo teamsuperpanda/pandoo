@@ -35,6 +35,32 @@ class _FailingScheduler extends FakeNotificationScheduler {
       throw StateError('plugin missing');
 }
 
+/// Fails the platform call for one id only, to prove a sweep carries on.
+class _OneCallFailsScheduler extends FakeNotificationScheduler {
+  _OneCallFailsScheduler({this.failCancelId, this.failScheduleItemId});
+
+  final int? failCancelId;
+  final String? failScheduleItemId;
+
+  @override
+  Future<void> cancel(int id) async {
+    if (id == failCancelId) throw StateError('plugin missing');
+    cancelled.add(id);
+  }
+
+  @override
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async {
+    if (notification.itemId == failScheduleItemId) {
+      throw StateError('plugin missing');
+    }
+    scheduled.add(notification);
+    scheduledExact.add(exact);
+  }
+}
+
 void main() {
   final now = DateTime(2026, 12, 10, 9);
   late FakeNotificationScheduler scheduler;
@@ -140,15 +166,35 @@ void main() {
       expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
     });
 
-    test('an undated item is left alone', () async {
+    test('an undated item has any stale reminder cancelled', () async {
+      final item = TodoItem(text: 'Milk');
       await mockBox.putList(
-        MockBox.createMockList('Groceries', 0, items: [TodoItem(text: 'Milk')]),
+        MockBox.createMockList('Groceries', 0, items: [item]),
       );
 
       await service.syncWindow();
 
       expect(scheduler.scheduled, isEmpty);
-      expect(scheduler.cancelled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+    });
+
+    test('clearing a due date cancels the armed reminder', () async {
+      final item = timedItem();
+      final list = MockBox.createMockList('Groceries', 0, items: [item]);
+      await mockBox.putList(list);
+      await service.syncWindow();
+      expect(scheduler.scheduled.single.itemId, item.id);
+      scheduler.scheduled.clear();
+
+      await mockBox.putList(
+        list.copyWith(
+          items: [item.copyWith(clearDueDate: true, hasDueTime: false)],
+        ),
+      );
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
     });
 
     test('an item due beyond the 14-day window is cancelled', () async {
@@ -300,6 +346,37 @@ void main() {
       await service.syncWindow();
 
       expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
+    });
+
+    test('one failing platform call does not abandon the sweep', () async {
+      final brokenCancel = at('brokenCancel', DateTime(2026, 12, 1, 9));
+      final otherCancel = at('otherCancel', DateTime(2026, 12, 2, 9));
+      final brokenSchedule = at(
+        'brokenSchedule',
+        now.add(const Duration(hours: 1)),
+      );
+      final kept = at('kept', now.add(const Duration(hours: 2)));
+      final partial = _OneCallFailsScheduler(
+        failCancelId: notificationIdForItem(brokenCancel.id),
+        failScheduleItemId: brokenSchedule.id,
+      );
+      addTearDown(partial.dispose);
+      final partialService = NotificationService.withScheduler(
+        partial,
+        now: () => now,
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [brokenCancel, otherCancel, brokenSchedule, kept],
+        ),
+      );
+
+      await partialService.syncWindow();
+
+      expect(partial.cancelled, [notificationIdForItem(otherCancel.id)]);
+      expect(partial.scheduled.map((n) => n.itemId), [kept.id]);
     });
   });
 

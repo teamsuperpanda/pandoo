@@ -53,10 +53,7 @@ class LocalNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<bool> requestPermission() async {
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
+    final android = _android;
     if (android != null) {
       return await android.requestNotificationsPermission() ?? false;
     }

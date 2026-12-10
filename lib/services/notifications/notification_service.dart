@@ -91,12 +91,13 @@ class NotificationService {
 
   bool shouldNotify(TodoItem item) {
     final dueAt = item.dueDate;
+    final now = _now();
     return item.hasDueTime &&
         !item.isCompleted &&
         !item.isArchived &&
         dueAt != null &&
-        dueAt.isAfter(_now()) &&
-        !dueAt.isAfter(_now().add(reminderWindow));
+        dueAt.isAfter(now) &&
+        !dueAt.isAfter(now.add(reminderWindow));
   }
 
   ItemDueNotification _notificationFor(String listName, TodoItem item) =>
@@ -116,14 +117,15 @@ class NotificationService {
   Future<void> syncWindow() async {
     try {
       final due = <({String listName, TodoItem item})>[];
-      // Dated but not earned: an earlier edit may have armed a reminder that
-      // the item no longer deserves (completed, archived, past, out of range).
+      // Not earned: an earlier edit may have armed a reminder that the item no
+      // longer deserves (completed, archived, past, out of range, or its due
+      // date cleared), so everything not kept below is cancelled.
       final notEligible = <String>[];
       for (final list in StorageService().getAllLists()) {
         for (final item in list.items) {
           if (shouldNotify(item)) {
             due.add((listName: list.name, item: item));
-          } else if (item.dueDate != null) {
+          } else {
             notEligible.add(item.id);
           }
         }
@@ -136,12 +138,12 @@ class NotificationService {
           .skip(maxPendingNotifications)
           .map((entry) => entry.item.id);
       for (final id in [...notEligible, ...overCap]) {
-        await _scheduler.cancel(notificationIdForItem(id));
+        await _cancelQuietly(notificationIdForItem(id));
       }
       // One platform read for the whole sweep instead of one per reminder.
       final exact = await canScheduleExact();
       for (final entry in kept) {
-        await _scheduler.schedule(
+        await _scheduleQuietly(
           _notificationFor(entry.listName, entry.item),
           exact: exact,
         );
@@ -151,13 +153,28 @@ class NotificationService {
     }
   }
 
-  Future<void> cancelItem(String itemId) async {
+  /// One failing platform call must not abandon the rest of the sweep.
+  Future<void> _cancelQuietly(int id) async {
     try {
-      await _scheduler.cancel(notificationIdForItem(itemId));
+      await _scheduler.cancel(id);
     } on Object catch (error) {
-      debugPrint('NotificationService cancelItem failed: $error');
+      debugPrint('NotificationService cancel failed: $error');
     }
   }
+
+  Future<void> _scheduleQuietly(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async {
+    try {
+      await _scheduler.schedule(notification, exact: exact);
+    } on Object catch (error) {
+      debugPrint('NotificationService schedule failed: $error');
+    }
+  }
+
+  Future<void> cancelItem(String itemId) =>
+      _cancelQuietly(notificationIdForItem(itemId));
 
   /// Routes tapped notifications through the same handler as `pandoo://` links.
   void attach(DeepLinkService links) {

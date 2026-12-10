@@ -111,6 +111,12 @@ class ShowListsState extends State<ShowLists> {
                   );
                   return;
                 }
+                if (removed != null) {
+                  final notifications = NotificationService();
+                  for (final item in removed.items) {
+                    await notifications.cancelItem(item.id);
+                  }
+                }
                 unawaited(HapticFeedback.mediumImpact());
                 if (!mounted || removed == null) return;
                 setState(() {});
