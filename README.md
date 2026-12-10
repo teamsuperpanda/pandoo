@@ -173,3 +173,5 @@ copyright notice is kept.
 
 Bundled artwork is CC BY 4.0 and the Inter font is OFL 1.1; see
 [LICENSES/](LICENSES/) for the full texts.
+
+Pandoo was relicensed from PolyForm Noncommercial 1.0.0 to MIT in 2026.
