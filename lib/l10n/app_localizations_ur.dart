@@ -536,4 +536,27 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get save => 'محفوظ کریں';
+
+  @override
+  String get addSubtask => 'ذیلی کام شامل کریں';
+
+  @override
+  String get completeSubtasksTitle => 'ذیلی کام مکمل کریں؟';
+
+  @override
+  String get completeSubtasksAll => 'ذیلی کام مکمل کریں';
+
+  @override
+  String get completeOnlyItem => 'صرف یہ آئٹم';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ذیلی کام بھی حذف ہو جائیں گے۔',
+      one: '1 ذیلی کام بھی حذف ہو جائے گا۔',
+    );
+    return '$_temp0';
+  }
 }

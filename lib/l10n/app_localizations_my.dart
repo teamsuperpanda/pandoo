@@ -537,4 +537,27 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get save => 'သိမ်းရန်';
+
+  @override
+  String get addSubtask => 'ခွဲတာဝန် ထည့်ရန်';
+
+  @override
+  String get completeSubtasksTitle => 'ခွဲတာဝန်များ ပြီးစီးမည်လား။';
+
+  @override
+  String get completeSubtasksAll => 'ခွဲတာဝန်များ ပြီးစီးရန်';
+
+  @override
+  String get completeOnlyItem => 'ဤအရာသာ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ခွဲတာဝန် $count ခုလည်း ဖျက်ပါမည်။',
+      one: 'ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။',
+    );
+    return '$_temp0';
+  }
 }

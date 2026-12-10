@@ -535,4 +535,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get save => 'Kaydet';
+
+  @override
+  String get addSubtask => 'Alt görev ekle';
+
+  @override
+  String get completeSubtasksTitle => 'Alt görevler tamamlansın mı?';
+
+  @override
+  String get completeSubtasksAll => 'Alt görevleri tamamla';
+
+  @override
+  String get completeOnlyItem => 'Yalnızca bu öğe';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alt görev de silinecek.',
+      one: '1 alt görev de silinecek.',
+    );
+    return '$_temp0';
+  }
 }

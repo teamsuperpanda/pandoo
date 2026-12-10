@@ -539,4 +539,27 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get save => 'Opslaan';
+
+  @override
+  String get addSubtask => 'Subtaak toevoegen';
+
+  @override
+  String get completeSubtasksTitle => 'Subtaken voltooien?';
+
+  @override
+  String get completeSubtasksAll => 'Subtaken voltooien';
+
+  @override
+  String get completeOnlyItem => 'Alleen dit item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtaken worden ook verwijderd.',
+      one: '1 subtaak wordt ook verwijderd.',
+    );
+    return '$_temp0';
+  }
 }

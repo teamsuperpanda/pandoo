@@ -13,7 +13,18 @@ abstract interface class ItemRepository {
     DateTime? dueDate,
     bool hasDueTime = false,
   });
+  Future<StorageResult> addSubtask(
+    String listName,
+    String parentId,
+    String text,
+  );
   Future<StorageResult> toggleCompletion(String listName, String itemId);
+  Future<StorageResult> setCompletion(
+    String listName,
+    String itemId, {
+    required bool completed,
+    bool includeChildren = false,
+  });
   Future<StorageResult> deleteItem(String listName, String itemId);
   Future<StorageResult> updateText(
     String listName,
@@ -110,6 +121,78 @@ class HiveItemRepository implements ItemRepository {
     });
   }
 
+  /// Adds [text] as a child of [parentId], keeping the parent's own state.
+  ///
+  /// [StorageRejected] means the list or parent is gone, the parent is already
+  /// a subtask (one level only), or the text is empty or too long.
+  @override
+  Future<StorageResult> addSubtask(
+    String listName,
+    String parentId,
+    String text,
+  ) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      final trimmed = text.trim();
+      if (list == null ||
+          trimmed.isEmpty ||
+          trimmed.length > TodoItem.maxTextLength) {
+        return const StorageRejected();
+      }
+      final parent = list.items
+          .where((item) => item.id == parentId)
+          .firstOrNull;
+      if (parent == null || parent.isSubtask) return const StorageRejected();
+      return await _store.guard(() async {
+        final updatedItems = [
+          ...list.items,
+          TodoItem(
+            text: trimmed,
+            parentId: parentId,
+            order: _nextOrder(list.items),
+          ),
+        ];
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Sets [itemId]'s completion, and with [includeChildren] its children's.
+  ///
+  /// Clearing completion never touches the children, so reopening a parent
+  /// leaves the work they record intact.
+  @override
+  Future<StorageResult> setCompletion(
+    String listName,
+    String itemId, {
+    required bool completed,
+    bool includeChildren = false,
+  }) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      final now = DateTime.now();
+      bool changes(TodoItem item) =>
+          item.id == itemId ||
+          (includeChildren && completed && item.parentId == itemId);
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (!changes(item) || item.isCompleted == completed) return item;
+          return item.copyWith(
+            isCompleted: completed,
+            completedAt: completed ? item.completedAt ?? now : null,
+            clearCompletedAt: !completed,
+          );
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Removes [itemId] and, when it is a parent, its children in one write.
   @override
   Future<StorageResult> deleteItem(String listName, String itemId) {
     return _store.synchronized(() async {
@@ -117,7 +200,7 @@ class HiveItemRepository implements ItemRepository {
       if (list == null) return const StorageRejected();
       return await _store.guard(() async {
         final updatedItems = list.items
-            .where((item) => item.id != itemId)
+            .where((item) => item.id != itemId && item.parentId != itemId)
             .toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

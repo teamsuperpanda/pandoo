@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Barva",
     "listDefault": "Privzeto",
-    "save": "Shrani"
+    "save": "Shrani",
+    "addSubtask": "Dodaj podopravilo",
+    "completeSubtasksTitle": "Dokončati podopravila?",
+    "completeSubtasksAll": "Dokončaj podopravila",
+    "completeOnlyItem": "Samo ta element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podopravilo bo prav tako izbrisano.} other{{count} podopravil bo prav tako izbrisanih.}}"
 }

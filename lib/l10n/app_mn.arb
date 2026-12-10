@@ -139,5 +139,10 @@
     "listIcon": "Дүрс",
     "listColor": "Өнгө",
     "listDefault": "Өгөгдмөл",
-    "save": "Хадгалах"
+    "save": "Хадгалах",
+    "addSubtask": "Дэд даалгавар нэмэх",
+    "completeSubtasksTitle": "Дэд даалгавруудыг дуусгах уу?",
+    "completeSubtasksAll": "Дэд даалгавруудыг дуусгах",
+    "completeOnlyItem": "Зөвхөн энэ зүйл",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 дэд даалгавар ч бас устана.} other{{count} дэд даалгавар ч бас устана.}}"
 }

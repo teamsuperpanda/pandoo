@@ -139,5 +139,10 @@
     "listIcon": "Ikon",
     "listColor": "Farve",
     "listDefault": "Standard",
-    "save": "Gem"
+    "save": "Gem",
+    "addSubtask": "Tilføj delopgave",
+    "completeSubtasksTitle": "Fuldfør delopgaver?",
+    "completeSubtasksAll": "Fuldfør delopgaver",
+    "completeOnlyItem": "Kun dette element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 delopgave slettes også.} other{{count} delopgaver slettes også.}}"
 }

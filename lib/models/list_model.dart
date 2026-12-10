@@ -126,6 +126,7 @@ class TodoItem {
     this.note = '',
     this.order = 0,
     this.tags = const [],
+    this.parentId,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -187,6 +188,15 @@ class TodoItem {
   @HiveField(10)
   final List<String> tags;
 
+  /// The item this one is a subtask of, or null at the top level. Nesting is
+  /// one level, so a subtask never stores a subtask of its own. A record
+  /// written before subtasks existed (no field 11) decodes as top level, and so
+  /// does a parent id that no longer resolves to an item.
+  @HiveField(11)
+  final String? parentId;
+
+  bool get isSubtask => parentId != null;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -201,6 +211,8 @@ class TodoItem {
     String? note,
     int? order,
     List<String>? tags,
+    String? parentId,
+    bool clearParentId = false,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -217,6 +229,7 @@ class TodoItem {
       order: order ?? this.order,
       // An empty list is the cleared state; omitting the argument keeps it.
       tags: tags ?? this.tags,
+      parentId: clearParentId ? null : parentId ?? this.parentId,
     );
   }
 
@@ -235,6 +248,7 @@ class TodoItem {
           priorityIndex == other.priorityIndex &&
           note == other.note &&
           order == other.order &&
+          parentId == other.parentId &&
           _sameTags(tags, other.tags);
 
   @override
@@ -249,6 +263,7 @@ class TodoItem {
       priorityIndex.hashCode ^
       note.hashCode ^
       order.hashCode ^
+      parentId.hashCode ^
       Object.hashAll(tags);
 }
 

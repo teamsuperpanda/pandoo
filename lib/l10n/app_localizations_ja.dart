@@ -534,4 +534,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get save => '保存';
+
+  @override
+  String get addSubtask => 'サブタスクを追加';
+
+  @override
+  String get completeSubtasksTitle => 'サブタスクも完了しますか？';
+
+  @override
+  String get completeSubtasksAll => 'サブタスクを完了';
+
+  @override
+  String get completeOnlyItem => 'この項目のみ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'サブタスク$count件も削除されます。',
+      one: 'サブタスク1件も削除されます。',
+    );
+    return '$_temp0';
+  }
 }

@@ -538,4 +538,27 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get save => 'Uložiť';
+
+  @override
+  String get addSubtask => 'Pridať podúlohu';
+
+  @override
+  String get completeSubtasksTitle => 'Dokončiť podúlohy?';
+
+  @override
+  String get completeSubtasksAll => 'Dokončiť podúlohy';
+
+  @override
+  String get completeOnlyItem => 'Iba táto položka';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podúloh bude tiež odstránených.',
+      one: '1 podúloha bude tiež odstránená.',
+    );
+    return '$_temp0';
+  }
 }

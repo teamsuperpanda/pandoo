@@ -537,4 +537,27 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get save => 'Ruaj';
+
+  @override
+  String get addSubtask => 'Shto nëndetyrë';
+
+  @override
+  String get completeSubtasksTitle => 'Të plotësohen nëndetyrat?';
+
+  @override
+  String get completeSubtasksAll => 'Plotëso nëndetyrat';
+
+  @override
+  String get completeOnlyItem => 'Vetëm ky element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Edhe $count nëndetyra do të fshihen.',
+      one: 'Edhe 1 nëndetyrë do të fshihet.',
+    );
+    return '$_temp0';
+  }
 }

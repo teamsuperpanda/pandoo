@@ -537,4 +537,27 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get save => 'Хадгалах';
+
+  @override
+  String get addSubtask => 'Дэд даалгавар нэмэх';
+
+  @override
+  String get completeSubtasksTitle => 'Дэд даалгавруудыг дуусгах уу?';
+
+  @override
+  String get completeSubtasksAll => 'Дэд даалгавруудыг дуусгах';
+
+  @override
+  String get completeOnlyItem => 'Зөвхөн энэ зүйл';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дэд даалгавар ч бас устана.',
+      one: '1 дэд даалгавар ч бас устана.',
+    );
+    return '$_temp0';
+  }
 }

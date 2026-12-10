@@ -538,4 +538,27 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get save => 'जतन करा';
+
+  @override
+  String get addSubtask => 'उपकार्य जोडा';
+
+  @override
+  String get completeSubtasksTitle => 'उपकार्य पूर्ण करायचे?';
+
+  @override
+  String get completeSubtasksAll => 'उपकार्य पूर्ण करा';
+
+  @override
+  String get completeOnlyItem => 'फक्त हा आयटम';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count उपकार्य देखील हटवले जातील.',
+      one: '1 उपकार्य देखील हटवले जाईल.',
+    );
+    return '$_temp0';
+  }
 }

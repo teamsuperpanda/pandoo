@@ -531,6 +531,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get save => '保存';
+
+  @override
+  String get addSubtask => '添加子任务';
+
+  @override
+  String get completeSubtasksTitle => '完成子任务？';
+
+  @override
+  String get completeSubtasksAll => '完成子任务';
+
+  @override
+  String get completeOnlyItem => '仅此项目';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个子任务也将被删除。',
+      one: '1 个子任务也将被删除。',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -873,6 +896,29 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get save => '保存';
+
+  @override
+  String get addSubtask => '添加子任务';
+
+  @override
+  String get completeSubtasksTitle => '完成子任务？';
+
+  @override
+  String get completeSubtasksAll => '完成子任务';
+
+  @override
+  String get completeOnlyItem => '仅此项目';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个子任务也将被删除。',
+      one: '1 个子任务也将被删除。',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1215,6 +1261,29 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get save => '儲存';
+
+  @override
+  String get addSubtask => '新增子任務';
+
+  @override
+  String get completeSubtasksTitle => '完成子任務？';
+
+  @override
+  String get completeSubtasksAll => '完成子任務';
+
+  @override
+  String get completeOnlyItem => '僅此項目';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個子任務也會被刪除。',
+      one: '1 個子任務也會被刪除。',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1557,4 +1626,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get save => '儲存';
+
+  @override
+  String get addSubtask => '新增子任務';
+
+  @override
+  String get completeSubtasksTitle => '完成子任務？';
+
+  @override
+  String get completeSubtasksAll => '完成子任務';
+
+  @override
+  String get completeOnlyItem => '僅此項目';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個子任務也會被刪除。',
+      one: '1 個子任務也會被刪除。',
+    );
+    return '$_temp0';
+  }
 }

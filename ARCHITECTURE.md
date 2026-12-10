@@ -13,6 +13,7 @@ pandoo/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
 │   │   ├── tags.dart               # Tag normalisation, parsing and counting
+│   │   ├── subtasks.dart           # Child lookup, parent progress and block reorder
 │   │   ├── agenda.dart             # Today and upcoming selection by due day
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── item_order.dart        # Manual item ordering and normalization
@@ -54,8 +55,9 @@ pandoo/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search (with an
 │   │   │                            # optional note match), add item, due dates,
-│   │   │                            # priorities, notes, tags, drag-to-reorder,
-│   │   │                            # sorting and priority and tag filter chips
+│   │   │                            # priorities, notes, tags, subtasks,
+│   │   │                            # drag-to-reorder, sorting and priority and
+│   │   │                            # tag filter chips
 │   │   ├── tag_list_screen.dart     # Every tag with its item count, and the
 │   │   │                            # items carrying one across all lists
 │   │   ├── agenda_screen.dart       # Today and Upcoming tabs across all lists
@@ -144,7 +146,10 @@ dependency, no analytics SDK and no account system.
 **Description:** A local-first, offline todo list. Multiple lists with pinning,
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; a manual per-item order that a drag handle rewrites while the list is
-unsorted, with open rows always above completed ones; per-item due dates with an
+unsorted, with open rows always above completed ones; one level of subtasks, a
+child rendered indented under its parent with a `2 of 5 completed` progress
+line, a parent completion that offers to complete its children and a parent
+delete that removes them after naming how many; per-item due dates with an
 optional time and overdue, today and upcoming
 styling; none, low, medium and high priorities with a marker, an optional sort
 and filter chips; an optional multi-line note per item, hinted on the row and
@@ -187,7 +192,8 @@ adapters are committed, so `build_runner` is not part of the build.
   emoji, or null), `color` (an ARGB int, or null)
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
-  `order`, `tags`
+  `order`, `tags`, `parentId` (the id of the item this one is a subtask of, or
+  null at the top level; one level only)
 
 **Tags:** `core/tags.dart` owns the canonical form. A tag is trimmed, its inner
 whitespace collapsed to one space and lower-cased, so `Work`, ` work ` and
@@ -225,12 +231,13 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 8 (the current `backupSchemaVersion` is 8, adding the item
+`schemaVersion` 1 to 9 (the current `backupSchemaVersion` is 9, adding the item
 archive fields, the accent, the item priority, the item note, the item order,
-the item tags and then the list icon and colour; an item without a `priority`
-reads as none, one without a `note` as no note, one without an `order` takes
-its position in the document, one without `tags` as no tags and a list without
-an `icon` or `color` as the default look) and reads the document back; it
+the item tags, the list icon and colour and then the item `parentId`; an item
+without a `priority` reads as none, one without a `note` as no note, one
+without an `order` takes its position in the document, one without `tags` as no
+tags, one without a `parentId` as top level, and a list without an `icon` or
+`color` as the default look) and reads the document back; it
 powers the round-trip test and is the base for import. Imported tags go
 through `normalizeTags`, so a hand-edited file cannot store duplicates or an
 over-long tag.
@@ -404,7 +411,8 @@ items with their current insertion index so an existing list keeps its order.
 Version 8 added the item `tags` field, which decodes as an empty list when
 absent, so it has nothing to rewrite. Version 9 added the list `icon` and
 `color` fields, which decode as null (the default look) when absent, so it has
-nothing to rewrite either.
+nothing to rewrite either. Version 10 added the item `parentId` field, which
+decodes as null (top level) when absent, so it has nothing to rewrite.
 
 Rules for changing a model:
 

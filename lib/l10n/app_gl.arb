@@ -139,5 +139,10 @@
     "listIcon": "Icona",
     "listColor": "Cor",
     "listDefault": "Predeterminado",
-    "save": "Gardar"
+    "save": "Gardar",
+    "addSubtask": "Engadir subtarefa",
+    "completeSubtasksTitle": "Completar as subtarefas?",
+    "completeSubtasksAll": "Completar as subtarefas",
+    "completeOnlyItem": "Só este elemento",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarefa tamén se eliminará.} other{{count} subtarefas tamén se eliminarán.}}"
 }

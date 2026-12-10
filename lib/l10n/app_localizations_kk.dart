@@ -538,4 +538,27 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get save => 'Сақтау';
+
+  @override
+  String get addSubtask => 'Ішкі тапсырма қосу';
+
+  @override
+  String get completeSubtasksTitle => 'Ішкі тапсырмаларды аяқтау керек пе?';
+
+  @override
+  String get completeSubtasksAll => 'Ішкі тапсырмаларды аяқтау';
+
+  @override
+  String get completeOnlyItem => 'Тек осы элемент';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ішкі тапсырма да жойылады.',
+      one: '1 ішкі тапсырма да жойылады.',
+    );
+    return '$_temp0';
+  }
 }

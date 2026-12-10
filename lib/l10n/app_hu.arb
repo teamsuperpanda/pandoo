@@ -139,5 +139,10 @@
     "listIcon": "Ikon",
     "listColor": "Szín",
     "listDefault": "Alapértelmezett",
-    "save": "Mentés"
+    "save": "Mentés",
+    "addSubtask": "Részfeladat hozzáadása",
+    "completeSubtasksTitle": "Részfeladatok befejezése?",
+    "completeSubtasksAll": "Részfeladatok befejezése",
+    "completeOnlyItem": "Csak ez az elem",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 részfeladat is törlődik.} other{{count} részfeladat is törlődik.}}"
 }

@@ -538,4 +538,27 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get save => 'Uložit';
+
+  @override
+  String get addSubtask => 'Přidat podúkol';
+
+  @override
+  String get completeSubtasksTitle => 'Dokončit podúkoly?';
+
+  @override
+  String get completeSubtasksAll => 'Dokončit podúkoly';
+
+  @override
+  String get completeOnlyItem => 'Pouze tato položka';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podúkolů bude také smazáno.',
+      one: '1 podúkol bude také smazán.',
+    );
+    return '$_temp0';
+  }
 }

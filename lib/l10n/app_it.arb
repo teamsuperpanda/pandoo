@@ -139,5 +139,10 @@
     "listIcon": "Icona",
     "listColor": "Colore",
     "listDefault": "Predefinito",
-    "save": "Salva"
+    "save": "Salva",
+    "addSubtask": "Aggiungi sottoattività",
+    "completeSubtasksTitle": "Completare le sottoattività?",
+    "completeSubtasksAll": "Completa le sottoattività",
+    "completeOnlyItem": "Solo questo elemento",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 sottoattività verrà eliminata anch'essa.} other{{count} sottoattività verranno eliminate anch'esse.}}"
 }

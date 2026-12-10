@@ -538,4 +538,27 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get save => 'Зачувај';
+
+  @override
+  String get addSubtask => 'Додај подзадача';
+
+  @override
+  String get completeSubtasksTitle => 'Да се завршат подзадачите?';
+
+  @override
+  String get completeSubtasksAll => 'Заврши подзадачи';
+
+  @override
+  String get completeOnlyItem => 'Само оваа ставка';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count подзадачи исто така ќе бидат избришани.',
+      one: '1 подзадача исто така ќе биде избришана.',
+    );
+    return '$_temp0';
+  }
 }
