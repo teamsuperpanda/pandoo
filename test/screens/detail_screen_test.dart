@@ -2519,5 +2519,42 @@ void main() {
       expect(items.last.parentId, 'parent');
       expect(items.map((item) => item.order), [0, 1, 2]);
     });
+
+    testWidgets('a subtask row fits at a large text scale', (tester) async {
+      await seed(
+        items: [
+          TodoItem(
+            id: 'parent',
+            text: 'Clean the flat',
+            note: 'Every room',
+            priorityIndex: 3,
+          ),
+          TodoItem(
+            id: 'child',
+            text: 'Kitchen',
+            parentId: 'parent',
+            order: 1,
+            note: 'Wipe the counters',
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(3)),
+              child: const DetailScreen(listTitle: 'Chores'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('0 of 1 completed'), findsOneWidget);
+      expect(find.byKey(const Key('itemMenu-parent')), findsOneWidget);
+    });
   });
 }
