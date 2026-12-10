@@ -49,23 +49,48 @@ void main() {
       expect(buildListCsv(list), 'text,completed,dueDate\r\nlive,false,\r\n');
     });
 
-    test('writes the due date as an ISO 8601 UTC instant', () {
+    test('writes a date-only due date as its calendar date', () {
       final list = ListModel(
         name: 'Dated',
         order: 0,
         items: [
-          TodoItem(text: 'later', dueDate: DateTime(2026, 12, 9, 14, 30)),
+          TodoItem(text: 'today', dueDate: DateTime(2026, 12, 9)),
           TodoItem(text: 'undated'),
         ],
       );
 
-      final dueDate = DateTime(2026, 12, 9, 14, 30).toUtc().toIso8601String();
       expect(
         buildListCsv(list),
         'text,completed,dueDate\r\n'
-        'later,false,$dueDate\r\n'
+        'today,false,2026-12-09\r\n'
         'undated,false,\r\n',
       );
+    });
+
+    test('writes a timed due date as an ISO 8601 UTC instant', () {
+      final due = DateTime(2026, 12, 9, 14, 30);
+      final list = ListModel(
+        name: 'Dated',
+        order: 0,
+        items: [TodoItem(text: 'later', dueDate: due, hasDueTime: true)],
+      );
+
+      expect(
+        buildListCsv(list),
+        'text,completed,dueDate\r\n'
+        'later,false,${due.toUtc().toIso8601String()}\r\n',
+      );
+    });
+
+    test('a date-only due date survives a reader in another timezone', () {
+      final list = ListModel(
+        name: 'Dated',
+        order: 0,
+        items: [TodoItem(text: 'kept', dueDate: DateTime(2026))],
+      );
+
+      // Date alone, so a spreadsheet in any zone shows the day that was picked.
+      expect(buildListCsv(list), contains(',2026-01-01\r\n'));
     });
   });
 

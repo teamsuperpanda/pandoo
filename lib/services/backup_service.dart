@@ -6,6 +6,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -80,7 +81,10 @@ Map<String, Object?> buildBackupDocument({
                 'isCompleted': item.isCompleted,
                 'isArchived': item.isArchived,
                 'completedAt': item.completedAt?.toUtc().toIso8601String(),
-                'dueDate': item.dueDate?.toUtc().toIso8601String(),
+                'dueDate': serializeDueDate(
+                  item.dueDate,
+                  hasTime: item.hasDueTime,
+                ),
                 'hasDueTime': item.hasDueTime,
               },
           ],

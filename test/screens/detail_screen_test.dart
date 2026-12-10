@@ -1234,5 +1234,52 @@ void main() {
         item.dueDate,
       );
     });
+
+    testWidgets('announces the due date with the row', (tester) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 9));
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      expect(
+        find.bySemanticsLabel(RegExp('^Incomplete: Milk, Due date ')),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('the due date button fits at a large text scale', (
+      tester,
+    ) async {
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(3)),
+              child: const DetailScreen(listTitle: 'Shopping'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(Key('dueDateButton-${item.id}')), findsOneWidget);
+    });
   });
 }

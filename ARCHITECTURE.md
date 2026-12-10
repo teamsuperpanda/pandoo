@@ -70,7 +70,7 @@ pandoo/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           ├── app_snackbar.dart   # Error snackbar helper
 │           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
-├── test/                   # 51 Dart files: 46 test suites, 5 support files
+├── test/                   # 54 Dart files: 49 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers

@@ -43,6 +43,66 @@ void main() {
         DueDateStatus.upcoming,
       );
     });
+
+    test('a timed item is overdue once its time has passed', () {
+      final due = DateTime(2026, 12, 9, 9);
+
+      expect(
+        dueDateStatus(due, DateTime(2026, 12, 9, 8), hasTime: true),
+        DueDateStatus.today,
+      );
+      expect(
+        dueDateStatus(due, DateTime(2026, 12, 9, 20), hasTime: true),
+        DueDateStatus.overdue,
+      );
+      // Without a time the day alone decides, so 20:00 is still today.
+      expect(
+        dueDateStatus(due, DateTime(2026, 12, 9, 20)),
+        DueDateStatus.today,
+      );
+      expect(
+        dueDateStatus(due, DateTime(2026, 12, 8, 23), hasTime: true),
+        DueDateStatus.upcoming,
+      );
+    });
+  });
+
+  group('serializeDueDate', () {
+    test('keeps a date-only due date as its calendar day', () {
+      final picked = DateTime(2026, 12, 9);
+
+      final text = serializeDueDate(picked, hasTime: false);
+
+      expect(text, '2026-12-09');
+      expect(text, isNot(contains('T')));
+    });
+
+    test('writes a timed due date as an instant', () {
+      final due = DateTime(2026, 12, 9, 14, 30);
+
+      expect(
+        serializeDueDate(due, hasTime: true),
+        due.toUtc().toIso8601String(),
+      );
+      expect(serializeDueDate(null, hasTime: true), isNull);
+    });
+
+    test('a date-only value comes back on the same day', () {
+      final picked = DateTime(2026);
+
+      final restored = DateTime.parse(
+        serializeDueDate(picked, hasTime: false)!,
+      );
+
+      expect(restored, picked);
+      expect(restored.isUtc, isFalse);
+    });
+
+    test('an older instant still parses as the instant it was written', () {
+      final instant = DateTime.utc(2026, 12, 9, 14, 30);
+
+      expect(DateTime.parse(instant.toIso8601String()), instant);
+    });
   });
 
   group('sortedByDueDate', () {

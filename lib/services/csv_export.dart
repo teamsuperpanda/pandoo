@@ -3,6 +3,7 @@
 
 import 'dart:io';
 
+import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -13,7 +14,8 @@ import 'package:share_plus/share_plus.dart';
 /// carries no ids, no completion times and skips archived items.
 
 /// Columns written by [buildListCsv]: the text, whether it is completed, and
-/// the due date as an ISO 8601 UTC instant (empty when there is none).
+/// the due date (a calendar date when it has no time, an ISO 8601 UTC instant
+/// when it does, empty when there is none).
 const List<String> csvHeader = ['text', 'completed', 'dueDate'];
 
 /// Byte order mark so Excel detects UTF-8 instead of the local codepage.
@@ -28,7 +30,7 @@ String buildListCsv(ListModel list) {
         [
           item.text,
           '${item.isCompleted}',
-          item.dueDate?.toUtc().toIso8601String() ?? '',
+          serializeDueDate(item.dueDate, hasTime: item.hasDueTime) ?? '',
         ],
   ];
   return '${rows.map((row) => row.map(_quoteField).join(',')).join('\r\n')}\r\n';

@@ -20,6 +20,13 @@ import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 
+/// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
+/// label rather than per row per frame.
+final _dateFormats = <String, DateFormat>{};
+
+DateFormat _dateFormatFor(String locale) =>
+    _dateFormats.putIfAbsent(locale, () => DateFormat.yMMMd(locale));
+
 class DetailScreen extends StatefulWidget {
   const DetailScreen({
     required this.listTitle,
@@ -649,7 +656,7 @@ class _TodoListViewState extends State<_TodoListView> {
       dueDate,
       hasTime: hasTime,
     );
-    if (result is StorageFailure) {
+    if (result is! StorageSuccess) {
       _showStorageError();
       return false;
     }
@@ -836,6 +843,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
   late final TextEditingController _controller;
   late final FocusNode _editFocusNode;
   late final AnimationController _completion;
+  Timer? _dayChangeTimer;
 
   @override
   void initState() {
@@ -846,6 +854,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
       vsync: this,
       duration: _completionDuration,
     );
+    _scheduleDayChange();
   }
 
   @override
@@ -854,10 +863,30 @@ class _TodoItemTileState extends State<_TodoItemTile>
     if (oldWidget.isCompleted != widget.isCompleted) {
       _completion.value = widget.isCompleted ? 1 : 0;
     }
+    if (oldWidget.dueDate != widget.dueDate ||
+        oldWidget.hasDueTime != widget.hasDueTime) {
+      _scheduleDayChange();
+    }
+  }
+
+  /// The due-date colour is judged against today, so a row left open past
+  /// midnight has to repaint itself rather than wait for a rebuild.
+  void _scheduleDayChange() {
+    _dayChangeTimer?.cancel();
+    if (widget.dueDate == null) return;
+    final now = DateTime.now();
+    _dayChangeTimer = Timer(
+      DateTime(now.year, now.month, now.day + 1).difference(now),
+      () {
+        if (mounted) setState(() {});
+        _scheduleDayChange();
+      },
+    );
   }
 
   @override
   void dispose() {
+    _dayChangeTimer?.cancel();
     _completion.dispose();
     _controller.dispose();
     _editFocusNode.dispose();
@@ -918,8 +947,9 @@ class _TodoItemTileState extends State<_TodoItemTile>
 
   String _formatDueDate(BuildContext context) {
     final local = widget.dueDate!.toLocal();
-    final locale = Localizations.localeOf(context).toString();
-    final date = DateFormat.yMMMd(locale).format(local);
+    final date = _dateFormatFor(
+      Localizations.localeOf(context).toString(),
+    ).format(local);
     if (!widget.hasDueTime) return date;
     final time = MaterialLocalizations.of(
       context,
@@ -928,7 +958,11 @@ class _TodoItemTileState extends State<_TodoItemTile>
   }
 
   Color _dueDateColor(ColorScheme colors) {
-    return switch (dueDateStatus(widget.dueDate!, DateTime.now())) {
+    return switch (dueDateStatus(
+      widget.dueDate!,
+      DateTime.now(),
+      hasTime: widget.hasDueTime,
+    )) {
       DueDateStatus.overdue => colors.error,
       DueDateStatus.today => colors.primary,
       DueDateStatus.upcoming => colors.onSurfaceVariant,
@@ -938,11 +972,22 @@ class _TodoItemTileState extends State<_TodoItemTile>
   Future<void> _pickDueDate() async {
     final now = DateTime.now();
     final current = widget.dueDate?.toLocal();
+    final firstDate = DateTime(now.year - 5);
+    final lastDate = DateTime(now.year + 20);
+    // An item can hold a date outside the picker window; the picker asserts on
+    // an initial date it would not let the user scroll to.
+    final initialDate = current == null
+        ? now
+        : current.isBefore(firstDate)
+        ? firstDate
+        : current.isAfter(lastDate)
+        ? lastDate
+        : current;
     final picked = await showDatePicker(
       context: context,
-      initialDate: current ?? now,
-      firstDate: DateTime(now.year - 5),
-      lastDate: DateTime(now.year + 20),
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
     );
     if (picked == null || !mounted) return;
     final time = widget.hasDueTime && current != null
@@ -1059,19 +1104,26 @@ class _TodoItemTileState extends State<_TodoItemTile>
             ),
             Row(
               children: [
-                TextButton.icon(
-                  key: Key('dueDateButton-${widget.itemId}'),
-                  onPressed: () => unawaited(_pickDueDate()),
-                  icon: const Icon(Icons.event),
-                  label: Text(
-                    widget.dueDate == null
-                        ? l10n.dueDate
-                        : _formatDueDate(context),
-                    style: widget.dueDate == null
-                        ? null
-                        : TextStyle(
-                            color: _dueDateColor(Theme.of(context).colorScheme),
-                          ),
+                Flexible(
+                  child: TextButton.icon(
+                    key: Key('dueDateButton-${widget.itemId}'),
+                    onPressed: () => unawaited(_pickDueDate()),
+                    icon: const Icon(Icons.event),
+                    label: Text(
+                      widget.dueDate == null
+                          ? l10n.dueDate
+                          : _formatDueDate(context),
+                      // Shrinks and wraps beside the two buttons instead of
+                      // overflowing at a large text scale.
+                      softWrap: true,
+                      style: widget.dueDate == null
+                          ? null
+                          : TextStyle(
+                              color: _dueDateColor(
+                                Theme.of(context).colorScheme,
+                              ),
+                            ),
+                    ),
                   ),
                 ),
                 if (widget.dueDate != null) ...[
@@ -1120,10 +1172,16 @@ class _TodoItemTileState extends State<_TodoItemTile>
         animation: _completion,
         builder: (context, _) {
           final completed = widget.isCompleted || _completion.value > 0;
+          final l10n = context.l10n;
+          final base = completed
+              ? l10n.completedItemLabel(widget.title)
+              : l10n.incompleteItemLabel(widget.title);
           return Semantics(
-            label: completed
-                ? context.l10n.completedItemLabel(widget.title)
-                : context.l10n.incompleteItemLabel(widget.title),
+            // The row hides its children from the reader, so the subtitle has
+            // to be part of the label or a due date goes unannounced.
+            label: widget.dueDate == null
+                ? base
+                : '$base, ${l10n.dueDate} ${_formatDueDate(context)}',
             checked: completed,
             onTap: () => unawaited(_toggle()),
             onLongPress: _startEditing,
