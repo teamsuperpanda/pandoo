@@ -417,6 +417,18 @@ class AppLocalizationsMs extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Tarikh akhir';
+
+  @override
+  String get dueTime => 'Masa tarikh akhir';
+
+  @override
+  String get clearDueDate => 'Kosongkan tarikh akhir';
+
+  @override
+  String get sortByDueDate => 'Isih mengikut tarikh akhir';
+
+  @override
   String get showArchived => 'Tunjukkan yang diarkibkan';
 
   @override

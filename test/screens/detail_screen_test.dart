@@ -1089,4 +1089,197 @@ void main() {
       expect(_hasFadingRow(tester), isFalse);
     });
   });
+
+  group('DetailScreen due dates', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    double rowTop(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text)).dy;
+
+    testWidgets('a picked date is saved and shown on the row', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('dueDateButton-${item.id}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      final today = DateTime.now();
+      final saved = StorageService().getList('Shopping')!.items.single;
+      expect(saved.dueDate, DateTime(today.year, today.month, today.day));
+      expect(saved.hasDueTime, isFalse);
+
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('dueDateLabel-${item.id}')), findsOneWidget);
+    });
+
+    testWidgets('the time picker keeps the day and adds the time', (
+      tester,
+    ) async {
+      final today = DateTime.now();
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(today.year, today.month, today.day, 14, 30),
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      final saved = StorageService().getList('Shopping')!.items.single;
+      expect(saved.dueDate, item.dueDate);
+      expect(saved.hasDueTime, isTrue);
+    });
+
+    testWidgets('clearing the date removes it from the row', (tester) async {
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(Key('dueDateLabel-${item.id}')), findsOneWidget);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+
+      final saved = StorageService().getList('Shopping')!.items.single;
+      expect(saved.dueDate, isNull);
+      expect(saved.hasDueTime, isFalse);
+      expect(find.byKey(Key('dueDateLabel-${item.id}')), findsNothing);
+    });
+
+    testWidgets('the menu sorts open items by due date', (tester) async {
+      final today = DateTime.now();
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'No date'),
+            TodoItem(
+              text: 'Later',
+              dueDate: today.add(const Duration(days: 2)),
+            ),
+            TodoItem(text: 'Sooner', dueDate: today),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      expect(rowTop(tester, 'No date'), lessThan(rowTop(tester, 'Later')));
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(CheckedPopupMenuItem<void>));
+      await tester.pumpAndSettle();
+
+      expect(rowTop(tester, 'Sooner'), lessThan(rowTop(tester, 'Later')));
+      expect(rowTop(tester, 'Later'), lessThan(rowTop(tester, 'No date')));
+    });
+
+    testWidgets('a failed write keeps the old date and reports it', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 9));
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+      mockBox.putError = StateError('disk full');
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.dueDate,
+        item.dueDate,
+      );
+    });
+
+    testWidgets('announces the due date with the row', (tester) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 9));
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      expect(
+        find.bySemanticsLabel(RegExp('^Incomplete: Milk, Due date ')),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('the due date button fits at a large text scale', (
+      tester,
+    ) async {
+      final item = TodoItem(
+        text: 'Milk',
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(3)),
+              child: const DetailScreen(listTitle: 'Shopping'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(Key('dueDateButton-${item.id}')), findsOneWidget);
+    });
+  });
 }

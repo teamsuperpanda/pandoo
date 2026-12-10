@@ -190,6 +190,100 @@ void main() {
       }
     }, timeout: const Timeout(Duration(seconds: 30)));
 
+    test('round-trips a timed due date as a UTC instant', () {
+      final due = DateTime(2026, 12, 9, 14, 30);
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Dated',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', dueDate: due, hasDueTime: true),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 4,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['dueDate'], due.toUtc().toIso8601String());
+      expect((exported.first as Map)['hasDueTime'], isTrue);
+
+      final parsed = parseBackup(jsonEncode(document));
+      final items = parsed.lists.single.items;
+      expect(items.first.dueDate, due.toUtc());
+      expect(items.first.dueDate!.toLocal(), due);
+      expect(items.first.hasDueTime, isTrue);
+      expect(items.last.dueDate, isNull);
+      expect(items.last.hasDueTime, isFalse);
+    });
+
+    test('round-trips a date-only due date as a calendar date', () {
+      final due = DateTime(2026);
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Dated',
+            order: 0,
+            items: [TodoItem(text: 'Milk', dueDate: due)],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 4,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.single as Map)['dueDate'], '2026-01-01');
+
+      // A restore in another timezone still lands on 1 January.
+      final restored = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(restored.single.dueDate, due);
+      expect(restored.single.hasDueTime, isFalse);
+    });
+
+    test('still imports a date-only due date saved as an instant', () {
+      final due = DateTime(2026, 12, 9, 14, 30);
+      final document = <String, Object?>{
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'hiveSchemaVersion': 4,
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Dated',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-1',
+                'text': 'Milk',
+                'isCompleted': false,
+                'isArchived': false,
+                'completedAt': null,
+                'dueDate': due.toUtc().toIso8601String(),
+                'hasDueTime': true,
+              },
+            ],
+          },
+        ],
+      };
+
+      final restored = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(restored.single.dueDate, due.toUtc());
+      expect(restored.single.hasDueTime, isTrue);
+    });
+
     test(
       'backupFileName includes the export date and an optional sequence',
       () {

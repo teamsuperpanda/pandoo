@@ -417,6 +417,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
+
+  @override
   String get showArchived => 'Show archived';
 
   @override
@@ -643,6 +655,18 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -873,6 +897,18 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
+
+  @override
   String get showArchived => 'Show archived';
 
   @override
@@ -1099,6 +1135,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -1329,6 +1377,18 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
+
+  @override
   String get showArchived => 'Show archived';
 
   @override
@@ -1557,6 +1617,18 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get firstRunSkip => 'Skip';
 
   @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
+
+  @override
   String get showArchived => 'Show archived';
 
   @override
@@ -1783,6 +1855,18 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueTime => 'Due time';
+
+  @override
+  String get clearDueDate => 'Clear due date';
+
+  @override
+  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';

@@ -417,6 +417,18 @@ class AppLocalizationsFil extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Petsa ng takdang araw';
+
+  @override
+  String get dueTime => 'Oras ng takdang araw';
+
+  @override
+  String get clearDueDate => 'Alisin ang takdang araw';
+
+  @override
+  String get sortByDueDate => 'Ayusin ayon sa takdang araw';
+
+  @override
   String get showArchived => 'Ipakita ang naka-archive';
 
   @override

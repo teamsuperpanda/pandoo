@@ -412,6 +412,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止时间';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
+
+  @override
   String get showArchived => '显示已归档';
 
   @override
@@ -646,6 +658,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '无结果';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止时间';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '显示已归档';
@@ -884,6 +908,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get noResultsTitle => '沒有結果';
 
   @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止時間';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '按截止日期排序';
+
+  @override
   String get showArchived => '顯示已封存';
 
   @override
@@ -1118,6 +1154,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String get dueDate => '截止日期';
+
+  @override
+  String get dueTime => '截止時間';
+
+  @override
+  String get clearDueDate => '清除截止日期';
+
+  @override
+  String get sortByDueDate => '依截止日期排序';
 
   @override
   String get showArchived => '顯示已封存';

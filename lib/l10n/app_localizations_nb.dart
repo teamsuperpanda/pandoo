@@ -417,6 +417,18 @@ class AppLocalizationsNb extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Forfallsdato';
+
+  @override
+  String get dueTime => 'Forfallstid';
+
+  @override
+  String get clearDueDate => 'Fjern forfallsdato';
+
+  @override
+  String get sortByDueDate => 'Sorter etter forfallsdato';
+
+  @override
   String get showArchived => 'Vis arkiverte';
 
   @override

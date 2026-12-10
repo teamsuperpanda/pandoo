@@ -416,6 +416,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Bitiş tarihi';
+
+  @override
+  String get dueTime => 'Bitiş saati';
+
+  @override
+  String get clearDueDate => 'Bitiş tarihini temizle';
+
+  @override
+  String get sortByDueDate => 'Bitiş tarihine göre sırala';
+
+  @override
   String get showArchived => 'Arşivlenenleri göster';
 
   @override

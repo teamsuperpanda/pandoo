@@ -416,6 +416,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get dueTime => 'وقت الاستحقاق';
+
+  @override
+  String get clearDueDate => 'مسح تاريخ الاستحقاق';
+
+  @override
+  String get sortByDueDate => 'الترتيب حسب تاريخ الاستحقاق';
+
+  @override
   String get showArchived => 'إظهار المؤرشفة';
 
   @override

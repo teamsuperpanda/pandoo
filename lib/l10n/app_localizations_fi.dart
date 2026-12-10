@@ -419,6 +419,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Eräpäivä';
+
+  @override
+  String get dueTime => 'Eräpäivän kellonaika';
+
+  @override
+  String get clearDueDate => 'Poista eräpäivä';
+
+  @override
+  String get sortByDueDate => 'Lajittele eräpäivän mukaan';
+
+  @override
   String get showArchived => 'Näytä arkistoidut';
 
   @override

@@ -416,6 +416,18 @@ class AppLocalizationsHe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'תאריך יעד';
+
+  @override
+  String get dueTime => 'שעת יעד';
+
+  @override
+  String get clearDueDate => 'נקה תאריך יעד';
+
+  @override
+  String get sortByDueDate => 'מיון לפי תאריך יעד';
+
+  @override
   String get showArchived => 'הצג פריטים בארכיון';
 
   @override

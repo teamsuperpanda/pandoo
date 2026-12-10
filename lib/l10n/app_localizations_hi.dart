@@ -417,6 +417,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'नियत तारीख';
+
+  @override
+  String get dueTime => 'नियत समय';
+
+  @override
+  String get clearDueDate => 'नियत तारीख हटाएं';
+
+  @override
+  String get sortByDueDate => 'नियत तारीख के अनुसार क्रमबद्ध करें';
+
+  @override
   String get showArchived => 'संग्रहीत दिखाएं';
 
   @override

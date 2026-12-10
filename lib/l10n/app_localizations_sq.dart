@@ -418,6 +418,18 @@ class AppLocalizationsSq extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Data e afatit';
+
+  @override
+  String get dueTime => 'Ora e afatit';
+
+  @override
+  String get clearDueDate => 'Pastro datën e afatit';
+
+  @override
+  String get sortByDueDate => 'Rendit sipas datës së afatit';
+
+  @override
   String get showArchived => 'Shfaq të arkivuara';
 
   @override

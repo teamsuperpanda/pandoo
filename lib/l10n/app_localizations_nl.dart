@@ -419,6 +419,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Vervaldatum';
+
+  @override
+  String get dueTime => 'Vervaltijd';
+
+  @override
+  String get clearDueDate => 'Vervaldatum wissen';
+
+  @override
+  String get sortByDueDate => 'Sorteren op vervaldatum';
+
+  @override
   String get showArchived => 'Gearchiveerde tonen';
 
   @override

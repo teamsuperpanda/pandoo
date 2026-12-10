@@ -28,4 +28,29 @@ void main() {
     await StorageService().init(testPath: hiveDir!.path);
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
+
+  test('a due date survives a reopen and the schema advances from 3', () async {
+    final storage = StorageService();
+    await storage.addList('Dated');
+    await storage.addItemToList('Dated', 'Milk');
+    final id = storage.getList('Dated')!.items.single.id;
+    await storage.setItemDueDate(
+      'Dated',
+      id,
+      DateTime(2026, 12, 9, 14, 30),
+      hasTime: true,
+    );
+    await storage.close();
+
+    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+    await meta.put('schema_version', 3);
+    await meta.close();
+
+    await StorageService().init(testPath: hiveDir!.path);
+
+    final item = StorageService().getList('Dated')!.items.single;
+    expect(item.dueDate, DateTime(2026, 12, 9, 14, 30));
+    expect(item.hasDueTime, isTrue);
+    expect(StorageService().schemaVersion, currentSchemaVersion);
+  });
 }

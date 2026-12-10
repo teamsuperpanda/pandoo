@@ -419,6 +419,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
+
+  @override
   String get showArchived => 'Afficher les archivés';
 
   @override
@@ -662,6 +674,18 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get noResultsTitle => 'Aucun résultat';
 
   @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
+
+  @override
   String get showArchived => 'Afficher les archivés';
 
   @override
@@ -903,6 +927,18 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get noResultsTitle => 'Aucun résultat';
+
+  @override
+  String get dueDate => 'Date d\'échéance';
+
+  @override
+  String get dueTime => 'Heure d\'échéance';
+
+  @override
+  String get clearDueDate => 'Effacer la date d\'échéance';
+
+  @override
+  String get sortByDueDate => 'Trier par date d\'échéance';
 
   @override
   String get showArchived => 'Afficher les archivés';

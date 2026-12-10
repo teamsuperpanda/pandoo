@@ -419,6 +419,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Срок';
+
+  @override
+  String get dueTime => 'Время срока';
+
+  @override
+  String get clearDueDate => 'Очистить срок';
+
+  @override
+  String get sortByDueDate => 'Сортировать по сроку';
+
+  @override
   String get showArchived => 'Показать архивные';
 
   @override

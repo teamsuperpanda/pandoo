@@ -419,6 +419,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Data de vencimento';
+
+  @override
+  String get dueTime => 'Hora de vencimento';
+
+  @override
+  String get clearDueDate => 'Limpar data de vencimento';
+
+  @override
+  String get sortByDueDate => 'Ordenar por data de vencimento';
+
+  @override
   String get showArchived => 'Mostrar arquivados';
 
   @override
@@ -662,6 +674,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get noResultsTitle => 'Nenhum resultado';
 
   @override
+  String get dueDate => 'Data de vencimento';
+
+  @override
+  String get dueTime => 'Hora de vencimento';
+
+  @override
+  String get clearDueDate => 'Limpar data de vencimento';
+
+  @override
+  String get sortByDueDate => 'Ordenar por data de vencimento';
+
+  @override
   String get showArchived => 'Mostrar arquivados';
 
   @override
@@ -903,6 +927,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get noResultsTitle => 'Nenhum resultado';
+
+  @override
+  String get dueDate => 'Data de vencimento';
+
+  @override
+  String get dueTime => 'Hora de vencimento';
+
+  @override
+  String get clearDueDate => 'Limpar data de vencimento';
+
+  @override
+  String get sortByDueDate => 'Ordenar por data de vencimento';
 
   @override
   String get showArchived => 'Mostrar arquivados';

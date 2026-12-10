@@ -419,6 +419,18 @@ class AppLocalizationsCs extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Termín';
+
+  @override
+  String get dueTime => 'Čas termínu';
+
+  @override
+  String get clearDueDate => 'Vymazat termín';
+
+  @override
+  String get sortByDueDate => 'Seřadit podle termínu';
+
+  @override
   String get showArchived => 'Zobrazit archivované';
 
   @override

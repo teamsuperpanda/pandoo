@@ -418,6 +418,18 @@ class AppLocalizationsMn extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Хугацаа';
+
+  @override
+  String get dueTime => 'Хугацааны цаг';
+
+  @override
+  String get clearDueDate => 'Хугацааг арилгах';
+
+  @override
+  String get sortByDueDate => 'Хугацаагаар эрэмбэлэх';
+
+  @override
   String get showArchived => 'Архивласануудыг харуулах';
 
   @override

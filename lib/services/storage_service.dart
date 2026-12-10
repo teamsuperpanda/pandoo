@@ -120,6 +120,13 @@ class StorageService {
     required bool archived,
   }) => _items.setArchived(listName, itemId, archived: archived);
 
+  Future<StorageResult> setItemDueDate(
+    String listName,
+    String itemId,
+    DateTime? dueDate, {
+    required bool hasTime,
+  }) => _items.setDueDate(listName, itemId, dueDate, hasTime: hasTime);
+
   Future<void> close() => _store.close();
 
   @visibleForTesting

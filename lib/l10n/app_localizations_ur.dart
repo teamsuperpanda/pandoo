@@ -417,6 +417,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'آخری تاریخ';
+
+  @override
+  String get dueTime => 'آخری وقت';
+
+  @override
+  String get clearDueDate => 'آخری تاریخ صاف کریں';
+
+  @override
+  String get sortByDueDate => 'آخری تاریخ کے مطابق ترتیب دیں';
+
+  @override
   String get showArchived => 'محفوظ شدہ دکھائیں';
 
   @override

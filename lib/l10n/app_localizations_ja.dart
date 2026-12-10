@@ -415,6 +415,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => '期日';
+
+  @override
+  String get dueTime => '期日の時刻';
+
+  @override
+  String get clearDueDate => '期日をクリア';
+
+  @override
+  String get sortByDueDate => '期日で並べ替え';
+
+  @override
   String get showArchived => 'アーカイブ済みを表示';
 
   @override

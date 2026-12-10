@@ -417,6 +417,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Förfallodatum';
+
+  @override
+  String get dueTime => 'Förfallotid';
+
+  @override
+  String get clearDueDate => 'Rensa förfallodatum';
+
+  @override
+  String get sortByDueDate => 'Sortera efter förfallodatum';
+
+  @override
   String get showArchived => 'Visa arkiverade';
 
   @override

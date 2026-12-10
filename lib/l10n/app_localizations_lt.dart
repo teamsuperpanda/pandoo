@@ -418,6 +418,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Terminas';
+
+  @override
+  String get dueTime => 'Termino laikas';
+
+  @override
+  String get clearDueDate => 'Išvalyti terminą';
+
+  @override
+  String get sortByDueDate => 'Rikiuoti pagal terminą';
+
+  @override
   String get showArchived => 'Rodyti archyvuotus';
 
   @override

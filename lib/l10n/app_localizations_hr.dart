@@ -418,6 +418,18 @@ class AppLocalizationsHr extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Rok dospijeća';
+
+  @override
+  String get dueTime => 'Vrijeme dospijeća';
+
+  @override
+  String get clearDueDate => 'Očisti rok dospijeća';
+
+  @override
+  String get sortByDueDate => 'Sortiraj po roku dospijeća';
+
+  @override
   String get showArchived => 'Prikaži arhivirane';
 
   @override

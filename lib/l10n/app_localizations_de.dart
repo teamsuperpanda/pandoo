@@ -419,6 +419,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Fälligkeitsdatum';
+
+  @override
+  String get dueTime => 'Fälligkeitszeit';
+
+  @override
+  String get clearDueDate => 'Fälligkeitsdatum entfernen';
+
+  @override
+  String get sortByDueDate => 'Nach Fälligkeitsdatum sortieren';
+
+  @override
   String get showArchived => 'Archivierte anzeigen';
 
   @override

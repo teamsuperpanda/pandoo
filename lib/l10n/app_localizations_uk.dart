@@ -418,6 +418,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Термін';
+
+  @override
+  String get dueTime => 'Час терміну';
+
+  @override
+  String get clearDueDate => 'Очистити термін';
+
+  @override
+  String get sortByDueDate => 'Сортувати за терміном';
+
+  @override
   String get showArchived => 'Показати архівовані';
 
   @override

@@ -10,6 +10,7 @@ pandoo/
 ├── lib/                    # Application source
 │   ├── main.dart           # Entry point, service init, splash screen, MaterialApp
 │   ├── core/
+│   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
 │   │   ├── startup.dart           # Startup recovery result and helpers
@@ -43,7 +44,8 @@ pandoo/
 │   │   └── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
 │   ├── screens/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
-│   │   ├── detail.dart              # Todo items for one list, search, add item
+│   │   ├── detail.dart              # Todo items for one list, search, add item,
+│   │   │                            # due dates, sort by due date
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
@@ -68,11 +70,11 @@ pandoo/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           ├── app_snackbar.dart   # Error snackbar helper
 │           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
-├── test/                   # 48 Dart files: 43 test suites, 5 support files
+├── test/                   # 54 Dart files: 49 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
-│   ├── core/               # List ordering, deep link, startup and theme tests
+│   ├── core/               # Due date, list ordering, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
@@ -119,7 +121,8 @@ dependency, no analytics SDK and no account system.
 
 **Description:** A local-first, offline todo list. Multiple lists with pinning,
 drag reordering and swipe actions; per-list search; add, complete and delete
-items; light and dark themes; 75 locales; an optional FAB animation.
+items; per-item due dates with an optional time and overdue, today and upcoming
+styling; light and dark themes; 75 locales; an optional FAB animation.
 
 **Technologies:** Flutter 3.44+, Dart 3.12+, `hive_ce` (Hive 2 format),
 Material 3, the bundled Inter font.
@@ -154,14 +157,15 @@ adapters are committed, so `build_runner` is not part of the build.
 **Schemas:**
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
   `order`, `pinned`
-- `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`
+- `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
+  `dueDate`, `hasDueTime`
 - `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
 with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
-`isArchived` and `completedAt`) and
+`isArchived`, `completedAt`, `dueDate` and `hasDueTime`) and
 encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
 thread. `hiveSchemaVersion` records the storage schema version the data was
 written under, so an import can run migrations from there instead of from 0.
@@ -181,12 +185,13 @@ item archive fields and then the accent) and reads the document back; it powers 
 test and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
-(`text`, `completed`, CRLF line ends, fields quoted when they hold a comma,
-quote or line break) as UTF-8 with a BOM so Excel picks the right encoding. The
-file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents directory and goes to
-the share sheet from the detail screen's overflow menu. The JSON backup stays
-the restore format; CSV is the one-way exit and carries no ids or timestamps
-(even though `TodoItem` now stores `completedAt`) and skips archived items.
+(`text`, `completed`, `dueDate`, CRLF line ends, fields quoted when they hold a
+comma, quote or line break) as UTF-8 with a BOM so Excel picks the right
+encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when the
+item has none. The file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents
+directory and goes to the share sheet from the detail screen's overflow menu.
+The JSON backup stays the restore format; CSV is the one-way exit and carries
+no ids or completion times and skips archived items.
 
 ### 3.3. Theme Engine
 
@@ -255,7 +260,9 @@ that promise honest.
 The `meta` box stores an integer `schema_version`. `StorageService.init` opens
 the quarantine-safe `lists` box and `meta`, then runs the ordered migrations in
 `lib/services/schema_migration.dart` before anything reads the data. Version 3
-rewrites the `lists` box from list-name keys to list-id keys.
+rewrites the `lists` box from list-name keys to list-id keys. Version 4 added
+the item due date fields, which decode as empty when absent, so it has nothing
+to rewrite.
 
 Rules for changing a model:
 
@@ -306,7 +313,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 48 Dart files under `test/`: 43 `*_test.dart` suites covering
+- **Tests:** 51 Dart files under `test/`: 46 `*_test.dart` suites covering
   core, models, adapters, services, schema migrations, the Hive 2 to `hive_ce`
   fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
   large-library benchmark, plus 5 support files (the Hive and l10n helpers, the

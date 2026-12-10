@@ -417,6 +417,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Ngày đến hạn';
+
+  @override
+  String get dueTime => 'Giờ đến hạn';
+
+  @override
+  String get clearDueDate => 'Xóa ngày đến hạn';
+
+  @override
+  String get sortByDueDate => 'Sắp xếp theo ngày đến hạn';
+
+  @override
   String get showArchived => 'Hiển thị mục đã lưu trữ';
 
   @override

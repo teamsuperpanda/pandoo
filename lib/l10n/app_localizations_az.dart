@@ -418,6 +418,18 @@ class AppLocalizationsAz extends AppLocalizations {
   String get clearSearch => 'Clear search';
 
   @override
+  String get dueDate => 'Son tarix';
+
+  @override
+  String get dueTime => 'Son vaxt';
+
+  @override
+  String get clearDueDate => 'Son tarixi sil';
+
+  @override
+  String get sortByDueDate => 'Son tarixə görə çeşidlə';
+
+  @override
   String get showArchived => 'Arxivlənmişləri göstər';
 
   @override
