@@ -4,8 +4,10 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/deep_link_service.dart';
 import 'package:pandoo/services/notifications/notification_scheduler.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
+import 'package:pandoo/services/storage_service.dart';
 
 import '../../helpers/fake_notification_scheduler.dart';
+import '../../widgets/helpers/mock_box.dart';
 
 class _FailingScheduler extends FakeNotificationScheduler {
   @override
@@ -150,6 +152,40 @@ void main() {
       await service.cancelItem(item.id);
 
       expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+    });
+  });
+
+  group('syncList', () {
+    test('a rename moves every reminder to the new list name', () async {
+      final item = timedItem();
+      final list = ListModel(
+        name: 'Groceries',
+        order: 0,
+        items: [
+          item,
+          TodoItem(text: 'Milk'),
+        ],
+      );
+
+      await service.syncList(list);
+
+      expect(scheduler.scheduled.single.title, 'Groceries');
+      expect(scheduler.scheduled.single.payload, 'pandoo://list/Groceries');
+    });
+  });
+
+  group('syncAll', () {
+    test('an item that predates reminders gets one on the sweep', () async {
+      final item = timedItem();
+      final mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+
+      await service.syncAll();
+
+      expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
     });
   });
 

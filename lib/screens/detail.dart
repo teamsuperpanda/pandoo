@@ -546,6 +546,10 @@ class _DetailScreenState extends State<DetailScreen> {
           setState(() {
             _currentListTitle = newName;
           });
+          final renamed = _storage.getList(newName);
+          if (renamed != null) {
+            await NotificationService().syncList(renamed);
+          }
       }
     }
   }
@@ -993,19 +997,10 @@ class _TodoListViewState extends State<_TodoListView> {
     );
   }
 
-  /// Asks once a timed item is saved, and falls back to the OS settings when
-  /// the user has already declined.
+  /// Asks once a timed item is saved, unless the user has already declined.
   Future<void> _promptForNotifications() async {
-    final notifications = NotificationService();
-    if (await notifications.notificationsEnabled()) return;
-    if (!mounted) return;
-    final turnOn = await showDialog<bool>(
-      context: context,
-      builder: (_) => const NotificationPermissionDialog(),
-    );
-    if (turnOn != true) return;
-    if (await notifications.requestPermission()) return;
-    await notifications.openSettings();
+    if (NotificationService().permissionDeclined) return;
+    await promptForNotificationPermission(context);
   }
 
   Widget _buildState() {
@@ -1146,7 +1141,9 @@ class _TodoListViewState extends State<_TodoListView> {
                     message: context.l10n.storageErrorMessage,
                   );
                 }
+                return;
               }
+              await _syncNotification(_itemById(item.id));
             },
           ),
         ),
@@ -1576,18 +1573,18 @@ class _TodoItemTileState extends State<_TodoItemTile>
       lastDate: lastDate,
     );
     if (picked == null || !mounted) return;
-    final time = widget.hasDueTime && current != null
-        ? TimeOfDay.fromDateTime(current)
-        : null;
+    // A due date earns a reminder only with a time, so the picker asks for one
+    // next and drops the edit when either step is cancelled.
+    final time = await showTimePicker(
+      context: context,
+      initialTime: widget.hasDueTime && current != null
+          ? TimeOfDay.fromDateTime(current)
+          : const TimeOfDay(hour: 9, minute: 0),
+    );
+    if (time == null || !mounted) return;
     await widget.onSetDueDate(
-      DateTime(
-        picked.year,
-        picked.month,
-        picked.day,
-        time?.hour ?? 0,
-        time?.minute ?? 0,
-      ),
-      hasTime: time != null,
+      DateTime(picked.year, picked.month, picked.day, time.hour, time.minute),
+      hasTime: true,
     );
   }
 

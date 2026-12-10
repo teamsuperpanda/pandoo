@@ -33,6 +33,7 @@ void main() async {
 
   if (startupError == null) {
     await NotificationService().init();
+    unawaited(NotificationService().syncAll());
     runApp(const MyApp());
   } else {
     runApp(StartupErrorApp(diagnostics: startupError));

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
+import 'package:pandoo/dialog/notification_permission_dialog.dart';
 import 'package:pandoo/dialog/settings/import_preview_dialog.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
 import 'package:pandoo/dialog/settings/settings_backup_section.dart';
@@ -15,6 +16,7 @@ import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/about_screen.dart';
 import 'package:pandoo/services/backup_service.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -285,6 +287,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
         if (!mounted) return;
       }
       _showSnackBar(title: l10n.importCompleteTitle, message: message);
+      // Imported items may carry a due time, so give them their reminders now.
+      unawaited(NotificationService().syncAll());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');
       if (!mounted) return;
@@ -312,6 +316,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
       if (mounted) setState(() => _importing = false);
     }
   }
+
+  /// The prompt every timed save would ask, offered on request after a
+  /// decline.
+  Future<void> _openNotifications() => promptForNotificationPermission(context);
 
   void _openAbout() {
     Navigator.push(
@@ -408,6 +416,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
                           SettingsOtherSection(
                             fabAnimation: _fabAnimation,
                             onFabAnimationChanged: _onFabAnimationChanged,
+                            onOpenNotifications: () =>
+                                unawaited(_openNotifications()),
                             onOpenAbout: _openAbout,
                           ),
                         ],

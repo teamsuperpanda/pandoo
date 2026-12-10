@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -7,6 +8,9 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Foreground reminders and taps on them only reach the plugin while this
+    // delegate is set before the app finishes launching.
+    UNUserNotificationCenter.current().delegate = self
     excludeAppDataFromBackup()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

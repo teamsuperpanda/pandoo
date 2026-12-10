@@ -5,6 +5,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/deep_link_service.dart';
 import 'package:pandoo/services/notifications/local_notification_scheduler.dart';
 import 'package:pandoo/services/notifications/notification_scheduler.dart';
+import 'package:pandoo/services/storage_service.dart';
 
 /// Owns the app's due-date reminders: which items get one, and routing a tap
 /// back to its list.
@@ -22,14 +23,23 @@ class NotificationService {
   );
 
   @visibleForTesting
-  static NotificationService get testInstance => _instance;
+  static NotificationService get overrideInstance => _instance;
 
   @visibleForTesting
-  static set testInstance(NotificationService instance) => _instance = instance;
+  static set overrideInstance(NotificationService instance) =>
+      _instance = instance;
 
   final NotificationScheduler _scheduler;
   final DateTime Function() _now;
   StreamSubscription<String>? _taps;
+  bool _permissionDeclined = false;
+
+  /// Whether the user has declined the reminder prompt this session, so a
+  /// timed save does not ask again. Settings can still offer it.
+  bool get permissionDeclined => _permissionDeclined;
+
+  /// Records a declined prompt or a denied permission.
+  void markPermissionDeclined() => _permissionDeclined = true;
 
   /// Initialises the backend; does not prompt for permission.
   Future<void> init() async {
@@ -98,6 +108,27 @@ class NotificationService {
       );
     } on Object catch (error) {
       debugPrint('NotificationService syncItem failed: $error');
+    }
+  }
+
+  /// Re-syncs every item in [list], so a rename moves each reminder's list
+  /// name and payload.
+  Future<void> syncList(ListModel list) async {
+    for (final item in list.items) {
+      await syncItem(listName: list.name, item: item);
+    }
+  }
+
+  /// Sweeps every stored item once per launch, so an item that already had a
+  /// due time before reminders existed (an upgrade, an import or a restore)
+  /// gets one without being edited again.
+  Future<void> syncAll() async {
+    try {
+      for (final list in StorageService().getAllLists()) {
+        await syncList(list);
+      }
+    } on Object catch (error) {
+      debugPrint('NotificationService syncAll failed: $error');
     }
   }
 
