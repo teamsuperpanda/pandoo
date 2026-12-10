@@ -19,7 +19,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 5;
+const int backupSchemaVersion = 6;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -88,6 +88,7 @@ Map<String, Object?> buildBackupDocument({
                 'hasDueTime': item.hasDueTime,
                 'priority': item.priority.name,
                 'note': item.note,
+                'order': item.order,
               },
           ],
         },
@@ -467,11 +468,15 @@ ListModel _listFromJson(Map<String, Object?> json) {
     name: name,
     order: order,
     pinned: pinned,
-    items: [for (final entry in itemsRaw) _itemFromJson(_asMap(entry, 'item'))],
+    items: [
+      // A backup written before items carried an order keeps its sequence.
+      for (final (index, entry) in itemsRaw.indexed)
+        _itemFromJson(_asMap(entry, 'item'), fallbackOrder: index),
+    ],
   );
 }
 
-TodoItem _itemFromJson(Map<String, Object?> json) {
+TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
   final isCompleted = json['isCompleted'];
   if (isCompleted is! bool) {
     throw const FormatException('Backup item isCompleted must be a bool');
@@ -505,7 +510,16 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       'Backup item priority',
     ).index,
     note: note,
+    order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
   );
+}
+
+/// A record written before [TodoItem.order] existed has no field, so the caller
+/// falls back to the item's position in the document.
+int? _optionalInt(Object? value, String field) {
+  if (value == null) return null;
+  if (value is! int) throw FormatException('$field must be a number');
+  return value;
 }
 
 /// A record written before a text field existed has no field, which reads as

@@ -115,5 +115,6 @@
     "priorityHigh": "Բարձր",
     "sortByPriority": "Դասավորել ըստ առաջնահերթության",
     "note": "Նշում",
-    "searchIncludeNotes": "Փնտրել նշումներում"
+    "searchIncludeNotes": "Փնտրել նշումներում",
+    "dragToReorder": "Քաշեք՝ վերադասավորելու համար"
 }

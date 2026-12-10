@@ -115,5 +115,6 @@
     "priorityHigh": "မြင့်",
     "sortByPriority": "ဦးစားပေးအလိုက် စီရန်",
     "note": "မှတ်စု",
-    "searchIncludeNotes": "မှတ်စုများတွင် ရှာဖွေ"
+    "searchIncludeNotes": "မှတ်စုများတွင် ရှာဖွေ",
+    "dragToReorder": "အစီအစဉ်ပြန်ချိန်ရန် ဆွဲပါ"
 }

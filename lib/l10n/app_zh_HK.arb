@@ -115,5 +115,6 @@
     "priorityHigh": "高",
     "sortByPriority": "按優先級排序",
     "note": "備註",
-    "searchIncludeNotes": "搜尋備註"
+    "searchIncludeNotes": "搜尋備註",
+    "dragToReorder": "拖曳以重新排序"
 }

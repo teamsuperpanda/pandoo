@@ -115,5 +115,6 @@
     "priorityHigh": "Aukštas",
     "sortByPriority": "Rikiuoti pagal prioritetą",
     "note": "Pastaba",
-    "searchIncludeNotes": "Ieškoti pastabose"
+    "searchIncludeNotes": "Ieškoti pastabose",
+    "dragToReorder": "Vilkite, kad pakeistumėte tvarką"
 }

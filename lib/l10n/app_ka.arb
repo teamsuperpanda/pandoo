@@ -115,5 +115,6 @@
     "priorityHigh": "მაღალი",
     "sortByPriority": "პრიორიტეტის მიხედვით დალაგება",
     "note": "შენიშვნა",
-    "searchIncludeNotes": "შენიშვნებში ძიება"
+    "searchIncludeNotes": "შენიშვნებში ძიება",
+    "dragToReorder": "გადაათრიეთ გადასაწყობად"
 }

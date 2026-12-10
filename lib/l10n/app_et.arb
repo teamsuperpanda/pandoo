@@ -115,5 +115,6 @@
     "priorityHigh": "Kõrge",
     "sortByPriority": "Sorteeri prioriteedi järgi",
     "note": "Märkus",
-    "searchIncludeNotes": "Otsi märkmetest"
+    "searchIncludeNotes": "Otsi märkmetest",
+    "dragToReorder": "Järjestamiseks lohista"
 }

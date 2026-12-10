@@ -115,5 +115,6 @@
     "priorityHigh": "Vysoká",
     "sortByPriority": "Zoradiť podľa priority",
     "note": "Poznámka",
-    "searchIncludeNotes": "Hľadať v poznámkach"
+    "searchIncludeNotes": "Hľadať v poznámkach",
+    "dragToReorder": "Potiahnutím zmeníte poradie"
 }

@@ -7,7 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 6;
+const int currentSchemaVersion = 7;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -18,9 +18,10 @@ typedef SchemaMigration = Future<void> Function();
 /// `TodoItem.hasDueTime`, version 5 added `TodoItem.priorityIndex` and version 6
 /// `TodoItem.note`; all of them decode as null/false/zero/empty when absent, so
 /// no rewrite was needed. Version 3 rewrites the `lists` box from list-name keys
-/// to stable id keys.
+/// to stable id keys. Version 7 fills in `TodoItem.order`, which decodes as 0
+/// when absent, so existing lists need their insertion order made explicit.
 ///
-/// The box must already be open: version 3 needs decoded records, and the
+/// The box must already be open: versions 3 and 7 need decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.
 Map<int, SchemaMigration> buildSchemaMigrations({
   required Box<ListModel> Function() listsBox,
@@ -32,6 +33,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     4: () async {},
     5: () async {},
     6: () async {},
+    7: () => migrateItemsToOrder(listsBox()),
   };
 }
 
@@ -82,6 +84,43 @@ Future<void> migrateListsToIdKeys(Box<ListModel> box) async {
     throw StateError(
       'Schema migration could not convert ${failed.length} list record(s): '
       '${failed.join(', ')}',
+    );
+  }
+}
+
+/// Gives every item its current insertion index as an explicit [TodoItem.order],
+/// so a list that relied on insertion order looks the same afterwards.
+///
+/// Idempotent: an already-ordered list is left alone, and re-running rewrites
+/// the same values. A record that cannot be converted is collected and reported
+/// by throwing, so the caller does not advance the stored version and retries.
+Future<void> migrateItemsToOrder(Box<ListModel> box) async {
+  final failed = <dynamic>[];
+  for (final key in box.keys.toList()) {
+    try {
+      final list = box.get(key);
+      if (list == null) continue;
+      var changed = false;
+      final items = <TodoItem>[];
+      for (var index = 0; index < list.items.length; index++) {
+        final item = list.items[index];
+        if (item.order == index) {
+          items.add(item);
+          continue;
+        }
+        changed = true;
+        items.add(item.copyWith(order: index));
+      }
+      if (changed) await box.put(key, list.copyWith(items: items));
+    } on Object catch (e) {
+      debugPrint('Schema migration: cannot order items in record $key: $e');
+      failed.add(key);
+    }
+  }
+  if (failed.isNotEmpty) {
+    throw StateError(
+      'Schema migration could not order items in ${failed.length} list '
+      'record(s): ${failed.join(', ')}',
     );
   }
 }

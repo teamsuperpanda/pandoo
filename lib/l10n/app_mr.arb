@@ -115,5 +115,6 @@
     "priorityHigh": "उच्च",
     "sortByPriority": "प्राधान्यानुसार क्रमवारी लावा",
     "note": "टीप",
-    "searchIncludeNotes": "टिपांमध्ये शोधा"
+    "searchIncludeNotes": "टिपांमध्ये शोधा",
+    "dragToReorder": "क्रम बदलण्यासाठी ओढा"
 }

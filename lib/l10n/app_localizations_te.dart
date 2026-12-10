@@ -467,4 +467,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'గమనికల్లో వెతకండి';
+
+  @override
+  String get dragToReorder => 'క్రమాన్ని మార్చడానికి లాగండి';
 }

@@ -468,4 +468,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Szukaj w notatkach';
+
+  @override
+  String get dragToReorder => 'Przeciągnij, aby zmienić kolejność';
 }

@@ -115,5 +115,6 @@
     "priorityHigh": "Altua",
     "sortByPriority": "Ordenatu lehentasunaren arabera",
     "note": "Oharra",
-    "searchIncludeNotes": "Bilatu oharretan"
+    "searchIncludeNotes": "Bilatu oharretan",
+    "dragToReorder": "Arrastatu berrantolatzeko"
 }

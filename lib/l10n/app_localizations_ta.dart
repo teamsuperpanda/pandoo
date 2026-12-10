@@ -467,4 +467,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'குறிப்புகளில் தேடு';
+
+  @override
+  String get dragToReorder => 'மறுவரிசைப்படுத்த இழுக்கவும்';
 }

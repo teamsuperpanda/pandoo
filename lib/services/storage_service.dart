@@ -139,6 +139,11 @@ class StorageService {
     String note,
   ) => _items.setNote(listName, itemId, note);
 
+  Future<StorageResult> reorderItems(
+    String listName,
+    List<String> orderedItemIds,
+  ) => _items.reorderItems(listName, orderedItemIds);
+
   Future<void> close() => _store.close();
 
   @visibleForTesting

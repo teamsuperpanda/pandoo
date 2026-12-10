@@ -468,6 +468,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Buscar en las notas';
+
+  @override
+  String get dragToReorder => 'Arrastra para reordenar';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -747,4 +750,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get searchIncludeNotes => 'Buscar en las notas';
+
+  @override
+  String get dragToReorder => 'Arrastra para reordenar';
 }

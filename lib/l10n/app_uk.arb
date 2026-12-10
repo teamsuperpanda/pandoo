@@ -115,5 +115,6 @@
     "priorityHigh": "Високий",
     "sortByPriority": "Сортувати за пріоритетом",
     "note": "Нотатка",
-    "searchIncludeNotes": "Шукати в нотатках"
+    "searchIncludeNotes": "Шукати в нотатках",
+    "dragToReorder": "Перетягніть, щоб змінити порядок"
 }

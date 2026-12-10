@@ -468,4 +468,7 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Пребарај белешки';
+
+  @override
+  String get dragToReorder => 'Повлечете за прередување';
 }

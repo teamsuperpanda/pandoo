@@ -115,5 +115,6 @@
     "priorityHigh": "Korkea",
     "sortByPriority": "Järjestä prioriteetin mukaan",
     "note": "Muistiinpano",
-    "searchIncludeNotes": "Hae muistiinpanoista"
+    "searchIncludeNotes": "Hae muistiinpanoista",
+    "dragToReorder": "Järjestä uudelleen vetämällä"
 }

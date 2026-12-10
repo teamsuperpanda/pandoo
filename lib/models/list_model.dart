@@ -98,6 +98,7 @@ class TodoItem {
     this.hasDueTime = false,
     this.priorityIndex = 0,
     this.note = '',
+    this.order = 0,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -147,6 +148,12 @@ class TodoItem {
   @HiveField(8)
   final String note;
 
+  /// Manual position within the list, ascending, so the user's own order
+  /// survives completion toggles. Records written before the field existed
+  /// (no field 9) decode as 0 and tie-break on insertion order.
+  @HiveField(9)
+  final int order;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -159,6 +166,7 @@ class TodoItem {
     bool? hasDueTime,
     ItemPriority? priority,
     String? note,
+    int? order,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -172,6 +180,7 @@ class TodoItem {
       priorityIndex: (priority ?? this.priority).index,
       // An empty string is the cleared state; omitting the argument keeps it.
       note: note ?? this.note,
+      order: order ?? this.order,
     );
   }
 
@@ -188,7 +197,8 @@ class TodoItem {
           dueDate == other.dueDate &&
           hasDueTime == other.hasDueTime &&
           priorityIndex == other.priorityIndex &&
-          note == other.note;
+          note == other.note &&
+          order == other.order;
 
   @override
   int get hashCode =>
@@ -200,5 +210,6 @@ class TodoItem {
       dueDate.hashCode ^
       hasDueTime.hashCode ^
       priorityIndex.hashCode ^
-      note.hashCode;
+      note.hashCode ^
+      order.hashCode;
 }

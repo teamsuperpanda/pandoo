@@ -468,4 +468,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Otsi märkmetest';
+
+  @override
+  String get dragToReorder => 'Järjestamiseks lohista';
 }

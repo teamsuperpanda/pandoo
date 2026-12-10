@@ -468,4 +468,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Hae muistiinpanoista';
+
+  @override
+  String get dragToReorder => 'Järjestä uudelleen vetämällä';
 }

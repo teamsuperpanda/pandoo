@@ -115,5 +115,6 @@
     "priorityHigh": "Høy",
     "sortByPriority": "Sorter etter prioritet",
     "note": "Notat",
-    "searchIncludeNotes": "Søk i notater"
+    "searchIncludeNotes": "Søk i notater",
+    "dragToReorder": "Dra for å endre rekkefølge"
 }

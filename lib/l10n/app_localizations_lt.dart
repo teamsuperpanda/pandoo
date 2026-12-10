@@ -467,4 +467,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Ieškoti pastabose';
+
+  @override
+  String get dragToReorder => 'Vilkite, kad pakeistumėte tvarką';
 }

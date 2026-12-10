@@ -115,5 +115,6 @@
     "priorityHigh": "Yüksek",
     "sortByPriority": "Önceliğe göre sırala",
     "note": "Not",
-    "searchIncludeNotes": "Notlarda ara"
+    "searchIncludeNotes": "Notlarda ara",
+    "dragToReorder": "Yeniden sıralamak için sürükleyin"
 }

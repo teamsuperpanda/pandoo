@@ -115,5 +115,6 @@
     "priorityHigh": "ಹೆಚ್ಚು",
     "sortByPriority": "ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ",
     "note": "ಟಿಪ್ಪಣಿ",
-    "searchIncludeNotes": "ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ"
+    "searchIncludeNotes": "ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ",
+    "dragToReorder": "ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ"
 }

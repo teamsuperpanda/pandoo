@@ -115,5 +115,6 @@
     "priorityHigh": "Υψηλή",
     "sortByPriority": "Ταξινόμηση κατά προτεραιότητα",
     "note": "Σημείωση",
-    "searchIncludeNotes": "Αναζήτηση στις σημειώσεις"
+    "searchIncludeNotes": "Αναζήτηση στις σημειώσεις",
+    "dragToReorder": "Σύρετε για αναδιάταξη"
 }

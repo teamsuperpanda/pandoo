@@ -13,6 +13,7 @@ pandoo/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
 │   │   ├── list_order.dart        # List ordering normalization
+│   │   ├── item_order.dart        # Manual item ordering and normalization
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
@@ -49,8 +50,8 @@ pandoo/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search (with an
 │   │   │                            # optional note match), add item, due dates,
-│   │   │                            # priorities, notes, sorting and priority
-│   │   │                            # filter chips
+│   │   │                            # priorities, notes, drag-to-reorder,
+│   │   │                            # sorting and priority filter chips
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
@@ -76,7 +77,7 @@ pandoo/
 │           ├── app_snackbar.dart   # Error snackbar helper
 │           ├── content_width.dart  # Centres and caps a single column of content
 │           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
-├── test/                   # 56 Dart files: 51 test suites, 5 support files
+├── test/                   # 58 Dart files: 53 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
@@ -128,7 +129,9 @@ dependency, no analytics SDK and no account system.
 
 **Description:** A local-first, offline todo list. Multiple lists with pinning,
 drag reordering and swipe actions; per-list search; add, complete and delete
-items; per-item due dates with an optional time and overdue, today and upcoming
+items; a manual per-item order that a drag handle rewrites while the list is
+unsorted, with open rows always above completed ones; per-item due dates with an
+optional time and overdue, today and upcoming
 styling; none, low, medium and high priorities with a marker, an optional sort
 and filter chips; an optional multi-line note per item, hinted on the row and
 expandable in place, which the search can include; light and dark themes; 75
@@ -168,18 +171,27 @@ adapters are committed, so `build_runner` is not part of the build.
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
   `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
-  `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`
+  `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
+  `order`
+
+Item rows render in ascending `order` within the open block, then within the
+completed block, so the manual order survives a completion toggle. A drag from
+the row handle rewrites the whole list's order to 0..n-1 in one write through
+`ItemRepository.reorderItems`; a row cannot cross the completed boundary, and
+the handle is hidden while a due-date or priority sort or a search is active,
+because neither has a single insertion point. New items take one past the
+highest order, and the undo path renumbers on restore.
 - `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
 with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
-`isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority` and `note`)
-and
-encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
-thread. `hiveSchemaVersion` records the storage schema version the data was
-written under, so an import can run migrations from there instead of from 0.
+`isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note` and
+`order`) and encodes it with `compute`, so both mapping and `jsonEncode` run
+off the UI thread. `hiveSchemaVersion` records the storage schema version the
+data was written under, so an import can run migrations from there instead of
+from 0.
 The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
@@ -191,18 +203,21 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 5 (the current `backupSchemaVersion` is 5, adding the item
-archive fields, the accent, the item priority and then the item note; an item
-without a `priority` reads as none and one without a `note` as no note) and
+`schemaVersion` 1 to 6 (the current `backupSchemaVersion` is 6, adding the item
+archive fields, the accent, the item priority, the item note and then the item
+order; an item without a `priority` reads as none, one without a `note` as no
+note and one without an `order` takes its position in the document) and
 reads the document back; it powers the round-trip test and is the base for
 import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
-(`text`, `completed`, `dueDate`, `priority`, `note`, CRLF line ends, fields
+(`text`, `completed`, `dueDate`, `priority`, `note`, `order`, CRLF line ends,
+fields
 quoted when they hold a comma, quote or line break) as UTF-8 with a BOM so Excel
 picks the right encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when
 the item has none. `priority` is the `ItemPriority` name, `none` for an
-unprioritised item, and `note` is the item's note, empty when it has none. The
+unprioritised item, `note` is the item's note, empty when it has none, and
+`order` is the item's manual position. The
 file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents
 directory and goes to the share sheet from the detail screen's overflow menu.
 The JSON backup stays the restore format; CSV is the one-way exit and carries
@@ -288,7 +303,8 @@ the quarantine-safe `lists` box and `meta`, then runs the ordered migrations in
 rewrites the `lists` box from list-name keys to list-id keys. Version 4 added
 the item due date fields, version 5 the item priority field and version 6 the
 item note field; all of them decode as empty when absent, so none has anything
-to rewrite.
+to rewrite. Version 7 fills in the item `order` field, rewriting each list's
+items with their current insertion index so an existing list keeps its order.
 
 Rules for changing a model:
 
@@ -339,13 +355,13 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 56 Dart files under `test/`: 51 `*_test.dart` suites covering
-  core, models, adapters, services, schema migrations, the Hive 2 to `hive_ce`
-  fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
-  large-library benchmark, plus 5 support files (the Hive and l10n helpers, the
-  widget wrapper, the mock box and the store frame). Golden screenshots cover
-  five devices in light and dark, plus a landscape tablet (`tablet_golden_test`)
-  of the two-pane layout.
+- **Tests:** 58 Dart files under `test/`: 53 `*_test.dart` suites covering
+  core, item and list ordering, models, adapters, services, schema migrations,
+  the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
+  screens, bootstrap and the large-library benchmark, plus 5 support files (the
+  Hive and l10n helpers, the widget wrapper, the mock box and the store frame).
+  Golden screenshots cover five devices in light and dark, plus a landscape
+  tablet (`tablet_golden_test`) of the two-pane layout.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   `tool/check_l10n.dart` fails on a new untranslated key that is not in

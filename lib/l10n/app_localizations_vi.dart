@@ -466,4 +466,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Tìm trong ghi chú';
+
+  @override
+  String get dragToReorder => 'Kéo để sắp xếp lại';
 }

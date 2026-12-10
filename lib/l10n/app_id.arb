@@ -115,5 +115,6 @@
     "priorityHigh": "Tinggi",
     "sortByPriority": "Urutkan menurut prioritas",
     "note": "Catatan",
-    "searchIncludeNotes": "Cari di catatan"
+    "searchIncludeNotes": "Cari di catatan",
+    "dragToReorder": "Seret untuk mengurutkan ulang"
 }

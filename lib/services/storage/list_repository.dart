@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/list_order.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage/lists_store.dart';
@@ -53,10 +54,10 @@ class HiveListRepository implements ListRepository {
           name: trimmed,
           order: unpinnedCount,
           items: [
-            for (final item in items)
+            for (final (index, item) in items.indexed)
               if (item.trim().isNotEmpty &&
                   item.trim().length <= TodoItem.maxTextLength)
-                TodoItem(text: item.trim()),
+                TodoItem(text: item.trim(), order: index),
           ],
         );
         await _box.put(list.id, list);
@@ -231,16 +232,23 @@ class HiveListRepository implements ListRepository {
   List<TodoItem> _mergeItems(List<TodoItem> existing, List<TodoItem> incoming) {
     final merged = [...existing];
     final indexById = {for (var i = 0; i < merged.length; i++) merged[i].id: i};
+    var nextOrder =
+        1 +
+        merged.fold<int>(
+          0,
+          (highest, item) => item.order >= highest ? item.order : highest,
+        );
     for (final item in incoming) {
       final index = indexById[item.id];
       if (index == null) {
         indexById[item.id] = merged.length;
-        merged.add(item);
+        merged.add(item.copyWith(order: nextOrder++));
       } else {
-        merged[index] = item;
+        // Keep the local row's position; the backup's order may collide with it.
+        merged[index] = item.copyWith(order: merged[index].order);
       }
     }
-    return merged;
+    return normalizedOrder(merged);
   }
 
   Future<void> _restoreLists(Map<dynamic, ListModel> snapshot) async {

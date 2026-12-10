@@ -115,5 +115,6 @@
     "priorityHigh": "Tinggi",
     "sortByPriority": "Isih mengikut keutamaan",
     "note": "Nota",
-    "searchIncludeNotes": "Cari dalam nota"
+    "searchIncludeNotes": "Cari dalam nota",
+    "dragToReorder": "Seret untuk menyusun semula"
 }

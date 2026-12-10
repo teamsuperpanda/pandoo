@@ -57,6 +57,39 @@ void main() {
     expect(item.note, isEmpty);
   });
 
+  test('TodoItemAdapter reads a record saved before the order field', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([6, 0, 1, 2, 4, 7, 8]);
+    when(
+      reader.read(),
+    ).thenReturnInOrder(['Legacy item', false, 'legacy-id', false, 2, 'note']);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.note, 'note');
+    expect(item.priority, ItemPriority.medium);
+    expect(item.order, 0);
+  });
+
+  test('TodoItemAdapter reads the stored order', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 4, 7, 8, 9]);
+    when(reader.read()).thenReturnInOrder([
+      'Ordered item',
+      false,
+      'ordered-id',
+      false,
+      2,
+      'note',
+      4,
+    ]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.order, 4);
+    expect(item.note, 'note');
+  });
+
   group('ListModel', () {
     test('creates list model with required parameters', () {
       final list = ListModel(name: 'Test List', order: 0);
@@ -245,6 +278,23 @@ void main() {
 
       expect(high, isNot(equals(none)));
       expect(high.copyWith().hashCode, high.hashCode);
+    });
+
+    test('starts at order 0 and copyWith keeps or replaces it', () {
+      final item = TodoItem(text: 'Test');
+      expect(item.order, 0);
+
+      final moved = item.copyWith(order: 3);
+      expect(moved.order, 3);
+      expect(moved.copyWith(text: 'Renamed').order, 3);
+    });
+
+    test('an order takes part in equality and hashCode', () {
+      final second = TodoItem(text: 'Test', id: 'same', order: 1);
+      final first = TodoItem(text: 'Test', id: 'same');
+
+      expect(second, isNot(equals(first)));
+      expect(second.copyWith().hashCode, second.hashCode);
     });
 
     test(

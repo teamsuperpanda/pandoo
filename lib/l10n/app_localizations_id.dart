@@ -466,4 +466,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Cari di catatan';
+
+  @override
+  String get dragToReorder => 'Seret untuk mengurutkan ulang';
 }
