@@ -143,7 +143,7 @@ Future<void> _populateHive() async {
         TodoItem(text: 'Milk'),
         TodoItem(text: 'Eggs'),
         TodoItem(text: 'Bread'),
-        TodoItem(text: 'Bananas'),
+        TodoItem(text: 'Bananas', note: 'Ripe ones for the cake'),
         TodoItem(text: 'Coffee'),
       ],
     ),

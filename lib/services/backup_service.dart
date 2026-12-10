@@ -485,6 +485,12 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       'Backup item text is longer than ${TodoItem.maxTextLength} characters',
     );
   }
+  final note = _optionalString(json['note'], 'Backup item note').trim();
+  if (note.length > TodoItem.maxNoteLength) {
+    throw const FormatException(
+      'Backup item note is longer than ${TodoItem.maxNoteLength} characters',
+    );
+  }
   final completedAtRaw = json['completedAt'];
   return TodoItem(
     id: _asString(json['id'], 'item id'),
@@ -498,7 +504,7 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
       json['priority'],
       'Backup item priority',
     ).index,
-    note: _optionalString(json['note'], 'Backup item note').trim(),
+    note: note,
   );
 }
 

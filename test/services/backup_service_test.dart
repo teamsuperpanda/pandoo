@@ -355,6 +355,40 @@ void main() {
       expect(items.last.note, isEmpty);
     });
 
+    test('rejects a note longer than the model allows', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Noted',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'note': 'x' * (TodoItem.maxNoteLength + 1),
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(
+        () => parseBackup(jsonEncode(document)),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('note'),
+          ),
+        ),
+      );
+    });
+
     test('imports a backup written before notes as no note', () {
       final document = {
         'schemaVersion': 4,

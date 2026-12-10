@@ -557,6 +557,10 @@ class _TodoListViewState extends State<_TodoListView> {
   /// recompute them on every build.
   Set<ItemPriority> _present = const {};
 
+  /// Which rows have their note open. Held here because [_reset] remounts the
+  /// rows, which would otherwise lose the expansion.
+  final Set<String> _expandedNotes = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -653,6 +657,12 @@ class _TodoListViewState extends State<_TodoListView> {
   void _reset(List<TodoItem> items) {
     _items = items;
     _listKey = GlobalKey<AnimatedListState>();
+  }
+
+  void _toggleNote(String itemId) {
+    setState(() {
+      if (!_expandedNotes.remove(itemId)) _expandedNotes.add(itemId);
+    });
   }
 
   void _onItemsChanged() {
@@ -772,6 +782,8 @@ class _TodoListViewState extends State<_TodoListView> {
       hasDueTime: item.hasDueTime,
       priority: item.priority,
       note: item.note,
+      isNoteExpanded: _expandedNotes.contains(item.id),
+      onToggleNote: () => _toggleNote(item.id),
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -993,7 +1005,9 @@ class _TodoListViewState extends State<_TodoListView> {
     return true;
   }
 
+  /// Saves a note and offers an undo that restores the previous one.
   Future<bool> _saveItemNote(TodoItem item, String note) async {
+    final previousNote = item.note;
     final result = await widget.storage.setItemNote(
       widget.listTitle,
       item.id,
@@ -1004,7 +1018,29 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     unawaited(HapticFeedback.lightImpact());
-    if (mounted) setState(() {});
+    if (!mounted) return false;
+    setState(() {});
+    final l10n = context.l10n;
+    showAppSnackBar(
+      context,
+      title: l10n.note,
+      message: note,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          final restored = await widget.storage.setItemNote(
+            widget.listTitle,
+            item.id,
+            previousNote,
+          );
+          if (restored is! StorageSuccess) {
+            _showStorageError();
+            return;
+          }
+          if (mounted) setState(() {});
+        },
+      ),
+    );
     return true;
   }
 }
@@ -1020,12 +1056,14 @@ class _TodoItemTile extends StatefulWidget {
     required this.onDelete,
     required this.onSaveText,
     required this.onSaveNote,
+    required this.onToggleNote,
     required this.onSetDueDate,
     required this.onSetPriority,
     this.dueDate,
     this.hasDueTime = false,
     this.priority = ItemPriority.none,
     this.note = '',
+    this.isNoteExpanded = false,
     super.key,
   });
 
@@ -1035,6 +1073,7 @@ class _TodoItemTile extends StatefulWidget {
   final bool hasDueTime;
   final ItemPriority priority;
   final String note;
+  final bool isNoteExpanded;
   final String itemId;
   final String listTitle;
   final StorageService storage;
@@ -1042,6 +1081,7 @@ class _TodoItemTile extends StatefulWidget {
   final Future<bool> Function() onDelete;
   final Future<bool> Function(String newText) onSaveText;
   final Future<bool> Function(String note) onSaveNote;
+  final VoidCallback onToggleNote;
   final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
   onSetDueDate;
   final Future<bool> Function(ItemPriority priority) onSetPriority;
@@ -1055,7 +1095,6 @@ class _TodoItemTileState extends State<_TodoItemTile>
   static const _completionDuration = Duration(milliseconds: 250);
 
   bool _isEditing = false;
-  bool _showNote = false;
   late final TextEditingController _controller;
   late final TextEditingController _noteController;
   late final FocusNode _editFocusNode;
@@ -1468,7 +1507,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
             decoration: completed ? TextDecoration.lineThrough : null,
           ),
         ),
-      if (_showNote && widget.note.isNotEmpty)
+      if (widget.isNoteExpanded && widget.note.isNotEmpty)
         Text(
           widget.note,
           key: Key('noteText-${widget.itemId}'),
@@ -1511,13 +1550,16 @@ class _TodoItemTileState extends State<_TodoItemTile>
         builder: (context, _) {
           final completed = widget.isCompleted || _completion.value > 0;
           final l10n = context.l10n;
+          final localizations = MaterialLocalizations.of(context);
+          final showNote = widget.isNoteExpanded;
           final base = completed
               ? l10n.completedItemLabel(widget.title)
               : l10n.incompleteItemLabel(widget.title);
           return Semantics(
             // The row hides its children from the reader, so the subtitle has
             // to be part of the label or a due date or priority goes
-            // unannounced.
+            // unannounced. The note toggle is a child too, so it is exposed
+            // here as an action instead.
             label: [
               base,
               if (widget.dueDate != null)
@@ -1525,13 +1567,18 @@ class _TodoItemTileState extends State<_TodoItemTile>
               if (widget.priority != ItemPriority.none)
                 '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
               if (widget.note.isNotEmpty)
-                if (_showNote) widget.note else l10n.note,
+                if (showNote) widget.note else l10n.note,
             ].join(', '),
             checked: completed,
             onTap: () => unawaited(_toggle()),
             onLongPress: _startEditing,
             customSemanticsActions: {
-              CustomSemanticsAction(label: context.l10n.delete): () =>
+              if (widget.note.isNotEmpty)
+                CustomSemanticsAction(
+                  label:
+                      '${showNote ? localizations.expandedIconTapHint : localizations.collapsedIconTapHint} ${l10n.note}: ${widget.note}',
+                ): widget.onToggleNote,
+              CustomSemanticsAction(label: l10n.delete): () =>
                   unawaited(_confirmDelete()),
             },
             excludeSemantics: true,
@@ -1568,11 +1615,10 @@ class _TodoItemTileState extends State<_TodoItemTile>
                             IconButton(
                               key: Key('noteToggle-${widget.itemId}'),
                               icon: Icon(
-                                _showNote ? Icons.expand_less : Icons.notes,
+                                showNote ? Icons.expand_less : Icons.notes,
                               ),
-                              tooltip: context.l10n.note,
-                              onPressed: () =>
-                                  setState(() => _showNote = !_showNote),
+                              tooltip: l10n.note,
+                              onPressed: widget.onToggleNote,
                             ),
                           if (widget.priority != ItemPriority.none)
                             Icon(
