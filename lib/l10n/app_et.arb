@@ -129,5 +129,10 @@
     "todayTab": "Täna",
     "upcomingTab": "Tulemas",
     "nothingDueToday": "Täna pole midagi tähta",
-    "noUpcomingItems": "Tulevasi üksusi pole"
+    "noUpcomingItems": "Tulevasi üksusi pole",
+    "customizeList": "Kohanda nimekirja",
+    "listIcon": "Ikoon",
+    "listColor": "Värv",
+    "listDefault": "Vaikeväärtus",
+    "save": "Salvesta"
 }

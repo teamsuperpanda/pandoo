@@ -506,4 +506,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'کوئی آنے والی اشیاء نہیں';
+
+  @override
+  String get customizeList => 'فہرست کو حسب ضرورت بنائیں';
+
+  @override
+  String get listIcon => 'آئیکن';
+
+  @override
+  String get listColor => 'رنگ';
+
+  @override
+  String get listDefault => 'ڈیفالٹ';
+
+  @override
+  String get save => 'محفوظ کریں';
 }

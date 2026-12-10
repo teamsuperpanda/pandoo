@@ -129,5 +129,10 @@
     "todayTab": "Ma",
     "upcomingTab": "Közelgő",
     "nothingDueToday": "Mára nincs teendő",
-    "noUpcomingItems": "Nincsenek közelgő elemek"
+    "noUpcomingItems": "Nincsenek közelgő elemek",
+    "customizeList": "Lista testreszabása",
+    "listIcon": "Ikon",
+    "listColor": "Szín",
+    "listDefault": "Alapértelmezett",
+    "save": "Mentés"
 }

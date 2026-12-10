@@ -129,5 +129,10 @@
     "todayTab": "Сёння",
     "upcomingTab": "Хутка",
     "nothingDueToday": "На сёння нічога няма",
-    "noUpcomingItems": "Няма будучых спраў"
+    "noUpcomingItems": "Няма будучых спраў",
+    "customizeList": "Наладзіць спіс",
+    "listIcon": "Значок",
+    "listColor": "Колер",
+    "listDefault": "Прадвызначана",
+    "save": "Захаваць"
 }

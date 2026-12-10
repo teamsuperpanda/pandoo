@@ -22,13 +22,15 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       order: fields[2] as int,
       pinned: fields[3] as bool,
       id: fields[4] as String?,
+      icon: fields[5] as String?,
+      color: fields[6] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ListModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
@@ -38,7 +40,11 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       ..writeByte(3)
       ..write(obj.pinned)
       ..writeByte(4)
-      ..write(obj.id);
+      ..write(obj.id)
+      ..writeByte(5)
+      ..write(obj.icon)
+      ..writeByte(6)
+      ..write(obj.color);
   }
 
   @override

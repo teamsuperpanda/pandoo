@@ -509,4 +509,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Няма предстоящи задачи';
+
+  @override
+  String get customizeList => 'Персонализиране на списък';
+
+  @override
+  String get listIcon => 'Икона';
+
+  @override
+  String get listColor => 'Цвят';
+
+  @override
+  String get listDefault => 'По подразбиране';
+
+  @override
+  String get save => 'Запази';
 }

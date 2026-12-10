@@ -507,4 +507,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Немає майбутніх завдань';
+
+  @override
+  String get customizeList => 'Налаштувати список';
+
+  @override
+  String get listIcon => 'Значок';
+
+  @override
+  String get listColor => 'Колір';
+
+  @override
+  String get listDefault => 'Типовий';
+
+  @override
+  String get save => 'Зберегти';
 }

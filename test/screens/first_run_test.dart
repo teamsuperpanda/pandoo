@@ -110,6 +110,28 @@ void main() {
       expect(find.byType(DetailScreen), findsOneWidget);
     });
 
+    testWidgets('creating a list offers the style picker', (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Create your first list'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'Mine');
+      await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Customize list'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('listStyleColor-blue')));
+      await tester.tap(find.byKey(const Key('listStyleIcon-star')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      final list = StorageService().getList('Mine')!;
+      expect(list.icon, 'star');
+      expect(list.color, const Color(0xFF2196F3).toARGB32());
+    });
+
     testWidgets('skip dismisses the first-run screen and persists the flag', (
       tester,
     ) async {

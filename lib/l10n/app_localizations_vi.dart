@@ -506,4 +506,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Không có mục sắp tới';
+
+  @override
+  String get customizeList => 'Tùy chỉnh danh sách';
+
+  @override
+  String get listIcon => 'Biểu tượng';
+
+  @override
+  String get listColor => 'Màu';
+
+  @override
+  String get listDefault => 'Mặc định';
+
+  @override
+  String get save => 'Lưu';
 }

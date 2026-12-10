@@ -507,4 +507,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Walang paparating na item';
+
+  @override
+  String get customizeList => 'I-customize ang listahan';
+
+  @override
+  String get listIcon => 'Icon';
+
+  @override
+  String get listColor => 'Kulay';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'I-save';
 }

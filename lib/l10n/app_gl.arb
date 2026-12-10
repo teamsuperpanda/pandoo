@@ -129,5 +129,10 @@
     "todayTab": "Hoxe",
     "upcomingTab": "Próximos",
     "nothingDueToday": "Nada para hoxe",
-    "noUpcomingItems": "Non hai elementos próximos"
+    "noUpcomingItems": "Non hai elementos próximos",
+    "customizeList": "Personalizar lista",
+    "listIcon": "Icona",
+    "listColor": "Cor",
+    "listDefault": "Predeterminado",
+    "save": "Gardar"
 }

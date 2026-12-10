@@ -509,4 +509,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Niciun element viitor';
+
+  @override
+  String get customizeList => 'Personalizează lista';
+
+  @override
+  String get listIcon => 'Pictogramă';
+
+  @override
+  String get listColor => 'Culoare';
+
+  @override
+  String get listDefault => 'Implicit';
+
+  @override
+  String get save => 'Salvează';
 }

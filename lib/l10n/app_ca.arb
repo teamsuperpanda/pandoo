@@ -129,5 +129,10 @@
     "todayTab": "Avui",
     "upcomingTab": "Properes",
     "nothingDueToday": "Res per avui",
-    "noUpcomingItems": "Cap element proper"
+    "noUpcomingItems": "Cap element proper",
+    "customizeList": "Personalitza la llista",
+    "listIcon": "Icona",
+    "listColor": "Color",
+    "listDefault": "Predeterminat",
+    "save": "Desa"
 }

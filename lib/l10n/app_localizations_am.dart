@@ -505,4 +505,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ምንም መጪ እቃዎች የሉም';
+
+  @override
+  String get customizeList => 'ዝርዝሩን አብጅ';
+
+  @override
+  String get listIcon => 'አዶ';
+
+  @override
+  String get listColor => 'ቀለም';
+
+  @override
+  String get listDefault => 'ነባሪ';
+
+  @override
+  String get save => 'አስቀምጥ';
 }

@@ -129,5 +129,10 @@
     "todayTab": "Dzisiaj",
     "upcomingTab": "Nadchodzące",
     "nothingDueToday": "Nic na dzisiaj",
-    "noUpcomingItems": "Brak nadchodzących elementów"
+    "noUpcomingItems": "Brak nadchodzących elementów",
+    "customizeList": "Dostosuj listę",
+    "listIcon": "Ikona",
+    "listColor": "Kolor",
+    "listDefault": "Domyślny",
+    "save": "Zapisz"
 }

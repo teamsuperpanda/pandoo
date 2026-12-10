@@ -129,5 +129,10 @@
     "todayTab": "اليوم",
     "upcomingTab": "القادم",
     "nothingDueToday": "لا شيء مستحق اليوم",
-    "noUpcomingItems": "لا توجد عناصر قادمة"
+    "noUpcomingItems": "لا توجد عناصر قادمة",
+    "customizeList": "تخصيص القائمة",
+    "listIcon": "أيقونة",
+    "listColor": "لون",
+    "listDefault": "افتراضي",
+    "save": "حفظ"
 }

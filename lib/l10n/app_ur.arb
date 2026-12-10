@@ -129,5 +129,10 @@
     "todayTab": "آج",
     "upcomingTab": "آنے والے",
     "nothingDueToday": "آج کچھ باقی نہیں",
-    "noUpcomingItems": "کوئی آنے والی اشیاء نہیں"
+    "noUpcomingItems": "کوئی آنے والی اشیاء نہیں",
+    "customizeList": "فہرست کو حسب ضرورت بنائیں",
+    "listIcon": "آئیکن",
+    "listColor": "رنگ",
+    "listDefault": "ڈیفالٹ",
+    "save": "محفوظ کریں"
 }

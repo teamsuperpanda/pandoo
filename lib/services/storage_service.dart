@@ -83,6 +83,12 @@ class StorageService {
   Future<StorageResult> togglePin(String listName) =>
       _lists.togglePin(listName);
 
+  Future<StorageResult> setListStyle(
+    String listName, {
+    String? icon,
+    int? color,
+  }) => _lists.setListStyle(listName, icon: icon, color: color);
+
   Future<StorageResult> restoreList(ListModel list) => _lists.restoreList(list);
 
   Future<StorageResult> importLists(

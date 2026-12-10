@@ -26,6 +26,7 @@ import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
+import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 /// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
 /// label rather than per row per frame.
@@ -203,20 +204,43 @@ class _DetailScreenState extends State<DetailScreen> {
       foregroundColor: theme.appBarTheme.foregroundColor,
       elevation: theme.appBarTheme.elevation,
       centerTitle: theme.appBarTheme.centerTitle,
-      title: Semantics(
-        button: true,
-        header: true,
-        label: '${context.l10n.renameList}: $_currentListTitle',
-        excludeSemantics: true,
-        onTap: () => _showRenameDialog(context),
-        child: GestureDetector(
-          onTap: () => _showRenameDialog(context),
-          child: HeroTitle(
-            tag: widget.heroTag,
-            text: _currentListTitle,
-            style: theme.appBarTheme.titleTextStyle,
-          ),
-        ),
+      title: ValueListenableBuilder<Box<ListModel>>(
+        valueListenable: _boxNotifier,
+        builder: (context, box, _) {
+          final list = _storage.getList(_currentListTitle);
+          final heroTag = widget.heroTag;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (list != null && list.hasStyle) ...[
+                ListIconBadge(
+                  icon: list.icon,
+                  color: list.color,
+                  heroTag: heroTag == null ? null : '$heroTag-icon',
+                  size: 32,
+                ),
+                const SizedBox(width: 12),
+              ],
+              Flexible(
+                child: Semantics(
+                  button: true,
+                  header: true,
+                  label: '${context.l10n.renameList}: $_currentListTitle',
+                  excludeSemantics: true,
+                  onTap: () => _showRenameDialog(context),
+                  child: GestureDetector(
+                    onTap: () => _showRenameDialog(context),
+                    child: HeroTitle(
+                      tag: heroTag,
+                      text: _currentListTitle,
+                      style: theme.appBarTheme.titleTextStyle,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
       leading: widget.embedded
           ? null

@@ -507,4 +507,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nėra artėjančių elementų';
+
+  @override
+  String get customizeList => 'Tinkinti sąrašą';
+
+  @override
+  String get listIcon => 'Piktograma';
+
+  @override
+  String get listColor => 'Spalva';
+
+  @override
+  String get listDefault => 'Numatytasis';
+
+  @override
+  String get save => 'Išsaugoti';
 }

@@ -125,5 +125,10 @@
     "todayTab": "Today",
     "upcomingTab": "Upcoming",
     "nothingDueToday": "Nothing due today",
-    "noUpcomingItems": "No upcoming items"
+    "noUpcomingItems": "No upcoming items",
+    "customizeList": "Customise list",
+    "listIcon": "Icon",
+    "listColor": "Colour",
+    "listDefault": "Default",
+    "save": "Save"
 }

@@ -129,5 +129,10 @@
     "todayTab": "Данас",
     "upcomingTab": "Предстојеће",
     "nothingDueToday": "Данас нема ничега",
-    "noUpcomingItems": "Нема предстојећих ставки"
+    "noUpcomingItems": "Нема предстојећих ставки",
+    "customizeList": "Прилагоди листу",
+    "listIcon": "Икона",
+    "listColor": "Боја",
+    "listDefault": "Подразумевано",
+    "save": "Сачувај"
 }

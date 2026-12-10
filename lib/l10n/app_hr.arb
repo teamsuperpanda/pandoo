@@ -129,5 +129,10 @@
     "todayTab": "Danas",
     "upcomingTab": "Nadolazeće",
     "nothingDueToday": "Danas ništa nije dospjelo",
-    "noUpcomingItems": "Nema nadolazećih stavki"
+    "noUpcomingItems": "Nema nadolazećih stavki",
+    "customizeList": "Prilagodi popis",
+    "listIcon": "Ikona",
+    "listColor": "Boja",
+    "listDefault": "Zadano",
+    "save": "Spremi"
 }

@@ -129,5 +129,10 @@
     "todayTab": "ഇന്ന്",
     "upcomingTab": "വരാനിരിക്കുന്നത്",
     "nothingDueToday": "ഇന്ന് ഒന്നും ബാക്കിയില്ല",
-    "noUpcomingItems": "വരാനിരിക്കുന്ന ഇനങ്ങളില്ല"
+    "noUpcomingItems": "വരാനിരിക്കുന്ന ഇനങ്ങളില്ല",
+    "customizeList": "ലിസ്റ്റ് ഇഷ്ടാനുസൃതമാക്കുക",
+    "listIcon": "ഐക്കൺ",
+    "listColor": "നിറം",
+    "listDefault": "സ്ഥിരസ്ഥിതി",
+    "save": "സംരക്ഷിക്കുക"
 }

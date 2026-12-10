@@ -92,7 +92,7 @@ pandoo/
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
-│   ├── core/               # Due date, list ordering, deep link, startup and theme tests
+│   ├── core/               # Due date, list ordering, list style, deep link, startup and theme tests
 │   ├── dialog/             # Per-dialog tests
 │   ├── l10n/               # Locale resolution and language option tests
 │   ├── models/             # Model and adapter tests
@@ -180,7 +180,8 @@ adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
-  `order`, `pinned`
+  `order`, `pinned`, `icon` (a Material icon key from `core/list_style.dart`, an
+  emoji, or null), `color` (an ARGB int, or null)
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
   `order`, `tags`
@@ -204,7 +205,7 @@ highest order, and the undo path renumbers on restore.
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
-with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
+with `name`, `order`, `pinned`, `icon`, `color` and its items' `id`, `text`, `isCompleted`,
 `isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note`,
 `order` and `tags`) and encodes it with `compute`, so both mapping and `jsonEncode` run
 off the UI thread. `hiveSchemaVersion` records the storage schema version the
@@ -221,11 +222,12 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 7 (the current `backupSchemaVersion` is 7, adding the item
-archive fields, the accent, the item priority, the item note, the item order
-and then the item tags; an item without a `priority` reads as none, one
-without a `note` as no note, one without an `order` takes its position in the
-document and one without `tags` as no tags) and reads the document back; it
+`schemaVersion` 1 to 8 (the current `backupSchemaVersion` is 8, adding the item
+archive fields, the accent, the item priority, the item note, the item order,
+the item tags and then the list icon and colour; an item without a `priority`
+reads as none, one without a `note` as no note, one without an `order` takes
+its position in the document, one without `tags` as no tags and a list without
+an `icon` or `color` as the default look) and reads the document back; it
 powers the round-trip test and is the base for import. Imported tags go
 through `normalizeTags`, so a hand-edited file cannot store duplicates or an
 over-long tag.
@@ -261,7 +263,13 @@ settings change reuses them instead of reseeding.
 No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Pushing a list card flies its title
 into the detail app bar through matching `Hero` widgets tagged with the list
-id, and the flight is skipped when the platform asks for reduced motion.
+id, and the flight is skipped when the platform asks for reduced motion. A
+list with a custom icon or colour also shows a round badge on its card and in
+the detail app bar, flown between them by a second Hero tagged `<id>-icon`; an
+unstyled list renders no badge, so the default look is unchanged. The card menu
+and the create flow open `ListStyleDialog` to pick an icon, an emoji or one of
+the app accent colours, and the foreground of the badge is chosen from the
+colour's luminance so it stays readable in both themes.
 Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
 dialog, so a searchable language list fits.
 
@@ -378,7 +386,9 @@ item note field; all of them decode as empty when absent, so none has anything
 to rewrite. Version 7 fills in the item `order` field, rewriting each list's
 items with their current insertion index so an existing list keeps its order.
 Version 8 added the item `tags` field, which decodes as an empty list when
-absent, so it has nothing to rewrite.
+absent, so it has nothing to rewrite. Version 9 added the list `icon` and
+`color` fields, which decode as null (the default look) when absent, so it has
+nothing to rewrite either.
 
 Rules for changing a model:
 
@@ -429,7 +439,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 60 Dart files under `test/`: 55 `*_test.dart` suites covering
+- **Tests:** 62 Dart files under `test/`: 57 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 5 support files (the

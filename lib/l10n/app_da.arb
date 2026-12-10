@@ -129,5 +129,10 @@
     "todayTab": "I dag",
     "upcomingTab": "Kommende",
     "nothingDueToday": "Intet forfalder i dag",
-    "noUpcomingItems": "Ingen kommende elementer"
+    "noUpcomingItems": "Ingen kommende elementer",
+    "customizeList": "Tilpas liste",
+    "listIcon": "Ikon",
+    "listColor": "Farve",
+    "listDefault": "Standard",
+    "save": "Gem"
 }

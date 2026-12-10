@@ -129,5 +129,10 @@
     "todayTab": "Hari ini",
     "upcomingTab": "Akan datang",
     "nothingDueToday": "Tiada apa-apa untuk hari ini",
-    "noUpcomingItems": "Tiada item akan datang"
+    "noUpcomingItems": "Tiada item akan datang",
+    "customizeList": "Sesuaikan senarai",
+    "listIcon": "Ikon",
+    "listColor": "Warna",
+    "listDefault": "Lalai",
+    "save": "Simpan"
 }

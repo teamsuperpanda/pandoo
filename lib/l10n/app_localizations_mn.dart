@@ -507,4 +507,19 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Дараагийн зүйл байхгүй';
+
+  @override
+  String get customizeList => 'Жагсаалтыг тохируулах';
+
+  @override
+  String get listIcon => 'Дүрс';
+
+  @override
+  String get listColor => 'Өнгө';
+
+  @override
+  String get listDefault => 'Өгөгдмөл';
+
+  @override
+  String get save => 'Хадгалах';
 }

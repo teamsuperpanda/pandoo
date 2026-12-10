@@ -129,5 +129,10 @@
     "todayTab": "ယနေ့",
     "upcomingTab": "လာမည့်",
     "nothingDueToday": "ယနေ့ ဘာမှမရှိပါ",
-    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ"
+    "noUpcomingItems": "လာမည့်အရာများ မရှိပါ",
+    "customizeList": "စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်",
+    "listIcon": "အိုင်ကွန်",
+    "listColor": "အရောင်",
+    "listDefault": "မူလ",
+    "save": "သိမ်းရန်"
 }

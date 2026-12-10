@@ -129,5 +129,10 @@
     "todayTab": "امروز",
     "upcomingTab": "آینده",
     "nothingDueToday": "امروز چیزی سررسید نیست",
-    "noUpcomingItems": "موردی برای آینده نیست"
+    "noUpcomingItems": "موردی برای آینده نیست",
+    "customizeList": "سفارشی‌سازی فهرست",
+    "listIcon": "نماد",
+    "listColor": "رنگ",
+    "listDefault": "پیش‌فرض",
+    "save": "ذخیره"
 }

@@ -507,4 +507,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ingen kommende elementer';
+
+  @override
+  String get customizeList => 'Tilpass liste';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Farge';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Lagre';
 }

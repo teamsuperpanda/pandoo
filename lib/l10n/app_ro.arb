@@ -129,5 +129,10 @@
     "todayTab": "Astăzi",
     "upcomingTab": "Următoare",
     "nothingDueToday": "Nimic pentru astăzi",
-    "noUpcomingItems": "Niciun element viitor"
+    "noUpcomingItems": "Niciun element viitor",
+    "customizeList": "Personalizează lista",
+    "listIcon": "Pictogramă",
+    "listColor": "Culoare",
+    "listDefault": "Implicit",
+    "save": "Salvează"
 }
