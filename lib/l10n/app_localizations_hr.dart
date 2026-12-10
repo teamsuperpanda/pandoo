@@ -443,4 +443,22 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get accentOrange => 'Narančasta';
+
+  @override
+  String get priority => 'Prioritet';
+
+  @override
+  String get priorityNone => 'Bez prioriteta';
+
+  @override
+  String get priorityLow => 'Nizak';
+
+  @override
+  String get priorityMedium => 'Srednji';
+
+  @override
+  String get priorityHigh => 'Visok';
+
+  @override
+  String get sortByPriority => 'Sortiraj po prioritetu';
 }

@@ -442,4 +442,22 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get accentOrange => 'નારંગી';
+
+  @override
+  String get priority => 'પ્રાથમિકતા';
+
+  @override
+  String get priorityNone => 'કોઈ નહીં';
+
+  @override
+  String get priorityLow => 'નીચી';
+
+  @override
+  String get priorityMedium => 'મધ્યમ';
+
+  @override
+  String get priorityHigh => 'ઊંચી';
+
+  @override
+  String get sortByPriority => 'પ્રાથમિકતા અનુસાર ગોઠવો';
 }

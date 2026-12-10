@@ -444,4 +444,22 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranž';
+
+  @override
+  String get priority => 'Prioriteet';
+
+  @override
+  String get priorityNone => 'Puudub';
+
+  @override
+  String get priorityLow => 'Madal';
+
+  @override
+  String get priorityMedium => 'Keskmine';
+
+  @override
+  String get priorityHigh => 'Kõrge';
+
+  @override
+  String get sortByPriority => 'Sorteeri prioriteedi järgi';
 }

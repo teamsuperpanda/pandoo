@@ -441,4 +441,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get accentOrange => 'ብርቱካናማ';
+
+  @override
+  String get priority => 'ቅድሚያ';
+
+  @override
+  String get priorityNone => 'የለም';
+
+  @override
+  String get priorityLow => 'ዝቅተኛ';
+
+  @override
+  String get priorityMedium => 'መካከለኛ';
+
+  @override
+  String get priorityHigh => 'ከፍተኛ';
+
+  @override
+  String get sortByPriority => 'በቅድሚያ ደረጃ አስተካክል';
 }

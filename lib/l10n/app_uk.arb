@@ -107,5 +107,11 @@
     "accentGreen": "Зелений",
     "accentBlue": "Синій",
     "accentPurple": "Фіолетовий",
-    "accentOrange": "Помаранчевий"
+    "accentOrange": "Помаранчевий",
+    "priority": "Пріоритет",
+    "priorityNone": "Немає",
+    "priorityLow": "Низький",
+    "priorityMedium": "Середній",
+    "priorityHigh": "Високий",
+    "sortByPriority": "Сортувати за пріоритетом"
 }

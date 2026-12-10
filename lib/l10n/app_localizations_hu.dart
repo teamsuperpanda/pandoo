@@ -442,4 +442,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get accentOrange => 'Narancssárga';
+
+  @override
+  String get priority => 'Prioritás';
+
+  @override
+  String get priorityNone => 'Nincs';
+
+  @override
+  String get priorityLow => 'Alacsony';
+
+  @override
+  String get priorityMedium => 'Közepes';
+
+  @override
+  String get priorityHigh => 'Magas';
+
+  @override
+  String get sortByPriority => 'Rendezés prioritás szerint';
 }

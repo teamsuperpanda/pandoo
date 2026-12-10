@@ -442,4 +442,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get accentOrange => 'Cam';
+
+  @override
+  String get priority => 'Mức ưu tiên';
+
+  @override
+  String get priorityNone => 'Không có';
+
+  @override
+  String get priorityLow => 'Thấp';
+
+  @override
+  String get priorityMedium => 'Trung bình';
+
+  @override
+  String get priorityHigh => 'Cao';
+
+  @override
+  String get sortByPriority => 'Sắp xếp theo mức ưu tiên';
 }

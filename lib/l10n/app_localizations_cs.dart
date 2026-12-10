@@ -444,4 +444,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranžová';
+
+  @override
+  String get priority => 'Priorita';
+
+  @override
+  String get priorityNone => 'Žádná';
+
+  @override
+  String get priorityLow => 'Nízká';
+
+  @override
+  String get priorityMedium => 'Střední';
+
+  @override
+  String get priorityHigh => 'Vysoká';
+
+  @override
+  String get sortByPriority => 'Seřadit podle priority';
 }

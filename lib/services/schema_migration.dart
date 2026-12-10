@@ -7,7 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 4;
+const int currentSchemaVersion = 5;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -15,9 +15,9 @@ typedef SchemaMigration = Future<void> Function();
 ///
 /// Version 1 is the baseline. Version 2 added `TodoItem.completedAt` and
 /// `TodoItem.isArchived`, version 4 added `TodoItem.dueDate` and
-/// `TodoItem.hasDueTime`; all of them decode as null/false when absent, so no
-/// rewrite was needed. Version 3 rewrites the `lists` box from list-name keys to
-/// stable id keys.
+/// `TodoItem.hasDueTime`, version 5 added `TodoItem.priorityIndex`; all of them
+/// decode as null/false/zero when absent, so no rewrite was needed. Version 3
+/// rewrites the `lists` box from list-name keys to stable id keys.
 ///
 /// The box must already be open: version 3 needs decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.
@@ -29,6 +29,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     2: () async {},
     3: () => migrateListsToIdKeys(listsBox()),
     4: () async {},
+    5: () async {},
   };
 }
 

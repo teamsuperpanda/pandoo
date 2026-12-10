@@ -107,5 +107,11 @@
     "accentGreen": "Grön",
     "accentBlue": "Blå",
     "accentPurple": "Lila",
-    "accentOrange": "Orange"
+    "accentOrange": "Orange",
+    "priority": "Prioritet",
+    "priorityNone": "Ingen",
+    "priorityLow": "Låg",
+    "priorityMedium": "Medel",
+    "priorityHigh": "Hög",
+    "sortByPriority": "Sortera efter prioritet"
 }

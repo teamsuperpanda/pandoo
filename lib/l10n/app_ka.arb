@@ -107,5 +107,11 @@
     "accentGreen": "მწვანე",
     "accentBlue": "ლურჯი",
     "accentPurple": "იისფერი",
-    "accentOrange": "ნარინჯისფერი"
+    "accentOrange": "ნარინჯისფერი",
+    "priority": "პრიორიტეტი",
+    "priorityNone": "არცერთი",
+    "priorityLow": "დაბალი",
+    "priorityMedium": "საშუალო",
+    "priorityHigh": "მაღალი",
+    "sortByPriority": "პრიორიტეტის მიხედვით დალაგება"
 }

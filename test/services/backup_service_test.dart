@@ -11,6 +11,7 @@ import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/services/backup_service.dart';
+import 'package:pandoo/services/schema_migration.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -245,6 +246,86 @@ void main() {
       final restored = parseBackup(jsonEncode(document)).lists.single.items;
       expect(restored.single.dueDate, due);
       expect(restored.single.hasDueTime, isFalse);
+    });
+
+    test('round-trips the priority as its name', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Urgent',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', priorityIndex: 3),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['priority'], 'high');
+      expect((exported.last as Map)['priority'], 'none');
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(items.first.priority, ItemPriority.high);
+      expect(items.last.priority, ItemPriority.none);
+    });
+
+    test('imports a backup written before priorities as none', () {
+      final document = {
+        'schemaVersion': 3,
+        'hiveSchemaVersion': 4,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+            ],
+          },
+        ],
+      };
+
+      final parsed = parseBackup(jsonEncode(document));
+
+      expect(parsed.lists.single.items.single.priority, ItemPriority.none);
+    });
+
+    test('rejects an unknown priority name', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Urgent',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'priority': 'urgent',
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
     });
 
     test('still imports a date-only due date saved as an instant', () {

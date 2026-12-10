@@ -443,4 +443,22 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get accentOrange => 'ნარინჯისფერი';
+
+  @override
+  String get priority => 'პრიორიტეტი';
+
+  @override
+  String get priorityNone => 'არცერთი';
+
+  @override
+  String get priorityLow => 'დაბალი';
+
+  @override
+  String get priorityMedium => 'საშუალო';
+
+  @override
+  String get priorityHigh => 'მაღალი';
+
+  @override
+  String get sortByPriority => 'პრიორიტეტის მიხედვით დალაგება';
 }

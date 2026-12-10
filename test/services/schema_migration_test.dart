@@ -87,4 +87,15 @@ void main() {
       for (var version = 1; version <= currentSchemaVersion; version++) version,
     ]);
   });
+
+  test(
+    'the priority migration needs no box, because the field decodes empty',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the field decodes as none'),
+      );
+
+      await migrations[5]!();
+    },
+  );
 }

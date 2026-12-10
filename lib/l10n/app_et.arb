@@ -107,5 +107,11 @@
     "accentGreen": "Roheline",
     "accentBlue": "Sinine",
     "accentPurple": "Lilla",
-    "accentOrange": "Oranž"
+    "accentOrange": "Oranž",
+    "priority": "Prioriteet",
+    "priorityNone": "Puudub",
+    "priorityLow": "Madal",
+    "priorityMedium": "Keskmine",
+    "priorityHigh": "Kõrge",
+    "sortByPriority": "Sorteeri prioriteedi järgi"
 }

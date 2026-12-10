@@ -107,5 +107,11 @@
     "accentGreen": "Berde",
     "accentBlue": "Asul",
     "accentPurple": "Lila",
-    "accentOrange": "Kahel"
+    "accentOrange": "Kahel",
+    "priority": "Priyoridad",
+    "priorityNone": "Wala",
+    "priorityLow": "Mababa",
+    "priorityMedium": "Katamtaman",
+    "priorityHigh": "Mataas",
+    "sortByPriority": "Pagbukud-bukurin ayon sa priyoridad"
 }

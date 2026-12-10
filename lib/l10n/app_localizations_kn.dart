@@ -443,4 +443,22 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get accentOrange => 'ಕಿತ್ತಳೆ';
+
+  @override
+  String get priority => 'ಆದ್ಯತೆ';
+
+  @override
+  String get priorityNone => 'ಯಾವುದೂ ಇಲ್ಲ';
+
+  @override
+  String get priorityLow => 'ಕಡಿಮೆ';
+
+  @override
+  String get priorityMedium => 'ಮಧ್ಯಮ';
+
+  @override
+  String get priorityHigh => 'ಹೆಚ್ಚು';
+
+  @override
+  String get sortByPriority => 'ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ';
 }

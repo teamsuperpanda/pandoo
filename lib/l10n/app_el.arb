@@ -107,5 +107,11 @@
     "accentGreen": "Πράσινο",
     "accentBlue": "Μπλε",
     "accentPurple": "Μοβ",
-    "accentOrange": "Πορτοκάλι"
+    "accentOrange": "Πορτοκάλι",
+    "priority": "Προτεραιότητα",
+    "priorityNone": "Καμία",
+    "priorityLow": "Χαμηλή",
+    "priorityMedium": "Μεσαία",
+    "priorityHigh": "Υψηλή",
+    "sortByPriority": "Ταξινόμηση κατά προτεραιότητα"
 }

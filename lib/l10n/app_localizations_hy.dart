@@ -442,4 +442,22 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get accentOrange => 'Նարնջագույն';
+
+  @override
+  String get priority => 'Առաջնահերթություն';
+
+  @override
+  String get priorityNone => 'Ոչ մեկը';
+
+  @override
+  String get priorityLow => 'Ցածր';
+
+  @override
+  String get priorityMedium => 'Միջին';
+
+  @override
+  String get priorityHigh => 'Բարձր';
+
+  @override
+  String get sortByPriority => 'Դասավորել ըստ առաջնահերթության';
 }

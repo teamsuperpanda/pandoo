@@ -25,6 +25,20 @@ void main() {
     expect(item.isArchived, isFalse);
     expect(item.dueDate, isNull);
     expect(item.hasDueTime, isFalse);
+    expect(item.priority, ItemPriority.none);
+  });
+
+  test('TodoItemAdapter reads a record saved before the priority field', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([4, 0, 1, 2, 4]);
+    when(
+      reader.read(),
+    ).thenReturnInOrder(['Legacy item', false, 'legacy-id', true]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.isArchived, isTrue);
+    expect(item.priority, ItemPriority.none);
   });
 
   group('ListModel', () {
@@ -174,6 +188,28 @@ void main() {
       final undated = TodoItem(text: 'Test', id: 'same');
 
       expect(dated, isNot(equals(undated)));
+    });
+
+    test('starts at none and copyWith sets, keeps and clears the priority', () {
+      final item = TodoItem(text: 'Test');
+      expect(item.priority, ItemPriority.none);
+
+      final urgent = item.copyWith(priority: ItemPriority.high);
+      expect(urgent.priority, ItemPriority.high);
+      expect(urgent.copyWith(text: 'Renamed').priority, ItemPriority.high);
+
+      expect(
+        urgent.copyWith(priority: ItemPriority.none).priority,
+        ItemPriority.none,
+      );
+    });
+
+    test('a priority takes part in equality and hashCode', () {
+      final high = TodoItem(text: 'Test', id: 'same', priorityIndex: 3);
+      final none = TodoItem(text: 'Test', id: 'same');
+
+      expect(high, isNot(equals(none)));
+      expect(high.copyWith().hashCode, high.hashCode);
     });
 
     test(

@@ -107,5 +107,11 @@
     "accentGreen": "લીલો",
     "accentBlue": "વાદળી",
     "accentPurple": "જાંબલી",
-    "accentOrange": "નારંગી"
+    "accentOrange": "નારંગી",
+    "priority": "પ્રાથમિકતા",
+    "priorityNone": "કોઈ નહીં",
+    "priorityLow": "નીચી",
+    "priorityMedium": "મધ્યમ",
+    "priorityHigh": "ઊંચી",
+    "sortByPriority": "પ્રાથમિકતા અનુસાર ગોઠવો"
 }

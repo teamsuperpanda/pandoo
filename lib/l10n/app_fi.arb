@@ -107,5 +107,11 @@
     "accentGreen": "Vihreä",
     "accentBlue": "Sininen",
     "accentPurple": "Violetti",
-    "accentOrange": "Oranssi"
+    "accentOrange": "Oranssi",
+    "priority": "Prioriteetti",
+    "priorityNone": "Ei mitään",
+    "priorityLow": "Matala",
+    "priorityMedium": "Keskitaso",
+    "priorityHigh": "Korkea",
+    "sortByPriority": "Järjestä prioriteetin mukaan"
 }

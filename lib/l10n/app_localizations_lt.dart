@@ -443,4 +443,22 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranžinė';
+
+  @override
+  String get priority => 'Prioritetas';
+
+  @override
+  String get priorityNone => 'Nėra';
+
+  @override
+  String get priorityLow => 'Žemas';
+
+  @override
+  String get priorityMedium => 'Vidutinis';
+
+  @override
+  String get priorityHigh => 'Aukštas';
+
+  @override
+  String get sortByPriority => 'Rikiuoti pagal prioritetą';
 }

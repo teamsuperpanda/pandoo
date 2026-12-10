@@ -437,6 +437,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accentOrange => '橙色';
+
+  @override
+  String get priority => '优先级';
+
+  @override
+  String get priorityNone => '无';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get sortByPriority => '按优先级排序';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -685,6 +703,24 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get accentOrange => '橙色';
+
+  @override
+  String get priority => '优先级';
+
+  @override
+  String get priorityNone => '无';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get sortByPriority => '按优先级排序';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -933,6 +969,24 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get accentOrange => '橙色';
+
+  @override
+  String get priority => '優先級';
+
+  @override
+  String get priorityNone => '無';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get sortByPriority => '按優先級排序';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1181,4 +1235,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accentOrange => '橙色';
+
+  @override
+  String get priority => '優先順序';
+
+  @override
+  String get priorityNone => '無';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get sortByPriority => '依優先順序排序';
 }

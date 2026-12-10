@@ -107,5 +107,11 @@
     "accentGreen": "সবুজ",
     "accentBlue": "নীল",
     "accentPurple": "বেগুনি",
-    "accentOrange": "কমলা"
+    "accentOrange": "কমলা",
+    "priority": "অগ্রাধিকার",
+    "priorityNone": "কোনোটিই নয়",
+    "priorityLow": "নিম্ন",
+    "priorityMedium": "মাঝারি",
+    "priorityHigh": "উচ্চ",
+    "sortByPriority": "অগ্রাধিকার অনুসারে সাজান"
 }

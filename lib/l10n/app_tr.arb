@@ -107,5 +107,11 @@
     "accentGreen": "Yeşil",
     "accentBlue": "Mavi",
     "accentPurple": "Mor",
-    "accentOrange": "Turuncu"
+    "accentOrange": "Turuncu",
+    "priority": "Öncelik",
+    "priorityNone": "Yok",
+    "priorityLow": "Düşük",
+    "priorityMedium": "Orta",
+    "priorityHigh": "Yüksek",
+    "sortByPriority": "Önceliğe göre sırala"
 }

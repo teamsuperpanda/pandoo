@@ -444,6 +444,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get accentOrange => 'Laranja';
+
+  @override
+  String get priority => 'Prioridade';
+
+  @override
+  String get priorityNone => 'Nenhuma';
+
+  @override
+  String get priorityLow => 'Baixa';
+
+  @override
+  String get priorityMedium => 'Média';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordenar por prioridade';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -699,6 +717,24 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get accentOrange => 'Laranja';
+
+  @override
+  String get priority => 'Prioridade';
+
+  @override
+  String get priorityNone => 'Nenhuma';
+
+  @override
+  String get priorityLow => 'Baixa';
+
+  @override
+  String get priorityMedium => 'Média';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordenar por prioridade';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -954,4 +990,22 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get accentOrange => 'Laranja';
+
+  @override
+  String get priority => 'Prioridade';
+
+  @override
+  String get priorityNone => 'Nenhuma';
+
+  @override
+  String get priorityLow => 'Baixa';
+
+  @override
+  String get priorityMedium => 'Média';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordenar por prioridade';
 }

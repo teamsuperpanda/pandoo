@@ -107,5 +107,11 @@
     "accentGreen": "Zielony",
     "accentBlue": "Niebieski",
     "accentPurple": "Fioletowy",
-    "accentOrange": "Pomarańczowy"
+    "accentOrange": "Pomarańczowy",
+    "priority": "Priorytet",
+    "priorityNone": "Brak",
+    "priorityLow": "Niski",
+    "priorityMedium": "Średni",
+    "priorityHigh": "Wysoki",
+    "sortByPriority": "Sortuj według priorytetu"
 }

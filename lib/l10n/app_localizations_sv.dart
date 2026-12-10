@@ -442,4 +442,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get accentOrange => 'Orange';
+
+  @override
+  String get priority => 'Prioritet';
+
+  @override
+  String get priorityNone => 'Ingen';
+
+  @override
+  String get priorityLow => 'Låg';
+
+  @override
+  String get priorityMedium => 'Medel';
+
+  @override
+  String get priorityHigh => 'Hög';
+
+  @override
+  String get sortByPriority => 'Sortera efter prioritet';
 }

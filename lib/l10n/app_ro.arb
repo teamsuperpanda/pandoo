@@ -107,5 +107,11 @@
     "accentGreen": "Verde",
     "accentBlue": "Albastru",
     "accentPurple": "Violet",
-    "accentOrange": "Portocaliu"
+    "accentOrange": "Portocaliu",
+    "priority": "Prioritate",
+    "priorityNone": "Fără",
+    "priorityLow": "Scăzută",
+    "priorityMedium": "Medie",
+    "priorityHigh": "Ridicată",
+    "sortByPriority": "Sortează după prioritate"
 }

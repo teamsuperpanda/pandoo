@@ -444,4 +444,22 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get accentOrange => 'Laranja';
+
+  @override
+  String get priority => 'Lehentasuna';
+
+  @override
+  String get priorityNone => 'Bat ere ez';
+
+  @override
+  String get priorityLow => 'Baxua';
+
+  @override
+  String get priorityMedium => 'Ertaina';
+
+  @override
+  String get priorityHigh => 'Altua';
+
+  @override
+  String get sortByPriority => 'Ordenatu lehentasunaren arabera';
 }

@@ -444,4 +444,22 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranssi';
+
+  @override
+  String get priority => 'Prioriteetti';
+
+  @override
+  String get priorityNone => 'Ei mitään';
+
+  @override
+  String get priorityLow => 'Matala';
+
+  @override
+  String get priorityMedium => 'Keskitaso';
+
+  @override
+  String get priorityHigh => 'Korkea';
+
+  @override
+  String get sortByPriority => 'Järjestä prioriteetin mukaan';
 }

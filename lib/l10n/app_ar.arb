@@ -107,5 +107,11 @@
     "accentGreen": "أخضر",
     "accentBlue": "أزرق",
     "accentPurple": "بنفسجي",
-    "accentOrange": "برتقالي"
+    "accentOrange": "برتقالي",
+    "priority": "الأولوية",
+    "priorityNone": "لا شيء",
+    "priorityLow": "منخفضة",
+    "priorityMedium": "متوسطة",
+    "priorityHigh": "عالية",
+    "sortByPriority": "الترتيب حسب الأولوية"
 }

@@ -82,6 +82,10 @@ final Random _random = Random.secure();
 int _itemIdCounter = 0;
 int _listIdCounter = 0;
 
+/// How urgent an item is, ordered least to most, so a descending index sort
+/// puts the most urgent first and undated work last.
+enum ItemPriority { none, low, medium, high }
+
 @HiveType(typeId: 1)
 class TodoItem {
   TodoItem({
@@ -92,6 +96,7 @@ class TodoItem {
     this.isArchived = false,
     this.dueDate,
     this.hasDueTime = false,
+    this.priorityIndex = 0,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -122,6 +127,17 @@ class TodoItem {
   @HiveField(6)
   final bool hasDueTime;
 
+  /// [ItemPriority] as its index, so a record written before priorities existed
+  /// (no field 7) decodes as [ItemPriority.none].
+  @HiveField(7)
+  final int priorityIndex;
+
+  ItemPriority get priority =>
+      ItemPriority.values[priorityIndex.clamp(
+        0,
+        ItemPriority.values.length - 1,
+      )];
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -132,6 +148,7 @@ class TodoItem {
     DateTime? dueDate,
     bool clearDueDate = false,
     bool? hasDueTime,
+    ItemPriority? priority,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -141,6 +158,8 @@ class TodoItem {
       isArchived: isArchived ?? this.isArchived,
       dueDate: clearDueDate ? null : dueDate ?? this.dueDate,
       hasDueTime: hasDueTime ?? this.hasDueTime,
+      // None is the cleared state, so omitting the argument keeps it.
+      priorityIndex: (priority ?? this.priority).index,
     );
   }
 
@@ -155,7 +174,8 @@ class TodoItem {
           completedAt == other.completedAt &&
           isArchived == other.isArchived &&
           dueDate == other.dueDate &&
-          hasDueTime == other.hasDueTime;
+          hasDueTime == other.hasDueTime &&
+          priorityIndex == other.priorityIndex;
 
   @override
   int get hashCode =>
@@ -165,5 +185,6 @@ class TodoItem {
       completedAt.hashCode ^
       isArchived.hashCode ^
       dueDate.hashCode ^
-      hasDueTime.hashCode;
+      hasDueTime.hashCode ^
+      priorityIndex.hashCode;
 }

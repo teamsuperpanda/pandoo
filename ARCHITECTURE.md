@@ -11,6 +11,7 @@ pandoo/
 │   ├── main.dart           # Entry point, service init, splash screen, MaterialApp
 │   ├── core/
 │   │   ├── due_date.dart           # Due date status and due date ordering
+│   │   ├── priority.dart           # Item priority ordering
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
 │   │   ├── startup.dart           # Startup recovery result and helpers
@@ -45,7 +46,8 @@ pandoo/
 │   ├── screens/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search, add item,
-│   │   │                            # due dates, sort by due date
+│   │   │                            # due dates, priorities, sorting and
+│   │   │                            # priority filter chips
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
@@ -122,7 +124,8 @@ dependency, no analytics SDK and no account system.
 **Description:** A local-first, offline todo list. Multiple lists with pinning,
 drag reordering and swipe actions; per-list search; add, complete and delete
 items; per-item due dates with an optional time and overdue, today and upcoming
-styling; light and dark themes; 75 locales; an optional FAB animation.
+styling; none, low, medium and high priorities with a marker, an optional sort
+and filter chips; light and dark themes; 75 locales; an optional FAB animation.
 
 **Technologies:** Flutter 3.44+, Dart 3.12+, `hive_ce` (Hive 2 format),
 Material 3, the bundled Inter font.
@@ -158,14 +161,14 @@ adapters are committed, so `build_runner` is not part of the build.
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
   `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
-  `dueDate`, `hasDueTime`
+  `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index)
 - `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
 with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
-`isArchived`, `completedAt`, `dueDate` and `hasDueTime`) and
+`isArchived`, `completedAt`, `dueDate`, `hasDueTime` and `priority`) and
 encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
 thread. `hiveSchemaVersion` records the storage schema version the data was
 written under, so an import can run migrations from there instead of from 0.
@@ -180,15 +183,17 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1, 2 and 3 (the current `backupSchemaVersion` is 3, adding the
-item archive fields and then the accent) and reads the document back; it powers the round-trip
-test and is the base for import.
+`schemaVersion` 1, 2, 3 and 4 (the current `backupSchemaVersion` is 4, adding
+the item archive fields, the accent and then the item priority; an item without
+a `priority` reads as none) and reads the document back; it powers the
+round-trip test and is the base for import.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
-(`text`, `completed`, `dueDate`, CRLF line ends, fields quoted when they hold a
-comma, quote or line break) as UTF-8 with a BOM so Excel picks the right
-encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when the
-item has none. The file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents
+(`text`, `completed`, `dueDate`, `priority`, CRLF line ends, fields quoted when
+they hold a comma, quote or line break) as UTF-8 with a BOM so Excel picks the
+right encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when
+the item has none. `priority` is the `ItemPriority` name, `none` for an
+unprioritised item. The file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents
 directory and goes to the share sheet from the detail screen's overflow menu.
 The JSON backup stays the restore format; CSV is the one-way exit and carries
 no ids or completion times and skips archived items.
@@ -261,8 +266,8 @@ The `meta` box stores an integer `schema_version`. `StorageService.init` opens
 the quarantine-safe `lists` box and `meta`, then runs the ordered migrations in
 `lib/services/schema_migration.dart` before anything reads the data. Version 3
 rewrites the `lists` box from list-name keys to list-id keys. Version 4 added
-the item due date fields, which decode as empty when absent, so it has nothing
-to rewrite.
+the item due date fields and version 5 the item priority field; both decode as
+empty when absent, so neither has anything to rewrite.
 
 Rules for changing a model:
 
@@ -369,7 +374,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-08
+- **Last updated:** 2026-12-10
 
 ## 12. Glossary
 

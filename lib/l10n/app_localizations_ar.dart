@@ -441,4 +441,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accentOrange => 'برتقالي';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
+  String get priorityNone => 'لا شيء';
+
+  @override
+  String get priorityLow => 'منخفضة';
+
+  @override
+  String get priorityMedium => 'متوسطة';
+
+  @override
+  String get priorityHigh => 'عالية';
+
+  @override
+  String get sortByPriority => 'الترتيب حسب الأولوية';
 }

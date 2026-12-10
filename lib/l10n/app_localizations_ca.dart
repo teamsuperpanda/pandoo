@@ -444,4 +444,22 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get accentOrange => 'Taronja';
+
+  @override
+  String get priority => 'Prioritat';
+
+  @override
+  String get priorityNone => 'Cap';
+
+  @override
+  String get priorityLow => 'Baixa';
+
+  @override
+  String get priorityMedium => 'Mitjana';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordena per prioritat';
 }

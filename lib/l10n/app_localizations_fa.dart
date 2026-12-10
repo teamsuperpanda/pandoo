@@ -442,4 +442,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get accentOrange => 'نارنجی';
+
+  @override
+  String get priority => 'اولویت';
+
+  @override
+  String get priorityNone => 'هیچ‌کدام';
+
+  @override
+  String get priorityLow => 'کم';
+
+  @override
+  String get priorityMedium => 'متوسط';
+
+  @override
+  String get priorityHigh => 'زیاد';
+
+  @override
+  String get sortByPriority => 'مرتب‌سازی بر اساس اولویت';
 }

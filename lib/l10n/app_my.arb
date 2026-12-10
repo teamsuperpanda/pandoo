@@ -107,5 +107,11 @@
     "accentGreen": "အစိမ်း",
     "accentBlue": "အပြာ",
     "accentPurple": "ခရမ်းရောင်",
-    "accentOrange": "လိမ္မော်"
+    "accentOrange": "လိမ္မော်",
+    "priority": "ဦးစားပေး",
+    "priorityNone": "မရှိ",
+    "priorityLow": "နိမ့်",
+    "priorityMedium": "အလယ်အလတ်",
+    "priorityHigh": "မြင့်",
+    "sortByPriority": "ဦးစားပေးအလိုက် စီရန်"
 }

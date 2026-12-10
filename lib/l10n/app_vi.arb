@@ -107,5 +107,11 @@
     "accentGreen": "Xanh lá",
     "accentBlue": "Xanh dương",
     "accentPurple": "Tím",
-    "accentOrange": "Cam"
+    "accentOrange": "Cam",
+    "priority": "Mức ưu tiên",
+    "priorityNone": "Không có",
+    "priorityLow": "Thấp",
+    "priorityMedium": "Trung bình",
+    "priorityHigh": "Cao",
+    "sortByPriority": "Sắp xếp theo mức ưu tiên"
 }

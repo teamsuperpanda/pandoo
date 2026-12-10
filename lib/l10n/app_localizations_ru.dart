@@ -444,4 +444,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accentOrange => 'Оранжевый';
+
+  @override
+  String get priority => 'Приоритет';
+
+  @override
+  String get priorityNone => 'Нет';
+
+  @override
+  String get priorityLow => 'Низкий';
+
+  @override
+  String get priorityMedium => 'Средний';
+
+  @override
+  String get priorityHigh => 'Высокий';
+
+  @override
+  String get sortByPriority => 'Сортировать по приоритету';
 }

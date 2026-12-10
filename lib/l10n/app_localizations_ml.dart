@@ -442,4 +442,22 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get accentOrange => 'ഓറഞ്ച്';
+
+  @override
+  String get priority => 'മുൻഗണന';
+
+  @override
+  String get priorityNone => 'ഒന്നുമില്ല';
+
+  @override
+  String get priorityLow => 'കുറഞ്ഞത്';
+
+  @override
+  String get priorityMedium => 'ഇടത്തരം';
+
+  @override
+  String get priorityHigh => 'ഉയർന്നത്';
+
+  @override
+  String get sortByPriority => 'മുൻഗണന അനുസരിച്ച് അടുക്കുക';
 }

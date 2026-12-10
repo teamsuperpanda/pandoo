@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:pandoo/core/due_date.dart';
+import 'package:pandoo/core/priority.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -26,6 +27,14 @@ final _dateFormats = <String, DateFormat>{};
 
 DateFormat _dateFormatFor(String locale) =>
     _dateFormats.putIfAbsent(locale, () => DateFormat.yMMMd(locale));
+
+String _priorityLabel(BuildContext context, ItemPriority priority) =>
+    switch (priority) {
+      ItemPriority.none => context.l10n.priorityNone,
+      ItemPriority.low => context.l10n.priorityLow,
+      ItemPriority.medium => context.l10n.priorityMedium,
+      ItemPriority.high => context.l10n.priorityHigh,
+    };
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({
@@ -67,6 +76,11 @@ class _DetailScreenState extends State<DetailScreen> {
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
   bool _sortByDueDate = false;
+  bool _sortByPriority = false;
+
+  /// Replaced rather than mutated so the list view can tell a filter change
+  /// from a rebuild with the same filter.
+  Set<ItemPriority> _priorityFilter = <ItemPriority>{};
 
   @override
   void initState() {
@@ -93,6 +107,18 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _toggleSortByDueDate() {
     setState(() => _sortByDueDate = !_sortByDueDate);
+  }
+
+  void _toggleSortByPriority() {
+    setState(() => _sortByPriority = !_sortByPriority);
+  }
+
+  void _togglePriorityFilter(ItemPriority priority) {
+    setState(() {
+      _priorityFilter = _priorityFilter.contains(priority)
+          ? ({..._priorityFilter}..remove(priority))
+          : {..._priorityFilter, priority};
+    });
   }
 
   @override
@@ -167,6 +193,11 @@ class _DetailScreenState extends State<DetailScreen> {
                 onTap: _toggleSortByDueDate,
                 child: Text(context.l10n.sortByDueDate),
               ),
+              CheckedPopupMenuItem<void>(
+                checked: _sortByPriority,
+                onTap: _toggleSortByPriority,
+                child: Text(context.l10n.sortByPriority),
+              ),
               PopupMenuItem<void>(
                 onTap: () => unawaited(_exportCsv()),
                 child: Text(context.l10n.exportCsv),
@@ -213,6 +244,9 @@ class _DetailScreenState extends State<DetailScreen> {
                   storage: _storage,
                   searchQuery: _searchQuery,
                   sortByDueDate: _sortByDueDate,
+                  sortByPriority: _sortByPriority,
+                  priorityFilter: _priorityFilter,
+                  onTogglePriorityFilter: _togglePriorityFilter,
                   focusItemId: widget.focusItemId,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
@@ -409,6 +443,9 @@ class _TodoListView extends StatefulWidget {
     required this.storage,
     required this.searchQuery,
     required this.sortByDueDate,
+    required this.sortByPriority,
+    required this.priorityFilter,
+    required this.onTogglePriorityFilter,
     required this.onAddItem,
     required this.onClearSearch,
     this.focusItemId,
@@ -418,6 +455,9 @@ class _TodoListView extends StatefulWidget {
   final StorageService storage;
   final String searchQuery;
   final bool sortByDueDate;
+  final bool sortByPriority;
+  final Set<ItemPriority> priorityFilter;
+  final void Function(ItemPriority) onTogglePriorityFilter;
   final String? focusItemId;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
@@ -450,7 +490,9 @@ class _TodoListViewState extends State<_TodoListView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listTitle != widget.listTitle ||
         oldWidget.searchQuery != widget.searchQuery ||
-        oldWidget.sortByDueDate != widget.sortByDueDate) {
+        oldWidget.sortByDueDate != widget.sortByDueDate ||
+        oldWidget.sortByPriority != widget.sortByPriority ||
+        !setEquals(oldWidget.priorityFilter, widget.priorityFilter)) {
       _reset(_visibleItems());
     }
   }
@@ -497,8 +539,13 @@ class _TodoListViewState extends State<_TodoListView> {
     if (list == null) return const [];
     // The item global search landed on stays visible even when it is archived,
     // so the tap always has a row to land on.
+    final activeFilter = widget.priorityFilter.intersection(
+      _presentPriorities(),
+    );
     final visible = list.items.where(
-      (item) => !item.isArchived || item.id == widget.focusItemId,
+      (item) =>
+          (!item.isArchived || item.id == widget.focusItemId) &&
+          (activeFilter.isEmpty || activeFilter.contains(item.priority)),
     );
     final ordered = <TodoItem>[
       ..._sortGroup(visible.where((item) => !item.isCompleted)),
@@ -511,8 +558,12 @@ class _TodoListViewState extends State<_TodoListView> {
         .toList();
   }
 
-  Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) =>
-      widget.sortByDueDate ? sortedByDueDate(items) : items;
+  Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) {
+    var ordered = items;
+    if (widget.sortByPriority) ordered = sortedByPriority(ordered);
+    if (widget.sortByDueDate) ordered = sortedByDueDate(ordered);
+    return ordered;
+  }
 
   void _reset(List<TodoItem> items) {
     _items = items;
@@ -634,6 +685,7 @@ class _TodoListViewState extends State<_TodoListView> {
       isCompleted: item.isCompleted,
       dueDate: item.dueDate,
       hasDueTime: item.hasDueTime,
+      priority: item.priority,
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -642,7 +694,21 @@ class _TodoListViewState extends State<_TodoListView> {
       onToggle: () => _toggleItem(item),
       onSetDueDate: (dueDate, {required hasTime}) =>
           _setDueDate(item, dueDate, hasTime: hasTime),
+      onSetPriority: (priority) => _setPriority(item, priority),
     );
+  }
+
+  Future<bool> _setPriority(TodoItem item, ItemPriority priority) async {
+    final result = await widget.storage.setItemPriority(
+      widget.listTitle,
+      item.id,
+      priority,
+    );
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return false;
+    }
+    return true;
   }
 
   Future<bool> _setDueDate(
@@ -671,15 +737,65 @@ class _TodoListViewState extends State<_TodoListView> {
     return EmptyListState(onAddItem: widget.onAddItem);
   }
 
+  /// The priorities the list currently holds, so a chip only appears when
+  /// selecting it can show something.
+  Set<ItemPriority> _presentPriorities() {
+    final list = widget.storage.getList(widget.listTitle);
+    if (list == null) return const {};
+    return {
+      for (final item in list.items)
+        if (!item.isArchived && item.priority != ItemPriority.none)
+          item.priority,
+    };
+  }
+
+  List<ItemPriority> _filterChips() {
+    final present = _presentPriorities();
+    return [
+      for (final priority in ItemPriority.values)
+        if (present.contains(priority)) priority,
+    ];
+  }
+
+  Widget _buildFilterChips(List<ItemPriority> priorities) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          for (final priority in priorities)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                key: Key('priorityFilter-${priority.name}'),
+                label: Text(_priorityLabel(context, priority)),
+                selected: widget.priorityFilter.contains(priority),
+                onSelected: (_) => widget.onTogglePriorityFilter(priority),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (_items.isEmpty) return _buildState();
-    return AnimatedList(
-      key: _listKey,
-      controller: _scrollController,
-      initialItemCount: _items.length,
-      itemBuilder: (context, index, animation) =>
-          _animate(_items[index], animation),
+    final content = _items.isEmpty
+        ? _buildState()
+        : AnimatedList(
+            key: _listKey,
+            controller: _scrollController,
+            initialItemCount: _items.length,
+            itemBuilder: (context, index, animation) =>
+                _animate(_items[index], animation),
+          );
+    final chips = _filterChips();
+    if (chips.isEmpty) return content;
+    return Column(
+      children: [
+        _buildFilterChips(chips),
+        Expanded(child: content),
+      ],
     );
   }
 
@@ -813,8 +929,10 @@ class _TodoItemTile extends StatefulWidget {
     required this.onDelete,
     required this.onSaveText,
     required this.onSetDueDate,
+    required this.onSetPriority,
     this.dueDate,
     this.hasDueTime = false,
+    this.priority = ItemPriority.none,
     super.key,
   });
 
@@ -822,6 +940,7 @@ class _TodoItemTile extends StatefulWidget {
   final bool isCompleted;
   final DateTime? dueDate;
   final bool hasDueTime;
+  final ItemPriority priority;
   final String itemId;
   final String listTitle;
   final StorageService storage;
@@ -830,6 +949,7 @@ class _TodoItemTile extends StatefulWidget {
   final Future<bool> Function(String newText) onSaveText;
   final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
   onSetDueDate;
+  final Future<bool> Function(ItemPriority priority) onSetPriority;
 
   @override
   State<_TodoItemTile> createState() => _TodoItemTileState();
@@ -967,6 +1087,54 @@ class _TodoItemTileState extends State<_TodoItemTile>
       DueDateStatus.today => colors.primary,
       DueDateStatus.upcoming => colors.onSurfaceVariant,
     };
+  }
+
+  Color _priorityColor(ColorScheme colors) {
+    return switch (widget.priority) {
+      ItemPriority.none => colors.onSurfaceVariant,
+      ItemPriority.low => colors.onSurfaceVariant,
+      ItemPriority.medium => colors.tertiary,
+      ItemPriority.high => colors.error,
+    };
+  }
+
+  Widget _buildPriorityPicker(BuildContext context) {
+    final l10n = context.l10n;
+    return PopupMenuButton<ItemPriority>(
+      key: Key('priorityButton-${widget.itemId}'),
+      tooltip: l10n.priority,
+      initialValue: widget.priority,
+      onSelected: (priority) => unawaited(widget.onSetPriority(priority)),
+      itemBuilder: (context) => [
+        for (final priority in ItemPriority.values)
+          CheckedPopupMenuItem<ItemPriority>(
+            value: priority,
+            checked: widget.priority == priority,
+            child: Text(_priorityLabel(context, priority)),
+          ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.flag,
+              color: widget.priority == ItemPriority.none
+                  ? null
+                  : _priorityColor(Theme.of(context).colorScheme),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                _priorityLabel(context, widget.priority),
+                softWrap: true,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _pickDueDate() async {
@@ -1142,6 +1310,10 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 ],
               ],
             ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _buildPriorityPicker(context),
+            ),
           ],
         ),
       ),
@@ -1178,10 +1350,15 @@ class _TodoItemTileState extends State<_TodoItemTile>
               : l10n.incompleteItemLabel(widget.title);
           return Semantics(
             // The row hides its children from the reader, so the subtitle has
-            // to be part of the label or a due date goes unannounced.
-            label: widget.dueDate == null
-                ? base
-                : '$base, ${l10n.dueDate} ${_formatDueDate(context)}',
+            // to be part of the label or a due date or priority goes
+            // unannounced.
+            label: [
+              base,
+              if (widget.dueDate != null)
+                '${l10n.dueDate} ${_formatDueDate(context)}',
+              if (widget.priority != ItemPriority.none)
+                '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
+            ].join(', '),
             checked: completed,
             onTap: () => unawaited(_toggle()),
             onLongPress: _startEditing,
@@ -1223,6 +1400,16 @@ class _TodoItemTileState extends State<_TodoItemTile>
                               ? TextDecoration.lineThrough
                               : null,
                         ),
+                      ),
+                trailing: widget.priority == ItemPriority.none
+                    ? null
+                    : Icon(
+                        Icons.flag,
+                        key: Key('priorityMarker-${widget.itemId}'),
+                        size: 20,
+                        color: _priorityColor(
+                          theme.colorScheme,
+                        ).withValues(alpha: completed ? 0.5 : 1),
                       ),
               ),
             ),

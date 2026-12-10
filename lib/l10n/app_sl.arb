@@ -107,5 +107,11 @@
     "accentGreen": "Zelena",
     "accentBlue": "Modra",
     "accentPurple": "Vijolična",
-    "accentOrange": "Oranžna"
+    "accentOrange": "Oranžna",
+    "priority": "Prioriteta",
+    "priorityNone": "Brez",
+    "priorityLow": "Nizka",
+    "priorityMedium": "Srednja",
+    "priorityHigh": "Visoka",
+    "sortByPriority": "Razvrsti po prioriteti"
 }

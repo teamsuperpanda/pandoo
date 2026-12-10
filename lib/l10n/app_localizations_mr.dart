@@ -443,4 +443,22 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get accentOrange => 'नारिंगी';
+
+  @override
+  String get priority => 'प्राधान्य';
+
+  @override
+  String get priorityNone => 'काहीही नाही';
+
+  @override
+  String get priorityLow => 'कमी';
+
+  @override
+  String get priorityMedium => 'मध्यम';
+
+  @override
+  String get priorityHigh => 'उच्च';
+
+  @override
+  String get sortByPriority => 'प्राधान्यानुसार क्रमवारी लावा';
 }

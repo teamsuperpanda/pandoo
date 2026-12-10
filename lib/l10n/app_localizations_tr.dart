@@ -441,4 +441,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accentOrange => 'Turuncu';
+
+  @override
+  String get priority => 'Öncelik';
+
+  @override
+  String get priorityNone => 'Yok';
+
+  @override
+  String get priorityLow => 'Düşük';
+
+  @override
+  String get priorityMedium => 'Orta';
+
+  @override
+  String get priorityHigh => 'Yüksek';
+
+  @override
+  String get sortByPriority => 'Önceliğe göre sırala';
 }

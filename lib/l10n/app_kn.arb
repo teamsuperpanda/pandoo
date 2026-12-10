@@ -107,5 +107,11 @@
     "accentGreen": "ಹಸಿರು",
     "accentBlue": "ನೀಲಿ",
     "accentPurple": "ನೇರಳೆ",
-    "accentOrange": "ಕಿತ್ತಳೆ"
+    "accentOrange": "ಕಿತ್ತಳೆ",
+    "priority": "ಆದ್ಯತೆ",
+    "priorityNone": "ಯಾವುದೂ ಇಲ್ಲ",
+    "priorityLow": "ಕಡಿಮೆ",
+    "priorityMedium": "ಮಧ್ಯಮ",
+    "priorityHigh": "ಹೆಚ್ಚು",
+    "sortByPriority": "ಆದ್ಯತೆಯ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
 }

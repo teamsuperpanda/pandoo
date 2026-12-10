@@ -444,4 +444,22 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get accentOrange => 'Portocaliu';
+
+  @override
+  String get priority => 'Prioritate';
+
+  @override
+  String get priorityNone => 'Fără';
+
+  @override
+  String get priorityLow => 'Scăzută';
+
+  @override
+  String get priorityMedium => 'Medie';
+
+  @override
+  String get priorityHigh => 'Ridicată';
+
+  @override
+  String get sortByPriority => 'Sortează după prioritate';
 }

@@ -444,4 +444,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get accentOrange => 'Πορτοκάλι';
+
+  @override
+  String get priority => 'Προτεραιότητα';
+
+  @override
+  String get priorityNone => 'Καμία';
+
+  @override
+  String get priorityLow => 'Χαμηλή';
+
+  @override
+  String get priorityMedium => 'Μεσαία';
+
+  @override
+  String get priorityHigh => 'Υψηλή';
+
+  @override
+  String get sortByPriority => 'Ταξινόμηση κατά προτεραιότητα';
 }

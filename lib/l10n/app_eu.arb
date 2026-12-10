@@ -107,5 +107,11 @@
     "accentGreen": "Berdea",
     "accentBlue": "Urdina",
     "accentPurple": "Morea",
-    "accentOrange": "Laranja"
+    "accentOrange": "Laranja",
+    "priority": "Lehentasuna",
+    "priorityNone": "Bat ere ez",
+    "priorityLow": "Baxua",
+    "priorityMedium": "Ertaina",
+    "priorityHigh": "Altua",
+    "sortByPriority": "Ordenatu lehentasunaren arabera"
 }
