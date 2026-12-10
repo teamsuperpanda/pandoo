@@ -113,5 +113,7 @@
     "priorityLow": "Mababa",
     "priorityMedium": "Katamtaman",
     "priorityHigh": "Mataas",
-    "sortByPriority": "Pagbukud-bukurin ayon sa priyoridad"
+    "sortByPriority": "Pagbukud-bukurin ayon sa priyoridad",
+    "note": "Tala",
+    "searchIncludeNotes": "Maghanap sa mga tala"
 }

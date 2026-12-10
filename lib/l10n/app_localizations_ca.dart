@@ -462,4 +462,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Ordena per prioritat';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get searchIncludeNotes => 'Cerca a les notes';
 }

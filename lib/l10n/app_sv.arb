@@ -113,5 +113,7 @@
     "priorityLow": "Låg",
     "priorityMedium": "Medel",
     "priorityHigh": "Hög",
-    "sortByPriority": "Sortera efter prioritet"
+    "sortByPriority": "Sortera efter prioritet",
+    "note": "Anteckning",
+    "searchIncludeNotes": "Sök i anteckningar"
 }

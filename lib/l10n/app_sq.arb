@@ -113,5 +113,7 @@
     "priorityLow": "I ulët",
     "priorityMedium": "I mesëm",
     "priorityHigh": "I lartë",
-    "sortByPriority": "Rendit sipas prioritetit"
+    "sortByPriority": "Rendit sipas prioritetit",
+    "note": "Shënim",
+    "searchIncludeNotes": "Kërko në shënime"
 }

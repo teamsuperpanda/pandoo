@@ -654,4 +654,66 @@ void main() {
       expect(result, isA<StorageRejected>());
     });
   });
+
+  group('setItemNote', () {
+    test('sets the note and keeps every other field', () async {
+      final original = TodoItem(
+        text: 'Milk',
+        isCompleted: true,
+        completedAt: DateTime(2026, 12, 2),
+        dueDate: DateTime(2026, 12, 9),
+        priorityIndex: ItemPriority.high.index,
+      );
+      await mockBox.putList(
+        ListModel(name: 'Test', order: 0, items: [original]),
+      );
+
+      final result = await storage.setItemNote(
+        'Test',
+        original.id,
+        '  two\nlines  ',
+      );
+
+      expect(result, isA<StorageSuccess>());
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.note, 'two\nlines');
+      expect(updated.text, 'Milk');
+      expect(updated.isCompleted, isTrue);
+      expect(updated.completedAt, DateTime(2026, 12, 2));
+      expect(updated.dueDate, DateTime(2026, 12, 9));
+      expect(updated.priority, ItemPriority.high);
+      expect(updated.id, original.id);
+    });
+
+    test('an empty note clears the note the item already had', () async {
+      final item = TodoItem(text: 'Milk', note: 'old');
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      await storage.setItemNote('Test', item.id, '');
+
+      expect(storage.getList('Test')!.items.single.note, isEmpty);
+    });
+
+    test('rejects a note longer than the maximum', () async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      final result = await storage.setItemNote(
+        'Test',
+        item.id,
+        'x' * (TodoItem.maxNoteLength + 1),
+      );
+
+      expect(result, isA<StorageRejected>());
+      expect(storage.getList('Test')!.items.single.note, isEmpty);
+    });
+
+    test('rejects a missing item without rewriting the list', () async {
+      await storage.addList('Test');
+
+      final result = await storage.setItemNote('Test', 'missing', 'note');
+
+      expect(result, isA<StorageRejected>());
+    });
+  });
 }

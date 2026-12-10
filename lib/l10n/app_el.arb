@@ -113,5 +113,7 @@
     "priorityLow": "Χαμηλή",
     "priorityMedium": "Μεσαία",
     "priorityHigh": "Υψηλή",
-    "sortByPriority": "Ταξινόμηση κατά προτεραιότητα"
+    "sortByPriority": "Ταξινόμηση κατά προτεραιότητα",
+    "note": "Σημείωση",
+    "searchIncludeNotes": "Αναζήτηση στις σημειώσεις"
 }

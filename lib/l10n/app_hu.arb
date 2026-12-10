@@ -113,5 +113,7 @@
     "priorityLow": "Alacsony",
     "priorityMedium": "Közepes",
     "priorityHigh": "Magas",
-    "sortByPriority": "Rendezés prioritás szerint"
+    "sortByPriority": "Rendezés prioritás szerint",
+    "note": "Jegyzet",
+    "searchIncludeNotes": "Keresés a jegyzetekben"
 }

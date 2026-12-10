@@ -455,6 +455,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sortByPriority => '按优先级排序';
+
+  @override
+  String get note => '备注';
+
+  @override
+  String get searchIncludeNotes => '搜索备注';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -721,6 +727,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get sortByPriority => '按优先级排序';
+
+  @override
+  String get note => '备注';
+
+  @override
+  String get searchIncludeNotes => '搜索备注';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -987,6 +999,12 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get sortByPriority => '按優先級排序';
+
+  @override
+  String get note => '備註';
+
+  @override
+  String get searchIncludeNotes => '搜尋備註';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1253,4 +1271,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sortByPriority => '依優先順序排序';
+
+  @override
+  String get note => '備註';
+
+  @override
+  String get searchIncludeNotes => '搜尋備註';
 }

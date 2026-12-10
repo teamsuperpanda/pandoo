@@ -113,5 +113,7 @@
     "priorityLow": "დაბალი",
     "priorityMedium": "საშუალო",
     "priorityHigh": "მაღალი",
-    "sortByPriority": "პრიორიტეტის მიხედვით დალაგება"
+    "sortByPriority": "პრიორიტეტის მიხედვით დალაგება",
+    "note": "შენიშვნა",
+    "searchIncludeNotes": "შენიშვნებში ძიება"
 }

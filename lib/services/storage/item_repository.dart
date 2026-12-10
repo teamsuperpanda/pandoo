@@ -31,6 +31,7 @@ abstract interface class ItemRepository {
     String itemId,
     ItemPriority priority,
   );
+  Future<StorageResult> setNote(String listName, String itemId, String note);
 }
 
 class HiveItemRepository implements ItemRepository {
@@ -230,6 +231,32 @@ class HiveItemRepository implements ItemRepository {
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;
           return item.copyWith(priority: priority);
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Sets or clears [itemId]'s note, keeping every other field.
+  ///
+  /// [StorageRejected] means the note is too long, or the list or item is gone,
+  /// so the caller can keep the field open for a retry.
+  @override
+  Future<StorageResult> setNote(String listName, String itemId, String note) {
+    return _store.synchronized(() async {
+      final trimmed = note.trim();
+      if (trimmed.length > TodoItem.maxNoteLength) {
+        return const StorageRejected();
+      }
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(note: trimmed);
         }).toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

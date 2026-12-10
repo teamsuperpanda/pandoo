@@ -113,5 +113,7 @@
     "priorityLow": "Scăzută",
     "priorityMedium": "Medie",
     "priorityHigh": "Ridicată",
-    "sortByPriority": "Sortează după prioritate"
+    "sortByPriority": "Sortează după prioritate",
+    "note": "Notă",
+    "searchIncludeNotes": "Caută în note"
 }

@@ -460,4 +460,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get sortByPriority => 'ဦးစားပေးအလိုက် စီရန်';
+
+  @override
+  String get note => 'မှတ်စု';
+
+  @override
+  String get searchIncludeNotes => 'မှတ်စုများတွင် ရှာဖွေ';
 }

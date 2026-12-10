@@ -461,4 +461,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sortByPriority => 'ప్రాధాన్యత ప్రకారం క్రమబద్ధీకరించు';
+
+  @override
+  String get note => 'గమనిక';
+
+  @override
+  String get searchIncludeNotes => 'గమనికల్లో వెతకండి';
 }

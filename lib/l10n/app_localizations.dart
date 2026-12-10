@@ -1013,6 +1013,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sort by priority'**
   String get sortByPriority;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @searchIncludeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes'**
+  String get searchIncludeNotes;
 }
 
 class _AppLocalizationsDelegate

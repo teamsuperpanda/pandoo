@@ -113,5 +113,7 @@
     "priorityLow": "Lav",
     "priorityMedium": "Mellem",
     "priorityHigh": "Høj",
-    "sortByPriority": "Sortér efter prioritet"
+    "sortByPriority": "Sortér efter prioritet",
+    "note": "Note",
+    "searchIncludeNotes": "Søg i noter"
 }

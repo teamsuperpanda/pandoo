@@ -113,5 +113,7 @@
     "priorityLow": "Niedrig",
     "priorityMedium": "Mittel",
     "priorityHigh": "Hoch",
-    "sortByPriority": "Nach Priorität sortieren"
+    "sortByPriority": "Nach Priorität sortieren",
+    "note": "Notiz",
+    "searchIncludeNotes": "In Notizen suchen"
 }

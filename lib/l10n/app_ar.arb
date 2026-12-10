@@ -113,5 +113,7 @@
     "priorityLow": "منخفضة",
     "priorityMedium": "متوسطة",
     "priorityHigh": "عالية",
-    "sortByPriority": "الترتيب حسب الأولوية"
+    "sortByPriority": "الترتيب حسب الأولوية",
+    "note": "ملاحظة",
+    "searchIncludeNotes": "البحث في الملاحظات"
 }

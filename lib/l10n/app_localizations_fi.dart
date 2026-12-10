@@ -462,4 +462,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Järjestä prioriteetin mukaan';
+
+  @override
+  String get note => 'Muistiinpano';
+
+  @override
+  String get searchIncludeNotes => 'Hae muistiinpanoista';
 }

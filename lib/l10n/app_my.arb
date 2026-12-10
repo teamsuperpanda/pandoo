@@ -113,5 +113,7 @@
     "priorityLow": "နိမ့်",
     "priorityMedium": "အလယ်အလတ်",
     "priorityHigh": "မြင့်",
-    "sortByPriority": "ဦးစားပေးအလိုက် စီရန်"
+    "sortByPriority": "ဦးစားပေးအလိုက် စီရန်",
+    "note": "မှတ်စု",
+    "searchIncludeNotes": "မှတ်စုများတွင် ရှာဖွေ"
 }

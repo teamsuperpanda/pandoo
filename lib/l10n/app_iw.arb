@@ -112,5 +112,7 @@
     "priorityLow": "נמוכה",
     "priorityMedium": "בינונית",
     "priorityHigh": "גבוהה",
-    "sortByPriority": "מיון לפי עדיפות"
+    "sortByPriority": "מיון לפי עדיפות",
+    "note": "הערה",
+    "searchIncludeNotes": "חיפוש בהערות"
 }

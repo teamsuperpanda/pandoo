@@ -73,4 +73,23 @@ void main() {
     expect(item.priority, ItemPriority.high);
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
+
+  test('a note survives a reopen and the schema advances from 5', () async {
+    final storage = StorageService();
+    await storage.addList('Noted');
+    await storage.addItemToList('Noted', 'Milk');
+    final id = storage.getList('Noted')!.items.single.id;
+    await storage.setItemNote('Noted', id, 'two\nlines');
+    await storage.close();
+
+    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+    await meta.put('schema_version', 5);
+    await meta.close();
+
+    await StorageService().init(testPath: hiveDir!.path);
+
+    final item = StorageService().getList('Noted')!.items.single;
+    expect(item.note, 'two\nlines');
+    expect(StorageService().schemaVersion, currentSchemaVersion);
+  });
 }

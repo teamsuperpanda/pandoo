@@ -462,4 +462,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Ταξινόμηση κατά προτεραιότητα';
+
+  @override
+  String get note => 'Σημείωση';
+
+  @override
+  String get searchIncludeNotes => 'Αναζήτηση στις σημειώσεις';
 }

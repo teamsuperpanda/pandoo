@@ -1506,4 +1506,133 @@ void main() {
       handle.dispose();
     });
   });
+
+  group('DetailScreen notes', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the row hints at a note only when there is one', (
+      tester,
+    ) async {
+      final noted = TodoItem(text: 'Milk', note: 'two\nlines');
+      final plain = TodoItem(text: 'Bread');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [noted, plain]),
+      );
+      await pumpDetail(tester);
+
+      expect(find.byKey(Key('noteToggle-${noted.id}')), findsOneWidget);
+      expect(find.byKey(Key('noteToggle-${plain.id}')), findsNothing);
+      expect(find.text('two\nlines'), findsNothing);
+    });
+
+    testWidgets('the note expands in the row and collapses again', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk', note: 'two\nlines');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(Key('noteToggle-${item.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsOneWidget);
+      // The row keeps its title and checkbox; expanding must not complete it.
+      expect(find.text('Milk'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+
+      await tester.tap(find.byKey(Key('noteToggle-${item.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('two\nlines'), findsNothing);
+    });
+
+    testWidgets('the editor saves a note', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editNoteField-${item.id}')),
+        'ask about\nMonday',
+      );
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.note,
+        'ask about\nMonday',
+      );
+      expect(find.byKey(Key('editNoteField-${item.id}')), findsNothing);
+      expect(find.byKey(Key('noteToggle-${item.id}')), findsOneWidget);
+    });
+
+    testWidgets('clearing the note in the editor removes it', (tester) async {
+      final item = TodoItem(text: 'Milk', note: 'old note');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('editNoteField-${item.id}')), findsOneWidget);
+      await tester.enterText(find.byKey(Key('editNoteField-${item.id}')), '');
+      await tester.tap(find.byIcon(Icons.check));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Shopping')!.items.single.note, isEmpty);
+      expect(find.byKey(Key('noteToggle-${item.id}')), findsNothing);
+    });
+
+    testWidgets('search reaches notes only when the toggle is on', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Milk', note: 'buy oat milk')],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.enterText(find.byKey(const Key('searchField')), 'oat');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+      expect(find.byType(NoResultsState), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('searchNotesToggle')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.byType(NoResultsState), findsNothing);
+
+      await tester.tap(find.byKey(const Key('searchNotesToggle')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+    });
+  });
 }

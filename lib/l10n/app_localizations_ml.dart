@@ -460,4 +460,10 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get sortByPriority => 'മുൻഗണന അനുസരിച്ച് അടുക്കുക';
+
+  @override
+  String get note => 'കുറിപ്പ്';
+
+  @override
+  String get searchIncludeNotes => 'കുറിപ്പുകളിൽ തിരയുക';
 }

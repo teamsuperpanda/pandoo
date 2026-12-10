@@ -461,4 +461,10 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Rendit sipas prioritetit';
+
+  @override
+  String get note => 'Shënim';
+
+  @override
+  String get searchIncludeNotes => 'Kërko në shënime';
 }

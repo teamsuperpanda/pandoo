@@ -460,4 +460,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get sortByPriority => 'مرتب‌سازی بر اساس اولویت';
+
+  @override
+  String get note => 'یادداشت';
+
+  @override
+  String get searchIncludeNotes => 'جستجو در یادداشت‌ها';
 }

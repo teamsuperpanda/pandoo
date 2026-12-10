@@ -93,6 +93,7 @@ class _DetailScreenState extends State<DetailScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
+  bool _searchIncludesNotes = false;
   bool _sortByDueDate = false;
   bool _sortByPriority = false;
 
@@ -152,6 +153,10 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _toggleSortByPriority() {
     setState(() => _sortByPriority = !_sortByPriority);
+  }
+
+  void _toggleSearchIncludesNotes() {
+    setState(() => _searchIncludesNotes = !_searchIncludesNotes);
   }
 
   void _togglePriorityFilter(ItemPriority priority) {
@@ -263,12 +268,24 @@ class _DetailScreenState extends State<DetailScreen> {
                 decoration: InputDecoration(
                   hintText: context.l10n.searchItems,
                   prefixIcon: const Icon(Icons.search),
-                  suffixIcon: _searchQuery.isNotEmpty
-                      ? IconButton(
+                  suffixIcon: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: const Key('searchNotesToggle'),
+                        tooltip: context.l10n.searchIncludeNotes,
+                        isSelected: _searchIncludesNotes,
+                        icon: const Icon(Icons.sticky_note_2_outlined),
+                        selectedIcon: const Icon(Icons.sticky_note_2),
+                        onPressed: _toggleSearchIncludesNotes,
+                      ),
+                      if (_searchQuery.isNotEmpty)
+                        IconButton(
                           icon: const Icon(Icons.clear),
                           onPressed: _searchController.clear,
-                        )
-                      : null,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -285,6 +302,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
+                  searchIncludesNotes: _searchIncludesNotes,
                   sortByDueDate: _sortByDueDate,
                   sortByPriority: _sortByPriority,
                   priorityFilter: _priorityFilter,
@@ -498,6 +516,7 @@ class _TodoListView extends StatefulWidget {
     required this.listTitle,
     required this.storage,
     required this.searchQuery,
+    required this.searchIncludesNotes,
     required this.sortByDueDate,
     required this.sortByPriority,
     required this.priorityFilter,
@@ -510,6 +529,7 @@ class _TodoListView extends StatefulWidget {
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
+  final bool searchIncludesNotes;
   final bool sortByDueDate;
   final bool sortByPriority;
   final Set<ItemPriority> priorityFilter;
@@ -550,6 +570,7 @@ class _TodoListViewState extends State<_TodoListView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listTitle != widget.listTitle ||
         oldWidget.searchQuery != widget.searchQuery ||
+        oldWidget.searchIncludesNotes != widget.searchIncludesNotes ||
         oldWidget.sortByDueDate != widget.sortByDueDate ||
         oldWidget.sortByPriority != widget.sortByPriority ||
         !setEquals(oldWidget.priorityFilter, widget.priorityFilter)) {
@@ -613,7 +634,12 @@ class _TodoListViewState extends State<_TodoListView> {
     final query = widget.searchQuery.trim().toLowerCase();
     if (query.isEmpty) return ordered;
     return ordered
-        .where((item) => item.text.toLowerCase().contains(query))
+        .where(
+          (item) =>
+              item.text.toLowerCase().contains(query) ||
+              (widget.searchIncludesNotes &&
+                  item.note.toLowerCase().contains(query)),
+        )
         .toList();
   }
 
@@ -745,11 +771,13 @@ class _TodoListViewState extends State<_TodoListView> {
       dueDate: item.dueDate,
       hasDueTime: item.hasDueTime,
       priority: item.priority,
+      note: item.note,
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
       onDelete: () => _deleteItem(item),
       onSaveText: (newText) => _saveItemText(item, newText),
+      onSaveNote: (note) => _saveItemNote(item, note),
       onToggle: () => _toggleItem(item),
       onSetDueDate: (dueDate, {required hasTime}) =>
           _setDueDate(item, dueDate, hasTime: hasTime),
@@ -964,6 +992,21 @@ class _TodoListViewState extends State<_TodoListView> {
     );
     return true;
   }
+
+  Future<bool> _saveItemNote(TodoItem item, String note) async {
+    final result = await widget.storage.setItemNote(
+      widget.listTitle,
+      item.id,
+      note,
+    );
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return false;
+    }
+    unawaited(HapticFeedback.lightImpact());
+    if (mounted) setState(() {});
+    return true;
+  }
 }
 
 class _TodoItemTile extends StatefulWidget {
@@ -976,11 +1019,13 @@ class _TodoItemTile extends StatefulWidget {
     required this.onToggle,
     required this.onDelete,
     required this.onSaveText,
+    required this.onSaveNote,
     required this.onSetDueDate,
     required this.onSetPriority,
     this.dueDate,
     this.hasDueTime = false,
     this.priority = ItemPriority.none,
+    this.note = '',
     super.key,
   });
 
@@ -989,12 +1034,14 @@ class _TodoItemTile extends StatefulWidget {
   final DateTime? dueDate;
   final bool hasDueTime;
   final ItemPriority priority;
+  final String note;
   final String itemId;
   final String listTitle;
   final StorageService storage;
   final Future<bool> Function() onToggle;
   final Future<bool> Function() onDelete;
   final Future<bool> Function(String newText) onSaveText;
+  final Future<bool> Function(String note) onSaveNote;
   final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
   onSetDueDate;
   final Future<bool> Function(ItemPriority priority) onSetPriority;
@@ -1008,7 +1055,9 @@ class _TodoItemTileState extends State<_TodoItemTile>
   static const _completionDuration = Duration(milliseconds: 250);
 
   bool _isEditing = false;
+  bool _showNote = false;
   late final TextEditingController _controller;
+  late final TextEditingController _noteController;
   late final FocusNode _editFocusNode;
   late final AnimationController _completion;
   Timer? _dayChangeTimer;
@@ -1017,6 +1066,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.title);
+    _noteController = TextEditingController(text: widget.note);
     _editFocusNode = FocusNode();
     _completion = AnimationController(
       vsync: this,
@@ -1057,6 +1107,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
     _dayChangeTimer?.cancel();
     _completion.dispose();
     _controller.dispose();
+    _noteController.dispose();
     _editFocusNode.dispose();
     super.dispose();
   }
@@ -1089,6 +1140,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
       baseOffset: 0,
       extentOffset: _controller.text.length,
     );
+    _noteController.text = widget.note;
     setState(() => _isEditing = true);
   }
 
@@ -1100,13 +1152,22 @@ class _TodoItemTileState extends State<_TodoItemTile>
   Future<void> _save() async {
     final text = _controller.text.trim();
     if (!_isValid(text)) return;
+    final note = _noteController.text.trim();
+    final textChanged = text != widget.title;
+    final noteChanged = note != widget.note;
     // An unchanged edit is a no-op: close the editor without writing or undo.
-    if (text == widget.title) {
+    if (!textChanged && !noteChanged) {
       _cancel();
       return;
     }
-    final saved = await widget.onSaveText(text);
-    if (!mounted || !saved) return;
+    if (textChanged) {
+      final saved = await widget.onSaveText(text);
+      if (!mounted || !saved) return;
+    }
+    if (noteChanged) {
+      final saved = await widget.onSaveNote(note);
+      if (!mounted || !saved) return;
+    }
     _cancel();
   }
 
@@ -1369,9 +1430,59 @@ class _TodoItemTileState extends State<_TodoItemTile>
               alignment: AlignmentDirectional.centerStart,
               child: _buildPriorityPicker(context),
             ),
+            TextField(
+              key: Key('editNoteField-${widget.itemId}'),
+              controller: _noteController,
+              minLines: 1,
+              maxLines: 4,
+              maxLength: TodoItem.maxNoteLength,
+              keyboardType: TextInputType.multiline,
+              decoration: InputDecoration(hintText: l10n.note),
+              buildCounter:
+                  (
+                    context, {
+                    required currentLength,
+                    required isFocused,
+                    required maxLength,
+                  }) => null,
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  /// The due date and, while the note is expanded, the note itself.
+  Widget? _buildSubtitle(
+    BuildContext context,
+    bool completed,
+    ThemeData theme,
+  ) {
+    final lines = <Widget>[
+      if (widget.dueDate != null)
+        Text(
+          _formatDueDate(context),
+          key: Key('dueDateLabel-${widget.itemId}'),
+          style: TextStyle(
+            color: _dueDateColor(theme.colorScheme),
+            decoration: completed ? TextDecoration.lineThrough : null,
+          ),
+        ),
+      if (_showNote && widget.note.isNotEmpty)
+        Text(
+          widget.note,
+          key: Key('noteText-${widget.itemId}'),
+          style: TextStyle(
+            color: theme.colorScheme.onSurfaceVariant,
+            decoration: completed ? TextDecoration.lineThrough : null,
+          ),
+        ),
+    ];
+    if (lines.isEmpty) return null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: lines,
     );
   }
 
@@ -1413,6 +1524,8 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 '${l10n.dueDate} ${_formatDueDate(context)}',
               if (widget.priority != ItemPriority.none)
                 '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
+              if (widget.note.isNotEmpty)
+                if (_showNote) widget.note else l10n.note,
             ].join(', '),
             checked: completed,
             onTap: () => unawaited(_toggle()),
@@ -1444,27 +1557,33 @@ class _TodoItemTileState extends State<_TodoItemTile>
                     child: Text(widget.title),
                   ),
                 ),
-                subtitle: widget.dueDate == null
+                subtitle: _buildSubtitle(context, completed, theme),
+                trailing:
+                    widget.note.isEmpty && widget.priority == ItemPriority.none
                     ? null
-                    : Text(
-                        _formatDueDate(context),
-                        key: Key('dueDateLabel-${widget.itemId}'),
-                        style: TextStyle(
-                          color: _dueDateColor(theme.colorScheme),
-                          decoration: completed
-                              ? TextDecoration.lineThrough
-                              : null,
-                        ),
-                      ),
-                trailing: widget.priority == ItemPriority.none
-                    ? null
-                    : Icon(
-                        _priorityIcon,
-                        key: Key('priorityMarker-${widget.itemId}'),
-                        size: 20,
-                        color: _priorityColor(
-                          theme.colorScheme,
-                        ).withValues(alpha: completed ? 0.5 : 1),
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.note.isNotEmpty)
+                            IconButton(
+                              key: Key('noteToggle-${widget.itemId}'),
+                              icon: Icon(
+                                _showNote ? Icons.expand_less : Icons.notes,
+                              ),
+                              tooltip: context.l10n.note,
+                              onPressed: () =>
+                                  setState(() => _showNote = !_showNote),
+                            ),
+                          if (widget.priority != ItemPriority.none)
+                            Icon(
+                              _priorityIcon,
+                              key: Key('priorityMarker-${widget.itemId}'),
+                              size: 20,
+                              color: _priorityColor(
+                                theme.colorScheme,
+                              ).withValues(alpha: completed ? 0.5 : 1),
+                            ),
+                        ],
                       ),
               ),
             ),

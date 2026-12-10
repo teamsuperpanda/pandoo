@@ -113,5 +113,7 @@
     "priorityLow": "Nízka",
     "priorityMedium": "Stredná",
     "priorityHigh": "Vysoká",
-    "sortByPriority": "Zoradiť podľa priority"
+    "sortByPriority": "Zoradiť podľa priority",
+    "note": "Poznámka",
+    "searchIncludeNotes": "Hľadať v poznámkach"
 }

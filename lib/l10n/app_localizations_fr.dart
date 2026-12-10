@@ -462,6 +462,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Trier par priorité';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get searchIncludeNotes => 'Rechercher dans les notes';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -735,6 +741,12 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get sortByPriority => 'Trier par priorité';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get searchIncludeNotes => 'Rechercher dans les notes';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1008,4 +1020,10 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get sortByPriority => 'Trier par priorité';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get searchIncludeNotes => 'Rechercher dans les notes';
 }

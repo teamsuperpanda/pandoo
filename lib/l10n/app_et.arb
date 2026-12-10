@@ -113,5 +113,7 @@
     "priorityLow": "Madal",
     "priorityMedium": "Keskmine",
     "priorityHigh": "Kõrge",
-    "sortByPriority": "Sorteeri prioriteedi järgi"
+    "sortByPriority": "Sorteeri prioriteedi järgi",
+    "note": "Märkus",
+    "searchIncludeNotes": "Otsi märkmetest"
 }

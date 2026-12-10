@@ -113,5 +113,7 @@
     "priorityLow": "Baixa",
     "priorityMedium": "Mitjana",
     "priorityHigh": "Alta",
-    "sortByPriority": "Ordena per prioritat"
+    "sortByPriority": "Ordena per prioritat",
+    "note": "Nota",
+    "searchIncludeNotes": "Cerca a les notes"
 }

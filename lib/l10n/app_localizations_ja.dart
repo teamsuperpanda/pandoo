@@ -458,4 +458,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sortByPriority => '優先度で並べ替え';
+
+  @override
+  String get note => 'メモ';
+
+  @override
+  String get searchIncludeNotes => 'メモを検索';
 }

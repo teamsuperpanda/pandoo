@@ -459,4 +459,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Önceliğe göre sırala';
+
+  @override
+  String get note => 'Not';
+
+  @override
+  String get searchIncludeNotes => 'Notlarda ara';
 }

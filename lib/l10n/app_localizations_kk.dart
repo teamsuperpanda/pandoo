@@ -462,4 +462,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Басымдық бойынша сұрыптау';
+
+  @override
+  String get note => 'Жазба';
+
+  @override
+  String get searchIncludeNotes => 'Жазбалардан іздеу';
 }

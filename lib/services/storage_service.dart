@@ -133,6 +133,12 @@ class StorageService {
     ItemPriority priority,
   ) => _items.setPriority(listName, itemId, priority);
 
+  Future<StorageResult> setItemNote(
+    String listName,
+    String itemId,
+    String note,
+  ) => _items.setNote(listName, itemId, note);
+
   Future<void> close() => _store.close();
 
   @visibleForTesting

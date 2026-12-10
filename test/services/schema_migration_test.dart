@@ -98,4 +98,15 @@ void main() {
       await migrations[5]!();
     },
   );
+
+  test(
+    'the note migration needs no box, because the field decodes empty',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the field decodes as empty'),
+      );
+
+      await migrations[6]!();
+    },
+  );
 }

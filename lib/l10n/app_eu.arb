@@ -113,5 +113,7 @@
     "priorityLow": "Baxua",
     "priorityMedium": "Ertaina",
     "priorityHigh": "Altua",
-    "sortByPriority": "Ordenatu lehentasunaren arabera"
+    "sortByPriority": "Ordenatu lehentasunaren arabera",
+    "note": "Oharra",
+    "searchIncludeNotes": "Bilatu oharretan"
 }

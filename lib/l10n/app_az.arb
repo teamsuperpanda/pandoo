@@ -113,5 +113,7 @@
     "priorityLow": "Aşağı",
     "priorityMedium": "Orta",
     "priorityHigh": "Yüksək",
-    "sortByPriority": "Prioritetə görə sırala"
+    "sortByPriority": "Prioritetə görə sırala",
+    "note": "Qeyd",
+    "searchIncludeNotes": "Qeydlərdə axtar"
 }

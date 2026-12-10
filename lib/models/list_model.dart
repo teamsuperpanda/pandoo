@@ -97,10 +97,14 @@ class TodoItem {
     this.dueDate,
     this.hasDueTime = false,
     this.priorityIndex = 0,
+    this.note = '',
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
   static const int maxTextLength = 500;
+
+  /// Maximum length of an item note after trimming.
+  static const int maxNoteLength = 2000;
 
   @HiveField(0)
   final String text;
@@ -138,6 +142,11 @@ class TodoItem {
         ItemPriority.values.length - 1,
       )];
 
+  /// Free-form note, empty when the item has none, so a record written before
+  /// notes existed (no field 8) decodes as no note.
+  @HiveField(8)
+  final String note;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -149,6 +158,7 @@ class TodoItem {
     bool clearDueDate = false,
     bool? hasDueTime,
     ItemPriority? priority,
+    String? note,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -160,6 +170,8 @@ class TodoItem {
       hasDueTime: hasDueTime ?? this.hasDueTime,
       // None is the cleared state, so omitting the argument keeps it.
       priorityIndex: (priority ?? this.priority).index,
+      // An empty string is the cleared state; omitting the argument keeps it.
+      note: note ?? this.note,
     );
   }
 
@@ -175,7 +187,8 @@ class TodoItem {
           isArchived == other.isArchived &&
           dueDate == other.dueDate &&
           hasDueTime == other.hasDueTime &&
-          priorityIndex == other.priorityIndex;
+          priorityIndex == other.priorityIndex &&
+          note == other.note;
 
   @override
   int get hashCode =>
@@ -186,5 +199,6 @@ class TodoItem {
       isArchived.hashCode ^
       dueDate.hashCode ^
       hasDueTime.hashCode ^
-      priorityIndex.hashCode;
+      priorityIndex.hashCode ^
+      note.hashCode;
 }

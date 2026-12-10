@@ -462,6 +462,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Ordenar por prioridade';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get searchIncludeNotes => 'Pesquisar nas notas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -735,6 +741,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get sortByPriority => 'Ordenar por prioridade';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get searchIncludeNotes => 'Pesquisar nas notas';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1008,4 +1020,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get sortByPriority => 'Ordenar por prioridade';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get searchIncludeNotes => 'Pesquisar nas notas';
 }

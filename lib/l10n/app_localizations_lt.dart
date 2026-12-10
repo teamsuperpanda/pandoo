@@ -461,4 +461,10 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Rikiuoti pagal prioritetą';
+
+  @override
+  String get note => 'Pastaba';
+
+  @override
+  String get searchIncludeNotes => 'Ieškoti pastabose';
 }

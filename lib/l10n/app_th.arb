@@ -113,5 +113,7 @@
     "priorityLow": "ต่ำ",
     "priorityMedium": "ปานกลาง",
     "priorityHigh": "สูง",
-    "sortByPriority": "เรียงตามลำดับความสำคัญ"
+    "sortByPriority": "เรียงตามลำดับความสำคัญ",
+    "note": "บันทึก",
+    "searchIncludeNotes": "ค้นหาในบันทึก"
 }

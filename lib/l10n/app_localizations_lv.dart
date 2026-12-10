@@ -461,4 +461,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Kārtot pēc prioritātes';
+
+  @override
+  String get note => 'Piezīme';
+
+  @override
+  String get searchIncludeNotes => 'Meklēt piezīmēs';
 }

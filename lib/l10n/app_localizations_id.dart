@@ -460,4 +460,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Urutkan menurut prioritas';
+
+  @override
+  String get note => 'Catatan';
+
+  @override
+  String get searchIncludeNotes => 'Cari di catatan';
 }

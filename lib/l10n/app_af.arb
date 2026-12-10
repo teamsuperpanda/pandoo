@@ -113,5 +113,7 @@
     "priorityLow": "Laag",
     "priorityMedium": "Gemiddeld",
     "priorityHigh": "Hoog",
-    "sortByPriority": "Sorteer volgens prioriteit"
+    "sortByPriority": "Sorteer volgens prioriteit",
+    "note": "Nota",
+    "searchIncludeNotes": "Soek in notas"
 }

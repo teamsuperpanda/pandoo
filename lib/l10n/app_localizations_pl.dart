@@ -462,4 +462,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sortuj według priorytetu';
+
+  @override
+  String get note => 'Notatka';
+
+  @override
+  String get searchIncludeNotes => 'Szukaj w notatkach';
 }

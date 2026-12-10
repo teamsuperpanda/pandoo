@@ -460,4 +460,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sortByPriority => 'অগ্রাধিকার অনুসারে সাজান';
+
+  @override
+  String get note => 'নোট';
+
+  @override
+  String get searchIncludeNotes => 'নোটে খুঁজুন';
 }

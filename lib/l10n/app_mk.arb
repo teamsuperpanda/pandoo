@@ -113,5 +113,7 @@
     "priorityLow": "Низок",
     "priorityMedium": "Среден",
     "priorityHigh": "Висок",
-    "sortByPriority": "Подреди по приоритет"
+    "sortByPriority": "Подреди по приоритет",
+    "note": "Белешка",
+    "searchIncludeNotes": "Пребарај белешки"
 }

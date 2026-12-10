@@ -113,5 +113,7 @@
     "priorityLow": "Ցածր",
     "priorityMedium": "Միջին",
     "priorityHigh": "Բարձր",
-    "sortByPriority": "Դասավորել ըստ առաջնահերթության"
+    "sortByPriority": "Դասավորել ըստ առաջնահերթության",
+    "note": "Նշում",
+    "searchIncludeNotes": "Փնտրել նշումներում"
 }

@@ -461,4 +461,10 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Ач холбогдлоор эрэмбэлэх';
+
+  @override
+  String get note => 'Тэмдэглэл';
+
+  @override
+  String get searchIncludeNotes => 'Тэмдэглэлээс хайх';
 }

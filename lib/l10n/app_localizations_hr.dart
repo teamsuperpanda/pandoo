@@ -461,4 +461,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get sortByPriority => 'Sortiraj po prioritetu';
+
+  @override
+  String get note => 'Bilješka';
+
+  @override
+  String get searchIncludeNotes => 'Pretraži bilješke';
 }

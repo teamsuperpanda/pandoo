@@ -113,5 +113,7 @@
     "priorityLow": "Faible",
     "priorityMedium": "Moyenne",
     "priorityHigh": "Élevée",
-    "sortByPriority": "Trier par priorité"
+    "sortByPriority": "Trier par priorité",
+    "note": "Note",
+    "searchIncludeNotes": "Rechercher dans les notes"
 }

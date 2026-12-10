@@ -461,4 +461,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get sortByPriority => 'प्राधान्यानुसार क्रमवारी लावा';
+
+  @override
+  String get note => 'टीप';
+
+  @override
+  String get searchIncludeNotes => 'टिपांमध्ये शोधा';
 }

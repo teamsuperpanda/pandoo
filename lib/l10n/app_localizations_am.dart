@@ -459,4 +459,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get sortByPriority => 'በቅድሚያ ደረጃ አስተካክል';
+
+  @override
+  String get note => 'ማስታወሻ';
+
+  @override
+  String get searchIncludeNotes => 'በማስታወሻዎች ውስጥ ፈልግ';
 }

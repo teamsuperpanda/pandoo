@@ -113,5 +113,7 @@
     "priorityLow": "নিম্ন",
     "priorityMedium": "মাঝারি",
     "priorityHigh": "উচ্চ",
-    "sortByPriority": "অগ্রাধিকার অনুসারে সাজান"
+    "sortByPriority": "অগ্রাধিকার অনুসারে সাজান",
+    "note": "নোট",
+    "searchIncludeNotes": "নোটে খুঁজুন"
 }
