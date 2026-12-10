@@ -115,5 +115,8 @@
     "sortByPriority": "מיון לפי עדיפות",
     "note": "הערה",
     "searchIncludeNotes": "חיפוש בהערות",
-    "dragToReorder": "גרור כדי לסדר מחדש"
+    "dragToReorder": "גרור כדי לסדר מחדש",
+    "tags": "תגיות",
+    "addTagsHint": "הוסיפו תגיות מופרדות בפסיקים",
+    "noTagsYet": "אין תגיות עדיין"
 }

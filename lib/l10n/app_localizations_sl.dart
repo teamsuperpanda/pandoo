@@ -471,4 +471,13 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Povlecite za preureditev';
+
+  @override
+  String get tags => 'Oznake';
+
+  @override
+  String get addTagsHint => 'Dodajte oznake, ločene z vejicami';
+
+  @override
+  String get noTagsYet => 'Ni še oznak';
 }

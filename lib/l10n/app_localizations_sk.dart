@@ -471,4 +471,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Potiahnutím zmeníte poradie';
+
+  @override
+  String get tags => 'Štítky';
+
+  @override
+  String get addTagsHint => 'Pridajte štítky oddelené čiarkami';
+
+  @override
+  String get noTagsYet => 'Zatiaľ žiadne štítky';
 }

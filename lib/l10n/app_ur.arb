@@ -116,5 +116,8 @@
     "sortByPriority": "ترجیح کے مطابق ترتیب دیں",
     "note": "نوٹ",
     "searchIncludeNotes": "نوٹس میں تلاش کریں",
-    "dragToReorder": "ترتیب بدلنے کے لیے گھسیٹیں"
+    "dragToReorder": "ترتیب بدلنے کے لیے گھسیٹیں",
+    "tags": "ٹیگز",
+    "addTagsHint": "ٹیگز کو کوما سے الگ کر کے شامل کریں",
+    "noTagsYet": "ابھی کوئی ٹیگ نہیں"
 }

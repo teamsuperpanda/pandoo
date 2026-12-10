@@ -471,4 +471,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Zum Neuanordnen ziehen';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTagsHint => 'Tags durch Kommas getrennt hinzufügen';
+
+  @override
+  String get noTagsYet => 'Noch keine Tags';
 }

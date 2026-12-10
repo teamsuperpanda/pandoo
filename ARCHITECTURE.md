@@ -12,6 +12,7 @@ pandoo/
 │   ├── core/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
+│   │   ├── tags.dart               # Tag normalisation, parsing and counting
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── item_order.dart        # Manual item ordering and normalization
 │   │   ├── layout/
@@ -50,8 +51,10 @@ pandoo/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search (with an
 │   │   │                            # optional note match), add item, due dates,
-│   │   │                            # priorities, notes, drag-to-reorder,
-│   │   │                            # sorting and priority filter chips
+│   │   │                            # priorities, notes, tags, drag-to-reorder,
+│   │   │                            # sorting and priority and tag filter chips
+│   │   ├── tag_list_screen.dart     # Every tag with its item count, and the
+│   │   │                            # items carrying one across all lists
 │   │   ├── about_screen.dart        # Version, licenses and source links
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
@@ -77,7 +80,7 @@ pandoo/
 │           ├── app_snackbar.dart   # Error snackbar helper
 │           ├── content_width.dart  # Centres and caps a single column of content
 │           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
-├── test/                   # 58 Dart files: 53 test suites, 5 support files
+├── test/                   # 60 Dart files: 55 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
@@ -172,7 +175,14 @@ adapters are committed, so `build_runner` is not part of the build.
   `order`, `pinned`
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
-  `order`
+  `order`, `tags`
+
+**Tags:** `core/tags.dart` owns the canonical form. A tag is trimmed, its inner
+whitespace collapsed to one space and lower-cased, so `Work`, ` work ` and
+`WORK` are one tag. `normalizeTags` drops blank, over-long (over
+`maxTagLength`) and duplicate entries and stops at `maxTagsPerItem` instead of
+throwing, so user input and an old backup both store cleanly.
+`ItemRepository.setTags` writes the canonical list and keeps every other field.
 
 Item rows render in ascending `order` within the open block, then within the
 completed block, so the manual order survives a completion toggle. A drag from
@@ -187,8 +197,8 @@ highest order, and the undo path renumbers on restore.
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
 with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
-`isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note` and
-`order`) and encodes it with `compute`, so both mapping and `jsonEncode` run
+`isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note`,
+`order` and `tags`) and encodes it with `compute`, so both mapping and `jsonEncode` run
 off the UI thread. `hiveSchemaVersion` records the storage schema version the
 data was written under, so an import can run migrations from there instead of
 from 0.
@@ -203,21 +213,24 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 6 (the current `backupSchemaVersion` is 6, adding the item
-archive fields, the accent, the item priority, the item note and then the item
-order; an item without a `priority` reads as none, one without a `note` as no
-note and one without an `order` takes its position in the document) and
-reads the document back; it powers the round-trip test and is the base for
-import.
+`schemaVersion` 1 to 7 (the current `backupSchemaVersion` is 7, adding the item
+archive fields, the accent, the item priority, the item note, the item order
+and then the item tags; an item without a `priority` reads as none, one
+without a `note` as no note, one without an `order` takes its position in the
+document and one without `tags` as no tags) and reads the document back; it
+powers the round-trip test and is the base for import. Imported tags go
+through `normalizeTags`, so a hand-edited file cannot store duplicates or an
+over-long tag.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
-(`text`, `completed`, `dueDate`, `priority`, `note`, `order`, CRLF line ends,
+(`text`, `completed`, `dueDate`, `priority`, `note`, `order`, `tags`, CRLF line ends,
 fields
 quoted when they hold a comma, quote or line break) as UTF-8 with a BOM so Excel
 picks the right encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when
 the item has none. `priority` is the `ItemPriority` name, `none` for an
 unprioritised item, `note` is the item's note, empty when it has none, and
-`order` is the item's manual position. The
+`order` is the item's manual position and `tags` is the item's tags joined by
+commas. The
 file is `pandoo-<list>-YYYY-MM-DD.csv` in the documents
 directory and goes to the share sheet from the detail screen's overflow menu.
 The JSON backup stays the restore format; CSV is the one-way exit and carries
@@ -305,6 +318,8 @@ the item due date fields, version 5 the item priority field and version 6 the
 item note field; all of them decode as empty when absent, so none has anything
 to rewrite. Version 7 fills in the item `order` field, rewriting each list's
 items with their current insertion index so an existing list keeps its order.
+Version 8 added the item `tags` field, which decodes as an empty list when
+absent, so it has nothing to rewrite.
 
 Rules for changing a model:
 
@@ -355,7 +370,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 58 Dart files under `test/`: 53 `*_test.dart` suites covering
+- **Tests:** 60 Dart files under `test/`: 55 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 5 support files (the

@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/due_date.dart';
+import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/l10n/language_options.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -19,7 +20,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 6;
+const int backupSchemaVersion = 7;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -89,6 +90,7 @@ Map<String, Object?> buildBackupDocument({
                 'priority': item.priority.name,
                 'note': item.note,
                 'order': item.order,
+                'tags': item.tags,
               },
           ],
         },
@@ -511,6 +513,7 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     ).index,
     note: note,
     order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
+    tags: normalizeTags(_optionalStrings(json['tags'], 'Backup item tags')),
   );
 }
 
@@ -528,6 +531,21 @@ String _optionalString(Object? value, String field) {
   if (value == null) return '';
   if (value is! String) throw FormatException('$field must be text');
   return value;
+}
+
+/// A record written before tags existed has no field, which reads as none.
+/// Entries are canonicalised on the way in, so an imported item cannot carry a
+/// duplicate or an over-long tag.
+List<String> _optionalStrings(Object? value, String field) {
+  if (value == null) return const [];
+  if (value is! List) throw FormatException('$field must be a list');
+  return [
+    for (final entry in value)
+      if (entry is String)
+        entry
+      else
+        throw FormatException('$field must be a list of text'),
+  ];
 }
 
 /// A record written before priorities existed has no field, which reads as

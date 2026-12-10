@@ -116,5 +116,8 @@
     "sortByPriority": "Rendezés prioritás szerint",
     "note": "Jegyzet",
     "searchIncludeNotes": "Keresés a jegyzetekben",
-    "dragToReorder": "Húzza az átrendezéshez"
+    "dragToReorder": "Húzza az átrendezéshez",
+    "tags": "Címkék",
+    "addTagsHint": "Címkék hozzáadása vesszővel elválasztva",
+    "noTagsYet": "Még nincsenek címkék"
 }

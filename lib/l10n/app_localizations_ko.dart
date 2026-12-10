@@ -466,4 +466,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dragToReorder => '드래그하여 순서 변경';
+
+  @override
+  String get tags => '태그';
+
+  @override
+  String get addTagsHint => '태그를 쉼표로 구분해 추가';
+
+  @override
+  String get noTagsYet => '아직 태그가 없습니다';
 }

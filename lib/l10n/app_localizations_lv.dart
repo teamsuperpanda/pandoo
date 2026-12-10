@@ -470,4 +470,13 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Velciet, lai pārkārtotu';
+
+  @override
+  String get tags => 'Tagi';
+
+  @override
+  String get addTagsHint => 'Pievienojiet tagus, atdalot ar komatiem';
+
+  @override
+  String get noTagsYet => 'Vēl nav tagu';
 }

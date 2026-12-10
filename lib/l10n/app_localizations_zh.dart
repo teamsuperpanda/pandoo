@@ -464,6 +464,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dragToReorder => '拖动以重新排序';
+
+  @override
+  String get tags => '标签';
+
+  @override
+  String get addTagsHint => '添加标签，用逗号分隔';
+
+  @override
+  String get noTagsYet => '还没有标签';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -739,6 +748,15 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get dragToReorder => '拖动以重新排序';
+
+  @override
+  String get tags => '标签';
+
+  @override
+  String get addTagsHint => '添加标签，用逗号分隔';
+
+  @override
+  String get noTagsYet => '还没有标签';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1014,6 +1032,15 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get dragToReorder => '拖曳以重新排序';
+
+  @override
+  String get tags => '標籤';
+
+  @override
+  String get addTagsHint => '新增標籤，以逗號分隔';
+
+  @override
+  String get noTagsYet => '還沒有標籤';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1289,4 +1316,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get dragToReorder => '拖曳以重新排序';
+
+  @override
+  String get tags => '標籤';
+
+  @override
+  String get addTagsHint => '新增標籤，以逗號分隔';
+
+  @override
+  String get noTagsYet => '還沒有標籤';
 }

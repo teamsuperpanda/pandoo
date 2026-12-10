@@ -469,4 +469,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Træk for at omarrangere';
+
+  @override
+  String get tags => 'Mærker';
+
+  @override
+  String get addTagsHint => 'Tilføj mærker adskilt af kommaer';
+
+  @override
+  String get noTagsYet => 'Ingen mærker endnu';
 }

@@ -469,4 +469,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ترتیب بدلنے کے لیے گھسیٹیں';
+
+  @override
+  String get tags => 'ٹیگز';
+
+  @override
+  String get addTagsHint => 'ٹیگز کو کوما سے الگ کر کے شامل کریں';
+
+  @override
+  String get noTagsYet => 'ابھی کوئی ٹیگ نہیں';
 }

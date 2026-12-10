@@ -469,4 +469,13 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Քաշեք՝ վերադասավորելու համար';
+
+  @override
+  String get tags => 'Պիտակներ';
+
+  @override
+  String get addTagsHint => 'Ավելացրեք պիտակներ՝ բաժանված ստորակետերով';
+
+  @override
+  String get noTagsYet => 'Դեռ պիտակներ չկան';
 }

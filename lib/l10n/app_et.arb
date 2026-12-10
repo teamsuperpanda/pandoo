@@ -116,5 +116,8 @@
     "sortByPriority": "Sorteeri prioriteedi järgi",
     "note": "Märkus",
     "searchIncludeNotes": "Otsi märkmetest",
-    "dragToReorder": "Järjestamiseks lohista"
+    "dragToReorder": "Järjestamiseks lohista",
+    "tags": "Sildid",
+    "addTagsHint": "Lisa silte komadega eraldatuna",
+    "noTagsYet": "Silte veel pole"
 }

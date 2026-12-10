@@ -469,4 +469,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Seret untuk menyusun semula';
+
+  @override
+  String get tags => 'Tag';
+
+  @override
+  String get addTagsHint => 'Tambah tag dipisahkan dengan koma';
+
+  @override
+  String get noTagsYet => 'Belum ada tag';
 }

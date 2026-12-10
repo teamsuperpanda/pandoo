@@ -470,4 +470,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ';
+
+  @override
+  String get tags => 'ಟ್ಯಾಗ್‌ಗಳು';
+
+  @override
+  String get addTagsHint => 'ಅಲ್ಪವಿರಾಮಗಳಿಂದ ಬೇರ್ಪಡಿಸಿ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get noTagsYet => 'ಇನ್ನೂ ಯಾವುದೇ ಟ್ಯಾಗ್ ಇಲ್ಲ';
 }

@@ -471,4 +471,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Перетащите, чтобы изменить порядок';
+
+  @override
+  String get tags => 'Теги';
+
+  @override
+  String get addTagsHint => 'Добавьте теги через запятую';
+
+  @override
+  String get noTagsYet => 'Тегов пока нет';
 }

@@ -116,5 +116,8 @@
     "sortByPriority": "অগ্রাধিকার অনুসারে সাজান",
     "note": "নোট",
     "searchIncludeNotes": "নোটে খুঁজুন",
-    "dragToReorder": "পুনরায় সাজাতে টেনে নিন"
+    "dragToReorder": "পুনরায় সাজাতে টেনে নিন",
+    "tags": "ট্যাগ",
+    "addTagsHint": "কমা দিয়ে আলাদা করে ট্যাগ যোগ করুন",
+    "noTagsYet": "এখনও কোনো ট্যাগ নেই"
 }

@@ -99,6 +99,7 @@ class TodoItem {
     this.priorityIndex = 0,
     this.note = '',
     this.order = 0,
+    this.tags = const [],
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -154,6 +155,12 @@ class TodoItem {
   @HiveField(9)
   final int order;
 
+  /// Freeform labels shared across lists, stored canonical (see
+  /// `core/tags.dart`). A record written before tags existed (no field 10)
+  /// decodes as no tags.
+  @HiveField(10)
+  final List<String> tags;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -167,6 +174,7 @@ class TodoItem {
     ItemPriority? priority,
     String? note,
     int? order,
+    List<String>? tags,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -181,6 +189,8 @@ class TodoItem {
       // An empty string is the cleared state; omitting the argument keeps it.
       note: note ?? this.note,
       order: order ?? this.order,
+      // An empty list is the cleared state; omitting the argument keeps it.
+      tags: tags ?? this.tags,
     );
   }
 
@@ -198,7 +208,8 @@ class TodoItem {
           hasDueTime == other.hasDueTime &&
           priorityIndex == other.priorityIndex &&
           note == other.note &&
-          order == other.order;
+          order == other.order &&
+          _sameTags(tags, other.tags);
 
   @override
   int get hashCode =>
@@ -211,5 +222,14 @@ class TodoItem {
       hasDueTime.hashCode ^
       priorityIndex.hashCode ^
       note.hashCode ^
-      order.hashCode;
+      order.hashCode ^
+      Object.hashAll(tags);
+}
+
+bool _sameTags(List<String> a, List<String> b) {
+  if (a.length != b.length) return false;
+  for (var index = 0; index < a.length; index++) {
+    if (a[index] != b[index]) return false;
+  }
+  return true;
 }

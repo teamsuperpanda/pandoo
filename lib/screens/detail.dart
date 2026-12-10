@@ -10,11 +10,13 @@ import 'package:intl/intl.dart';
 import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/priority.dart';
+import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
+import 'package:pandoo/screens/tag_list_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
@@ -45,6 +47,16 @@ Set<ItemPriority> _prioritiesIn(ListModel? list) {
   return {
     for (final item in list.items)
       if (!item.isArchived && item.priority != ItemPriority.none) item.priority,
+  };
+}
+
+/// The tags held by a list's live items, so a chip only appears when selecting
+/// it can show something and a filter never outlives the items it matched.
+Set<String> _tagsIn(ListModel? list) {
+  if (list == null) return const {};
+  return {
+    for (final item in list.items)
+      if (!item.isArchived) ...item.tags,
   };
 }
 
@@ -102,6 +114,10 @@ class _DetailScreenState extends State<DetailScreen> {
   /// from a rebuild with the same filter.
   Set<ItemPriority> _priorityFilter = <ItemPriority>{};
 
+  /// Tags selected in the filter row; an item matches when it carries any of
+  /// them.
+  Set<String> _tagFilter = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -111,7 +127,7 @@ class _DetailScreenState extends State<DetailScreen> {
         _searchQuery = _searchController.text;
       });
     });
-    _boxNotifier.addListener(_prunePriorityFilter);
+    _boxNotifier.addListener(_pruneFilters);
   }
 
   @override
@@ -126,21 +142,27 @@ class _DetailScreenState extends State<DetailScreen> {
 
   @override
   void dispose() {
-    _boxNotifier.removeListener(_prunePriorityFilter);
+    _boxNotifier.removeListener(_pruneFilters);
     _searchController.dispose();
     _addFocusNode.dispose();
     super.dispose();
   }
 
   /// A selection whose chip no longer exists would otherwise hide in the filter
-  /// and re-engage when an item with that priority comes back.
-  void _prunePriorityFilter() {
-    if (_priorityFilter.isEmpty) return;
+  /// and re-engage when an item with that priority or tag comes back.
+  void _pruneFilters() {
+    if (_priorityFilter.isEmpty && _tagFilter.isEmpty) return;
     final list = _storage.getList(_currentListTitle);
-    final present = _prioritiesIn(list);
-    final pruned = _priorityFilter.intersection(present);
-    if (pruned.length == _priorityFilter.length) return;
-    setState(() => _priorityFilter = pruned);
+    final priorities = _priorityFilter.intersection(_prioritiesIn(list));
+    final tags = _tagFilter.intersection(_tagsIn(list));
+    if (priorities.length == _priorityFilter.length &&
+        tags.length == _tagFilter.length) {
+      return;
+    }
+    setState(() {
+      _priorityFilter = priorities;
+      _tagFilter = tags;
+    });
   }
 
   void _clearSearch() {
@@ -158,6 +180,14 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _toggleSearchIncludesNotes() {
     setState(() => _searchIncludesNotes = !_searchIncludesNotes);
+  }
+
+  void _toggleTagFilter(String tag) {
+    setState(() {
+      _tagFilter = _tagFilter.contains(tag)
+          ? ({..._tagFilter}..remove(tag))
+          : {..._tagFilter, tag};
+    });
   }
 
   void _togglePriorityFilter(ItemPriority priority) {
@@ -249,6 +279,10 @@ class _DetailScreenState extends State<DetailScreen> {
               child: Text(context.l10n.exportCsv),
             ),
             PopupMenuItem<void>(
+              onTap: () => unawaited(_openTags()),
+              child: Text(context.l10n.tags),
+            ),
+            PopupMenuItem<void>(
               onTap: () => unawaited(_openArchive()),
               child: Text(context.l10n.archive),
             ),
@@ -308,6 +342,8 @@ class _DetailScreenState extends State<DetailScreen> {
                   sortByPriority: _sortByPriority,
                   priorityFilter: _priorityFilter,
                   onTogglePriorityFilter: _togglePriorityFilter,
+                  tagFilter: _tagFilter,
+                  onToggleTagFilter: _toggleTagFilter,
                   focusItemId: widget.focusItemId,
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
@@ -345,9 +381,10 @@ class _DetailScreenState extends State<DetailScreen> {
         _searchQuery = '';
       });
     }
-    if (_priorityFilter.isNotEmpty) {
+    if (_priorityFilter.isNotEmpty || _tagFilter.isNotEmpty) {
       setState(() {
         _priorityFilter = <ItemPriority>{};
+        _tagFilter = <String>{};
       });
     }
     final result = await _storage.addItemToList(_currentListTitle, text);
@@ -358,6 +395,13 @@ class _DetailScreenState extends State<DetailScreen> {
     }
     unawaited(HapticFeedback.lightImpact());
     return result is StorageSuccess;
+  }
+
+  Future<void> _openTags() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (context) => const TagListScreen()),
+    );
   }
 
   Future<void> _openArchive() async {
@@ -522,6 +566,8 @@ class _TodoListView extends StatefulWidget {
     required this.sortByPriority,
     required this.priorityFilter,
     required this.onTogglePriorityFilter,
+    required this.tagFilter,
+    required this.onToggleTagFilter,
     required this.onAddItem,
     required this.onClearSearch,
     this.focusItemId,
@@ -535,6 +581,8 @@ class _TodoListView extends StatefulWidget {
   final bool sortByPriority;
   final Set<ItemPriority> priorityFilter;
   final void Function(ItemPriority) onTogglePriorityFilter;
+  final Set<String> tagFilter;
+  final void Function(String) onToggleTagFilter;
   final String? focusItemId;
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
@@ -558,6 +606,9 @@ class _TodoListViewState extends State<_TodoListView> {
   /// recompute them on every build.
   Set<ItemPriority> _present = const {};
 
+  /// The tags the list holds, refreshed with [_items] like [_present].
+  Set<String> _presentTags = const {};
+
   /// Which rows have their note open. Held here because [_reset] remounts the
   /// rows, which would otherwise lose the expansion.
   final Set<String> _expandedNotes = <String>{};
@@ -578,7 +629,8 @@ class _TodoListViewState extends State<_TodoListView> {
         oldWidget.searchIncludesNotes != widget.searchIncludesNotes ||
         oldWidget.sortByDueDate != widget.sortByDueDate ||
         oldWidget.sortByPriority != widget.sortByPriority ||
-        !setEquals(oldWidget.priorityFilter, widget.priorityFilter)) {
+        !setEquals(oldWidget.priorityFilter, widget.priorityFilter) ||
+        !setEquals(oldWidget.tagFilter, widget.tagFilter)) {
       _reset(_visibleItems());
     }
   }
@@ -623,14 +675,17 @@ class _TodoListViewState extends State<_TodoListView> {
   List<TodoItem> _visibleItems() {
     final list = widget.storage.getList(widget.listTitle);
     _present = _prioritiesIn(list);
+    _presentTags = _tagsIn(list);
     if (list == null) return const [];
     // The item global search landed on stays visible even when it is archived,
     // so the tap always has a row to land on.
     final activeFilter = widget.priorityFilter.intersection(_present);
+    final activeTags = widget.tagFilter.intersection(_presentTags);
     final visible = list.items.where(
       (item) =>
           (!item.isArchived || item.id == widget.focusItemId) &&
-          (activeFilter.isEmpty || activeFilter.contains(item.priority)),
+          (activeFilter.isEmpty || activeFilter.contains(item.priority)) &&
+          (activeTags.isEmpty || item.tags.any(activeTags.contains)),
     );
     final ordered = <TodoItem>[
       ..._sortGroup(visible.where((item) => !item.isCompleted)),
@@ -785,6 +840,7 @@ class _TodoListViewState extends State<_TodoListView> {
       dueDate: item.dueDate,
       hasDueTime: item.hasDueTime,
       priority: item.priority,
+      tags: item.tags,
       note: item.note,
       isNoteExpanded: _expandedNotes.contains(item.id),
       onToggleNote: () => _toggleNote(item.id),
@@ -795,6 +851,7 @@ class _TodoListViewState extends State<_TodoListView> {
       onDelete: () => _deleteItem(item),
       onSaveText: (newText) => _saveItemText(item, newText),
       onSaveNote: (note) => _saveItemNote(item, note),
+      onSaveTags: (tags) => _saveItemTags(item, tags),
       onToggle: () => _toggleItem(item),
       onSetDueDate: (dueDate, {required hasTime}) =>
           _setDueDate(item, dueDate, hasTime: hasTime),
@@ -940,7 +997,10 @@ class _TodoListViewState extends State<_TodoListView> {
     ];
   }
 
-  Widget _buildFilterChips(List<ItemPriority> priorities) {
+  /// The tags the list currently holds, alphabetically.
+  List<String> _tagChips() => _presentTags.toList()..sort();
+
+  Widget _buildFilterChips(List<ItemPriority> priorities, List<String> tags) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -954,6 +1014,17 @@ class _TodoListViewState extends State<_TodoListView> {
                 label: Text(_priorityLabel(context, priority)),
                 selected: widget.priorityFilter.contains(priority),
                 onSelected: (_) => widget.onTogglePriorityFilter(priority),
+              ),
+            ),
+          for (final tag in tags)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                key: Key('tagFilter-$tag'),
+                avatar: const Icon(Icons.sell_outlined, size: 18),
+                label: Text(tag),
+                selected: widget.tagFilter.contains(tag),
+                onSelected: (_) => widget.onToggleTagFilter(tag),
               ),
             ),
         ],
@@ -973,10 +1044,11 @@ class _TodoListViewState extends State<_TodoListView> {
                 _animate(_items[index], animation),
           );
     final chips = _filterChips();
-    if (chips.isEmpty) return content;
+    final tags = _tagChips();
+    if (chips.isEmpty && tags.isEmpty) return content;
     return Column(
       children: [
-        _buildFilterChips(chips),
+        _buildFilterChips(chips, tags),
         Expanded(child: content),
       ],
     );
@@ -1100,6 +1172,45 @@ class _TodoListViewState extends State<_TodoListView> {
     return true;
   }
 
+  /// Saves an item's tags and offers an undo that restores the previous set.
+  Future<bool> _saveItemTags(TodoItem item, List<String> tags) async {
+    final previousTags = item.tags;
+    final result = await widget.storage.setItemTags(
+      widget.listTitle,
+      item.id,
+      tags,
+    );
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return false;
+    }
+    unawaited(HapticFeedback.lightImpact());
+    if (!mounted) return false;
+    setState(() {});
+    final l10n = context.l10n;
+    showAppSnackBar(
+      context,
+      title: l10n.tags,
+      message: tags.join(', '),
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          final restored = await widget.storage.setItemTags(
+            widget.listTitle,
+            item.id,
+            previousTags,
+          );
+          if (restored is! StorageSuccess) {
+            _showStorageError();
+            return;
+          }
+          if (mounted) setState(() {});
+        },
+      ),
+    );
+    return true;
+  }
+
   /// Saves a note and offers an undo that restores the previous one.
   Future<bool> _saveItemNote(TodoItem item, String note) async {
     final previousNote = item.note;
@@ -1151,6 +1262,7 @@ class _TodoItemTile extends StatefulWidget {
     required this.onDelete,
     required this.onSaveText,
     required this.onSaveNote,
+    required this.onSaveTags,
     required this.onToggleNote,
     required this.onSetDueDate,
     required this.onSetPriority,
@@ -1158,6 +1270,7 @@ class _TodoItemTile extends StatefulWidget {
     this.dueDate,
     this.hasDueTime = false,
     this.priority = ItemPriority.none,
+    this.tags = const [],
     this.note = '',
     this.isNoteExpanded = false,
     super.key,
@@ -1168,6 +1281,7 @@ class _TodoItemTile extends StatefulWidget {
   final DateTime? dueDate;
   final bool hasDueTime;
   final ItemPriority priority;
+  final List<String> tags;
   final String note;
   final bool isNoteExpanded;
 
@@ -1181,6 +1295,7 @@ class _TodoItemTile extends StatefulWidget {
   final Future<bool> Function() onDelete;
   final Future<bool> Function(String newText) onSaveText;
   final Future<bool> Function(String note) onSaveNote;
+  final Future<bool> Function(List<String> tags) onSaveTags;
   final VoidCallback onToggleNote;
   final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
   onSetDueDate;
@@ -1197,6 +1312,11 @@ class _TodoItemTileState extends State<_TodoItemTile>
   bool _isEditing = false;
   late final TextEditingController _controller;
   late final TextEditingController _noteController;
+  late final TextEditingController _tagsController;
+
+  /// The tags the open editor shows; the text field feeds new ones in and the
+  /// chips remove them, and the whole set is written on save.
+  List<String> _draftTags = const [];
   late final FocusNode _editFocusNode;
   late final AnimationController _completion;
   Timer? _dayChangeTimer;
@@ -1206,6 +1326,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
     super.initState();
     _controller = TextEditingController(text: widget.title);
     _noteController = TextEditingController(text: widget.note);
+    _tagsController = TextEditingController();
     _editFocusNode = FocusNode();
     _completion = AnimationController(
       vsync: this,
@@ -1247,6 +1368,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
     _completion.dispose();
     _controller.dispose();
     _noteController.dispose();
+    _tagsController.dispose();
     _editFocusNode.dispose();
     super.dispose();
   }
@@ -1280,6 +1402,8 @@ class _TodoItemTileState extends State<_TodoItemTile>
       extentOffset: _controller.text.length,
     );
     _noteController.text = widget.note;
+    _tagsController.clear();
+    _draftTags = widget.tags;
     setState(() => _isEditing = true);
   }
 
@@ -1292,10 +1416,15 @@ class _TodoItemTileState extends State<_TodoItemTile>
     final text = _controller.text.trim();
     if (!_isValid(text)) return;
     final note = _noteController.text.trim();
+    final tags = normalizeTags([
+      ..._draftTags,
+      ...parseTags(_tagsController.text),
+    ]);
     final textChanged = text != widget.title;
     final noteChanged = note != widget.note;
+    final tagsChanged = !listEquals(tags, widget.tags);
     // An unchanged edit is a no-op: close the editor without writing or undo.
-    if (!textChanged && !noteChanged) {
+    if (!textChanged && !noteChanged && !tagsChanged) {
       _cancel();
       return;
     }
@@ -1305,6 +1434,10 @@ class _TodoItemTileState extends State<_TodoItemTile>
     }
     if (noteChanged) {
       final saved = await widget.onSaveNote(note);
+      if (!mounted || !saved) return;
+    }
+    if (tagsChanged) {
+      final saved = await widget.onSaveTags(tags);
       if (!mounted || !saved) return;
     }
     _cancel();
@@ -1479,6 +1612,48 @@ class _TodoItemTileState extends State<_TodoItemTile>
     if (confirmed) unawaited(widget.onDelete());
   }
 
+  void _addTagsFromField(String value) {
+    final parsed = normalizeTags([..._draftTags, ...parseTags(value)]);
+    _tagsController.clear();
+    setState(() => _draftTags = parsed);
+  }
+
+  void _removeTag(String tag) {
+    setState(() => _draftTags = [..._draftTags]..remove(tag));
+  }
+
+  Widget _buildTagEditor(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: Key('editTagsField-${widget.itemId}'),
+          controller: _tagsController,
+          decoration: InputDecoration(hintText: l10n.addTagsHint),
+          textInputAction: TextInputAction.done,
+          onSubmitted: _addTagsFromField,
+        ),
+        if (_draftTags.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final tag in _draftTags)
+                  InputChip(
+                    key: Key('editTagChip-${widget.itemId}-$tag'),
+                    label: Text(tag),
+                    onDeleted: () => _removeTag(tag),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _buildEditor(BuildContext context) {
     final l10n = context.l10n;
     final localizations = MaterialLocalizations.of(context);
@@ -1585,6 +1760,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
                     required maxLength,
                   }) => null,
             ),
+            _buildTagEditor(context),
           ],
         ),
       ),
@@ -1605,6 +1781,26 @@ class _TodoItemTileState extends State<_TodoItemTile>
           style: TextStyle(
             color: _dueDateColor(theme.colorScheme),
             decoration: completed ? TextDecoration.lineThrough : null,
+          ),
+        ),
+      if (widget.tags.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final tag in widget.tags)
+                Chip(
+                  key: Key('tagChip-${widget.itemId}-$tag'),
+                  label: Text(tag),
+                  labelStyle: theme.textTheme.labelSmall,
+                  visualDensity: VisualDensity.compact,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: EdgeInsets.zero,
+                  side: BorderSide(color: theme.colorScheme.outlineVariant),
+                ),
+            ],
           ),
         ),
       if (widget.isNoteExpanded && widget.note.isNotEmpty)
@@ -1666,6 +1862,8 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 '${l10n.dueDate} ${_formatDueDate(context)}',
               if (widget.priority != ItemPriority.none)
                 '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
+              if (widget.tags.isNotEmpty)
+                '${l10n.tags} ${widget.tags.join(', ')}',
               if (widget.note.isNotEmpty)
                 if (showNote) widget.note else l10n.note,
             ].join(', '),

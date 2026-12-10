@@ -471,4 +471,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Přetažením změníte pořadí';
+
+  @override
+  String get tags => 'Štítky';
+
+  @override
+  String get addTagsHint => 'Přidejte štítky oddělené čárkami';
+
+  @override
+  String get noTagsYet => 'Zatím žádné štítky';
 }

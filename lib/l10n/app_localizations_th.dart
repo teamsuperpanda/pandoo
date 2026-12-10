@@ -468,4 +468,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get dragToReorder => 'ลากเพื่อจัดลำดับใหม่';
+
+  @override
+  String get tags => 'แท็ก';
+
+  @override
+  String get addTagsHint => 'เพิ่มแท็กโดยคั่นด้วยจุลภาค';
+
+  @override
+  String get noTagsYet => 'ยังไม่มีแท็ก';
 }

@@ -469,4 +469,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'برای مرتب‌سازی بکشید';
+
+  @override
+  String get tags => 'برچسب‌ها';
+
+  @override
+  String get addTagsHint => 'برچسب‌ها را با ویرگول جدا کنید و اضافه کنید';
+
+  @override
+  String get noTagsYet => 'هنوز برچسبی وجود ندارد';
 }

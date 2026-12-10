@@ -471,4 +471,13 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Ретін өзгерту үшін сүйреңіз';
+
+  @override
+  String get tags => 'Тегтер';
+
+  @override
+  String get addTagsHint => 'Тегтерді үтірмен бөліп қосыңыз';
+
+  @override
+  String get noTagsYet => 'Әзірге тегтер жоқ';
 }

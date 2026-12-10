@@ -469,4 +469,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get dragToReorder => 'I-drag upang muling ayusin';
+
+  @override
+  String get tags => 'Mga tag';
+
+  @override
+  String get addTagsHint => 'Magdagdag ng mga tag na pinaghihiwalay ng kuwit';
+
+  @override
+  String get noTagsYet => 'Wala pang mga tag';
 }

@@ -116,5 +116,8 @@
     "sortByPriority": "Isih mengikut keutamaan",
     "note": "Nota",
     "searchIncludeNotes": "Cari dalam nota",
-    "dragToReorder": "Seret untuk menyusun semula"
+    "dragToReorder": "Seret untuk menyusun semula",
+    "tags": "Tag",
+    "addTagsHint": "Tambah tag dipisahkan dengan koma",
+    "noTagsYet": "Belum ada tag"
 }

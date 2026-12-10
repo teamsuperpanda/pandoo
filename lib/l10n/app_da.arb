@@ -116,5 +116,8 @@
     "sortByPriority": "Sortér efter prioritet",
     "note": "Note",
     "searchIncludeNotes": "Søg i noter",
-    "dragToReorder": "Træk for at omarrangere"
+    "dragToReorder": "Træk for at omarrangere",
+    "tags": "Mærker",
+    "addTagsHint": "Tilføj mærker adskilt af kommaer",
+    "noTagsYet": "Ingen mærker endnu"
 }

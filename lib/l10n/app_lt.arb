@@ -116,5 +116,8 @@
     "sortByPriority": "Rikiuoti pagal prioritetą",
     "note": "Pastaba",
     "searchIncludeNotes": "Ieškoti pastabose",
-    "dragToReorder": "Vilkite, kad pakeistumėte tvarką"
+    "dragToReorder": "Vilkite, kad pakeistumėte tvarką",
+    "tags": "Žymos",
+    "addTagsHint": "Pridėkite žymas, atskirtas kableliais",
+    "noTagsYet": "Žymų dar nėra"
 }

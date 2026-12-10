@@ -469,4 +469,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Húzza az átrendezéshez';
+
+  @override
+  String get tags => 'Címkék';
+
+  @override
+  String get addTagsHint => 'Címkék hozzáadása vesszővel elválasztva';
+
+  @override
+  String get noTagsYet => 'Még nincsenek címkék';
 }

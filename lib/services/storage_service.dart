@@ -139,6 +139,12 @@ class StorageService {
     String note,
   ) => _items.setNote(listName, itemId, note);
 
+  Future<StorageResult> setItemTags(
+    String listName,
+    String itemId,
+    List<String> tags,
+  ) => _items.setTags(listName, itemId, tags);
+
   Future<StorageResult> reorderItems(
     String listName,
     List<String> orderedItemIds,

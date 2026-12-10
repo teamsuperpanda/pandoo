@@ -116,5 +116,8 @@
     "sortByPriority": "Seřadit podle priority",
     "note": "Poznámka",
     "searchIncludeNotes": "Hledat v poznámkách",
-    "dragToReorder": "Přetažením změníte pořadí"
+    "dragToReorder": "Přetažením změníte pořadí",
+    "tags": "Štítky",
+    "addTagsHint": "Přidejte štítky oddělené čárkami",
+    "noTagsYet": "Zatím žádné štítky"
 }

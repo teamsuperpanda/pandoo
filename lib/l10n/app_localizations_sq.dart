@@ -470,4 +470,13 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Tërhiqni për të rirenditur';
+
+  @override
+  String get tags => 'Etiketa';
+
+  @override
+  String get addTagsHint => 'Shto etiketa të ndara me presje';
+
+  @override
+  String get noTagsYet => 'Nuk ka etiketa ende';
 }

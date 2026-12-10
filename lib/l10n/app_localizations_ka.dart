@@ -470,4 +470,13 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get dragToReorder => 'გადაათრიეთ გადასაწყობად';
+
+  @override
+  String get tags => 'ტეგები';
+
+  @override
+  String get addTagsHint => 'დაამატეთ ტეგები მძიმეებით გამოყოფილი';
+
+  @override
+  String get noTagsYet => 'ტეგები ჯერ არ არის';
 }

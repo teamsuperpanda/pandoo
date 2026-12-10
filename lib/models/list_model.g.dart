@@ -73,13 +73,14 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       priorityIndex: fields[7] as int? ?? 0,
       note: fields[8] as String? ?? '',
       order: fields[9] as int? ?? 0,
+      tags: (fields[10] as List?)?.cast<String>() ?? const [],
     );
   }
 
   @override
   void write(BinaryWriter writer, TodoItem obj) {
     writer
-      ..writeByte(10)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -99,7 +100,9 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..writeByte(8)
       ..write(obj.note)
       ..writeByte(9)
-      ..write(obj.order);
+      ..write(obj.order)
+      ..writeByte(10)
+      ..write(obj.tags);
   }
 
   @override

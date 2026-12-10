@@ -451,6 +451,123 @@ void main() {
       expect(items.last.order, 0);
     });
 
+    test('round-trips item tags', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Tagged',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', tags: const ['work', 'home depot']),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['tags'], ['work', 'home depot']);
+      expect((exported.last as Map)['tags'], isEmpty);
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(items.first.tags, ['work', 'home depot']);
+      expect(items.last.tags, isEmpty);
+    });
+
+    test('imports a backup written before tags as no tags', () {
+      final document = {
+        'schemaVersion': 6,
+        'hiveSchemaVersion': 7,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'note': 'two litres',
+              },
+            ],
+          },
+        ],
+      };
+
+      final parsed = parseBackup(jsonEncode(document));
+
+      expect(parsed.lists.single.items.single.tags, isEmpty);
+    });
+
+    test('canonicalises imported tags and drops duplicate or long ones', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Tagged',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'tags': [
+                  ' Work ',
+                  'work',
+                  'HOME',
+                  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+                ],
+              },
+            ],
+          },
+        ],
+      };
+
+      final item = parseBackup(jsonEncode(document)).lists.single.items.single;
+
+      expect(item.tags, ['work', 'home']);
+    });
+
+    test('rejects tags that are not a list', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Tagged',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'tags': 'work',
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('imports a backup written before item order as the sequence', () {
       final document = {
         'schemaVersion': 5,

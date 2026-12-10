@@ -116,5 +116,8 @@
     "sortByPriority": "Ordenatu lehentasunaren arabera",
     "note": "Oharra",
     "searchIncludeNotes": "Bilatu oharretan",
-    "dragToReorder": "Arrastatu berrantolatzeko"
+    "dragToReorder": "Arrastatu berrantolatzeko",
+    "tags": "Etiketak",
+    "addTagsHint": "Gehitu etiketak komaz bereizita",
+    "noTagsYet": "Oraindik ez dago etiketarik"
 }

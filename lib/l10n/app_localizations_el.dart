@@ -471,4 +471,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Σύρετε για αναδιάταξη';
+
+  @override
+  String get tags => 'Ετικέτες';
+
+  @override
+  String get addTagsHint => 'Προσθέστε ετικέτες χωρισμένες με κόμματα';
+
+  @override
+  String get noTagsYet => 'Δεν υπάρχουν ετικέτες ακόμη';
 }

@@ -471,4 +471,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Sleep om te herordenen';
+
+  @override
+  String get tags => 'Labels';
+
+  @override
+  String get addTagsHint => 'Voeg labels toe, gescheiden door komma\'s';
+
+  @override
+  String get noTagsYet => 'Nog geen labels';
 }

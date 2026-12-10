@@ -116,5 +116,8 @@
     "sortByPriority": "Razvrsti po prioriteti",
     "note": "Opomba",
     "searchIncludeNotes": "Išči po opombah",
-    "dragToReorder": "Povlecite za preureditev"
+    "dragToReorder": "Povlecite za preureditev",
+    "tags": "Oznake",
+    "addTagsHint": "Dodajte oznake, ločene z vejicami",
+    "noTagsYet": "Ni še oznak"
 }

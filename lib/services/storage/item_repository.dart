@@ -1,5 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/item_order.dart';
+import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage/lists_store.dart';
 import 'package:pandoo/services/storage/storage_result.dart';
@@ -33,6 +34,11 @@ abstract interface class ItemRepository {
     ItemPriority priority,
   );
   Future<StorageResult> setNote(String listName, String itemId, String note);
+  Future<StorageResult> setTags(
+    String listName,
+    String itemId,
+    List<String> tags,
+  );
   Future<StorageResult> reorderItems(
     String listName,
     List<String> orderedItemIds,
@@ -266,6 +272,36 @@ class HiveItemRepository implements ItemRepository {
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;
           return item.copyWith(note: trimmed);
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Replaces [itemId]'s tags with the canonical form of [tags], keeping every
+  /// other field.
+  ///
+  /// Over-long tags, duplicates and anything past
+  /// [maxTagsPerItem] are dropped rather than rejected, so a caller can pass
+  /// unfiltered user input. [StorageRejected] then only means the list or item
+  /// is gone.
+  @override
+  Future<StorageResult> setTags(
+    String listName,
+    String itemId,
+    List<String> tags,
+  ) {
+    final normalized = normalizeTags(tags);
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(tags: normalized);
         }).toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

@@ -116,5 +116,8 @@
     "sortByPriority": "Sorteren op prioriteit",
     "note": "Notitie",
     "searchIncludeNotes": "Zoeken in notities",
-    "dragToReorder": "Sleep om te herordenen"
+    "dragToReorder": "Sleep om te herordenen",
+    "tags": "Labels",
+    "addTagsHint": "Voeg labels toe, gescheiden door komma's",
+    "noTagsYet": "Nog geen labels"
 }

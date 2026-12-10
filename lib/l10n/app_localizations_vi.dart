@@ -469,4 +469,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Kéo để sắp xếp lại';
+
+  @override
+  String get tags => 'Thẻ';
+
+  @override
+  String get addTagsHint => 'Thêm thẻ, phân tách bằng dấu phẩy';
+
+  @override
+  String get noTagsYet => 'Chưa có thẻ nào';
 }

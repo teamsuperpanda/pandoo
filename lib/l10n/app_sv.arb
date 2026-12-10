@@ -116,5 +116,8 @@
     "sortByPriority": "Sortera efter prioritet",
     "note": "Anteckning",
     "searchIncludeNotes": "Sök i anteckningar",
-    "dragToReorder": "Dra för att ändra ordning"
+    "dragToReorder": "Dra för att ändra ordning",
+    "tags": "Taggar",
+    "addTagsHint": "Lägg till taggar åtskilda av kommatecken",
+    "noTagsYet": "Inga taggar ännu"
 }

@@ -471,6 +471,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';
+
+  @override
+  String get tags => 'Étiquettes';
+
+  @override
+  String get addTagsHint => 'Ajoutez des étiquettes séparées par des virgules';
+
+  @override
+  String get noTagsYet => 'Aucune étiquette pour l\'instant';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -753,6 +762,15 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';
+
+  @override
+  String get tags => 'Étiquettes';
+
+  @override
+  String get addTagsHint => 'Ajoutez des étiquettes séparées par des virgules';
+
+  @override
+  String get noTagsYet => 'Aucune étiquette pour l\'instant';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1035,4 +1053,13 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';
+
+  @override
+  String get tags => 'Étiquettes';
+
+  @override
+  String get addTagsHint => 'Ajoutez des étiquettes séparées par des virgules';
+
+  @override
+  String get noTagsYet => 'Aucune étiquette pour l\'instant';
 }

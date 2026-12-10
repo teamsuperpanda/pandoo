@@ -116,5 +116,8 @@
     "sortByPriority": "Järjestä prioriteetin mukaan",
     "note": "Muistiinpano",
     "searchIncludeNotes": "Hae muistiinpanoista",
-    "dragToReorder": "Järjestä uudelleen vetämällä"
+    "dragToReorder": "Järjestä uudelleen vetämällä",
+    "tags": "Tunnisteet",
+    "addTagsHint": "Lisää tunnisteet pilkuilla eroteltuina",
+    "noTagsYet": "Ei vielä tunnisteita"
 }

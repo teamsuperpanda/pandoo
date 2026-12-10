@@ -116,5 +116,8 @@
     "sortByPriority": "Prioritetə görə sırala",
     "note": "Qeyd",
     "searchIncludeNotes": "Qeydlərdə axtar",
-    "dragToReorder": "Yenidən sıralamaq üçün sürükləyin"
+    "dragToReorder": "Yenidən sıralamaq üçün sürükləyin",
+    "tags": "Teqlər",
+    "addTagsHint": "Teqləri vergüllə ayıraraq əlavə edin",
+    "noTagsYet": "Hələ teq yoxdur"
 }

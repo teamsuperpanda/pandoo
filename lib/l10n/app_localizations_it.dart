@@ -470,4 +470,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Trascina per riordinare';
+
+  @override
+  String get tags => 'Etichette';
+
+  @override
+  String get addTagsHint => 'Aggiungi etichette separate da virgole';
+
+  @override
+  String get noTagsYet => 'Ancora nessuna etichetta';
 }

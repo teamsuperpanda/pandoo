@@ -1031,6 +1031,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag to reorder'**
   String get dragToReorder;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// No description provided for @addTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags, separated by commas'**
+  String get addTagsHint;
+
+  /// No description provided for @noTagsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get noTagsYet;
 }
 
 class _AppLocalizationsDelegate

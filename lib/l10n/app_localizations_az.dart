@@ -470,4 +470,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Yenidən sıralamaq üçün sürükləyin';
+
+  @override
+  String get tags => 'Teqlər';
+
+  @override
+  String get addTagsHint => 'Teqləri vergüllə ayıraraq əlavə edin';
+
+  @override
+  String get noTagsYet => 'Hələ teq yoxdur';
 }

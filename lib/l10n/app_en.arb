@@ -229,5 +229,8 @@
     "sortByPriority": "Sort by priority",
     "note": "Note",
     "searchIncludeNotes": "Search notes",
-    "dragToReorder": "Drag to reorder"
+    "dragToReorder": "Drag to reorder",
+    "tags": "Tags",
+    "addTagsHint": "Add tags, separated by commas",
+    "noTagsYet": "No tags yet"
 }

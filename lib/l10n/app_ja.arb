@@ -116,5 +116,8 @@
     "sortByPriority": "優先度で並べ替え",
     "note": "メモ",
     "searchIncludeNotes": "メモを検索",
-    "dragToReorder": "ドラッグして並べ替え"
+    "dragToReorder": "ドラッグして並べ替え",
+    "tags": "タグ",
+    "addTagsHint": "タグをカンマ区切りで追加",
+    "noTagsYet": "タグはまだありません"
 }

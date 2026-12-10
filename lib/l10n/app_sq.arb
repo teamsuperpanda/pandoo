@@ -116,5 +116,8 @@
     "sortByPriority": "Rendit sipas prioritetit",
     "note": "Shënim",
     "searchIncludeNotes": "Kërko në shënime",
-    "dragToReorder": "Tërhiqni për të rirenditur"
+    "dragToReorder": "Tërhiqni për të rirenditur",
+    "tags": "Etiketa",
+    "addTagsHint": "Shto etiketa të ndara me presje",
+    "noTagsYet": "Nuk ka etiketa ende"
 }

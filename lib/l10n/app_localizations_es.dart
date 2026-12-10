@@ -471,6 +471,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Añade etiquetas separadas por comas';
+
+  @override
+  String get noTagsYet => 'Aún no hay etiquetas';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -753,4 +762,13 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';
+
+  @override
+  String get tags => 'Etiquetas';
+
+  @override
+  String get addTagsHint => 'Agrega etiquetas separadas por comas';
+
+  @override
+  String get noTagsYet => 'Todavía no hay etiquetas';
 }

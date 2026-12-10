@@ -116,5 +116,8 @@
     "sortByPriority": "Kārtot pēc prioritātes",
     "note": "Piezīme",
     "searchIncludeNotes": "Meklēt piezīmēs",
-    "dragToReorder": "Velciet, lai pārkārtotu"
+    "dragToReorder": "Velciet, lai pārkārtotu",
+    "tags": "Tagi",
+    "addTagsHint": "Pievienojiet tagus, atdalot ar komatiem",
+    "noTagsYet": "Vēl nav tagu"
 }

@@ -470,4 +470,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get dragToReorder => 'Перетягніть, щоб змінити порядок';
+
+  @override
+  String get tags => 'Теги';
+
+  @override
+  String get addTagsHint => 'Додайте теги через кому';
+
+  @override
+  String get noTagsYet => 'Тегів ще немає';
 }
