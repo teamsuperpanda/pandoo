@@ -303,21 +303,26 @@ would only waste one of the platform's limited slots.
 
 The window is re-armed, not merely topped up. `syncWindow` gathers every
 earned reminder, sorts by due instant, keeps the soonest
-`maxPendingNotifications` (64, the iOS cap), and cancels the rest. It runs on
-app start (`main`), on every return to the foreground
-(`NotificationWindowKeeper` observing `AppLifecycleState.resumed`), and after a
-backup import. The soonest-first order is what makes the cap safe on iOS: the
+`maxPendingNotifications` (64, the iOS cap), and cancels the rest. It is the
+only reminder path, so the cap has one owner: it runs on app start (`main`), on
+every return to the foreground (`NotificationWindowKeeper` observing
+`AppLifecycleState.resumed`), after a backup import, and after any edit that
+changes a reminder (a due time, a completion, a delete undo or a list rename).
+The soonest-first order is what makes the cap safe on iOS: the
 OS drops pending notifications past 64, so the ones that survive are the ones
 due first.
 
-Android exact alarms are optional. `LocalNotificationScheduler.schedule` asks
-`canScheduleExactNotifications()` and uses `exactAllowWhileIdle` when granted,
-`inexactAllowWhileIdle` otherwise, so a missing `SCHEDULE_EXACT_ALARM` grant
-degrades the reminder time instead of dropping the reminder. The permission is
-declared in the manifest and requested once notification permission is
-granted. Android 13+ `POST_NOTIFICATIONS` is requested through the same flow,
-and a denial falls back to the notification settings screen. Exact alarm
-availability is exposed by `NotificationService.canScheduleExact()`.
+Android exact alarms are optional. `syncWindow` reads
+`NotificationService.canScheduleExact()` once per sweep and passes the answer to
+`LocalNotificationScheduler.schedule`, which uses `exactAllowWhileIdle` when
+granted and `inexactAllowWhileIdle` otherwise, so a missing
+`SCHEDULE_EXACT_ALARM` grant degrades the reminder time instead of dropping the
+reminder, and a batch of reminders costs one platform read rather than one
+each. The permission is declared in the manifest, requested once notification
+permission is granted, and offered again from the settings row when an earlier
+grant left it missing. Android 13+ `POST_NOTIFICATIONS` is requested through
+the same flow, and a denial falls back to the notification settings screen.
+Exact alarm availability is exposed by `NotificationService.canScheduleExact()`.
 
 Reboots need no Dart work. The manifest registers the plugin's
 `ScheduledNotificationBootReceiver` for `BOOT_COMPLETED` and

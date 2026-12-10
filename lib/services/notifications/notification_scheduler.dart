@@ -59,7 +59,8 @@ abstract class NotificationScheduler {
   Future<bool> requestPermission();
 
   /// Whether the platform can deliver exact alarms. Android denies this by
-  /// default on API 31+, so [schedule] falls back to inexact when it is false.
+  /// default on API 31+, so a sweep reads it once and passes the answer to
+  /// [schedule], which falls back to inexact when it is false.
   Future<bool> canScheduleExact();
 
   /// Asks Android for the exact-alarm permission; a no-op elsewhere.
@@ -67,7 +68,12 @@ abstract class NotificationScheduler {
 
   Future<bool> notificationsEnabled();
 
-  Future<void> schedule(ItemDueNotification notification);
+  /// [exact] is [canScheduleExact]'s answer for the sweep this reminder
+  /// belongs to, so a batch costs one platform read rather than one each.
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  });
 
   Future<void> cancel(int id);
 

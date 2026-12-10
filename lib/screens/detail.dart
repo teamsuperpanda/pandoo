@@ -546,10 +546,7 @@ class _DetailScreenState extends State<DetailScreen> {
           setState(() {
             _currentListTitle = newName;
           });
-          final renamed = _storage.getList(newName);
-          if (renamed != null) {
-            await NotificationService().syncList(renamed);
-          }
+          await NotificationService().syncWindow();
       }
     }
   }
@@ -976,26 +973,14 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
-    await _syncNotification(_itemById(item.id));
+    await _syncNotification();
     if (hasTime && dueDate != null) await _promptForNotifications();
     return true;
   }
 
-  TodoItem? _itemById(String itemId) {
-    final items = widget.storage.getList(widget.listTitle)?.items ?? const [];
-    for (final item in items) {
-      if (item.id == itemId) return item;
-    }
-    return null;
-  }
-
-  Future<void> _syncNotification(TodoItem? item) async {
-    if (item == null) return;
-    await NotificationService().syncItem(
-      listName: widget.listTitle,
-      item: item,
-    );
-  }
+  /// Re-arms the whole window: an edit adds or drops one reminder, and the
+  /// sweep is the one place the 64 cap is applied.
+  Future<void> _syncNotification() => NotificationService().syncWindow();
 
   /// Asks once a timed item is saved, unless the user has already declined.
   Future<void> _promptForNotifications() async {
@@ -1087,7 +1072,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     unawaited(HapticFeedback.lightImpact());
-    await _syncNotification(_itemById(item.id));
+    await _syncNotification();
     return true;
   }
 
@@ -1143,7 +1128,7 @@ class _TodoListViewState extends State<_TodoListView> {
                 }
                 return;
               }
-              await _syncNotification(_itemById(item.id));
+              await _syncNotification();
             },
           ),
         ),

@@ -160,10 +160,7 @@ class ShowListsState extends State<ShowLists> {
                       message: l10n.listExistsMessage(newName),
                     );
                   case StorageSuccess():
-                    final renamed = _storage.getList(newName);
-                    if (renamed != null) {
-                      await NotificationService().syncList(renamed);
-                    }
+                    await NotificationService().syncWindow();
                 }
               },
             );

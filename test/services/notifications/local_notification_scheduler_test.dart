@@ -153,7 +153,7 @@ void main() {
 
   group('schedule', () {
     test('schedules the absolute instant in UTC as an inexact alarm', () async {
-      await scheduler.schedule(notification());
+      await scheduler.schedule(notification(), exact: false);
 
       final scheduled = plugin.scheduled.single;
       expect(scheduled.id, notificationIdForItem('item_1'));
@@ -176,20 +176,14 @@ void main() {
     });
 
     test('initialises the plugin once across schedules', () async {
-      await scheduler.schedule(notification());
-      await scheduler.schedule(notification());
+      await scheduler.schedule(notification(), exact: false);
+      await scheduler.schedule(notification(), exact: false);
 
       expect(plugin.initializes, 1);
     });
 
     test('an exact-alarm grant schedules an exact alarm', () async {
-      final android = _MockAndroid();
-      plugin.backend = android;
-      when(
-        android.canScheduleExactNotifications(),
-      ).thenAnswer((_) async => true);
-
-      await scheduler.schedule(notification());
+      await scheduler.schedule(notification(), exact: true);
 
       expect(
         plugin.scheduled.single.androidScheduleMode,
@@ -198,19 +192,26 @@ void main() {
     });
 
     test('a denied exact-alarm grant falls back to inexact', () async {
-      final android = _MockAndroid();
-      plugin.backend = android;
-      when(
-        android.canScheduleExactNotifications(),
-      ).thenAnswer((_) async => false);
-
-      await scheduler.schedule(notification());
+      await scheduler.schedule(notification(), exact: false);
 
       expect(
         plugin.scheduled.single.androidScheduleMode,
         AndroidScheduleMode.inexactAllowWhileIdle,
       );
     });
+
+    test(
+      'a sweep does not re-read the exact-alarm state per reminder',
+      () async {
+        final android = _MockAndroid();
+        plugin.backend = android;
+
+        await scheduler.schedule(notification(), exact: true);
+        await scheduler.schedule(notification(), exact: true);
+
+        verifyNever(android.canScheduleExactNotifications());
+      },
+    );
 
     test('cancels the id derived from the item id', () async {
       await scheduler.cancel(notificationIdForItem('item_1'));

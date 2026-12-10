@@ -107,9 +107,11 @@ class LocalNotificationScheduler implements NotificationScheduler {
   }
 
   @override
-  Future<void> schedule(ItemDueNotification notification) async {
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async {
     await initialize();
-    final exact = await canScheduleExact();
     await _plugin.zonedSchedule(
       id: notification.id,
       title: notification.title,

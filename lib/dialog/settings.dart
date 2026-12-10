@@ -318,7 +318,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
   }
 
   /// The prompt every timed save would ask, offered on request after a decline.
-  Future<void> _openNotifications() => promptForNotificationPermission(context);
+  /// This tap is also the only path that may ask for the exact-alarm grant.
+  Future<void> _openNotifications() =>
+      promptForNotificationPermission(context, offerExact: true);
 
   void _openAbout() {
     Navigator.push(

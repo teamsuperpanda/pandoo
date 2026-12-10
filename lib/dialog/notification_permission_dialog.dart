@@ -34,9 +34,21 @@ class NotificationPermissionDialog extends StatelessWidget {
 
 /// Shows the explanation, requests the permission and falls back to the OS
 /// settings when denied. A decline is remembered so timed saves stop asking.
-Future<bool> promptForNotificationPermission(BuildContext context) async {
+///
+/// [offerExact] also asks for the exact-alarm grant when notifications are
+/// already on. Only an explicit tap passes it: the grant opens a system screen,
+/// which a reminder saved in the background must not do.
+Future<bool> promptForNotificationPermission(
+  BuildContext context, {
+  bool offerExact = false,
+}) async {
   final notifications = NotificationService();
-  if (await notifications.notificationsEnabled()) return true;
+  if (await notifications.notificationsEnabled()) {
+    if (offerExact && !await notifications.canScheduleExact()) {
+      await notifications.requestExactPermission();
+    }
+    return true;
+  }
   if (!context.mounted) return false;
   final turnOn = await showDialog<bool>(
     context: context,

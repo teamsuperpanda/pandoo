@@ -14,8 +14,10 @@ class _FailingScheduler extends FakeNotificationScheduler {
   Future<void> initialize() async => throw StateError('plugin missing');
 
   @override
-  Future<void> schedule(ItemDueNotification notification) async =>
-      throw StateError('plugin missing');
+  Future<void> schedule(
+    ItemDueNotification notification, {
+    required bool exact,
+  }) async => throw StateError('plugin missing');
 
   @override
   Future<bool> requestPermission() {
@@ -61,126 +63,12 @@ void main() {
     );
   }
 
-  group('syncItem', () {
-    test('schedules an open timed item that is still ahead', () async {
-      final item = timedItem();
-
-      await service.syncItem(listName: 'Groceries', item: item);
-
-      final notification = scheduler.scheduled.single;
-      expect(notification.id, notificationIdForItem(item.id));
-      expect(notification.title, 'Groceries');
-      expect(notification.body, 'Milk');
-      expect(notification.dueAt, DateTime(2026, 12, 10, 10));
-      expect(notification.payload, 'pandoo://list/Groceries');
-    });
-
-    test('the payload routes back to the list', () async {
-      await service.syncItem(listName: 'My List', item: timedItem());
-
-      final uri = Uri.parse(scheduler.scheduled.single.payload);
-      final link = parseDeepLink(uri);
-      expect(link, isA<OpenListLink>());
-      expect((link! as OpenListLink).listName, 'My List');
-    });
-
-    test(
-      'a completed item gets no reminder and its old one is cancelled',
-      () async {
-        final item = timedItem(isCompleted: true);
-
-        await service.syncItem(listName: 'Groceries', item: item);
-
-        expect(scheduler.scheduled, isEmpty);
-        expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
-      },
-    );
-
-    test('an archived item gets no reminder', () async {
-      await service.syncItem(
-        listName: 'Groceries',
-        item: timedItem(isArchived: true),
-      );
-
-      expect(scheduler.scheduled, isEmpty);
-    });
-
-    test('a due time in the past is not scheduled', () async {
-      await service.syncItem(
-        listName: 'Groceries',
-        item: timedItem(dueDate: DateTime(2026, 12, 10, 8)),
-      );
-
-      expect(scheduler.scheduled, isEmpty);
-    });
-
-    test('a date without a time is not scheduled', () async {
-      await service.syncItem(
-        listName: 'Groceries',
-        item: timedItem(hasDueTime: false),
-      );
-
-      expect(scheduler.scheduled, isEmpty);
-    });
-
-    test('an undated item is not scheduled', () async {
-      final item = TodoItem(text: 'Milk');
-
-      await service.syncItem(listName: 'Groceries', item: item);
-
-      expect(scheduler.scheduled, isEmpty);
-    });
-
-    test('editing the due time moves the same reminder', () async {
-      final item = timedItem();
-      await service.syncItem(listName: 'Groceries', item: item);
-      await service.syncItem(
-        listName: 'Groceries',
-        item: item.copyWith(dueDate: DateTime(2026, 12, 10, 11)),
-      );
-
-      expect(scheduler.scheduled, hasLength(2));
-      expect(scheduler.scheduled[0].id, scheduler.scheduled[1].id);
-      expect(scheduler.scheduled[1].dueAt, DateTime(2026, 12, 10, 11));
-    });
-  });
-
   group('cancelItem', () {
     test('deleting an item cancels its reminder', () async {
       final item = timedItem();
 
       await service.cancelItem(item.id);
 
-      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
-    });
-  });
-
-  group('syncList', () {
-    test('a rename moves every reminder to the new list name', () async {
-      final item = timedItem();
-      final list = ListModel(
-        name: 'Groceries',
-        order: 0,
-        items: [
-          item,
-          TodoItem(text: 'Milk'),
-        ],
-      );
-
-      await service.syncList(list);
-
-      expect(scheduler.scheduled.single.title, 'Groceries');
-      expect(scheduler.scheduled.single.payload, 'pandoo://list/Groceries');
-    });
-  });
-
-  group('syncItem window', () {
-    test('an item due beyond the 14-day window gets no reminder', () async {
-      final item = timedItem(dueDate: now.add(const Duration(days: 15)));
-
-      await service.syncItem(listName: 'Groceries', item: item);
-
-      expect(scheduler.scheduled, isEmpty);
       expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
     });
   });
@@ -195,6 +83,85 @@ void main() {
 
     TodoItem at(String id, DateTime due) =>
         TodoItem(id: id, text: id, dueDate: due, hasDueTime: true);
+
+    test('schedules an open timed item due inside the window', () async {
+      final item = timedItem();
+      await mockBox.putList(
+        MockBox.createMockList('Groceries', 0, items: [item]),
+      );
+
+      await service.syncWindow();
+
+      final notification = scheduler.scheduled.single;
+      expect(notification.id, notificationIdForItem(item.id));
+      expect(notification.title, 'Groceries');
+      expect(notification.body, 'Milk');
+      expect(notification.dueAt, DateTime(2026, 12, 10, 10));
+      expect(notification.payload, 'pandoo://list/Groceries');
+    });
+
+    test('the payload routes back to the list', () async {
+      await mockBox.putList(
+        MockBox.createMockList('My List', 0, items: [timedItem()]),
+      );
+
+      await service.syncWindow();
+
+      final uri = Uri.parse(scheduler.scheduled.single.payload);
+      final link = parseDeepLink(uri);
+      expect(link, isA<OpenListLink>());
+      expect((link! as OpenListLink).listName, 'My List');
+    });
+
+    test(
+      'a completed item gets no reminder and its old one is cancelled',
+      () async {
+        final item = timedItem(isCompleted: true);
+        await mockBox.putList(
+          MockBox.createMockList('Groceries', 0, items: [item]),
+        );
+
+        await service.syncWindow();
+
+        expect(scheduler.scheduled, isEmpty);
+        expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+      },
+    );
+
+    test('an archived item gets no reminder', () async {
+      final item = timedItem(isArchived: true);
+      await mockBox.putList(
+        MockBox.createMockList('Groceries', 0, items: [item]),
+      );
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+    });
+
+    test('an undated item is left alone', () async {
+      await mockBox.putList(
+        MockBox.createMockList('Groceries', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, isEmpty);
+    });
+
+    test('an item due beyond the 14-day window is cancelled', () async {
+      final item = at('late', now.add(const Duration(days: 15)));
+      await mockBox.putList(
+        MockBox.createMockList('Groceries', 0, items: [item]),
+      );
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+    });
 
     test('schedules only items due inside the 14-day window', () async {
       final soon = at('soon', now.add(const Duration(days: 1)));
@@ -232,6 +199,52 @@ void main() {
       ]);
     });
 
+    test('an edit that arms a 65th item keeps the 64 soonest', () async {
+      final items = [
+        for (var i = 0; i < maxPendingNotifications; i++)
+          at('item$i', now.add(Duration(minutes: i + 1))),
+      ];
+      final list = MockBox.createMockList(
+        'Shopping',
+        0,
+        items: [...items, at('edited', now.add(const Duration(days: 15)))],
+      );
+      await mockBox.putList(list);
+      await service.syncWindow();
+      expect(scheduler.scheduled, hasLength(maxPendingNotifications));
+      expect(scheduler.cancelled, [notificationIdForItem('edited')]);
+      scheduler.scheduled.clear();
+      scheduler.cancelled.clear();
+
+      // The edit moves the 65th item into the window, sooner than all 64.
+      await mockBox.putList(
+        list.copyWith(
+          items: [...items, at('edited', now.add(const Duration(seconds: 30)))],
+        ),
+      );
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, hasLength(maxPendingNotifications));
+      expect(scheduler.scheduled.first.itemId, 'edited');
+      expect(
+        scheduler.scheduled.map((n) => n.itemId),
+        containsAll(['item0', 'item62']),
+      );
+      expect(scheduler.cancelled, [notificationIdForItem('item63')]);
+    });
+
+    test('a rename moves every reminder to the new list name', () async {
+      final list = MockBox.createMockList('Groceries', 0, items: [timedItem()]);
+      await mockBox.putList(list);
+
+      await service.syncWindow();
+      await mockBox.putList(list.copyWith(name: 'Shopping'));
+      await service.syncWindow();
+
+      expect(scheduler.scheduled.last.title, 'Shopping');
+      expect(scheduler.scheduled.last.payload, 'pandoo://list/Shopping');
+    });
+
     test('schedules the soonest first across lists', () async {
       final first = at('a', now.add(const Duration(hours: 3)));
       final second = at('b', now.add(const Duration(hours: 1)));
@@ -262,35 +275,29 @@ void main() {
       expect(scheduler.scheduled.map((n) => n.itemId), ['soon', 'soon']);
     });
 
-    test('a completed item is cancelled by the sweep', () async {
-      final done = TodoItem(
-        id: 'done',
-        text: 'done',
-        dueDate: now.add(const Duration(hours: 1)),
-        hasDueTime: true,
-        isCompleted: true,
-      );
+    test('reads the exact-alarm state once per sweep', () async {
+      final items = [
+        for (var i = 0; i < 3; i++)
+          at('item$i', now.add(Duration(minutes: i + 1))),
+      ];
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [done]),
+        MockBox.createMockList('Shopping', 0, items: items),
       );
+      scheduler.exactAllowed = true;
 
       await service.syncWindow();
 
-      expect(scheduler.scheduled, isEmpty);
-      expect(scheduler.cancelled, [notificationIdForItem('done')]);
+      expect(scheduler.exactChecks, 1);
+      expect(scheduler.scheduledExact, [true, true, true]);
     });
-  });
 
-  group('syncAll', () {
     test('an item that predates reminders gets one on the sweep', () async {
       final item = timedItem();
-      final mockBox = MockBox();
-      StorageService.setTestInstance(mockBox);
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [item]),
       );
 
-      await service.syncAll();
+      await service.syncWindow();
 
       expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
     });
@@ -346,7 +353,7 @@ void main() {
       final brokenService = NotificationService.withScheduler(broken);
 
       await brokenService.init();
-      await brokenService.syncItem(listName: 'A', item: timedItem());
+      await brokenService.syncWindow();
       await brokenService.cancelItem(timedItem().id);
       expect(await brokenService.requestPermission(), isTrue);
       expect(await brokenService.notificationsEnabled(), isTrue);

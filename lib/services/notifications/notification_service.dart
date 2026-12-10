@@ -108,72 +108,46 @@ class NotificationService {
         dueAt: item.dueDate!,
       );
 
-  /// Replaces [item]'s reminder, or cancels it when none is earned.
-  Future<void> syncItem({
-    required String listName,
-    required TodoItem item,
-  }) async {
-    try {
-      if (!shouldNotify(item)) {
-        await _scheduler.cancel(notificationIdForItem(item.id));
-        return;
-      }
-      await _scheduler.schedule(_notificationFor(listName, item));
-    } on Object catch (error) {
-      debugPrint('NotificationService syncItem failed: $error');
-    }
-  }
-
   /// Re-arms the rolling window: the soonest [maxPendingNotifications] items
   /// due within [reminderWindow], soonest first, and cancels reminders for
-  /// anything that fell out of it. iOS silently drops pending notifications
-  /// past its 64 cap, so the cap is applied here rather than left to it.
+  /// anything that fell out of it. Every reminder path - app start, resume, an
+  /// import, an item edit or a list rename - lands here, so the 64 cap has one
+  /// owner. iOS silently drops pending notifications past that cap.
   Future<void> syncWindow() async {
     try {
       final due = <({String listName, TodoItem item})>[];
-      final outside = <String>[];
+      // Dated but not earned: an earlier edit may have armed a reminder that
+      // the item no longer deserves (completed, archived, past, out of range).
+      final notEligible = <String>[];
       for (final list in StorageService().getAllLists()) {
         for (final item in list.items) {
-          final dueAt = item.dueDate;
-          if (!shouldNotify(item)) {
-            if (dueAt != null) outside.add(item.id);
-            continue;
+          if (shouldNotify(item)) {
+            due.add((listName: list.name, item: item));
+          } else if (item.dueDate != null) {
+            notEligible.add(item.id);
           }
-          due.add((listName: list.name, item: item));
         }
       }
       due.sort((a, b) => a.item.dueDate!.compareTo(b.item.dueDate!));
       final kept = due.take(maxPendingNotifications).toList();
-      for (final entry in due.skip(maxPendingNotifications)) {
-        outside.add(entry.item.id);
-      }
-      for (final id in outside) {
+      // Past the cap: the OS would evict these itself, and not necessarily the
+      // ones kept above, so drop them here to keep the armed set in step.
+      final overCap = due
+          .skip(maxPendingNotifications)
+          .map((entry) => entry.item.id);
+      for (final id in [...notEligible, ...overCap]) {
         await _scheduler.cancel(notificationIdForItem(id));
       }
+      // One platform read for the whole sweep instead of one per reminder.
+      final exact = await canScheduleExact();
       for (final entry in kept) {
-        await _scheduler.schedule(_notificationFor(entry.listName, entry.item));
+        await _scheduler.schedule(
+          _notificationFor(entry.listName, entry.item),
+          exact: exact,
+        );
       }
     } on Object catch (error) {
       debugPrint('NotificationService syncWindow failed: $error');
-    }
-  }
-
-  /// Re-syncs every item so a rename moves each reminder's list name.
-  Future<void> syncList(ListModel list) async {
-    for (final item in list.items) {
-      await syncItem(listName: list.name, item: item);
-    }
-  }
-
-  /// Sweeps every stored item once per launch, so items that predate reminders
-  /// (an upgrade, an import or a restore) get one without being edited again.
-  Future<void> syncAll() async {
-    try {
-      for (final list in StorageService().getAllLists()) {
-        await syncList(list);
-      }
-    } on Object catch (error) {
-      debugPrint('NotificationService syncAll failed: $error');
     }
   }
 
