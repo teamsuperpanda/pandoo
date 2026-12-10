@@ -10,6 +10,9 @@ import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 
+/// Space the progress bar keeps beside the completed count on a card.
+const double _minBarWidth = 56;
+
 class ListCard extends StatelessWidget {
   const ListCard({
     required this.title,
@@ -74,6 +77,58 @@ class ListCard extends StatelessWidget {
     );
   }
 
+  /// The completed count and the progress bar. The count scales with the text
+  /// size, so it is capped to leave the bar a minimum width and shrunk rather
+  /// than overflowing the card at 200 percent.
+  Widget _buildProgress(ThemeData theme) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final badgeMaxWidth = constraints.maxWidth - _minBarWidth;
+        return Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: badgeMaxWidth < 0 ? 0 : badgeMaxWidth,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '$completedCount / $itemCount',
+                    style: TextStyle(
+                      color: theme.colorScheme.onPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: LinearProgressIndicator(
+                value: itemCount == 0 ? 0.0 : completedCount / itemCount,
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(3),
+                color: theme.colorScheme.primary,
+                backgroundColor: theme.colorScheme.outlineVariant,
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _buildReorderHandle(BuildContext context) {
     final theme = Theme.of(context);
     final localizations = WidgetsLocalizations.of(context);
@@ -135,8 +190,8 @@ class ListCard extends StatelessWidget {
       },
       onDismissed: (_) => onDelete(),
       background: Container(
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.only(left: 24),
+        alignment: AlignmentDirectional.centerStart,
+        padding: const EdgeInsetsDirectional.only(start: 24),
         decoration: BoxDecoration(
           color: theme.colorScheme.primary.withAlpha(26),
           borderRadius: BorderRadius.circular(16),
@@ -147,8 +202,8 @@ class ListCard extends StatelessWidget {
         ),
       ),
       secondaryBackground: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 24),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 24),
         decoration: BoxDecoration(
           color: theme.colorScheme.error.withAlpha(26),
           borderRadius: BorderRadius.circular(16),
@@ -202,43 +257,7 @@ class ListCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        ExcludeSemantics(
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.primary,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  '$completedCount / $itemCount',
-                                  style: TextStyle(
-                                    color: theme.colorScheme.onPrimary,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: LinearProgressIndicator(
-                                  value: itemCount == 0
-                                      ? 0.0
-                                      : completedCount / itemCount,
-                                  minHeight: 6,
-                                  borderRadius: BorderRadius.circular(3),
-                                  color: theme.colorScheme.primary,
-                                  backgroundColor:
-                                      theme.colorScheme.outlineVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                        ExcludeSemantics(child: _buildProgress(theme)),
                       ],
                     ),
                   ),

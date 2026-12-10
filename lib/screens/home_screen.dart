@@ -256,7 +256,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ),
       actions: [
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsetsDirectional.only(end: 8),
           child: IconButton(
             key: const Key('agendaButton'),
             icon: Icon(
@@ -268,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsetsDirectional.only(end: 8),
           child: IconButton(
             icon: Icon(Icons.search, color: theme.appBarTheme.foregroundColor),
             tooltip: context.l10n.searchItems,
@@ -276,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsetsDirectional.only(end: 8),
           child: IconButton(
             icon: Icon(
               Icons.settings,
@@ -364,7 +364,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         Expanded(child: body),
                       ],
                     ),
-                    Positioned(right: 16, bottom: 16, child: fab),
+                    PositionedDirectional(end: 16, bottom: 16, child: fab),
                   ],
                 ),
               ),
