@@ -188,11 +188,10 @@ highest order, and the undo path renumbers on restore.
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
 with `name`, `order`, `pinned` and its items' `id`, `text`, `isCompleted`,
 `isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note` and
-`order`)
-and
-encodes it with `compute`, so both mapping and `jsonEncode` run off the UI
-thread. `hiveSchemaVersion` records the storage schema version the data was
-written under, so an import can run migrations from there instead of from 0.
+`order`) and encodes it with `compute`, so both mapping and `jsonEncode` run
+off the UI thread. `hiveSchemaVersion` records the storage schema version the
+data was written under, so an import can run migrations from there instead of
+from 0.
 The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
@@ -358,12 +357,11 @@ on the About screen). All of them run locally.
 
 - **Tests:** 58 Dart files under `test/`: 53 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
-the Hive 2 to `hive_ce`
-  fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
-  large-library benchmark, plus 5 support files (the Hive and l10n helpers, the
-  widget wrapper, the mock box and the store frame). Golden screenshots cover
-  five devices in light and dark, plus a landscape tablet (`tablet_golden_test`)
-  of the two-pane layout.
+  the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
+  screens, bootstrap and the large-library benchmark, plus 5 support files (the
+  Hive and l10n helpers, the widget wrapper, the mock box and the store frame).
+  Golden screenshots cover five devices in light and dark, plus a landscape
+  tablet (`tablet_golden_test`) of the two-pane layout.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   `tool/check_l10n.dart` fails on a new untranslated key that is not in

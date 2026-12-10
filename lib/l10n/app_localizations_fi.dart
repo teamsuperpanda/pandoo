@@ -470,5 +470,5 @@ class AppLocalizationsFi extends AppLocalizations {
   String get searchIncludeNotes => 'Hae muistiinpanoista';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Järjestä uudelleen vetämällä';
 }

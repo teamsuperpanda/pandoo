@@ -470,7 +470,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Faire glisser pour réorganiser';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -752,7 +752,7 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Faire glisser pour réorganiser';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1034,5 +1034,5 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Faire glisser pour réorganiser';
 }

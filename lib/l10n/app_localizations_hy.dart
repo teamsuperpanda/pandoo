@@ -468,5 +468,5 @@ class AppLocalizationsHy extends AppLocalizations {
   String get searchIncludeNotes => 'Փնտրել նշումներում';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Քաշեք՝ վերադասավորելու համար';
 }

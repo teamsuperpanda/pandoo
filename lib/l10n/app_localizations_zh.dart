@@ -463,7 +463,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchIncludeNotes => '搜索备注';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => '拖动以重新排序';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -738,7 +738,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get searchIncludeNotes => '搜索备注';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => '拖动以重新排序';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1013,7 +1013,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get searchIncludeNotes => '搜尋備註';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => '拖曳以重新排序';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1288,5 +1288,5 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get searchIncludeNotes => '搜尋備註';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => '拖曳以重新排序';
 }

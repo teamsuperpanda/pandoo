@@ -468,5 +468,5 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchIncludeNotes => 'नोट में खोजें';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'क्रम बदलने के लिए खींचें';
 }

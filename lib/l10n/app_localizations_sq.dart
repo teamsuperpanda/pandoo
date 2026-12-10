@@ -469,5 +469,5 @@ class AppLocalizationsSq extends AppLocalizations {
   String get searchIncludeNotes => 'Kërko në shënime';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Tërhiqni për të rirenditur';
 }

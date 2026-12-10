@@ -468,5 +468,5 @@ class AppLocalizationsMl extends AppLocalizations {
   String get searchIncludeNotes => 'കുറിപ്പുകളിൽ തിരയുക';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'പുനഃക്രമീകരിക്കാൻ വലിച്ചിടുക';
 }

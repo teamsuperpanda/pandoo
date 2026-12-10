@@ -470,5 +470,5 @@ class AppLocalizationsBe extends AppLocalizations {
   String get searchIncludeNotes => 'Шукаць у нататках';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Перацягніце, каб змяніць парадак';
 }

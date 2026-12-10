@@ -470,5 +470,5 @@ class AppLocalizationsMk extends AppLocalizations {
   String get searchIncludeNotes => 'Пребарај белешки';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Повлечете за прередување';
 }

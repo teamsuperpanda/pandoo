@@ -470,5 +470,5 @@ class AppLocalizationsNl extends AppLocalizations {
   String get searchIncludeNotes => 'Zoeken in notities';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Sleep om te herordenen';
 }

@@ -469,5 +469,5 @@ class AppLocalizationsLv extends AppLocalizations {
   String get searchIncludeNotes => 'Meklēt piezīmēs';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Velciet, lai pārkārtotu';
 }

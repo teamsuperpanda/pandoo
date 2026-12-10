@@ -287,6 +287,7 @@ class HiveItemRepository implements ItemRepository {
       if (list == null) return const StorageRejected();
       final byId = {for (final item in list.items) item.id: item};
       if (orderedItemIds.length != byId.length ||
+          orderedItemIds.toSet().length != byId.length ||
           !orderedItemIds.every(byId.containsKey)) {
         return const StorageRejected();
       }

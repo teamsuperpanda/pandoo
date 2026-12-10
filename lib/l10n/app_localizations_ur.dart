@@ -468,5 +468,5 @@ class AppLocalizationsUr extends AppLocalizations {
   String get searchIncludeNotes => 'نوٹس میں تلاش کریں';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'ترتیب بدلنے کے لیے گھسیٹیں';
 }

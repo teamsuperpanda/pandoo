@@ -467,5 +467,5 @@ class AppLocalizationsTh extends AppLocalizations {
   String get searchIncludeNotes => 'ค้นหาในบันทึก';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'ลากเพื่อจัดลำดับใหม่';
 }

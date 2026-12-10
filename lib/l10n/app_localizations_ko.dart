@@ -465,5 +465,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchIncludeNotes => '메모 검색';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => '드래그하여 순서 변경';
 }

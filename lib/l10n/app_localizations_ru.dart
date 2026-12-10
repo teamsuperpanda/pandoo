@@ -470,5 +470,5 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchIncludeNotes => 'Искать в заметках';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Перетащите, чтобы изменить порядок';
 }

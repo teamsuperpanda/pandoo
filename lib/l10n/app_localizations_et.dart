@@ -470,5 +470,5 @@ class AppLocalizationsEt extends AppLocalizations {
   String get searchIncludeNotes => 'Otsi märkmetest';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Järjestamiseks lohista';
 }

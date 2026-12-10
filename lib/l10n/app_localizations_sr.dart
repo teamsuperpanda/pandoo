@@ -469,5 +469,5 @@ class AppLocalizationsSr extends AppLocalizations {
   String get searchIncludeNotes => 'Претражи белешке';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Prevucite da promenite redosled';
 }

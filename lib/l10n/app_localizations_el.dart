@@ -470,5 +470,5 @@ class AppLocalizationsEl extends AppLocalizations {
   String get searchIncludeNotes => 'Αναζήτηση στις σημειώσεις';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Σύρετε για αναδιάταξη';
 }

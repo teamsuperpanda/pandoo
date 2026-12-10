@@ -767,9 +767,14 @@ void main() {
 
       final short = await storage.reorderItems('Test', [ids.first]);
       final unknown = await storage.reorderItems('Test', [...ids, 'unknown']);
+      final duplicate = await storage.reorderItems('Test', [
+        ids.first,
+        ids.first,
+      ]);
 
       expect(short, isA<StorageRejected>());
       expect(unknown, isA<StorageRejected>());
+      expect(duplicate, isA<StorageRejected>());
       expect(storage.getList('Test')!.items.map((item) => item.text), [
         'A',
         'B',

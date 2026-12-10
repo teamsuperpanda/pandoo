@@ -470,5 +470,5 @@ class AppLocalizationsEu extends AppLocalizations {
   String get searchIncludeNotes => 'Bilatu oharretan';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Arrastatu berrantolatzeko';
 }

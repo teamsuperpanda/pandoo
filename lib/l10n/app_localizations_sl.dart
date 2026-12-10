@@ -470,5 +470,5 @@ class AppLocalizationsSl extends AppLocalizations {
   String get searchIncludeNotes => 'Išči po opombah';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Povlecite za preureditev';
 }

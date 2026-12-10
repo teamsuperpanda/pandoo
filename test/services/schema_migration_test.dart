@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
 
@@ -155,6 +158,52 @@ void main() {
       await migrations[7]!();
 
       expect(box.values.single.items.map((item) => item.order), first);
+    });
+
+    test('walks 6 to 7 over a real box and reads the record back', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_schema_walk_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+      Hive.init(hiveDir.path);
+      if (!Hive.isAdapterRegistered(0)) {
+        Hive.registerAdapter(ListModelAdapter());
+      }
+      if (!Hive.isAdapterRegistered(1)) {
+        Hive.registerAdapter(TodoItemAdapter());
+      }
+
+      final box = await Hive.openBox<ListModel>('lists');
+      final list = ListModel(
+        id: 'list_groceries',
+        name: 'Groceries',
+        order: 0,
+        items: [
+          TodoItem(text: 'Milk'),
+          TodoItem(text: 'Bread'),
+        ],
+      );
+      await box.put(list.id, list);
+
+      final persisted = <int>[];
+      final reached = await runSchemaMigrations(
+        fromVersion: 6,
+        targetVersion: 7,
+        migrations: buildSchemaMigrations(listsBox: () => box),
+        persistVersion: (version) async => persisted.add(version),
+      );
+
+      expect(reached, 7);
+      expect(persisted, [7]);
+
+      await box.close();
+      final reopened = await Hive.openBox<ListModel>('lists');
+      final migrated = reopened.get(list.id)!;
+      expect(migrated.items.map((item) => item.text), ['Milk', 'Bread']);
+      expect(migrated.items.map((item) => item.order), [0, 1]);
     });
   });
 }

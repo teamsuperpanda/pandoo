@@ -941,7 +941,12 @@ void main() {
           name: 'Groceries',
           order: 1,
           items: [
-            TodoItem(id: 'item-milk', text: 'Oat milk', isCompleted: true),
+            TodoItem(
+              id: 'item-milk',
+              text: 'Oat milk',
+              isCompleted: true,
+              order: 1,
+            ),
             TodoItem(id: 'item-eggs', text: 'Eggs'),
           ],
         ),
@@ -968,6 +973,14 @@ void main() {
         'Bread',
       );
       expect(groceries.items.any((i) => i.id == 'item-eggs'), isTrue);
+      // The imported rows land after the local ones with contiguous orders,
+      // even though the backup's own `order` values collide with them.
+      expect(groceries.items.map((item) => item.id), [
+        'item-milk',
+        'item-bread',
+        'item-eggs',
+      ]);
+      expect(groceries.items.map((item) => item.order), [0, 1, 2]);
       expect(lists['Work']!.items, hasLength(1));
     });
 

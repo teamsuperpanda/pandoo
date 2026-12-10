@@ -470,5 +470,5 @@ class AppLocalizationsSk extends AppLocalizations {
   String get searchIncludeNotes => 'Hľadať v poznámkach';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Potiahnutím zmeníte poradie';
 }

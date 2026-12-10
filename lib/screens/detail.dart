@@ -869,12 +869,19 @@ class _TodoListViewState extends State<_TodoListView> {
     }
 
     final reordered = [...visibleIds]..remove(draggedId);
-    reordered.insert(reordered.indexOf(targetId), draggedId);
+    final targetIndex = reordered.indexOf(targetId);
+    // A drop on a row inserts before it when moving up, so dragging downward
+    // lands after the target and the last slot of a section is reachable.
+    final insertAt =
+        visibleIds.indexOf(draggedId) < visibleIds.indexOf(targetId)
+        ? targetIndex + 1
+        : targetIndex;
+    reordered.insert(insertAt, draggedId);
     final visible = visibleIds.toSet();
-    var next = 0;
+    var slot = 0;
     final merged = <String>[
       for (final id in fullIds)
-        if (visible.contains(id)) reordered[next++] else id,
+        if (visible.contains(id)) reordered[slot++] else id,
     ];
 
     final result = await widget.storage.reorderItems(widget.listTitle, merged);

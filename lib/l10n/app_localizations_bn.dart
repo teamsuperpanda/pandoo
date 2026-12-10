@@ -468,5 +468,5 @@ class AppLocalizationsBn extends AppLocalizations {
   String get searchIncludeNotes => 'নোটে খুঁজুন';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'পুনরায় সাজাতে টেনে নিন';
 }

@@ -468,5 +468,5 @@ class AppLocalizationsDa extends AppLocalizations {
   String get searchIncludeNotes => 'Søg i noter';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Træk for at omarrangere';
 }

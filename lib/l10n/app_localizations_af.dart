@@ -470,5 +470,5 @@ class AppLocalizationsAf extends AppLocalizations {
   String get searchIncludeNotes => 'Soek in notas';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Sleep om te herrangskik';
 }

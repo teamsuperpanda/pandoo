@@ -469,5 +469,5 @@ class AppLocalizationsKa extends AppLocalizations {
   String get searchIncludeNotes => 'შენიშვნებში ძიება';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'გადაათრიეთ გადასაწყობად';
 }

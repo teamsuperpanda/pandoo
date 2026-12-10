@@ -470,5 +470,5 @@ class AppLocalizationsCa extends AppLocalizations {
   String get searchIncludeNotes => 'Cerca a les notes';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Arrossega per reordenar';
 }

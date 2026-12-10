@@ -469,5 +469,5 @@ class AppLocalizationsMn extends AppLocalizations {
   String get searchIncludeNotes => 'Тэмдэглэлээс хайх';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Эрэмбэлэхийн тулд чирнэ үү';
 }

@@ -470,5 +470,5 @@ class AppLocalizationsBg extends AppLocalizations {
   String get searchIncludeNotes => 'Търсене в бележките';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Плъзнете за пренареждане';
 }

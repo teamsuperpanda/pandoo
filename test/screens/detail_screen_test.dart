@@ -1784,7 +1784,7 @@ void main() {
       expect(titles(tester), ['First', 'Second', 'Third']);
     });
 
-    testWidgets('dragging a row rewrites and normalizes the order', (
+    testWidgets('dragging a row down reaches the last position', (
       tester,
     ) async {
       await mockBox.putList(
@@ -1803,9 +1803,33 @@ void main() {
       await dragOnto(tester, 'milk', 'Eggs');
 
       final items = StorageService().getList('Shopping')!.items;
-      expect(items.map((item) => item.text), ['Bread', 'Milk', 'Eggs']);
+      expect(items.map((item) => item.text), ['Bread', 'Eggs', 'Milk']);
       expect(items.map((item) => item.order), [0, 1, 2]);
-      expect(titles(tester), ['Bread', 'Milk', 'Eggs']);
+      expect(titles(tester), ['Bread', 'Eggs', 'Milk']);
+    });
+
+    testWidgets('dragging a row up inserts it before the target', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(id: 'bread', text: 'Bread', order: 1),
+            TodoItem(id: 'eggs', text: 'Eggs', order: 2),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await dragOnto(tester, 'eggs', 'Milk');
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.map((item) => item.text), ['Eggs', 'Milk', 'Bread']);
+      expect(items.map((item) => item.order), [0, 1, 2]);
+      expect(titles(tester), ['Eggs', 'Milk', 'Bread']);
     });
 
     testWidgets('a drag cannot pull a completed row into the open section', (

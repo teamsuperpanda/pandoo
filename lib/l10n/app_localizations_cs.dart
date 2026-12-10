@@ -470,5 +470,5 @@ class AppLocalizationsCs extends AppLocalizations {
   String get searchIncludeNotes => 'Hledat v poznámkách';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Přetažením změníte pořadí';
 }

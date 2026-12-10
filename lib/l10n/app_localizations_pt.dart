@@ -470,7 +470,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Arraste para reordenar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -752,7 +752,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Arraste para reordenar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1034,5 +1034,5 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Arraste para reordenar';
 }

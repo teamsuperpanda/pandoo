@@ -469,5 +469,5 @@ class AppLocalizationsUk extends AppLocalizations {
   String get searchIncludeNotes => 'Шукати в нотатках';
 
   @override
-  String get dragToReorder => 'Drag to reorder';
+  String get dragToReorder => 'Перетягніть, щоб змінити порядок';
 }
