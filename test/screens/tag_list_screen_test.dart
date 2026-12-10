@@ -72,6 +72,12 @@ void main() {
           items: [
             TodoItem(id: 'milk', text: 'Milk', tags: const ['work']),
             TodoItem(id: 'bread', text: 'Bread', tags: const ['home']),
+            TodoItem(
+              id: 'eggs',
+              text: 'Eggs',
+              tags: const ['work'],
+              isArchived: true,
+            ),
           ],
         ),
       );
@@ -82,6 +88,7 @@ void main() {
 
       expect(find.byKey(const Key('taggedItem-milk')), findsOneWidget);
       expect(find.byKey(const Key('taggedItem-bread')), findsNothing);
+      expect(find.byKey(const Key('taggedItem-eggs')), findsNothing);
     });
 
     testWidgets('a tagged item opens its list', (tester) async {

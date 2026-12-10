@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
@@ -2073,6 +2074,47 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Eggs'), findsOneWidget);
+    });
+
+    testWidgets('a multi-word tag stays one tag', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(Key('editTagsField-${item.id}')),
+        'Home Depot',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(Key('editTagChip-${item.id}-home depot')),
+        findsOneWidget,
+      );
+      expect(find.byKey(Key('editTagChip-${item.id}-home')), findsNothing);
+    });
+
+    testWidgets('a rejected tag stays in the field', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await pumpDetail(tester);
+
+      final tooLong = 'x' * (maxTagLength + 1);
+      final field = find.byKey(Key('editTagsField-${item.id}'));
+      await tester.longPress(find.text('Milk'));
+      await tester.pumpAndSettle();
+      await tester.enterText(field, tooLong);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(field).controller!.text, tooLong);
     });
 
     testWidgets('the overflow menu opens the tag list', (tester) async {

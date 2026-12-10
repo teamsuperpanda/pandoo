@@ -50,7 +50,8 @@ class TagListScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute<void>(
-                        builder: (context) => TaggedItemsScreen(tag: entry.key),
+                        builder: (context) =>
+                            _TaggedItemsScreen(tag: entry.key),
                       ),
                     ),
                   ),
@@ -64,8 +65,8 @@ class TagListScreen extends StatelessWidget {
 }
 
 /// The live items carrying [tag] across every list.
-class TaggedItemsScreen extends StatelessWidget {
-  const TaggedItemsScreen({required this.tag, super.key});
+class _TaggedItemsScreen extends StatelessWidget {
+  const _TaggedItemsScreen({required this.tag});
 
   final String tag;
 
@@ -76,11 +77,10 @@ class TaggedItemsScreen extends StatelessWidget {
       body: ValueListenableBuilder<Box<ListModel>>(
         valueListenable: StorageService().getBoxNotifier(),
         builder: (context, _, _) {
-          final matches = <(ListModel, TodoItem)>[
-            for (final list in StorageService().getAllLists())
-              for (final item in list.items)
-                if (!item.isArchived && item.tags.contains(tag)) (list, item),
-          ];
+          final matches = liveTaggedItems(
+            StorageService().getAllLists(),
+            tag: tag,
+          );
           return ContentWidth(
             child: ListView(
               children: [

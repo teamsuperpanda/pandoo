@@ -20,9 +20,8 @@ String? normalizeTag(String raw) {
   return collapsed;
 }
 
-/// Splits free-form input on commas and whitespace and canonicalises each part.
-List<String> parseTags(String input) =>
-    normalizeTags(input.split(RegExp(r'[,\s]+')));
+/// Splits free-form input on commas only, so a tag may contain spaces.
+List<String> parseTags(String input) => normalizeTags(input.split(','));
 
 /// A canonical, de-duplicated, capped copy of [tags], keeping their order.
 ///
@@ -40,16 +39,32 @@ List<String> normalizeTags(Iterable<String> tags) {
   return result;
 }
 
+/// Every live item with its list, optionally narrowed to those carrying [tag].
+Iterable<(ListModel, TodoItem)> liveTaggedItems(
+  Iterable<ListModel> lists, {
+  String? tag,
+}) sync* {
+  for (final list in lists) {
+    for (final item in list.items) {
+      if (item.isArchived) continue;
+      if (tag != null && !item.tags.contains(tag)) continue;
+      yield (list, item);
+    }
+  }
+}
+
+/// Every tag on a live item in [lists], de-duplicated.
+Set<String> liveTags(Iterable<ListModel> lists) => {
+  for (final (_, item) in liveTaggedItems(lists)) ...item.tags,
+};
+
 /// Every tag on a live (non-archived) item in [lists], with the number of items
 /// carrying it, ordered alphabetically.
 Map<String, int> tagCounts(List<ListModel> lists) {
   final counts = <String, int>{};
-  for (final list in lists) {
-    for (final item in list.items) {
-      if (item.isArchived) continue;
-      for (final tag in item.tags) {
-        counts[tag] = (counts[tag] ?? 0) + 1;
-      }
+  for (final (_, item) in liveTaggedItems(lists)) {
+    for (final tag in item.tags) {
+      counts[tag] = (counts[tag] ?? 0) + 1;
     }
   }
   final ordered = counts.keys.toList()..sort();

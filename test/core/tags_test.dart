@@ -18,9 +18,10 @@ void main() {
   });
 
   group('parseTags', () {
-    test('splits on commas and whitespace and de-duplicates', () {
+    test('splits on commas only and de-duplicates', () {
       expect(parseTags('Work, work ,home'), ['work', 'home']);
-      expect(parseTags('a b,a'), ['a', 'b']);
+      expect(parseTags('home depot'), ['home depot']);
+      expect(parseTags('Home Depot, home depot'), ['home depot']);
       expect(parseTags('   '), isEmpty);
     });
 
@@ -44,6 +45,24 @@ void main() {
           for (var i = 0; i < maxTagsPerItem + 3; i++) 't$i',
         ]),
         hasLength(maxTagsPerItem),
+      );
+    });
+  });
+
+  group('liveTags', () {
+    test('collects tags from live items only', () {
+      expect(
+        liveTags([
+          ListModel(
+            name: 'One',
+            order: 0,
+            items: [
+              TodoItem(text: 'a', tags: const ['work']),
+              TodoItem(text: 'b', tags: const ['home'], isArchived: true),
+            ],
+          ),
+        ]),
+        {'work'},
       );
     });
   });

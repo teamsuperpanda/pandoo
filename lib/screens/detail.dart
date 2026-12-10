@@ -50,15 +50,8 @@ Set<ItemPriority> _prioritiesIn(ListModel? list) {
   };
 }
 
-/// The tags held by a list's live items, so a chip only appears when selecting
-/// it can show something and a filter never outlives the items it matched.
-Set<String> _tagsIn(ListModel? list) {
-  if (list == null) return const {};
-  return {
-    for (final item in list.items)
-      if (!item.isArchived) ...item.tags,
-  };
-}
+Set<String> _tagsIn(ListModel? list) =>
+    list == null ? const {} : liveTags([list]);
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({
@@ -1614,6 +1607,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
 
   void _addTagsFromField(String value) {
     final parsed = normalizeTags([..._draftTags, ...parseTags(value)]);
+    if (parsed.length == _draftTags.length) return;
     _tagsController.clear();
     setState(() => _draftTags = parsed);
   }
