@@ -316,6 +316,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Import ist fehlgeschlagen und deine bisherigen Listen konnten nicht wiederhergestellt werden. Importiere das Backup, das Pandoo vor diesem Import gespeichert hat.';
 
   @override
+  String get exportCalendar => 'Kalender exportieren';
+
+  @override
   String get exportCsv => 'CSV exportieren';
 
   @override

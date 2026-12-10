@@ -316,6 +316,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.';
 
   @override
+  String get exportCalendar => 'Eksportuj kalendarz';
+
+  @override
   String get exportCsv => 'Eksportuj CSV';
 
   @override

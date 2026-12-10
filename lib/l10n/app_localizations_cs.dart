@@ -316,6 +316,9 @@ class AppLocalizationsCs extends AppLocalizations {
       'Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.';
 
   @override
+  String get exportCalendar => 'Exportovat kalendář';
+
+  @override
   String get exportCsv => 'Exportovat CSV';
 
   @override

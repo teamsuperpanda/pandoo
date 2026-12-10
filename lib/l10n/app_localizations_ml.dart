@@ -316,6 +316,9 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇറക്കുമതി പരാജയപ്പെട്ടു, മുൻ ലിസ്റ്റുകൾ പുനഃസ്ഥാപിക്കാനായില്ല. ഈ ഇറക്കുമതിക്ക് മുമ്പ് Pandoo സംരക്ഷിച്ച ബാക്കപ്പ് ഇറക്കുമതി ചെയ്യുക.';
 
   @override
+  String get exportCalendar => 'കലണ്ടർ കയറ്റുമതി ചെയ്യുക';
+
+  @override
   String get exportCsv => 'CSV എക്‌സ്‌പോർട്ട് ചെയ്യുക';
 
   @override

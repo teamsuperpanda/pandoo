@@ -313,6 +313,9 @@ class AppLocalizationsKo extends AppLocalizations {
       '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
 
   @override
+  String get exportCalendar => '캘린더 내보내기';
+
+  @override
   String get exportCsv => 'CSV 내보내기';
 
   @override

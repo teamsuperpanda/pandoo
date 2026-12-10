@@ -316,6 +316,9 @@ class AppLocalizationsTa extends AppLocalizations {
       'இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.';
 
   @override
+  String get exportCalendar => 'நாட்காட்டியை ஏற்றுமதி செய்';
+
+  @override
   String get exportCsv => 'CSV ஏற்றுமதி செய்';
 
   @override

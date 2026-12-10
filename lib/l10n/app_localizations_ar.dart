@@ -315,6 +315,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
 
   @override
+  String get exportCalendar => 'تصدير التقويم';
+
+  @override
   String get exportCsv => 'تصدير CSV';
 
   @override

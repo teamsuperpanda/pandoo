@@ -316,6 +316,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.';
 
   @override
+  String get exportCalendar => 'Ekspor kalender';
+
+  @override
   String get exportCsv => 'Ekspor CSV';
 
   @override

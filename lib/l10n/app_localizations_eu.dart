@@ -316,6 +316,9 @@ class AppLocalizationsEu extends AppLocalizations {
       'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
 
   @override
+  String get exportCalendar => 'Esportatu egutegia';
+
+  @override
   String get exportCsv => 'Esportatu CSV';
 
   @override

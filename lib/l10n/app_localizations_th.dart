@@ -315,6 +315,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้';
 
   @override
+  String get exportCalendar => 'ส่งออกปฏิทิน';
+
+  @override
   String get exportCsv => 'ส่งออก CSV';
 
   @override

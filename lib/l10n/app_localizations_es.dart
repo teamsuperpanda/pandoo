@@ -316,6 +316,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 
   @override
+  String get exportCalendar => 'Exportar calendario';
+
+  @override
   String get exportCsv => 'Exportar CSV';
 
   @override
@@ -654,6 +657,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get importRestoreFailedMessage =>
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
+
+  @override
+  String get exportCalendar => 'Exportar calendario';
 
   @override
   String get exportCsv => 'Exportar CSV';

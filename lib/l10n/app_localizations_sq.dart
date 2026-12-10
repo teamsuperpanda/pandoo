@@ -316,6 +316,9 @@ class AppLocalizationsSq extends AppLocalizations {
       'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
 
   @override
+  String get exportCalendar => 'Eksporto kalendarin';
+
+  @override
   String get exportCsv => 'Eksporto CSV';
 
   @override

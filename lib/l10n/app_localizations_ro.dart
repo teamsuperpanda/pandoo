@@ -316,6 +316,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
 
   @override
+  String get exportCalendar => 'Exportă calendarul';
+
+  @override
   String get exportCsv => 'Exportă CSV';
 
   @override

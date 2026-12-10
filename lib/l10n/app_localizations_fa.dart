@@ -315,6 +315,9 @@ class AppLocalizationsFa extends AppLocalizations {
       'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
 
   @override
+  String get exportCalendar => 'خروجی تقویم';
+
+  @override
   String get exportCsv => 'خروجی CSV';
 
   @override

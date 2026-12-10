@@ -315,6 +315,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'İçe aktarma başarısız oldu ve önceki listeleriniz geri yüklenemedi. Pandoo\'nun bu içe aktarmadan önce kaydettiği yedeği içe aktarın.';
 
   @override
+  String get exportCalendar => 'Takvimi dışa aktar';
+
+  @override
   String get exportCsv => 'CSV dışa aktar';
 
   @override

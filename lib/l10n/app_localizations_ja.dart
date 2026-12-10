@@ -314,6 +314,9 @@ class AppLocalizationsJa extends AppLocalizations {
       '読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。';
 
   @override
+  String get exportCalendar => 'カレンダーをエクスポート';
+
+  @override
   String get exportCsv => 'CSV をエクスポート';
 
   @override

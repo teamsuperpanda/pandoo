@@ -316,6 +316,9 @@ class AppLocalizationsGu extends AppLocalizations {
       'આયાત નિષ્ફળ ગઈ અને તમારી અગાઉની સૂચિઓ પુનઃસ્થાપિત કરી શકાઈ નહીં. આ આયાત પહેલાં Pandoo એ સાચવેલો બેકઅપ આયાત કરો.';
 
   @override
+  String get exportCalendar => 'કેલેન્ડર નિકાસ કરો';
+
+  @override
   String get exportCsv => 'CSV નિકાસ કરો';
 
   @override

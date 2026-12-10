@@ -316,6 +316,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'Importen mislyktes, og de tidligere listene kunne ikke gjenopprettes. Importer sikkerhetskopien Pandoo lagret før denne importen.';
 
   @override
+  String get exportCalendar => 'Eksporter kalender';
+
+  @override
   String get exportCsv => 'Eksporter CSV';
 
   @override

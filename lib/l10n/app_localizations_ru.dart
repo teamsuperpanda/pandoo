@@ -316,6 +316,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.';
 
   @override
+  String get exportCalendar => 'Экспорт календаря';
+
+  @override
   String get exportCsv => 'Экспорт CSV';
 
   @override

@@ -316,6 +316,9 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
 
   @override
+  String get exportCalendar => 'Naptár exportálása';
+
+  @override
   String get exportCsv => 'CSV exportálása';
 
   @override

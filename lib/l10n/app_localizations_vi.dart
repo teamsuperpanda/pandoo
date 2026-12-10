@@ -316,6 +316,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
 
   @override
+  String get exportCalendar => 'Xuất lịch';
+
+  @override
   String get exportCsv => 'Xuất CSV';
 
   @override

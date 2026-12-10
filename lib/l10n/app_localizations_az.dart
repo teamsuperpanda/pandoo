@@ -316,6 +316,9 @@ class AppLocalizationsAz extends AppLocalizations {
       'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
 
   @override
+  String get exportCalendar => 'Təqvimi ixrac et';
+
+  @override
   String get exportCsv => 'CSV ixrac et';
 
   @override

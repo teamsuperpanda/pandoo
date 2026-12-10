@@ -313,6 +313,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 
   @override
+  String get exportCalendar => '导出日历';
+
+  @override
   String get exportCsv => '导出 CSV';
 
   @override
@@ -645,6 +648,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 
   @override
+  String get exportCalendar => '导出日历';
+
+  @override
   String get exportCsv => '导出 CSV';
 
   @override
@@ -954,6 +960,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 
   @override
+  String get exportCalendar => '匯出日曆';
+
+  @override
   String get exportCsv => '匯出 CSV';
 
   @override
@@ -1261,6 +1270,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get importRestoreFailedMessage =>
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
+
+  @override
+  String get exportCalendar => '匯出日曆';
 
   @override
   String get exportCsv => '匯出 CSV';

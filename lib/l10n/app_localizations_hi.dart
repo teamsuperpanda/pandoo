@@ -315,6 +315,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'आयात विफल रहा और आपकी पिछली सूचियाँ पुनर्स्थापित नहीं हो सकीं। इस आयात से पहले Pandoo द्वारा सहेजा गया बैकअप आयात करें।';
 
   @override
+  String get exportCalendar => 'कैलेंडर निर्यात करें';
+
+  @override
   String get exportCsv => 'CSV निर्यात करें';
 
   @override

@@ -316,6 +316,9 @@ class AppLocalizationsLv extends AppLocalizations {
       'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
 
   @override
+  String get exportCalendar => 'Eksportēt kalendāru';
+
+  @override
   String get exportCsv => 'Eksportēt CSV';
 
   @override

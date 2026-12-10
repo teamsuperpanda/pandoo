@@ -316,6 +316,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.';
 
   @override
+  String get exportCalendar => 'Exportera kalender';
+
+  @override
   String get exportCsv => 'Exportera CSV';
 
   @override

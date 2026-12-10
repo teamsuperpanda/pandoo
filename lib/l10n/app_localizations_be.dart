@@ -316,6 +316,9 @@ class AppLocalizationsBe extends AppLocalizations {
       'Імпарт не ўдаўся, і папярэднія спісы не ўдалося аднавіць. Імпартуйце рэзервовую копію, якую Pandoo захаваў перад гэтым імпартам.';
 
   @override
+  String get exportCalendar => 'Экспартаваць каляндар';
+
+  @override
   String get exportCsv => 'Экспарт CSV';
 
   @override

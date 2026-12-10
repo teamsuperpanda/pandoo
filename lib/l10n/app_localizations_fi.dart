@@ -316,6 +316,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tuonti epäonnistui, eikä aiempia luetteloita voitu palauttaa. Tuo varmuuskopio, jonka Pandoo tallensi ennen tätä tuontia.';
 
   @override
+  String get exportCalendar => 'Vie kalenteri';
+
+  @override
   String get exportCsv => 'Vie CSV';
 
   @override
