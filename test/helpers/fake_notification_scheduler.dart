@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:pandoo/services/notifications/notification_scheduler.dart';
 
-/// In-memory [NotificationScheduler] so the scheduling logic runs without a
-/// device or platform channel.
+/// In-memory [NotificationScheduler]: no device or platform channel needed.
 class FakeNotificationScheduler implements NotificationScheduler {
   final List<ItemDueNotification> scheduled = [];
   final List<int> cancelled = [];

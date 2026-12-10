@@ -25,7 +25,6 @@ class _MockPlugin extends Mock implements FlutterLocalNotificationsPlugin {
   final List<_Scheduled> scheduled = [];
   final List<int> cancelled = [];
 
-  /// The backend the platform lookup should find, or null for none.
   Object? backend;
 
   @override

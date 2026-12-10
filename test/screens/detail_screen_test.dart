@@ -1122,7 +1122,6 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
-      // The default time is 9:00, and the time picker is accepted as is.
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
 

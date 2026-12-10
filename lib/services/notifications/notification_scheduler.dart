@@ -15,12 +15,8 @@ class ItemDueNotification {
   final String itemId;
   final String listName;
 
-  /// Shown as the notification title and as the message a tapped notification
-  /// opens to.
   final String title;
   final String body;
-
-  /// Local time the reminder fires.
   final DateTime dueAt;
 
   /// The platform id, stable across restarts so a stale reminder can be
@@ -49,28 +45,20 @@ int notificationIdForItem(String itemId) {
 }
 
 /// Everything the app needs from the notification backend.
-///
-/// The real implementation wraps `flutter_local_notifications`; tests swap in
-/// an in-memory fake, so no device or platform channel is needed.
 abstract class NotificationScheduler {
   Future<void> initialize();
 
-  /// Asks for the platform permission and reports whether it is granted.
   Future<bool> requestPermission();
 
-  /// Whether notifications can currently be posted, without prompting.
   Future<bool> notificationsEnabled();
 
   Future<void> schedule(ItemDueNotification notification);
 
   Future<void> cancel(int id);
 
-  /// Opens the OS notification settings for this app, for the denied case.
   Future<void> openSettings();
 
-  /// Payloads of notifications the user tapped while the app was running.
   Stream<String> get taps;
 
-  /// The payload of the notification that launched a cold start, once.
   Future<String?> takeLaunchPayload();
 }

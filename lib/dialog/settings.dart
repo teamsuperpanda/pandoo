@@ -317,8 +317,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
     }
   }
 
-  /// The prompt every timed save would ask, offered on request after a
-  /// decline.
+  /// The prompt every timed save would ask, offered on request after a decline.
   Future<void> _openNotifications() => promptForNotificationPermission(context);
 
   void _openAbout() {

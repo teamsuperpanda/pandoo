@@ -8,10 +8,7 @@ import 'package:pandoo/services/notifications/notification_scheduler.dart';
 import 'package:pandoo/services/storage_service.dart';
 
 /// Owns the app's due-date reminders: which items get one, and routing a tap
-/// back to its list.
-///
-/// Notification failures are best effort and never break the item edit they
-/// follow, so every backend call is guarded.
+/// back to its list. A failed backend call never breaks the edit it follows.
 class NotificationService {
   factory NotificationService() => _instance;
 
@@ -34,11 +31,9 @@ class NotificationService {
   StreamSubscription<String>? _taps;
   bool _permissionDeclined = false;
 
-  /// Whether the user has declined the reminder prompt this session, so a
-  /// timed save does not ask again. Settings can still offer it.
+  /// Declined this session, so a timed save does not ask again.
   bool get permissionDeclined => _permissionDeclined;
 
-  /// Records a declined prompt or a denied permission.
   void markPermissionDeclined() => _permissionDeclined = true;
 
   /// Initialises the backend; does not prompt for permission.
@@ -76,7 +71,6 @@ class NotificationService {
     }
   }
 
-  /// Whether [item] earns a reminder: open, timed and still ahead.
   bool shouldNotify(TodoItem item) {
     final dueAt = item.dueDate;
     return item.hasDueTime &&
@@ -86,8 +80,7 @@ class NotificationService {
         dueAt.isAfter(_now());
   }
 
-  /// Replaces whatever reminder [item] held with the one it now earns, or
-  /// cancels it when it has none.
+  /// Replaces [item]'s reminder, or cancels it when none is earned.
   Future<void> syncItem({
     required String listName,
     required TodoItem item,
@@ -111,17 +104,15 @@ class NotificationService {
     }
   }
 
-  /// Re-syncs every item in [list], so a rename moves each reminder's list
-  /// name and payload.
+  /// Re-syncs every item so a rename moves each reminder's list name.
   Future<void> syncList(ListModel list) async {
     for (final item in list.items) {
       await syncItem(listName: list.name, item: item);
     }
   }
 
-  /// Sweeps every stored item once per launch, so an item that already had a
-  /// due time before reminders existed (an upgrade, an import or a restore)
-  /// gets one without being edited again.
+  /// Sweeps every stored item once per launch, so items that predate reminders
+  /// (an upgrade, an import or a restore) get one without being edited again.
   Future<void> syncAll() async {
     try {
       for (final list in StorageService().getAllLists()) {
@@ -149,7 +140,6 @@ class NotificationService {
     });
   }
 
-  /// Handles a notification that launched a cold start, if any.
   Future<void> deliverLaunchTap(DeepLinkService links) async {
     try {
       final payload = await _scheduler.takeLaunchPayload();

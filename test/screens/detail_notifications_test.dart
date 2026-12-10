@@ -36,8 +36,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    /// A couple of minutes ahead, so the reminder is still schedulable when the
-    /// time picker is dismissed with its initial value.
+    /// A couple of minutes ahead, so the reminder survives the picker's default.
     DateTime soonDueDate() {
       final now = DateTime.now().add(const Duration(minutes: 2));
       return DateTime(now.year, now.month, now.day, now.hour, now.minute);
