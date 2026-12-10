@@ -129,5 +129,10 @@
     "todayTab": "Danas",
     "upcomingTab": "Nadolazeće",
     "nothingDueToday": "Danas ništa nije dospjelo",
-    "noUpcomingItems": "Nema nadolazećih stavki"
+    "noUpcomingItems": "Nema nadolazećih stavki",
+    "quickAddTitle": "Brzo dodavanje",
+    "quickAddHint": "Zadatak, npr. sutra 17:00",
+    "quickAddList": "Popis",
+    "quickAddNoDate": "Bez datuma",
+    "quickAddSave": "Dodaj"
 }

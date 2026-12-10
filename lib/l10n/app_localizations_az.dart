@@ -507,4 +507,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Yaxınlaşan element yoxdur';
+
+  @override
+  String get quickAddTitle => 'Sürətli əlavə';
+
+  @override
+  String get quickAddHint => 'Tapşırıq, məs. sabah 17:00';
+
+  @override
+  String get quickAddList => 'Siyahı';
+
+  @override
+  String get quickAddNoDate => 'Tarix yoxdur';
+
+  @override
+  String get quickAddSave => 'Əlavə et';
 }

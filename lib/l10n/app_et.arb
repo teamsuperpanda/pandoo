@@ -129,5 +129,10 @@
     "todayTab": "Täna",
     "upcomingTab": "Tulemas",
     "nothingDueToday": "Täna pole midagi tähta",
-    "noUpcomingItems": "Tulevasi üksusi pole"
+    "noUpcomingItems": "Tulevasi üksusi pole",
+    "quickAddTitle": "Kiirlisamine",
+    "quickAddHint": "Ülesanne, nt homme 17:00",
+    "quickAddList": "Nimekiri",
+    "quickAddNoDate": "Kuupäev puudub",
+    "quickAddSave": "Lisa"
 }

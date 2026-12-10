@@ -507,4 +507,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Ingen kommende elementer';
+
+  @override
+  String get quickAddTitle => 'Hurtigtillegg';
+
+  @override
+  String get quickAddHint => 'Oppgave, f.eks. i morgen 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Ingen dato';
+
+  @override
+  String get quickAddSave => 'Legg til';
 }

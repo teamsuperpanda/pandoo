@@ -1103,6 +1103,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No upcoming items'**
   String get noUpcomingItems;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task, e.g. tomorrow 5pm'**
+  String get quickAddHint;
+
+  /// No description provided for @quickAddList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get quickAddList;
+
+  /// No description provided for @quickAddNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get quickAddNoDate;
+
+  /// No description provided for @quickAddSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get quickAddSave;
 }
 
 class _AppLocalizationsDelegate

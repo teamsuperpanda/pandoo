@@ -128,5 +128,10 @@
     "todayTab": "היום",
     "upcomingTab": "בהמשך",
     "nothingDueToday": "אין מה לעשות היום",
-    "noUpcomingItems": "אין פריטים קרובים"
+    "noUpcomingItems": "אין פריטים קרובים",
+    "quickAddTitle": "הוספה מהירה",
+    "quickAddHint": "משימה, למשל מחר 17:00",
+    "quickAddList": "רשימה",
+    "quickAddNoDate": "ללא תאריך",
+    "quickAddSave": "הוסף"
 }

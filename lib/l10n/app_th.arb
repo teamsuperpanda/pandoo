@@ -129,5 +129,10 @@
     "todayTab": "วันนี้",
     "upcomingTab": "กำลังจะมาถึง",
     "nothingDueToday": "ไม่มีรายการครบกำหนดวันนี้",
-    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง"
+    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง",
+    "quickAddTitle": "เพิ่มด่วน",
+    "quickAddHint": "งาน เช่น พรุ่งนี้ 17:00",
+    "quickAddList": "รายการ",
+    "quickAddNoDate": "ไม่มีวันที่",
+    "quickAddSave": "เพิ่ม"
 }

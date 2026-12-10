@@ -507,4 +507,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nav gaidāmo vienumu';
+
+  @override
+  String get quickAddTitle => 'Ātrā pievienošana';
+
+  @override
+  String get quickAddHint => 'Uzdevums, piem. rīt 17:00';
+
+  @override
+  String get quickAddList => 'Saraksts';
+
+  @override
+  String get quickAddNoDate => 'Bez datuma';
+
+  @override
+  String get quickAddSave => 'Pievienot';
 }

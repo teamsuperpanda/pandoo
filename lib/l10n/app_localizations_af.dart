@@ -509,4 +509,19 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Geen komende items nie';
+
+  @override
+  String get quickAddTitle => 'Vinnig byvoeg';
+
+  @override
+  String get quickAddHint => 'Taak, bv. môre 17:00';
+
+  @override
+  String get quickAddList => 'Lys';
+
+  @override
+  String get quickAddNoDate => 'Geen datum';
+
+  @override
+  String get quickAddSave => 'Voeg by';
 }

@@ -129,5 +129,10 @@
     "todayTab": "Bugün",
     "upcomingTab": "Yaklaşan",
     "nothingDueToday": "Bugün için bir şey yok",
-    "noUpcomingItems": "Yaklaşan öğe yok"
+    "noUpcomingItems": "Yaklaşan öğe yok",
+    "quickAddTitle": "Hızlı ekle",
+    "quickAddHint": "Görev, ör. yarın 17:00",
+    "quickAddList": "Liste",
+    "quickAddNoDate": "Tarih yok",
+    "quickAddSave": "Ekle"
 }

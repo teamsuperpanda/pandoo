@@ -504,4 +504,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '今後の項目はありません';
+
+  @override
+  String get quickAddTitle => 'クイック追加';
+
+  @override
+  String get quickAddHint => 'タスク、例: 明日 17:00';
+
+  @override
+  String get quickAddList => 'リスト';
+
+  @override
+  String get quickAddNoDate => '日付なし';
+
+  @override
+  String get quickAddSave => '追加';
 }

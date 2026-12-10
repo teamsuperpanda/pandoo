@@ -129,5 +129,10 @@
     "todayTab": "Astăzi",
     "upcomingTab": "Următoare",
     "nothingDueToday": "Nimic pentru astăzi",
-    "noUpcomingItems": "Niciun element viitor"
+    "noUpcomingItems": "Niciun element viitor",
+    "quickAddTitle": "Adăugare rapidă",
+    "quickAddHint": "Sarcină, ex. mâine 17:00",
+    "quickAddList": "Listă",
+    "quickAddNoDate": "Fără dată",
+    "quickAddSave": "Adaugă"
 }

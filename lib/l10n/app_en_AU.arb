@@ -125,5 +125,10 @@
     "todayTab": "Today",
     "upcomingTab": "Upcoming",
     "nothingDueToday": "Nothing due today",
-    "noUpcomingItems": "No upcoming items"
+    "noUpcomingItems": "No upcoming items",
+    "quickAddTitle": "Quick add",
+    "quickAddHint": "Task, e.g. tomorrow 5pm",
+    "quickAddList": "List",
+    "quickAddNoDate": "No date",
+    "quickAddSave": "Add"
 }

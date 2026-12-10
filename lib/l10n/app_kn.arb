@@ -129,5 +129,10 @@
     "todayTab": "ಇಂದು",
     "upcomingTab": "ಮುಂಬರುವ",
     "nothingDueToday": "ಇಂದು ಏನೂ ಬಾಕಿ ಇಲ್ಲ",
-    "noUpcomingItems": "ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ"
+    "noUpcomingItems": "ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ",
+    "quickAddTitle": "ತ್ವರಿತ ಸೇರಿಸಿ",
+    "quickAddHint": "ಕಾರ್ಯ, ಉದಾ. ನಾಳೆ 17:00",
+    "quickAddList": "ಪಟ್ಟಿ",
+    "quickAddNoDate": "ದಿನಾಂಕವಿಲ್ಲ",
+    "quickAddSave": "ಸೇರಿಸಿ"
 }

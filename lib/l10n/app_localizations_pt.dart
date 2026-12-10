@@ -509,6 +509,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nenhum item próximo';
+
+  @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -828,6 +843,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get noUpcomingItems => 'Nenhum item próximo';
+
+  @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1148,4 +1178,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get noUpcomingItems => 'Nenhum item próximo';
+
+  @override
+  String get quickAddTitle => 'Adição rápida';
+
+  @override
+  String get quickAddHint => 'Tarefa, ex. amanhã 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Sem data';
+
+  @override
+  String get quickAddSave => 'Adicionar';
 }

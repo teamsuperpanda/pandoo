@@ -129,5 +129,10 @@
     "todayTab": "Tänään",
     "upcomingTab": "Tulevat",
     "nothingDueToday": "Ei mitään tänään",
-    "noUpcomingItems": "Ei tulevia kohteita"
+    "noUpcomingItems": "Ei tulevia kohteita",
+    "quickAddTitle": "Pikalisäys",
+    "quickAddHint": "Tehtävä, esim. huomenna klo 17",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Ei päivämäärää",
+    "quickAddSave": "Lisää"
 }

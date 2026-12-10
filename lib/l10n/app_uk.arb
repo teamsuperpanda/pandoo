@@ -129,5 +129,10 @@
     "todayTab": "Сьогодні",
     "upcomingTab": "Наступні",
     "nothingDueToday": "На сьогодні нічого немає",
-    "noUpcomingItems": "Немає майбутніх завдань"
+    "noUpcomingItems": "Немає майбутніх завдань",
+    "quickAddTitle": "Швидке додавання",
+    "quickAddHint": "Завдання, напр. завтра 17:00",
+    "quickAddList": "Список",
+    "quickAddNoDate": "Без дати",
+    "quickAddSave": "Додати"
 }

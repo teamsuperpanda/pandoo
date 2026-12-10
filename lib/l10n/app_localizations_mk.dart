@@ -508,4 +508,19 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Нема претстојни ставки';
+
+  @override
+  String get quickAddTitle => 'Брзо додавање';
+
+  @override
+  String get quickAddHint => 'Задача, на пр. утре 17:00';
+
+  @override
+  String get quickAddList => 'Список';
+
+  @override
+  String get quickAddNoDate => 'Без датум';
+
+  @override
+  String get quickAddSave => 'Додај';
 }

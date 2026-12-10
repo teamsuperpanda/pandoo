@@ -129,5 +129,10 @@
     "todayTab": "Bugün",
     "upcomingTab": "Yaxınlaşan",
     "nothingDueToday": "Bu gün üçün heç nə yoxdur",
-    "noUpcomingItems": "Yaxınlaşan element yoxdur"
+    "noUpcomingItems": "Yaxınlaşan element yoxdur",
+    "quickAddTitle": "Sürətli əlavə",
+    "quickAddHint": "Tapşırıq, məs. sabah 17:00",
+    "quickAddList": "Siyahı",
+    "quickAddNoDate": "Tarix yoxdur",
+    "quickAddSave": "Əlavə et"
 }

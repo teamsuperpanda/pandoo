@@ -129,5 +129,10 @@
     "todayTab": "आज",
     "upcomingTab": "आगामी",
     "nothingDueToday": "आज काहीही बाकी नाही",
-    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत"
+    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत",
+    "quickAddTitle": "जलद जोडा",
+    "quickAddHint": "कार्य, उदा. उद्या 17:00",
+    "quickAddList": "यादी",
+    "quickAddNoDate": "तारीख नाही",
+    "quickAddSave": "जोडा"
 }

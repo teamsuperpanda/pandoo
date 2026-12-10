@@ -129,5 +129,10 @@
     "todayTab": "Бүгін",
     "upcomingTab": "Алдағы",
     "nothingDueToday": "Бүгін ештеңе жоқ",
-    "noUpcomingItems": "Алдағы элементтер жоқ"
+    "noUpcomingItems": "Алдағы элементтер жоқ",
+    "quickAddTitle": "Жылдам қосу",
+    "quickAddHint": "Тапсырма, мыс. ертең 17:00",
+    "quickAddList": "Тізім",
+    "quickAddNoDate": "Күнсіз",
+    "quickAddSave": "Қосу"
 }

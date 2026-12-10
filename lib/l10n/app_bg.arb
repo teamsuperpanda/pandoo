@@ -129,5 +129,10 @@
     "todayTab": "Днес",
     "upcomingTab": "Предстоящи",
     "nothingDueToday": "Няма задачи за днес",
-    "noUpcomingItems": "Няма предстоящи задачи"
+    "noUpcomingItems": "Няма предстоящи задачи",
+    "quickAddTitle": "Бързо добавяне",
+    "quickAddHint": "Задача, напр. утре 17:00",
+    "quickAddList": "Списък",
+    "quickAddNoDate": "Без дата",
+    "quickAddSave": "Добави"
 }

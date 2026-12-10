@@ -129,5 +129,10 @@
     "todayTab": "Hôm nay",
     "upcomingTab": "Sắp tới",
     "nothingDueToday": "Hôm nay không có gì",
-    "noUpcomingItems": "Không có mục sắp tới"
+    "noUpcomingItems": "Không có mục sắp tới",
+    "quickAddTitle": "Thêm nhanh",
+    "quickAddHint": "Nhiệm vụ, vd. mai 17:00",
+    "quickAddList": "Danh sách",
+    "quickAddNoDate": "Không có ngày",
+    "quickAddSave": "Thêm"
 }

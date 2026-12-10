@@ -508,6 +508,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -827,6 +842,21 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1146,4 +1176,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get noUpcomingItems => 'Aucun élément à venir';
+
+  @override
+  String get quickAddTitle => 'Ajout rapide';
+
+  @override
+  String get quickAddHint => 'Tâche, ex. demain 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Sans date';
+
+  @override
+  String get quickAddSave => 'Ajouter';
 }

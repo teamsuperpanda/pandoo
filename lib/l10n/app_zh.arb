@@ -129,5 +129,10 @@
     "todayTab": "今天",
     "upcomingTab": "即将到来",
     "nothingDueToday": "今天没有到期事项",
-    "noUpcomingItems": "没有即将到来的事项"
+    "noUpcomingItems": "没有即将到来的事项",
+    "quickAddTitle": "快速添加",
+    "quickAddHint": "任务，例如明天 17:00",
+    "quickAddList": "列表",
+    "quickAddNoDate": "无日期",
+    "quickAddSave": "添加"
 }

@@ -129,5 +129,10 @@
     "todayTab": "Сёння",
     "upcomingTab": "Хутка",
     "nothingDueToday": "На сёння нічога няма",
-    "noUpcomingItems": "Няма будучых спраў"
+    "noUpcomingItems": "Няма будучых спраў",
+    "quickAddTitle": "Хуткае даданне",
+    "quickAddHint": "Задача, напр. заўтра 17:00",
+    "quickAddList": "Спіс",
+    "quickAddNoDate": "Без даты",
+    "quickAddSave": "Дадаць"
 }

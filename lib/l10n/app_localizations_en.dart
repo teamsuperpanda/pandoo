@@ -506,6 +506,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -810,6 +825,21 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -1114,6 +1144,21 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1418,6 +1463,21 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1722,6 +1782,21 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -2026,6 +2101,21 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -2330,4 +2420,19 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get noUpcomingItems => 'No upcoming items';
+
+  @override
+  String get quickAddTitle => 'Quick add';
+
+  @override
+  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
+
+  @override
+  String get quickAddList => 'List';
+
+  @override
+  String get quickAddNoDate => 'No date';
+
+  @override
+  String get quickAddSave => 'Add';
 }

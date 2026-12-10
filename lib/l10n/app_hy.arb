@@ -129,5 +129,10 @@
     "todayTab": "Այսօր",
     "upcomingTab": "Առաջիկա",
     "nothingDueToday": "Այսօր ոչինչ չկա",
-    "noUpcomingItems": "Առաջիկա տարրեր չկան"
+    "noUpcomingItems": "Առաջիկա տարրեր չկան",
+    "quickAddTitle": "Արագ ավելացում",
+    "quickAddHint": "Առաջադրանք, օր. վաղը 17:00",
+    "quickAddList": "Ցանկ",
+    "quickAddNoDate": "Ամսաթիվ չկա",
+    "quickAddSave": "Ավելացնել"
 }

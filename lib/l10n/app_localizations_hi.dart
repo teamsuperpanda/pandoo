@@ -506,4 +506,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'कोई आगामी आइटम नहीं';
+
+  @override
+  String get quickAddTitle => 'त्वरित जोड़ें';
+
+  @override
+  String get quickAddHint => 'कार्य, जैसे कल 17:00';
+
+  @override
+  String get quickAddList => 'सूची';
+
+  @override
+  String get quickAddNoDate => 'कोई तारीख नहीं';
+
+  @override
+  String get quickAddSave => 'जोड़ें';
 }

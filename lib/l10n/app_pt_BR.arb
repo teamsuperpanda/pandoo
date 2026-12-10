@@ -129,5 +129,10 @@
     "todayTab": "Hoje",
     "upcomingTab": "Próximos",
     "nothingDueToday": "Nada para hoje",
-    "noUpcomingItems": "Nenhum item próximo"
+    "noUpcomingItems": "Nenhum item próximo",
+    "quickAddTitle": "Adição rápida",
+    "quickAddHint": "Tarefa, ex. amanhã 17:00",
+    "quickAddList": "Lista",
+    "quickAddNoDate": "Sem data",
+    "quickAddSave": "Adicionar"
 }

@@ -129,5 +129,10 @@
     "todayTab": "I dag",
     "upcomingTab": "Kommende",
     "nothingDueToday": "Intet forfalder i dag",
-    "noUpcomingItems": "Ingen kommende elementer"
+    "noUpcomingItems": "Ingen kommende elementer",
+    "quickAddTitle": "Hurtig tilføjelse",
+    "quickAddHint": "Opgave, f.eks. i morgen 17:00",
+    "quickAddList": "Liste",
+    "quickAddNoDate": "Ingen dato",
+    "quickAddSave": "Tilføj"
 }

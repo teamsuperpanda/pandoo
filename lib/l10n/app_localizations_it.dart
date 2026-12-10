@@ -508,4 +508,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nessun elemento prossimo';
+
+  @override
+  String get quickAddTitle => 'Aggiunta rapida';
+
+  @override
+  String get quickAddHint => 'Attività, ad es. domani 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Nessuna data';
+
+  @override
+  String get quickAddSave => 'Aggiungi';
 }

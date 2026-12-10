@@ -509,4 +509,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Κανένα επερχόμενο στοιχείο';
+
+  @override
+  String get quickAddTitle => 'Γρήγορη προσθήκη';
+
+  @override
+  String get quickAddHint => 'Εργασία, π.χ. αύριο 17:00';
+
+  @override
+  String get quickAddList => 'Λίστα';
+
+  @override
+  String get quickAddNoDate => 'Χωρίς ημερομηνία';
+
+  @override
+  String get quickAddSave => 'Προσθήκη';
 }

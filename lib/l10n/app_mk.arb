@@ -129,5 +129,10 @@
     "todayTab": "Денес",
     "upcomingTab": "Претстојни",
     "nothingDueToday": "Денес ништо нема",
-    "noUpcomingItems": "Нема претстојни ставки"
+    "noUpcomingItems": "Нема претстојни ставки",
+    "quickAddTitle": "Брзо додавање",
+    "quickAddHint": "Задача, на пр. утре 17:00",
+    "quickAddList": "Список",
+    "quickAddNoDate": "Без датум",
+    "quickAddSave": "Додај"
 }

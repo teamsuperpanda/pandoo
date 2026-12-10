@@ -501,6 +501,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '没有即将到来的事项';
+
+  @override
+  String get quickAddTitle => '快速添加';
+
+  @override
+  String get quickAddHint => '任务，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '无日期';
+
+  @override
+  String get quickAddSave => '添加';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -813,6 +828,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noUpcomingItems => '没有即将到来的事项';
+
+  @override
+  String get quickAddTitle => '快速添加';
+
+  @override
+  String get quickAddHint => '任务，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '无日期';
+
+  @override
+  String get quickAddSave => '添加';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1125,6 +1155,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get noUpcomingItems => '沒有即將到來的事項';
+
+  @override
+  String get quickAddTitle => '快速新增';
+
+  @override
+  String get quickAddHint => '任務，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '無日期';
+
+  @override
+  String get quickAddSave => '新增';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1437,4 +1482,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noUpcomingItems => '沒有即將到來的事項';
+
+  @override
+  String get quickAddTitle => '快速新增';
+
+  @override
+  String get quickAddHint => '任務，例如明天 17:00';
+
+  @override
+  String get quickAddList => '列表';
+
+  @override
+  String get quickAddNoDate => '無日期';
+
+  @override
+  String get quickAddSave => '新增';
 }

@@ -503,4 +503,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '예정된 항목이 없습니다';
+
+  @override
+  String get quickAddTitle => '빠른 추가';
+
+  @override
+  String get quickAddHint => '할 일, 예: 내일 17:00';
+
+  @override
+  String get quickAddList => '목록';
+
+  @override
+  String get quickAddNoDate => '날짜 없음';
+
+  @override
+  String get quickAddSave => '추가';
 }

@@ -129,5 +129,10 @@
     "todayTab": "დღეს",
     "upcomingTab": "მომავალი",
     "nothingDueToday": "დღეს არაფერია ვადიანი",
-    "noUpcomingItems": "მომავალი ელემენტები არ არის"
+    "noUpcomingItems": "მომავალი ელემენტები არ არის",
+    "quickAddTitle": "სწრაფი დამატება",
+    "quickAddHint": "დავალება, მაგ. ხვალ 17:00",
+    "quickAddList": "სია",
+    "quickAddNoDate": "თარიღის გარეშე",
+    "quickAddSave": "დამატება"
 }

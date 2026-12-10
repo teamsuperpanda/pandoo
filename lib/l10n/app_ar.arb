@@ -129,5 +129,10 @@
     "todayTab": "اليوم",
     "upcomingTab": "القادم",
     "nothingDueToday": "لا شيء مستحق اليوم",
-    "noUpcomingItems": "لا توجد عناصر قادمة"
+    "noUpcomingItems": "لا توجد عناصر قادمة",
+    "quickAddTitle": "إضافة سريعة",
+    "quickAddHint": "مهمة، مثل غدًا 17:00",
+    "quickAddList": "قائمة",
+    "quickAddNoDate": "بلا تاريخ",
+    "quickAddSave": "إضافة"
 }

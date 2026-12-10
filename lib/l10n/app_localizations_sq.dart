@@ -507,4 +507,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nuk ka artikuj në vijim';
+
+  @override
+  String get quickAddTitle => 'Shtim i shpejtë';
+
+  @override
+  String get quickAddHint => 'Detyrë, p.sh. nesër 17:00';
+
+  @override
+  String get quickAddList => 'Listë';
+
+  @override
+  String get quickAddNoDate => 'Pa datë';
+
+  @override
+  String get quickAddSave => 'Shto';
 }

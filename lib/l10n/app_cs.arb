@@ -129,5 +129,10 @@
     "todayTab": "Dnes",
     "upcomingTab": "Nadcházející",
     "nothingDueToday": "Dnes nic není splatné",
-    "noUpcomingItems": "Žádné nadcházející položky"
+    "noUpcomingItems": "Žádné nadcházející položky",
+    "quickAddTitle": "Rychlé přidání",
+    "quickAddHint": "Úkol, např. zítra 17:00",
+    "quickAddList": "Seznam",
+    "quickAddNoDate": "Bez data",
+    "quickAddSave": "Přidat"
 }

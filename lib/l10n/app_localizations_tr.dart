@@ -505,4 +505,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Yaklaşan öğe yok';
+
+  @override
+  String get quickAddTitle => 'Hızlı ekle';
+
+  @override
+  String get quickAddHint => 'Görev, ör. yarın 17:00';
+
+  @override
+  String get quickAddList => 'Liste';
+
+  @override
+  String get quickAddNoDate => 'Tarih yok';
+
+  @override
+  String get quickAddSave => 'Ekle';
 }

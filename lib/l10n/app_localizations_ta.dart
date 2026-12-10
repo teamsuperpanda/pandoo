@@ -509,4 +509,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'வரவிருக்கும் உருப்படிகள் இல்லை';
+
+  @override
+  String get quickAddTitle => 'விரைவாகச் சேர்';
+
+  @override
+  String get quickAddHint => 'பணி, எ.கா. நாளை 17:00';
+
+  @override
+  String get quickAddList => 'பட்டியல்';
+
+  @override
+  String get quickAddNoDate => 'தேதி இல்லை';
+
+  @override
+  String get quickAddSave => 'சேர்';
 }

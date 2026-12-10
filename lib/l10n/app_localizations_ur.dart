@@ -506,4 +506,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'کوئی آنے والی اشیاء نہیں';
+
+  @override
+  String get quickAddTitle => 'فوری شامل کریں';
+
+  @override
+  String get quickAddHint => 'کام، مثلاً کل 17:00';
+
+  @override
+  String get quickAddList => 'فہرست';
+
+  @override
+  String get quickAddNoDate => 'کوئی تاریخ نہیں';
+
+  @override
+  String get quickAddSave => 'شامل کریں';
 }

@@ -129,5 +129,10 @@
     "todayTab": "Šodien",
     "upcomingTab": "Gaidāmie",
     "nothingDueToday": "Šodien nekas nav jādara",
-    "noUpcomingItems": "Nav gaidāmo vienumu"
+    "noUpcomingItems": "Nav gaidāmo vienumu",
+    "quickAddTitle": "Ātrā pievienošana",
+    "quickAddHint": "Uzdevums, piem. rīt 17:00",
+    "quickAddList": "Saraksts",
+    "quickAddNoDate": "Bez datuma",
+    "quickAddSave": "Pievienot"
 }

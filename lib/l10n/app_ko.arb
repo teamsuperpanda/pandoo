@@ -129,5 +129,10 @@
     "todayTab": "오늘",
     "upcomingTab": "예정",
     "nothingDueToday": "오늘 마감된 항목이 없습니다",
-    "noUpcomingItems": "예정된 항목이 없습니다"
+    "noUpcomingItems": "예정된 항목이 없습니다",
+    "quickAddTitle": "빠른 추가",
+    "quickAddHint": "할 일, 예: 내일 17:00",
+    "quickAddList": "목록",
+    "quickAddNoDate": "날짜 없음",
+    "quickAddSave": "추가"
 }

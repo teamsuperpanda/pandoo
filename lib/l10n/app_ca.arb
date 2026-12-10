@@ -129,5 +129,10 @@
     "todayTab": "Avui",
     "upcomingTab": "Properes",
     "nothingDueToday": "Res per avui",
-    "noUpcomingItems": "Cap element proper"
+    "noUpcomingItems": "Cap element proper",
+    "quickAddTitle": "Afegeix ràpid",
+    "quickAddHint": "Tasca, p. ex. demà a les 17:00",
+    "quickAddList": "Llista",
+    "quickAddNoDate": "Sense data",
+    "quickAddSave": "Afegeix"
 }

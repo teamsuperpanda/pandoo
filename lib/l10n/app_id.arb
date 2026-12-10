@@ -129,5 +129,10 @@
     "todayTab": "Hari ini",
     "upcomingTab": "Mendatang",
     "nothingDueToday": "Tidak ada yang jatuh tempo hari ini",
-    "noUpcomingItems": "Tidak ada item mendatang"
+    "noUpcomingItems": "Tidak ada item mendatang",
+    "quickAddTitle": "Tambah cepat",
+    "quickAddHint": "Tugas, mis. besok 17.00",
+    "quickAddList": "Daftar",
+    "quickAddNoDate": "Tanpa tanggal",
+    "quickAddSave": "Tambah"
 }

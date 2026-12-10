@@ -11,6 +11,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
+import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -103,6 +104,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         isScrollControlled: true,
         useSafeArea: true,
         builder: (context) => const SettingsSheet(),
+      ),
+    );
+  }
+
+  void _openQuickAdd() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (context) => const QuickAddScreen(),
+        settings: const RouteSettings(name: '/quick-add'),
       ),
     );
   }
@@ -255,6 +266,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
       ),
       actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: IconButton(
+            key: const Key('quickAddButton'),
+            icon: Icon(
+              Icons.add_task,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.quickAddTitle,
+            onPressed: _openQuickAdd,
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: IconButton(
