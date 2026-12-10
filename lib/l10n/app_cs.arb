@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Barva",
     "listDefault": "Výchozí",
-    "save": "Uložit"
+    "save": "Uložit",
+    "addSubtask": "Přidat podúkol",
+    "completeSubtasksTitle": "Dokončit podúkoly?",
+    "completeSubtasksAll": "Dokončit podúkoly",
+    "completeOnlyItem": "Pouze tato položka",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podúkol bude také smazán.} other{{count} podúkolů bude také smazáno.}}"
 }

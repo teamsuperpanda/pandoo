@@ -20,7 +20,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 8;
+const int backupSchemaVersion = 9;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -93,6 +93,7 @@ Map<String, Object?> buildBackupDocument({
                 'note': item.note,
                 'order': item.order,
                 'tags': item.tags,
+                'parentId': item.parentId,
               },
           ],
         },
@@ -518,7 +519,20 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     note: note,
     order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
     tags: normalizeTags(_optionalStrings(json['tags'], 'Backup item tags')),
+    parentId: _optionalParentId(json['parentId']),
   );
+}
+
+/// A backup written before subtasks existed has no field, which reads as top
+/// level. An empty value is treated the same way; a parent id that is not in
+/// the list renders as top level too.
+String? _optionalParentId(Object? value) {
+  if (value == null) return null;
+  if (value is! String) {
+    throw const FormatException('Backup item parentId must be text');
+  }
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
 }
 
 /// A record written before [TodoItem.order] existed has no field, so the caller

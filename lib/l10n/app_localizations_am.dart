@@ -535,4 +535,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get save => 'አስቀምጥ';
+
+  @override
+  String get addSubtask => 'ንዑስ ተግባር ጨምር';
+
+  @override
+  String get completeSubtasksTitle => 'ንዑስ ተግባራትን ይጨርሱ?';
+
+  @override
+  String get completeSubtasksAll => 'ንዑስ ተግባራትን ጨርስ';
+
+  @override
+  String get completeOnlyItem => 'ይህ ንጥል ብቻ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ንዑስ ተግባራትም ይሰረዛሉ።',
+      one: '1 ንዑስ ተግባርም ይሰረዛል።',
+    );
+    return '$_temp0';
+  }
 }

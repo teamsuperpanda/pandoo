@@ -139,5 +139,10 @@
     "listIcon": "نماد",
     "listColor": "رنگ",
     "listDefault": "پیش‌فرض",
-    "save": "ذخیره"
+    "save": "ذخیره",
+    "addSubtask": "افزودن زیرکار",
+    "completeSubtasksTitle": "زیرکارها تکمیل شوند؟",
+    "completeSubtasksAll": "تکمیل زیرکارها",
+    "completeOnlyItem": "فقط این مورد",
+    "subtasksWillBeDeleted": "{count, plural, =1{۱ زیرکار هم حذف می‌شود.} other{{count} زیرکار هم حذف می‌شوند.}}"
 }

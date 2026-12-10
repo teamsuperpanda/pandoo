@@ -537,4 +537,27 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get save => 'Yadda saxla';
+
+  @override
+  String get addSubtask => 'Alt tapşırıq əlavə et';
+
+  @override
+  String get completeSubtasksTitle => 'Alt tapşırıqlar tamamlansın?';
+
+  @override
+  String get completeSubtasksAll => 'Alt tapşırıqları tamamla';
+
+  @override
+  String get completeOnlyItem => 'Yalnız bu element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alt tapşırıq da silinəcək.',
+      one: '1 alt tapşırıq da silinəcək.',
+    );
+    return '$_temp0';
+  }
 }

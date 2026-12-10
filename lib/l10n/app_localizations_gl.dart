@@ -539,4 +539,27 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get save => 'Gardar';
+
+  @override
+  String get addSubtask => 'Engadir subtarefa';
+
+  @override
+  String get completeSubtasksTitle => 'Completar as subtarefas?';
+
+  @override
+  String get completeSubtasksAll => 'Completar as subtarefas';
+
+  @override
+  String get completeOnlyItem => 'Só este elemento';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtarefas tamén se eliminarán.',
+      one: '1 subtarefa tamén se eliminará.',
+    );
+    return '$_temp0';
+  }
 }

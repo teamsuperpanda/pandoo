@@ -139,5 +139,10 @@
     "listIcon": "Значок",
     "listColor": "Колер",
     "listDefault": "Прадвызначана",
-    "save": "Захаваць"
+    "save": "Захаваць",
+    "addSubtask": "Дадаць падзадачу",
+    "completeSubtasksTitle": "Завяршыць падзадачы?",
+    "completeSubtasksAll": "Завяршыць падзадачы",
+    "completeOnlyItem": "Толькі гэты элемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 падзадача таксама будзе выдалена.} other{{count} падзадач таксама будзе выдалена.}}"
 }

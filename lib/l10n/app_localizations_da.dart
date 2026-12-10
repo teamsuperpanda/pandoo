@@ -537,4 +537,27 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get save => 'Gem';
+
+  @override
+  String get addSubtask => 'Tilføj delopgave';
+
+  @override
+  String get completeSubtasksTitle => 'Fuldfør delopgaver?';
+
+  @override
+  String get completeSubtasksAll => 'Fuldfør delopgaver';
+
+  @override
+  String get completeOnlyItem => 'Kun dette element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count delopgaver slettes også.',
+      one: '1 delopgave slettes også.',
+    );
+    return '$_temp0';
+  }
 }

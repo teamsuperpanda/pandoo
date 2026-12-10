@@ -139,5 +139,10 @@
     "listIcon": "Icon",
     "listColor": "Kulay",
     "listDefault": "Default",
-    "save": "I-save"
+    "save": "I-save",
+    "addSubtask": "Magdagdag ng subtask",
+    "completeSubtasksTitle": "Kumpletuhin ang mga subtask?",
+    "completeSubtasksAll": "Kumpletuhin ang mga subtask",
+    "completeOnlyItem": "Item na ito lang",
+    "subtasksWillBeDeleted": "{count, plural, =1{Buburahin din ang 1 subtask.} other{Buburahin din ang {count} subtask.}}"
 }

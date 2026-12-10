@@ -538,4 +538,27 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get save => 'ಉಳಿಸಿ';
+
+  @override
+  String get addSubtask => 'ಉಪಕಾರ್ಯ ಸೇರಿಸಿ';
+
+  @override
+  String get completeSubtasksTitle => 'ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದೇ?';
+
+  @override
+  String get completeSubtasksAll => 'ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ';
+
+  @override
+  String get completeOnlyItem => 'ಈ ಐಟಂ ಮಾತ್ರ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ಉಪಕಾರ್ಯಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.',
+      one: '1 ಉಪಕಾರ್ಯವೂ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.',
+    );
+    return '$_temp0';
+  }
 }

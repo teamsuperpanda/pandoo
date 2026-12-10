@@ -139,5 +139,10 @@
     "listIcon": "Icono",
     "listColor": "Color",
     "listDefault": "Predeterminado",
-    "save": "Guardar"
+    "save": "Guardar",
+    "addSubtask": "Añadir subtarea",
+    "completeSubtasksTitle": "¿Completar las subtareas?",
+    "completeSubtasksAll": "Completar las subtareas",
+    "completeOnlyItem": "Solo este elemento",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarea también se eliminará.} other{{count} subtareas también se eliminarán.}}"
 }

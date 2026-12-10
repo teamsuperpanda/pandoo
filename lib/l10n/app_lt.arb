@@ -139,5 +139,10 @@
     "listIcon": "Piktograma",
     "listColor": "Spalva",
     "listDefault": "Numatytasis",
-    "save": "Išsaugoti"
+    "save": "Išsaugoti",
+    "addSubtask": "Pridėti antrinę užduotį",
+    "completeSubtasksTitle": "Užbaigti antrines užduotis?",
+    "completeSubtasksAll": "Užbaigti antrines užduotis",
+    "completeOnlyItem": "Tik šis elementas",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 antrinė užduotis taip pat bus ištrinta.} other{{count} antrinių užduočių taip pat bus ištrinta.}}"
 }

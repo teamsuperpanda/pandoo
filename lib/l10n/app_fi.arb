@@ -139,5 +139,10 @@
     "listIcon": "Kuvake",
     "listColor": "Väri",
     "listDefault": "Oletus",
-    "save": "Tallenna"
+    "save": "Tallenna",
+    "addSubtask": "Lisää alitehtävä",
+    "completeSubtasksTitle": "Merkitäänkö alitehtävät valmiiksi?",
+    "completeSubtasksAll": "Merkitse alitehtävät valmiiksi",
+    "completeOnlyItem": "Vain tämä kohde",
+    "subtasksWillBeDeleted": "{count, plural, =1{Myös 1 alitehtävä poistetaan.} other{Myös {count} alitehtävää poistetaan.}}"
 }

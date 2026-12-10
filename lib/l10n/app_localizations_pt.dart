@@ -539,6 +539,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get save => 'Guardar';
+
+  @override
+  String get addSubtask => 'Adicionar subtarefa';
+
+  @override
+  String get completeSubtasksTitle => 'Concluir subtarefas?';
+
+  @override
+  String get completeSubtasksAll => 'Concluir subtarefas';
+
+  @override
+  String get completeOnlyItem => 'Apenas este item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtarefas também serão excluídas.',
+      one: '1 subtarefa também será excluída.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -888,6 +911,29 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get save => 'Salvar';
+
+  @override
+  String get addSubtask => 'Adicionar subtarefa';
+
+  @override
+  String get completeSubtasksTitle => 'Concluir subtarefas?';
+
+  @override
+  String get completeSubtasksAll => 'Concluir subtarefas';
+
+  @override
+  String get completeOnlyItem => 'Apenas este item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtarefas também serão excluídas.',
+      one: '1 subtarefa também será excluída.',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1238,4 +1284,27 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get save => 'Guardar';
+
+  @override
+  String get addSubtask => 'Adicionar subtarefa';
+
+  @override
+  String get completeSubtasksTitle => 'Concluir subtarefas?';
+
+  @override
+  String get completeSubtasksAll => 'Concluir subtarefas';
+
+  @override
+  String get completeOnlyItem => 'Apenas este item';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtarefas também serão eliminadas.',
+      one: '1 subtarefa também será eliminada.',
+    );
+    return '$_temp0';
+  }
 }

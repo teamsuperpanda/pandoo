@@ -104,8 +104,26 @@ class StorageService {
   }) =>
       _items.addItem(listName, item, dueDate: dueDate, hasDueTime: hasDueTime);
 
+  Future<StorageResult> addSubtask(
+    String listName,
+    String parentId,
+    String item,
+  ) => _items.addSubtask(listName, parentId, item);
+
   Future<StorageResult> toggleItemCompletion(String listName, String itemId) =>
       _items.toggleCompletion(listName, itemId);
+
+  Future<StorageResult> setItemCompletion(
+    String listName,
+    String itemId, {
+    required bool completed,
+    bool includeChildren = false,
+  }) => _items.setCompletion(
+    listName,
+    itemId,
+    completed: completed,
+    includeChildren: includeChildren,
+  );
 
   Future<StorageResult> deleteItemFromList(String listName, String itemId) =>
       _items.deleteItem(listName, itemId);

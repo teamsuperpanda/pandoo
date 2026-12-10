@@ -536,4 +536,27 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get save => 'સાચવો';
+
+  @override
+  String get addSubtask => 'પેટા કાર્ય ઉમેરો';
+
+  @override
+  String get completeSubtasksTitle => 'પેટા કાર્યો પૂર્ણ કરવા?';
+
+  @override
+  String get completeSubtasksAll => 'પેટા કાર્યો પૂર્ણ કરો';
+
+  @override
+  String get completeOnlyItem => 'ફક્ત આ આઇટમ';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count પેટા કાર્યો પણ ડિલીટ થશે.',
+      one: '1 પેટા કાર્ય પણ ડિલીટ થશે.',
+    );
+    return '$_temp0';
+  }
 }

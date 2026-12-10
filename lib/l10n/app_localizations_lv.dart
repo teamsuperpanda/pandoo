@@ -537,4 +537,27 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get save => 'Saglabāt';
+
+  @override
+  String get addSubtask => 'Pievienot apakšuzdevumu';
+
+  @override
+  String get completeSubtasksTitle => 'Pabeigt apakšuzdevumus?';
+
+  @override
+  String get completeSubtasksAll => 'Pabeigt apakšuzdevumus';
+
+  @override
+  String get completeOnlyItem => 'Tikai šis elements';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Arī $count apakšuzdevumi tiks dzēsti.',
+      one: 'Arī 1 apakšuzdevums tiks dzēsts.',
+    );
+    return '$_temp0';
+  }
 }

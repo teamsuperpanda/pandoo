@@ -139,5 +139,10 @@
     "listIcon": "আইকন",
     "listColor": "রং",
     "listDefault": "ডিফল্ট",
-    "save": "সংরক্ষণ"
+    "save": "সংরক্ষণ",
+    "addSubtask": "সাবটাস্ক যোগ করুন",
+    "completeSubtasksTitle": "সাবটাস্ক সম্পূর্ণ করবেন?",
+    "completeSubtasksAll": "সাবটাস্ক সম্পূর্ণ করুন",
+    "completeOnlyItem": "শুধু এই আইটেম",
+    "subtasksWillBeDeleted": "{count, plural, =1{1টি সাবটাস্কও মুছে যাবে।} other{{count}টি সাবটাস্কও মুছে যাবে।}}"
 }

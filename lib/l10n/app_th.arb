@@ -139,5 +139,10 @@
     "listIcon": "ไอคอน",
     "listColor": "สี",
     "listDefault": "ค่าเริ่มต้น",
-    "save": "บันทึก"
+    "save": "บันทึก",
+    "addSubtask": "เพิ่มงานย่อย",
+    "completeSubtasksTitle": "ทำเครื่องหมายงานย่อยว่าเสร็จสิ้นหรือไม่",
+    "completeSubtasksAll": "ทำเครื่องหมายงานย่อยว่าเสร็จสิ้น",
+    "completeOnlyItem": "เฉพาะรายการนี้",
+    "subtasksWillBeDeleted": "{count, plural, =1{งานย่อย 1 รายการจะถูกลบด้วย} other{งานย่อย {count} รายการจะถูกลบด้วย}}"
 }

@@ -139,5 +139,10 @@
     "listIcon": "Icona",
     "listColor": "Color",
     "listDefault": "Predeterminat",
-    "save": "Desa"
+    "save": "Desa",
+    "addSubtask": "Afegeix una subtasca",
+    "completeSubtasksTitle": "Completar les subtasques?",
+    "completeSubtasksAll": "Completa les subtasques",
+    "completeOnlyItem": "Només aquest element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtasca també se suprimirà.} other{{count} subtasques també se suprimiran.}}"
 }

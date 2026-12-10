@@ -139,5 +139,10 @@
     "listIcon": "ხატულა",
     "listColor": "ფერი",
     "listDefault": "ნაგულისხმევი",
-    "save": "შენახვა"
+    "save": "შენახვა",
+    "addSubtask": "ქვეამოცანის დამატება",
+    "completeSubtasksTitle": "ქვეამოცანების დასრულება?",
+    "completeSubtasksAll": "ქვეამოცანების დასრულება",
+    "completeOnlyItem": "მხოლოდ ეს ელემენტი",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ქვეამოცანაც წაიშლება.} other{{count} ქვეამოცანაც წაიშლება.}}"
 }

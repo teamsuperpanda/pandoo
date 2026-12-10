@@ -139,5 +139,10 @@
     "listIcon": "આઇકન",
     "listColor": "રંગ",
     "listDefault": "ડિફોલ્ટ",
-    "save": "સાચવો"
+    "save": "સાચવો",
+    "addSubtask": "પેટા કાર્ય ઉમેરો",
+    "completeSubtasksTitle": "પેટા કાર્યો પૂર્ણ કરવા?",
+    "completeSubtasksAll": "પેટા કાર્યો પૂર્ણ કરો",
+    "completeOnlyItem": "ફક્ત આ આઇટમ",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 પેટા કાર્ય પણ ડિલીટ થશે.} other{{count} પેટા કાર્યો પણ ડિલીટ થશે.}}"
 }

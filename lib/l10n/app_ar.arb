@@ -139,5 +139,10 @@
     "listIcon": "أيقونة",
     "listColor": "لون",
     "listDefault": "افتراضي",
-    "save": "حفظ"
+    "save": "حفظ",
+    "addSubtask": "إضافة مهمة فرعية",
+    "completeSubtasksTitle": "إكمال المهام الفرعية؟",
+    "completeSubtasksAll": "إكمال المهام الفرعية",
+    "completeOnlyItem": "هذا العنصر فقط",
+    "subtasksWillBeDeleted": "{count, plural, =1{ستُحذف مهمة فرعية واحدة أيضًا.} other{ستُحذف {count} مهام فرعية أيضًا.}}"
 }

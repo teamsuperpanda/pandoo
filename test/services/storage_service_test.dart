@@ -892,4 +892,162 @@ void main() {
       expect(list.items.map((item) => item.order), [0, 1, 2]);
     });
   });
+
+  group('subtasks', () {
+    test('addSubtask stores the child under its parent', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+
+      final result = await storage.addSubtask('Test', parent.id, 'Kitchen');
+
+      expect(result, isA<StorageSuccess>());
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.text), ['Clean the flat', 'Kitchen']);
+      expect(items.last.parentId, parent.id);
+      expect(items.last.order, greaterThan(parent.order));
+    });
+
+    test(
+      'addSubtask rejects a subtask as its parent, one level only',
+      () async {
+        await storage.addList('Test', items: ['Clean the flat']);
+        final parent = storage.getList('Test')!.items.single;
+        await storage.addSubtask('Test', parent.id, 'Kitchen');
+        final child = storage.getList('Test')!.items.last;
+
+        final result = await storage.addSubtask('Test', child.id, 'Wipe');
+
+        expect(result, isA<StorageRejected>());
+        expect(storage.getList('Test')!.items, hasLength(2));
+      },
+    );
+
+    test('addSubtask rejects a missing parent and bad text', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+
+      expect(
+        await storage.addSubtask('Test', 'missing-id', 'Kitchen'),
+        isA<StorageRejected>(),
+      );
+      expect(
+        await storage.addSubtask('Test', parent.id, '   '),
+        isA<StorageRejected>(),
+      );
+      expect(storage.getList('Test')!.items, hasLength(1));
+    });
+
+    test('deleting a parent deletes its children', () async {
+      await storage.addList('Test', items: ['Clean the flat', 'Bins']);
+      final parent = storage.getList('Test')!.items.first;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+      await storage.addSubtask('Test', parent.id, 'Bathroom');
+
+      final result = await storage.deleteItemFromList('Test', parent.id);
+
+      expect(result, isA<StorageSuccess>());
+      expect(storage.getList('Test')!.items.map((item) => item.text), ['Bins']);
+    });
+
+    test('deleting an archived parent keeps its live children', () async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Test',
+          order: 0,
+          items: [
+            TodoItem(id: 'parent', text: 'Clean the flat', isArchived: true),
+            TodoItem(
+              id: 'child',
+              text: 'Kitchen',
+              parentId: 'parent',
+              order: 1,
+            ),
+            TodoItem(
+              id: 'gone',
+              text: 'Bathroom',
+              parentId: 'parent',
+              order: 2,
+              isArchived: true,
+            ),
+          ],
+        ),
+      );
+
+      await storage.deleteItemFromList('Test', 'parent');
+
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.text), ['Kitchen']);
+      expect(items.single.parentId, 'parent');
+    });
+
+    test('deleting a child keeps its parent and siblings', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+      await storage.addSubtask('Test', parent.id, 'Bathroom');
+      final kitchen = storage
+          .getList('Test')!
+          .items
+          .firstWhere((item) => item.text == 'Kitchen');
+
+      await storage.deleteItemFromList('Test', kitchen.id);
+
+      expect(storage.getList('Test')!.items.map((item) => item.text), [
+        'Clean the flat',
+        'Bathroom',
+      ]);
+    });
+
+    test('setItemCompletion completes the children too on request', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+      await storage.addSubtask('Test', parent.id, 'Bathroom');
+
+      final result = await storage.setItemCompletion(
+        'Test',
+        parent.id,
+        completed: true,
+        includeChildren: true,
+      );
+
+      expect(result, isA<StorageSuccess>());
+      final items = storage.getList('Test')!.items;
+      expect(items.map((item) => item.isCompleted), [true, true, true]);
+      expect(items.every((item) => item.completedAt != null), isTrue);
+    });
+
+    test('setItemCompletion leaves the children alone by default', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+
+      await storage.setItemCompletion('Test', parent.id, completed: true);
+
+      final items = storage.getList('Test')!.items;
+      expect(items.first.isCompleted, isTrue);
+      expect(items.last.isCompleted, isFalse);
+      expect(items.last.completedAt, isNull);
+    });
+
+    test('un-completing a parent leaves the children completed', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+      await storage.setItemCompletion(
+        'Test',
+        parent.id,
+        completed: true,
+        includeChildren: true,
+      );
+
+      await storage.setItemCompletion('Test', parent.id, completed: false);
+
+      final items = storage.getList('Test')!.items;
+      expect(items.first.isCompleted, isFalse);
+      expect(items.first.completedAt, isNull);
+      expect(items.last.isCompleted, isTrue);
+      expect(items.last.completedAt, isNotNull);
+    });
+  });
 }

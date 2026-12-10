@@ -539,4 +539,27 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get save => 'Salvesta';
+
+  @override
+  String get addSubtask => 'Lisa alamülesanne';
+
+  @override
+  String get completeSubtasksTitle => 'Lõpetada alamülesanded?';
+
+  @override
+  String get completeSubtasksAll => 'Lõpeta alamülesanded';
+
+  @override
+  String get completeOnlyItem => 'Ainult see üksus';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alamülesannet kustutatakse samuti.',
+      one: '1 alamülesanne kustutatakse samuti.',
+    );
+    return '$_temp0';
+  }
 }

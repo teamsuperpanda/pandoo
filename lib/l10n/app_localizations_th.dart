@@ -535,4 +535,27 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get save => 'บันทึก';
+
+  @override
+  String get addSubtask => 'เพิ่มงานย่อย';
+
+  @override
+  String get completeSubtasksTitle => 'ทำเครื่องหมายงานย่อยว่าเสร็จสิ้นหรือไม่';
+
+  @override
+  String get completeSubtasksAll => 'ทำเครื่องหมายงานย่อยว่าเสร็จสิ้น';
+
+  @override
+  String get completeOnlyItem => 'เฉพาะรายการนี้';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'งานย่อย $count รายการจะถูกลบด้วย',
+      one: 'งานย่อย 1 รายการจะถูกลบด้วย',
+    );
+    return '$_temp0';
+  }
 }

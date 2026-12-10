@@ -536,4 +536,27 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get save => 'সংরক্ষণ';
+
+  @override
+  String get addSubtask => 'সাবটাস্ক যোগ করুন';
+
+  @override
+  String get completeSubtasksTitle => 'সাবটাস্ক সম্পূর্ণ করবেন?';
+
+  @override
+  String get completeSubtasksAll => 'সাবটাস্ক সম্পূর্ণ করুন';
+
+  @override
+  String get completeOnlyItem => 'শুধু এই আইটেম';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি সাবটাস্কও মুছে যাবে।',
+      one: '1টি সাবটাস্কও মুছে যাবে।',
+    );
+    return '$_temp0';
+  }
 }
