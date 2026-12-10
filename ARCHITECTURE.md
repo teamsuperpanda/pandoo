@@ -271,8 +271,8 @@ its safe area. Both layouts resize with the on-screen keyboard.
 
 The home screen app bar opens the agenda: a Today tab listing every open item
 due today and an Upcoming tab grouping the open items due in the next seven
-days by day, each with its list name. Tapping an item opens its list. Past-due
-items stay on their list, and undated ones stay there too.
+days by day, each with its list name. Tapping an item opens its list. Items due
+on an earlier day stay on their list, and undated ones stay there too.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a

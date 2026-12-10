@@ -13,16 +13,40 @@ import 'package:pandoo/widgets/shared/content_width.dart';
 
 /// Every open item due today, and the ones due in the next
 /// [upcomingWindowDays] days grouped by day, across all lists.
-class AgendaScreen extends StatelessWidget {
-  const AgendaScreen({super.key, this.now});
+class AgendaScreen extends StatefulWidget {
+  const AgendaScreen({super.key, this.clock});
 
   /// The clock to read the day from; tests pin it, the app uses now.
-  final DateTime? now;
+  final DateTime Function()? clock;
+
+  @override
+  State<AgendaScreen> createState() => _AgendaScreenState();
+}
+
+class _AgendaScreenState extends State<AgendaScreen>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// An agenda left open overnight keeps yesterday's views until something
+  /// rebuilds it, so a resume reads the clock again.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final today = now ?? DateTime.now();
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -39,6 +63,7 @@ class AgendaScreen extends StatelessWidget {
           valueListenable: StorageService().getBoxNotifier(),
           builder: (context, _, _) {
             final lists = StorageService().getAllLists();
+            final today = widget.clock?.call() ?? DateTime.now();
             return TabBarView(
               children: [
                 _TodayTab(entries: dueToday(lists, today)),
@@ -142,7 +167,7 @@ class _AgendaTile extends StatelessWidget {
           ).formatTimeOfDay(TimeOfDay.fromDateTime(due))
         : null;
     return ListTile(
-      key: Key('agendaItem-${item.id}'),
+      key: Key('agendaItem-${entry.list.id}-${item.id}'),
       leading: const Icon(Icons.radio_button_unchecked),
       title: Text(item.text),
       subtitle: Text(entry.list.name),

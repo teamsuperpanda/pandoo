@@ -19,7 +19,9 @@ void main() {
     });
 
     Future<void> pumpAgenda(WidgetTester tester) async {
-      await tester.pumpWidget(wrapWithMaterialApp(AgendaScreen(now: now)));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(AgendaScreen(clock: () => now)),
+      );
       await tester.pumpAndSettle();
     }
 
@@ -36,7 +38,7 @@ void main() {
           'Groceries',
           0,
           items: [
-            TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
             TodoItem(
               text: 'Bread',
               dueDate: DateTime(2026, 12, 10),
@@ -55,7 +57,13 @@ void main() {
         MockBox.createMockList(
           'Chores',
           1,
-          items: [TodoItem(text: 'Vacuum', dueDate: DateTime(2026, 12, 10))],
+          items: [
+            TodoItem(
+              id: 'milk',
+              text: 'Vacuum',
+              dueDate: DateTime(2026, 12, 10),
+            ),
+          ],
         ),
       );
 
@@ -68,6 +76,65 @@ void main() {
       expect(find.text('Bread'), findsNothing);
       expect(find.text('Eggs'), findsNothing);
       expect(find.text('Butter'), findsNothing);
+    });
+
+    testWidgets('two lists holding one item id get distinct row keys', (
+      tester,
+    ) async {
+      final groceries = MockBox.createMockList(
+        'Groceries',
+        0,
+        items: [
+          TodoItem(id: 'shared', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+        ],
+      );
+      final chores = MockBox.createMockList(
+        'Chores',
+        1,
+        items: [
+          TodoItem(
+            id: 'shared',
+            text: 'Vacuum',
+            dueDate: DateTime(2026, 12, 10),
+          ),
+        ],
+      );
+      await mockBox.putList(groceries);
+      await mockBox.putList(chores);
+
+      await pumpAgenda(tester);
+
+      expect(
+        find.byKey(Key('agendaItem-${groceries.id}-shared')),
+        findsOneWidget,
+      );
+      expect(find.byKey(Key('agendaItem-${chores.id}-shared')), findsOneWidget);
+    });
+
+    testWidgets('a resume after midnight rebuilds on the new day', (
+      tester,
+    ) async {
+      var day = DateTime(2026, 12, 10, 9);
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10))],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(AgendaScreen(clock: () => day)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Milk'), findsOneWidget);
+
+      day = DateTime(2026, 12, 11, 9);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsNothing);
+      expect(find.byKey(const Key('agendaEmptyToday')), findsOneWidget);
     });
 
     testWidgets('the Today tab shows an empty state when nothing is due', (
@@ -115,8 +182,8 @@ void main() {
       expect(find.byKey(const Key('agendaDay-2026-12-13')), findsOneWidget);
       expect(find.text('Milk'), findsOneWidget);
       expect(find.text('Bread'), findsOneWidget);
-      expect(find.byKey(const Key('agendaItem-eggs')), findsNothing);
-      expect(find.byKey(const Key('agendaItem-jam')), findsNothing);
+      expect(find.text('Eggs'), findsNothing);
+      expect(find.text('Jam'), findsNothing);
     });
 
     testWidgets('the Upcoming tab shows an empty state when nothing is ahead', (
@@ -138,18 +205,17 @@ void main() {
     });
 
     testWidgets('tapping an item opens its list', (tester) async {
-      await mockBox.putList(
-        MockBox.createMockList(
-          'Groceries',
-          0,
-          items: [
-            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
-          ],
-        ),
+      final groceries = MockBox.createMockList(
+        'Groceries',
+        0,
+        items: [
+          TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+        ],
       );
+      await mockBox.putList(groceries);
 
       await pumpAgenda(tester);
-      await tester.tap(find.byKey(const Key('agendaItem-milk')));
+      await tester.tap(find.byKey(Key('agendaItem-${groceries.id}-milk')));
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsOneWidget);
