@@ -508,4 +508,34 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Žiadne nadchádzajúce položky';
+
+  @override
+  String get quickAddTitle => 'Rýchle pridanie';
+
+  @override
+  String get quickAddHint => 'Úloha, napr. zajtra 17:00';
+
+  @override
+  String get quickAddList => 'Zoznam';
+
+  @override
+  String get quickAddNoDate => 'Bez dátumu';
+
+  @override
+  String get quickAddSave => 'Pridať';
+
+  @override
+  String get customizeList => 'Prispôsobiť zoznam';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Farba';
+
+  @override
+  String get listDefault => 'Predvolené';
+
+  @override
+  String get save => 'Uložiť';
 }

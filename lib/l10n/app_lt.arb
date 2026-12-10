@@ -129,5 +129,15 @@
     "todayTab": "Šiandien",
     "upcomingTab": "Artėjantys",
     "nothingDueToday": "Šiandien nieko nėra",
-    "noUpcomingItems": "Nėra artėjančių elementų"
+    "noUpcomingItems": "Nėra artėjančių elementų",
+    "quickAddTitle": "Greitas pridėjimas",
+    "quickAddHint": "Užduotis, pvz. rytoj 17:00",
+    "quickAddList": "Sąrašas",
+    "quickAddNoDate": "Be datos",
+    "quickAddSave": "Pridėti",
+    "customizeList": "Tinkinti sąrašą",
+    "listIcon": "Piktograma",
+    "listColor": "Spalva",
+    "listDefault": "Numatytasis",
+    "save": "Išsaugoti"
 }

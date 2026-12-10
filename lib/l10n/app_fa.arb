@@ -129,5 +129,15 @@
     "todayTab": "امروز",
     "upcomingTab": "آینده",
     "nothingDueToday": "امروز چیزی سررسید نیست",
-    "noUpcomingItems": "موردی برای آینده نیست"
+    "noUpcomingItems": "موردی برای آینده نیست",
+    "quickAddTitle": "افزودن سریع",
+    "quickAddHint": "کار، مثلاً فردا ۱۷:۰۰",
+    "quickAddList": "فهرست",
+    "quickAddNoDate": "بدون تاریخ",
+    "quickAddSave": "افزودن",
+    "customizeList": "سفارشی‌سازی فهرست",
+    "listIcon": "نماد",
+    "listColor": "رنگ",
+    "listDefault": "پیش‌فرض",
+    "save": "ذخیره"
 }

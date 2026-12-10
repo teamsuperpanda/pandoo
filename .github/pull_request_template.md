@@ -1,8 +1,16 @@
 ## What changed
 
-<!-- One or two sentences. Link the issue: Fulfills #123 -->
+Closes #<issue>
 
-## Checklist
+## Reasoning
+
+<!-- What was wrong, and how this change fixes it. -->
+
+## Goals and non-goals
+
+<!-- The scope of this PR, and what it deliberately leaves out. -->
+
+## Verification
 
 - [ ] `flutter gen-l10n` run if any ARB file changed
 - [ ] `dart format lib/ test/` run
@@ -15,13 +23,7 @@
 - [ ] User data is preserved (migration plus fixture test if a model changed)
 - [ ] No `// ignore:` added to silence a lint
 
-## How it was tested
-
-<!-- Commands and manual checks. State if a device build was not possible. -->
-
-## Screenshots
-
-<!-- For UI changes only. -->
+<!-- Paste the commands and their output. State if a device build was not possible. -->
 
 ## Notes
 

@@ -129,5 +129,15 @@
     "todayTab": "ዛሬ",
     "upcomingTab": "መጪ",
     "nothingDueToday": "ዛሬ ምንም የሚጠበቅ ነገር የለም",
-    "noUpcomingItems": "ምንም መጪ እቃዎች የሉም"
+    "noUpcomingItems": "ምንም መጪ እቃዎች የሉም",
+    "quickAddTitle": "ፈጣን ጨምር",
+    "quickAddHint": "ተግባር፣ ለምሳሌ ነገ 17:00",
+    "quickAddList": "ዝርዝር",
+    "quickAddNoDate": "ቀን የለም",
+    "quickAddSave": "ጨምር",
+    "customizeList": "ዝርዝሩን አብጅ",
+    "listIcon": "አዶ",
+    "listColor": "ቀለም",
+    "listDefault": "ነባሪ",
+    "save": "አስቀምጥ"
 }

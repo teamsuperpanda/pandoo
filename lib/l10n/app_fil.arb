@@ -129,5 +129,15 @@
     "todayTab": "Ngayon",
     "upcomingTab": "Paparating",
     "nothingDueToday": "Walang nakatakda ngayon",
-    "noUpcomingItems": "Walang paparating na item"
+    "noUpcomingItems": "Walang paparating na item",
+    "quickAddTitle": "Mabilis na pagdaragdag",
+    "quickAddHint": "Gawain, hal. bukas 17:00",
+    "quickAddList": "Listahan",
+    "quickAddNoDate": "Walang petsa",
+    "quickAddSave": "Idagdag",
+    "customizeList": "I-customize ang listahan",
+    "listIcon": "Icon",
+    "listColor": "Kulay",
+    "listDefault": "Default",
+    "save": "I-save"
 }

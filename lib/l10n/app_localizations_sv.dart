@@ -507,4 +507,34 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Inga kommande objekt';
+
+  @override
+  String get quickAddTitle => 'Snabbtillägg';
+
+  @override
+  String get quickAddHint => 'Uppgift, t.ex. i morgon 17:00';
+
+  @override
+  String get quickAddList => 'Lista';
+
+  @override
+  String get quickAddNoDate => 'Inget datum';
+
+  @override
+  String get quickAddSave => 'Lägg till';
+
+  @override
+  String get customizeList => 'Anpassa lista';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Färg';
+
+  @override
+  String get listDefault => 'Standard';
+
+  @override
+  String get save => 'Spara';
 }

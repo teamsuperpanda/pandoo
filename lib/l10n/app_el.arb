@@ -129,5 +129,15 @@
     "todayTab": "Σήμερα",
     "upcomingTab": "Επερχόμενα",
     "nothingDueToday": "Τίποτα για σήμερα",
-    "noUpcomingItems": "Κανένα επερχόμενο στοιχείο"
+    "noUpcomingItems": "Κανένα επερχόμενο στοιχείο",
+    "quickAddTitle": "Γρήγορη προσθήκη",
+    "quickAddHint": "Εργασία, π.χ. αύριο 17:00",
+    "quickAddList": "Λίστα",
+    "quickAddNoDate": "Χωρίς ημερομηνία",
+    "quickAddSave": "Προσθήκη",
+    "customizeList": "Προσαρμογή λίστας",
+    "listIcon": "Εικονίδιο",
+    "listColor": "Χρώμα",
+    "listDefault": "Προεπιλογή",
+    "save": "Αποθήκευση"
 }

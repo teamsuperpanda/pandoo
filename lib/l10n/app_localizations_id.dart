@@ -506,4 +506,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Tidak ada item mendatang';
+
+  @override
+  String get quickAddTitle => 'Tambah cepat';
+
+  @override
+  String get quickAddHint => 'Tugas, mis. besok 17.00';
+
+  @override
+  String get quickAddList => 'Daftar';
+
+  @override
+  String get quickAddNoDate => 'Tanpa tanggal';
+
+  @override
+  String get quickAddSave => 'Tambah';
+
+  @override
+  String get customizeList => 'Sesuaikan daftar';
+
+  @override
+  String get listIcon => 'Ikon';
+
+  @override
+  String get listColor => 'Warna';
+
+  @override
+  String get listDefault => 'Default';
+
+  @override
+  String get save => 'Simpan';
 }

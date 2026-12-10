@@ -129,5 +129,15 @@
     "todayTab": "ఈరోజు",
     "upcomingTab": "రాబోయే",
     "nothingDueToday": "ఈరోజు ఏమీ లేదు",
-    "noUpcomingItems": "రాబోయే అంశాలు లేవు"
+    "noUpcomingItems": "రాబోయే అంశాలు లేవు",
+    "quickAddTitle": "శీఘ్ర జోడింపు",
+    "quickAddHint": "పని, ఉదా. రేపు 17:00",
+    "quickAddList": "జాబితా",
+    "quickAddNoDate": "తేదీ లేదు",
+    "quickAddSave": "జోడించు",
+    "customizeList": "జాబితాను అనుకూలీకరించండి",
+    "listIcon": "ఐకాన్",
+    "listColor": "రంగు",
+    "listDefault": "డిఫాల్ట్",
+    "save": "సేవ్ చేయి"
 }

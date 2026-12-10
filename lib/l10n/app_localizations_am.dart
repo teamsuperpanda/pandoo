@@ -505,4 +505,34 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ምንም መጪ እቃዎች የሉም';
+
+  @override
+  String get quickAddTitle => 'ፈጣን ጨምር';
+
+  @override
+  String get quickAddHint => 'ተግባር፣ ለምሳሌ ነገ 17:00';
+
+  @override
+  String get quickAddList => 'ዝርዝር';
+
+  @override
+  String get quickAddNoDate => 'ቀን የለም';
+
+  @override
+  String get quickAddSave => 'ጨምር';
+
+  @override
+  String get customizeList => 'ዝርዝሩን አብጅ';
+
+  @override
+  String get listIcon => 'አዶ';
+
+  @override
+  String get listColor => 'ቀለም';
+
+  @override
+  String get listDefault => 'ነባሪ';
+
+  @override
+  String get save => 'አስቀምጥ';
 }

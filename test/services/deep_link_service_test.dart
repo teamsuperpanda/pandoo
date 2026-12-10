@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/main.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -11,7 +12,9 @@ import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/deep_link_service.dart';
+import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -161,6 +164,24 @@ void main() {
 
       expect(find.text('That is not a Pandoo link'), findsOneWidget);
     });
+
+    testWidgets('opens the quick-add preview with the shared text', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(buildQuickAddLink('Milk tomorrow'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(QuickAddScreen), findsOneWidget);
+      expect(find.text('Milk'), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items,
+        isEmpty,
+        reason: 'the preview must not save on its own',
+      );
+    });
   });
 
   group('MyApp link wiring', () {
@@ -226,6 +247,50 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('opens the quick-add preview from a shared line', (
+      tester,
+    ) async {
+      final shared = StreamController<String>.broadcast();
+      addTearDown(shared.close);
+      await tester.pumpWidget(
+        MyApp(
+          linkStream: platformLinks.stream,
+          sharedTextStream: shared.stream,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      shared.add('Milk in 2 days');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(QuickAddScreen), findsOneWidget);
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
+    testWidgets('opens the quick-add preview from the launching intent', (
+      tester,
+    ) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(QuickAddIntentService.channel, (
+        call,
+      ) async {
+        return call.method == 'initialText' ? 'Bins tomorrow' : null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(
+          QuickAddIntentService.channel,
+          null,
+        ),
+      );
+
+      await tester.pumpWidget(MyApp(linkStream: platformLinks.stream));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(QuickAddScreen), findsOneWidget);
+      expect(find.text('Bins'), findsOneWidget);
     });
   });
 }

@@ -129,5 +129,15 @@
     "todayTab": "Днес",
     "upcomingTab": "Предстоящи",
     "nothingDueToday": "Няма задачи за днес",
-    "noUpcomingItems": "Няма предстоящи задачи"
+    "noUpcomingItems": "Няма предстоящи задачи",
+    "quickAddTitle": "Бързо добавяне",
+    "quickAddHint": "Задача, напр. утре 17:00",
+    "quickAddList": "Списък",
+    "quickAddNoDate": "Без дата",
+    "quickAddSave": "Добави",
+    "customizeList": "Персонализиране на списък",
+    "listIcon": "Икона",
+    "listColor": "Цвят",
+    "listDefault": "По подразбиране",
+    "save": "Запази"
 }

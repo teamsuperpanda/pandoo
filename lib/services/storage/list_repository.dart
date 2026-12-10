@@ -16,6 +16,11 @@ abstract interface class ListRepository {
   Future<StorageResult> deleteList(String name);
   Future<StorageResult> reorderLists(int oldIndex, int newIndex);
   Future<StorageResult> togglePin(String listName);
+  Future<StorageResult> setListStyle(
+    String listName, {
+    String? icon,
+    int? color,
+  });
   Future<StorageResult> restoreList(ListModel list);
   Future<StorageResult> importLists(
     List<ListModel> lists, {
@@ -146,6 +151,35 @@ class HiveListRepository implements ListRepository {
     });
   }
 
+  /// Sets a list's icon and colour; a null argument clears that half, so
+  /// choosing nothing restores the default look.
+  @override
+  Future<StorageResult> setListStyle(
+    String listName, {
+    String? icon,
+    int? color,
+  }) {
+    return _store.synchronized(() async {
+      final list = getByName(listName);
+      if (list == null) return const StorageRejected();
+      if (icon != null &&
+          (icon.isEmpty || icon.length > ListModel.maxIconLength)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        await _box.put(
+          list.id,
+          list.copyWith(
+            icon: icon,
+            clearIcon: icon == null,
+            color: color,
+            clearColor: color == null,
+          ),
+        );
+      });
+    });
+  }
+
   /// Puts a deleted list back under its id, so an undo restores the same list.
   @override
   Future<StorageResult> restoreList(ListModel list) {
@@ -198,6 +232,10 @@ class HiveListRepository implements ListRepository {
             } else {
               merged[existing.key] = existing.value.copyWith(
                 items: _mergeItems(existing.value.items, incoming.items),
+                // A backup that carries a look wins; one that does not keeps
+                // the style the existing list already had.
+                icon: incoming.icon,
+                color: incoming.color,
               );
             }
           }

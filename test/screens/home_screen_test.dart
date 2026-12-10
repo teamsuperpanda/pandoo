@@ -9,6 +9,7 @@ import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/home_screen.dart';
+import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 
 import '../helpers/test_helpers.dart';
@@ -126,6 +127,39 @@ void main() {
       expect(find.byType(AgendaScreen), findsOneWidget);
       expect(find.text('Today'), findsOneWidget);
       expect(find.text('Upcoming'), findsOneWidget);
+    });
+
+    group('app bar', () {
+      testWidgets('keeps the quick add icon on a wide screen', (tester) async {
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.byKey(const Key('quickAddButton')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowButton')), findsNothing);
+      });
+
+      testWidgets('moves quick add into the overflow on a narrow screen', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('homeOverflowQuickAdd')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(QuickAddScreen), findsOneWidget);
+      });
     });
   });
 }
