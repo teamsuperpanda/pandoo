@@ -506,4 +506,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'કોઈ આગામી આઇટમ નથી';
+
+  @override
+  String get customizeList => 'સૂચિ કસ્ટમાઇઝ કરો';
+
+  @override
+  String get listIcon => 'આઇકન';
+
+  @override
+  String get listColor => 'રંગ';
+
+  @override
+  String get listDefault => 'ડિફોલ્ટ';
+
+  @override
+  String get save => 'સાચવો';
 }

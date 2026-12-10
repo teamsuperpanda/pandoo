@@ -129,5 +129,10 @@
     "todayTab": "Өнөөдөр",
     "upcomingTab": "Дараагийн",
     "nothingDueToday": "Өнөөдөр юу ч байхгүй",
-    "noUpcomingItems": "Дараагийн зүйл байхгүй"
+    "noUpcomingItems": "Дараагийн зүйл байхгүй",
+    "customizeList": "Жагсаалтыг тохируулах",
+    "listIcon": "Дүрс",
+    "listColor": "Өнгө",
+    "listDefault": "Өгөгдмөл",
+    "save": "Хадгалах"
 }

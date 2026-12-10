@@ -509,4 +509,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'வரவிருக்கும் உருப்படிகள் இல்லை';
+
+  @override
+  String get customizeList => 'பட்டியலைத் தனிப்பயனாக்கு';
+
+  @override
+  String get listIcon => 'ஐகான்';
+
+  @override
+  String get listColor => 'நிறம்';
+
+  @override
+  String get listDefault => 'இயல்புநிலை';
+
+  @override
+  String get save => 'சேமி';
 }

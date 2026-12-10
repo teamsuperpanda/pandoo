@@ -129,5 +129,10 @@
     "todayTab": "Ngayon",
     "upcomingTab": "Paparating",
     "nothingDueToday": "Walang nakatakda ngayon",
-    "noUpcomingItems": "Walang paparating na item"
+    "noUpcomingItems": "Walang paparating na item",
+    "customizeList": "I-customize ang listahan",
+    "listIcon": "Icon",
+    "listColor": "Kulay",
+    "listDefault": "Default",
+    "save": "I-save"
 }

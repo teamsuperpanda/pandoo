@@ -129,5 +129,10 @@
     "todayTab": "Vandag",
     "upcomingTab": "Binnekort",
     "nothingDueToday": "Niks wat vandag gedoen moet word nie",
-    "noUpcomingItems": "Geen komende items nie"
+    "noUpcomingItems": "Geen komende items nie",
+    "customizeList": "Pas lys aan",
+    "listIcon": "Ikoon",
+    "listColor": "Kleur",
+    "listDefault": "Verstek",
+    "save": "Stoor"
 }

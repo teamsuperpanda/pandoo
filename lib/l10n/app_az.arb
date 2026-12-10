@@ -129,5 +129,10 @@
     "todayTab": "Bugün",
     "upcomingTab": "Yaxınlaşan",
     "nothingDueToday": "Bu gün üçün heç nə yoxdur",
-    "noUpcomingItems": "Yaxınlaşan element yoxdur"
+    "noUpcomingItems": "Yaxınlaşan element yoxdur",
+    "customizeList": "Siyahını fərdiləşdir",
+    "listIcon": "İkon",
+    "listColor": "Rəng",
+    "listDefault": "Standart",
+    "save": "Yadda saxla"
 }

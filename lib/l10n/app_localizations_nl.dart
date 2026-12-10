@@ -509,4 +509,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Geen komende items';
+
+  @override
+  String get customizeList => 'Lijst aanpassen';
+
+  @override
+  String get listIcon => 'Pictogram';
+
+  @override
+  String get listColor => 'Kleur';
+
+  @override
+  String get listDefault => 'Standaard';
+
+  @override
+  String get save => 'Opslaan';
 }

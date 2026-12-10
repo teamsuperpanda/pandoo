@@ -10,6 +10,7 @@ import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
+import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -65,6 +66,38 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
+    });
+
+    testWidgets('shows the list icon in the app bar', (tester) async {
+      await mockBox.putList(
+        ListModel(
+          name: 'Shopping',
+          order: 0,
+          icon: 'shopping',
+          color: 0xFF2196F3,
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final badge = tester.widget<ListIconBadge>(find.byType(ListIconBadge));
+      expect(badge.icon, 'shopping');
+      expect(badge.color, 0xFF2196F3);
+      expect(find.byIcon(Icons.shopping_cart_outlined), findsOneWidget);
+    });
+
+    testWidgets('an unstyled list has no icon in the app bar', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListIconBadge), findsNothing);
     });
 
     testWidgets('announces the list name as the screen heading', (

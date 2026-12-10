@@ -129,5 +129,10 @@
     "todayTab": "ఈరోజు",
     "upcomingTab": "రాబోయే",
     "nothingDueToday": "ఈరోజు ఏమీ లేదు",
-    "noUpcomingItems": "రాబోయే అంశాలు లేవు"
+    "noUpcomingItems": "రాబోయే అంశాలు లేవు",
+    "customizeList": "జాబితాను అనుకూలీకరించండి",
+    "listIcon": "ఐకాన్",
+    "listColor": "రంగు",
+    "listDefault": "డిఫాల్ట్",
+    "save": "సేవ్ చేయి"
 }

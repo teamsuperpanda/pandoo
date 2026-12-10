@@ -507,4 +507,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'വരാനിരിക്കുന്ന ഇനങ്ങളില്ല';
+
+  @override
+  String get customizeList => 'ലിസ്റ്റ് ഇഷ്ടാനുസൃതമാക്കുക';
+
+  @override
+  String get listIcon => 'ഐക്കൺ';
+
+  @override
+  String get listColor => 'നിറം';
+
+  @override
+  String get listDefault => 'സ്ഥിരസ്ഥിതി';
+
+  @override
+  String get save => 'സംരക്ഷിക്കുക';
 }

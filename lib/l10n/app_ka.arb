@@ -129,5 +129,10 @@
     "todayTab": "დღეს",
     "upcomingTab": "მომავალი",
     "nothingDueToday": "დღეს არაფერია ვადიანი",
-    "noUpcomingItems": "მომავალი ელემენტები არ არის"
+    "noUpcomingItems": "მომავალი ელემენტები არ არის",
+    "customizeList": "სიის მორგება",
+    "listIcon": "ხატულა",
+    "listColor": "ფერი",
+    "listDefault": "ნაგულისხმევი",
+    "save": "შენახვა"
 }

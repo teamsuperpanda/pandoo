@@ -128,5 +128,10 @@
     "todayTab": "היום",
     "upcomingTab": "בהמשך",
     "nothingDueToday": "אין מה לעשות היום",
-    "noUpcomingItems": "אין פריטים קרובים"
+    "noUpcomingItems": "אין פריטים קרובים",
+    "customizeList": "התאמת רשימה",
+    "listIcon": "סמל",
+    "listColor": "צבע",
+    "listDefault": "ברירת מחדל",
+    "save": "שמור"
 }

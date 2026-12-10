@@ -508,4 +508,19 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ಮುಂಬರುವ ಐಟಂಗಳಿಲ್ಲ';
+
+  @override
+  String get customizeList => 'ಪಟ್ಟಿಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ';
+
+  @override
+  String get listIcon => 'ಐಕಾನ್';
+
+  @override
+  String get listColor => 'ಬಣ್ಣ';
+
+  @override
+  String get listDefault => 'ಡೀಫಾಲ್ಟ್';
+
+  @override
+  String get save => 'ಉಳಿಸಿ';
 }

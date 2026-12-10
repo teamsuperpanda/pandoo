@@ -129,5 +129,10 @@
     "todayTab": "Šodien",
     "upcomingTab": "Gaidāmie",
     "nothingDueToday": "Šodien nekas nav jādara",
-    "noUpcomingItems": "Nav gaidāmo vienumu"
+    "noUpcomingItems": "Nav gaidāmo vienumu",
+    "customizeList": "Pielāgot sarakstu",
+    "listIcon": "Ikona",
+    "listColor": "Krāsa",
+    "listDefault": "Noklusējums",
+    "save": "Saglabāt"
 }

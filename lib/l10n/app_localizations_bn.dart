@@ -506,4 +506,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'কোনো আসন্ন আইটেম নেই';
+
+  @override
+  String get customizeList => 'তালিকা কাস্টমাইজ করুন';
+
+  @override
+  String get listIcon => 'আইকন';
+
+  @override
+  String get listColor => 'রং';
+
+  @override
+  String get listDefault => 'ডিফল্ট';
+
+  @override
+  String get save => 'সংরক্ষণ';
 }

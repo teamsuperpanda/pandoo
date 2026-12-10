@@ -504,4 +504,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => '今後の項目はありません';
+
+  @override
+  String get customizeList => 'リストをカスタマイズ';
+
+  @override
+  String get listIcon => 'アイコン';
+
+  @override
+  String get listColor => '色';
+
+  @override
+  String get listDefault => 'デフォルト';
+
+  @override
+  String get save => '保存';
 }

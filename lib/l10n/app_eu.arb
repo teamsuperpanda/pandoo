@@ -129,5 +129,10 @@
     "todayTab": "Gaur",
     "upcomingTab": "Hurrengoak",
     "nothingDueToday": "Ez dago ezer gaurko",
-    "noUpcomingItems": "Ez dago hurrengo elementurik"
+    "noUpcomingItems": "Ez dago hurrengo elementurik",
+    "customizeList": "Pertsonalizatu zerrenda",
+    "listIcon": "Ikonoa",
+    "listColor": "Kolorea",
+    "listDefault": "Lehenetsia",
+    "save": "Gorde"
 }

@@ -129,5 +129,10 @@
     "todayTab": "आज",
     "upcomingTab": "आगामी",
     "nothingDueToday": "आज काहीही बाकी नाही",
-    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत"
+    "noUpcomingItems": "कोणतेही आगामी आयटम नाहीत",
+    "customizeList": "यादी सानुकूलित करा",
+    "listIcon": "चिन्ह",
+    "listColor": "रंग",
+    "listDefault": "डीफॉल्ट",
+    "save": "जतन करा"
 }

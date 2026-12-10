@@ -508,4 +508,19 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Няма будучых спраў';
+
+  @override
+  String get customizeList => 'Наладзіць спіс';
+
+  @override
+  String get listIcon => 'Значок';
+
+  @override
+  String get listColor => 'Колер';
+
+  @override
+  String get listDefault => 'Прадвызначана';
+
+  @override
+  String get save => 'Захаваць';
 }

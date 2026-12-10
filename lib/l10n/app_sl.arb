@@ -129,5 +129,10 @@
     "todayTab": "Danes",
     "upcomingTab": "Prihajajoče",
     "nothingDueToday": "Danes ni ničesar",
-    "noUpcomingItems": "Ni prihajajočih elementov"
+    "noUpcomingItems": "Ni prihajajočih elementov",
+    "customizeList": "Prilagodi seznam",
+    "listIcon": "Ikona",
+    "listColor": "Barva",
+    "listDefault": "Privzeto",
+    "save": "Shrani"
 }

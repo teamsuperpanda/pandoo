@@ -507,4 +507,19 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'လာမည့်အရာများ မရှိပါ';
+
+  @override
+  String get customizeList => 'စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်';
+
+  @override
+  String get listIcon => 'အိုင်ကွန်';
+
+  @override
+  String get listColor => 'အရောင်';
+
+  @override
+  String get listDefault => 'မူလ';
+
+  @override
+  String get save => 'သိမ်းရန်';
 }

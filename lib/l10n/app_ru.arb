@@ -129,5 +129,10 @@
     "todayTab": "Сегодня",
     "upcomingTab": "Предстоящие",
     "nothingDueToday": "На сегодня ничего нет",
-    "noUpcomingItems": "Нет предстоящих задач"
+    "noUpcomingItems": "Нет предстоящих задач",
+    "customizeList": "Настроить список",
+    "listIcon": "Значок",
+    "listColor": "Цвет",
+    "listDefault": "По умолчанию",
+    "save": "Сохранить"
 }

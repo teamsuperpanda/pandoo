@@ -129,5 +129,10 @@
     "todayTab": "Днес",
     "upcomingTab": "Предстоящи",
     "nothingDueToday": "Няма задачи за днес",
-    "noUpcomingItems": "Няма предстоящи задачи"
+    "noUpcomingItems": "Няма предстоящи задачи",
+    "customizeList": "Персонализиране на списък",
+    "listIcon": "Икона",
+    "listColor": "Цвят",
+    "listDefault": "По подразбиране",
+    "save": "Запази"
 }

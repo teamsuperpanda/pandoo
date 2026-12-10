@@ -129,5 +129,10 @@
     "todayTab": "Sot",
     "upcomingTab": "Në vijim",
     "nothingDueToday": "Asgjë për sot",
-    "noUpcomingItems": "Nuk ka artikuj në vijim"
+    "noUpcomingItems": "Nuk ka artikuj në vijim",
+    "customizeList": "Personalizo listën",
+    "listIcon": "Ikona",
+    "listColor": "Ngjyra",
+    "listDefault": "Parazgjedhur",
+    "save": "Ruaj"
 }

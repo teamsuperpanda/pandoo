@@ -20,7 +20,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 7;
+const int backupSchemaVersion = 8;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -74,6 +74,8 @@ Map<String, Object?> buildBackupDocument({
           'name': list.name,
           'order': list.order,
           'pinned': list.pinned,
+          'icon': list.icon,
+          'color': list.color,
           'items': [
             for (final item in list.items)
               <String, Object?>{
@@ -470,6 +472,8 @@ ListModel _listFromJson(Map<String, Object?> json) {
     name: name,
     order: order,
     pinned: pinned,
+    icon: _optionalIcon(json['icon']),
+    color: _optionalColor(json['color']),
     items: [
       // A backup written before items carried an order keeps its sequence.
       for (final (index, entry) in itemsRaw.indexed)
@@ -555,6 +559,38 @@ ItemPriority _optionalPriority(Object? value, String field) {
   if (value is! String) throw FormatException('$field must be text');
   return ItemPriority.values.asNameMap()[value] ??
       (throw FormatException('$field is not a known priority: $value'));
+}
+
+/// A backup written before lists carried an icon has no field, which reads as
+/// the default look. Anything longer than an icon key or a few emoji is
+/// refused rather than stored.
+String? _optionalIcon(Object? value) {
+  if (value == null) return null;
+  if (value is! String) {
+    throw const FormatException('Backup list icon must be text');
+  }
+  final trimmed = value.trim();
+  if (trimmed.isEmpty) return null;
+  if (trimmed.length > ListModel.maxIconLength) {
+    throw const FormatException(
+      'Backup list icon is longer than '
+      '${ListModel.maxIconLength} characters',
+    );
+  }
+  return trimmed;
+}
+
+/// A backup written before lists carried a colour has no field, which reads as
+/// the theme primary.
+int? _optionalColor(Object? value) {
+  if (value == null) return null;
+  if (value is! int) {
+    throw const FormatException('Backup list color must be a number');
+  }
+  if (value < 0 || value > 0xFFFFFFFF) {
+    throw FormatException('Backup list color is not an ARGB value: $value');
+  }
+  return value;
 }
 
 bool _optionalBool(Object? value, String field) {

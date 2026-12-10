@@ -508,4 +508,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Žiadne nadchádzajúce položky';
+
+  @override
+  String get customizeList => 'Prispôsobiť zoznam';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Farba';
+
+  @override
+  String get listDefault => 'Predvolené';
+
+  @override
+  String get save => 'Uložiť';
 }

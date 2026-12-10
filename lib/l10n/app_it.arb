@@ -129,5 +129,10 @@
     "todayTab": "Oggi",
     "upcomingTab": "Prossimi",
     "nothingDueToday": "Niente in scadenza oggi",
-    "noUpcomingItems": "Nessun elemento prossimo"
+    "noUpcomingItems": "Nessun elemento prossimo",
+    "customizeList": "Personalizza elenco",
+    "listIcon": "Icona",
+    "listColor": "Colore",
+    "listDefault": "Predefinito",
+    "save": "Salva"
 }

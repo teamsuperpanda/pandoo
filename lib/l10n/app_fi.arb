@@ -129,5 +129,10 @@
     "todayTab": "Tänään",
     "upcomingTab": "Tulevat",
     "nothingDueToday": "Ei mitään tänään",
-    "noUpcomingItems": "Ei tulevia kohteita"
+    "noUpcomingItems": "Ei tulevia kohteita",
+    "customizeList": "Mukauta luetteloa",
+    "listIcon": "Kuvake",
+    "listColor": "Väri",
+    "listDefault": "Oletus",
+    "save": "Tallenna"
 }

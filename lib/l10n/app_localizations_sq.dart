@@ -507,4 +507,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nuk ka artikuj në vijim';
+
+  @override
+  String get customizeList => 'Personalizo listën';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Ngjyra';
+
+  @override
+  String get listDefault => 'Parazgjedhur';
+
+  @override
+  String get save => 'Ruaj';
 }

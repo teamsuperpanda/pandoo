@@ -507,4 +507,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Nav gaidāmo vienumu';
+
+  @override
+  String get customizeList => 'Pielāgot sarakstu';
+
+  @override
+  String get listIcon => 'Ikona';
+
+  @override
+  String get listColor => 'Krāsa';
+
+  @override
+  String get listDefault => 'Noklusējums';
+
+  @override
+  String get save => 'Saglabāt';
 }

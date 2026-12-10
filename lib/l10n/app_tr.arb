@@ -129,5 +129,10 @@
     "todayTab": "Bugün",
     "upcomingTab": "Yaklaşan",
     "nothingDueToday": "Bugün için bir şey yok",
-    "noUpcomingItems": "Yaklaşan öğe yok"
+    "noUpcomingItems": "Yaklaşan öğe yok",
+    "customizeList": "Listeyi özelleştir",
+    "listIcon": "Simge",
+    "listColor": "Renk",
+    "listDefault": "Varsayılan",
+    "save": "Kaydet"
 }

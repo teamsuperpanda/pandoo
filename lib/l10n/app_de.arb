@@ -129,5 +129,10 @@
     "todayTab": "Heute",
     "upcomingTab": "Demnächst",
     "nothingDueToday": "Heute nichts fällig",
-    "noUpcomingItems": "Keine anstehenden Einträge"
+    "noUpcomingItems": "Keine anstehenden Einträge",
+    "customizeList": "Liste anpassen",
+    "listIcon": "Symbol",
+    "listColor": "Farbe",
+    "listDefault": "Standard",
+    "save": "Speichern"
 }

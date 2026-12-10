@@ -129,5 +129,10 @@
     "todayTab": "Сьогодні",
     "upcomingTab": "Наступні",
     "nothingDueToday": "На сьогодні нічого немає",
-    "noUpcomingItems": "Немає майбутніх завдань"
+    "noUpcomingItems": "Немає майбутніх завдань",
+    "customizeList": "Налаштувати список",
+    "listIcon": "Значок",
+    "listColor": "Колір",
+    "listDefault": "Типовий",
+    "save": "Зберегти"
 }

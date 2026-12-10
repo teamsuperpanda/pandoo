@@ -506,4 +506,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'कोई आगामी आइटम नहीं';
+
+  @override
+  String get customizeList => 'सूची अनुकूलित करें';
+
+  @override
+  String get listIcon => 'आइकन';
+
+  @override
+  String get listColor => 'रंग';
+
+  @override
+  String get listDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get save => 'सहेजें';
 }

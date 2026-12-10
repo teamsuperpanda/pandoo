@@ -129,5 +129,10 @@
     "todayTab": "Hôm nay",
     "upcomingTab": "Sắp tới",
     "nothingDueToday": "Hôm nay không có gì",
-    "noUpcomingItems": "Không có mục sắp tới"
+    "noUpcomingItems": "Không có mục sắp tới",
+    "customizeList": "Tùy chỉnh danh sách",
+    "listIcon": "Biểu tượng",
+    "listColor": "Màu",
+    "listDefault": "Mặc định",
+    "save": "Lưu"
 }

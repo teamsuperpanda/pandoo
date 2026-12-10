@@ -505,4 +505,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'ไม่มีรายการที่จะมาถึง';
+
+  @override
+  String get customizeList => 'ปรับแต่งรายการ';
+
+  @override
+  String get listIcon => 'ไอคอน';
+
+  @override
+  String get listColor => 'สี';
+
+  @override
+  String get listDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get save => 'บันทึก';
 }

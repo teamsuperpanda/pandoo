@@ -509,4 +509,19 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Geen komende items nie';
+
+  @override
+  String get customizeList => 'Pas lys aan';
+
+  @override
+  String get listIcon => 'Ikoon';
+
+  @override
+  String get listColor => 'Kleur';
+
+  @override
+  String get listDefault => 'Verstek';
+
+  @override
+  String get save => 'Stoor';
 }

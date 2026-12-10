@@ -509,4 +509,19 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Non hai elementos próximos';
+
+  @override
+  String get customizeList => 'Personalizar lista';
+
+  @override
+  String get listIcon => 'Icona';
+
+  @override
+  String get listColor => 'Cor';
+
+  @override
+  String get listDefault => 'Predeterminado';
+
+  @override
+  String get save => 'Gardar';
 }

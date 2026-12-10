@@ -129,5 +129,10 @@
     "todayTab": "আজ",
     "upcomingTab": "আসন্ন",
     "nothingDueToday": "আজ কিছু বাকি নেই",
-    "noUpcomingItems": "কোনো আসন্ন আইটেম নেই"
+    "noUpcomingItems": "কোনো আসন্ন আইটেম নেই",
+    "customizeList": "তালিকা কাস্টমাইজ করুন",
+    "listIcon": "আইকন",
+    "listColor": "রং",
+    "listDefault": "ডিফল্ট",
+    "save": "সংরক্ষণ"
 }

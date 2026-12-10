@@ -129,5 +129,10 @@
     "todayTab": "วันนี้",
     "upcomingTab": "กำลังจะมาถึง",
     "nothingDueToday": "ไม่มีรายการครบกำหนดวันนี้",
-    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง"
+    "noUpcomingItems": "ไม่มีรายการที่จะมาถึง",
+    "customizeList": "ปรับแต่งรายการ",
+    "listIcon": "ไอคอน",
+    "listColor": "สี",
+    "listDefault": "ค่าเริ่มต้น",
+    "save": "บันทึก"
 }

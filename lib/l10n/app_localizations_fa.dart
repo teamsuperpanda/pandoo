@@ -506,4 +506,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'موردی برای آینده نیست';
+
+  @override
+  String get customizeList => 'سفارشی‌سازی فهرست';
+
+  @override
+  String get listIcon => 'نماد';
+
+  @override
+  String get listColor => 'رنگ';
+
+  @override
+  String get listDefault => 'پیش‌فرض';
+
+  @override
+  String get save => 'ذخیره';
 }

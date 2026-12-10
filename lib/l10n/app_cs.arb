@@ -129,5 +129,10 @@
     "todayTab": "Dnes",
     "upcomingTab": "Nadcházející",
     "nothingDueToday": "Dnes nic není splatné",
-    "noUpcomingItems": "Žádné nadcházející položky"
+    "noUpcomingItems": "Žádné nadcházející položky",
+    "customizeList": "Přizpůsobit seznam",
+    "listIcon": "Ikona",
+    "listColor": "Barva",
+    "listDefault": "Výchozí",
+    "save": "Uložit"
 }

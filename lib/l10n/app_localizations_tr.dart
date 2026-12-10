@@ -505,4 +505,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noUpcomingItems => 'Yaklaşan öğe yok';
+
+  @override
+  String get customizeList => 'Listeyi özelleştir';
+
+  @override
+  String get listIcon => 'Simge';
+
+  @override
+  String get listColor => 'Renk';
+
+  @override
+  String get listDefault => 'Varsayılan';
+
+  @override
+  String get save => 'Kaydet';
 }

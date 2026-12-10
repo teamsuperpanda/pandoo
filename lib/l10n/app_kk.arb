@@ -129,5 +129,10 @@
     "todayTab": "Бүгін",
     "upcomingTab": "Алдағы",
     "nothingDueToday": "Бүгін ештеңе жоқ",
-    "noUpcomingItems": "Алдағы элементтер жоқ"
+    "noUpcomingItems": "Алдағы элементтер жоқ",
+    "customizeList": "Тізімді теңшеу",
+    "listIcon": "Белгіше",
+    "listColor": "Түс",
+    "listDefault": "Әдепкі",
+    "save": "Сақтау"
 }

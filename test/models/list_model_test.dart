@@ -125,6 +125,41 @@ void main() {
     expect(item.note, 'note');
   });
 
+  test('ListModelAdapter reads a record saved before icons and colours', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 3, 4]);
+    when(
+      reader.read(),
+    ).thenReturnInOrder(['Older list', <TodoItem>[], 0, false, 'list_older']);
+
+    final list = ListModelAdapter().read(reader);
+
+    expect(list.name, 'Older list');
+    expect(list.icon, isNull);
+    expect(list.color, isNull);
+    expect(list.hasStyle, isFalse);
+  });
+
+  test('ListModelAdapter reads the stored icon and colour', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 3, 4, 5, 6]);
+    when(reader.read()).thenReturnInOrder([
+      'Styled list',
+      <TodoItem>[],
+      0,
+      false,
+      'list_styled',
+      'star',
+      0xFF2196F3,
+    ]);
+
+    final list = ListModelAdapter().read(reader);
+
+    expect(list.icon, 'star');
+    expect(list.color, 0xFF2196F3);
+    expect(list.hasStyle, isTrue);
+  });
+
   group('ListModel', () {
     test('creates list model with required parameters', () {
       final list = ListModel(name: 'Test List', order: 0);
@@ -160,6 +195,46 @@ void main() {
       expect(list.order, equals(5));
       expect(list.items, equals(items));
       expect(list.pinned, isTrue);
+    });
+
+    test('copyWith sets an icon and a colour', () {
+      final list = ListModel(name: 'Plain', order: 0);
+
+      final styled = list.copyWith(icon: 'work', color: 0xFF9C27B0);
+
+      expect(styled.icon, 'work');
+      expect(styled.color, 0xFF9C27B0);
+      expect(styled.hasStyle, isTrue);
+      expect(list.hasStyle, isFalse);
+    });
+
+    test('copyWith keeps the style when the arguments are omitted', () {
+      final list = ListModel(
+        name: 'Styled',
+        order: 0,
+        icon: 'star',
+        color: 0xFF2196F3,
+      );
+
+      final renamed = list.copyWith(name: 'Renamed');
+
+      expect(renamed.icon, 'star');
+      expect(renamed.color, 0xFF2196F3);
+    });
+
+    test('copyWith clears the icon and the colour on request', () {
+      final list = ListModel(
+        name: 'Styled',
+        order: 0,
+        icon: 'star',
+        color: 0xFF2196F3,
+      );
+
+      final cleared = list.copyWith(clearIcon: true, clearColor: true);
+
+      expect(cleared.icon, isNull);
+      expect(cleared.color, isNull);
+      expect(cleared.hasStyle, isFalse);
     });
   });
 
