@@ -316,6 +316,9 @@ class AppLocalizationsMn extends AppLocalizations {
       'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
 
   @override
+  String get exportCalendar => 'Календарь экспортлох';
+
+  @override
   String get exportCsv => 'CSV экспортлох';
 
   @override

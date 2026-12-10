@@ -315,6 +315,9 @@ class AppLocalizationsAm extends AppLocalizations {
       'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
 
   @override
+  String get exportCalendar => 'የቀን መቁጠሪያ ላክ';
+
+  @override
   String get exportCsv => 'CSV ላክ';
 
   @override

@@ -316,6 +316,9 @@ class AppLocalizationsMr extends AppLocalizations {
       'आयात अयशस्वी झाले आणि तुमच्या आधीच्या याद्या पुनर्संचयित करता आल्या नाहीत. या आयातीपूर्वी Pandoo ने जतन केलेला बॅकअप आयात करा.';
 
   @override
+  String get exportCalendar => 'कॅलेंडर निर्यात करा';
+
+  @override
   String get exportCsv => 'CSV निर्यात करा';
 
   @override

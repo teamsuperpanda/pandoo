@@ -316,6 +316,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.';
 
   @override
+  String get exportCalendar => 'I-export ang kalendaryo';
+
+  @override
   String get exportCsv => 'I-export ang CSV';
 
   @override

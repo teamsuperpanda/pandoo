@@ -738,6 +738,12 @@ abstract class AppLocalizations {
   /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
   String get importRestoreFailedMessage;
 
+  /// No description provided for @exportCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Export calendar'**
+  String get exportCalendar;
+
   /// No description provided for @exportCsv.
   ///
   /// In en, this message translates to:

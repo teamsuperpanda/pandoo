@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Team Super Panda
 // SPDX-License-Identifier: MIT
 
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
@@ -8,16 +11,26 @@ import 'package:pandoo/core/agenda.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/ics_export.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
 /// Every open item due today, and the ones due in the next
 /// [upcomingWindowDays] days grouped by day, across all lists.
 class AgendaScreen extends StatefulWidget {
-  const AgendaScreen({super.key, this.clock});
+  const AgendaScreen({super.key, this.clock, this.exportIcs, this.shareIcs});
 
   /// The clock to read the day from; tests pin it, the app uses now.
   final DateTime Function()? clock;
+
+  /// Runs the calendar export. Defaults to [exportIcsCalendar]; tests replace
+  /// it so no file is written.
+  final Future<File> Function(Iterable<ListModel> lists)? exportIcs;
+
+  /// Hands the written file to the OS. Defaults to [shareIcsFile]; tests inject
+  /// a spy so no platform channel is touched.
+  final Future<void> Function(File file)? shareIcs;
 
   @override
   State<AgendaScreen> createState() => _AgendaScreenState();
@@ -44,6 +57,47 @@ class _AgendaScreenState extends State<AgendaScreen>
     if (state == AppLifecycleState.resumed) setState(() {});
   }
 
+  Future<void> _exportCalendar() async {
+    final l10n = context.l10n;
+    final File file;
+    try {
+      final lists = StorageService().getAllLists();
+      file =
+          await (widget.exportIcs ??
+              (Iterable<ListModel> lists) =>
+                  exportIcsCalendar(lists: lists))(lists);
+    } on Object catch (error) {
+      debugPrint('AgendaScreen failed to export calendar: $error');
+      if (mounted) {
+        showErrorSnackBar(
+          context,
+          title: l10n.exportCalendar,
+          message: l10n.csvFailedMessage,
+        );
+      }
+      return;
+    }
+    try {
+      await (widget.shareIcs ?? shareIcsFile)(file);
+    } on Object catch (error) {
+      debugPrint('AgendaScreen failed to share calendar: $error');
+      if (mounted) {
+        showErrorSnackBar(
+          context,
+          title: l10n.exportCalendar,
+          message: l10n.csvShareFailedMessage,
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
+    showAppSnackBar(
+      context,
+      title: l10n.exportCalendar,
+      message: l10n.backupSavedMessage(file.path),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -52,6 +106,14 @@ class _AgendaScreenState extends State<AgendaScreen>
       child: Scaffold(
         appBar: AppBar(
           title: Semantics(header: true, child: Text(l10n.agendaTitle)),
+          actions: [
+            IconButton(
+              key: const Key('exportCalendar'),
+              icon: const Icon(Icons.edit_calendar_outlined),
+              tooltip: l10n.exportCalendar,
+              onPressed: () => unawaited(_exportCalendar()),
+            ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.todayTab),

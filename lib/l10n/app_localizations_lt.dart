@@ -316,6 +316,9 @@ class AppLocalizationsLt extends AppLocalizations {
       'Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.';
 
   @override
+  String get exportCalendar => 'Eksportuoti kalendorių';
+
+  @override
   String get exportCsv => 'Eksportuoti CSV';
 
   @override

@@ -121,6 +121,7 @@
     "notificationPermissionMessage": "Pandoo can remind you when an item with a due time is due. Reminders stay on this device.",
     "notificationPermissionAction": "Turn on notifications",
     "agendaTitle": "Today and upcoming",
+    "exportCalendar": "Export calendar",
     "todayTab": "Today",
     "upcomingTab": "Upcoming",
     "nothingDueToday": "Nothing due today",

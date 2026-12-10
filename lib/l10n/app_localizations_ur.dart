@@ -315,6 +315,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'درآمد ناکام ہو گئی اور آپ کی پچھلی فہرستیں بحال نہیں ہو سکیں۔ وہ بیک اپ درآمد کریں جو Pandoo نے اس درآمد سے پہلے محفوظ کیا تھا۔';
 
   @override
+  String get exportCalendar => 'کیلنڈر برآمد کریں';
+
+  @override
   String get exportCsv => 'CSV برآمد کریں';
 
   @override

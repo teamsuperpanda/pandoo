@@ -316,6 +316,9 @@ class AppLocalizationsKk extends AppLocalizations {
       'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
 
   @override
+  String get exportCalendar => 'Күнтізбені экспорттау';
+
+  @override
   String get exportCsv => 'CSV экспорты';
 
   @override

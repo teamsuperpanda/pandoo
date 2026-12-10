@@ -316,6 +316,9 @@ class AppLocalizationsKa extends AppLocalizations {
       'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
 
   @override
+  String get exportCalendar => 'კალენდრის ექსპორტი';
+
+  @override
   String get exportCsv => 'CSV-ის ექსპორტი';
 
   @override

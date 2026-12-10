@@ -36,6 +36,7 @@ dev_dependencies:
   very_good_analysis: ^11.1.0
   mockito: ^5.8.1
   flutter_launcher_icons: ^0.14.4
+  icalendar_parser: ^2.1.0
 
 flutter:
   generate: true

@@ -315,6 +315,9 @@ class AppLocalizationsBn extends AppLocalizations {
       'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
 
   @override
+  String get exportCalendar => 'ক্যালেন্ডার রপ্তানি করুন';
+
+  @override
   String get exportCsv => 'CSV এক্সপোর্ট করুন';
 
   @override

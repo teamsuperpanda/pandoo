@@ -315,6 +315,9 @@ class AppLocalizationsHe extends AppLocalizations {
       'הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.';
 
   @override
+  String get exportCalendar => 'ייצוא יומן';
+
+  @override
   String get exportCsv => 'ייצוא CSV';
 
   @override

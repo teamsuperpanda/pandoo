@@ -316,6 +316,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Import gagal dan senarai terdahulu anda tidak dapat dipulihkan. Import sandaran yang disimpan Pandoo sebelum import ini.';
 
   @override
+  String get exportCalendar => 'Eksport kalendar';
+
+  @override
   String get exportCsv => 'Eksport CSV';
 
   @override

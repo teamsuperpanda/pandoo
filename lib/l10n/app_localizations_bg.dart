@@ -316,6 +316,9 @@ class AppLocalizationsBg extends AppLocalizations {
       'Импортирането се провали и предишните ви списъци не можаха да бъдат възстановени. Импортирайте резервното копие, което Pandoo запази преди това импортиране.';
 
   @override
+  String get exportCalendar => 'Експортиране на календар';
+
+  @override
   String get exportCsv => 'Експорт на CSV';
 
   @override

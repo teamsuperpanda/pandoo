@@ -315,6 +315,9 @@ class AppLocalizationsHr extends AppLocalizations {
       'Uvoz nije uspio i prethodne popise nije bilo moguće vratiti. Uvezi sigurnosnu kopiju koju je Pandoo spremio prije ovog uvoza.';
 
   @override
+  String get exportCalendar => 'Izvezi kalendar';
+
+  @override
   String get exportCsv => 'Izvezi CSV';
 
   @override

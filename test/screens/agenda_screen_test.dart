@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/ics_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 
 import '../helpers/widget_wrapper.dart';
@@ -219,6 +222,74 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('the export action shares a calendar of every dated item', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
+            TodoItem(id: 'eggs', text: 'Eggs', dueDate: DateTime(2026, 12, 12)),
+          ],
+        ),
+      );
+      final directory = Directory.systemTemp.createTempSync('pandoo_agenda_');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final file = File('${directory.path}/pandoo-calendar-2026-12-10.ics');
+      final exported = <Iterable<ListModel>>[];
+      final shared = <File>[];
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          AgendaScreen(
+            clock: () => now,
+            exportIcs: (lists) async {
+              exported.add(lists);
+              file.writeAsStringSync(buildIcsCalendar(lists, now: now));
+              return file;
+            },
+            shareIcs: (file) async => shared.add(file),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('exportCalendar')));
+      await tester.pumpAndSettle();
+
+      expect(exported.single.map((list) => list.name), ['Groceries']);
+      expect(shared, [file]);
+      expect(file.readAsStringSync(), contains('UID:milk@pandoo'));
+      expect(file.readAsStringSync(), contains('UID:eggs@pandoo'));
+      expect(find.text('Export calendar'), findsOneWidget);
+    });
+
+    testWidgets('a failed export reports it instead of sharing', (
+      tester,
+    ) async {
+      final shared = <File>[];
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          AgendaScreen(
+            clock: () => now,
+            exportIcs: (lists) => throw StateError('write failed'),
+            shareIcs: (file) async => shared.add(file),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('exportCalendar')));
+      await tester.pumpAndSettle();
+
+      expect(shared, isEmpty);
+      expect(
+        find.text('The file could not be written. Try again.'),
+        findsOneWidget,
+      );
     });
   });
 }

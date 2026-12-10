@@ -316,6 +316,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.';
 
   @override
+  String get exportCalendar => 'క్యాలెండర్ ఎగుమతి చేయండి';
+
+  @override
   String get exportCsv => 'CSV ఎగుమతి చేయి';
 
   @override

@@ -316,6 +316,9 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಆಮದು ವಿಫಲವಾಯಿತು ಮತ್ತು ನಿಮ್ಮ ಹಿಂದಿನ ಪಟ್ಟಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಆಮದಿಗೆ ಮೊದಲು Pandoo ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಿ.';
 
   @override
+  String get exportCalendar => 'ಕ್ಯಾಲೆಂಡರ್ ರಫ್ತು ಮಾಡಿ';
+
+  @override
   String get exportCsv => 'CSV ರಫ್ತು ಮಾಡಿ';
 
   @override

@@ -316,6 +316,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.';
 
   @override
+  String get exportCalendar => 'Agenda exporteren';
+
+  @override
   String get exportCsv => 'CSV exporteren';
 
   @override

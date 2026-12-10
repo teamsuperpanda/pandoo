@@ -316,6 +316,9 @@ class AppLocalizationsEt extends AppLocalizations {
       'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
 
   @override
+  String get exportCalendar => 'Ekspordi kalender';
+
+  @override
   String get exportCsv => 'Ekspordi CSV';
 
   @override

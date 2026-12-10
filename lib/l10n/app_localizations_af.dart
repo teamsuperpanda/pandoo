@@ -316,6 +316,9 @@ class AppLocalizationsAf extends AppLocalizations {
       'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
 
   @override
+  String get exportCalendar => 'Voer kalender uit';
+
+  @override
   String get exportCsv => 'Voer CSV uit';
 
   @override

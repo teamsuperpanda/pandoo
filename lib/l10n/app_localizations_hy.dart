@@ -316,6 +316,9 @@ class AppLocalizationsHy extends AppLocalizations {
       'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
 
   @override
+  String get exportCalendar => 'Արտահանել օրացույցը';
+
+  @override
   String get exportCsv => 'Արտահանել CSV';
 
   @override

@@ -315,6 +315,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get exportCalendar => 'Export calendar';
+
+  @override
   String get exportCsv => 'Export CSV';
 
   @override
@@ -652,6 +655,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get exportCalendar => 'Export calendar';
+
+  @override
   String get encryptExport => 'Encrypt export';
 
   @override
@@ -951,6 +957,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get exportCalendar => 'Export calendar';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -1254,6 +1263,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get exportCalendar => 'Export calendar';
+
+  @override
   String get encryptExport => 'Encrypt export';
 
   @override
@@ -1553,6 +1565,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get exportCalendar => 'Export calendar';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -1856,6 +1871,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
 
   @override
+  String get exportCalendar => 'Export calendar';
+
+  @override
   String get encryptExport => 'Encrypt export';
 
   @override
@@ -2155,6 +2173,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   @override
   String get importRestoreFailedMessage =>
       'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.';
+
+  @override
+  String get exportCalendar => 'Export calendar';
 
   @override
   String get encryptExport => 'Encrypt export';

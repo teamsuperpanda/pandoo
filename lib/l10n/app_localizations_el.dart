@@ -316,6 +316,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η εισαγωγή απέτυχε και οι προηγούμενες λίστες σας δεν μπόρεσαν να επαναφερθούν. Εισαγάγετε το αντίγραφο ασφαλείας που αποθήκευσε το Pandoo πριν από αυτήν την εισαγωγή.';
 
   @override
+  String get exportCalendar => 'Εξαγωγή ημερολογίου';
+
+  @override
   String get exportCsv => 'Εξαγωγή CSV';
 
   @override

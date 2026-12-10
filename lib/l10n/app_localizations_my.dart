@@ -316,6 +316,9 @@ class AppLocalizationsMy extends AppLocalizations {
       'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
 
   @override
+  String get exportCalendar => 'ပြက္ခဒိန် တင်ပို့ရန်';
+
+  @override
   String get exportCsv => 'CSV တင်ပို့ရန်';
 
   @override
