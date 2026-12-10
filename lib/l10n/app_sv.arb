@@ -115,5 +115,6 @@
     "priorityHigh": "Hög",
     "sortByPriority": "Sortera efter prioritet",
     "note": "Anteckning",
-    "searchIncludeNotes": "Sök i anteckningar"
+    "searchIncludeNotes": "Sök i anteckningar",
+    "dragToReorder": "Drag to reorder"
 }

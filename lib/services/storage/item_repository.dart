@@ -1,4 +1,5 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage/lists_store.dart';
 import 'package:pandoo/services/storage/storage_result.dart';
@@ -32,6 +33,10 @@ abstract interface class ItemRepository {
     ItemPriority priority,
   );
   Future<StorageResult> setNote(String listName, String itemId, String note);
+  Future<StorageResult> reorderItems(
+    String listName,
+    List<String> orderedItemIds,
+  );
 }
 
 class HiveItemRepository implements ItemRepository {
@@ -52,7 +57,10 @@ class HiveItemRepository implements ItemRepository {
         return const StorageRejected();
       }
       return await _store.guard(() async {
-        final updatedItems = [...list.items, TodoItem(text: trimmed)];
+        final updatedItems = [
+          ...list.items,
+          TodoItem(text: trimmed, order: _nextOrder(list.items)),
+        ];
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });
     });
@@ -132,6 +140,7 @@ class HiveItemRepository implements ItemRepository {
   /// Restores [item] into the underlying list at [index].
   ///
   /// Used by undo. The index is clamped so a concurrent change cannot throw.
+  /// Orders are rewritten compactly so the restored row lands at its slot.
   @override
   Future<StorageResult> restoreItem(String listName, TodoItem item, int index) {
     return _store.synchronized(() async {
@@ -141,7 +150,7 @@ class HiveItemRepository implements ItemRepository {
         final items = [...list.items]
           ..removeWhere((candidate) => candidate.id == item.id);
         items.insert(index.clamp(0, items.length), item);
-        await _box.put(list.id, list.copyWith(items: items));
+        await _box.put(list.id, list.copyWith(items: normalizedOrder(items)));
       });
     });
   }
@@ -261,5 +270,46 @@ class HiveItemRepository implements ItemRepository {
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });
     });
+  }
+
+  /// Rewrites the manual order of [listName]'s items to match
+  /// [orderedItemIds] and renumbers them 0..n-1 in one write.
+  ///
+  /// The ids must be exactly the list's item ids; anything else is rejected so
+  /// a stale row index from a rebuild cannot drop or duplicate an item.
+  @override
+  Future<StorageResult> reorderItems(
+    String listName,
+    List<String> orderedItemIds,
+  ) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      final byId = {for (final item in list.items) item.id: item};
+      if (orderedItemIds.length != byId.length ||
+          !orderedItemIds.every(byId.containsKey)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        await _box.put(
+          list.id,
+          list.copyWith(
+            items: normalizedOrder([
+              for (final id in orderedItemIds) byId[id]!,
+            ]),
+          ),
+        );
+      });
+    });
+  }
+
+  /// One past the highest position, so an added item lands at the end of the
+  /// manual order even when earlier deletes left gaps.
+  static int _nextOrder(Iterable<TodoItem> items) {
+    var next = 0;
+    for (final item in items) {
+      if (item.order >= next) next = item.order + 1;
+    }
+    return next;
   }
 }

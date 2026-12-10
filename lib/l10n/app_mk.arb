@@ -115,5 +115,6 @@
     "priorityHigh": "Висок",
     "sortByPriority": "Подреди по приоритет",
     "note": "Белешка",
-    "searchIncludeNotes": "Пребарај белешки"
+    "searchIncludeNotes": "Пребарај белешки",
+    "dragToReorder": "Drag to reorder"
 }

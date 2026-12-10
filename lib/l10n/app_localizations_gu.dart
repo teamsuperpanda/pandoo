@@ -466,4 +466,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'નોંધમાં શોધો';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

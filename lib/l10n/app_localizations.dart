@@ -1025,6 +1025,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search notes'**
   String get searchIncludeNotes;
+
+  /// No description provided for @dragToReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get dragToReorder;
 }
 
 class _AppLocalizationsDelegate

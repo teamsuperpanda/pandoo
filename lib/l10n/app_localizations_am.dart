@@ -465,4 +465,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'በማስታወሻዎች ውስጥ ፈልግ';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

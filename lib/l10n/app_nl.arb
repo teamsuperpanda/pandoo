@@ -115,5 +115,6 @@
     "priorityHigh": "Hoog",
     "sortByPriority": "Sorteren op prioriteit",
     "note": "Notitie",
-    "searchIncludeNotes": "Zoeken in notities"
+    "searchIncludeNotes": "Zoeken in notities",
+    "dragToReorder": "Drag to reorder"
 }

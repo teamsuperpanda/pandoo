@@ -716,4 +716,83 @@ void main() {
       expect(result, isA<StorageRejected>());
     });
   });
+
+  group('manual item order', () {
+    test('new items are appended after the highest order', () async {
+      await storage.addList('Test', items: ['A', 'B']);
+
+      await storage.addItemToList('Test', 'C');
+
+      final list = storage.getList('Test')!;
+      expect(list.items.map((item) => item.text), ['A', 'B', 'C']);
+      expect(list.items.map((item) => item.order), [0, 1, 2]);
+    });
+
+    test('a new item lands after a gap left by a delete', () async {
+      await storage.addList('Test', items: ['A', 'B', 'C']);
+      final removed = storage.getList('Test')!.items[2];
+      await storage.deleteItemFromList('Test', removed.id);
+
+      await storage.addItemToList('Test', 'D');
+
+      final added = storage.getList('Test')!.items.last;
+      expect(added.text, 'D');
+      expect(added.order, greaterThan(1));
+    });
+
+    test(
+      'reorderItems rewrites compact orders in the given sequence',
+      () async {
+        await storage.addList('Test', items: ['A', 'B', 'C']);
+        final byText = {
+          for (final item in storage.getList('Test')!.items) item.text: item.id,
+        };
+
+        final result = await storage.reorderItems('Test', [
+          byText['C']!,
+          byText['A']!,
+          byText['B']!,
+        ]);
+
+        expect(result, isA<StorageSuccess>());
+        final list = storage.getList('Test')!;
+        expect(list.items.map((item) => item.text), ['C', 'A', 'B']);
+        expect(list.items.map((item) => item.order), [0, 1, 2]);
+      },
+    );
+
+    test('reorderItems rejects ids that are not the whole list', () async {
+      await storage.addList('Test', items: ['A', 'B']);
+      final ids = storage.getList('Test')!.items.map((item) => item.id);
+
+      final short = await storage.reorderItems('Test', [ids.first]);
+      final unknown = await storage.reorderItems('Test', [...ids, 'unknown']);
+
+      expect(short, isA<StorageRejected>());
+      expect(unknown, isA<StorageRejected>());
+      expect(storage.getList('Test')!.items.map((item) => item.text), [
+        'A',
+        'B',
+      ]);
+    });
+
+    test('a completion toggle keeps every manual order', () async {
+      await storage.addList('Test', items: ['A', 'B', 'C']);
+      final byText = {
+        for (final item in storage.getList('Test')!.items) item.text: item.id,
+      };
+      await storage.reorderItems('Test', [
+        byText['B']!,
+        byText['A']!,
+        byText['C']!,
+      ]);
+
+      await storage.toggleItemCompletion('Test', byText['A']!);
+      await storage.toggleItemCompletion('Test', byText['A']!);
+
+      final list = storage.getList('Test')!;
+      expect(list.items.map((item) => item.text), ['B', 'A', 'C']);
+      expect(list.items.map((item) => item.order), [0, 1, 2]);
+    });
+  });
 }

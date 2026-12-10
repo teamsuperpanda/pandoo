@@ -468,4 +468,7 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Soek in notas';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

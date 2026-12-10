@@ -467,4 +467,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Pretraži bilješke';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

@@ -466,4 +466,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'نوٹس میں تلاش کریں';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

@@ -115,5 +115,6 @@
     "priorityHigh": "Hoch",
     "sortByPriority": "Nach Priorität sortieren",
     "note": "Notiz",
-    "searchIncludeNotes": "In Notizen suchen"
+    "searchIncludeNotes": "In Notizen suchen",
+    "dragToReorder": "Drag to reorder"
 }

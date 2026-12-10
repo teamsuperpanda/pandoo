@@ -465,4 +465,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'البحث في الملاحظات';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

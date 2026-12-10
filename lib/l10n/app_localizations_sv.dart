@@ -466,4 +466,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Sök i anteckningar';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

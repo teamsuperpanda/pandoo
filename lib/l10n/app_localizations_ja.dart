@@ -464,4 +464,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'メモを検索';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

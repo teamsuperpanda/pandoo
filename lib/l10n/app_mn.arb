@@ -115,5 +115,6 @@
     "priorityHigh": "Өндөр",
     "sortByPriority": "Ач холбогдлоор эрэмбэлэх",
     "note": "Тэмдэглэл",
-    "searchIncludeNotes": "Тэмдэглэлээс хайх"
+    "searchIncludeNotes": "Тэмдэглэлээс хайх",
+    "dragToReorder": "Drag to reorder"
 }

@@ -1724,4 +1724,163 @@ void main() {
       expect(find.text('Milk'), findsNothing);
     });
   });
+
+  group('DetailScreen manual order', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    List<String?> titles(WidgetTester tester) => tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.byType(ListTile),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((text) => text.data)
+        .toList();
+
+    Future<void> dragOnto(
+      WidgetTester tester,
+      String draggedId,
+      String targetText,
+    ) async {
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byKey(Key('dragHandle-$draggedId'))),
+      );
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.text(targetText)));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('rows follow the manual order, not the stored sequence', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'third', text: 'Third', order: 2),
+            TodoItem(id: 'first', text: 'First'),
+            TodoItem(id: 'second', text: 'Second', order: 1),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      expect(titles(tester), ['First', 'Second', 'Third']);
+    });
+
+    testWidgets('dragging a row rewrites and normalizes the order', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(id: 'bread', text: 'Bread', order: 1),
+            TodoItem(id: 'eggs', text: 'Eggs', order: 2),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await dragOnto(tester, 'milk', 'Eggs');
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.map((item) => item.text), ['Bread', 'Milk', 'Eggs']);
+      expect(items.map((item) => item.order), [0, 1, 2]);
+      expect(titles(tester), ['Bread', 'Milk', 'Eggs']);
+    });
+
+    testWidgets('a drag cannot pull a completed row into the open section', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(id: 'done', text: 'Done', order: 1, isCompleted: true),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await dragOnto(tester, 'done', 'Milk');
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.map((item) => item.text), ['Milk', 'Done']);
+      expect(items.map((item) => item.order), [0, 1]);
+      expect(titles(tester), ['Milk', 'Done']);
+    });
+
+    testWidgets('completing a row keeps every manual order', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(id: 'bread', text: 'Bread', order: 1),
+            TodoItem(id: 'done', text: 'Done', order: 2, isCompleted: true),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Milk'),
+        matching: find.byType(Checkbox),
+      );
+      await tester.tap(checkbox);
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Shopping')!.items;
+      expect(items.map((item) => item.order), [0, 1, 2]);
+      expect(titles(tester), ['Bread', 'Milk', 'Done']);
+    });
+
+    testWidgets('the drag handle disappears while a sort is active', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(id: 'bread', text: 'Bread', order: 1),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+      expect(find.byKey(const Key('dragHandle-milk')), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(CheckedPopupMenuItem<void>, 'Sort by priority'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('dragHandle-milk')), findsNothing);
+    });
+  });
 }

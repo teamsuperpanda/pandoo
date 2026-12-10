@@ -468,4 +468,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Išči po opombah';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

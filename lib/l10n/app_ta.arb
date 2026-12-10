@@ -115,5 +115,6 @@
     "priorityHigh": "அதிகம்",
     "sortByPriority": "முன்னுரிமை வாரியாக வரிசைப்படுத்து",
     "note": "குறிப்பு",
-    "searchIncludeNotes": "குறிப்புகளில் தேடு"
+    "searchIncludeNotes": "குறிப்புகளில் தேடு",
+    "dragToReorder": "Drag to reorder"
 }

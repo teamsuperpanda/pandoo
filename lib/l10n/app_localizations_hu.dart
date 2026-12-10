@@ -466,4 +466,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Keresés a jegyzetekben';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

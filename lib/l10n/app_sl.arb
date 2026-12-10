@@ -115,5 +115,6 @@
     "priorityHigh": "Visoka",
     "sortByPriority": "Razvrsti po prioriteti",
     "note": "Opomba",
-    "searchIncludeNotes": "Išči po opombah"
+    "searchIncludeNotes": "Išči po opombah",
+    "dragToReorder": "Drag to reorder"
 }

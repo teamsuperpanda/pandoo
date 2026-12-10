@@ -468,4 +468,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'In Notizen suchen';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

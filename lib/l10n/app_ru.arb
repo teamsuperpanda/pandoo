@@ -115,5 +115,6 @@
     "priorityHigh": "Высокий",
     "sortByPriority": "Сортировать по приоритету",
     "note": "Заметка",
-    "searchIncludeNotes": "Искать в заметках"
+    "searchIncludeNotes": "Искать в заметках",
+    "dragToReorder": "Drag to reorder"
 }

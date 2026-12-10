@@ -228,5 +228,6 @@
     "priorityHigh": "High",
     "sortByPriority": "Sort by priority",
     "note": "Note",
-    "searchIncludeNotes": "Search notes"
+    "searchIncludeNotes": "Search notes",
+    "dragToReorder": "Drag to reorder"
 }

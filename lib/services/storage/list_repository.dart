@@ -53,10 +53,10 @@ class HiveListRepository implements ListRepository {
           name: trimmed,
           order: unpinnedCount,
           items: [
-            for (final item in items)
+            for (final (index, item) in items.indexed)
               if (item.trim().isNotEmpty &&
                   item.trim().length <= TodoItem.maxTextLength)
-                TodoItem(text: item.trim()),
+                TodoItem(text: item.trim(), order: index),
           ],
         );
         await _box.put(list.id, list);

@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
+
+import '../widgets/helpers/mock_box.dart';
 
 void main() {
   test('walks versions in order and persists each one', () async {
@@ -109,4 +112,49 @@ void main() {
       await migrations[6]!();
     },
   );
+
+  group('the order migration', () {
+    test('numbers each list by its current insertion order', () async {
+      final box = MockBox();
+      await box.putList(
+        ListModel(
+          name: 'Groceries',
+          order: 0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+            TodoItem(text: 'Eggs'),
+          ],
+        ),
+      );
+      final migrations = buildSchemaMigrations(listsBox: () => box);
+
+      await migrations[7]!();
+
+      final items = box.values.single.items;
+      expect(items.map((item) => item.text), ['Milk', 'Bread', 'Eggs']);
+      expect(items.map((item) => item.order), [0, 1, 2]);
+    });
+
+    test('is idempotent', () async {
+      final box = MockBox();
+      await box.putList(
+        ListModel(
+          name: 'Groceries',
+          order: 0,
+          items: [
+            TodoItem(text: 'Milk'),
+            TodoItem(text: 'Bread'),
+          ],
+        ),
+      );
+      final migrations = buildSchemaMigrations(listsBox: () => box);
+
+      await migrations[7]!();
+      final first = box.values.single.items.map((item) => item.order).toList();
+      await migrations[7]!();
+
+      expect(box.values.single.items.map((item) => item.order), first);
+    });
+  });
 }

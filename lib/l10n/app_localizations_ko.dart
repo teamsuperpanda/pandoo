@@ -463,4 +463,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => '메모 검색';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

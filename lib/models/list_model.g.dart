@@ -72,13 +72,14 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       hasDueTime: fields[6] as bool? ?? false,
       priorityIndex: fields[7] as int? ?? 0,
       note: fields[8] as String? ?? '',
+      order: fields[9] as int? ?? 0,
     );
   }
 
   @override
   void write(BinaryWriter writer, TodoItem obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -96,7 +97,9 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..writeByte(7)
       ..write(obj.priorityIndex)
       ..writeByte(8)
-      ..write(obj.note);
+      ..write(obj.note)
+      ..writeByte(9)
+      ..write(obj.order);
   }
 
   @override

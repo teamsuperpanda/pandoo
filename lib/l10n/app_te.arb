@@ -115,5 +115,6 @@
     "priorityHigh": "ఎక్కువ",
     "sortByPriority": "ప్రాధాన్యత ప్రకారం క్రమబద్ధీకరించు",
     "note": "గమనిక",
-    "searchIncludeNotes": "గమనికల్లో వెతకండి"
+    "searchIncludeNotes": "గమనికల్లో వెతకండి",
+    "dragToReorder": "Drag to reorder"
 }

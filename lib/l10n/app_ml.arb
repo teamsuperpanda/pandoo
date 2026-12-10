@@ -115,5 +115,6 @@
     "priorityHigh": "ഉയർന്നത്",
     "sortByPriority": "മുൻഗണന അനുസരിച്ച് അടുക്കുക",
     "note": "കുറിപ്പ്",
-    "searchIncludeNotes": "കുറിപ്പുകളിൽ തിരയുക"
+    "searchIncludeNotes": "കുറിപ്പുകളിൽ തിരയുക",
+    "dragToReorder": "Drag to reorder"
 }

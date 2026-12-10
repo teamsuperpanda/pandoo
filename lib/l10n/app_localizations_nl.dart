@@ -468,4 +468,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Zoeken in notities';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

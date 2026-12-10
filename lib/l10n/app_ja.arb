@@ -115,5 +115,6 @@
     "priorityHigh": "高",
     "sortByPriority": "優先度で並べ替え",
     "note": "メモ",
-    "searchIncludeNotes": "メモを検索"
+    "searchIncludeNotes": "メモを検索",
+    "dragToReorder": "Drag to reorder"
 }

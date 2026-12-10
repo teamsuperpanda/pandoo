@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:pandoo/core/due_date.dart';
+import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/priority.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
@@ -648,6 +649,9 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) {
+    if (!widget.sortByPriority && !widget.sortByDueDate) {
+      return sortedByOrder(items);
+    }
     var ordered = items;
     if (widget.sortByPriority) ordered = sortedByPriority(ordered);
     if (widget.sortByDueDate) ordered = sortedByDueDate(ordered);
@@ -774,7 +778,7 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   Widget _buildTile(TodoItem item) {
-    return _TodoItemTile(
+    final tile = _TodoItemTile(
       key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
       title: item.text,
       isCompleted: item.isCompleted,
@@ -784,6 +788,7 @@ class _TodoListViewState extends State<_TodoListView> {
       note: item.note,
       isNoteExpanded: _expandedNotes.contains(item.id),
       onToggleNote: () => _toggleNote(item.id),
+      dragHandle: _canReorder ? _buildDragHandle(item) : null,
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -795,6 +800,89 @@ class _TodoListViewState extends State<_TodoListView> {
           _setDueDate(item, dueDate, hasTime: hasTime),
       onSetPriority: (priority) => _setPriority(item, priority),
     );
+    if (!_canReorder) return tile;
+    return DragTarget<String>(
+      onWillAcceptWithDetails: (details) => _canDropOn(details.data, item.id),
+      onAcceptWithDetails: (details) =>
+          unawaited(_moveItem(details.data, item.id)),
+      builder: (context, candidate, rejected) => tile,
+    );
+  }
+
+  /// Manual drag order only applies while the list shows it. A due-date or
+  /// priority sort, or a search result, has no single insertion point.
+  bool get _canReorder =>
+      !widget.sortByDueDate &&
+      !widget.sortByPriority &&
+      widget.searchQuery.trim().isEmpty;
+
+  Widget _buildDragHandle(TodoItem item) {
+    final handle = Tooltip(
+      message: context.l10n.dragToReorder,
+      child: Icon(
+        Icons.drag_handle,
+        key: Key('dragHandle-${item.id}'),
+        size: 20,
+      ),
+    );
+    return Draggable<String>(
+      data: item.id,
+      feedback: Material(
+        elevation: 4,
+        borderRadius: BorderRadius.circular(8),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 240),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Text(item.text, maxLines: 1),
+          ),
+        ),
+      ),
+      childWhenDragging: Opacity(opacity: 0.3, child: handle),
+      child: handle,
+    );
+  }
+
+  bool _canDropOn(String draggedId, String targetId) {
+    if (draggedId == targetId) return false;
+    TodoItem? dragged;
+    TodoItem? target;
+    for (final item in _items) {
+      if (item.id == draggedId) dragged = item;
+      if (item.id == targetId) target = item;
+    }
+    if (dragged == null || target == null) return false;
+    return dragged.isCompleted == target.isCompleted;
+  }
+
+  /// Moves [draggedId] to [targetId]'s slot and rewrites the whole list's
+  /// order compactly. Hidden rows keep their slots, and a completed row is
+  /// refused a slot in the open section (and vice versa).
+  Future<void> _moveItem(String draggedId, String targetId) async {
+    if (!_canDropOn(draggedId, targetId)) return;
+    final list = widget.storage.getList(widget.listTitle);
+    if (list == null) return;
+    final fullIds = [for (final item in sortedByOrder(list.items)) item.id];
+    final visibleIds = [for (final item in _items) item.id];
+    if (!visibleIds.contains(draggedId) || !visibleIds.contains(targetId)) {
+      return;
+    }
+
+    final reordered = [...visibleIds]..remove(draggedId);
+    reordered.insert(reordered.indexOf(targetId), draggedId);
+    final visible = visibleIds.toSet();
+    var next = 0;
+    final merged = <String>[
+      for (final id in fullIds)
+        if (visible.contains(id)) reordered[next++] else id,
+    ];
+
+    final result = await widget.storage.reorderItems(widget.listTitle, merged);
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return;
+    }
+    unawaited(HapticFeedback.mediumImpact());
   }
 
   Future<bool> _setPriority(TodoItem item, ItemPriority priority) async {
@@ -1059,6 +1147,7 @@ class _TodoItemTile extends StatefulWidget {
     required this.onToggleNote,
     required this.onSetDueDate,
     required this.onSetPriority,
+    this.dragHandle,
     this.dueDate,
     this.hasDueTime = false,
     this.priority = ItemPriority.none,
@@ -1074,6 +1163,10 @@ class _TodoItemTile extends StatefulWidget {
   final ItemPriority priority;
   final String note;
   final bool isNoteExpanded;
+
+  /// The manual-order drag handle, shown only while the list is in manual
+  /// order.
+  final Widget? dragHandle;
   final String itemId;
   final String listTitle;
   final StorageService storage;
@@ -1606,11 +1699,14 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 ),
                 subtitle: _buildSubtitle(context, completed, theme),
                 trailing:
-                    widget.note.isEmpty && widget.priority == ItemPriority.none
+                    widget.dragHandle == null &&
+                        widget.note.isEmpty &&
+                        widget.priority == ItemPriority.none
                     ? null
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          ?widget.dragHandle,
                           if (widget.note.isNotEmpty)
                             IconButton(
                               key: Key('noteToggle-${widget.itemId}'),

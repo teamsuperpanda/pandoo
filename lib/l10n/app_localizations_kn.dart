@@ -467,4 +467,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

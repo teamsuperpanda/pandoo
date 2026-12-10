@@ -114,5 +114,6 @@
     "priorityHigh": "גבוהה",
     "sortByPriority": "מיון לפי עדיפות",
     "note": "הערה",
-    "searchIncludeNotes": "חיפוש בהערות"
+    "searchIncludeNotes": "חיפוש בהערות",
+    "dragToReorder": "Drag to reorder"
 }

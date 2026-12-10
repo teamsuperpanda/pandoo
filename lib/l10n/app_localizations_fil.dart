@@ -466,4 +466,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Maghanap sa mga tala';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

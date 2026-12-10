@@ -115,5 +115,6 @@
     "priorityHigh": "ከፍተኛ",
     "sortByPriority": "በቅድሚያ ደረጃ አስተካክል",
     "note": "ማስታወሻ",
-    "searchIncludeNotes": "በማስታወሻዎች ውስጥ ፈልግ"
+    "searchIncludeNotes": "በማስታወሻዎች ውስጥ ፈልግ",
+    "dragToReorder": "Drag to reorder"
 }

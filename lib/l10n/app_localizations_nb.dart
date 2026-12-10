@@ -466,4 +466,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Søk i notater';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

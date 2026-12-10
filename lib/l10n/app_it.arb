@@ -115,5 +115,6 @@
     "priorityHigh": "Alta",
     "sortByPriority": "Ordina per priorità",
     "note": "Nota",
-    "searchIncludeNotes": "Cerca nelle note"
+    "searchIncludeNotes": "Cerca nelle note",
+    "dragToReorder": "Drag to reorder"
 }

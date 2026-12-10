@@ -115,5 +115,6 @@
     "priorityHigh": "สูง",
     "sortByPriority": "เรียงตามลำดับความสำคัญ",
     "note": "บันทึก",
-    "searchIncludeNotes": "ค้นหาในบันทึก"
+    "searchIncludeNotes": "ค้นหาในบันทึก",
+    "dragToReorder": "Drag to reorder"
 }

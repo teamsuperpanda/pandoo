@@ -466,4 +466,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'جستجو در یادداشت‌ها';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

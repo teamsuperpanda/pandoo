@@ -468,4 +468,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Жазбалардан іздеу';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

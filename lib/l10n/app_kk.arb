@@ -115,5 +115,6 @@
     "priorityHigh": "Жоғары",
     "sortByPriority": "Басымдық бойынша сұрыптау",
     "note": "Жазба",
-    "searchIncludeNotes": "Жазбалардан іздеу"
+    "searchIncludeNotes": "Жазбалардан іздеу",
+    "dragToReorder": "Drag to reorder"
 }

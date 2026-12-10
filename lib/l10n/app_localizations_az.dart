@@ -467,4 +467,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'Qeydlərdə axtar';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }

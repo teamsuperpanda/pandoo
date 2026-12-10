@@ -423,6 +423,89 @@ void main() {
       expect(parsed.lists.single.items.single.priority, ItemPriority.high);
     });
 
+    test('round-trips the manual item order', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Ordered',
+            order: 0,
+            items: [
+              TodoItem(text: 'Milk', order: 1),
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['order'], 1);
+      expect((exported.last as Map)['order'], 0);
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(items.first.text, 'Milk');
+      expect(items.first.order, 1);
+      expect(items.last.order, 0);
+    });
+
+    test('imports a backup written before item order as the sequence', () {
+      final document = {
+        'schemaVersion': 5,
+        'hiveSchemaVersion': 6,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+              {'id': 'item-bread', 'text': 'Bread', 'isCompleted': false},
+            ],
+          },
+        ],
+      };
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+
+      expect(items.map((item) => item.text), ['Milk', 'Bread']);
+      expect(items.map((item) => item.order), [0, 1]);
+    });
+
+    test('rejects an item order that is not a number', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Ordered',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'order': 'first',
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('still imports a date-only due date saved as an instant', () {
       final due = DateTime(2026, 12, 9, 14, 30);
       final document = <String, Object?>{

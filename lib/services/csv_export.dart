@@ -15,13 +15,15 @@ import 'package:share_plus/share_plus.dart';
 
 /// Columns written by [buildListCsv]: the text, whether it is completed, the
 /// due date (a calendar date when it has no time, an ISO 8601 UTC instant when
-/// it does, empty when there is none), the priority name and the note.
+/// it does, empty when there is none), the priority name, the note and the
+/// manual order.
 const List<String> csvHeader = [
   'text',
   'completed',
   'dueDate',
   'priority',
   'note',
+  'order',
 ];
 
 /// Byte order mark so Excel detects UTF-8 instead of the local codepage.
@@ -39,6 +41,7 @@ String buildListCsv(ListModel list) {
           serializeDueDate(item.dueDate, hasTime: item.hasDueTime) ?? '',
           item.priority.name,
           item.note,
+          '${item.order}',
         ],
   ];
   return '${rows.map((row) => row.map(_quoteField).join(',')).join('\r\n')}\r\n';

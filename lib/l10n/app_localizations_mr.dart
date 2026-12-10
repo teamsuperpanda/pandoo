@@ -467,4 +467,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get searchIncludeNotes => 'टिपांमध्ये शोधा';
+
+  @override
+  String get dragToReorder => 'Drag to reorder';
 }
