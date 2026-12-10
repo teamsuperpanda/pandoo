@@ -1,4 +1,6 @@
-What's new in version 2.5.0:
+Pandoo is now open source under the MIT license (November 2026).
+
+What's new:
 • Pin your most-used lists and reorder them however you like.
 • Search items in any list to find what you need fast.
 • Swipe to delete individual todo items.
