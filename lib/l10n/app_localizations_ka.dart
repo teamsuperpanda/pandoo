@@ -479,4 +479,14 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ტეგები ჯერ არ არის';
+
+  @override
+  String get notificationPermissionTitle => 'ვადის შეხსენებების ჩართვა';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo შეგახსენებთ, როცა დროის მქონე ელემენტის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.';
+
+  @override
+  String get notificationPermissionAction => 'შეტყობინებების ჩართვა';
 }

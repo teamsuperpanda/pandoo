@@ -119,5 +119,8 @@
     "dragToReorder": "ለመደርደር ይጎትቱ",
     "tags": "መለያዎች",
     "addTagsHint": "መለያዎችን በነጠላ ሰረዞች ለያዩ በመጨመር ያክሉ",
-    "noTagsYet": "እስካሁን ምንም መለያ የለም"
+    "noTagsYet": "እስካሁን ምንም መለያ የለም",
+    "notificationPermissionTitle": "የመጨረሻ ቀን ማስታወሻዎችን አብራ",
+    "notificationPermissionMessage": "Pandoo የመጨረሻ ሰዓት ያለው ንጥል ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።",
+    "notificationPermissionAction": "ማሳወቂያዎችን አብራ"
 }

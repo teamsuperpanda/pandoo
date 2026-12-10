@@ -478,4 +478,14 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'હજી કોઈ ટૅગ નથી';
+
+  @override
+  String get notificationPermissionTitle => 'ડ્યુ તારીખની યાદો ચાલુ કરો';
+
+  @override
+  String get notificationPermissionMessage =>
+      'સમય સાથેની કોઈ આઇટમનો સમય આવે ત્યારે Pandoo તમને યાદ કરાવી શકે છે. યાદો આ ઉપકરણ પર જ રહે છે.';
+
+  @override
+  String get notificationPermissionAction => 'સૂચનાઓ ચાલુ કરો';
 }

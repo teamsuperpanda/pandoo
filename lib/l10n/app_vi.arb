@@ -119,5 +119,8 @@
     "dragToReorder": "Kéo để sắp xếp lại",
     "tags": "Thẻ",
     "addTagsHint": "Thêm thẻ, phân tách bằng dấu phẩy",
-    "noTagsYet": "Chưa có thẻ nào"
+    "noTagsYet": "Chưa có thẻ nào",
+    "notificationPermissionTitle": "Bật nhắc nhở ngày đến hạn",
+    "notificationPermissionMessage": "Pandoo có thể nhắc bạn khi đến giờ của một mục có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.",
+    "notificationPermissionAction": "Bật thông báo"
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "اسحب لإعادة الترتيب",
     "tags": "الوسوم",
     "addTagsHint": "أضف وسومًا مفصولة بفواصل",
-    "noTagsYet": "لا توجد وسوم بعد"
+    "noTagsYet": "لا توجد وسوم بعد",
+    "notificationPermissionTitle": "تشغيل تذكيرات تاريخ الاستحقاق",
+    "notificationPermissionMessage": "يمكن أن يذكّرك Pandoo عند حلول موعد عنصر له وقت استحقاق. تبقى التذكيرات على هذا الجهاز.",
+    "notificationPermissionAction": "تشغيل الإشعارات"
 }

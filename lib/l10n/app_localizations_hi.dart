@@ -478,4 +478,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noTagsYet => 'अभी कोई टैग नहीं';
+
+  @override
+  String get notificationPermissionTitle => 'देय तिथि अनुस्मारक चालू करें';
+
+  @override
+  String get notificationPermissionMessage =>
+      'जब समय वाले किसी आइटम का समय आए तो Pandoo आपको याद दिला सकता है। अनुस्मारक इस डिवाइस पर ही रहते हैं।';
+
+  @override
+  String get notificationPermissionAction => 'सूचनाएँ चालू करें';
 }

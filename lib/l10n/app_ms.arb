@@ -119,5 +119,8 @@
     "dragToReorder": "Seret untuk menyusun semula",
     "tags": "Tag",
     "addTagsHint": "Tambah tag dipisahkan dengan koma",
-    "noTagsYet": "Belum ada tag"
+    "noTagsYet": "Belum ada tag",
+    "notificationPermissionTitle": "Hidupkan peringatan tarikh akhir",
+    "notificationPermissionMessage": "Pandoo boleh mengingatkan anda apabila tiba masa item yang mempunyai masa. Peringatan kekal pada peranti ini.",
+    "notificationPermissionAction": "Hidupkan pemberitahuan"
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "क्रम बदलण्यासाठी ओढा",
     "tags": "टॅग",
     "addTagsHint": "स्वल्पविरामांनी वेगळे करून टॅग जोडा",
-    "noTagsYet": "अजून टॅग नाहीत"
+    "noTagsYet": "अजून टॅग नाहीत",
+    "notificationPermissionTitle": "देय तारखेच्या स्मरणपत्रांची सुरुवात करा",
+    "notificationPermissionMessage": "वेळ असलेल्या आयटमची वेळ आल्यावर Pandoo तुम्हाला आठवण करून देऊ शकते. स्मरणपत्रे याच डिव्हाइसवर राहतात.",
+    "notificationPermissionAction": "सूचना सुरू करा"
 }

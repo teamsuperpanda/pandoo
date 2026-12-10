@@ -480,4 +480,15 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Oraindik ez dago etiketarik';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Aktibatu epemugarako gogorarazpenak';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo-k gogorarazi diezazuke ordua duen elementu bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.';
+
+  @override
+  String get notificationPermissionAction => 'Aktibatu jakinarazpenak';
 }

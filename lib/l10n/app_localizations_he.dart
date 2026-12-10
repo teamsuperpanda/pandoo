@@ -477,4 +477,14 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get noTagsYet => 'אין תגיות עדיין';
+
+  @override
+  String get notificationPermissionTitle => 'הפעל תזכורות לתאריך יעד';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo יכול להזכיר לך כשמגיע הזמן של פריט עם שעה. התזכורות נשארות במכשיר הזה.';
+
+  @override
+  String get notificationPermissionAction => 'הפעל התראות';
 }

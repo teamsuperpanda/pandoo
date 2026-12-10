@@ -119,5 +119,8 @@
     "dragToReorder": "Ретін өзгерту үшін сүйреңіз",
     "tags": "Тегтер",
     "addTagsHint": "Тегтерді үтірмен бөліп қосыңыз",
-    "noTagsYet": "Әзірге тегтер жоқ"
+    "noTagsYet": "Әзірге тегтер жоқ",
+    "notificationPermissionTitle": "Мерзім еске салғыштарын қосу",
+    "notificationPermissionMessage": "Pandoo уақыты бар элементтің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.",
+    "notificationPermissionAction": "Хабарламаларды қосу"
 }

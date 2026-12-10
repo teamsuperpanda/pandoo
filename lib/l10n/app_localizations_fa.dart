@@ -478,4 +478,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'هنوز برچسبی وجود ندارد';
+
+  @override
+  String get notificationPermissionTitle => 'روشن کردن یادآورهای سررسید';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo می‌تواند وقتی زمان یک مورد با ساعت فرامی‌رسد به شما یادآوری کند. یادآورها روی این دستگاه می‌مانند.';
+
+  @override
+  String get notificationPermissionAction => 'روشن کردن اعلان‌ها';
 }

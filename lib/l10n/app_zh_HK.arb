@@ -119,5 +119,8 @@
     "dragToReorder": "拖曳以重新排序",
     "tags": "標籤",
     "addTagsHint": "新增標籤，以逗號分隔",
-    "noTagsYet": "還沒有標籤"
+    "noTagsYet": "還沒有標籤",
+    "notificationPermissionTitle": "開啟到期提醒",
+    "notificationPermissionMessage": "當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。",
+    "notificationPermissionAction": "開啟通知"
 }

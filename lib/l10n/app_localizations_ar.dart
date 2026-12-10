@@ -477,4 +477,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noTagsYet => 'لا توجد وسوم بعد';
+
+  @override
+  String get notificationPermissionTitle => 'تشغيل تذكيرات تاريخ الاستحقاق';
+
+  @override
+  String get notificationPermissionMessage =>
+      'يمكن أن يذكّرك Pandoo عند حلول موعد عنصر له وقت استحقاق. تبقى التذكيرات على هذا الجهاز.';
+
+  @override
+  String get notificationPermissionAction => 'تشغيل الإشعارات';
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "Vilkite, kad pakeistumėte tvarką",
     "tags": "Žymos",
     "addTagsHint": "Pridėkite žymas, atskirtas kableliais",
-    "noTagsYet": "Žymų dar nėra"
+    "noTagsYet": "Žymų dar nėra",
+    "notificationPermissionTitle": "Įjungti terminų priminimus",
+    "notificationPermissionMessage": "Pandoo gali priminti, kai ateina laiką turinčio elemento laikas. Priminimai lieka šiame įrenginyje.",
+    "notificationPermissionAction": "Įjungti pranešimus"
 }

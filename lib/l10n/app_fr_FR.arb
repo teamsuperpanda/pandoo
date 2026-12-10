@@ -119,5 +119,8 @@
     "dragToReorder": "Faire glisser pour réorganiser",
     "tags": "Étiquettes",
     "addTagsHint": "Ajoutez des étiquettes séparées par des virgules",
-    "noTagsYet": "Aucune étiquette pour l'instant"
+    "noTagsYet": "Aucune étiquette pour l'instant",
+    "notificationPermissionTitle": "Activer les rappels d'échéance",
+    "notificationPermissionMessage": "Pandoo peut vous rappeler l'échéance d'un élément avec une heure. Les rappels restent sur cet appareil.",
+    "notificationPermissionAction": "Activer les notifications"
 }

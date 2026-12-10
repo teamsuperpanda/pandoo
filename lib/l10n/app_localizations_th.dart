@@ -477,4 +477,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ยังไม่มีแท็ก';
+
+  @override
+  String get notificationPermissionTitle => 'เปิดการเตือนวันครบกำหนด';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo สามารถเตือนคุณเมื่อถึงเวลาของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
+
+  @override
+  String get notificationPermissionAction => 'เปิดการแจ้งเตือน';
 }

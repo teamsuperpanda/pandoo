@@ -480,4 +480,15 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Nog geen etikette nie';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Skakel herinneringe vir sperdatums aan';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo kan jou herinner wanneer \'n item met \'n spertyd op die sperdatum is. Herinneringe bly op hierdie toestel.';
+
+  @override
+  String get notificationPermissionAction => 'Skakel kennisgewings aan';
 }

@@ -478,4 +478,15 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Ingen mærker endnu';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Slå på påmindelser for forfaldsdato';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo kan minde dig om, når tiden for et element med et klokkeslæt kommer. Påmindelser bliver på denne enhed.';
+
+  @override
+  String get notificationPermissionAction => 'Slå notifikationer til';
 }

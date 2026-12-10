@@ -479,4 +479,14 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Još nema oznaka';
+
+  @override
+  String get notificationPermissionTitle => 'Uključi podsjetnike za rokove';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo vas može podsjetiti kada dođe vrijeme stavke s vremenom. Podsjetnici ostaju na ovom uređaju.';
+
+  @override
+  String get notificationPermissionAction => 'Uključi obavijesti';
 }

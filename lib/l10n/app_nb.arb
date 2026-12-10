@@ -119,5 +119,8 @@
     "dragToReorder": "Dra for å endre rekkefølge",
     "tags": "Etiketter",
     "addTagsHint": "Legg til etiketter atskilt med komma",
-    "noTagsYet": "Ingen etiketter ennå"
+    "noTagsYet": "Ingen etiketter ennå",
+    "notificationPermissionTitle": "Slå på påminnelser for forfallsdato",
+    "notificationPermissionMessage": "Pandoo kan minne deg på når tiden for et element med klokkeslett kommer. Påminnelser blir på denne enheten.",
+    "notificationPermissionAction": "Slå på varsler"
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "Повлечете за прередување",
     "tags": "Ознаки",
     "addTagsHint": "Додајте ознаки одделени со запирки",
-    "noTagsYet": "Сè уште нема ознаки"
+    "noTagsYet": "Сè уште нема ознаки",
+    "notificationPermissionTitle": "Вклучи потсетници за рокови",
+    "notificationPermissionMessage": "Pandoo може да ве потсети кога доаѓа времето на ставка со време. Потсетниците остануваат на овој уред.",
+    "notificationPermissionAction": "Вклучи известувања"
 }

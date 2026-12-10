@@ -27,6 +27,7 @@ pandoo/
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
+│   │   ├── notification_permission_dialog.dart # Due reminder permission explanation
 │   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
 │   │   └── settings/                # Settings bottom sheet pieces
 │   │       ├── settings_section.dart        # Section heading and shared field padding
@@ -66,6 +67,10 @@ pandoo/
 │   │   │   └── storage_result.dart  # StorageResult outcomes and LibraryRestoreException
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
+│   │   ├── notifications/
+│   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
+│   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
+│   │   │   └── notification_service.dart  # Which items get a reminder, and tap to list routing
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations

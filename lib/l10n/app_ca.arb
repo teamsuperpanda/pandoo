@@ -119,5 +119,8 @@
     "dragToReorder": "Arrossega per reordenar",
     "tags": "Etiquetes",
     "addTagsHint": "Afegeix etiquetes separades per comes",
-    "noTagsYet": "Encara no hi ha etiquetes"
+    "noTagsYet": "Encara no hi ha etiquetes",
+    "notificationPermissionTitle": "Activa els recordatoris de data límit",
+    "notificationPermissionMessage": "Pandoo et pot recordar quan arriba l'hora d'un element amb hora de venciment. Els recordatoris es queden en aquest dispositiu.",
+    "notificationPermissionAction": "Activa les notificacions"
 }

@@ -478,4 +478,15 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get noTagsYet => 'တဂ်များ မရှိသေးပါ';
+
+  @override
+  String get notificationPermissionTitle =>
+      'သတ်မှတ်ရက်သတိပေးချက်များကို ဖွင့်ပါ';
+
+  @override
+  String get notificationPermissionMessage =>
+      'အချိန်ပါသော အကြောင်းအရာတစ်ခု၏ အချိန်ရောက်သောအခါ Pandoo က သင့်ကို သတိပေးနိုင်သည်။ သတိပေးချက်များသည် ဤစက်ပစ္စည်းပေါ်တွင်သာ ရှိသည်။';
+
+  @override
+  String get notificationPermissionAction => 'အသိပေးချက်များကို ဖွင့်ပါ';
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "Trascina per riordinare",
     "tags": "Etichette",
     "addTagsHint": "Aggiungi etichette separate da virgole",
-    "noTagsYet": "Ancora nessuna etichetta"
+    "noTagsYet": "Ancora nessuna etichetta",
+    "notificationPermissionTitle": "Attiva i promemoria per le scadenze",
+    "notificationPermissionMessage": "Pandoo può ricordarti quando arriva l'ora di un elemento con un orario. I promemoria restano su questo dispositivo.",
+    "notificationPermissionAction": "Attiva le notifiche"
 }

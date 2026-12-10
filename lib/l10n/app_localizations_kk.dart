@@ -480,4 +480,14 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Әзірге тегтер жоқ';
+
+  @override
+  String get notificationPermissionTitle => 'Мерзім еске салғыштарын қосу';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo уақыты бар элементтің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.';
+
+  @override
+  String get notificationPermissionAction => 'Хабарламаларды қосу';
 }

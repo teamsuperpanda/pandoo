@@ -477,4 +477,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noTagsYet => 'እስካሁን ምንም መለያ የለም';
+
+  @override
+  String get notificationPermissionTitle => 'የመጨረሻ ቀን ማስታወሻዎችን አብራ';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo የመጨረሻ ሰዓት ያለው ንጥል ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።';
+
+  @override
+  String get notificationPermissionAction => 'ማሳወቂያዎችን አብራ';
 }

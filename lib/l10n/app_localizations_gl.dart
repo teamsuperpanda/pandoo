@@ -480,4 +480,15 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Aínda non hai etiquetas';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Activar os recordatorios de vencemento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo pode recordarche cando chega a hora dun elemento con hora de vencemento. Os recordatorios quedan neste dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Activar as notificacións';
 }

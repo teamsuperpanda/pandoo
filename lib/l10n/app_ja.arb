@@ -119,5 +119,8 @@
     "dragToReorder": "ドラッグして並べ替え",
     "tags": "タグ",
     "addTagsHint": "タグをカンマ区切りで追加",
-    "noTagsYet": "タグはまだありません"
+    "noTagsYet": "タグはまだありません",
+    "notificationPermissionTitle": "期限のリマインダーをオンにする",
+    "notificationPermissionMessage": "時刻付きの項目の時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。",
+    "notificationPermissionAction": "通知をオンにする"
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "క్రమాన్ని మార్చడానికి లాగండి",
     "tags": "ట్యాగ్‌లు",
     "addTagsHint": "కామాలతో వేరు చేసి ట్యాగ్‌లను జోడించండి",
-    "noTagsYet": "ఇంకా ట్యాగ్‌లు లేవు"
+    "noTagsYet": "ఇంకా ట్యాగ్‌లు లేవు",
+    "notificationPermissionTitle": "గడువు తేదీ రిమైండర్లను ఆన్ చేయండి",
+    "notificationPermissionMessage": "సమయంతో ఉన్న అంశం సమయం వచ్చినప్పుడు Pandoo మీకు గుర్తు చేయగలదు. రిమైండర్లు ఈ పరికరంలోనే ఉంటాయి.",
+    "notificationPermissionAction": "నోటిఫికేషన్లను ఆన్ చేయండి"
 }

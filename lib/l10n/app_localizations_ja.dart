@@ -476,4 +476,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'タグはまだありません';
+
+  @override
+  String get notificationPermissionTitle => '期限のリマインダーをオンにする';
+
+  @override
+  String get notificationPermissionMessage =>
+      '時刻付きの項目の時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。';
+
+  @override
+  String get notificationPermissionAction => '通知をオンにする';
 }

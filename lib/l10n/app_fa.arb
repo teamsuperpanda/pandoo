@@ -119,5 +119,8 @@
     "dragToReorder": "برای مرتب‌سازی بکشید",
     "tags": "برچسب‌ها",
     "addTagsHint": "برچسب‌ها را با ویرگول جدا کنید و اضافه کنید",
-    "noTagsYet": "هنوز برچسبی وجود ندارد"
+    "noTagsYet": "هنوز برچسبی وجود ندارد",
+    "notificationPermissionTitle": "روشن کردن یادآورهای سررسید",
+    "notificationPermissionMessage": "Pandoo می‌تواند وقتی زمان یک مورد با ساعت فرامی‌رسد به شما یادآوری کند. یادآورها روی این دستگاه می‌مانند.",
+    "notificationPermissionAction": "روشن کردن اعلان‌ها"
 }

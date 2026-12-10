@@ -480,6 +480,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Ainda não há etiquetas';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Ativar lembretes de data de vencimento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'O Pandoo pode lembrá-lo quando chegar a hora de um item com hora definida. Os lembretes ficam neste dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Ativar notificações';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -771,6 +782,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get noTagsYet => 'Ainda não há etiquetas';
+
+  @override
+  String get notificationPermissionTitle => 'Ativar lembretes de vencimento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'O Pandoo pode lembrar você quando chegar a hora de um item com horário. Os lembretes ficam neste dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Ativar notificações';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1062,4 +1083,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get noTagsYet => 'Ainda não existem etiquetas';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Ativar lembretes de data de vencimento';
+
+  @override
+  String get notificationPermissionMessage =>
+      'O Pandoo pode lembrá-lo quando chegar a hora de um item com hora definida. Os lembretes ficam neste dispositivo.';
+
+  @override
+  String get notificationPermissionAction => 'Ativar notificações';
 }

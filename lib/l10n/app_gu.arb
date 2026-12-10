@@ -119,5 +119,8 @@
     "dragToReorder": "ફરીથી ગોઠવવા માટે ખેંચો",
     "tags": "ટૅગ્સ",
     "addTagsHint": "અલ્પવિરામથી અલગ કરીને ટૅગ્સ ઉમેરો",
-    "noTagsYet": "હજી કોઈ ટૅગ નથી"
+    "noTagsYet": "હજી કોઈ ટૅગ નથી",
+    "notificationPermissionTitle": "ડ્યુ તારીખની યાદો ચાલુ કરો",
+    "notificationPermissionMessage": "સમય સાથેની કોઈ આઇટમનો સમય આવે ત્યારે Pandoo તમને યાદ કરાવી શકે છે. યાદો આ ઉપકરણ પર જ રહે છે.",
+    "notificationPermissionAction": "સૂચનાઓ ચાલુ કરો"
 }

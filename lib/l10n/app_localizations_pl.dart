@@ -480,4 +480,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Nie ma jeszcze tagów';
+
+  @override
+  String get notificationPermissionTitle => 'Włącz przypomnienia o terminach';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo może przypomnieć, gdy nadejdzie czas elementu z godziną. Przypomnienia pozostają na tym urządzeniu.';
+
+  @override
+  String get notificationPermissionAction => 'Włącz powiadomienia';
 }

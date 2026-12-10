@@ -119,5 +119,8 @@
     "dragToReorder": "Sleep om te herordenen",
     "tags": "Labels",
     "addTagsHint": "Voeg labels toe, gescheiden door komma's",
-    "noTagsYet": "Nog geen labels"
+    "noTagsYet": "Nog geen labels",
+    "notificationPermissionTitle": "Herinneringen voor vervaldatums inschakelen",
+    "notificationPermissionMessage": "Pandoo kan je eraan herinneren wanneer een item met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.",
+    "notificationPermissionAction": "Meldingen inschakelen"
 }

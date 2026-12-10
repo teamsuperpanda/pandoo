@@ -119,5 +119,8 @@
     "dragToReorder": "Перетягніть, щоб змінити порядок",
     "tags": "Теги",
     "addTagsHint": "Додайте теги через кому",
-    "noTagsYet": "Тегів ще немає"
+    "noTagsYet": "Тегів ще немає",
+    "notificationPermissionTitle": "Увімкнути нагадування про терміни",
+    "notificationPermissionMessage": "Pandoo може нагадати, коли настане час елемента із зазначеним часом. Нагадування залишаються на цьому пристрої.",
+    "notificationPermissionAction": "Увімкнути сповіщення"
 }

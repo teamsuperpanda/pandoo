@@ -477,4 +477,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Henüz etiket yok';
+
+  @override
+  String get notificationPermissionTitle => 'Bitiş tarihi hatırlatıcılarını aç';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo, saati olan bir öğenin zamanı geldiğinde size hatırlatabilir. Hatırlatıcılar bu cihazda kalır.';
+
+  @override
+  String get notificationPermissionAction => 'Bildirimleri aç';
 }

@@ -480,4 +480,15 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Encara no hi ha etiquetes';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Activa els recordatoris de data límit';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo et pot recordar quan arriba l\'hora d\'un element amb hora de venciment. Els recordatoris es queden en aquest dispositiu.';
+
+  @override
+  String get notificationPermissionAction => 'Activa les notificacions';
 }

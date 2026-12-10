@@ -119,5 +119,8 @@
     "dragToReorder": "Arrastra para reordenar",
     "tags": "Etiquetas",
     "addTagsHint": "Añade etiquetas separadas por comas",
-    "noTagsYet": "Aún no hay etiquetas"
+    "noTagsYet": "Aún no hay etiquetas",
+    "notificationPermissionTitle": "Activar recordatorios de vencimiento",
+    "notificationPermissionMessage": "Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios permanecen en este dispositivo.",
+    "notificationPermissionAction": "Activar notificaciones"
 }

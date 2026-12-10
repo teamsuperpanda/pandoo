@@ -119,5 +119,8 @@
     "dragToReorder": "ลากเพื่อจัดลำดับใหม่",
     "tags": "แท็ก",
     "addTagsHint": "เพิ่มแท็กโดยคั่นด้วยจุลภาค",
-    "noTagsYet": "ยังไม่มีแท็ก"
+    "noTagsYet": "ยังไม่มีแท็ก",
+    "notificationPermissionTitle": "เปิดการเตือนวันครบกำหนด",
+    "notificationPermissionMessage": "Pandoo สามารถเตือนคุณเมื่อถึงเวลาของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น",
+    "notificationPermissionAction": "เปิดการแจ้งเตือน"
 }

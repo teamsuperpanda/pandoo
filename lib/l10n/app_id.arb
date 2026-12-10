@@ -119,5 +119,8 @@
     "dragToReorder": "Seret untuk mengurutkan ulang",
     "tags": "Tag",
     "addTagsHint": "Tambahkan tag yang dipisahkan koma",
-    "noTagsYet": "Belum ada tag"
+    "noTagsYet": "Belum ada tag",
+    "notificationPermissionTitle": "Aktifkan pengingat tenggat waktu",
+    "notificationPermissionMessage": "Pandoo dapat mengingatkan Anda saat waktu item dengan jam tiba. Pengingat tetap di perangkat ini.",
+    "notificationPermissionAction": "Aktifkan notifikasi"
 }

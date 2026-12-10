@@ -119,5 +119,8 @@
     "dragToReorder": "Järjestä uudelleen vetämällä",
     "tags": "Tunnisteet",
     "addTagsHint": "Lisää tunnisteet pilkuilla eroteltuina",
-    "noTagsYet": "Ei vielä tunnisteita"
+    "noTagsYet": "Ei vielä tunnisteita",
+    "notificationPermissionTitle": "Ota eräpäivämuistutukset käyttöön",
+    "notificationPermissionMessage": "Pandoo voi muistuttaa, kun kellonajan sisältävän kohteen aika koittaa. Muistutukset pysyvät tällä laitteella.",
+    "notificationPermissionAction": "Ota ilmoitukset käyttöön"
 }

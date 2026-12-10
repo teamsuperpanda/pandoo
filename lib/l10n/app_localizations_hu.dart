@@ -478,4 +478,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Még nincsenek címkék';
+
+  @override
+  String get notificationPermissionTitle =>
+      'Határidő-emlékeztetők bekapcsolása';
+
+  @override
+  String get notificationPermissionMessage =>
+      'A Pandoo emlékeztethet, amikor egy időponttal rendelkező elem ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.';
+
+  @override
+  String get notificationPermissionAction => 'Értesítések bekapcsolása';
 }

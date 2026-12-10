@@ -119,5 +119,8 @@
     "dragToReorder": "I-drag upang muling ayusin",
     "tags": "Mga tag",
     "addTagsHint": "Magdagdag ng mga tag na pinaghihiwalay ng kuwit",
-    "noTagsYet": "Wala pang mga tag"
+    "noTagsYet": "Wala pang mga tag",
+    "notificationPermissionTitle": "I-on ang mga paalala sa takdang petsa",
+    "notificationPermissionMessage": "Maaaring paalalahanan ka ng Pandoo kapag oras na ng isang item na may takdang oras. Nananatili sa device na ito ang mga paalala.",
+    "notificationPermissionAction": "I-on ang mga notification"
 }

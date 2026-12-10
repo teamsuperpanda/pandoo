@@ -478,4 +478,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ابھی کوئی ٹیگ نہیں';
+
+  @override
+  String get notificationPermissionTitle => 'آخری تاریخ کی یاد دہانیاں آن کریں';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo آپ کو یاد دلا سکتا ہے جب وقت والے کسی آئٹم کا وقت آ جائے۔ یاد دہانیاں اسی ڈیوائس پر رہتی ہیں۔';
+
+  @override
+  String get notificationPermissionAction => 'اطلاعات آن کریں';
 }

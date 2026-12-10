@@ -119,5 +119,8 @@
     "dragToReorder": "Перацягніце, каб змяніць парадак",
     "tags": "Тэгі",
     "addTagsHint": "Дадайце тэгі, падзяляючы іх коскамі",
-    "noTagsYet": "Тэгаў пакуль няма"
+    "noTagsYet": "Тэгаў пакуль няма",
+    "notificationPermissionTitle": "Уключыць напаміны аб тэрмінах",
+    "notificationPermissionMessage": "Pandoo можа нагадаць, калі надыходзіць час элемента з тэрмінам. Напаміны застаюцца на гэтай прыладзе.",
+    "notificationPermissionAction": "Уключыць апавяшчэнні"
 }

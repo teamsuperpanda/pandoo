@@ -478,4 +478,15 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Wala pang mga tag';
+
+  @override
+  String get notificationPermissionTitle =>
+      'I-on ang mga paalala sa takdang petsa';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Maaaring paalalahanan ka ng Pandoo kapag oras na ng isang item na may takdang oras. Nananatili sa device na ito ang mga paalala.';
+
+  @override
+  String get notificationPermissionAction => 'I-on ang mga notification';
 }

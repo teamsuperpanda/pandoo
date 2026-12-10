@@ -480,4 +480,15 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get noTagsYet => 'இன்னும் குறிச்சொற்கள் இல்லை';
+
+  @override
+  String get notificationPermissionTitle =>
+      'நிலுவைத் தேதி நினைவூட்டல்களை இயக்கு';
+
+  @override
+  String get notificationPermissionMessage =>
+      'நேரத்துடன் கூடிய உருப்படியின் நேரம் வரும்போது Pandoo உங்களை நினைவூட்டும். நினைவூட்டல்கள் இந்தச் சாதனத்திலேயே இருக்கும்.';
+
+  @override
+  String get notificationPermissionAction => 'அறிவிப்புகளை இயக்கு';
 }

@@ -119,5 +119,8 @@
     "dragToReorder": "გადაათრიეთ გადასაწყობად",
     "tags": "ტეგები",
     "addTagsHint": "დაამატეთ ტეგები მძიმეებით გამოყოფილი",
-    "noTagsYet": "ტეგები ჯერ არ არის"
+    "noTagsYet": "ტეგები ჯერ არ არის",
+    "notificationPermissionTitle": "ვადის შეხსენებების ჩართვა",
+    "notificationPermissionMessage": "Pandoo შეგახსენებთ, როცა დროის მქონე ელემენტის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.",
+    "notificationPermissionAction": "შეტყობინებების ჩართვა"
 }

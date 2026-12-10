@@ -478,4 +478,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Belum ada tag';
+
+  @override
+  String get notificationPermissionTitle => 'Aktifkan pengingat tenggat waktu';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo dapat mengingatkan Anda saat waktu item dengan jam tiba. Pengingat tetap di perangkat ini.';
+
+  @override
+  String get notificationPermissionAction => 'Aktifkan notifikasi';
 }

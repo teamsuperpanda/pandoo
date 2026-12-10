@@ -119,5 +119,8 @@
     "dragToReorder": "Přetažením změníte pořadí",
     "tags": "Štítky",
     "addTagsHint": "Přidejte štítky oddělené čárkami",
-    "noTagsYet": "Zatím žádné štítky"
+    "noTagsYet": "Zatím žádné štítky",
+    "notificationPermissionTitle": "Zapnout připomínky termínů",
+    "notificationPermissionMessage": "Pandoo vám může připomenout, až nastane čas položky s termínem. Připomínky zůstávají v tomto zařízení.",
+    "notificationPermissionAction": "Zapnout oznámení"
 }

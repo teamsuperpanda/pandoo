@@ -119,5 +119,8 @@
     "dragToReorder": "Prevucite da promenite redosled",
     "tags": "Ознаке",
     "addTagsHint": "Додајте ознаке одвојене зарезима",
-    "noTagsYet": "Још нема ознака"
+    "noTagsYet": "Још нема ознака",
+    "notificationPermissionTitle": "Укључи подсетнике за рокове",
+    "notificationPermissionMessage": "Pandoo може да вас подсети када дође време ставке са временом. Подсетници остају на овом уређају.",
+    "notificationPermissionAction": "Укључи обавештења"
 }

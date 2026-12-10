@@ -479,4 +479,15 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ಇನ್ನೂ ಯಾವುದೇ ಟ್ಯಾಗ್ ಇಲ್ಲ';
+
+  @override
+  String get notificationPermissionTitle =>
+      'ಬಾಕಿ ದಿನಾಂಕದ ಜ್ಞಾಪನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get notificationPermissionMessage =>
+      'ಸಮಯವಿರುವ ಐಟಂನ ಸಮಯ ಬಂದಾಗ Pandoo ನಿಮಗೆ ಜ್ಞಾಪಿಸಬಹುದು. ಜ್ಞಾಪನೆಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.';
+
+  @override
+  String get notificationPermissionAction => 'ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ';
 }

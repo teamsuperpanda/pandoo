@@ -119,5 +119,8 @@
     "dragToReorder": "Przeciągnij, aby zmienić kolejność",
     "tags": "Tagi",
     "addTagsHint": "Dodaj tagi oddzielone przecinkami",
-    "noTagsYet": "Nie ma jeszcze tagów"
+    "noTagsYet": "Nie ma jeszcze tagów",
+    "notificationPermissionTitle": "Włącz przypomnienia o terminach",
+    "notificationPermissionMessage": "Pandoo może przypomnieć, gdy nadejdzie czas elementu z godziną. Przypomnienia pozostają na tym urządzeniu.",
+    "notificationPermissionAction": "Włącz powiadomienia"
 }

@@ -479,4 +479,14 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get noTagsYet => 'ఇంకా ట్యాగ్‌లు లేవు';
+
+  @override
+  String get notificationPermissionTitle => 'గడువు తేదీ రిమైండర్లను ఆన్ చేయండి';
+
+  @override
+  String get notificationPermissionMessage =>
+      'సమయంతో ఉన్న అంశం సమయం వచ్చినప్పుడు Pandoo మీకు గుర్తు చేయగలదు. రిమైండర్లు ఈ పరికరంలోనే ఉంటాయి.';
+
+  @override
+  String get notificationPermissionAction => 'నోటిఫికేషన్లను ఆన్ చేయండి';
 }

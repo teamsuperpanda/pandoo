@@ -119,5 +119,8 @@
     "dragToReorder": "Arrastatu berrantolatzeko",
     "tags": "Etiketak",
     "addTagsHint": "Gehitu etiketak komaz bereizita",
-    "noTagsYet": "Oraindik ez dago etiketarik"
+    "noTagsYet": "Oraindik ez dago etiketarik",
+    "notificationPermissionTitle": "Aktibatu epemugarako gogorarazpenak",
+    "notificationPermissionMessage": "Pandoo-k gogorarazi diezazuke ordua duen elementu bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.",
+    "notificationPermissionAction": "Aktibatu jakinarazpenak"
 }

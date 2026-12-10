@@ -479,4 +479,14 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Hələ teq yoxdur';
+
+  @override
+  String get notificationPermissionTitle => 'Son tarix xatırlatmalarını yandır';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo vaxtı olan elementin vaxtı çatanda sizə xatırlada bilər. Xatırlatmalar bu cihazda qalır.';
+
+  @override
+  String get notificationPermissionAction => 'Bildirişləri yandır';
 }

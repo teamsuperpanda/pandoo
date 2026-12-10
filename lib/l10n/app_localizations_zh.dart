@@ -473,6 +473,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noTagsYet => '还没有标签';
+
+  @override
+  String get notificationPermissionTitle => '开启到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+
+  @override
+  String get notificationPermissionAction => '开启通知';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -757,6 +767,16 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '还没有标签';
+
+  @override
+  String get notificationPermissionTitle => '开启到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+
+  @override
+  String get notificationPermissionAction => '开启通知';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1041,6 +1061,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '還沒有標籤';
+
+  @override
+  String get notificationPermissionTitle => '開啟到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+
+  @override
+  String get notificationPermissionAction => '開啟通知';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1325,4 +1355,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noTagsYet => '還沒有標籤';
+
+  @override
+  String get notificationPermissionTitle => '開啟到期提醒';
+
+  @override
+  String get notificationPermissionMessage =>
+      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+
+  @override
+  String get notificationPermissionAction => '開啟通知';
 }

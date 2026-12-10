@@ -480,4 +480,14 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get noTagsYet => 'Сè уште нема ознаки';
+
+  @override
+  String get notificationPermissionTitle => 'Вклучи потсетници за рокови';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Pandoo може да ве потсети кога доаѓа времето на ставка со време. Потсетниците остануваат на овој уред.';
+
+  @override
+  String get notificationPermissionAction => 'Вклучи известувања';
 }

@@ -13,11 +13,13 @@ import 'package:pandoo/core/priority.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
+import 'package:pandoo/dialog/notification_permission_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/tag_list_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
@@ -970,7 +972,40 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
+    await _syncNotification(_itemById(item.id));
+    if (hasTime && dueDate != null) await _promptForNotifications();
     return true;
+  }
+
+  TodoItem? _itemById(String itemId) {
+    final items = widget.storage.getList(widget.listTitle)?.items ?? const [];
+    for (final item in items) {
+      if (item.id == itemId) return item;
+    }
+    return null;
+  }
+
+  Future<void> _syncNotification(TodoItem? item) async {
+    if (item == null) return;
+    await NotificationService().syncItem(
+      listName: widget.listTitle,
+      item: item,
+    );
+  }
+
+  /// Asks once a timed item is saved, and falls back to the OS settings when
+  /// the user has already declined.
+  Future<void> _promptForNotifications() async {
+    final notifications = NotificationService();
+    if (await notifications.notificationsEnabled()) return;
+    if (!mounted) return;
+    final turnOn = await showDialog<bool>(
+      context: context,
+      builder: (_) => const NotificationPermissionDialog(),
+    );
+    if (turnOn != true) return;
+    if (await notifications.requestPermission()) return;
+    await notifications.openSettings();
   }
 
   Widget _buildState() {
@@ -1057,6 +1092,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     unawaited(HapticFeedback.lightImpact());
+    await _syncNotification(_itemById(item.id));
     return true;
   }
 
@@ -1081,6 +1117,7 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       return false;
     }
+    await NotificationService().cancelItem(item.id);
     unawaited(HapticFeedback.mediumImpact());
     if (!mounted) return false;
     final l10n = context.l10n;
