@@ -15,7 +15,9 @@
   <a href="https://apps.apple.com/us/app/pandoo/id1559676245"><img src="https://img.shields.io/badge/App%20Store-0D96F6?logo=apple&logoColor=white" alt="App Store"></a>
 </p>
 
-Your friendly, local-first todo list. Fast. Minimal. Private. No clouds, no accounts - just you and your tasks.
+**Fast. Minimal. Private. No clouds, no accounts.** Pandoo is a local-first todo list.
+
+Pandoo keeps your lists and tasks on your device and nothing else. There is no signup, no sync and no telemetry. The source is on [GitHub](https://github.com/teamsuperpanda/pandoo) under the [MIT license](LICENSE).
 
 Built by [Team Super Panda](https://www.teamsuperpanda.com).
 
@@ -23,7 +25,7 @@ Built by [Team Super Panda](https://www.teamsuperpanda.com).
 
 ## What it does
 
-Pandoo is a no-nonsense todo app that keeps your data on your device.
+Pandoo does the small number of things a todo list should do, and nothing else.
 
 - **Multiple lists** - create, rename and delete lists.
 - **Pin lists** - keep important lists at the top.
@@ -35,8 +37,13 @@ Pandoo is a no-nonsense todo app that keeps your data on your device.
 - **75 locales** - bundled ARB translations, choice of language in settings.
 - **Optional FAB animation** - turn the floating button animation off.
 
-The app has no network permission, no accounts and no telemetry. Nothing you
-type leaves the device.
+Pandoo has no network permission, no accounts and no telemetry. Nothing you type leaves the device, and Pandoo data is excluded from Android auto-backup and iCloud backups.
+
+---
+
+## Security
+
+Found a vulnerability? Report it privately through [GitHub private vulnerability reporting](https://github.com/teamsuperpanda/pandoo/security/advisories/new), not in a public issue.
 
 ---
 
@@ -118,8 +125,7 @@ needs Xcode to build and sign. iOS gets the in-app button and the
 | Fonts | Inter (bundled, no network calls) |
 | Tests | `flutter_test`, golden screenshots |
 
-No backend. No sync. No app data leaves your device, and Pandoo data is
-excluded from Android auto-backup and iCloud backups.
+No backend. No sync. No analytics. No app data leaves your device.
 
 ---
 
@@ -137,7 +143,8 @@ flutter run
 
 Hive adapters (`*.g.dart`) and the localization output are committed, so no
 code-generation step is needed for a normal build. If you change a Hive model
-field, update the matching `*.g.dart` adapter by hand (see CONTRIBUTING).
+field, update the matching `*.g.dart` adapter by hand (see
+[CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ### Tests
 
@@ -153,11 +160,16 @@ new images.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then look
-for [good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then look for
+[good first issues](https://github.com/teamsuperpanda/pandoo/labels/good%20first%20issue).
 
 ---
 
 ## License
 
-The code is [MIT licensed](LICENSE), copyright 2021-2026 Team Super Panda.
+The code is [MIT licensed](LICENSE), copyright 2021-2026 Team Super Panda. Use
+it, modify it and redistribute it, including commercially, as long as the
+copyright notice is kept.
+
+Bundled artwork is CC BY 4.0 and the Inter font is OFL 1.1; see
+[LICENSES/](LICENSES/) for the full texts.
