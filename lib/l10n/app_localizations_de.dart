@@ -444,4 +444,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get accentOrange => 'Orange';
+
+  @override
+  String get priority => 'Priorität';
+
+  @override
+  String get priorityNone => 'Keine';
+
+  @override
+  String get priorityLow => 'Niedrig';
+
+  @override
+  String get priorityMedium => 'Mittel';
+
+  @override
+  String get priorityHigh => 'Hoch';
+
+  @override
+  String get sortByPriority => 'Nach Priorität sortieren';
 }

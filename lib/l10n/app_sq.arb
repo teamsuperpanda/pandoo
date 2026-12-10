@@ -107,5 +107,11 @@
     "accentGreen": "Jeshile",
     "accentBlue": "Blu",
     "accentPurple": "Vjollcë",
-    "accentOrange": "Portokalli"
+    "accentOrange": "Portokalli",
+    "priority": "Prioriteti",
+    "priorityNone": "Asnjë",
+    "priorityLow": "I ulët",
+    "priorityMedium": "I mesëm",
+    "priorityHigh": "I lartë",
+    "sortByPriority": "Rendit sipas prioritetit"
 }

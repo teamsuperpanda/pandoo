@@ -107,5 +107,11 @@
     "accentGreen": "Groen",
     "accentBlue": "Blauw",
     "accentPurple": "Paars",
-    "accentOrange": "Oranje"
+    "accentOrange": "Oranje",
+    "priority": "Prioriteit",
+    "priorityNone": "Geen",
+    "priorityLow": "Laag",
+    "priorityMedium": "Gemiddeld",
+    "priorityHigh": "Hoog",
+    "sortByPriority": "Sorteren op prioriteit"
 }

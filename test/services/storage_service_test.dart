@@ -604,4 +604,54 @@ void main() {
       expect(result, isA<StorageRejected>());
     });
   });
+
+  group('setItemPriority', () {
+    test('sets the priority and keeps every other field', () async {
+      final original = TodoItem(
+        text: 'Milk',
+        isCompleted: true,
+        completedAt: DateTime(2026, 12, 2),
+        dueDate: DateTime(2026, 12, 9),
+      );
+      await mockBox.putList(
+        ListModel(name: 'Test', order: 0, items: [original]),
+      );
+
+      final result = await storage.setItemPriority(
+        'Test',
+        original.id,
+        ItemPriority.high,
+      );
+
+      expect(result, isA<StorageSuccess>());
+      final updated = storage.getList('Test')!.items.single;
+      expect(updated.priority, ItemPriority.high);
+      expect(updated.text, 'Milk');
+      expect(updated.isCompleted, isTrue);
+      expect(updated.completedAt, DateTime(2026, 12, 2));
+      expect(updated.dueDate, DateTime(2026, 12, 9));
+      expect(updated.id, original.id);
+    });
+
+    test('setting none clears a priority the item already had', () async {
+      final item = TodoItem(text: 'Milk', priorityIndex: 3);
+      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+
+      await storage.setItemPriority('Test', item.id, ItemPriority.none);
+
+      expect(storage.getList('Test')!.items.single.priority, ItemPriority.none);
+    });
+
+    test('rejects a missing item without rewriting the list', () async {
+      await storage.addList('Test');
+
+      final result = await storage.setItemPriority(
+        'Test',
+        'missing',
+        ItemPriority.low,
+      );
+
+      expect(result, isA<StorageRejected>());
+    });
+  });
 }

@@ -26,6 +26,11 @@ abstract interface class ItemRepository {
     DateTime? dueDate, {
     required bool hasTime,
   });
+  Future<StorageResult> setPriority(
+    String listName,
+    String itemId,
+    ItemPriority priority,
+  );
 }
 
 class HiveItemRepository implements ItemRepository {
@@ -202,6 +207,29 @@ class HiveItemRepository implements ItemRepository {
             clearDueDate: dueDate == null,
             hasDueTime: dueDate != null && hasTime,
           );
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
+  /// Sets [itemId]'s [priority], keeping every other field.
+  @override
+  Future<StorageResult> setPriority(
+    String listName,
+    String itemId,
+    ItemPriority priority,
+  ) {
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(priority: priority);
         }).toList();
         await _box.put(list.id, list.copyWith(items: updatedItems));
       });

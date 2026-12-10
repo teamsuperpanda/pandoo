@@ -440,4 +440,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get accentOrange => 'オレンジ';
+
+  @override
+  String get priority => '優先度';
+
+  @override
+  String get priorityNone => 'なし';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get sortByPriority => '優先度で並べ替え';
 }

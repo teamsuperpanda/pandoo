@@ -443,4 +443,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accentOrange => 'Arancione';
+
+  @override
+  String get priority => 'Priorità';
+
+  @override
+  String get priorityNone => 'Nessuna';
+
+  @override
+  String get priorityLow => 'Bassa';
+
+  @override
+  String get priorityMedium => 'Media';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordina per priorità';
 }

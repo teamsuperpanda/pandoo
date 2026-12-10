@@ -19,7 +19,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 3;
+const int backupSchemaVersion = 4;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -86,6 +86,7 @@ Map<String, Object?> buildBackupDocument({
                   hasTime: item.hasDueTime,
                 ),
                 'hasDueTime': item.hasDueTime,
+                'priority': item.priority.name,
               },
           ],
         },
@@ -492,7 +493,20 @@ TodoItem _itemFromJson(Map<String, Object?> json) {
     completedAt: _optionalDate(completedAtRaw, 'Backup item completedAt'),
     dueDate: _optionalDate(json['dueDate'], 'Backup item dueDate'),
     hasDueTime: _optionalBool(json['hasDueTime'], 'Backup item hasDueTime'),
+    priorityIndex: _optionalPriority(
+      json['priority'],
+      'Backup item priority',
+    ).index,
   );
+}
+
+/// A record written before priorities existed has no field, which reads as
+/// [ItemPriority.none].
+ItemPriority _optionalPriority(Object? value, String field) {
+  if (value == null) return ItemPriority.none;
+  if (value is! String) throw FormatException('$field must be text');
+  return ItemPriority.values.asNameMap()[value] ??
+      (throw FormatException('$field is not a known priority: $value'));
 }
 
 bool _optionalBool(Object? value, String field) {

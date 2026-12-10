@@ -107,5 +107,11 @@
     "accentGreen": "Verd",
     "accentBlue": "Blau",
     "accentPurple": "Lila",
-    "accentOrange": "Taronja"
+    "accentOrange": "Taronja",
+    "priority": "Prioritat",
+    "priorityNone": "Cap",
+    "priorityLow": "Baixa",
+    "priorityMedium": "Mitjana",
+    "priorityHigh": "Alta",
+    "sortByPriority": "Ordena per prioritat"
 }

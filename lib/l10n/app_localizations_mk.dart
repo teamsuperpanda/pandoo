@@ -444,4 +444,22 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get accentOrange => 'Портокалова';
+
+  @override
+  String get priority => 'Приоритет';
+
+  @override
+  String get priorityNone => 'Нема';
+
+  @override
+  String get priorityLow => 'Низок';
+
+  @override
+  String get priorityMedium => 'Среден';
+
+  @override
+  String get priorityHigh => 'Висок';
+
+  @override
+  String get sortByPriority => 'Подреди по приоритет';
 }

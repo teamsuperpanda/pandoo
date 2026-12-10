@@ -106,5 +106,11 @@
     "accentGreen": "ירוק",
     "accentBlue": "כחול",
     "accentPurple": "סגול",
-    "accentOrange": "כתום"
+    "accentOrange": "כתום",
+    "priority": "עדיפות",
+    "priorityNone": "ללא",
+    "priorityLow": "נמוכה",
+    "priorityMedium": "בינונית",
+    "priorityHigh": "גבוהה",
+    "sortByPriority": "מיון לפי עדיפות"
 }

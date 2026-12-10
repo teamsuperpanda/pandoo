@@ -441,4 +441,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get accentOrange => 'ส้ม';
+
+  @override
+  String get priority => 'ลำดับความสำคัญ';
+
+  @override
+  String get priorityNone => 'ไม่มี';
+
+  @override
+  String get priorityLow => 'ต่ำ';
+
+  @override
+  String get priorityMedium => 'ปานกลาง';
+
+  @override
+  String get priorityHigh => 'สูง';
+
+  @override
+  String get sortByPriority => 'เรียงตามลำดับความสำคัญ';
 }

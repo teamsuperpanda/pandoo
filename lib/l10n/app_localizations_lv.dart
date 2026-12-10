@@ -443,4 +443,22 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranža';
+
+  @override
+  String get priority => 'Prioritāte';
+
+  @override
+  String get priorityNone => 'Nav';
+
+  @override
+  String get priorityLow => 'Zema';
+
+  @override
+  String get priorityMedium => 'Vidēja';
+
+  @override
+  String get priorityHigh => 'Augsta';
+
+  @override
+  String get sortByPriority => 'Kārtot pēc prioritātes';
 }

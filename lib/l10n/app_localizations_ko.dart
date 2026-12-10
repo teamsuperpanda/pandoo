@@ -439,4 +439,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accentOrange => '주황색';
+
+  @override
+  String get priority => '우선순위';
+
+  @override
+  String get priorityNone => '없음';
+
+  @override
+  String get priorityLow => '낮음';
+
+  @override
+  String get priorityMedium => '보통';
+
+  @override
+  String get priorityHigh => '높음';
+
+  @override
+  String get sortByPriority => '우선순위로 정렬';
 }

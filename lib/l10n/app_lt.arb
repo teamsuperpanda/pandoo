@@ -107,5 +107,11 @@
     "accentGreen": "Žalia",
     "accentBlue": "Mėlyna",
     "accentPurple": "Violetinė",
-    "accentOrange": "Oranžinė"
+    "accentOrange": "Oranžinė",
+    "priority": "Prioritetas",
+    "priorityNone": "Nėra",
+    "priorityLow": "Žemas",
+    "priorityMedium": "Vidutinis",
+    "priorityHigh": "Aukštas",
+    "sortByPriority": "Rikiuoti pagal prioritetą"
 }

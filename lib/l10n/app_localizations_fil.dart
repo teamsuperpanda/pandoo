@@ -442,4 +442,22 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get accentOrange => 'Kahel';
+
+  @override
+  String get priority => 'Priyoridad';
+
+  @override
+  String get priorityNone => 'Wala';
+
+  @override
+  String get priorityLow => 'Mababa';
+
+  @override
+  String get priorityMedium => 'Katamtaman';
+
+  @override
+  String get priorityHigh => 'Mataas';
+
+  @override
+  String get sortByPriority => 'Pagbukud-bukurin ayon sa priyoridad';
 }

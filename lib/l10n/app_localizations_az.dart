@@ -443,4 +443,22 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get accentOrange => 'Narıncı';
+
+  @override
+  String get priority => 'Prioritet';
+
+  @override
+  String get priorityNone => 'Yoxdur';
+
+  @override
+  String get priorityLow => 'Aşağı';
+
+  @override
+  String get priorityMedium => 'Orta';
+
+  @override
+  String get priorityHigh => 'Yüksək';
+
+  @override
+  String get sortByPriority => 'Prioritetə görə sırala';
 }

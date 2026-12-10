@@ -443,4 +443,22 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get accentOrange => 'ஆரஞ்சு';
+
+  @override
+  String get priority => 'முன்னுரிமை';
+
+  @override
+  String get priorityNone => 'எதுவுமில்லை';
+
+  @override
+  String get priorityLow => 'குறைவு';
+
+  @override
+  String get priorityMedium => 'நடுத்தரம்';
+
+  @override
+  String get priorityHigh => 'அதிகம்';
+
+  @override
+  String get sortByPriority => 'முன்னுரிமை வாரியாக வரிசைப்படுத்து';
 }

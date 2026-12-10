@@ -107,5 +107,11 @@
     "accentGreen": "Hijau",
     "accentBlue": "Biru",
     "accentPurple": "Ungu",
-    "accentOrange": "Oranye"
+    "accentOrange": "Oranye",
+    "priority": "Prioritas",
+    "priorityNone": "Tidak ada",
+    "priorityLow": "Rendah",
+    "priorityMedium": "Sedang",
+    "priorityHigh": "Tinggi",
+    "sortByPriority": "Urutkan menurut prioritas"
 }

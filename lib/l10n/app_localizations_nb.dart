@@ -442,4 +442,22 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oransje';
+
+  @override
+  String get priority => 'Prioritet';
+
+  @override
+  String get priorityNone => 'Ingen';
+
+  @override
+  String get priorityLow => 'Lav';
+
+  @override
+  String get priorityMedium => 'Middels';
+
+  @override
+  String get priorityHigh => 'Høy';
+
+  @override
+  String get sortByPriority => 'Sorter etter prioritet';
 }

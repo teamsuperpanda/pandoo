@@ -107,5 +107,11 @@
     "accentGreen": "Zöld",
     "accentBlue": "Kék",
     "accentPurple": "Lila",
-    "accentOrange": "Narancssárga"
+    "accentOrange": "Narancssárga",
+    "priority": "Prioritás",
+    "priorityNone": "Nincs",
+    "priorityLow": "Alacsony",
+    "priorityMedium": "Közepes",
+    "priorityHigh": "Magas",
+    "sortByPriority": "Rendezés prioritás szerint"
 }

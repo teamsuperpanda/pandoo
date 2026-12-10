@@ -107,5 +107,11 @@
     "accentGreen": "Жасыл",
     "accentBlue": "Көк",
     "accentPurple": "Күлгін",
-    "accentOrange": "Қызғылт сары"
+    "accentOrange": "Қызғылт сары",
+    "priority": "Басымдық",
+    "priorityNone": "Жоқ",
+    "priorityLow": "Төмен",
+    "priorityMedium": "Орташа",
+    "priorityHigh": "Жоғары",
+    "sortByPriority": "Басымдық бойынша сұрыптау"
 }

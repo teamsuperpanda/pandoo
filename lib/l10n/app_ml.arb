@@ -107,5 +107,11 @@
     "accentGreen": "പച്ച",
     "accentBlue": "നീല",
     "accentPurple": "പർപ്പിൾ",
-    "accentOrange": "ഓറഞ്ച്"
+    "accentOrange": "ഓറഞ്ച്",
+    "priority": "മുൻഗണന",
+    "priorityNone": "ഒന്നുമില്ല",
+    "priorityLow": "കുറഞ്ഞത്",
+    "priorityMedium": "ഇടത്തരം",
+    "priorityHigh": "ഉയർന്നത്",
+    "sortByPriority": "മുൻഗണന അനുസരിച്ച് അടുക്കുക"
 }

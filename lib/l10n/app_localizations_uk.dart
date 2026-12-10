@@ -443,4 +443,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get accentOrange => 'Помаранчевий';
+
+  @override
+  String get priority => 'Пріоритет';
+
+  @override
+  String get priorityNone => 'Немає';
+
+  @override
+  String get priorityLow => 'Низький';
+
+  @override
+  String get priorityMedium => 'Середній';
+
+  @override
+  String get priorityHigh => 'Високий';
+
+  @override
+  String get sortByPriority => 'Сортувати за пріоритетом';
 }

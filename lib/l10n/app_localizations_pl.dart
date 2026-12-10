@@ -444,4 +444,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get accentOrange => 'Pomarańczowy';
+
+  @override
+  String get priority => 'Priorytet';
+
+  @override
+  String get priorityNone => 'Brak';
+
+  @override
+  String get priorityLow => 'Niski';
+
+  @override
+  String get priorityMedium => 'Średni';
+
+  @override
+  String get priorityHigh => 'Wysoki';
+
+  @override
+  String get sortByPriority => 'Sortuj według priorytetu';
 }

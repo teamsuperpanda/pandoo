@@ -107,5 +107,11 @@
     "accentGreen": "綠色",
     "accentBlue": "藍色",
     "accentPurple": "紫色",
-    "accentOrange": "橙色"
+    "accentOrange": "橙色",
+    "priority": "優先級",
+    "priorityNone": "無",
+    "priorityLow": "低",
+    "priorityMedium": "中",
+    "priorityHigh": "高",
+    "sortByPriority": "按優先級排序"
 }

@@ -443,4 +443,22 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get accentOrange => 'Portokalli';
+
+  @override
+  String get priority => 'Prioriteti';
+
+  @override
+  String get priorityNone => 'Asnjë';
+
+  @override
+  String get priorityLow => 'I ulët';
+
+  @override
+  String get priorityMedium => 'I mesëm';
+
+  @override
+  String get priorityHigh => 'I lartë';
+
+  @override
+  String get sortByPriority => 'Rendit sipas prioritetit';
 }

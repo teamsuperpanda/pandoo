@@ -107,5 +107,11 @@
     "accentGreen": "Зелёный",
     "accentBlue": "Синий",
     "accentPurple": "Фиолетовый",
-    "accentOrange": "Оранжевый"
+    "accentOrange": "Оранжевый",
+    "priority": "Приоритет",
+    "priorityNone": "Нет",
+    "priorityLow": "Низкий",
+    "priorityMedium": "Средний",
+    "priorityHigh": "Высокий",
+    "sortByPriority": "Сортировать по приоритету"
 }

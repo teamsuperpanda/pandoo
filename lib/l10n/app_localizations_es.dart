@@ -444,6 +444,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accentOrange => 'Naranja';
+
+  @override
+  String get priority => 'Prioridad';
+
+  @override
+  String get priorityNone => 'Ninguna';
+
+  @override
+  String get priorityLow => 'Baja';
+
+  @override
+  String get priorityMedium => 'Media';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordenar por prioridad';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -699,4 +717,22 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get accentOrange => 'Naranja';
+
+  @override
+  String get priority => 'Prioridad';
+
+  @override
+  String get priorityNone => 'Ninguna';
+
+  @override
+  String get priorityLow => 'Baja';
+
+  @override
+  String get priorityMedium => 'Media';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get sortByPriority => 'Ordenar por prioridad';
 }

@@ -443,4 +443,22 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get accentOrange => 'Улбар шар';
+
+  @override
+  String get priority => 'Ач холбогдол';
+
+  @override
+  String get priorityNone => 'Байхгүй';
+
+  @override
+  String get priorityLow => 'Бага';
+
+  @override
+  String get priorityMedium => 'Дунд';
+
+  @override
+  String get priorityHigh => 'Өндөр';
+
+  @override
+  String get sortByPriority => 'Ач холбогдлоор эрэмбэлэх';
 }

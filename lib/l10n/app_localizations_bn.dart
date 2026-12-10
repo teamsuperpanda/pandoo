@@ -442,4 +442,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accentOrange => 'কমলা';
+
+  @override
+  String get priority => 'অগ্রাধিকার';
+
+  @override
+  String get priorityNone => 'কোনোটিই নয়';
+
+  @override
+  String get priorityLow => 'নিম্ন';
+
+  @override
+  String get priorityMedium => 'মাঝারি';
+
+  @override
+  String get priorityHigh => 'উচ্চ';
+
+  @override
+  String get sortByPriority => 'অগ্রাধিকার অনুসারে সাজান';
 }

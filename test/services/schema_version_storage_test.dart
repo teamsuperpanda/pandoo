@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
 import 'package:pandoo/services/storage_service.dart';
 
@@ -51,6 +52,25 @@ void main() {
     final item = StorageService().getList('Dated')!.items.single;
     expect(item.dueDate, DateTime(2026, 12, 9, 14, 30));
     expect(item.hasDueTime, isTrue);
+    expect(StorageService().schemaVersion, currentSchemaVersion);
+  });
+
+  test('a priority survives a reopen and the schema advances from 4', () async {
+    final storage = StorageService();
+    await storage.addList('Urgent');
+    await storage.addItemToList('Urgent', 'Milk');
+    final id = storage.getList('Urgent')!.items.single.id;
+    await storage.setItemPriority('Urgent', id, ItemPriority.high);
+    await storage.close();
+
+    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+    await meta.put('schema_version', 4);
+    await meta.close();
+
+    await StorageService().init(testPath: hiveDir!.path);
+
+    final item = StorageService().getList('Urgent')!.items.single;
+    expect(item.priority, ItemPriority.high);
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
 }

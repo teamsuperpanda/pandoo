@@ -107,5 +107,11 @@
     "accentGreen": "Зелена",
     "accentBlue": "Сина",
     "accentPurple": "Виолетова",
-    "accentOrange": "Портокалова"
+    "accentOrange": "Портокалова",
+    "priority": "Приоритет",
+    "priorityNone": "Нема",
+    "priorityLow": "Низок",
+    "priorityMedium": "Среден",
+    "priorityHigh": "Висок",
+    "sortByPriority": "Подреди по приоритет"
 }

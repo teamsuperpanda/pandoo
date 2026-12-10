@@ -122,6 +122,16 @@ void main() {
       ]);
     });
 
+    test('keeps the incoming order for equal due dates', () {
+      final items = [
+        TodoItem(text: 'b', dueDate: DateTime(2026, 12, 10)),
+        TodoItem(text: 'a', dueDate: DateTime(2026, 12, 10)),
+        TodoItem(text: 'c', dueDate: DateTime(2026, 12, 10)),
+      ];
+
+      expect(sortedByDueDate(items).map((item) => item.text), ['b', 'a', 'c']);
+    });
+
     test('leaves an already ordered list unchanged', () {
       final items = [
         TodoItem(text: 'a', dueDate: DateTime(2026, 12, 10)),

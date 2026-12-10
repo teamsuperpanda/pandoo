@@ -444,4 +444,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get accentOrange => 'Оранжево';
+
+  @override
+  String get priority => 'Приоритет';
+
+  @override
+  String get priorityNone => 'Няма';
+
+  @override
+  String get priorityLow => 'Нисък';
+
+  @override
+  String get priorityMedium => 'Среден';
+
+  @override
+  String get priorityHigh => 'Висок';
+
+  @override
+  String get sortByPriority => 'Сортиране по приоритет';
 }

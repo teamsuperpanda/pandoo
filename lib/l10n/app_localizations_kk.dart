@@ -444,4 +444,22 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get accentOrange => 'Қызғылт сары';
+
+  @override
+  String get priority => 'Басымдық';
+
+  @override
+  String get priorityNone => 'Жоқ';
+
+  @override
+  String get priorityLow => 'Төмен';
+
+  @override
+  String get priorityMedium => 'Орташа';
+
+  @override
+  String get priorityHigh => 'Жоғары';
+
+  @override
+  String get sortByPriority => 'Басымдық бойынша сұрыптау';
 }

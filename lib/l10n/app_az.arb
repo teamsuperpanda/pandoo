@@ -107,5 +107,11 @@
     "accentGreen": "Yaşıl",
     "accentBlue": "Mavi",
     "accentPurple": "Bənövşəyi",
-    "accentOrange": "Narıncı"
+    "accentOrange": "Narıncı",
+    "priority": "Prioritet",
+    "priorityNone": "Yoxdur",
+    "priorityLow": "Aşağı",
+    "priorityMedium": "Orta",
+    "priorityHigh": "Yüksək",
+    "sortByPriority": "Prioritetə görə sırala"
 }

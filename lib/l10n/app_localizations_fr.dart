@@ -444,6 +444,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accentOrange => 'Orange';
+
+  @override
+  String get priority => 'Priorité';
+
+  @override
+  String get priorityNone => 'Aucune';
+
+  @override
+  String get priorityLow => 'Faible';
+
+  @override
+  String get priorityMedium => 'Moyenne';
+
+  @override
+  String get priorityHigh => 'Élevée';
+
+  @override
+  String get sortByPriority => 'Trier par priorité';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -699,6 +717,24 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get accentOrange => 'Orange';
+
+  @override
+  String get priority => 'Priorité';
+
+  @override
+  String get priorityNone => 'Aucune';
+
+  @override
+  String get priorityLow => 'Faible';
+
+  @override
+  String get priorityMedium => 'Moyenne';
+
+  @override
+  String get priorityHigh => 'Élevée';
+
+  @override
+  String get sortByPriority => 'Trier par priorité';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -954,4 +990,22 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get accentOrange => 'Orange';
+
+  @override
+  String get priority => 'Priorité';
+
+  @override
+  String get priorityNone => 'Aucune';
+
+  @override
+  String get priorityLow => 'Faible';
+
+  @override
+  String get priorityMedium => 'Moyenne';
+
+  @override
+  String get priorityHigh => 'Élevée';
+
+  @override
+  String get sortByPriority => 'Trier par priorité';
 }

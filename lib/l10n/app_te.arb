@@ -107,5 +107,11 @@
     "accentGreen": "ఆకుపచ్చ",
     "accentBlue": "నీలం",
     "accentPurple": "ఊదా",
-    "accentOrange": "నారింజ"
+    "accentOrange": "నారింజ",
+    "priority": "ప్రాధాన్యత",
+    "priorityNone": "ఏదీ లేదు",
+    "priorityLow": "తక్కువ",
+    "priorityMedium": "మధ్యస్థం",
+    "priorityHigh": "ఎక్కువ",
+    "sortByPriority": "ప్రాధాన్యత ప్రకారం క్రమబద్ధీకరించు"
 }

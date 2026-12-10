@@ -127,6 +127,12 @@ class StorageService {
     required bool hasTime,
   }) => _items.setDueDate(listName, itemId, dueDate, hasTime: hasTime);
 
+  Future<StorageResult> setItemPriority(
+    String listName,
+    String itemId,
+    ItemPriority priority,
+  ) => _items.setPriority(listName, itemId, priority);
+
   Future<void> close() => _store.close();
 
   @visibleForTesting

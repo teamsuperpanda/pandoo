@@ -107,5 +107,11 @@
     "accentGreen": "سبز",
     "accentBlue": "نیلا",
     "accentPurple": "جامنی",
-    "accentOrange": "نارنجی"
+    "accentOrange": "نارنجی",
+    "priority": "ترجیح",
+    "priorityNone": "کوئی نہیں",
+    "priorityLow": "کم",
+    "priorityMedium": "درمیانہ",
+    "priorityHigh": "زیادہ",
+    "sortByPriority": "ترجیح کے مطابق ترتیب دیں"
 }

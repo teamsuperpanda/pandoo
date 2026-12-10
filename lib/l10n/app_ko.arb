@@ -107,5 +107,11 @@
     "accentGreen": "녹색",
     "accentBlue": "파란색",
     "accentPurple": "보라색",
-    "accentOrange": "주황색"
+    "accentOrange": "주황색",
+    "priority": "우선순위",
+    "priorityNone": "없음",
+    "priorityLow": "낮음",
+    "priorityMedium": "보통",
+    "priorityHigh": "높음",
+    "sortByPriority": "우선순위로 정렬"
 }

@@ -107,5 +107,11 @@
     "accentGreen": "سبز",
     "accentBlue": "آبی",
     "accentPurple": "بنفش",
-    "accentOrange": "نارنجی"
+    "accentOrange": "نارنجی",
+    "priority": "اولویت",
+    "priorityNone": "هیچ‌کدام",
+    "priorityLow": "کم",
+    "priorityMedium": "متوسط",
+    "priorityHigh": "زیاد",
+    "sortByPriority": "مرتب‌سازی بر اساس اولویت"
 }

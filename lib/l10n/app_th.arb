@@ -107,5 +107,11 @@
     "accentGreen": "เขียว",
     "accentBlue": "น้ำเงิน",
     "accentPurple": "ม่วง",
-    "accentOrange": "ส้ม"
+    "accentOrange": "ส้ม",
+    "priority": "ลำดับความสำคัญ",
+    "priorityNone": "ไม่มี",
+    "priorityLow": "ต่ำ",
+    "priorityMedium": "ปานกลาง",
+    "priorityHigh": "สูง",
+    "sortByPriority": "เรียงตามลำดับความสำคัญ"
 }

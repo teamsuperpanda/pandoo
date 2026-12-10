@@ -442,4 +442,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get accentOrange => 'نارنجی';
+
+  @override
+  String get priority => 'ترجیح';
+
+  @override
+  String get priorityNone => 'کوئی نہیں';
+
+  @override
+  String get priorityLow => 'کم';
+
+  @override
+  String get priorityMedium => 'درمیانہ';
+
+  @override
+  String get priorityHigh => 'زیادہ';
+
+  @override
+  String get sortByPriority => 'ترجیح کے مطابق ترتیب دیں';
 }

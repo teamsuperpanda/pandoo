@@ -107,5 +107,11 @@
     "accentGreen": "Zelená",
     "accentBlue": "Modrá",
     "accentPurple": "Fialová",
-    "accentOrange": "Oranžová"
+    "accentOrange": "Oranžová",
+    "priority": "Priorita",
+    "priorityNone": "Žádná",
+    "priorityLow": "Nízká",
+    "priorityMedium": "Střední",
+    "priorityHigh": "Vysoká",
+    "sortByPriority": "Seřadit podle priority"
 }

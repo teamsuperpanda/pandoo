@@ -107,5 +107,11 @@
     "accentGreen": "Ногоон",
     "accentBlue": "Цэнхэр",
     "accentPurple": "Ягаан",
-    "accentOrange": "Улбар шар"
+    "accentOrange": "Улбар шар",
+    "priority": "Ач холбогдол",
+    "priorityNone": "Байхгүй",
+    "priorityLow": "Бага",
+    "priorityMedium": "Дунд",
+    "priorityHigh": "Өндөр",
+    "sortByPriority": "Ач холбогдлоор эрэмбэлэх"
 }

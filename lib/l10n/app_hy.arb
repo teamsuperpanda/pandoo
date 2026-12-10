@@ -107,5 +107,11 @@
     "accentGreen": "Կանաչ",
     "accentBlue": "Կապույտ",
     "accentPurple": "Մանուշակագույն",
-    "accentOrange": "Նարնջագույն"
+    "accentOrange": "Նարնջագույն",
+    "priority": "Առաջնահերթություն",
+    "priorityNone": "Ոչ մեկը",
+    "priorityLow": "Ցածր",
+    "priorityMedium": "Միջին",
+    "priorityHigh": "Բարձր",
+    "sortByPriority": "Դասավորել ըստ առաջնահերթության"
 }

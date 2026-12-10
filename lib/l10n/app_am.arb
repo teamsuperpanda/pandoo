@@ -107,5 +107,11 @@
     "accentGreen": "አረንጓዴ",
     "accentBlue": "ሰማያዊ",
     "accentPurple": "ወይን ጠጅ",
-    "accentOrange": "ብርቱካናማ"
+    "accentOrange": "ብርቱካናማ",
+    "priority": "ቅድሚያ",
+    "priorityNone": "የለም",
+    "priorityLow": "ዝቅተኛ",
+    "priorityMedium": "መካከለኛ",
+    "priorityHigh": "ከፍተኛ",
+    "sortByPriority": "በቅድሚያ ደረጃ አስተካክል"
 }

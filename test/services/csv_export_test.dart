@@ -21,18 +21,18 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate\r\n'
-        '"buy milk, bread",false,\r\n'
-        '"say ""hi""",true,\r\n'
-        '"line one\nline two",false,\r\n'
-        'plain,false,\r\n',
+        'text,completed,dueDate,priority\r\n'
+        '"buy milk, bread",false,,none\r\n'
+        '"say ""hi""",true,,none\r\n'
+        '"line one\nline two",false,,none\r\n'
+        'plain,false,,none\r\n',
       );
     });
 
     test('writes only the header for an empty list', () {
       expect(
         buildListCsv(ListModel(name: 'Empty', order: 0)),
-        'text,completed,dueDate\r\n',
+        'text,completed,dueDate,priority\r\n',
       );
     });
 
@@ -46,7 +46,28 @@ void main() {
         ],
       );
 
-      expect(buildListCsv(list), 'text,completed,dueDate\r\nlive,false,\r\n');
+      expect(
+        buildListCsv(list),
+        'text,completed,dueDate,priority\r\nlive,false,,none\r\n',
+      );
+    });
+
+    test('writes the priority name', () {
+      final list = ListModel(
+        name: 'Urgent',
+        order: 0,
+        items: [
+          TodoItem(text: 'call', priorityIndex: ItemPriority.high.index),
+          TodoItem(text: 'email', priorityIndex: ItemPriority.low.index),
+        ],
+      );
+
+      expect(
+        buildListCsv(list),
+        'text,completed,dueDate,priority\r\n'
+        'call,false,,high\r\n'
+        'email,false,,low\r\n',
+      );
     });
 
     test('writes a date-only due date as its calendar date', () {
@@ -61,9 +82,9 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate\r\n'
-        'today,false,2026-12-09\r\n'
-        'undated,false,\r\n',
+        'text,completed,dueDate,priority\r\n'
+        'today,false,2026-12-09,none\r\n'
+        'undated,false,,none\r\n',
       );
     });
 
@@ -77,8 +98,8 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate\r\n'
-        'later,false,${due.toUtc().toIso8601String()}\r\n',
+        'text,completed,dueDate,priority\r\n'
+        'later,false,${due.toUtc().toIso8601String()},none\r\n',
       );
     });
 
@@ -90,7 +111,7 @@ void main() {
       );
 
       // Date alone, so a spreadsheet in any zone shows the day that was picked.
-      expect(buildListCsv(list), contains(',2026-01-01\r\n'));
+      expect(buildListCsv(list), contains(',2026-01-01,none\r\n'));
     });
   });
 
@@ -114,7 +135,7 @@ void main() {
       expect(bytes.sublist(0, 3), [0xEF, 0xBB, 0xBF]);
       expect(
         utf8.decode(bytes.sublist(3)),
-        'text,completed,dueDate\r\n"Milk, eggs",false,\r\n',
+        'text,completed,dueDate,priority\r\n"Milk, eggs",false,,none\r\n',
       );
     });
 

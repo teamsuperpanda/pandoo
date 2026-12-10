@@ -442,4 +442,22 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get accentOrange => 'လိမ္မော်';
+
+  @override
+  String get priority => 'ဦးစားပေး';
+
+  @override
+  String get priorityNone => 'မရှိ';
+
+  @override
+  String get priorityLow => 'နိမ့်';
+
+  @override
+  String get priorityMedium => 'အလယ်အလတ်';
+
+  @override
+  String get priorityHigh => 'မြင့်';
+
+  @override
+  String get sortByPriority => 'ဦးစားပေးအလိုက် စီရန်';
 }

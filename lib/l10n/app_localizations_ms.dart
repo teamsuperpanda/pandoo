@@ -442,4 +442,22 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get accentOrange => 'Jingga';
+
+  @override
+  String get priority => 'Keutamaan';
+
+  @override
+  String get priorityNone => 'Tiada';
+
+  @override
+  String get priorityLow => 'Rendah';
+
+  @override
+  String get priorityMedium => 'Sederhana';
+
+  @override
+  String get priorityHigh => 'Tinggi';
+
+  @override
+  String get sortByPriority => 'Isih mengikut keutamaan';
 }

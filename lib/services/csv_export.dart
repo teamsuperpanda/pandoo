@@ -13,10 +13,10 @@ import 'package:share_plus/share_plus.dart';
 /// The JSON backup exists for restore; this is the leaving format, so it
 /// carries no ids, no completion times and skips archived items.
 
-/// Columns written by [buildListCsv]: the text, whether it is completed, and
-/// the due date (a calendar date when it has no time, an ISO 8601 UTC instant
-/// when it does, empty when there is none).
-const List<String> csvHeader = ['text', 'completed', 'dueDate'];
+/// Columns written by [buildListCsv]: the text, whether it is completed, the
+/// due date (a calendar date when it has no time, an ISO 8601 UTC instant when
+/// it does, empty when there is none) and the priority name.
+const List<String> csvHeader = ['text', 'completed', 'dueDate', 'priority'];
 
 /// Byte order mark so Excel detects UTF-8 instead of the local codepage.
 const String csvBom = '\uFEFF';
@@ -31,6 +31,7 @@ String buildListCsv(ListModel list) {
           item.text,
           '${item.isCompleted}',
           serializeDueDate(item.dueDate, hasTime: item.hasDueTime) ?? '',
+          item.priority.name,
         ],
   ];
   return '${rows.map((row) => row.map(_quoteField).join(',')).join('\r\n')}\r\n';

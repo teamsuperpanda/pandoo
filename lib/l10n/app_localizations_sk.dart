@@ -444,4 +444,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get accentOrange => 'Oranžová';
+
+  @override
+  String get priority => 'Priorita';
+
+  @override
+  String get priorityNone => 'Žiadna';
+
+  @override
+  String get priorityLow => 'Nízka';
+
+  @override
+  String get priorityMedium => 'Stredná';
+
+  @override
+  String get priorityHigh => 'Vysoká';
+
+  @override
+  String get sortByPriority => 'Zoradiť podľa priority';
 }
