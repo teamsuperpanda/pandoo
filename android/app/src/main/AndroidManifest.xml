@@ -2,10 +2,11 @@
     package="com.teamsuperpanda.pandoo">
     <!-- flutter_local_notifications: POST_NOTIFICATIONS is Android 13+, and
          RECEIVE_BOOT_COMPLETED lets the plugin restore reminders after a
-         reboot. Reminders use inexact scheduling, so no exact-alarm
-         permission is requested. -->
+         reboot. Exact alarms need SCHEDULE_EXACT_ALARM on Android 12+; when
+         the grant is missing the scheduler falls back to inexact alarms. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:label="Pandoo"
         android:name="${applicationName}"

@@ -90,6 +90,22 @@ class _MockAndroid extends Mock
             returnValue: Future<bool?>.value(),
           )
           as Future<bool?>;
+
+  @override
+  Future<bool?> canScheduleExactNotifications() =>
+      super.noSuchMethod(
+            Invocation.method(#canScheduleExactNotifications, const []),
+            returnValue: Future<bool?>.value(),
+          )
+          as Future<bool?>;
+
+  @override
+  Future<bool?> requestExactAlarmsPermission() =>
+      super.noSuchMethod(
+            Invocation.method(#requestExactAlarmsPermission, const []),
+            returnValue: Future<bool?>.value(),
+          )
+          as Future<bool?>;
 }
 
 class _MockIos extends Mock implements IOSFlutterLocalNotificationsPlugin {
@@ -166,6 +182,36 @@ void main() {
       expect(plugin.initializes, 1);
     });
 
+    test('an exact-alarm grant schedules an exact alarm', () async {
+      final android = _MockAndroid();
+      plugin.backend = android;
+      when(
+        android.canScheduleExactNotifications(),
+      ).thenAnswer((_) async => true);
+
+      await scheduler.schedule(notification());
+
+      expect(
+        plugin.scheduled.single.androidScheduleMode,
+        AndroidScheduleMode.exactAllowWhileIdle,
+      );
+    });
+
+    test('a denied exact-alarm grant falls back to inexact', () async {
+      final android = _MockAndroid();
+      plugin.backend = android;
+      when(
+        android.canScheduleExactNotifications(),
+      ).thenAnswer((_) async => false);
+
+      await scheduler.schedule(notification());
+
+      expect(
+        plugin.scheduled.single.androidScheduleMode,
+        AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    });
+
     test('cancels the id derived from the item id', () async {
       await scheduler.cancel(notificationIdForItem('item_1'));
 
@@ -224,6 +270,31 @@ void main() {
       when(android.areNotificationsEnabled()).thenAnswer((_) async => false);
 
       expect(await scheduler.notificationsEnabled(), isFalse);
+    });
+
+    test('canScheduleExact reads the android exact-alarm state', () async {
+      final android = _MockAndroid();
+      plugin.backend = android;
+      when(
+        android.canScheduleExactNotifications(),
+      ).thenAnswer((_) async => true);
+
+      expect(await scheduler.canScheduleExact(), isTrue);
+    });
+
+    test('requestExactPermission asks android for the grant', () async {
+      final android = _MockAndroid();
+      plugin.backend = android;
+      when(
+        android.requestExactAlarmsPermission(),
+      ).thenAnswer((_) async => true);
+
+      expect(await scheduler.requestExactPermission(), isTrue);
+    });
+
+    test('exact alarms are unavailable without an android backend', () async {
+      expect(await scheduler.canScheduleExact(), isFalse);
+      expect(await scheduler.requestExactPermission(), isFalse);
     });
   });
 }

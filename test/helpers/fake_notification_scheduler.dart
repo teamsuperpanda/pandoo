@@ -11,6 +11,8 @@ class FakeNotificationScheduler implements NotificationScheduler {
   bool initialized = false;
   bool permissionGranted = true;
   bool enabled = true;
+  bool exactAllowed = false;
+  bool exactPermissionRequested = false;
   bool settingsOpened = false;
   String? launchPayload;
 
@@ -22,6 +24,15 @@ class FakeNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<bool> requestPermission() async => permissionGranted;
+
+  @override
+  Future<bool> canScheduleExact() async => exactAllowed;
+
+  @override
+  Future<bool> requestExactPermission() async {
+    exactPermissionRequested = true;
+    return exactAllowed;
+  }
 
   @override
   Future<bool> notificationsEnabled() async => enabled;

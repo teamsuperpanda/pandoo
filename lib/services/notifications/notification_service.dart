@@ -63,6 +63,24 @@ class NotificationService {
     }
   }
 
+  Future<bool> canScheduleExact() async {
+    try {
+      return await _scheduler.canScheduleExact();
+    } on Object catch (error) {
+      debugPrint('NotificationService exact alarm check failed: $error');
+      return false;
+    }
+  }
+
+  Future<bool> requestExactPermission() async {
+    try {
+      return await _scheduler.requestExactPermission();
+    } on Object catch (error) {
+      debugPrint('NotificationService exact alarm request failed: $error');
+      return false;
+    }
+  }
+
   Future<void> openSettings() async {
     try {
       await _scheduler.openSettings();
@@ -77,8 +95,18 @@ class NotificationService {
         !item.isCompleted &&
         !item.isArchived &&
         dueAt != null &&
-        dueAt.isAfter(_now());
+        dueAt.isAfter(_now()) &&
+        !dueAt.isAfter(_now().add(reminderWindow));
   }
+
+  ItemDueNotification _notificationFor(String listName, TodoItem item) =>
+      ItemDueNotification(
+        itemId: item.id,
+        listName: listName,
+        title: listName,
+        body: item.text,
+        dueAt: item.dueDate!,
+      );
 
   /// Replaces [item]'s reminder, or cancels it when none is earned.
   Future<void> syncItem({
@@ -90,17 +118,43 @@ class NotificationService {
         await _scheduler.cancel(notificationIdForItem(item.id));
         return;
       }
-      await _scheduler.schedule(
-        ItemDueNotification(
-          itemId: item.id,
-          listName: listName,
-          title: listName,
-          body: item.text,
-          dueAt: item.dueDate!,
-        ),
-      );
+      await _scheduler.schedule(_notificationFor(listName, item));
     } on Object catch (error) {
       debugPrint('NotificationService syncItem failed: $error');
+    }
+  }
+
+  /// Re-arms the rolling window: the soonest [maxPendingNotifications] items
+  /// due within [reminderWindow], soonest first, and cancels reminders for
+  /// anything that fell out of it. iOS silently drops pending notifications
+  /// past its 64 cap, so the cap is applied here rather than left to it.
+  Future<void> syncWindow() async {
+    try {
+      final due = <({String listName, TodoItem item})>[];
+      final outside = <String>[];
+      for (final list in StorageService().getAllLists()) {
+        for (final item in list.items) {
+          final dueAt = item.dueDate;
+          if (!shouldNotify(item)) {
+            if (dueAt != null) outside.add(item.id);
+            continue;
+          }
+          due.add((listName: list.name, item: item));
+        }
+      }
+      due.sort((a, b) => a.item.dueDate!.compareTo(b.item.dueDate!));
+      final kept = due.take(maxPendingNotifications).toList();
+      for (final entry in due.skip(maxPendingNotifications)) {
+        outside.add(entry.item.id);
+      }
+      for (final id in outside) {
+        await _scheduler.cancel(notificationIdForItem(id));
+      }
+      for (final entry in kept) {
+        await _scheduler.schedule(_notificationFor(entry.listName, entry.item));
+      }
+    } on Object catch (error) {
+      debugPrint('NotificationService syncWindow failed: $error');
     }
   }
 

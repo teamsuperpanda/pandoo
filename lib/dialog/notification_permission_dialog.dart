@@ -46,7 +46,12 @@ Future<bool> promptForNotificationPermission(BuildContext context) async {
     notifications.markPermissionDeclined();
     return false;
   }
-  if (await notifications.requestPermission()) return true;
+  if (await notifications.requestPermission()) {
+    if (!await notifications.canScheduleExact()) {
+      await notifications.requestExactPermission();
+    }
+    return true;
+  }
   notifications.markPermissionDeclined();
   await notifications.openSettings();
   return false;

@@ -288,7 +288,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
       }
       _showSnackBar(title: l10n.importCompleteTitle, message: message);
       // Imported items may carry a due time, so give them their reminders now.
-      unawaited(NotificationService().syncAll());
+      unawaited(NotificationService().syncWindow());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');
       if (!mounted) return;

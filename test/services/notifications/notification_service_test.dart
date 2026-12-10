@@ -174,6 +174,113 @@ void main() {
     });
   });
 
+  group('syncItem window', () {
+    test('an item due beyond the 14-day window gets no reminder', () async {
+      final item = timedItem(dueDate: now.add(const Duration(days: 15)));
+
+      await service.syncItem(listName: 'Groceries', item: item);
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+    });
+  });
+
+  group('syncWindow', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    TodoItem at(String id, DateTime due) =>
+        TodoItem(id: id, text: id, dueDate: due, hasDueTime: true);
+
+    test('schedules only items due inside the 14-day window', () async {
+      final soon = at('soon', now.add(const Duration(days: 1)));
+      final edge = at('edge', now.add(const Duration(days: 13)));
+      final late = at('late', now.add(const Duration(days: 15)));
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [soon, edge, late]),
+      );
+
+      await service.syncWindow();
+
+      expect(
+        scheduler.scheduled.map((n) => n.itemId),
+        unorderedEquals(['soon', 'edge']),
+      );
+      expect(scheduler.cancelled, [notificationIdForItem('late')]);
+    });
+
+    test('keeps the soonest 64 and cancels the rest', () async {
+      final items = [
+        for (var i = 0; i < maxPendingNotifications + 6; i++)
+          at('item$i', now.add(Duration(minutes: i + 1))),
+      ];
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: items),
+      );
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, hasLength(maxPendingNotifications));
+      expect(scheduler.scheduled.first.itemId, 'item0');
+      expect(scheduler.scheduled.last.itemId, 'item63');
+      expect(scheduler.cancelled, [
+        for (var i = 64; i < 70; i++) notificationIdForItem('item$i'),
+      ]);
+    });
+
+    test('schedules the soonest first across lists', () async {
+      final first = at('a', now.add(const Duration(hours: 3)));
+      final second = at('b', now.add(const Duration(hours: 1)));
+      final third = at('c', now.add(const Duration(hours: 2)));
+      await mockBox.putList(
+        MockBox.createMockList('One', 0, items: [first, second]),
+      );
+      await mockBox.putList(MockBox.createMockList('Two', 1, items: [third]));
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled.map((n) => n.itemId), ['b', 'c', 'a']);
+    });
+
+    test('re-arming reschedules the same window', () async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [at('soon', now.add(const Duration(hours: 1)))],
+        ),
+      );
+
+      await service.syncWindow();
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, hasLength(2));
+      expect(scheduler.scheduled.map((n) => n.itemId), ['soon', 'soon']);
+    });
+
+    test('a completed item is cancelled by the sweep', () async {
+      final done = TodoItem(
+        id: 'done',
+        text: 'done',
+        dueDate: now.add(const Duration(hours: 1)),
+        hasDueTime: true,
+        isCompleted: true,
+      );
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [done]),
+      );
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForItem('done')]);
+    });
+  });
+
   group('syncAll', () {
     test('an item that predates reminders gets one on the sweep', () async {
       final item = timedItem();
@@ -210,6 +317,20 @@ void main() {
 
     test('requestPermission forwards a grant', () async {
       expect(await service.requestPermission(), isTrue);
+    });
+
+    test('canScheduleExact exposes the backend state', () async {
+      expect(await service.canScheduleExact(), isFalse);
+
+      scheduler.exactAllowed = true;
+
+      expect(await service.canScheduleExact(), isTrue);
+    });
+
+    test('requestExactPermission asks the backend', () async {
+      await service.requestExactPermission();
+
+      expect(scheduler.exactPermissionRequested, isTrue);
     });
   });
 
