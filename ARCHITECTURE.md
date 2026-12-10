@@ -12,6 +12,8 @@ pandoo/
 │   ├── core/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── list_order.dart        # List ordering normalization
+│   │   ├── layout/
+│   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
@@ -69,8 +71,9 @@ pandoo/
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           ├── app_snackbar.dart   # Error snackbar helper
+│           ├── content_width.dart  # Centres and caps a single column of content
 │           └── hero_title.dart     # Card-to-app-bar title Hero, honours reduce motion
-├── test/                   # 54 Dart files: 49 test suites, 5 support files
+├── test/                   # 56 Dart files: 51 test suites, 5 support files
 │   ├── benchmark/          # Large-library performance budgets (9.1)
 │   ├── fixtures/hive_v2/   # A lists and meta box written by hive 2.2.3
 │   ├── helpers/            # Hive init, MaterialApp l10n and widget wrappers
@@ -84,6 +87,7 @@ pandoo/
 │   ├── golden/             # Committed screenshots, 5 devices x raw/store
 │   ├── main_test.dart      # App bootstrap test
 │   ├── pandoo_golden_test.dart  # Store screenshots, 5 devices x light/dark
+│   ├── tablet_golden_test.dart  # Landscape tablet two-pane screenshots
 │   └── store_frame.dart         # Store screenshot frame
 ├── assets/
 │   ├── fonts/              # Inter Regular, Medium, SemiBold, Bold (bundled)
@@ -214,6 +218,16 @@ id, and the flight is skipped when the platform asks for reduced motion.
 Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
 dialog, so a searchable language list fits.
 
+The app runs in every orientation. From `twoPaneBreakpoint` (840 logical
+pixels, `core/layout/app_layout.dart`) upward the home screen stops pushing the
+detail screen and puts it in a second pane beside a `listPaneWidth` list pane
+instead: `ShowLists` calls back in place of `Navigator.push`, and the opened
+list is addressed by name so a rename keeps the pane open. `DetailScreen`
+renders without a `Scaffold` or back button when `embedded` is set. On a
+single-pane screen a wide layout still caps a column of content at
+`maxContentWidth` (600) through `ContentWidth`, and the settings sheet keeps
+its safe area. Both layouts resize with the on-screen keyboard.
+
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a
 URI into a route, and `DeepLinkService.handleUri` in
@@ -313,12 +327,13 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 51 Dart files under `test/`: 46 `*_test.dart` suites covering
+- **Tests:** 56 Dart files under `test/`: 51 `*_test.dart` suites covering
   core, models, adapters, services, schema migrations, the Hive 2 to `hive_ce`
   fixture, backups, localization, dialogs, widgets, screens, bootstrap and the
   large-library benchmark, plus 5 support files (the Hive and l10n helpers, the
   widget wrapper, the mock box and the store frame). Golden screenshots cover
-  five devices in light and dark.
+  five devices in light and dark, plus a landscape tablet (`tablet_golden_test`)
+  of the two-pane layout.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   `tool/check_l10n.dart` fails on a new untranslated key that is not in
@@ -369,7 +384,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-08
+- **Last updated:** 2026-12-10
 
 ## 12. Glossary
 

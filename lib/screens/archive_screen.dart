@@ -7,6 +7,7 @@ import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/content_width.dart';
 
 /// Archived items of one list, with restore and permanent delete.
 class ArchiveScreen extends StatelessWidget {
@@ -75,46 +76,48 @@ class ArchiveScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.archive)),
       body: SafeArea(
-        child: ValueListenableBuilder<Box<ListModel>>(
-          valueListenable: _storage.getBoxNotifier(),
-          builder: (context, box, _) {
-            final list = _storage.getList(listTitle);
-            final archived =
-                list?.items.where((item) => item.isArchived).toList() ??
-                const <TodoItem>[];
-            if (archived.isEmpty) {
-              return Center(child: Text(context.l10n.archiveEmpty));
-            }
-            return ListView.builder(
-              itemCount: archived.length,
-              itemBuilder: (context, index) {
-                final item = archived.elementAt(index);
-                return ListTile(
-                  title: Text(
-                    item.text,
-                    style: const TextStyle(
-                      decoration: TextDecoration.lineThrough,
+        child: ContentWidth(
+          child: ValueListenableBuilder<Box<ListModel>>(
+            valueListenable: _storage.getBoxNotifier(),
+            builder: (context, box, _) {
+              final list = _storage.getList(listTitle);
+              final archived =
+                  list?.items.where((item) => item.isArchived).toList() ??
+                  const <TodoItem>[];
+              if (archived.isEmpty) {
+                return Center(child: Text(context.l10n.archiveEmpty));
+              }
+              return ListView.builder(
+                itemCount: archived.length,
+                itemBuilder: (context, index) {
+                  final item = archived.elementAt(index);
+                  return ListTile(
+                    title: Text(
+                      item.text,
+                      style: const TextStyle(
+                        decoration: TextDecoration.lineThrough,
+                      ),
                     ),
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.unarchive_outlined),
-                        tooltip: context.l10n.restore,
-                        onPressed: () => unawaited(_restore(context, item)),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline),
-                        tooltip: context.l10n.delete,
-                        onPressed: () => unawaited(_delete(context, item)),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.unarchive_outlined),
+                          tooltip: context.l10n.restore,
+                          onPressed: () => unawaited(_restore(context, item)),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          tooltip: context.l10n.delete,
+                          onPressed: () => unawaited(_delete(context, item)),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );

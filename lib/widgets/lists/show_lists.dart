@@ -11,7 +11,11 @@ import 'package:pandoo/widgets/lists/list_card.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class ShowLists extends StatefulWidget {
-  const ShowLists({super.key});
+  const ShowLists({this.onOpenList, super.key});
+
+  /// Opens a list in place instead of pushing its detail screen. Set by the
+  /// two-pane layout, where the detail screen already sits beside the list.
+  final ValueChanged<String>? onOpenList;
 
   @override
   State<ShowLists> createState() => ShowListsState();
@@ -80,6 +84,11 @@ class ShowListsState extends State<ShowLists> {
               onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
               onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,
               onTap: () {
+                final onOpenList = widget.onOpenList;
+                if (onOpenList != null) {
+                  onOpenList(list.name);
+                  return;
+                }
                 Navigator.push(
                   context,
                   MaterialPageRoute<DetailScreen>(
