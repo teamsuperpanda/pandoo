@@ -1,5 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/item_order.dart';
+import 'package:pandoo/core/recurrence.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage/lists_store.dart';
@@ -55,10 +56,20 @@ abstract interface class ItemRepository {
     String itemId,
     List<String> tags,
   );
+  Future<StorageResult> setRecurrence(
+    String listName,
+    String itemId,
+    RecurrenceFrequency recurrence, {
+    int interval = 1,
+  });
   Future<StorageResult> reorderItems(
     String listName,
     List<String> orderedItemIds,
   );
+
+  /// Creates the next occurrence of every open item whose repeat has lapsed and
+  /// keeps the lapsed one as an overdue row without its rule.
+  Future<StorageResult> rollOverdueRecurring({required DateTime now});
 }
 
 class HiveItemRepository implements ItemRepository {
@@ -116,7 +127,12 @@ class HiveItemRepository implements ItemRepository {
           return item;
         }).toList();
 
-        await _box.put(list.id, list.copyWith(items: updatedItems));
+        await _box.put(
+          list.id,
+          list.copyWith(
+            items: _repeatCompleted(updatedItems, now: DateTime.now()),
+          ),
+        );
       });
     });
   }
@@ -187,7 +203,10 @@ class HiveItemRepository implements ItemRepository {
             clearCompletedAt: !completed,
           );
         }).toList();
-        await _box.put(list.id, list.copyWith(items: updatedItems));
+        await _box.put(
+          list.id,
+          list.copyWith(items: _repeatCompleted(updatedItems, now: now)),
+        );
       });
     });
   }
@@ -414,6 +433,35 @@ class HiveItemRepository implements ItemRepository {
     });
   }
 
+  /// Sets [itemId]'s repeat rule, keeping every other field. The interval is
+  /// clamped to 1..[maxRecurrenceInterval].
+  @override
+  Future<StorageResult> setRecurrence(
+    String listName,
+    String itemId,
+    RecurrenceFrequency recurrence, {
+    int interval = 1,
+  }) {
+    final clamped = interval.clamp(1, maxRecurrenceInterval);
+    return _store.synchronized(() async {
+      final list = _store.listByName(listName);
+      if (list == null) return const StorageRejected();
+      if (!list.items.any((item) => item.id == itemId)) {
+        return const StorageRejected();
+      }
+      return await _store.guard(() async {
+        final updatedItems = list.items.map((item) {
+          if (item.id != itemId) return item;
+          return item.copyWith(
+            recurrence: recurrence,
+            recurrenceInterval: clamped,
+          );
+        }).toList();
+        await _box.put(list.id, list.copyWith(items: updatedItems));
+      });
+    });
+  }
+
   /// Rewrites the manual order of [listName]'s items to match
   /// [orderedItemIds] and renumbers them 0..n-1 in one write.
   ///
@@ -454,5 +502,79 @@ class HiveItemRepository implements ItemRepository {
       if (item.order >= next) next = item.order + 1;
     }
     return next;
+  }
+
+  /// Adds the next occurrence of every item [items] has just completed that
+  /// repeats, and clears the rule on the finished copy.
+  ///
+  /// A finished occurrence keeps no rule, so one completion can only ever
+  /// produce one successor, and the rule always lives on the open copy.
+  List<TodoItem> _repeatCompleted(
+    List<TodoItem> items, {
+    required DateTime now,
+  }) {
+    var order = _nextOrder(items);
+    final finished = <TodoItem>[];
+    final kept = <TodoItem>[];
+    for (final item in items) {
+      if (!item.isCompleted || !item.isRecurring) {
+        kept.add(item);
+        continue;
+      }
+      final next = nextRecurrence(item, now: now);
+      if (next == null) {
+        kept.add(item);
+        continue;
+      }
+      kept.add(item.copyWith(recurrence: RecurrenceFrequency.none));
+      finished.add(next.copyWith(order: order++));
+    }
+    if (finished.isEmpty) return items;
+    return [...kept, ...finished];
+  }
+
+  /// Splits a lapsed occurrence into the overdue row it already is, with its
+  /// rule dropped, and a fresh open copy on its next occurrence.
+  ///
+  /// The rule moves to the new copy so the same lapse cannot fork a second item
+  /// on the next resume.
+  @override
+  Future<StorageResult> rollOverdueRecurring({required DateTime now}) {
+    return _store.synchronized(
+      () => _store.guard(() async {
+        for (final list in _store.allLists()) {
+          final items = <TodoItem>[];
+          var order = _nextOrder(list.items);
+          var changed = false;
+          for (final item in list.items) {
+            final due = item.dueDate;
+            if (!item.isRecurring ||
+                item.isCompleted ||
+                item.isArchived ||
+                due == null ||
+                !due.isBefore(now)) {
+              items.add(item);
+              continue;
+            }
+            items.add(item.copyWith(recurrence: RecurrenceFrequency.none));
+            final nextDue = nextOccurrenceOnOrAfter(
+              due,
+              item.recurrence,
+              interval: item.recurrenceInterval,
+              now: now,
+            )!;
+            items.add(
+              occurrenceCopy(
+                item,
+                nextDue,
+                keepsTime: item.hasDueTime,
+              ).copyWith(order: order++),
+            );
+            changed = true;
+          }
+          if (changed) await _box.put(list.id, list.copyWith(items: items));
+        }
+      }),
+    );
   }
 }

@@ -12,6 +12,7 @@ pandoo/
 │   ├── core/
 │   │   ├── due_date.dart           # Due date status and due date ordering
 │   │   ├── priority.dart           # Item priority ordering
+│   │   ├── recurrence.dart         # Repeat rules and their next occurrence
 │   │   ├── tags.dart               # Tag normalisation, parsing and counting
 │   │   ├── subtasks.dart           # Child lookup, parent progress and block reorder
 │   │   ├── agenda.dart             # Today and upcoming selection by due day
@@ -27,6 +28,7 @@ pandoo/
 │   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
+│   │   ├── recurrence_dialog.dart  # Repeat rule picker and its row label
 │   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
@@ -77,7 +79,7 @@ pandoo/
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
-│   │   │   ├── notification_window_keeper.dart # Re-arms the window when the app resumes
+│   │   │   ├── notification_window_keeper.dart # Rolls lapsed repeats and re-arms the window on resume
 │   │   │   └── notification_service.dart  # Which items get a reminder, and tap to list routing
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
@@ -151,7 +153,9 @@ child rendered indented under its parent with a `2 of 5 completed` progress
 line, a parent completion that offers to complete its children and a parent
 delete that removes them after naming how many; per-item due dates with an
 optional time and overdue, today and upcoming
-styling; none, low, medium and high priorities with a marker, an optional sort
+styling; an optional repeat rule (daily, weekly, monthly, yearly or every N of
+one of them) that produces the next occurrence on completion or when a due date
+lapses; none, low, medium and high priorities with a marker, an optional sort
 and filter chips; an optional multi-line note per item, hinted on the row and
 expandable in place, which the search can include; light and dark themes; 75
 locales; an optional FAB animation.
@@ -193,7 +197,9 @@ adapters are committed, so `build_runner` is not part of the build.
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
   `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
   `order`, `tags`, `parentId` (the id of the item this one is a subtask of, or
-  null at the top level; one level only)
+  null at the top level; one level only), `recurrenceIndex` (the
+  `RecurrenceFrequency` index; 0 is no repeat) and `recurrenceInterval` (every
+  N days, weeks, months or years, so a custom interval needs no extra value)
 
 **Tags:** `core/tags.dart` owns the canonical form. A tag is trimmed, its inner
 whitespace collapsed to one space and lower-cased, so `Work`, ` work ` and
@@ -231,9 +237,10 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 9 (the current `backupSchemaVersion` is 9, adding the item
+`schemaVersion` 1 to 10 (the current `backupSchemaVersion` is 10, adding the item
 archive fields, the accent, the item priority, the item note, the item order,
-the item tags, the list icon and colour and then the item `parentId`; an item
+the item tags, the list icon and colour, the item `parentId` and then the item
+repeat rule (`repeat` and `repeatInterval`, an unknown name is refused); an item
 without a `priority` reads as none, one without a `note` as no note, one
 without an `order` takes its position in the document, one without `tags` as no
 tags, one without a `parentId` as top level, and a list without an `icon` or
@@ -370,6 +377,38 @@ minutes because the system coalesces alarms, which inexact mode widens. A
 timezone change does not move a reminder because due instants are scheduled in
 UTC.
 
+### 3.7 Repeating items
+
+An item carries one rule: none, daily, weekly, monthly, yearly, plus an
+interval, so "every 3 weeks" is one weekly rule at interval 3. The rule lives
+on the open occurrence only. `core/recurrence.dart` is the single copy of the
+arithmetic: `nextOccurrence` builds the next date from the local calendar
+fields, so the wall-clock time survives a DST change (09:00 stays 09:00 and the
+UTC instant moves by the hour the zone shifted) and a day the target month does
+not have is clamped (31 January plus one month is 28 or 29 February).
+`nextOccurrenceOnOrAfter` jumps straight to the first occurrence at or after a
+given instant, so a task missed for years lands on the right day without
+stepping one interval at a time.
+
+Two paths create the next occurrence, and both leave the previous one where it
+is:
+
+- **Completion.** `ItemRepository.setCompletion` (and `toggleCompletion`)
+  appends a fresh open copy on the next occurrence and clears the rule on the
+  finished one, so the rule always sits on the active occurrence and one
+  completion can never produce two successors. The finished copy stays as
+  history in the list.
+- **A lapsed due date.** `rollOverdueRecurring` runs at app start and on every
+  resume, from the same two points that re-arm the reminder window. An open
+  recurring item whose due date has passed keeps its place as an overdue row
+  without its rule, and a new open copy appears on the next occurrence.
+
+The limitation is honest: the app runs no background work, so a repeat that
+lapses while the app is closed is only rolled forward the next time it opens or
+resumes, not at the moment the due date passes. The reminder sweep runs after
+the roll in `main` and in `NotificationWindowKeeper`, so the new occurrence's
+reminder is armed in the same pass.
+
 ## 4. Module Boundary Convention
 
 - `screens/` - full screens, compose widgets and may use services.
@@ -463,7 +502,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 62 Dart files under `test/`: 57 `*_test.dart` suites covering
+- **Tests:** 64 Dart files under `test/`: 59 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 5 support files (the

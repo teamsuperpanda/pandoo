@@ -1,0 +1,207 @@
+// SPDX-FileCopyrightText: 2026 Team Super Panda
+// SPDX-License-Identifier: MIT
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/recurrence.dart';
+import 'package:pandoo/models/list_model.dart';
+
+void main() {
+  group('nextOccurrence', () {
+    test('none has no next occurrence', () {
+      expect(
+        nextOccurrence(DateTime(2026, 1, 31), RecurrenceFrequency.none),
+        isNull,
+      );
+    });
+
+    test('daily moves one day and keeps the time', () {
+      final next = nextOccurrence(
+        DateTime(2026, 12, 9, 14, 30),
+        RecurrenceFrequency.daily,
+      );
+
+      expect(next, DateTime(2026, 12, 10, 14, 30));
+    });
+
+    test('daily crosses the month and year boundary', () {
+      expect(
+        nextOccurrence(DateTime(2026, 12, 31), RecurrenceFrequency.daily),
+        DateTime(2027),
+      );
+    });
+
+    test('weekly moves seven days', () {
+      expect(
+        nextOccurrence(DateTime(2026, 12, 9, 9), RecurrenceFrequency.weekly),
+        DateTime(2026, 12, 16, 9),
+      );
+    });
+
+    test('monthly clamps a day the target month does not have', () {
+      expect(
+        nextOccurrence(DateTime(2026, 1, 31), RecurrenceFrequency.monthly),
+        DateTime(2026, 2, 28),
+      );
+      expect(
+        nextOccurrence(DateTime(2028, 1, 31), RecurrenceFrequency.monthly),
+        DateTime(2028, 2, 29),
+      );
+      expect(
+        nextOccurrence(DateTime(2026, 3, 31), RecurrenceFrequency.monthly),
+        DateTime(2026, 4, 30),
+      );
+    });
+
+    test('monthly keeps the time of day', () {
+      expect(
+        nextOccurrence(
+          DateTime(2026, 1, 31, 18, 45),
+          RecurrenceFrequency.monthly,
+        ),
+        DateTime(2026, 2, 28, 18, 45),
+      );
+    });
+
+    test('yearly clamps a leap day in a common year', () {
+      expect(
+        nextOccurrence(DateTime(2028, 2, 29), RecurrenceFrequency.yearly),
+        DateTime(2029, 2, 28),
+      );
+    });
+
+    test('the custom interval repeats the unit N times', () {
+      expect(
+        nextOccurrence(
+          DateTime(2026, 12),
+          RecurrenceFrequency.daily,
+          interval: 10,
+        ),
+        DateTime(2026, 12, 11),
+      );
+      expect(
+        nextOccurrence(
+          DateTime(2026, 12),
+          RecurrenceFrequency.weekly,
+          interval: 2,
+        ),
+        DateTime(2026, 12, 15),
+      );
+      expect(
+        nextOccurrence(
+          DateTime(2026, 1, 31),
+          RecurrenceFrequency.monthly,
+          interval: 3,
+        ),
+        DateTime(2026, 4, 30),
+      );
+      expect(
+        nextOccurrence(
+          DateTime(2026, 2, 28),
+          RecurrenceFrequency.yearly,
+          interval: 2,
+        ),
+        DateTime(2028, 2, 28),
+      );
+    });
+
+    test('an interval below one counts as one', () {
+      expect(
+        nextOccurrence(
+          DateTime(2026, 12, 9),
+          RecurrenceFrequency.daily,
+          interval: 0,
+        ),
+        DateTime(2026, 12, 10),
+      );
+    });
+
+    test('keeps seconds when the due date carries them', () {
+      expect(
+        nextOccurrence(
+          DateTime(2026, 12, 9, 8, 0, 30),
+          RecurrenceFrequency.daily,
+        ),
+        DateTime(2026, 12, 10, 8, 0, 30),
+      );
+    });
+
+    // The result is built from calendar fields, so the clock reads the same on
+    // both sides of a DST change even though the UTC instant moved by the zone
+    // shift. In a UTC test run the clock trivially holds; run
+    // `TZ=America/New_York flutter test test/core/recurrence_test.dart` to
+    // exercise the hour that a `Duration(days: 1)` add would get wrong.
+    test('daily keeps the wall-clock time across a spring-forward', () {
+      final due = DateTime(2026, 3, 7, 9, 30);
+      final next = nextOccurrence(due, RecurrenceFrequency.daily)!;
+
+      expect(next, DateTime(2026, 3, 8, 9, 30));
+      expect(next.hour, 9);
+      expect(next.minute, 30);
+      if (due.timeZoneOffset != next.timeZoneOffset) {
+        expect(next.difference(due), isNot(const Duration(hours: 24)));
+      }
+    });
+
+    test('daily keeps the wall-clock time across an autumn fall-back', () {
+      final due = DateTime(2026, 10, 31, 9, 30);
+      final next = nextOccurrence(due, RecurrenceFrequency.daily)!;
+
+      expect(next, DateTime(2026, 11, 1, 9, 30));
+      if (due.timeZoneOffset != next.timeZoneOffset) {
+        expect(next.difference(due), isNot(const Duration(hours: 24)));
+      }
+    });
+  });
+
+  group('nextRecurrence', () {
+    test('starts a fresh open copy on the next occurrence', () {
+      final item = TodoItem(
+        text: 'Water the plants',
+        isCompleted: true,
+        completedAt: DateTime(2026, 12, 9),
+        dueDate: DateTime(2026, 12, 9, 8),
+        hasDueTime: true,
+        priorityIndex: ItemPriority.high.index,
+        note: 'the big one',
+        order: 4,
+        tags: const ['home'],
+        recurrenceIndex: RecurrenceFrequency.weekly.index,
+        recurrenceInterval: 2,
+      );
+
+      final next = nextRecurrence(item, now: DateTime(2026, 12, 9))!;
+
+      expect(next.id, isNot(item.id));
+      expect(next.text, item.text);
+      expect(next.isCompleted, isFalse);
+      expect(next.completedAt, isNull);
+      expect(next.dueDate, DateTime(2026, 12, 23, 8));
+      expect(next.hasDueTime, isTrue);
+      expect(next.priority, ItemPriority.high);
+      expect(next.note, item.note);
+      expect(next.order, 4);
+      expect(next.tags, ['home']);
+      expect(next.recurrence, RecurrenceFrequency.weekly);
+      expect(next.recurrenceInterval, 2);
+    });
+
+    test('repeats from now when the item has no due date', () {
+      final item = TodoItem(
+        text: 'Stretch',
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+
+      final next = nextRecurrence(item, now: DateTime(2026, 12, 9, 10))!;
+
+      expect(next.dueDate, DateTime(2026, 12, 10, 10));
+      expect(next.hasDueTime, isFalse);
+    });
+
+    test('one-off items have no next occurrence', () {
+      expect(
+        nextRecurrence(TodoItem(text: 'Once'), now: DateTime.now()),
+        isNull,
+      );
+    });
+  });
+}

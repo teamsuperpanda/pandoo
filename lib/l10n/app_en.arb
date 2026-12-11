@@ -264,5 +264,43 @@
                 "type": "int"
             }
         }
+    },
+    "repeat": "Repeat",
+    "repeatEvery": "Every",
+    "repeatDaily": "Daily",
+    "repeatWeekly": "Weekly",
+    "repeatMonthly": "Monthly",
+    "repeatYearly": "Yearly",
+    "repeatEveryDays": "{count, plural, =1{Every day} other{Every {count} days}}",
+    "@repeatEveryDays": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "repeatEveryWeeks": "{count, plural, =1{Every week} other{Every {count} weeks}}",
+    "@repeatEveryWeeks": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "repeatEveryMonths": "{count, plural, =1{Every month} other{Every {count} months}}",
+    "@repeatEveryMonths": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "repeatEveryYears": "{count, plural, =1{Every year} other{Every {count} years}}",
+    "@repeatEveryYears": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

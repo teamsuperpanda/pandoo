@@ -16,6 +16,7 @@ import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/notification_permission_dialog.dart';
+import 'package:pandoo/dialog/recurrence_dialog.dart';
 import 'package:pandoo/dialog/subtask_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -921,6 +922,8 @@ class _TodoListViewState extends State<_TodoListView> {
       priority: item.priority,
       tags: item.tags,
       note: item.note,
+      recurrence: item.recurrence,
+      recurrenceInterval: item.recurrenceInterval,
       isSubtask: isSubtask,
       progressLabel: counts == null
           ? null
@@ -940,6 +943,8 @@ class _TodoListViewState extends State<_TodoListView> {
       onSetDueDate: (dueDate, {required hasTime}) =>
           _setDueDate(item, dueDate, hasTime: hasTime),
       onSetPriority: (priority) => _setPriority(item, priority),
+      onSetRecurrence: (recurrence, {required interval}) =>
+          _setRecurrence(item, recurrence, interval: interval),
     );
     if (!_canReorder || hasParent) return tile;
     return DragTarget<String>(
@@ -1033,6 +1038,26 @@ class _TodoListViewState extends State<_TodoListView> {
       widget.listTitle,
       item.id,
       priority,
+    );
+    if (result is! StorageSuccess) {
+      _showStorageError();
+      return false;
+    }
+    return true;
+  }
+
+  /// Saves a repeat rule; the next occurrence is created when the item is
+  /// completed or when its due date lapses while the app is open.
+  Future<bool> _setRecurrence(
+    TodoItem item,
+    RecurrenceFrequency recurrence, {
+    required int interval,
+  }) async {
+    final result = await widget.storage.setItemRecurrence(
+      widget.listTitle,
+      item.id,
+      recurrence,
+      interval: interval,
     );
     if (result is! StorageSuccess) {
       _showStorageError();
@@ -1486,6 +1511,7 @@ class _TodoItemTile extends StatefulWidget {
     required this.onToggleNote,
     required this.onSetDueDate,
     required this.onSetPriority,
+    required this.onSetRecurrence,
     this.dragHandle,
     this.onAddSubtask,
     this.progressLabel,
@@ -1495,6 +1521,8 @@ class _TodoItemTile extends StatefulWidget {
     this.priority = ItemPriority.none,
     this.tags = const [],
     this.note = '',
+    this.recurrence = RecurrenceFrequency.none,
+    this.recurrenceInterval = 1,
     this.isNoteExpanded = false,
     super.key,
   });
@@ -1506,6 +1534,8 @@ class _TodoItemTile extends StatefulWidget {
   final ItemPriority priority;
   final List<String> tags;
   final String note;
+  final RecurrenceFrequency recurrence;
+  final int recurrenceInterval;
   final bool isNoteExpanded;
 
   /// Rendered indented under its parent. A subtask never offers a subtask of
@@ -1533,6 +1563,12 @@ class _TodoItemTile extends StatefulWidget {
   final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
   onSetDueDate;
   final Future<bool> Function(ItemPriority priority) onSetPriority;
+
+  final Future<bool> Function(
+    RecurrenceFrequency recurrence, {
+    required int interval,
+  })
+  onSetRecurrence;
 
   @override
   State<_TodoItemTile> createState() => _TodoItemTileState();
@@ -1815,6 +1851,18 @@ class _TodoItemTileState extends State<_TodoItemTile>
 
   Future<void> _clearDueDate() => widget.onSetDueDate(null, hasTime: false);
 
+  Future<void> _pickRecurrence() async {
+    final picked = await showDialog<(RecurrenceFrequency, int)>(
+      context: context,
+      builder: (context) => RecurrenceDialog(
+        frequency: widget.recurrence,
+        interval: widget.recurrenceInterval,
+      ),
+    );
+    if (picked == null || !mounted) return;
+    await widget.onSetRecurrence(picked.$1, interval: picked.$2);
+  }
+
   Future<void> _confirmDelete() async {
     final confirmed =
         await showDialog<bool>(
@@ -1978,6 +2026,22 @@ class _TodoItemTileState extends State<_TodoItemTile>
               alignment: AlignmentDirectional.centerStart,
               child: _buildPriorityPicker(context),
             ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: Key('repeatButton-${widget.itemId}'),
+                onPressed: () => unawaited(_pickRecurrence()),
+                icon: const Icon(Icons.repeat),
+                label: Text(
+                  recurrenceLabel(
+                    l10n,
+                    widget.recurrence,
+                    widget.recurrenceInterval,
+                  ),
+                  softWrap: true,
+                ),
+              ),
+            ),
             TextField(
               key: Key('editNoteField-${widget.itemId}'),
               controller: _noteController,
@@ -2023,6 +2087,19 @@ class _TodoItemTileState extends State<_TodoItemTile>
           key: Key('dueDateLabel-${widget.itemId}'),
           style: TextStyle(
             color: _dueDateColor(theme.colorScheme),
+            decoration: completed ? TextDecoration.lineThrough : null,
+          ),
+        ),
+      if (widget.recurrence != RecurrenceFrequency.none)
+        Text(
+          recurrenceLabel(
+            context.l10n,
+            widget.recurrence,
+            widget.recurrenceInterval,
+          ),
+          key: Key('repeatLabel-${widget.itemId}'),
+          style: TextStyle(
+            color: theme.colorScheme.onSurfaceVariant,
             decoration: completed ? TextDecoration.lineThrough : null,
           ),
         ),

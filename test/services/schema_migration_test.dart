@@ -129,6 +129,18 @@ void main() {
   );
 
   test(
+    'the repeat migration needs no box, because the fields decode empty',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () =>
+            throw UnimplementedError('the fields decode as no repeat'),
+      );
+
+      await migrations[11]!();
+    },
+  );
+
+  test(
     'the subtask migration needs no box, because the field decodes as null',
     () async {
       final migrations = buildSchemaMigrations(

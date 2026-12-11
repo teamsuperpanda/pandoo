@@ -1050,4 +1050,159 @@ void main() {
       expect(items.last.completedAt, isNotNull);
     });
   });
+
+  group('recurring items', () {
+    test('setItemRecurrence stores the rule and clamps the interval', () async {
+      await storage.addList('Test', items: ['Water the plants']);
+      final item = storage.getList('Test')!.items.single;
+
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.weekly,
+        interval: 0,
+      );
+
+      final saved = storage.getList('Test')!.items.single;
+      expect(saved.recurrence, RecurrenceFrequency.weekly);
+      expect(saved.recurrenceInterval, 1);
+      expect(saved.isRecurring, isTrue);
+    });
+
+    test('completing a recurring item adds its next occurrence', () async {
+      await storage.addList('Test', items: ['Pay rent']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 1, 31, 9),
+        hasTime: true,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.monthly,
+      );
+
+      await storage.toggleItemCompletion('Test', item.id);
+
+      final items = storage.getList('Test')!.items;
+      expect(items, hasLength(2));
+      final finished = items.firstWhere((entry) => entry.id == item.id);
+      expect(finished.isCompleted, isTrue);
+      // The rule moves to the open copy, so one completion cannot repeat twice.
+      expect(finished.isRecurring, isFalse);
+      final next = items.firstWhere((entry) => entry.id != item.id);
+      expect(next.isCompleted, isFalse);
+      expect(next.text, 'Pay rent');
+      expect(next.dueDate, DateTime(2026, 2, 28, 9));
+      expect(next.hasDueTime, isTrue);
+      expect(next.recurrence, RecurrenceFrequency.monthly);
+    });
+
+    test('completing a one-off item adds nothing', () async {
+      await storage.addList('Test', items: ['Post the letter']);
+      final item = storage.getList('Test')!.items.single;
+
+      await storage.toggleItemCompletion('Test', item.id);
+
+      expect(storage.getList('Test')!.items, hasLength(1));
+    });
+
+    test('reopening a completed recurring item does not add another', () async {
+      await storage.addList('Test', items: ['Water the plants']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 12, 9),
+        hasTime: false,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.daily,
+      );
+
+      await storage.toggleItemCompletion('Test', item.id);
+      await storage.toggleItemCompletion('Test', item.id);
+
+      expect(storage.getList('Test')!.items, hasLength(2));
+    });
+
+    test('a lapsed repeat is rolled forward and stays overdue once', () async {
+      await storage.addList('Test', items: ['Take the bins out']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 12, 1, 7),
+        hasTime: true,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.weekly,
+      );
+
+      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 8));
+
+      final items = storage.getList('Test')!.items;
+      expect(items, hasLength(2));
+      final lapsed = items.firstWhere((entry) => entry.id == item.id);
+      expect(lapsed.dueDate, DateTime(2026, 12, 1, 7));
+      expect(lapsed.isRecurring, isFalse);
+      final next = items.firstWhere((entry) => entry.id != item.id);
+      expect(next.isRecurring, isTrue);
+      expect(next.dueDate, DateTime(2026, 12, 15, 7));
+
+      // A second resume finds nothing left to roll.
+      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 9));
+      expect(storage.getList('Test')!.items, hasLength(2));
+    });
+
+    test('a repeat that is not yet due is left alone', () async {
+      await storage.addList('Test', items: ['Water the plants']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 12, 20),
+        hasTime: false,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.weekly,
+      );
+
+      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9));
+
+      expect(storage.getList('Test')!.items, hasLength(1));
+    });
+
+    test('a long-lapsed daily repeat lands on the day it is rolled', () async {
+      await storage.addList('Test', items: ['Stretch']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2020),
+        hasTime: false,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.daily,
+      );
+
+      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 12));
+
+      final next = storage
+          .getList('Test')!
+          .items
+          .firstWhere((entry) => entry.id != item.id);
+      expect(next.dueDate, DateTime(2026, 12, 10));
+    });
+  });
 }
