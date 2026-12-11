@@ -139,5 +139,10 @@
     "listIcon": "ಐಕಾನ್",
     "listColor": "ಬಣ್ಣ",
     "listDefault": "ಡೀಫಾಲ್ಟ್",
-    "save": "ಉಳಿಸಿ"
+    "save": "ಉಳಿಸಿ",
+    "addSubtask": "ಉಪಕಾರ್ಯ ಸೇರಿಸಿ",
+    "completeSubtasksTitle": "ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದೇ?",
+    "completeSubtasksAll": "ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
+    "completeOnlyItem": "ಈ ಐಟಂ ಮಾತ್ರ",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ಉಪಕಾರ್ಯವೂ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.} other{{count} ಉಪಕಾರ್ಯಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.}}"
 }

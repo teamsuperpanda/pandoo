@@ -139,5 +139,10 @@
     "listIcon": "आइकन",
     "listColor": "रंग",
     "listDefault": "डिफ़ॉल्ट",
-    "save": "सहेजें"
+    "save": "सहेजें",
+    "addSubtask": "उप-कार्य जोड़ें",
+    "completeSubtasksTitle": "उप-कार्य पूरे करें?",
+    "completeSubtasksAll": "उप-कार्य पूरे करें",
+    "completeOnlyItem": "केवल यह आइटम",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 उप-कार्य भी हटा दिया जाएगा।} other{{count} उप-कार्य भी हटा दिए जाएंगे।}}"
 }

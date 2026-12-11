@@ -139,5 +139,10 @@
     "listIcon": "Ikonoa",
     "listColor": "Kolorea",
     "listDefault": "Lehenetsia",
-    "save": "Gorde"
+    "save": "Gorde",
+    "addSubtask": "Gehitu azpiataza",
+    "completeSubtasksTitle": "Azpiatazak osatu?",
+    "completeSubtasksAll": "Osatu azpiatazak",
+    "completeOnlyItem": "Elementu hau soilik",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 azpiataza ere ezabatuko da.} other{{count} azpiataza ere ezabatuko dira.}}"
 }

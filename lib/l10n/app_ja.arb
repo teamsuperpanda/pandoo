@@ -139,5 +139,10 @@
     "listIcon": "アイコン",
     "listColor": "色",
     "listDefault": "デフォルト",
-    "save": "保存"
+    "save": "保存",
+    "addSubtask": "サブタスクを追加",
+    "completeSubtasksTitle": "サブタスクも完了しますか？",
+    "completeSubtasksAll": "サブタスクを完了",
+    "completeOnlyItem": "この項目のみ",
+    "subtasksWillBeDeleted": "{count, plural, =1{サブタスク1件も削除されます。} other{サブタスク{count}件も削除されます。}}"
 }

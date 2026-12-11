@@ -139,5 +139,10 @@
     "listIcon": "Ikona",
     "listColor": "Krāsa",
     "listDefault": "Noklusējums",
-    "save": "Saglabāt"
+    "save": "Saglabāt",
+    "addSubtask": "Pievienot apakšuzdevumu",
+    "completeSubtasksTitle": "Pabeigt apakšuzdevumus?",
+    "completeSubtasksAll": "Pabeigt apakšuzdevumus",
+    "completeOnlyItem": "Tikai šis elements",
+    "subtasksWillBeDeleted": "{count, plural, =1{Arī 1 apakšuzdevums tiks dzēsts.} other{Arī {count} apakšuzdevumi tiks dzēsti.}}"
 }

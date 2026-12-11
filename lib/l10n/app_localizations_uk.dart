@@ -537,4 +537,27 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get save => 'Зберегти';
+
+  @override
+  String get addSubtask => 'Додати підзавдання';
+
+  @override
+  String get completeSubtasksTitle => 'Завершити підзавдання?';
+
+  @override
+  String get completeSubtasksAll => 'Завершити підзавдання';
+
+  @override
+  String get completeOnlyItem => 'Лише цей елемент';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count підзавдань також буде видалено.',
+      one: '1 підзавдання також буде видалено.',
+    );
+    return '$_temp0';
+  }
 }

@@ -139,5 +139,10 @@
     "listIcon": "Symbol",
     "listColor": "Farbe",
     "listDefault": "Standard",
-    "save": "Speichern"
+    "save": "Speichern",
+    "addSubtask": "Unteraufgabe hinzufügen",
+    "completeSubtasksTitle": "Unteraufgaben abschließen?",
+    "completeSubtasksAll": "Unteraufgaben abschließen",
+    "completeOnlyItem": "Nur dieses Element",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 Unteraufgabe wird ebenfalls gelöscht.} other{{count} Unteraufgaben werden ebenfalls gelöscht.}}"
 }

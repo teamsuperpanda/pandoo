@@ -139,5 +139,10 @@
     "listIcon": "Simge",
     "listColor": "Renk",
     "listDefault": "Varsayılan",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "addSubtask": "Alt görev ekle",
+    "completeSubtasksTitle": "Alt görevler tamamlansın mı?",
+    "completeSubtasksAll": "Alt görevleri tamamla",
+    "completeOnlyItem": "Yalnızca bu öğe",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alt görev de silinecek.} other{{count} alt görev de silinecek.}}"
 }

@@ -139,5 +139,10 @@
     "listIcon": "ఐకాన్",
     "listColor": "రంగు",
     "listDefault": "డిఫాల్ట్",
-    "save": "సేవ్ చేయి"
+    "save": "సేవ్ చేయి",
+    "addSubtask": "ఉప టాస్క్ జోడించు",
+    "completeSubtasksTitle": "ఉప టాస్క్‌లను పూర్తి చేయాలా?",
+    "completeSubtasksAll": "ఉప టాస్క్‌లను పూర్తి చేయి",
+    "completeOnlyItem": "ఈ అంశం మాత్రమే",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ఉప టాస్క్ కూడా తొలగించబడుతుంది.} other{{count} ఉప టాస్క్‌లు కూడా తొలగించబడతాయి.}}"
 }

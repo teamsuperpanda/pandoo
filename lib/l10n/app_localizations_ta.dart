@@ -539,4 +539,27 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get save => 'சேமி';
+
+  @override
+  String get addSubtask => 'துணைப்பணியைச் சேர்';
+
+  @override
+  String get completeSubtasksTitle => 'துணைப்பணிகளை முடிக்கவா?';
+
+  @override
+  String get completeSubtasksAll => 'துணைப்பணிகளை முடி';
+
+  @override
+  String get completeOnlyItem => 'இந்த உருப்படி மட்டும்';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count துணைப்பணிகளும் நீக்கப்படும்.',
+      one: '1 துணைப்பணியும் நீக்கப்படும்.',
+    );
+    return '$_temp0';
+  }
 }

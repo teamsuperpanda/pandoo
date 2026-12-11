@@ -511,6 +511,87 @@ void main() {
       expect(parsed.lists.single.items.single.tags, isEmpty);
     });
 
+    test('round-trips a subtask parent id', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Chores',
+            order: 0,
+            items: [
+              TodoItem(id: 'parent', text: 'Clean the flat'),
+              TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: 10,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['parentId'], isNull);
+      expect((exported.last as Map)['parentId'], 'parent');
+
+      final parsed = parseBackup(jsonEncode(document));
+      final items = parsed.lists.single.items;
+      expect(items.first.parentId, isNull);
+      expect(items.last.parentId, 'parent');
+    });
+
+    test('imports a backup written before subtasks as top level', () {
+      final document = {
+        'schemaVersion': 8,
+        'hiveSchemaVersion': 9,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+            ],
+          },
+        ],
+      };
+
+      final parsed = parseBackup(jsonEncode(document));
+
+      expect(parsed.lists.single.items.single.parentId, isNull);
+    });
+
+    test('rejects a parent id that is not text', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Chores',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-child',
+                'text': 'Kitchen',
+                'isCompleted': false,
+                'parentId': 7,
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('round-trips a list icon and colour', () {
       final document = buildBackupDocument(
         lists: [

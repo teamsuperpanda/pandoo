@@ -537,4 +537,27 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get save => 'Lagre';
+
+  @override
+  String get addSubtask => 'Legg til deloppgave';
+
+  @override
+  String get completeSubtasksTitle => 'Fullfør deloppgaver?';
+
+  @override
+  String get completeSubtasksAll => 'Fullfør deloppgaver';
+
+  @override
+  String get completeOnlyItem => 'Bare dette elementet';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deloppgaver slettes også.',
+      one: '1 deloppgave slettes også.',
+    );
+    return '$_temp0';
+  }
 }

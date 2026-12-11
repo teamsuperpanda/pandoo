@@ -538,4 +538,27 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get save => 'Tallenna';
+
+  @override
+  String get addSubtask => 'Lisää alitehtävä';
+
+  @override
+  String get completeSubtasksTitle => 'Merkitäänkö alitehtävät valmiiksi?';
+
+  @override
+  String get completeSubtasksAll => 'Merkitse alitehtävät valmiiksi';
+
+  @override
+  String get completeOnlyItem => 'Vain tämä kohde';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Myös $count alitehtävää poistetaan.',
+      one: 'Myös 1 alitehtävä poistetaan.',
+    );
+    return '$_temp0';
+  }
 }

@@ -537,4 +537,27 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get save => 'I-save';
+
+  @override
+  String get addSubtask => 'Magdagdag ng subtask';
+
+  @override
+  String get completeSubtasksTitle => 'Kumpletuhin ang mga subtask?';
+
+  @override
+  String get completeSubtasksAll => 'Kumpletuhin ang mga subtask';
+
+  @override
+  String get completeOnlyItem => 'Item na ito lang';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buburahin din ang $count subtask.',
+      one: 'Buburahin din ang 1 subtask.',
+    );
+    return '$_temp0';
+  }
 }

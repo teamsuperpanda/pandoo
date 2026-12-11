@@ -128,6 +128,59 @@ void main() {
     },
   );
 
+  test(
+    'the subtask migration needs no box, because the field decodes as null',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the field decodes as null'),
+      );
+
+      await migrations[10]!();
+    },
+  );
+
+  test('walks 9 to 10 over a real box and keeps the subtask link', () async {
+    final hiveDir = Directory.systemTemp.createTempSync('pandoo_schema_task_');
+    addTearDown(() async {
+      await Hive.close();
+      hiveDir.deleteSync(recursive: true);
+    });
+    Hive.init(hiveDir.path);
+    if (!Hive.isAdapterRegistered(0)) {
+      Hive.registerAdapter(ListModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(TodoItemAdapter());
+    }
+
+    final box = await Hive.openBox<ListModel>('lists');
+    final list = ListModel(
+      id: 'list_chores',
+      name: 'Chores',
+      order: 0,
+      items: [
+        TodoItem(id: 'parent', text: 'Clean the flat'),
+        TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent'),
+      ],
+    );
+    await box.put(list.id, list);
+
+    final persisted = <int>[];
+    final reached = await runSchemaMigrations(
+      fromVersion: 9,
+      targetVersion: 10,
+      migrations: buildSchemaMigrations(listsBox: () => box),
+      persistVersion: (version) async => persisted.add(version),
+    );
+
+    expect(reached, 10);
+    expect(persisted, [10]);
+    await box.close();
+    final read = (await Hive.openBox<ListModel>('lists')).values.single;
+    expect(read.items[0].parentId, isNull);
+    expect(read.items[1].parentId, 'parent');
+  });
+
   test('walks 8 to 9 over a real box and keeps the list style', () async {
     final hiveDir = Directory.systemTemp.createTempSync('pandoo_schema_style_');
     addTearDown(() async {

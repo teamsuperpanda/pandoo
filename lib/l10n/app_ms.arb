@@ -139,5 +139,10 @@
     "listIcon": "Ikon",
     "listColor": "Warna",
     "listDefault": "Lalai",
-    "save": "Simpan"
+    "save": "Simpan",
+    "addSubtask": "Tambah subtugas",
+    "completeSubtasksTitle": "Selesaikan subtugas?",
+    "completeSubtasksAll": "Selesaikan subtugas",
+    "completeOnlyItem": "Hanya item ini",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtugas juga akan dipadamkan.} other{{count} subtugas juga akan dipadamkan.}}"
 }

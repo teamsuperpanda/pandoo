@@ -139,5 +139,10 @@
     "listIcon": "Белгіше",
     "listColor": "Түс",
     "listDefault": "Әдепкі",
-    "save": "Сақтау"
+    "save": "Сақтау",
+    "addSubtask": "Ішкі тапсырма қосу",
+    "completeSubtasksTitle": "Ішкі тапсырмаларды аяқтау керек пе?",
+    "completeSubtasksAll": "Ішкі тапсырмаларды аяқтау",
+    "completeOnlyItem": "Тек осы элемент",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ішкі тапсырма да жойылады.} other{{count} ішкі тапсырма да жойылады.}}"
 }

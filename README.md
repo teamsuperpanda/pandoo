@@ -152,6 +152,12 @@ field, update the matching `*.g.dart` adapter by hand (see
 flutter test --coverage
 ```
 
+Run the integration smoke test on a connected emulator or device with:
+
+```bash
+flutter test integration_test/app_test.dart
+```
+
 Goldens are part of the suite. Update them with
 `flutter test --update-goldens` when a UI change is intentional, and commit the
 new images.

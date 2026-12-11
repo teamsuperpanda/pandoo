@@ -539,4 +539,27 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get save => 'Desa';
+
+  @override
+  String get addSubtask => 'Afegeix una subtasca';
+
+  @override
+  String get completeSubtasksTitle => 'Completar les subtasques?';
+
+  @override
+  String get completeSubtasksAll => 'Completa les subtasques';
+
+  @override
+  String get completeOnlyItem => 'Només aquest element';
+
+  @override
+  String subtasksWillBeDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subtasques també se suprimiran.',
+      one: '1 subtasca també se suprimirà.',
+    );
+    return '$_temp0';
+  }
 }

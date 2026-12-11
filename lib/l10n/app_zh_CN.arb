@@ -139,5 +139,10 @@
     "listIcon": "图标",
     "listColor": "颜色",
     "listDefault": "默认",
-    "save": "保存"
+    "save": "保存",
+    "addSubtask": "添加子任务",
+    "completeSubtasksTitle": "完成子任务？",
+    "completeSubtasksAll": "完成子任务",
+    "completeOnlyItem": "仅此项目",
+    "subtasksWillBeDeleted": "{count, plural, =1{1 个子任务也将被删除。} other{{count} 个子任务也将被删除。}}"
 }

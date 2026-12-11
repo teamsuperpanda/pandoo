@@ -137,8 +137,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -146,9 +145,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1166,6 +1163,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @addSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subtask'**
+  String get addSubtask;
+
+  /// No description provided for @completeSubtasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete subtasks?'**
+  String get completeSubtasksTitle;
+
+  /// No description provided for @completeSubtasksAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete subtasks'**
+  String get completeSubtasksAll;
+
+  /// No description provided for @completeOnlyItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this item'**
+  String get completeOnlyItem;
+
+  /// No description provided for @subtasksWillBeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subtask will also be deleted.} other{{count} subtasks will also be deleted.}}'**
+  String subtasksWillBeDeleted(int count);
 }
 
 class _AppLocalizationsDelegate
