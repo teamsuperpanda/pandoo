@@ -68,6 +68,19 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2"/>
+        <!-- Home-screen widget. The provider renders the snapshot the app
+             writes to SharedPreferences; see ARCHITECTURE.md. -->
+        <receiver
+            android:name=".widget.PandooWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/pandoo_widget_info"/>
+        </receiver>
         <!-- flutter_local_notifications delivers scheduled reminders and
              re-registers them after a reboot or app update. -->
         <receiver

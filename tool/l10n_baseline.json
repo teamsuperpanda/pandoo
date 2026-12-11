@@ -51,7 +51,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "am": [
@@ -106,7 +109,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ar": [
@@ -161,7 +167,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "az": [
@@ -216,7 +225,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "be": [
@@ -271,7 +283,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "bg": [
@@ -326,7 +341,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "bn": [
@@ -381,7 +399,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ca": [
@@ -436,7 +457,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "cs": [
@@ -491,7 +515,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "da": [
@@ -546,7 +573,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "de": [
@@ -601,7 +631,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "el": [
@@ -656,7 +689,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "es": [
@@ -711,7 +747,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "es_419": [
@@ -766,7 +805,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "et": [
@@ -821,7 +863,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "eu": [
@@ -876,7 +921,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fa": [
@@ -931,7 +979,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fi": [
@@ -986,7 +1037,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fil": [
@@ -1041,7 +1095,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fr": [
@@ -1096,7 +1153,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fr_CA": [
@@ -1151,7 +1211,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "fr_FR": [
@@ -1206,7 +1269,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "gl": [
@@ -1261,7 +1327,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "gu": [
@@ -1316,7 +1385,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "he": [
@@ -1371,7 +1443,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "hi": [
@@ -1426,7 +1501,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "hr": [
@@ -1481,7 +1559,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "hu": [
@@ -1536,7 +1617,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "hy": [
@@ -1591,7 +1675,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "id": [
@@ -1646,7 +1733,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "it": [
@@ -1701,7 +1791,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ja": [
@@ -1756,7 +1849,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ka": [
@@ -1811,7 +1907,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "kk": [
@@ -1866,7 +1965,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "kn": [
@@ -1921,7 +2023,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ko": [
@@ -1976,7 +2081,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "lt": [
@@ -2031,7 +2139,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "lv": [
@@ -2086,7 +2197,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "mk": [
@@ -2141,7 +2255,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ml": [
@@ -2196,7 +2313,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "mn": [
@@ -2251,7 +2371,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "mr": [
@@ -2306,7 +2429,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ms": [
@@ -2361,7 +2487,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "my": [
@@ -2416,7 +2545,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "nb": [
@@ -2471,7 +2603,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "nl": [
@@ -2526,7 +2661,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "pl": [
@@ -2581,7 +2719,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "pt": [
@@ -2636,7 +2777,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "pt_BR": [
@@ -2691,7 +2835,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "pt_PT": [
@@ -2746,7 +2893,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ro": [
@@ -2801,7 +2951,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ru": [
@@ -2856,7 +3009,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "sk": [
@@ -2911,7 +3067,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "sl": [
@@ -2966,7 +3125,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "sq": [
@@ -3021,7 +3183,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "sr": [
@@ -3076,7 +3241,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "sv": [
@@ -3131,7 +3299,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ta": [
@@ -3186,7 +3357,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "te": [
@@ -3241,7 +3415,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "th": [
@@ -3296,7 +3473,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "tr": [
@@ -3351,7 +3531,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "uk": [
@@ -3406,7 +3589,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "ur": [
@@ -3461,7 +3647,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "vi": [
@@ -3516,7 +3705,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "zh": [
@@ -3571,7 +3763,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "zh_CN": [
@@ -3626,7 +3821,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "zh_HK": [
@@ -3681,7 +3879,10 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ],
 
   "zh_TW": [
@@ -3736,6 +3937,9 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "widgetSectionTitle",
+    "widgetSourceLabel",
+    "widgetSourceHint"
   ]
 }

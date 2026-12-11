@@ -560,4 +560,14 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
 }

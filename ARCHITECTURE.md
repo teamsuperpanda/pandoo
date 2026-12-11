@@ -20,6 +20,7 @@ pandoo/
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── widget_snapshot.dart   # Home-screen widget data contract and JSON
 │   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
@@ -37,6 +38,7 @@ pandoo/
 │   │       ├── settings_theme_section.dart  # System / light / dark and accent pickers
 │   │       ├── settings_language_section.dart # Language picker
 │   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
+│   │       ├── settings_widget_section.dart # Home-screen widget source picker
 │   │       ├── settings_other_section.dart  # FAB animation and About
 │   │       ├── passphrase_dialog.dart       # Backup passphrase prompt
 │   │       └── import_preview_dialog.dart   # Import preview and mode choice
@@ -79,6 +81,9 @@ pandoo/
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
 │   │   │   ├── notification_window_keeper.dart # Re-arms the window when the app resumes
 │   │   │   └── notification_service.dart  # Which items get a reminder, and tap to list routing
+│   │   ├── widget/
+│   │   │   ├── widget_service.dart  # Renders and pushes the widget snapshot
+│   │   │   └── widget_snapshot_sink.dart # Platform channel sink and file sink
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
@@ -210,7 +215,8 @@ the handle is hidden while a due-date or priority sort or a search is active,
 because neither has a single insertion point. New items take one past the
 highest order, and the undo path renumbers on restore.
 - `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
-  `accent` (the `AppAccent` name, defaulting to `green`)
+  `accent` (the `AppAccent` name, defaulting to `green`) and `widgetListName`
+  (the list the home-screen widget mirrors, or null for Today)
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -299,7 +305,10 @@ days by day, each with its list name. Tapping an item opens its list. Items due
 on an earlier day stay on their list, and undated ones stay there too.
 
 `pandoo://` links are the one navigation entry point for notifications,
-widgets, shortcuts and intents. `parseDeepLink` in `core/deep_link.dart` turns a
+widgets, shortcuts and intents. A widget checkbox sends
+`pandoo://list/<name>/item/<itemId>/complete`, which is the one route that also
+does work before navigating: it marks the item complete, then opens its list.
+`parseDeepLink` in `core/deep_link.dart` turns a
 URI into a route, and `DeepLinkService.handleUri` in
 `services/deep_link_service.dart` resolves it against storage, pushes the
 detail screen through the app-level navigator key, or shows a snackbar when the
@@ -319,12 +328,84 @@ shared line is cut to it. Android delivers a share or a text selection through
 `pandoo://quick-add` link. There is no iOS share extension; an extension target
 needs Xcode, so iOS uses the in-app button and the link.
 
-### 3.5. State Management
+### 3.5. Home-screen Widgets
+
+One Dart contract feeds both widgets. `core/widget_snapshot.dart` renders a
+`WidgetSnapshot` for either Today or one list: the header title (the list name,
+or the localized "Today"), the link that opens it, and up to `widgetMaxItems`
+open items, each with its due instant and a `pandoo://list/<name>/item/<id>/complete`
+link. Today is exactly the Today tab's set. `services/widget/widget_service.dart`
+builds the document and writes it through an injectable `WidgetSnapshotSink`:
+`PlatformWidgetSnapshotSink` over the `pandoo/widget` channel in the app, and
+`FileWidgetSnapshotSink` in tests. Nothing in the native code selects, sorts or
+stores list data; it only formats the document and forwards taps.
+
+The widget shows the list named by `Settings.widgetListName`, or Today when
+that is null. The settings sheet's widget section sets it; a renamed or deleted
+list falls back to Today and clears the stored name on the next write.
+
+**Storage.** WidgetKit runs out of process, so the snapshot cannot live in a
+Hive box. The app target stores the JSON in the App Group defaults
+(`group.com.teamsuperpanda.pandoo`, key `snapshot`); on Android both processes
+run in one app, so `SharedPreferences` (`pandoo_widget`, key `snapshot`) is
+enough. Both stores hold one small document, not a mirror of the lists.
+
+**Check-off.** A checkbox sends the `complete` link. The deep link handler is
+the only writer: it sets the item complete and opens its list. The widget
+never writes Hive, so the two cannot disagree about list data.
+
+**Refresh strategy and OS throttling.** The app writes once on start, on every
+`lists` box or settings change (coalesced to at most one extra pass), and the
+write itself asks the platform to redraw: `GlanceAppWidget.updateAll` on
+Android, `WidgetCenter.reloadAllTimelines()` on iOS. As a fallback for an app
+that stays closed, the Android provider declares `updatePeriodMillis` at the
+OS floor of 30 minutes, and the iOS timeline asks for a new entry 30 minutes
+out. Neither platform guarantees either fallback: Android batches widget
+updates and may delay them, and WidgetKit honours a daily reload budget
+(roughly 40 to 70 timeline reloads) and can ignore a request. The widget
+therefore always re-reads the last written document, so a delayed refresh
+shows stale but valid data rather than an error. A check-off is delivered to
+the app even when the widget is stale, and the handler rejects an item that is
+gone.
+
+**Native code, isolated.**
+- Android: `android/app/src/main/kotlin/com/teamsuperpanda/pandoo/widget/`
+  (`PandooWidget`, `PandooWidgetReceiver`, `WidgetBridge`, `WidgetSnapshot`),
+  the receiver in `AndroidManifest.xml`, `res/xml/pandoo_widget_info.xml` and
+  the `widget_*` strings in `res/values/strings.xml`. Glance needs the Compose
+  compiler plugin, declared in `app/build.gradle.kts` and
+  `settings.gradle.kts`; the dependency is `androidx.glance:glance-appwidget`.
+- iOS: `ios/PandooWidget/` (bundle, timeline provider, shared snapshot reader,
+  `en.lproj/Localizable.strings`) plus the `pandoo/widget` handler in
+  `Runner/AppDelegate.swift` and `Runner/Runner.entitlements`.
+- The authoring container has no JDK, Android SDK or Xcode, so neither native
+  target was compiled. `flutter analyze` and the Dart tests cover the contract,
+  the snapshot writer, the check-off payload and the links only.
+
+**Maintainer setup (Xcode).** Create a Widget Extension target named
+`PandooWidget` with bundle id `com.teamsuperpanda.pandoo.PandooWidget` and iOS
+17 or newer (the view uses `containerBackground`), add the Swift files under
+`ios/PandooWidget/` to it, and add
+`WidgetSnapshot.swift` to the Runner target as well. Add the App Group
+`group.com.teamsuperpanda.pandoo` capability to both targets (the Runner
+entitlements file is committed; set `CODE_SIGN_ENTITLEMENTS` to it and enable
+the capability in the developer portal). Add `PandooWidget` to the Runner's
+"Embed App Extensions" (or "Embed Foundation Extensions") build phase. The
+Android receiver, metadata and Gradle wiring are committed; open the module in
+Android Studio once to let Gradle sync resolve Glance and the Compose compiler
+plugin.
+
+**Native strings.** The header and item text come from Dart, already
+localized. The empty state lives in each platform's resources
+(`res/values/strings.xml` and `PandooWidget/en.lproj/Localizable.strings`) and
+is documented here because it is the one string the app cannot supply.
+
+### 3.6. State Management
 
 No state management package. Widgets subscribe to Hive through
 `ValueListenableBuilder` and to settings through `SettingsService().notifier`.
 
-### 3.6. Due Reminders
+### 3.7. Due Reminders
 
 `NotificationService` owns which items get a reminder. An item earns one when
 it has a due time, is open, its due instant is still ahead, and it falls inside
@@ -412,7 +493,9 @@ Version 8 added the item `tags` field, which decodes as an empty list when
 absent, so it has nothing to rewrite. Version 9 added the list `icon` and
 `color` fields, which decode as null (the default look) when absent, so it has
 nothing to rewrite either. Version 10 added the item `parentId` field, which
-decodes as null (top level) when absent, so it has nothing to rewrite.
+decodes as null (top level) when absent, so it has nothing to rewrite. Version
+11 added `Settings.widgetListName`, which decodes as null (Today) when absent,
+so it has nothing to rewrite either.
 
 Rules for changing a model:
 
@@ -436,7 +519,9 @@ platform integrations are `path_provider` (storage and backup file location),
 `applicationId.flutter.share_provider` FileProvider the plugin declares),
 `flutter_native_splash` (launch screen configuration), `app_links`
 (`pandoo://` links, no network access) and `package_info_plus` (version shown
-on the About screen). All of them run locally.
+on the About screen). The home-screen widget uses a plain method channel
+(`pandoo/widget`) and the platform's own widget framework, so it adds no Flutter
+plugin. All of them run locally.
 
 ## 7. Deployment & Infrastructure
 
@@ -463,7 +548,7 @@ on the About screen). All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 62 Dart files under `test/`: 57 `*_test.dart` suites covering
+- **Tests:** 79 Dart files under `test/`: 73 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 5 support files (the
@@ -520,7 +605,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-10
+- **Last updated:** 2026-12-11
 
 ## 12. Glossary
 

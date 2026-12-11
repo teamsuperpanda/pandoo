@@ -68,6 +68,25 @@ class DeepLinkService {
           return;
         }
         _openList(navigator, listName);
+      case CompleteItemLink(:final listName, :final itemId):
+        final list = storage.getList(listName);
+        if (list == null || !list.items.any((item) => item.id == itemId)) {
+          _showMessage(
+            l10n.deepLinkNotFoundTitle,
+            l10n.deepLinkItemNotFound(listName),
+          );
+          return;
+        }
+        final result = await storage.setItemCompletion(
+          listName,
+          itemId,
+          completed: true,
+        );
+        if (result is StorageFailure) {
+          _showMessage(l10n.storageErrorTitle, l10n.storageErrorMessage);
+          return;
+        }
+        _openList(navigator, listName);
       case AddItemLink(:final listName, :final text):
         if (storage.getList(listName) == null) {
           _showMessage(

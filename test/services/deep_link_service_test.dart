@@ -91,6 +91,44 @@ void main() {
       expect(find.text('That item is no longer in "Shopping"'), findsOneWidget);
     });
 
+    testWidgets('completes an item opened from a widget', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(
+        buildCompleteItemLink(listName: 'Shopping', itemId: item.id),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+      expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('does not complete an item that is gone', (tester) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(
+        buildCompleteItemLink(listName: 'Shopping', itemId: 'gone'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+      expect(find.text('That item is no longer in "Shopping"'), findsOneWidget);
+    });
+
     testWidgets('adds an item to an existing list', (tester) async {
       await mockBox.putList(MockBox.createMockList('Shopping', 0));
       await tester.pumpWidget(harness());

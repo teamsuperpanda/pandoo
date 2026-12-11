@@ -6,6 +6,7 @@ import androidx.core.view.WindowCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import com.teamsuperpanda.pandoo.widget.WidgetBridge
 
 /**
  * Reads text shared through ACTION_SEND or ACTION_PROCESS_TEXT and hands it to
@@ -34,6 +35,8 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        // The home-screen widget's snapshot and its redraw request.
+        WidgetBridge.register(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun onNewIntent(intent: Intent) {

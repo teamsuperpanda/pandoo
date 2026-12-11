@@ -18,6 +18,7 @@ import 'package:pandoo/services/notifications/notification_window_keeper.dart';
 import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/widget/widget_service.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +38,7 @@ void main() async {
   if (startupError == null) {
     await NotificationService().init();
     unawaited(NotificationService().syncWindow());
+    WidgetService().start();
     runApp(const MyApp());
   } else {
     runApp(StartupErrorApp(diagnostics: startupError));

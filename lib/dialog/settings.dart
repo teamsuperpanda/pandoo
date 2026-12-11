@@ -10,6 +10,7 @@ import 'package:pandoo/dialog/settings/settings_backup_section.dart';
 import 'package:pandoo/dialog/settings/settings_language_section.dart';
 import 'package:pandoo/dialog/settings/settings_other_section.dart';
 import 'package:pandoo/dialog/settings/settings_theme_section.dart';
+import 'package:pandoo/dialog/settings/settings_widget_section.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/l10n/language_options.dart';
@@ -67,6 +68,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
   late AppAccent _accent;
   late String _languageTag;
   late bool _fabAnimation;
+  late String? _widgetListName;
   bool _exporting = false;
   bool _importing = false;
   bool _encryptExport = false;
@@ -82,6 +84,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
     _accent = service.getAccent();
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
+    _widgetListName = service.getWidgetListName();
   }
 
   void _showSnackBar({
@@ -165,6 +168,17 @@ class _SettingsSheetState extends State<SettingsSheet> {
       _persist(
         write: () => SettingsService().setFabAnimation(value),
         revert: () => setState(() => _fabAnimation = previous),
+      ),
+    );
+  }
+
+  void _onWidgetListChanged(String? name) {
+    final previous = _widgetListName;
+    setState(() => _widgetListName = name);
+    unawaited(
+      _persist(
+        write: () => SettingsService().setWidgetListName(name),
+        revert: () => setState(() => _widgetListName = previous),
       ),
     );
   }
@@ -402,6 +416,15 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             ],
                             value: _languageTag,
                             onChanged: _onLanguageChanged,
+                          ),
+                          const SizedBox(height: 24),
+                          SettingsWidgetSection(
+                            listNames: [
+                              for (final list in StorageService().getAllLists())
+                                list.name,
+                            ],
+                            value: _widgetListName,
+                            onChanged: _onWidgetListChanged,
                           ),
                           const SizedBox(height: 24),
                           SettingsBackupSection(
