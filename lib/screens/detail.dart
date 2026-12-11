@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -248,7 +249,10 @@ class _DetailScreenState extends State<DetailScreen> {
           ? null
           : IconButton(
               icon: Icon(
-                Icons.arrow_back,
+                // The back arrow is a directional glyph: it points right in RTL.
+                Directionality.of(context) == ui.TextDirection.rtl
+                    ? Icons.arrow_forward
+                    : Icons.arrow_back,
                 color: theme.appBarTheme.foregroundColor,
               ),
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -1095,7 +1099,7 @@ class _TodoListViewState extends State<_TodoListView> {
         children: [
           for (final priority in priorities)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: FilterChip(
                 key: Key('priorityFilter-${priority.name}'),
                 label: Text(_priorityLabel(context, priority)),
@@ -1105,7 +1109,7 @@ class _TodoListViewState extends State<_TodoListView> {
             ),
           for (final tag in tags)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: FilterChip(
                 key: Key('tagFilter-$tag'),
                 avatar: const Icon(Icons.sell_outlined, size: 18),
@@ -2074,8 +2078,8 @@ class _TodoItemTileState extends State<_TodoItemTile>
       // The list owns the removal animation; the tile only reports the delete.
       resizeDuration: null,
       background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 24),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 24),
         decoration: BoxDecoration(color: theme.colorScheme.error.withAlpha(26)),
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
