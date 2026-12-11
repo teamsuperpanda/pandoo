@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Fullfør deloppgaver?",
     "completeSubtasksAll": "Fullfør deloppgaver",
     "completeOnlyItem": "Bare dette elementet",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 deloppgave slettes også.} other{{count} deloppgaver slettes også.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 deloppgave slettes også.} other{{count} deloppgaver slettes også.}}",
+    "repeat": "Gjenta",
+    "repeatEvery": "Hver",
+    "repeatDaily": "Daglig",
+    "repeatWeekly": "Ukentlig",
+    "repeatMonthly": "Månedlig",
+    "repeatYearly": "Årlig",
+    "repeatEveryDays": "{count, plural, =1{Hver dag} other{Hver {count}. dag}}",
+    "repeatEveryWeeks": "{count, plural, =1{Hver uke} other{Hver {count}. uke}}",
+    "repeatEveryMonths": "{count, plural, =1{Hver måned} other{Hver {count}. måned}}",
+    "repeatEveryYears": "{count, plural, =1{Hvert år} other{Hvert {count}. år}}"
 }

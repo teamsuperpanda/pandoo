@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "하위 작업도 완료할까요?",
     "completeSubtasksAll": "하위 작업 완료",
     "completeOnlyItem": "이 항목만",
-    "subtasksWillBeDeleted": "{count, plural, =1{하위 작업 1개도 삭제됩니다.} other{하위 작업 {count}개도 삭제됩니다.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{하위 작업 1개도 삭제됩니다.} other{하위 작업 {count}개도 삭제됩니다.}}",
+    "repeat": "반복",
+    "repeatEvery": "매",
+    "repeatDaily": "매일",
+    "repeatWeekly": "매주",
+    "repeatMonthly": "매월",
+    "repeatYearly": "매년",
+    "repeatEveryDays": "{count, plural, =1{매일} other{{count}일마다}}",
+    "repeatEveryWeeks": "{count, plural, =1{매주} other{{count}주마다}}",
+    "repeatEveryMonths": "{count, plural, =1{매월} other{{count}개월마다}}",
+    "repeatEveryYears": "{count, plural, =1{매년} other{{count}년마다}}"
 }

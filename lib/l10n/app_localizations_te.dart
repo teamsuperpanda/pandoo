@@ -570,4 +570,66 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'పునరావృతం చేయి';
+
+  @override
+  String get repeatEvery => 'ప్రతి';
+
+  @override
+  String get repeatDaily => 'రోజువారీ';
+
+  @override
+  String get repeatWeekly => 'వారపు';
+
+  @override
+  String get repeatMonthly => 'నెలవారీ';
+
+  @override
+  String get repeatYearly => 'వార్షిక';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ప్రతి $count రోజులకు',
+      one: 'ప్రతిరోజూ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ప్రతి $count వారాలకు',
+      one: 'ప్రతి వారం',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ప్రతి $count నెలలకు',
+      one: 'ప్రతి నెల',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ప్రతి $count సంవత్సరాలకు',
+      one: 'ప్రతి సంవత్సరం',
+    );
+    return '$_temp0';
+  }
 }

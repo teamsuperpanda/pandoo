@@ -572,4 +572,66 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Επανάληψη';
+
+  @override
+  String get repeatEvery => 'Κάθε';
+
+  @override
+  String get repeatDaily => 'Καθημερινά';
+
+  @override
+  String get repeatWeekly => 'Εβδομαδιαία';
+
+  @override
+  String get repeatMonthly => 'Μηνιαία';
+
+  @override
+  String get repeatYearly => 'Ετήσια';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Κάθε $count ημέρες',
+      one: 'Κάθε μέρα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Κάθε $count εβδομάδες',
+      one: 'Κάθε εβδομάδα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Κάθε $count μήνες',
+      one: 'Κάθε μήνα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Κάθε $count χρόνια',
+      one: 'Κάθε χρόνο',
+    );
+    return '$_temp0';
+  }
 }

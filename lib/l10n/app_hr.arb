@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Dovršiti podzadatke?",
     "completeSubtasksAll": "Dovrši podzadatke",
     "completeOnlyItem": "Samo ova stavka",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadatak bit će također izbrisan.} other{{count} podzadataka bit će također izbrisano.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadatak bit će također izbrisan.} other{{count} podzadataka bit će također izbrisano.}}",
+    "repeat": "Ponavljanje",
+    "repeatEvery": "Svakih",
+    "repeatDaily": "Dnevno",
+    "repeatWeekly": "Tjedno",
+    "repeatMonthly": "Mjesečno",
+    "repeatYearly": "Godišnje",
+    "repeatEveryDays": "{count, plural, =1{Svaki dan} other{Svakih {count} dana}}",
+    "repeatEveryWeeks": "{count, plural, =1{Svaki tjedan} other{Svakih {count} tjedana}}",
+    "repeatEveryMonths": "{count, plural, =1{Svaki mjesec} other{Svakih {count} mjeseci}}",
+    "repeatEveryYears": "{count, plural, =1{Svaku godinu} other{Svakih {count} godina}}"
 }

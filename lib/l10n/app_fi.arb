@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Merkitäänkö alitehtävät valmiiksi?",
     "completeSubtasksAll": "Merkitse alitehtävät valmiiksi",
     "completeOnlyItem": "Vain tämä kohde",
-    "subtasksWillBeDeleted": "{count, plural, =1{Myös 1 alitehtävä poistetaan.} other{Myös {count} alitehtävää poistetaan.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{Myös 1 alitehtävä poistetaan.} other{Myös {count} alitehtävää poistetaan.}}",
+    "repeat": "Toista",
+    "repeatEvery": "Joka",
+    "repeatDaily": "Päivittäin",
+    "repeatWeekly": "Viikoittain",
+    "repeatMonthly": "Kuukausittain",
+    "repeatYearly": "Vuosittain",
+    "repeatEveryDays": "{count, plural, =1{Joka päivä} other{Joka {count} päivä}}",
+    "repeatEveryWeeks": "{count, plural, =1{Joka viikko} other{Joka {count} viikko}}",
+    "repeatEveryMonths": "{count, plural, =1{Joka kuukausi} other{Joka {count} kuukausi}}",
+    "repeatEveryYears": "{count, plural, =1{Joka vuosi} other{Joka {count} vuosi}}"
 }

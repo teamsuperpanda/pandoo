@@ -570,4 +570,66 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Понови';
+
+  @override
+  String get repeatEvery => 'Сваких';
+
+  @override
+  String get repeatDaily => 'Дневно';
+
+  @override
+  String get repeatWeekly => 'Недељно';
+
+  @override
+  String get repeatMonthly => 'Месечно';
+
+  @override
+  String get repeatYearly => 'Годишње';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сваких $count дана',
+      one: 'Сваки дан',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сваких $count недеља',
+      one: 'Сваке недеље',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сваких $count месеци',
+      one: 'Сваког месеца',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сваких $count година',
+      one: 'Сваке године',
+    );
+    return '$_temp0';
+  }
 }

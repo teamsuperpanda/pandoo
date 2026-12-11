@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Dokončiť podúlohy?",
     "completeSubtasksAll": "Dokončiť podúlohy",
     "completeOnlyItem": "Iba táto položka",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 podúloha bude tiež odstránená.} other{{count} podúloh bude tiež odstránených.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podúloha bude tiež odstránená.} other{{count} podúloh bude tiež odstránených.}}",
+    "repeat": "Opakovať",
+    "repeatEvery": "Každé",
+    "repeatDaily": "Denne",
+    "repeatWeekly": "Týždenne",
+    "repeatMonthly": "Mesačne",
+    "repeatYearly": "Ročne",
+    "repeatEveryDays": "{count, plural, =1{Každý deň} few{Každé {count} dni} other{Každých {count} dní}}",
+    "repeatEveryWeeks": "{count, plural, =1{Každý týždeň} few{Každé {count} týždne} other{Každých {count} týždňov}}",
+    "repeatEveryMonths": "{count, plural, =1{Každý mesiac} few{Každé {count} mesiace} other{Každých {count} mesiacov}}",
+    "repeatEveryYears": "{count, plural, =1{Každý rok} few{Každé {count} roky} other{Každých {count} rokov}}"
 }

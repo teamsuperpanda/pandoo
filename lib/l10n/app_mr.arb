@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "उपकार्य पूर्ण करायचे?",
     "completeSubtasksAll": "उपकार्य पूर्ण करा",
     "completeOnlyItem": "फक्त हा आयटम",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 उपकार्य देखील हटवले जाईल.} other{{count} उपकार्य देखील हटवले जातील.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 उपकार्य देखील हटवले जाईल.} other{{count} उपकार्य देखील हटवले जातील.}}",
+    "repeat": "पुनरावृत्ती",
+    "repeatEvery": "दर",
+    "repeatDaily": "दररोज",
+    "repeatWeekly": "साप्ताहिक",
+    "repeatMonthly": "मासिक",
+    "repeatYearly": "वार्षिक",
+    "repeatEveryDays": "{count, plural, =1{दररोज} other{दर {count} दिवसांनी}}",
+    "repeatEveryWeeks": "{count, plural, =1{दर आठवड्याला} other{दर {count} आठवड्यांनी}}",
+    "repeatEveryMonths": "{count, plural, =1{दर महिन्याला} other{दर {count} महिन्यांनी}}",
+    "repeatEveryYears": "{count, plural, =1{दर वर्षी} other{दर {count} वर्षांनी}}"
 }

@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Selesaikan subtugas?",
     "completeSubtasksAll": "Selesaikan subtugas",
     "completeOnlyItem": "Hanya item ini",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 subtugas juga akan dihapus.} other{{count} subtugas juga akan dihapus.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtugas juga akan dihapus.} other{{count} subtugas juga akan dihapus.}}",
+    "repeat": "Ulangi",
+    "repeatEvery": "Setiap",
+    "repeatDaily": "Harian",
+    "repeatWeekly": "Mingguan",
+    "repeatMonthly": "Bulanan",
+    "repeatYearly": "Tahunan",
+    "repeatEveryDays": "{count, plural, =1{Setiap hari} other{Setiap {count} hari}}",
+    "repeatEveryWeeks": "{count, plural, =1{Setiap minggu} other{Setiap {count} minggu}}",
+    "repeatEveryMonths": "{count, plural, =1{Setiap bulan} other{Setiap {count} bulan}}",
+    "repeatEveryYears": "{count, plural, =1{Setiap tahun} other{Setiap {count} tahun}}"
 }

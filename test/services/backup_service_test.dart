@@ -539,6 +539,99 @@ void main() {
       expect(items.last.parentId, 'parent');
     });
 
+    test('round-trips the repeat rule and interval', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Chores',
+            order: 0,
+            items: [
+              TodoItem(
+                text: 'Pay rent',
+                recurrenceIndex: RecurrenceFrequency.monthly.index,
+              ),
+              TodoItem(
+                text: 'Water the plants',
+                recurrenceIndex: RecurrenceFrequency.weekly.index,
+                recurrenceInterval: 2,
+              ),
+              TodoItem(text: 'Post the letter'),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported =
+          ((document['lists']! as List).single as Map)['items'] as List;
+      expect((exported.first as Map)['repeat'], 'monthly');
+      expect((exported.first as Map)['repeatInterval'], 1);
+      expect((exported.last as Map)['repeat'], 'none');
+
+      final items = parseBackup(jsonEncode(document)).lists.single.items;
+      expect(items.first.recurrence, RecurrenceFrequency.monthly);
+      expect(items.first.recurrenceInterval, 1);
+      expect(items[1].recurrence, RecurrenceFrequency.weekly);
+      expect(items[1].recurrenceInterval, 2);
+      expect(items.last.isRecurring, isFalse);
+    });
+
+    test('imports a backup written before repeats as no repeat', () {
+      final document = {
+        'schemaVersion': 9,
+        'hiveSchemaVersion': 10,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {
+          'locale': null,
+          'theme': 'system',
+          'fabAnimation': true,
+          'accent': 'green',
+        },
+        'lists': [
+          {
+            'name': 'Older',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+            ],
+          },
+        ],
+      };
+
+      final item = parseBackup(jsonEncode(document)).lists.single.items.single;
+
+      expect(item.recurrence, RecurrenceFrequency.none);
+      expect(item.recurrenceInterval, 1);
+    });
+
+    test('rejects an unknown repeat name', () {
+      final document = {
+        'schemaVersion': backupSchemaVersion,
+        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
+        'lists': [
+          {
+            'name': 'Chores',
+            'order': 0,
+            'pinned': false,
+            'items': [
+              {
+                'id': 'item-milk',
+                'text': 'Milk',
+                'isCompleted': false,
+                'repeat': 'fortnightly',
+              },
+            ],
+          },
+        ],
+      };
+
+      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
+    });
+
     test('imports a backup written before subtasks as top level', () {
       final document = {
         'schemaVersion': 8,

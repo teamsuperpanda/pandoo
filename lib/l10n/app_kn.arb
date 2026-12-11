@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದೇ?",
     "completeSubtasksAll": "ಉಪಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
     "completeOnlyItem": "ಈ ಐಟಂ ಮಾತ್ರ",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ಉಪಕಾರ್ಯವೂ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.} other{{count} ಉಪಕಾರ್ಯಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ಉಪಕಾರ್ಯವೂ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.} other{{count} ಉಪಕಾರ್ಯಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.}}",
+    "repeat": "ಪುನರಾವರ್ತಿಸಿ",
+    "repeatEvery": "ಪ್ರತಿ",
+    "repeatDaily": "ದೈನಂದಿನ",
+    "repeatWeekly": "ಸಾಪ್ತಾಹಿಕ",
+    "repeatMonthly": "ಮಾಸಿಕ",
+    "repeatYearly": "ವಾರ್ಷಿಕ",
+    "repeatEveryDays": "{count, plural, =1{ಪ್ರತಿದಿನ} other{ಪ್ರತಿ {count} ದಿನಗಳಿಗೆ}}",
+    "repeatEveryWeeks": "{count, plural, =1{ಪ್ರತಿ ವಾರ} other{ಪ್ರತಿ {count} ವಾರಗಳಿಗೆ}}",
+    "repeatEveryMonths": "{count, plural, =1{ಪ್ರತಿ ತಿಂಗಳು} other{ಪ್ರತಿ {count} ತಿಂಗಳುಗಳಿಗೆ}}",
+    "repeatEveryYears": "{count, plural, =1{ಪ್ರತಿ ವರ್ಷ} other{ಪ್ರತಿ {count} ವರ್ಷಗಳಿಗೆ}}"
 }

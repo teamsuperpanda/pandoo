@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Lõpetada alamülesanded?",
     "completeSubtasksAll": "Lõpeta alamülesanded",
     "completeOnlyItem": "Ainult see üksus",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 alamülesanne kustutatakse samuti.} other{{count} alamülesannet kustutatakse samuti.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alamülesanne kustutatakse samuti.} other{{count} alamülesannet kustutatakse samuti.}}",
+    "repeat": "Kordamine",
+    "repeatEvery": "Iga",
+    "repeatDaily": "Igapäevane",
+    "repeatWeekly": "Iganädalane",
+    "repeatMonthly": "Igakuine",
+    "repeatYearly": "Iga-aastane",
+    "repeatEveryDays": "{count, plural, =1{Iga päev} other{Iga {count} päeva}}",
+    "repeatEveryWeeks": "{count, plural, =1{Iga nädal} other{Iga {count} nädalat}}",
+    "repeatEveryMonths": "{count, plural, =1{Iga kuu} other{Iga {count} kuud}}",
+    "repeatEveryYears": "{count, plural, =1{Iga aasta} other{Iga {count} aastat}}"
 }

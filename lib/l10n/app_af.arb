@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Voltooi subtake?",
     "completeSubtasksAll": "Voltooi subtake",
     "completeOnlyItem": "Slegs hierdie item",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak sal ook uitgevee word.} other{{count} subtake sal ook uitgevee word.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak sal ook uitgevee word.} other{{count} subtake sal ook uitgevee word.}}",
+    "repeat": "Herhaal",
+    "repeatEvery": "Elke",
+    "repeatDaily": "Daagliks",
+    "repeatWeekly": "Weekliks",
+    "repeatMonthly": "Maandeliks",
+    "repeatYearly": "Jaarliks",
+    "repeatEveryDays": "{count, plural, =1{Elke dag} other{Elke {count} dae}}",
+    "repeatEveryWeeks": "{count, plural, =1{Elke week} other{Elke {count} weke}}",
+    "repeatEveryMonths": "{count, plural, =1{Elke maand} other{Elke {count} maande}}",
+    "repeatEveryYears": "{count, plural, =1{Elke jaar} other{Elke {count} jare}}"
 }

@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ذیلی کام مکمل کریں؟",
     "completeSubtasksAll": "ذیلی کام مکمل کریں",
     "completeOnlyItem": "صرف یہ آئٹم",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ذیلی کام بھی حذف ہو جائے گا۔} other{{count} ذیلی کام بھی حذف ہو جائیں گے۔}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ذیلی کام بھی حذف ہو جائے گا۔} other{{count} ذیلی کام بھی حذف ہو جائیں گے۔}}",
+    "repeat": "دہرائیں",
+    "repeatEvery": "ہر",
+    "repeatDaily": "روزانہ",
+    "repeatWeekly": "ہفتہ وار",
+    "repeatMonthly": "ماہانہ",
+    "repeatYearly": "سالانہ",
+    "repeatEveryDays": "{count, plural, =1{ہر دن} other{ہر {count} دن}}",
+    "repeatEveryWeeks": "{count, plural, =1{ہر ہفتہ} other{ہر {count} ہفتے}}",
+    "repeatEveryMonths": "{count, plural, =1{ہر مہینہ} other{ہر {count} مہینے}}",
+    "repeatEveryYears": "{count, plural, =1{ہر سال} other{ہر {count} سال}}"
 }

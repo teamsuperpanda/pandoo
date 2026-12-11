@@ -570,4 +570,66 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Kartoti';
+
+  @override
+  String get repeatEvery => 'Kas';
+
+  @override
+  String get repeatDaily => 'Kasdien';
+
+  @override
+  String get repeatWeekly => 'Kas savaitę';
+
+  @override
+  String get repeatMonthly => 'Kas mėnesį';
+
+  @override
+  String get repeatYearly => 'Kasmet';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kas $count dienas',
+      one: 'Kas dieną',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kas $count savaites',
+      one: 'Kas savaitę',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kas $count mėnesius',
+      one: 'Kas mėnesį',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kas $count metus',
+      one: 'Kas metus',
+    );
+    return '$_temp0';
+  }
 }

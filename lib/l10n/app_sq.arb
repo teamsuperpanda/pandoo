@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Të plotësohen nëndetyrat?",
     "completeSubtasksAll": "Plotëso nëndetyrat",
     "completeOnlyItem": "Vetëm ky element",
-    "subtasksWillBeDeleted": "{count, plural, =1{Edhe 1 nëndetyrë do të fshihet.} other{Edhe {count} nëndetyra do të fshihen.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{Edhe 1 nëndetyrë do të fshihet.} other{Edhe {count} nëndetyra do të fshihen.}}",
+    "repeat": "Përsërit",
+    "repeatEvery": "Çdo",
+    "repeatDaily": "Ditor",
+    "repeatWeekly": "Javor",
+    "repeatMonthly": "Mujor",
+    "repeatYearly": "Vjetor",
+    "repeatEveryDays": "{count, plural, =1{Çdo ditë} other{Çdo {count} ditë}}",
+    "repeatEveryWeeks": "{count, plural, =1{Çdo javë} other{Çdo {count} javë}}",
+    "repeatEveryMonths": "{count, plural, =1{Çdo muaj} other{Çdo {count} muaj}}",
+    "repeatEveryYears": "{count, plural, =1{Çdo vit} other{Çdo {count} vjet}}"
 }

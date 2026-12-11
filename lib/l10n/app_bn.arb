@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "সাবটাস্ক সম্পূর্ণ করবেন?",
     "completeSubtasksAll": "সাবটাস্ক সম্পূর্ণ করুন",
     "completeOnlyItem": "শুধু এই আইটেম",
-    "subtasksWillBeDeleted": "{count, plural, =1{1টি সাবটাস্কও মুছে যাবে।} other{{count}টি সাবটাস্কও মুছে যাবে।}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1টি সাবটাস্কও মুছে যাবে।} other{{count}টি সাবটাস্কও মুছে যাবে।}}",
+    "repeat": "পুনরাবৃত্তি",
+    "repeatEvery": "প্রতি",
+    "repeatDaily": "দৈনিক",
+    "repeatWeekly": "সাপ্তাহিক",
+    "repeatMonthly": "মাসিক",
+    "repeatYearly": "বার্ষিক",
+    "repeatEveryDays": "{count, plural, =1{প্রতিদিন} other{প্রতি {count} দিনে}}",
+    "repeatEveryWeeks": "{count, plural, =1{প্রতি সপ্তাহে} other{প্রতি {count} সপ্তাহে}}",
+    "repeatEveryMonths": "{count, plural, =1{প্রতি মাসে} other{প্রতি {count} মাসে}}",
+    "repeatEveryYears": "{count, plural, =1{প্রতি বছরে} other{প্রতি {count} বছরে}}"
 }

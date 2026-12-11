@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Ішкі тапсырмаларды аяқтау керек пе?",
     "completeSubtasksAll": "Ішкі тапсырмаларды аяқтау",
     "completeOnlyItem": "Тек осы элемент",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ішкі тапсырма да жойылады.} other{{count} ішкі тапсырма да жойылады.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ішкі тапсырма да жойылады.} other{{count} ішкі тапсырма да жойылады.}}",
+    "repeat": "Қайталау",
+    "repeatEvery": "Әр",
+    "repeatDaily": "Күн сайын",
+    "repeatWeekly": "Апта сайын",
+    "repeatMonthly": "Ай сайын",
+    "repeatYearly": "Жыл сайын",
+    "repeatEveryDays": "{count, plural, =1{Күн сайын} other{Әр {count} күнде}}",
+    "repeatEveryWeeks": "{count, plural, =1{Апта сайын} other{Әр {count} аптада}}",
+    "repeatEveryMonths": "{count, plural, =1{Ай сайын} other{Әр {count} айда}}",
+    "repeatEveryYears": "{count, plural, =1{Жыл сайын} other{Әр {count} жылда}}"
 }

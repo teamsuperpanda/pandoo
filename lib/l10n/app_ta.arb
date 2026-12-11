@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "துணைப்பணிகளை முடிக்கவா?",
     "completeSubtasksAll": "துணைப்பணிகளை முடி",
     "completeOnlyItem": "இந்த உருப்படி மட்டும்",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 துணைப்பணியும் நீக்கப்படும்.} other{{count} துணைப்பணிகளும் நீக்கப்படும்.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 துணைப்பணியும் நீக்கப்படும்.} other{{count} துணைப்பணிகளும் நீக்கப்படும்.}}",
+    "repeat": "மீண்டும் செய்",
+    "repeatEvery": "ஒவ்வொரு",
+    "repeatDaily": "தினசரி",
+    "repeatWeekly": "வாராந்திர",
+    "repeatMonthly": "மாதாந்திர",
+    "repeatYearly": "வருடாந்திர",
+    "repeatEveryDays": "{count, plural, =1{ஒவ்வொரு நாளும்} other{ஒவ்வொரு {count} நாட்களும்}}",
+    "repeatEveryWeeks": "{count, plural, =1{ஒவ்வொரு வாரமும்} other{ஒவ்வொரு {count} வாரங்களும்}}",
+    "repeatEveryMonths": "{count, plural, =1{ஒவ்வொரு மாதமும்} other{ஒவ்வொரு {count} மாதங்களும்}}",
+    "repeatEveryYears": "{count, plural, =1{ஒவ்வொரு ஆண்டும்} other{ஒவ்வொரு {count} ஆண்டுகளும்}}"
 }

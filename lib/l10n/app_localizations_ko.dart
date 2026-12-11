@@ -566,4 +566,66 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => '반복';
+
+  @override
+  String get repeatEvery => '매';
+
+  @override
+  String get repeatDaily => '매일';
+
+  @override
+  String get repeatWeekly => '매주';
+
+  @override
+  String get repeatMonthly => '매월';
+
+  @override
+  String get repeatYearly => '매년';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일마다',
+      one: '매일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count주마다',
+      one: '매주',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개월마다',
+      one: '매월',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count년마다',
+      one: '매년',
+    );
+    return '$_temp0';
+  }
 }

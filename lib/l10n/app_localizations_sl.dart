@@ -571,4 +571,74 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Ponovi';
+
+  @override
+  String get repeatEvery => 'Vsakih';
+
+  @override
+  String get repeatDaily => 'Dnevno';
+
+  @override
+  String get repeatWeekly => 'Tedensko';
+
+  @override
+  String get repeatMonthly => 'Mesečno';
+
+  @override
+  String get repeatYearly => 'Letno';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vsakih $count dni',
+      few: 'Vsake $count dni',
+      two: 'Vsaka $count dneva',
+      one: 'Vsak dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vsakih $count tednov',
+      few: 'Vsake $count tedne',
+      two: 'Vsaka $count tedna',
+      one: 'Vsak teden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vsakih $count mesecev',
+      few: 'Vsake $count mesece',
+      two: 'Vsaka $count meseca',
+      one: 'Vsak mesec',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vsakih $count let',
+      few: 'Vsaka $count leta',
+      two: 'Vsaki $count leti',
+      one: 'Vsako leto',
+    );
+    return '$_temp0';
+  }
 }

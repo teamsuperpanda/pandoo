@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/due_date.dart';
+import 'package:pandoo/core/recurrence.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/l10n/language_options.dart';
@@ -20,7 +21,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 9;
+const int backupSchemaVersion = 10;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -94,6 +95,8 @@ Map<String, Object?> buildBackupDocument({
                 'order': item.order,
                 'tags': item.tags,
                 'parentId': item.parentId,
+                'repeat': item.recurrence.name,
+                'repeatInterval': item.recurrenceInterval,
               },
           ],
         },
@@ -520,6 +523,14 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
     tags: normalizeTags(_optionalStrings(json['tags'], 'Backup item tags')),
     parentId: _optionalParentId(json['parentId']),
+    recurrenceIndex: _optionalRecurrence(
+      json['repeat'],
+      'Backup item repeat',
+    ).index,
+    recurrenceInterval:
+        (_optionalInt(json['repeatInterval'], 'Backup item repeatInterval') ??
+                1)
+            .clamp(1, maxRecurrenceInterval),
   );
 }
 
@@ -573,6 +584,15 @@ ItemPriority _optionalPriority(Object? value, String field) {
   if (value is! String) throw FormatException('$field must be text');
   return ItemPriority.values.asNameMap()[value] ??
       (throw FormatException('$field is not a known priority: $value'));
+}
+
+/// A record written before repeats existed has no field, which reads as
+/// [RecurrenceFrequency.none].
+RecurrenceFrequency _optionalRecurrence(Object? value, String field) {
+  if (value == null) return RecurrenceFrequency.none;
+  if (value is! String) throw FormatException('$field must be text');
+  return RecurrenceFrequency.values.asNameMap()[value] ??
+      (throw FormatException('$field is not a known repeat: $value'));
 }
 
 /// A backup written before lists carried an icon has no field, which reads as

@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Завершити підзавдання?",
     "completeSubtasksAll": "Завершити підзавдання",
     "completeOnlyItem": "Лише цей елемент",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 підзавдання також буде видалено.} other{{count} підзавдань також буде видалено.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 підзавдання також буде видалено.} other{{count} підзавдань також буде видалено.}}",
+    "repeat": "Повторювати",
+    "repeatEvery": "Кожні",
+    "repeatDaily": "Щодня",
+    "repeatWeekly": "Щотижня",
+    "repeatMonthly": "Щомісяця",
+    "repeatYearly": "Щороку",
+    "repeatEveryDays": "{count, plural, one{Щодня} few{Кожні {count} дні} many{Кожні {count} днів} other{Кожні {count} дня}}",
+    "repeatEveryWeeks": "{count, plural, one{Щотижня} few{Кожні {count} тижні} many{Кожні {count} тижнів} other{Кожні {count} тижня}}",
+    "repeatEveryMonths": "{count, plural, one{Щомісяця} few{Кожні {count} місяці} many{Кожні {count} місяців} other{Кожні {count} місяця}}",
+    "repeatEveryYears": "{count, plural, one{Щороку} few{Кожні {count} роки} many{Кожні {count} років} other{Кожні {count} року}}"
 }
