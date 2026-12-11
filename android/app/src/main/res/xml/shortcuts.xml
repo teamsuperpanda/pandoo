@@ -13,4 +13,17 @@
             android:targetPackage="com.teamsuperpanda.pandoo"
             android:targetClass="com.teamsuperpanda.pandoo.MainActivity" />
     </shortcut>
+    <!-- Opens the Today agenda through the same handler. -->
+    <shortcut
+        android:shortcutId="today"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/today_shortcut_short"
+        android:shortcutLongLabel="@string/today_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="pandoo://today"
+            android:targetPackage="com.teamsuperpanda.pandoo"
+            android:targetClass="com.teamsuperpanda.pandoo.MainActivity" />
+    </shortcut>
 </shortcuts>

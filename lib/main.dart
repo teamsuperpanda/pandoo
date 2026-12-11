@@ -18,6 +18,7 @@ import 'package:pandoo/services/notifications/notification_window_keeper.dart';
 import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/today_snapshot_service.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -135,6 +136,7 @@ class _MyAppState extends State<MyApp> {
       if (!mounted) return;
       links.start(linkStream: widget.linkStream);
       unawaited(intents?.start() ?? Future<void>.value());
+      TodaySnapshotService().start();
       unawaited(notifications.deliverLaunchTap(links));
     });
   }

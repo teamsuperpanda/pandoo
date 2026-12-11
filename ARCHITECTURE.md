@@ -20,6 +20,7 @@ pandoo/
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── os_intent.dart         # Intent link builders, list lookup by name, Today summary
 │   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
@@ -74,6 +75,7 @@ pandoo/
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
+│   │   ├── today_snapshot_service.dart # Writes today.txt for the iOS Read Today intent
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
@@ -319,6 +321,52 @@ shared line is cut to it. Android delivers a share or a text selection through
 `pandoo://quick-add` link. There is no iOS share extension; an extension target
 needs Xcode, so iOS uses the in-app button and the link.
 
+**OS integration.** Siri, the Shortcuts app, the Android launcher shortcuts and
+the Android quick settings tile all route through those links, so no native
+code holds any list or item logic.
+
+- iOS App Intents live in `ios/Runner/OsIntents.swift` (`AddItemIntent`,
+  `OpenListIntent`, `ReadTodayIntent`) and `PandooShortcuts` supplies the App
+  Shortcut phrases, which are English and work offline. Add and open build a
+  `pandoo://` link with `OsIntentsLink` and open the app; Read Today runs in
+  the app target without opening it and speaks the `today.txt` summary.
+- `services/today_snapshot_service.dart` writes `today.txt` into the Documents
+  directory at startup and after every stored change. The app is the only
+  writer, so the file is current whenever an intent reads it. It is iOS only.
+- `core/os_intent.dart` owns what the intents and the link handler share:
+  `buildIntentAddLink`, `buildIntentListLink`, `buildIntentTodayLink`,
+  `findListByName` and `todaySummary`. `findListByName` trims and ignores case,
+  so a spoken list name reaches the list that a typed link names exactly.
+  `DeepLinkService` resolves every list route through it.
+- Android static shortcuts are in `res/xml/shortcuts.xml` (quick add, Today).
+  `QuickAddTileService` in `android/app/src/main/kotlin/...` is a stateless
+  quick settings tile that opens the same `pandoo://quick-add` link as the
+  launcher shortcut.
+- Strings: the intents and the tile are the one place with strings outside the
+  ARB files. `res/values/strings.xml` holds the Android labels and
+  `OsIntents.swift` holds the English Siri dialogs and phrases; the item text
+  itself always comes from Dart. ARB files cannot localize either.
+
+**OS integration setup to confirm on a Mac.** None of the native code above is
+compiled in CI, so these steps are what makes it real:
+
+1. Xcode: confirm `OsIntents.swift` is a member of the Runner target (it is in
+   the file group and the Sources phase in `project.pbxproj`) and that the
+   deployment target stays at or above iOS 16 for the intents to appear. No
+   app extension and no App Group are needed while the intents run in the app
+   target; a move to an intent extension needs both, plus the App Group
+   identifier on the app and the extension.
+2. Xcode: the `AppShortcutsProvider` and intent metadata do not need Info.plist
+   keys. `AppDelegate` calls `OsIntents.updateShortcuts()` on launch so the
+   phrase set reaches Siri after an install.
+3. Android: confirm `AndroidManifest.xml` keeps the `QuickAddTileService`
+   service with the `QS_TILE` intent filter and the system-held
+   `BIND_QUICK_SETTINGS_TILE` permission, and that the manifest's
+   `uses-permission` set stays `POST_NOTIFICATIONS`,
+   `RECEIVE_BOOT_COMPLETED` and `SCHEDULE_EXACT_ALARM`. No `INTERNET`.
+4. Both: the tile icon `res/drawable/ic_quick_add_tile.xml` is a 24 dp glyph,
+   and the launcher shortcut icons reuse `@mipmap/ic_launcher`.
+
 ### 3.5. State Management
 
 No state management package. Widgets subscribe to Hive through
@@ -520,7 +568,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-10
+- **Last updated:** 2026-12-11
 
 ## 12. Glossary
 

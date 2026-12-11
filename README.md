@@ -75,7 +75,8 @@ pandoo://today
 If the list or item is gone, Pandoo opens normally and shows a short message
 instead of failing.
 
-**iOS Shortcuts:** add an "Open URLs" action with a `pandoo://` link.
+**iOS Shortcuts:** the built-in Pandoo intents cover add, open and Today, or
+add an "Open URLs" action with a `pandoo://` link.
 **Tasker:** use "Browse URL" (or an intent with action `VIEW` and data set to
 the link). On Android, test from a shell with:
 
@@ -106,12 +107,15 @@ fallback for every locale.
 
 **Android capture:** an `ACTION_SEND` (`text/plain`) share and the text
 selection menu's `ACTION_PROCESS_TEXT` both open the preview with the shared
-text. The launcher shortcut is declared in
-`android/app/src/main/res/xml/shortcuts.xml`. No new permission is needed.
+text. The launcher shortcuts (quick add and Today) are declared in
+`android/app/src/main/res/xml/shortcuts.xml`, and the quick settings tile
+`QuickAddTileService` opens the same quick-add link. No new permission is
+needed.
 
-**iOS gap:** there is no iOS share extension yet, because an extension target
-needs Xcode to build and sign. iOS gets the in-app button and the
-`pandoo://quick-add` link only.
+**iOS:** Siri and the Shortcuts app ship three App Intents: add an item, open a
+list by name, and read what is due today. The phrases work offline and route
+through the same links, so nothing is sent off the device. There is no iOS
+share extension yet, because an extension target needs Xcode to build and sign.
 
 ---
 

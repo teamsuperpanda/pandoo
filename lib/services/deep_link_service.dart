@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/deep_link.dart';
+import 'package:pandoo/core/os_intent.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/quick_add_screen.dart';
@@ -45,43 +46,46 @@ class DeepLinkService {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return;
     final storage = StorageService();
+    final lists = storage.getAllLists();
 
     switch (parseDeepLink(uri)) {
       case null:
         _showMessage(l10n.deepLinkNotFoundTitle, l10n.deepLinkInvalid);
       case OpenListLink(:final listName):
-        if (storage.getList(listName) == null) {
+        final list = findListByName(lists, listName);
+        if (list == null) {
           _showMessage(
             l10n.deepLinkNotFoundTitle,
             l10n.deepLinkListNotFound(listName),
           );
           return;
         }
-        _openList(navigator, listName);
+        _openList(navigator, list.name);
       case OpenItemLink(:final listName, :final itemId):
-        final items = storage.getList(listName)?.items;
-        if (items == null || !items.any((item) => item.id == itemId)) {
+        final list = findListByName(lists, listName);
+        if (list == null || !list.items.any((item) => item.id == itemId)) {
           _showMessage(
             l10n.deepLinkNotFoundTitle,
             l10n.deepLinkItemNotFound(listName),
           );
           return;
         }
-        _openList(navigator, listName);
+        _openList(navigator, list.name);
       case AddItemLink(:final listName, :final text):
-        if (storage.getList(listName) == null) {
+        final list = findListByName(lists, listName);
+        if (list == null) {
           _showMessage(
             l10n.deepLinkNotFoundTitle,
             l10n.deepLinkListNotFound(listName),
           );
           return;
         }
-        final result = await storage.addItemToList(listName, text);
+        final result = await storage.addItemToList(list.name, text);
         if (result is StorageFailure) {
           _showMessage(l10n.storageErrorTitle, l10n.storageErrorMessage);
           return;
         }
-        _openList(navigator, listName);
+        _openList(navigator, list.name);
       case QuickAddLink(:final text):
         navigator.push(
           MaterialPageRoute<bool>(
@@ -90,19 +94,15 @@ class DeepLinkService {
           ),
         );
       case OpenTodayLink():
-        final target = todayListName.toLowerCase();
-        final today = [
-          for (final list in storage.getAllLists())
-            if (list.name.toLowerCase() == target) list,
-        ];
-        if (today.isEmpty) {
+        final today = findListByName(lists, todayListName);
+        if (today == null) {
           _showMessage(
             l10n.deepLinkNotFoundTitle,
             l10n.deepLinkListNotFound(todayListName),
           );
           return;
         }
-        _openList(navigator, today.first.name);
+        _openList(navigator, today.name);
     }
   }
 
