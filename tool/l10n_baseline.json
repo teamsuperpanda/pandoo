@@ -51,7 +51,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "am": [
@@ -106,7 +116,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ar": [
@@ -161,7 +181,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "az": [
@@ -216,7 +246,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "be": [
@@ -271,7 +311,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "bg": [
@@ -326,7 +376,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "bn": [
@@ -381,7 +441,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ca": [
@@ -436,7 +506,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "cs": [
@@ -491,7 +571,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "da": [
@@ -546,7 +636,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "de": [
@@ -601,7 +701,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "el": [
@@ -656,7 +766,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "es": [
@@ -711,7 +831,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "es_419": [
@@ -766,7 +896,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "et": [
@@ -821,7 +961,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "eu": [
@@ -876,7 +1026,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fa": [
@@ -931,7 +1091,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fi": [
@@ -986,7 +1156,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fil": [
@@ -1041,7 +1221,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fr": [
@@ -1096,7 +1286,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fr_CA": [
@@ -1151,7 +1351,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "fr_FR": [
@@ -1206,7 +1416,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "gl": [
@@ -1261,7 +1481,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "gu": [
@@ -1316,7 +1546,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "he": [
@@ -1371,7 +1611,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "hi": [
@@ -1426,7 +1676,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "hr": [
@@ -1481,7 +1741,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "hu": [
@@ -1536,7 +1806,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "hy": [
@@ -1591,7 +1871,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "id": [
@@ -1646,7 +1936,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "it": [
@@ -1701,7 +2001,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ja": [
@@ -1756,7 +2066,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ka": [
@@ -1811,7 +2131,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "kk": [
@@ -1866,7 +2196,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "kn": [
@@ -1921,7 +2261,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ko": [
@@ -1976,7 +2326,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "lt": [
@@ -2031,7 +2391,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "lv": [
@@ -2086,7 +2456,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "mk": [
@@ -2141,7 +2521,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ml": [
@@ -2196,7 +2586,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "mn": [
@@ -2251,7 +2651,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "mr": [
@@ -2306,7 +2716,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ms": [
@@ -2361,7 +2781,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "my": [
@@ -2416,7 +2846,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "nb": [
@@ -2471,7 +2911,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "nl": [
@@ -2526,7 +2976,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "pl": [
@@ -2581,7 +3041,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "pt": [
@@ -2636,7 +3106,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "pt_BR": [
@@ -2691,7 +3171,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "pt_PT": [
@@ -2746,7 +3236,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ro": [
@@ -2801,7 +3301,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ru": [
@@ -2856,7 +3366,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "sk": [
@@ -2911,7 +3431,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "sl": [
@@ -2966,7 +3496,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "sq": [
@@ -3021,7 +3561,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "sr": [
@@ -3076,7 +3626,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "sv": [
@@ -3131,7 +3691,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ta": [
@@ -3186,7 +3756,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "te": [
@@ -3241,7 +3821,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "th": [
@@ -3296,7 +3886,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "tr": [
@@ -3351,7 +3951,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "uk": [
@@ -3406,7 +4016,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "ur": [
@@ -3461,7 +4081,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "vi": [
@@ -3516,7 +4146,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "zh": [
@@ -3571,7 +4211,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "zh_CN": [
@@ -3626,7 +4276,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "zh_HK": [
@@ -3681,7 +4341,17 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ],
 
   "zh_TW": [
@@ -3736,6 +4406,16 @@
     "emptyListCta",
     "noResultsTitle",
     "noResultsMessage",
-    "clearSearch"
+    "clearSearch",
+    "repeat",
+    "repeatEvery",
+    "repeatDaily",
+    "repeatWeekly",
+    "repeatMonthly",
+    "repeatYearly",
+    "repeatEveryDays",
+    "repeatEveryWeeks",
+    "repeatEveryMonths",
+    "repeatEveryYears"
   ]
 }

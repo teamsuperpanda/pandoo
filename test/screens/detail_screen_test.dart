@@ -2594,4 +2594,54 @@ void main() {
       expect(find.byKey(const Key('itemMenu-parent')), findsOneWidget);
     });
   });
+
+  group('DetailScreen repeats', () {
+    late MockBox mockBox;
+
+    setUp(() {
+      mockBox = MockBox();
+      StorageService.setTestInstance(mockBox);
+    });
+
+    Future<void> pumpDetail(WidgetTester tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Chores')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a picked rule is saved and shown on the row', (tester) async {
+      final item = TodoItem(text: 'Water the plants');
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Water the plants'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('repeatButton-${item.id}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('recurrenceFrequency')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weekly').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+
+      final saved = StorageService().getList('Chores')!.items.single;
+      expect(saved.recurrence, RecurrenceFrequency.weekly);
+      expect(saved.recurrenceInterval, 1);
+
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('repeatLabel-${item.id}')), findsOneWidget);
+    });
+
+    testWidgets('a one-off item shows no repeat label', (tester) async {
+      final item = TodoItem(text: 'Post the letter');
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      expect(find.byKey(Key('repeatLabel-${item.id}')), findsNothing);
+    });
+  });
 }

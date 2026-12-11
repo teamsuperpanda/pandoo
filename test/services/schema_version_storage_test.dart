@@ -92,4 +92,29 @@ void main() {
     expect(item.note, 'two\nlines');
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
+
+  test('a repeat survives a reopen and the schema advances from 10', () async {
+    final storage = StorageService();
+    await storage.addList('Chores');
+    await storage.addItemToList('Chores', 'Water the plants');
+    final id = storage.getList('Chores')!.items.single.id;
+    await storage.setItemRecurrence(
+      'Chores',
+      id,
+      RecurrenceFrequency.weekly,
+      interval: 2,
+    );
+    await storage.close();
+
+    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+    await meta.put('schema_version', 10);
+    await meta.close();
+
+    await StorageService().init(testPath: hiveDir!.path);
+
+    final item = StorageService().getList('Chores')!.items.single;
+    expect(item.recurrence, RecurrenceFrequency.weekly);
+    expect(item.recurrenceInterval, 2);
+    expect(StorageService().schemaVersion, currentSchemaVersion);
+  });
 }

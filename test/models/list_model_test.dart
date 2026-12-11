@@ -127,6 +127,46 @@ void main() {
     expect(item.note, 'note');
   });
 
+  test('TodoItemAdapter reads a record saved before repeats existed', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([9, 0, 1, 2, 4, 7, 8, 9, 10, 11]);
+    when(reader.read()).thenReturnInOrder([
+      'Older item',
+      false,
+      'older-id',
+      false,
+      2,
+      'note',
+      4,
+      <String>['work'],
+      null,
+    ]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.recurrence, RecurrenceFrequency.none);
+    expect(item.recurrenceInterval, 1);
+    expect(item.isRecurring, isFalse);
+  });
+
+  test('TodoItemAdapter reads and writes the stored repeat rule', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 12, 13]);
+    when(reader.read()).thenReturnInOrder([
+      'Rent',
+      false,
+      'rent-id',
+      RecurrenceFrequency.monthly.index,
+      3,
+    ]);
+
+    final item = TodoItemAdapter().read(reader);
+
+    expect(item.recurrence, RecurrenceFrequency.monthly);
+    expect(item.recurrenceInterval, 3);
+    expect(item.isRecurring, isTrue);
+  });
+
   test('ListModelAdapter reads a record saved before icons and colours', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 3, 4]);

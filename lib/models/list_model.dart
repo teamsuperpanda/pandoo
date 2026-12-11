@@ -112,6 +112,13 @@ int _listIdCounter = 0;
 /// puts the most urgent first and undated work last.
 enum ItemPriority { none, low, medium, high }
 
+/// How often a repeating item comes back. Stored as its index, and ordered so
+/// a record with an unknown index falls back to [none].
+///
+/// A custom interval ("every 3 weeks") is one of these plus
+/// [TodoItem.recurrenceInterval], so it needs no extra value.
+enum RecurrenceFrequency { none, daily, weekly, monthly, yearly }
+
 @HiveType(typeId: 1)
 class TodoItem {
   TodoItem({
@@ -127,6 +134,8 @@ class TodoItem {
     this.order = 0,
     this.tags = const [],
     this.parentId,
+    this.recurrenceIndex = 0,
+    this.recurrenceInterval = 1,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -197,6 +206,27 @@ class TodoItem {
 
   bool get isSubtask => parentId != null;
 
+  /// [RecurrenceFrequency] as its index, so a record written before repeats
+  /// existed (no field 12) decodes as [RecurrenceFrequency.none].
+  @HiveField(12)
+  final int recurrenceIndex;
+
+  /// The gap between occurrences in [recurrenceIndex] units: 1 is every day,
+  /// week, month or year, 3 is a custom "every 3" rule. A record written before
+  /// repeats existed (no field 13) decodes as 1.
+  @HiveField(13)
+  final int recurrenceInterval;
+
+  RecurrenceFrequency get recurrence =>
+      RecurrenceFrequency.values[recurrenceIndex.clamp(
+        0,
+        RecurrenceFrequency.values.length - 1,
+      )];
+
+  /// Whether completing this item, or its due date passing, produces the next
+  /// occurrence.
+  bool get isRecurring => recurrence != RecurrenceFrequency.none;
+
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -213,6 +243,8 @@ class TodoItem {
     List<String>? tags,
     String? parentId,
     bool clearParentId = false,
+    RecurrenceFrequency? recurrence,
+    int? recurrenceInterval,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -230,6 +262,9 @@ class TodoItem {
       // An empty list is the cleared state; omitting the argument keeps it.
       tags: tags ?? this.tags,
       parentId: clearParentId ? null : parentId ?? this.parentId,
+      // None is the cleared state, so omitting the argument keeps it.
+      recurrenceIndex: (recurrence ?? this.recurrence).index,
+      recurrenceInterval: recurrenceInterval ?? this.recurrenceInterval,
     );
   }
 
@@ -249,6 +284,8 @@ class TodoItem {
           note == other.note &&
           order == other.order &&
           parentId == other.parentId &&
+          recurrenceIndex == other.recurrenceIndex &&
+          recurrenceInterval == other.recurrenceInterval &&
           _sameTags(tags, other.tags);
 
   @override
@@ -264,6 +301,8 @@ class TodoItem {
       note.hashCode ^
       order.hashCode ^
       parentId.hashCode ^
+      recurrenceIndex.hashCode ^
+      recurrenceInterval.hashCode ^
       Object.hashAll(tags);
 }
 
