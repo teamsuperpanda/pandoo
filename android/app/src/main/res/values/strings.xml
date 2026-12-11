@@ -3,4 +3,7 @@
     <!-- Android-only labels; the in-app strings live in lib/l10n. -->
     <string name="quick_add_shortcut_short">Quick add</string>
     <string name="quick_add_shortcut_long">Add an item quickly</string>
+    <string name="today_shortcut_short">Today</string>
+    <string name="today_shortcut_long">Open Today</string>
+    <string name="quick_add_tile_label">Add to Pandoo</string>
 </resources>

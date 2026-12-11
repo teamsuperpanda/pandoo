@@ -54,6 +54,19 @@ void main() {
       expect(find.text('Shopping'), findsOneWidget);
     });
 
+    testWidgets('opens a list ignoring case, as an intent may name it', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping List', 0));
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(Uri.parse('pandoo://list/shopping%20list'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(find.text('Shopping List'), findsOneWidget);
+    });
+
     testWidgets('shows a message for a missing list', (tester) async {
       await tester.pumpWidget(harness());
 

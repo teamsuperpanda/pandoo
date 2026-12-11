@@ -12,6 +12,8 @@ import UserNotifications
     // delegate is set before the app finishes launching.
     UNUserNotificationCenter.current().delegate = self
     excludeAppDataFromBackup()
+    // Re-registers the App Shortcut phrases with Siri on every launch.
+    OsIntents.updateShortcuts()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
