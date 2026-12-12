@@ -264,5 +264,8 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "widgetSectionTitle": "Home-screen widget",
+    "widgetSourceLabel": "Widget shows",
+    "widgetSourceHint": "The widget updates when Pandoo opens or your lists change."
 }

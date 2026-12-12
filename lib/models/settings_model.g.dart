@@ -22,13 +22,14 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       fabAnimation: fields[2] as bool? ?? true,
       onboardingDismissed: fields[3] as bool? ?? false,
       accent: fields[4] as String? ?? 'green',
+      widgetListName: fields[5] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Settings obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.locale)
       ..writeByte(1)
@@ -38,7 +39,9 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       ..writeByte(3)
       ..write(obj.onboardingDismissed)
       ..writeByte(4)
-      ..write(obj.accent);
+      ..write(obj.accent)
+      ..writeByte(5)
+      ..write(obj.widgetListName);
   }
 
   @override

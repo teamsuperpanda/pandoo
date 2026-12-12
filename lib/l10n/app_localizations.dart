@@ -1193,6 +1193,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 subtask will also be deleted.} other{{count} subtasks will also be deleted.}}'**
   String subtasksWillBeDeleted(int count);
+
+  /// No description provided for @widgetSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-screen widget'**
+  String get widgetSectionTitle;
+
+  /// No description provided for @widgetSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget shows'**
+  String get widgetSourceLabel;
+
+  /// No description provided for @widgetSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The widget updates when Pandoo opens or your lists change.'**
+  String get widgetSourceHint;
 }
 
 class _AppLocalizationsDelegate

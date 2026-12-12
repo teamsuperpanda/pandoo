@@ -101,6 +101,30 @@ void main() {
       );
     });
 
+    test('completes an item from a widget link', () {
+      final link = parseDeepLink(
+        buildCompleteItemLink(listName: 'Shopping List', itemId: 'item_42'),
+      );
+
+      expect(
+        link,
+        isA<CompleteItemLink>()
+            .having((l) => l.listName, 'listName', 'Shopping List')
+            .having((l) => l.itemId, 'itemId', 'item_42'),
+      );
+    });
+
+    test('rejects a completion without an item id', () {
+      expect(
+        parseDeepLink(Uri.parse('pandoo://list/Shopping/complete')),
+        isNull,
+      );
+      expect(
+        parseDeepLink(Uri.parse('pandoo://list/Shopping/item/x/done')),
+        isNull,
+      );
+    });
+
     test('rejects unknown hosts and paths', () {
       expect(parseDeepLink(Uri.parse('pandoo://unknown/x')), isNull);
       expect(parseDeepLink(Uri.parse('pandoo://list/Shopping/other')), isNull);

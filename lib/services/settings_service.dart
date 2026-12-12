@@ -100,6 +100,21 @@ class SettingsService {
     );
   }
 
+  /// The list the home-screen widget mirrors, or null for Today.
+  String? getWidgetListName() {
+    return _settings.widgetListName;
+  }
+
+  Future<void> setWidgetListName(String? name) async {
+    await _mutateSettings(
+      'setWidgetListName',
+      (settings) => settings.copyWith(
+        widgetListName: name,
+        clearWidgetListName: name == null,
+      ),
+    );
+  }
+
   Future<void> _mutateSettings(
     String operationName,
     Settings Function(Settings settings) update,

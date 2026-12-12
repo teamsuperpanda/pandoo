@@ -18,6 +18,10 @@ import 'package:pandoo/services/notifications/notification_window_keeper.dart';
 import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/widget/widget_service.dart';
+
+/// One instance for every start path, so a retry never adds a second listener.
+final _widgetService = WidgetService();
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +41,7 @@ void main() async {
   if (startupError == null) {
     await NotificationService().init();
     unawaited(NotificationService().syncWindow());
+    _widgetService.start();
     runApp(const MyApp());
   } else {
     runApp(StartupErrorApp(diagnostics: startupError));
@@ -48,7 +53,10 @@ Future<String?> _retryStartup() async {
     storageInit: StorageService().init,
     settingsInit: SettingsService().init,
   );
-  if (error == null) runApp(const MyApp());
+  if (error == null) {
+    _widgetService.start();
+    runApp(const MyApp());
+  }
   return error;
 }
 
@@ -69,6 +77,7 @@ Future<void> _resetLocalData() async {
     storageInit: StorageService().init,
     settingsInit: SettingsService().init,
   );
+  _widgetService.start();
   runApp(const MyApp());
 }
 

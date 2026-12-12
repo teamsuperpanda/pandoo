@@ -8,6 +8,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
+import 'package:pandoo/dialog/settings/settings_language_section.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -321,7 +322,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.byType(DropdownButtonFormField<String>),
+        find.descendant(
+          of: find.byType(SettingsLanguageSection),
+          matching: find.byType(DropdownButtonFormField<String>),
+        ),
         findsNothing,
         reason: 'the language picker is a list, not a dropdown',
       );

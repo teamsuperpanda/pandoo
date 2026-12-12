@@ -11,6 +11,7 @@ class Settings {
     this.fabAnimation = true,
     this.onboardingDismissed = false,
     this.accent = 'green',
+    this.widgetListName,
   });
   @HiveField(0)
   final Locale? locale;
@@ -28,6 +29,11 @@ class Settings {
   @HiveField(4)
   final String accent;
 
+  /// The list the home-screen widget mirrors, or null to show Today. A record
+  /// written before widgets existed (no field 5) decodes as null.
+  @HiveField(5)
+  final String? widgetListName;
+
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
@@ -35,6 +41,8 @@ class Settings {
     bool? fabAnimation,
     bool? onboardingDismissed,
     String? accent,
+    String? widgetListName,
+    bool clearWidgetListName = false,
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
@@ -42,6 +50,9 @@ class Settings {
       fabAnimation: fabAnimation ?? this.fabAnimation,
       onboardingDismissed: onboardingDismissed ?? this.onboardingDismissed,
       accent: accent ?? this.accent,
+      widgetListName: clearWidgetListName
+          ? null
+          : widgetListName ?? this.widgetListName,
     );
   }
 }

@@ -3,4 +3,8 @@
     <!-- Android-only labels; the in-app strings live in lib/l10n. -->
     <string name="quick_add_shortcut_short">Quick add</string>
     <string name="quick_add_shortcut_long">Add an item quickly</string>
+    <!-- Home-screen widget. The list name or "Today" comes from Dart. -->
+    <string name="widget_label">Pandoo</string>
+    <string name="widget_empty_title">Nothing to show</string>
+    <string name="widget_empty_body">Open Pandoo to add items</string>
 </resources>
