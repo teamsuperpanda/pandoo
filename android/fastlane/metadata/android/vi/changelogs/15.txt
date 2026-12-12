@@ -1,0 +1,7 @@
+Pandoo hiện đã là mã nguồn mở theo giấy phép MIT (tháng 11 năm 2026).
+
+Có gì mới:
+• Ghim các danh sách thường dùng nhất của bạn và sắp xếp lại theo ý thích.
+• Tìm kiếm mục trong bất kỳ danh sách nào để nhanh chóng tìm thấy thứ bạn cần.
+• Vuốt để xóa các mục việc cần làm riêng lẻ.
+• Nhãn trợ năng được cải thiện cho các mục đã hoàn thành và chưa hoàn thành.

@@ -1,4 +1,6 @@
-Co nowego w wersji 2.5.0:
+Pandoo jest teraz otwartoźródłowy na licencji MIT (listopad 2026).
+
+Co nowego:
 • Przypnij swoje najczęściej używane listy i zmieniaj ich kolejność według własnego uznania.
 • Szukaj elementów na dowolnej liście, aby szybko znaleźć to, czego potrzebujesz.
 • Przesuń palcem, aby usunąć pojedyncze zadania.

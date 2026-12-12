@@ -1,4 +1,6 @@
-Novidades na versão 2.5.0:
+O Pandoo é agora de código aberto sob a licença MIT (novembro de 2026).
+
+Novidades:
 • Fixe as suas listas mais usadas e reordene-as como quiser.
 • Pesquise itens em qualquer lista para encontrar o que precisa rapidamente.
 • Deslize para eliminar tarefas individuais.
