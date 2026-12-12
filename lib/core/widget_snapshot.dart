@@ -57,13 +57,11 @@ class WidgetSnapshot {
     required this.title,
     required this.openUri,
     required this.items,
-    this.listName,
   });
 
   factory WidgetSnapshot.fromJson(Map<String, Object?> json) {
     return WidgetSnapshot(
       title: json['title']! as String,
-      listName: json['listName'] as String?,
       openUri: Uri.parse(json['openUri']! as String),
       items: [
         for (final item in json['items']! as List<Object?>)
@@ -75,9 +73,6 @@ class WidgetSnapshot {
   /// The header: the list name, or the localized "Today".
   final String title;
 
-  /// The list shown, or null when the widget mirrors Today.
-  final String? listName;
-
   /// Opens the list this widget mirrors.
   final Uri openUri;
 
@@ -87,7 +82,6 @@ class WidgetSnapshot {
 
   Map<String, Object?> toJson() => {
     'title': title,
-    'listName': listName,
     'openUri': openUri.toString(),
     'items': [for (final item in items) item.toJson()],
   };
@@ -152,7 +146,6 @@ WidgetSnapshot buildWidgetSnapshot({
 
   return WidgetSnapshot(
     title: title,
-    listName: listName,
     openUri: Uri(
       scheme: deepLinkScheme,
       host: 'list',

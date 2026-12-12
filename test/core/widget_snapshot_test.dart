@@ -45,7 +45,6 @@ void main() {
       );
 
       expect(snapshot.title, 'Today');
-      expect(snapshot.listName, isNull);
       expect(snapshot.openUri, Uri.parse('pandoo://today'));
       expect(snapshot.items.map((entry) => entry.text), ['Morning', 'Evening']);
     });
@@ -67,7 +66,6 @@ void main() {
         now: DateTime(2026, 12, 11),
       );
 
-      expect(snapshot.listName, 'Shopping');
       expect(snapshot.items, hasLength(widgetMaxItems));
       expect(snapshot.items.map((entry) => entry.text), [
         for (var order = 0; order < widgetMaxItems; order++) 'Item $order',
@@ -119,7 +117,6 @@ void main() {
         now: DateTime(2026, 12, 11),
       );
 
-      expect(snapshot.listName, 'Gone');
       expect(snapshot.items, isEmpty);
     });
   });
@@ -127,7 +124,6 @@ void main() {
   group('WidgetSnapshot', () {
     final snapshot = WidgetSnapshot(
       title: 'Shopping',
-      listName: 'Shopping',
       openUri: Uri.parse('pandoo://list/Shopping'),
       items: [
         WidgetSnapshotItem(
@@ -147,7 +143,6 @@ void main() {
 
       expect(decoded, isNotNull);
       expect(decoded!.title, snapshot.title);
-      expect(decoded.listName, snapshot.listName);
       expect(decoded.openUri, snapshot.openUri);
       final decodedItem = decoded.items.single;
       expect(decodedItem.id, 'item_1');

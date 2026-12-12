@@ -312,8 +312,9 @@ does work before navigating: it marks the item complete, then opens its list.
 URI into a route, and `DeepLinkService.handleUri` in
 `services/deep_link_service.dart` resolves it against storage, pushes the
 detail screen through the app-level navigator key, or shows a snackbar when the
-target is gone. The scheme is registered in `AndroidManifest.xml` and
-`Info.plist`; the routes are documented in the README.
+target is gone. `pandoo://today` opens the agenda, because Today is a view of
+the due items rather than a list. The scheme is registered in
+`AndroidManifest.xml` and `Info.plist`; the routes are documented in the README.
 
 **Quick add.** The home app bar button (the overflow menu on a narrow screen),
 `pandoo://quick-add?text=<item>`, the Android launcher shortcut and the Android
@@ -342,7 +343,10 @@ stores list data; it only formats the document and forwards taps.
 
 The widget shows the list named by `Settings.widgetListName`, or Today when
 that is null. The settings sheet's widget section sets it; a renamed or deleted
-list falls back to Today and clears the stored name on the next write.
+list falls back to Today and clears the stored name after the fallback write,
+so a failure to clear the setting never loses the snapshot. The document is
+rewritten on start, on any list or settings change, and when the app resumes,
+so a Today snapshot does not keep yesterday's items.
 
 **Storage.** WidgetKit runs out of process, so the snapshot cannot live in a
 Hive box. The app target stores the JSON in the App Group defaults
@@ -548,11 +552,12 @@ plugin. All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 79 Dart files under `test/`: 73 `*_test.dart` suites covering
+- **Tests:** 80 Dart files under `test/`: 74 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
-  screens, bootstrap and the large-library benchmark, plus 5 support files (the
-  Hive and l10n helpers, the widget wrapper, the mock box and the store frame).
+  screens, bootstrap and the large-library benchmark, plus 6 support files (the
+  fake notification scheduler, the Hive fixtures, the test helpers, the widget
+  wrapper, the mock box and the store frame).
   Golden screenshots cover five devices in light and dark, plus a landscape
   tablet (`tablet_golden_test`) of the two-pane layout.
 - **Linting:** `very_good_analysis`.

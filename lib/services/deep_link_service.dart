@@ -4,6 +4,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
+import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -59,22 +60,12 @@ class DeepLinkService {
         }
         _openList(navigator, listName);
       case OpenItemLink(:final listName, :final itemId):
-        final items = storage.getList(listName)?.items;
-        if (items == null || !items.any((item) => item.id == itemId)) {
-          _showMessage(
-            l10n.deepLinkNotFoundTitle,
-            l10n.deepLinkItemNotFound(listName),
-          );
+        if (!_hasItem(storage, l10n, listName: listName, itemId: itemId)) {
           return;
         }
         _openList(navigator, listName);
       case CompleteItemLink(:final listName, :final itemId):
-        final list = storage.getList(listName);
-        if (list == null || !list.items.any((item) => item.id == itemId)) {
-          _showMessage(
-            l10n.deepLinkNotFoundTitle,
-            l10n.deepLinkItemNotFound(listName),
-          );
+        if (!_hasItem(storage, l10n, listName: listName, itemId: itemId)) {
           return;
         }
         final result = await storage.setItemCompletion(
@@ -109,20 +100,32 @@ class DeepLinkService {
           ),
         );
       case OpenTodayLink():
-        final target = todayListName.toLowerCase();
-        final today = [
-          for (final list in storage.getAllLists())
-            if (list.name.toLowerCase() == target) list,
-        ];
-        if (today.isEmpty) {
-          _showMessage(
-            l10n.deepLinkNotFoundTitle,
-            l10n.deepLinkListNotFound(todayListName),
+        navigator
+          ..popUntil((route) => route.isFirst)
+          ..push(
+            MaterialPageRoute<void>(
+              builder: (_) => const AgendaScreen(),
+              settings: const RouteSettings(name: '/agenda'),
+            ),
           );
-          return;
-        }
-        _openList(navigator, today.first.name);
     }
+  }
+
+  /// Whether [listName] still holds [itemId], showing the not-found message
+  /// when it does not so the caller can just return.
+  bool _hasItem(
+    StorageService storage,
+    AppLocalizations l10n, {
+    required String listName,
+    required String itemId,
+  }) {
+    final items = storage.getList(listName)?.items;
+    if (items != null && items.any((item) => item.id == itemId)) return true;
+    _showMessage(
+      l10n.deepLinkNotFoundTitle,
+      l10n.deepLinkItemNotFound(listName),
+    );
+    return false;
   }
 
   void _openList(NavigatorState navigator, String listName) {

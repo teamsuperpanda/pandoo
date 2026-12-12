@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/core/widget_snapshot.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
@@ -17,8 +18,8 @@ import 'package:pandoo/services/widget/widget_snapshot_sink.dart';
 ///
 /// The app is the only writer: the widget process reads the document and never
 /// touches the Hive boxes. This runs on start, on every list or settings change,
-/// and once more after a check-off, so the widget follows the app.
-class WidgetService {
+/// on resume, and once more after a check-off, so the widget follows the app.
+class WidgetService with WidgetsBindingObserver {
   WidgetService({
     WidgetSnapshotSink? sink,
     StorageService? storage,
@@ -40,12 +41,13 @@ class WidgetService {
   bool _dirty = false;
   bool _listening = false;
 
-  /// Subscribes to storage and settings, then writes once.
+  /// Subscribes to storage, settings and lifecycle, then writes once.
   void start() {
     if (!_listening) {
       _listening = true;
       _boxes = _storage.getBoxNotifier()..addListener(_onChanged);
       _settings.notifier.addListener(_onChanged);
+      WidgetsBinding.instance.addObserver(this);
     }
     unawaited(sync());
   }
@@ -58,6 +60,13 @@ class WidgetService {
     _boxes?.removeListener(_onChanged);
     _boxes = null;
     _settings.notifier.removeListener(_onChanged);
+    WidgetsBinding.instance.removeObserver(this);
+  }
+
+  /// Today's snapshot is fixed when written, so it is stale after midnight.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(sync());
   }
 
   void _onChanged() => unawaited(sync());
@@ -86,12 +95,11 @@ class WidgetService {
   Future<void> _writeSnapshot() async {
     final lists = _storage.getAllLists();
     var listName = _settings.getWidgetListName();
-    if (listName != null && !lists.any((list) => list.name == listName)) {
-      // The chosen list was renamed or deleted; show Today and keep the
-      // settings sheet honest about what the widget is showing.
-      listName = null;
-      await _settings.setWidgetListName(null);
-    }
+    // The chosen list was renamed or deleted: show Today and keep the settings
+    // sheet honest about what the widget is showing.
+    final stale =
+        listName != null && !lists.any((list) => list.name == listName);
+    if (stale) listName = null;
     final snapshot = buildWidgetSnapshot(
       lists: lists,
       listName: listName,
@@ -99,6 +107,12 @@ class WidgetService {
       now: _clock(),
     );
     await _sink.write(snapshot.encode());
+    if (!stale) return;
+    try {
+      await _settings.setWidgetListName(null);
+    } on Object catch (error) {
+      debugPrint('WidgetService failed to clear the widget list: $error');
+    }
   }
 
   /// "Today" in the language the app is showing, independent of any widget.

@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/deep_link.dart';
+import 'package:pandoo/core/widget_snapshot.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/main.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
+import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/deep_link_service.dart';
@@ -180,18 +182,34 @@ void main() {
       await deepLinks.handleUri(Uri.parse('pandoo://today'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(DetailScreen), findsOneWidget);
-      expect(find.text('Today'), findsOneWidget);
+      expect(find.byType(AgendaScreen), findsOneWidget);
+      expect(find.text('Could not open link'), findsNothing);
     });
 
-    testWidgets('shows a message when Today does not exist', (tester) async {
+    testWidgets('opens Today when no list is named Today', (tester) async {
       await tester.pumpWidget(harness());
 
       await deepLinks.handleUri(Uri.parse('pandoo://today'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(DetailScreen), findsNothing);
-      expect(find.text('No list named "Today"'), findsOneWidget);
+      expect(find.byType(AgendaScreen), findsOneWidget);
+      expect(find.text('Could not open link'), findsNothing);
+    });
+
+    testWidgets('opens Today from the widget snapshot link', (tester) async {
+      final snapshot = buildWidgetSnapshot(
+        lists: const [],
+        listName: null,
+        title: 'Today',
+        now: DateTime(2026, 12, 11, 12),
+      );
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(snapshot.openUri);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AgendaScreen), findsOneWidget);
+      expect(find.text('Could not open link'), findsNothing);
     });
 
     testWidgets('shows a message for a link it cannot parse', (tester) async {

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/widget_snapshot.dart';
@@ -73,7 +74,6 @@ void main() {
     final snapshot = WidgetSnapshot.decode(await sink.file.readAsString());
     expect(snapshot, isNotNull);
     expect(snapshot!.title, 'Today');
-    expect(snapshot.listName, isNull);
     expect(snapshot.items.single.text, 'Milk');
   });
 
@@ -88,7 +88,6 @@ void main() {
 
     final snapshot = WidgetSnapshot.decode(sink.documents.single);
     expect(snapshot!.title, 'Shopping');
-    expect(snapshot.listName, 'Shopping');
     expect(snapshot.items.single.text, 'Milk');
   });
 
@@ -98,9 +97,23 @@ void main() {
 
     await WidgetService(sink: sink).sync();
 
-    expect(WidgetSnapshot.decode(sink.documents.single)!.listName, isNull);
+    expect(WidgetSnapshot.decode(sink.documents.single)!.title, 'Today');
     expect(SettingsService().getWidgetListName(), isNull);
   });
+
+  test(
+    'writes Today even when clearing the stale list setting fails',
+    () async {
+      await SettingsService().setWidgetListName('Gone');
+      await Hive.box<Settings>(SettingsService.boxName).close();
+      final sink = RecordingSink();
+
+      await WidgetService(sink: sink).sync();
+
+      expect(WidgetSnapshot.decode(sink.documents.single)!.title, 'Today');
+      expect(SettingsService().getWidgetListName(), 'Gone');
+    },
+  );
 
   test('rewrites when the lists change after start', () async {
     final shopping = MockBox.createMockList('Shopping', 0);
@@ -124,6 +137,17 @@ void main() {
       WidgetSnapshot.decode(sink.documents.last)!.items.single.text,
       'Milk',
     );
+    service.stop();
+  });
+
+  testWidgets('rewrites the snapshot when the app resumes', (tester) async {
+    final sink = RecordingSink();
+    final service = WidgetService(sink: sink);
+    service.start();
+    expect(await _settle(() => sink.documents.isNotEmpty), isTrue);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(await _settle(() => sink.documents.length >= 2), isTrue);
     service.stop();
   });
 

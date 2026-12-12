@@ -71,9 +71,6 @@ Uri buildQuickAddLink(String text) => Uri(
 /// The only URL scheme Pandoo registers.
 const String deepLinkScheme = 'pandoo';
 
-/// The list name the `today` route opens.
-const String todayListName = 'Today';
-
 /// Parses [uri] into a [DeepLink], or null when it is not a valid Pandoo link.
 ///
 /// Lists are keyed by name, so a link's id is the list name, percent-encoded.
