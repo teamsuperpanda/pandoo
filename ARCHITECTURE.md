@@ -603,12 +603,17 @@ plugin. All of them run locally.
 - **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, the
   `check_l10n` gate, a format check, `flutter analyze` and
   `flutter test --coverage`; a separate `reuse` job runs `reuse lint`.
-- **Release:** `.github/workflows/release.yml` builds a signed Android AAB and
-  APK on `v*` tags. iOS release builds are not automated there.
+- **Release:** `.github/workflows/release.yml` validates a `vX.Y.Z` tag against
+  `pubspec.yaml`, re-runs the CI gate on the tagged commit, then calls
+  `.github/workflows/play.yml` (Google Play) and `.github/workflows/apple.yml`
+  (App Store Connect) with upload enabled. Both callable workflows can also be
+  dispatched by hand and default to `upload: false` (build and sign only).
+  Store changelogs come from `release_notes.json` via
+  `tool/generate_changelogs.dart`.
 - **Platforms:** Android and iOS.
 - **Code generation:** Hive adapters are committed and edited in place.
-- **Distribution:** Google Play, from the signed AAB the release workflow
-  builds. The iOS build is produced locally.
+- **Distribution:** Google Play and App Store Connect; the tag workflow also
+  publishes a GitHub Release with generated notes.
 - **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
