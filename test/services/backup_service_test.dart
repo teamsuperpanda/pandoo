@@ -578,6 +578,33 @@ void main() {
       expect(items.last.isRecurring, isFalse);
     });
 
+    test('imports a completed item without its repeat rule', () {
+      final document = buildBackupDocument(
+        lists: [
+          ListModel(
+            name: 'Chores',
+            order: 0,
+            items: [
+              TodoItem(
+                text: 'Pay rent',
+                isCompleted: true,
+                recurrenceIndex: RecurrenceFrequency.monthly.index,
+              ),
+            ],
+          ),
+        ],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final item = parseBackup(jsonEncode(document)).lists.single.items.single;
+
+      expect(item.isCompleted, isTrue);
+      expect(item.recurrence, RecurrenceFrequency.none);
+      expect(item.isRecurring, isFalse);
+    });
+
     test('imports a backup written before repeats as no repeat', () {
       final document = {
         'schemaVersion': 9,

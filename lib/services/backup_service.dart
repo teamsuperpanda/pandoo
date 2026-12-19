@@ -507,6 +507,9 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     );
   }
   final completedAtRaw = json['completedAt'];
+  final recurrence = isCompleted
+      ? RecurrenceFrequency.none
+      : _optionalRecurrence(json['repeat'], 'Backup item repeat');
   return TodoItem(
     id: _asString(json['id'], 'item id'),
     text: text,
@@ -523,10 +526,7 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
     tags: normalizeTags(_optionalStrings(json['tags'], 'Backup item tags')),
     parentId: _optionalParentId(json['parentId']),
-    recurrenceIndex: _optionalRecurrence(
-      json['repeat'],
-      'Backup item repeat',
-    ).index,
+    recurrenceIndex: recurrence.index,
     recurrenceInterval:
         (_optionalInt(json['repeatInterval'], 'Backup item repeatInterval') ??
                 1)

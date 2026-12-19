@@ -1130,6 +1130,68 @@ void main() {
       expect(storage.getList('Test')!.items, hasLength(2));
     });
 
+    test('a date-only repeat due today is not rolled on its due day', () async {
+      await storage.addList('Test', items: ['Pay rent']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.setItemDueDate(
+        'Test',
+        item.id,
+        DateTime(2026, 12, 9),
+        hasTime: false,
+      );
+      await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.daily,
+      );
+
+      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 10));
+
+      final items = storage.getList('Test')!.items;
+      expect(items, hasLength(1));
+      expect(items.single.recurrence, RecurrenceFrequency.daily);
+    });
+
+    test('a completed item cannot take a repeat rule', () async {
+      await storage.addList('Test', items: ['Water the plants']);
+      final item = storage.getList('Test')!.items.single;
+      await storage.toggleItemCompletion('Test', item.id);
+
+      final result = await storage.setItemRecurrence(
+        'Test',
+        item.id,
+        RecurrenceFrequency.daily,
+      );
+
+      expect(result, isA<StorageRejected>());
+      expect(storage.getList('Test')!.items.single.isRecurring, isFalse);
+    });
+
+    test('completing another item leaves a completed repeat alone', () async {
+      await storage.addList('Test', items: ['Write report']);
+      final open = storage.getList('Test')!.items.single;
+      await storage.restoreItem(
+        'Test',
+        TodoItem(
+          id: 'legacy',
+          text: 'Old chore',
+          isCompleted: true,
+          recurrenceIndex: RecurrenceFrequency.daily.index,
+        ),
+        0,
+      );
+
+      await storage.toggleItemCompletion('Test', open.id);
+
+      final items = storage.getList('Test')!.items;
+      expect(items, hasLength(2));
+      expect(items.any((item) => item.id == 'legacy'), isTrue);
+      expect(
+        items.where((item) => item.id != open.id && item.id != 'legacy'),
+        isEmpty,
+      );
+    });
+
     test('a lapsed repeat is rolled forward and stays overdue once', () async {
       await storage.addList('Test', items: ['Take the bins out']);
       final item = storage.getList('Test')!.items.single;

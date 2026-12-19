@@ -95,33 +95,34 @@ DateTime? nextOccurrenceOnOrAfter(
   final step = interval < 1 ? 1 : interval;
   final local = due.toLocal();
   final target = now.toLocal();
-  final int jumps;
+  final int rawJumps;
   switch (frequency) {
     case RecurrenceFrequency.none:
       return null;
     case RecurrenceFrequency.daily:
-      jumps = _daysBetween(local, target) ~/ step;
+      rawJumps = _daysBetween(local, target) ~/ step;
     case RecurrenceFrequency.weekly:
-      jumps = _daysBetween(local, target) ~/ (7 * step);
+      rawJumps = _daysBetween(local, target) ~/ (7 * step);
     case RecurrenceFrequency.monthly:
-      jumps = _monthsBetween(local, target) ~/ step;
+      rawJumps = _monthsBetween(local, target) ~/ step;
     case RecurrenceFrequency.yearly:
-      jumps = _monthsBetween(local, target) ~/ (12 * step);
+      rawJumps = _monthsBetween(local, target) ~/ (12 * step);
   }
-  var next = nextOccurrence(due, frequency, interval: step * (jumps + 1))!;
-  // A DST shift or a clamped month can leave the jump one step short; the loop
-  // is a correction, not the mechanism.
-  for (var lap = 0; lap < 3 && next.isBefore(now); lap++) {
+  final jumps = rawJumps < 0 ? 0 : rawJumps;
+  var next = jumps == 0
+      ? local
+      : nextOccurrence(due, frequency, interval: step * jumps)!;
+  while (next.isBefore(now)) {
     next = nextOccurrence(next, frequency, interval: step)!;
   }
   return next;
 }
 
-int _daysBetween(DateTime from, DateTime to) => DateTime(
+int _daysBetween(DateTime from, DateTime to) => DateTime.utc(
   to.year,
   to.month,
   to.day,
-).difference(DateTime(from.year, from.month, from.day)).inDays;
+).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
 int _monthsBetween(DateTime from, DateTime to) =>
     (to.year - from.year) * 12 + (to.month - from.month);

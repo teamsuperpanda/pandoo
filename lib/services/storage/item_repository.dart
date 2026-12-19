@@ -115,12 +115,15 @@ class HiveItemRepository implements ItemRepository {
       final list = _store.listByName(listName);
       if (list == null) return const StorageRejected();
       return await _store.guard(() async {
+        final now = DateTime.now();
+        final newlyCompleted = <String>{};
         final updatedItems = list.items.map((item) {
           if (item.id == itemId) {
             final completed = !item.isCompleted;
+            if (completed) newlyCompleted.add(item.id);
             return item.copyWith(
               isCompleted: completed,
-              completedAt: completed ? DateTime.now() : null,
+              completedAt: completed ? now : null,
               clearCompletedAt: !completed,
             );
           }
@@ -130,7 +133,11 @@ class HiveItemRepository implements ItemRepository {
         await _box.put(
           list.id,
           list.copyWith(
-            items: _repeatCompleted(updatedItems, now: DateTime.now()),
+            items: _repeatCompleted(
+              updatedItems,
+              now: now,
+              completedIds: newlyCompleted,
+            ),
           ),
         );
       });
@@ -195,8 +202,10 @@ class HiveItemRepository implements ItemRepository {
           item.id == itemId ||
           (includeChildren && completed && item.parentId == itemId);
       return await _store.guard(() async {
+        final newlyCompleted = <String>{};
         final updatedItems = list.items.map((item) {
           if (!changes(item) || item.isCompleted == completed) return item;
+          if (completed) newlyCompleted.add(item.id);
           return item.copyWith(
             isCompleted: completed,
             completedAt: completed ? item.completedAt ?? now : null,
@@ -205,7 +214,13 @@ class HiveItemRepository implements ItemRepository {
         }).toList();
         await _box.put(
           list.id,
-          list.copyWith(items: _repeatCompleted(updatedItems, now: now)),
+          list.copyWith(
+            items: _repeatCompleted(
+              updatedItems,
+              now: now,
+              completedIds: newlyCompleted,
+            ),
+          ),
         );
       });
     });
@@ -446,7 +461,11 @@ class HiveItemRepository implements ItemRepository {
     return _store.synchronized(() async {
       final list = _store.listByName(listName);
       if (list == null) return const StorageRejected();
-      if (!list.items.any((item) => item.id == itemId)) {
+      final existing = list.items
+          .where((item) => item.id == itemId)
+          .firstOrNull;
+      if (existing == null) return const StorageRejected();
+      if (existing.isCompleted && recurrence != RecurrenceFrequency.none) {
         return const StorageRejected();
       }
       return await _store.guard(() async {
@@ -512,12 +531,15 @@ class HiveItemRepository implements ItemRepository {
   List<TodoItem> _repeatCompleted(
     List<TodoItem> items, {
     required DateTime now,
+    required Set<String> completedIds,
   }) {
     var order = _nextOrder(items);
     final finished = <TodoItem>[];
     final kept = <TodoItem>[];
     for (final item in items) {
-      if (!item.isCompleted || !item.isRecurring) {
+      if (!completedIds.contains(item.id) ||
+          !item.isCompleted ||
+          !item.isRecurring) {
         kept.add(item);
         continue;
       }
@@ -542,6 +564,8 @@ class HiveItemRepository implements ItemRepository {
   Future<StorageResult> rollOverdueRecurring({required DateTime now}) {
     return _store.synchronized(
       () => _store.guard(() async {
+        final localNow = now.toLocal();
+        final today = DateTime(localNow.year, localNow.month, localNow.day);
         for (final list in _store.allLists()) {
           final items = <TodoItem>[];
           var order = _nextOrder(list.items);
@@ -551,8 +575,19 @@ class HiveItemRepository implements ItemRepository {
             if (!item.isRecurring ||
                 item.isCompleted ||
                 item.isArchived ||
-                due == null ||
-                !due.isBefore(now)) {
+                due == null) {
+              items.add(item);
+              continue;
+            }
+            final dueLocal = due.toLocal();
+            final overdue = item.hasDueTime
+                ? due.isBefore(now)
+                : DateTime(
+                    dueLocal.year,
+                    dueLocal.month,
+                    dueLocal.day,
+                  ).isBefore(today);
+            if (!overdue) {
               items.add(item);
               continue;
             }

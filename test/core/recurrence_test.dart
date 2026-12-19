@@ -153,6 +153,95 @@ void main() {
     });
   });
 
+  group('nextOccurrenceOnOrAfter', () {
+    test('none has no occurrence', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 12),
+          RecurrenceFrequency.none,
+          now: DateTime(2026, 12, 8),
+        ),
+        isNull,
+      );
+    });
+
+    test('daily returns an occurrence later today when its time is ahead', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 12, 1, 7),
+          RecurrenceFrequency.daily,
+          now: DateTime(2026, 12, 8, 6),
+        ),
+        DateTime(2026, 12, 8, 7),
+      );
+    });
+
+    test('daily steps past a time that already passed today', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 12, 1, 7),
+          RecurrenceFrequency.daily,
+          now: DateTime(2026, 12, 8, 8),
+        ),
+        DateTime(2026, 12, 9, 7),
+      );
+    });
+
+    test('weekly returns the occurrence still ahead today', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 12, 1, 7),
+          RecurrenceFrequency.weekly,
+          now: DateTime(2026, 12, 8, 6),
+        ),
+        DateTime(2026, 12, 8, 7),
+      );
+    });
+
+    test('monthly clamps month-end while keeping the time of day', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 1, 31, 9),
+          RecurrenceFrequency.monthly,
+          now: DateTime(2026, 3, 1, 8),
+        ),
+        DateTime(2026, 3, 31, 9),
+      );
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 1, 31, 9),
+          RecurrenceFrequency.monthly,
+          now: DateTime(2026, 2, 28, 8),
+        ),
+        DateTime(2026, 2, 28, 9),
+      );
+    });
+
+    test('honours a custom interval', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 12, 1, 7),
+          RecurrenceFrequency.daily,
+          interval: 3,
+          now: DateTime(2026, 12, 7, 6),
+        ),
+        DateTime(2026, 12, 7, 7),
+      );
+    });
+
+    test('daily keeps the wall-clock time across a DST change', () {
+      final next = nextOccurrenceOnOrAfter(
+        DateTime(2026, 3, 7, 9, 30),
+        RecurrenceFrequency.daily,
+        now: DateTime(2026, 3, 9, 8),
+      );
+
+      expect(next, DateTime(2026, 3, 9, 9, 30));
+      expect(next!.hour, 9);
+      expect(next.minute, 30);
+    });
+  });
+
   group('nextRecurrence', () {
     test('starts a fresh open copy on the next occurrence', () {
       final item = TodoItem(

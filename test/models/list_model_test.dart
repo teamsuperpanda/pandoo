@@ -640,4 +640,18 @@ void main() {
     expect(read.items[0].parentId, isNull);
     expect(read.items[1].parentId, 'parent');
   });
+
+  test('an out-of-range repeat index falls back to none', () {
+    expect(
+      TodoItem(
+        text: 'Older',
+        recurrenceIndex: RecurrenceFrequency.values.length,
+      ).recurrence,
+      RecurrenceFrequency.none,
+    );
+    expect(
+      TodoItem(text: 'Older', recurrenceIndex: -1).recurrence,
+      RecurrenceFrequency.none,
+    );
+  });
 }

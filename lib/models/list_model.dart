@@ -217,11 +217,13 @@ class TodoItem {
   @HiveField(13)
   final int recurrenceInterval;
 
-  RecurrenceFrequency get recurrence =>
-      RecurrenceFrequency.values[recurrenceIndex.clamp(
-        0,
-        RecurrenceFrequency.values.length - 1,
-      )];
+  RecurrenceFrequency get recurrence {
+    if (recurrenceIndex < 0 ||
+        recurrenceIndex >= RecurrenceFrequency.values.length) {
+      return RecurrenceFrequency.none;
+    }
+    return RecurrenceFrequency.values[recurrenceIndex];
+  }
 
   /// Whether completing this item, or its due date passing, produces the next
   /// occurrence.
