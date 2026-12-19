@@ -571,4 +571,70 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Opakovať';
+
+  @override
+  String get repeatEvery => 'Každé';
+
+  @override
+  String get repeatDaily => 'Denne';
+
+  @override
+  String get repeatWeekly => 'Týždenne';
+
+  @override
+  String get repeatMonthly => 'Mesačne';
+
+  @override
+  String get repeatYearly => 'Ročne';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count dní',
+      few: 'Každé $count dni',
+      one: 'Každý deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count týždňov',
+      few: 'Každé $count týždne',
+      one: 'Každý týždeň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count mesiacov',
+      few: 'Každé $count mesiace',
+      one: 'Každý mesiac',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count rokov',
+      few: 'Každé $count roky',
+      one: 'Každý rok',
+    );
+    return '$_temp0';
+  }
 }

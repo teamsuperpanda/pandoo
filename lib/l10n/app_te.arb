@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ఉప టాస్క్‌లను పూర్తి చేయాలా?",
     "completeSubtasksAll": "ఉప టాస్క్‌లను పూర్తి చేయి",
     "completeOnlyItem": "ఈ అంశం మాత్రమే",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ఉప టాస్క్ కూడా తొలగించబడుతుంది.} other{{count} ఉప టాస్క్‌లు కూడా తొలగించబడతాయి.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ఉప టాస్క్ కూడా తొలగించబడుతుంది.} other{{count} ఉప టాస్క్‌లు కూడా తొలగించబడతాయి.}}",
+    "repeat": "పునరావృతం చేయి",
+    "repeatEvery": "ప్రతి",
+    "repeatDaily": "రోజువారీ",
+    "repeatWeekly": "వారపు",
+    "repeatMonthly": "నెలవారీ",
+    "repeatYearly": "వార్షిక",
+    "repeatEveryDays": "{count, plural, =1{ప్రతిరోజూ} other{ప్రతి {count} రోజులకు}}",
+    "repeatEveryWeeks": "{count, plural, =1{ప్రతి వారం} other{ప్రతి {count} వారాలకు}}",
+    "repeatEveryMonths": "{count, plural, =1{ప్రతి నెల} other{ప్రతి {count} నెలలకు}}",
+    "repeatEveryYears": "{count, plural, =1{ప్రతి సంవత్సరం} other{ప్రతి {count} సంవత్సరాలకు}}"
 }

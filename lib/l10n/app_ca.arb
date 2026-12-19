@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Completar les subtasques?",
     "completeSubtasksAll": "Completa les subtasques",
     "completeOnlyItem": "Només aquest element",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 subtasca també se suprimirà.} other{{count} subtasques també se suprimiran.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtasca també se suprimirà.} other{{count} subtasques també se suprimiran.}}",
+    "repeat": "Repetició",
+    "repeatEvery": "Cada",
+    "repeatDaily": "Diari",
+    "repeatWeekly": "Setmanal",
+    "repeatMonthly": "Mensual",
+    "repeatYearly": "Anual",
+    "repeatEveryDays": "{count, plural, =1{Cada dia} other{Cada {count} dies}}",
+    "repeatEveryWeeks": "{count, plural, =1{Cada setmana} other{Cada {count} setmanes}}",
+    "repeatEveryMonths": "{count, plural, =1{Cada mes} other{Cada {count} mesos}}",
+    "repeatEveryYears": "{count, plural, =1{Cada any} other{Cada {count} anys}}"
 }

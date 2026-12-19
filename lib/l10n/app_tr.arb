@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Alt görevler tamamlansın mı?",
     "completeSubtasksAll": "Alt görevleri tamamla",
     "completeOnlyItem": "Yalnızca bu öğe",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 alt görev de silinecek.} other{{count} alt görev de silinecek.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alt görev de silinecek.} other{{count} alt görev de silinecek.}}",
+    "repeat": "Tekrarla",
+    "repeatEvery": "Her",
+    "repeatDaily": "Günlük",
+    "repeatWeekly": "Haftalık",
+    "repeatMonthly": "Aylık",
+    "repeatYearly": "Yıllık",
+    "repeatEveryDays": "{count, plural, =1{Her gün} other{Her {count} günde bir}}",
+    "repeatEveryWeeks": "{count, plural, =1{Her hafta} other{Her {count} haftada bir}}",
+    "repeatEveryMonths": "{count, plural, =1{Her ay} other{Her {count} ayda bir}}",
+    "repeatEveryYears": "{count, plural, =1{Her yıl} other{Her {count} yılda bir}}"
 }

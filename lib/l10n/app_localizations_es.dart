@@ -572,6 +572,68 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repetir';
+
+  @override
+  String get repeatEvery => 'Cada';
+
+  @override
+  String get repeatDaily => 'Diario';
+
+  @override
+  String get repeatWeekly => 'Semanal';
+
+  @override
+  String get repeatMonthly => 'Mensual';
+
+  @override
+  String get repeatYearly => 'Anual';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count días',
+      one: 'Cada día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count semanas',
+      one: 'Cada semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count meses',
+      one: 'Cada mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count años',
+      one: 'Cada año',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -942,6 +1004,68 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       locale: localeName,
       other: '$count subtareas también se eliminarán.',
       one: '1 subtarea también se eliminará.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repeat => 'Repetir';
+
+  @override
+  String get repeatEvery => 'Cada';
+
+  @override
+  String get repeatDaily => 'Diario';
+
+  @override
+  String get repeatWeekly => 'Semanal';
+
+  @override
+  String get repeatMonthly => 'Mensual';
+
+  @override
+  String get repeatYearly => 'Anual';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count días',
+      one: 'Cada día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count semanas',
+      one: 'Cada semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count meses',
+      one: 'Cada mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada $count años',
+      one: 'Cada año',
     );
     return '$_temp0';
   }

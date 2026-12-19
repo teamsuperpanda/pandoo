@@ -570,4 +570,66 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'ആവർത്തിക്കുക';
+
+  @override
+  String get repeatEvery => 'ഓരോ';
+
+  @override
+  String get repeatDaily => 'ദിവസേന';
+
+  @override
+  String get repeatWeekly => 'പ്രതിവാരം';
+
+  @override
+  String get repeatMonthly => 'പ്രതിമാസം';
+
+  @override
+  String get repeatYearly => 'പ്രതിവർഷം';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count ദിവസവും',
+      one: 'എല്ലാ ദിവസവും',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count ആഴ്ചയും',
+      one: 'എല്ലാ ആഴ്ചയും',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count മാസവും',
+      one: 'എല്ലാ മാസവും',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഓരോ $count വർഷവും',
+      one: 'എല്ലാ വർഷവും',
+    );
+    return '$_temp0';
+  }
 }

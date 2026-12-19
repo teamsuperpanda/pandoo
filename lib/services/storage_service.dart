@@ -179,6 +179,18 @@ class StorageService {
     List<String> orderedItemIds,
   ) => _items.reorderItems(listName, orderedItemIds);
 
+  Future<StorageResult> setItemRecurrence(
+    String listName,
+    String itemId,
+    RecurrenceFrequency recurrence, {
+    int interval = 1,
+  }) => _items.setRecurrence(listName, itemId, recurrence, interval: interval);
+
+  /// Creates the next occurrence of every lapsed repeat; the app has no
+  /// background execution, so app start and each resume call it.
+  Future<StorageResult> rollOverdueRecurringItems({DateTime? now}) =>
+      _items.rollOverdueRecurring(now: now ?? DateTime.now());
+
   Future<void> close() => _store.close();
 
   @visibleForTesting

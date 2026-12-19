@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ခွဲတာဝန်များ ပြီးစီးမည်လား။",
     "completeSubtasksAll": "ခွဲတာဝန်များ ပြီးစီးရန်",
     "completeOnlyItem": "ဤအရာသာ",
-    "subtasksWillBeDeleted": "{count, plural, =1{ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။} other{ခွဲတာဝန် {count} ခုလည်း ဖျက်ပါမည်။}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{ခွဲတာဝန် 1 ခုလည်း ဖျက်ပါမည်။} other{ခွဲတာဝန် {count} ခုလည်း ဖျက်ပါမည်။}}",
+    "repeat": "ထပ်ကျော့ရန်",
+    "repeatEvery": "တိုင်း",
+    "repeatDaily": "နေ့စဉ်",
+    "repeatWeekly": "အပတ်စဉ်",
+    "repeatMonthly": "လစဉ်",
+    "repeatYearly": "နှစ်စဉ်",
+    "repeatEveryDays": "{count, plural, =1{နေ့တိုင်း} other{{count} ရက်တိုင်း}}",
+    "repeatEveryWeeks": "{count, plural, =1{အပတ်တိုင်း} other{{count} ပတ်တိုင်း}}",
+    "repeatEveryMonths": "{count, plural, =1{လတိုင်း} other{{count} လတိုင်း}}",
+    "repeatEveryYears": "{count, plural, =1{နှစ်တိုင်း} other{{count} နှစ်တိုင်း}}"
 }

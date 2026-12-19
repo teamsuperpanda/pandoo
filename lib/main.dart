@@ -41,6 +41,9 @@ void main() async {
 
   if (startupError == null) {
     await NotificationService().init();
+    // The next occurrence of a lapsed repeat is created here, at launch, so the
+    // sweep below arms its reminder in the same pass.
+    await StorageService().rollOverdueRecurringItems();
     unawaited(NotificationService().syncWindow());
     _widgetService.start();
     runApp(const MyApp());

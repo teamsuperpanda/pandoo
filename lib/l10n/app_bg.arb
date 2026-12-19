@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Завършване на подзадачите?",
     "completeSubtasksAll": "Завърши подзадачите",
     "completeOnlyItem": "Само този елемент",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача също ще бъде изтрита.} other{{count} подзадачи също ще бъдат изтрити.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача също ще бъде изтрита.} other{{count} подзадачи също ще бъдат изтрити.}}",
+    "repeat": "Повтаряне",
+    "repeatEvery": "Всеки",
+    "repeatDaily": "Ежедневно",
+    "repeatWeekly": "Седмично",
+    "repeatMonthly": "Месечно",
+    "repeatYearly": "Годишно",
+    "repeatEveryDays": "{count, plural, =1{Всеки ден} other{Всеки {count} дни}}",
+    "repeatEveryWeeks": "{count, plural, =1{Всяка седмица} other{Всяка {count} седмици}}",
+    "repeatEveryMonths": "{count, plural, =1{Всеки месец} other{Всеки {count} месеца}}",
+    "repeatEveryYears": "{count, plural, =1{Всяка година} other{Всяка {count} години}}"
 }

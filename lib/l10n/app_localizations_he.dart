@@ -568,4 +568,66 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'חזרה';
+
+  @override
+  String get repeatEvery => 'כל';
+
+  @override
+  String get repeatDaily => 'יומי';
+
+  @override
+  String get repeatWeekly => 'שבועי';
+
+  @override
+  String get repeatMonthly => 'חודשי';
+
+  @override
+  String get repeatYearly => 'שנתי';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כל $count ימים',
+      one: 'כל יום',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כל $count שבועות',
+      one: 'כל שבוע',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כל $count חודשים',
+      one: 'כל חודש',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כל $count שנים',
+      one: 'כל שנה',
+    );
+    return '$_temp0';
+  }
 }

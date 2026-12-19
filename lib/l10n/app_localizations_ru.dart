@@ -571,4 +571,74 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Повторять';
+
+  @override
+  String get repeatEvery => 'Каждые';
+
+  @override
+  String get repeatDaily => 'Ежедневно';
+
+  @override
+  String get repeatWeekly => 'Еженедельно';
+
+  @override
+  String get repeatMonthly => 'Ежемесячно';
+
+  @override
+  String get repeatYearly => 'Ежегодно';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Каждые $count дня',
+      many: 'Каждые $count дней',
+      few: 'Каждые $count дня',
+      one: 'Каждый день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Каждые $count недели',
+      many: 'Каждые $count недель',
+      few: 'Каждые $count недели',
+      one: 'Каждую неделю',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Каждые $count месяца',
+      many: 'Каждые $count месяцев',
+      few: 'Каждые $count месяца',
+      one: 'Каждый месяц',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Каждые $count года',
+      many: 'Каждые $count лет',
+      few: 'Каждые $count года',
+      one: 'Каждый год',
+    );
+    return '$_temp0';
+  }
 }

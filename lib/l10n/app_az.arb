@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Alt tapşırıqlar tamamlansın?",
     "completeSubtasksAll": "Alt tapşırıqları tamamla",
     "completeOnlyItem": "Yalnız bu element",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 alt tapşırıq da silinəcək.} other{{count} alt tapşırıq da silinəcək.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 alt tapşırıq da silinəcək.} other{{count} alt tapşırıq da silinəcək.}}",
+    "repeat": "Təkrarla",
+    "repeatEvery": "Hər",
+    "repeatDaily": "Gündəlik",
+    "repeatWeekly": "Həftəlik",
+    "repeatMonthly": "Aylıq",
+    "repeatYearly": "İllik",
+    "repeatEveryDays": "{count, plural, =1{Hər gün} other{Hər {count} gün}}",
+    "repeatEveryWeeks": "{count, plural, =1{Hər həftə} other{Hər {count} həftə}}",
+    "repeatEveryMonths": "{count, plural, =1{Hər ay} other{Hər {count} ay}}",
+    "repeatEveryYears": "{count, plural, =1{Hər il} other{Hər {count} il}}"
 }

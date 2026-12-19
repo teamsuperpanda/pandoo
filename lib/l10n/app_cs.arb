@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Dokončit podúkoly?",
     "completeSubtasksAll": "Dokončit podúkoly",
     "completeOnlyItem": "Pouze tato položka",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 podúkol bude také smazán.} other{{count} podúkolů bude také smazáno.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podúkol bude také smazán.} other{{count} podúkolů bude také smazáno.}}",
+    "repeat": "Opakování",
+    "repeatEvery": "Každý",
+    "repeatDaily": "Denně",
+    "repeatWeekly": "Týdně",
+    "repeatMonthly": "Měsíčně",
+    "repeatYearly": "Ročně",
+    "repeatEveryDays": "{count, plural, =1{Každý den} other{Každých {count} dní}}",
+    "repeatEveryWeeks": "{count, plural, =1{Každý týden} other{Každých {count} týdnů}}",
+    "repeatEveryMonths": "{count, plural, =1{Každý měsíc} other{Každých {count} měsíců}}",
+    "repeatEveryYears": "{count, plural, =1{Každý rok} other{Každých {count} let}}"
 }

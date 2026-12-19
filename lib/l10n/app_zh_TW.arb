@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "完成子任務？",
     "completeSubtasksAll": "完成子任務",
     "completeOnlyItem": "僅此項目",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 個子任務也會被刪除。} other{{count} 個子任務也會被刪除。}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 個子任務也會被刪除。} other{{count} 個子任務也會被刪除。}}",
+    "repeat": "重複",
+    "repeatEvery": "每",
+    "repeatDaily": "每日",
+    "repeatWeekly": "每週",
+    "repeatMonthly": "每月",
+    "repeatYearly": "每年",
+    "repeatEveryDays": "{count, plural, =1{每日} other{每 {count} 天}}",
+    "repeatEveryWeeks": "{count, plural, =1{每週} other{每 {count} 週}}",
+    "repeatEveryMonths": "{count, plural, =1{每月} other{每 {count} 個月}}",
+    "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}"
 }

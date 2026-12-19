@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Дэд даалгавруудыг дуусгах уу?",
     "completeSubtasksAll": "Дэд даалгавруудыг дуусгах",
     "completeOnlyItem": "Зөвхөн энэ зүйл",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 дэд даалгавар ч бас устана.} other{{count} дэд даалгавар ч бас устана.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 дэд даалгавар ч бас устана.} other{{count} дэд даалгавар ч бас устана.}}",
+    "repeat": "Давтах",
+    "repeatEvery": "Тутам",
+    "repeatDaily": "Өдөр бүр",
+    "repeatWeekly": "Долоо хоног бүр",
+    "repeatMonthly": "Сар бүр",
+    "repeatYearly": "Жил бүр",
+    "repeatEveryDays": "{count, plural, =1{Өдөр бүр} other{{count} өдөр тутам}}",
+    "repeatEveryWeeks": "{count, plural, =1{Долоо хоног бүр} other{{count} долоо хоног тутам}}",
+    "repeatEveryMonths": "{count, plural, =1{Сар бүр} other{{count} сар тутам}}",
+    "repeatEveryYears": "{count, plural, =1{Жил бүр} other{{count} жил тутам}}"
 }

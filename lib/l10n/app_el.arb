@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Ολοκλήρωση υποεργασιών;",
     "completeSubtasksAll": "Ολοκλήρωση υποεργασιών",
     "completeOnlyItem": "Μόνο αυτό το στοιχείο",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 υποεργασία θα διαγραφεί επίσης.} other{{count} υποεργασίες θα διαγραφούν επίσης.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 υποεργασία θα διαγραφεί επίσης.} other{{count} υποεργασίες θα διαγραφούν επίσης.}}",
+    "repeat": "Επανάληψη",
+    "repeatEvery": "Κάθε",
+    "repeatDaily": "Καθημερινά",
+    "repeatWeekly": "Εβδομαδιαία",
+    "repeatMonthly": "Μηνιαία",
+    "repeatYearly": "Ετήσια",
+    "repeatEveryDays": "{count, plural, =1{Κάθε μέρα} other{Κάθε {count} ημέρες}}",
+    "repeatEveryWeeks": "{count, plural, =1{Κάθε εβδομάδα} other{Κάθε {count} εβδομάδες}}",
+    "repeatEveryMonths": "{count, plural, =1{Κάθε μήνα} other{Κάθε {count} μήνες}}",
+    "repeatEveryYears": "{count, plural, =1{Κάθε χρόνο} other{Κάθε {count} χρόνια}}"
 }

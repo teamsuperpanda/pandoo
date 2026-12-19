@@ -572,4 +572,66 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Errepikatu';
+
+  @override
+  String get repeatEvery => 'Bakoitz';
+
+  @override
+  String get repeatDaily => 'Eguneroko';
+
+  @override
+  String get repeatWeekly => 'Asteroko';
+
+  @override
+  String get repeatMonthly => 'Hileroko';
+
+  @override
+  String get repeatYearly => 'Urteroko';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count egunetik behin',
+      one: 'Egun bakoitzean',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count astetik behin',
+      one: 'Aste bakoitzean',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hilabetetik behin',
+      one: 'Hilabete bakoitzean',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count urtetik behin',
+      one: 'Urte bakoitzean',
+    );
+    return '$_temp0';
+  }
 }

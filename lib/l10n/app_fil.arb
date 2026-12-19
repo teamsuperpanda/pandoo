@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Kumpletuhin ang mga subtask?",
     "completeSubtasksAll": "Kumpletuhin ang mga subtask",
     "completeOnlyItem": "Item na ito lang",
-    "subtasksWillBeDeleted": "{count, plural, =1{Buburahin din ang 1 subtask.} other{Buburahin din ang {count} subtask.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{Buburahin din ang 1 subtask.} other{Buburahin din ang {count} subtask.}}",
+    "repeat": "Ulitin",
+    "repeatEvery": "Bawat",
+    "repeatDaily": "Araw-araw",
+    "repeatWeekly": "Linggo-linggo",
+    "repeatMonthly": "Buwan-buwan",
+    "repeatYearly": "Taun-taon",
+    "repeatEveryDays": "{count, plural, =1{Bawat araw} other{Bawat {count} araw}}",
+    "repeatEveryWeeks": "{count, plural, =1{Bawat linggo} other{Bawat {count} linggo}}",
+    "repeatEveryMonths": "{count, plural, =1{Bawat buwan} other{Bawat {count} buwan}}",
+    "repeatEveryYears": "{count, plural, =1{Bawat taon} other{Bawat {count} taon}}"
 }

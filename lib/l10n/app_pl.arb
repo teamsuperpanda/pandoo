@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Ukończyć podzadania?",
     "completeSubtasksAll": "Ukończ podzadania",
     "completeOnlyItem": "Tylko ten element",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadanie również zostanie usunięte.} other{{count} podzadań również zostanie usuniętych.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 podzadanie również zostanie usunięte.} other{{count} podzadań również zostanie usuniętych.}}",
+    "repeat": "Powtarzaj",
+    "repeatEvery": "Co",
+    "repeatDaily": "Codziennie",
+    "repeatWeekly": "Co tydzień",
+    "repeatMonthly": "Co miesiąc",
+    "repeatYearly": "Co rok",
+    "repeatEveryDays": "{count, plural, =1{Co dzień} few{Co {count} dni} many{Co {count} dni} other{Co {count} dnia}}",
+    "repeatEveryWeeks": "{count, plural, =1{Co tydzień} few{Co {count} tygodnie} many{Co {count} tygodni} other{Co {count} tygodnia}}",
+    "repeatEveryMonths": "{count, plural, =1{Co miesiąc} few{Co {count} miesiące} many{Co {count} miesięcy} other{Co {count} miesiąca}}",
+    "repeatEveryYears": "{count, plural, =1{Co rok} few{Co {count} lata} many{Co {count} lat} other{Co {count} roku}}"
 }

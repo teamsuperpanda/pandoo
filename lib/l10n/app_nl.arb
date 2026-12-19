@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Subtaken voltooien?",
     "completeSubtasksAll": "Subtaken voltooien",
     "completeOnlyItem": "Alleen dit item",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak wordt ook verwijderd.} other{{count} subtaken worden ook verwijderd.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtaak wordt ook verwijderd.} other{{count} subtaken worden ook verwijderd.}}",
+    "repeat": "Herhalen",
+    "repeatEvery": "Elke",
+    "repeatDaily": "Dagelijks",
+    "repeatWeekly": "Wekelijks",
+    "repeatMonthly": "Maandelijks",
+    "repeatYearly": "Jaarlijks",
+    "repeatEveryDays": "{count, plural, =1{Elke dag} other{Elke {count} dagen}}",
+    "repeatEveryWeeks": "{count, plural, =1{Elke week} other{Elke {count} weken}}",
+    "repeatEveryMonths": "{count, plural, =1{Elke maand} other{Elke {count} maanden}}",
+    "repeatEveryYears": "{count, plural, =1{Elk jaar} other{Elke {count} jaar}}"
 }

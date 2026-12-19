@@ -571,4 +571,66 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Паўтарэнне';
+
+  @override
+  String get repeatEvery => 'Кожны';
+
+  @override
+  String get repeatDaily => 'Штодзённа';
+
+  @override
+  String get repeatWeekly => 'Штотыдзень';
+
+  @override
+  String get repeatMonthly => 'Штомесяц';
+
+  @override
+  String get repeatYearly => 'Штогод';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожныя $count дзён',
+      one: 'Кожны дзень',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожныя $count тыдняў',
+      one: 'Кожны тыдзень',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожныя $count месяцаў',
+      one: 'Кожны месяц',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожныя $count гадоў',
+      one: 'Кожны год',
+    );
+    return '$_temp0';
+  }
 }

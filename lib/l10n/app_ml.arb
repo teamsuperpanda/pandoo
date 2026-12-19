@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ഉപടാസ്കുകൾ പൂർത്തിയാക്കണോ?",
     "completeSubtasksAll": "ഉപടാസ്കുകൾ പൂർത്തിയാക്കുക",
     "completeOnlyItem": "ഈ ഇനം മാത്രം",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ഉപടാസ്കും ഇല്ലാതാക്കും.} other{{count} ഉപടാസ്കുകളും ഇല്ലാതാക്കും.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ഉപടാസ്കും ഇല്ലാതാക്കും.} other{{count} ഉപടാസ്കുകളും ഇല്ലാതാക്കും.}}",
+    "repeat": "ആവർത്തിക്കുക",
+    "repeatEvery": "ഓരോ",
+    "repeatDaily": "ദിവസേന",
+    "repeatWeekly": "പ്രതിവാരം",
+    "repeatMonthly": "പ്രതിമാസം",
+    "repeatYearly": "പ്രതിവർഷം",
+    "repeatEveryDays": "{count, plural, =1{എല്ലാ ദിവസവും} other{ഓരോ {count} ദിവസവും}}",
+    "repeatEveryWeeks": "{count, plural, =1{എല്ലാ ആഴ്ചയും} other{ഓരോ {count} ആഴ്ചയും}}",
+    "repeatEveryMonths": "{count, plural, =1{എല്ലാ മാസവും} other{ഓരോ {count} മാസവും}}",
+    "repeatEveryYears": "{count, plural, =1{എല്ലാ വർഷവും} other{ഓരോ {count} വർഷവും}}"
 }

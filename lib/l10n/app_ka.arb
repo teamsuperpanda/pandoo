@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "ქვეამოცანების დასრულება?",
     "completeSubtasksAll": "ქვეამოცანების დასრულება",
     "completeOnlyItem": "მხოლოდ ეს ელემენტი",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 ქვეამოცანაც წაიშლება.} other{{count} ქვეამოცანაც წაიშლება.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 ქვეამოცანაც წაიშლება.} other{{count} ქვეამოცანაც წაიშლება.}}",
+    "repeat": "გამეორება",
+    "repeatEvery": "ყოველ",
+    "repeatDaily": "ყოველდღიური",
+    "repeatWeekly": "ყოველკვირეული",
+    "repeatMonthly": "ყოველთვიური",
+    "repeatYearly": "ყოველწლიური",
+    "repeatEveryDays": "{count, plural, =1{ყოველ დღეს} other{ყოველ {count} დღეში}}",
+    "repeatEveryWeeks": "{count, plural, =1{ყოველ კვირას} other{ყოველ {count} კვირაში}}",
+    "repeatEveryMonths": "{count, plural, =1{ყოველ თვეს} other{ყოველ {count} თვეში}}",
+    "repeatEveryYears": "{count, plural, =1{ყოველ წელს} other{ყოველ {count} წელში}}"
 }

@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Concluir subtarefas?",
     "completeSubtasksAll": "Concluir subtarefas",
     "completeOnlyItem": "Apenas este item",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarefa também será excluída.} other{{count} subtarefas também serão excluídas.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 subtarefa também será excluída.} other{{count} subtarefas também serão excluídas.}}",
+    "repeat": "Repetir",
+    "repeatEvery": "A cada",
+    "repeatDaily": "Diário",
+    "repeatWeekly": "Semanal",
+    "repeatMonthly": "Mensal",
+    "repeatYearly": "Anual",
+    "repeatEveryDays": "{count, plural, =1{Todos os dias} other{A cada {count} dias}}",
+    "repeatEveryWeeks": "{count, plural, =1{Toda semana} other{A cada {count} semanas}}",
+    "repeatEveryMonths": "{count, plural, =1{Todo mês} other{A cada {count} meses}}",
+    "repeatEveryYears": "{count, plural, =1{Todo ano} other{A cada {count} anos}}"
 }

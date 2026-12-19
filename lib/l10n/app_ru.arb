@@ -144,5 +144,15 @@
     "completeSubtasksTitle": "Завершить подзадачи?",
     "completeSubtasksAll": "Завершить подзадачи",
     "completeOnlyItem": "Только этот элемент",
-    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача также будет удалена.} other{{count} подзадач также будет удалено.}}"
+    "subtasksWillBeDeleted": "{count, plural, =1{1 подзадача также будет удалена.} other{{count} подзадач также будет удалено.}}",
+    "repeat": "Повторять",
+    "repeatEvery": "Каждые",
+    "repeatDaily": "Ежедневно",
+    "repeatWeekly": "Еженедельно",
+    "repeatMonthly": "Ежемесячно",
+    "repeatYearly": "Ежегодно",
+    "repeatEveryDays": "{count, plural, one{Каждый день} few{Каждые {count} дня} many{Каждые {count} дней} other{Каждые {count} дня}}",
+    "repeatEveryWeeks": "{count, plural, one{Каждую неделю} few{Каждые {count} недели} many{Каждые {count} недель} other{Каждые {count} недели}}",
+    "repeatEveryMonths": "{count, plural, one{Каждый месяц} few{Каждые {count} месяца} many{Каждые {count} месяцев} other{Каждые {count} месяца}}",
+    "repeatEveryYears": "{count, plural, one{Каждый год} few{Каждые {count} года} many{Каждые {count} лет} other{Каждые {count} года}}"
 }
