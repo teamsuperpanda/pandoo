@@ -8,10 +8,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.action.actionStartActivity
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.CheckBox
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.background
 import androidx.glance.layout.Column
@@ -20,7 +21,8 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
+import androidx.compose.ui.graphics.Color
+import androidx.glance.color.ColorProvider
 import com.teamsuperpanda.pandoo.MainActivity
 import com.teamsuperpanda.pandoo.R
 import java.time.Instant
@@ -113,17 +115,17 @@ private fun openIntent(context: Context, uri: String): Intent =
 
 // The app's light and dark surfaces; Glance switches on the system setting.
 private val COLOR_BACKGROUND = ColorProvider(
-    day = 0xFFFFFFFF.toInt(),
-    night = 0xFF1E1E1E.toInt(),
+    day = Color(0xFFFFFFFF),
+    night = Color(0xFF1E1E1E),
 )
 
 private val TITLE_STYLE = TextStyle(
-    color = ColorProvider(day = 0xFF1F1F1F.toInt(), night = 0xFFE6E6E6.toInt()),
+    color = ColorProvider(day = Color(0xFF1F1F1F), night = Color(0xFFE6E6E6)),
     fontWeight = FontWeight.Medium,
     fontSize = 16.sp,
 )
 
 private val BODY_STYLE = TextStyle(
-    color = ColorProvider(day = 0xFF1F1F1F.toInt(), night = 0xFFE6E6E6.toInt()),
+    color = ColorProvider(day = Color(0xFF1F1F1F), night = Color(0xFFE6E6E6)),
     fontSize = 14.sp,
 )
