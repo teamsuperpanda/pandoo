@@ -91,28 +91,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language => 'Dil';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Ad boş olamaz';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Sabitle';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Sabitlemeyi kaldır';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasyon';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Öğeleri ara...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Tamamlandı: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Tamamlanmadı: $title';
   }
 
   @override

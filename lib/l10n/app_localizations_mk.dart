@@ -92,28 +92,28 @@ class AppLocalizationsMk extends AppLocalizations {
   String get language => 'Јазик';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Името не може да биде празно';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Закачи';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Откачи';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Анимација';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Пребарај ставки...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Завршено: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Незавршено: $title';
   }
 
   @override

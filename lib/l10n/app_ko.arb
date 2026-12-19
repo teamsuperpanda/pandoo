@@ -31,19 +31,19 @@
     "addNewList": "새 목록 추가...",
     "addNewItem": "새 항목 추가...",
     "language": "언어",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "애니메이션",
+    "nameCannotBeEmpty": "이름은 비워 둘 수 없습니다",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "searchItems": "항목 검색...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "완료: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "미완료: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

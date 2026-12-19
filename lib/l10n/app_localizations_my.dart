@@ -92,28 +92,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get language => 'ဘာသာစကား';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'အမည် ဗလာမဖြစ်ရပါ';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ပင်ထိုးရန်';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'ပင်ဖြုတ်ရန်';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'အန်နီမေးရှင်း';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'အရာများရှာဖွေရန်...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'ပြီးစီး: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'မပြီးစီး: $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "Yeni siyahı əlavə et...",
     "addNewItem": "Yeni element əlavə et...",
     "language": "Dil",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animasiya",
+    "nameCannotBeEmpty": "Ad boş ola bilməz",
+    "pin": "Bərkit",
+    "unpin": "Bərkitməni ləğv et",
+    "searchItems": "Elementləri axtar...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Tamamlandı: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Tamamlanmadı: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

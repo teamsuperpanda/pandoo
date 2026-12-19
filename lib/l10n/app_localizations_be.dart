@@ -92,28 +92,28 @@ class AppLocalizationsBe extends AppLocalizations {
   String get language => 'Мова';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Назва не можа быць пустой';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Замацаваць';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Адмацаваць';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Анімацыя';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Пошук элементаў...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Выканана: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Не выканана: $title';
   }
 
   @override

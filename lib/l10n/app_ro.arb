@@ -31,19 +31,19 @@
     "addNewList": "Adaugă listă nouă...",
     "addNewItem": "Adaugă element nou...",
     "language": "Limbă",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animație",
+    "nameCannotBeEmpty": "Numele nu poate fi gol",
+    "pin": "Fixează",
+    "unpin": "Anulează fixarea",
+    "searchItems": "Caută elemente...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Finalizat: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nefinalizat: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

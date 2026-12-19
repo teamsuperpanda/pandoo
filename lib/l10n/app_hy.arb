@@ -31,19 +31,19 @@
     "addNewList": "Ավելացնել նոր ցուցակ...",
     "addNewItem": "Ավելացնել նոր տարր...",
     "language": "Լեզու",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Անիմացիա",
+    "nameCannotBeEmpty": "Անունը չի կարող դատարկ լինել",
+    "pin": "Ամրացնել",
+    "unpin": "Ամրացումը հանել",
+    "searchItems": "Որոնել տարրեր...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Ավարտված է՝ {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Ավարտված չէ՝ {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

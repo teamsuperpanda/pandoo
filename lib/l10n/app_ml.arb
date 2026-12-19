@@ -31,19 +31,19 @@
     "addNewList": "പുതിയ ലിസ്റ്റ് ചേർക്കുക...",
     "addNewItem": "പുതിയ ഇനം ചേർക്കുക...",
     "language": "ഭാഷ",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "ആനിമേഷൻ",
+    "nameCannotBeEmpty": "പേര് ശൂന്യമാകാൻ പാടില്ല",
+    "pin": "പിൻ ചെയ്യുക",
+    "unpin": "അൺപിൻ ചെയ്യുക",
+    "searchItems": "ഇനങ്ങൾ തിരയുക...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "പൂർത്തിയായി: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "പൂർത്തിയായിട്ടില്ല: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

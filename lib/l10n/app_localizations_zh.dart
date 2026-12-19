@@ -91,28 +91,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名称不能为空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置顶';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置顶';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '动画';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜索项目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
 
   @override
@@ -650,28 +650,28 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get language => '语言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名称不能为空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置顶';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置顶';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '动画';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜索项目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
 
   @override
@@ -1209,28 +1209,28 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get language => '語言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名稱不可為空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置頂';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置頂';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '動畫';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜尋項目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
 
   @override
@@ -1768,28 +1768,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get language => '語言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名稱不可為空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置頂';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置頂';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '動畫';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜尋項目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
 
   @override

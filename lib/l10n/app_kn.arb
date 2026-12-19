@@ -31,19 +31,19 @@
     "addNewList": "ಹೊಸ ಪಟ್ಟಿಯನ್ನು ಸೇರಿಸಿ...",
     "addNewItem": "ಹೊಸ ಐಟಂ ಸೇರಿಸಿ...",
     "language": "ಭಾಷೆ",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "ಆನಿಮೇಷನ್",
+    "nameCannotBeEmpty": "ಹೆಸರು ಖಾಲಿ ಇರಬಾರದು",
+    "pin": "ಪಿನ್ ಮಾಡಿ",
+    "unpin": "ಅನ್‌ಪಿನ್ ಮಾಡಿ",
+    "searchItems": "ಐಟಂಗಳನ್ನು ಹುಡುಕಿ...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "ಪೂರ್ಣಗೊಂಡಿದೆ: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "ಪೂರ್ಣಗೊಂಡಿಲ್ಲ: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

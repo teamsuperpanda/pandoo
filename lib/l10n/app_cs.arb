@@ -31,19 +31,19 @@
     "addNewList": "Přidat nový seznam...",
     "addNewItem": "Přidat novou položku...",
     "language": "Jazyk",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animace",
+    "nameCannotBeEmpty": "Název nemůže být prázdný",
+    "pin": "Připnout",
+    "unpin": "Odepnout",
+    "searchItems": "Hledat položky...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Dokončeno: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nedokončeno: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

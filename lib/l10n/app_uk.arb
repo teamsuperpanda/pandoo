@@ -31,19 +31,19 @@
     "addNewList": "Додати новий список...",
     "addNewItem": "Додати новий елемент...",
     "language": "Мова",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Анімація",
+    "nameCannotBeEmpty": "Назва не може бути порожньою",
+    "pin": "Закріпити",
+    "unpin": "Відкріпити",
+    "searchItems": "Пошук елементів...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Завершено: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Не завершено: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

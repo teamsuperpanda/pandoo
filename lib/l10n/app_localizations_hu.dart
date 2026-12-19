@@ -92,28 +92,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String get language => 'Nyelv';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'A név nem lehet üres';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Rögzítés';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Rögzítés feloldása';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animáció';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Elemek keresése...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Kész: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nincs kész: $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "Zerrenda berria gehitu...",
     "addNewItem": "Elementu berria gehitu...",
     "language": "Hizkuntza",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animazioa",
+    "nameCannotBeEmpty": "Izena ezin da hutsik egon",
+    "pin": "Finkatu",
+    "unpin": "Kendu finkapena",
+    "searchItems": "Bilatu elementuak...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Osatuta: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Osatu gabe: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

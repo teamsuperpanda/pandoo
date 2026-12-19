@@ -91,28 +91,28 @@ class AppLocalizationsFa extends AppLocalizations {
   String get language => 'زبان';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'نام نمی‌تواند خالی باشد';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'سنجاق کردن';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'برداشتن سنجاق';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'انیمیشن';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'جستجوی موارد...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'تکمیل‌شده: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'تکمیل‌نشده: $title';
   }
 
   @override

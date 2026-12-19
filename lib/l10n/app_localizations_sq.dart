@@ -92,28 +92,28 @@ class AppLocalizationsSq extends AppLocalizations {
   String get language => 'Gjuha';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Emri nuk mund të jetë bosh';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fikso';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Hiq fiksimin';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animacion';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Kërko artikuj...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Përfunduar: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'E papërfunduar: $title';
   }
 
   @override

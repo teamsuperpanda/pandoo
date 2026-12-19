@@ -31,19 +31,19 @@
     "addNewList": "Додај нову листу...",
     "addNewItem": "Додај нову ставку...",
     "language": "Језик",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Анимација",
+    "nameCannotBeEmpty": "Назив не може бити празан",
+    "pin": "Закачи",
+    "unpin": "Откачи",
+    "searchItems": "Претражи ставке...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Завршено: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Није завршено: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -31,19 +31,19 @@
     "addNewList": "Добави нов списък...",
     "addNewItem": "Добави нов елемент...",
     "language": "Език",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Анимация",
+    "nameCannotBeEmpty": "Името не може да е празно",
+    "pin": "Закачи",
+    "unpin": "Откачи",
+    "searchItems": "Търсене на елементи...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Завършено: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Незавършено: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

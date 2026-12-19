@@ -92,28 +92,28 @@ class AppLocalizationsSl extends AppLocalizations {
   String get language => 'Jezik';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Ime ne more biti prazno';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Pripni';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Odpni';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animacija';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Iskanje elementov...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Opravljeno: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Ni opravljeno: $title';
   }
 
   @override

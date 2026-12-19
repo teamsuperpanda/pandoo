@@ -31,19 +31,19 @@
     "addNewList": "添加新列表...",
     "addNewItem": "添加新项目...",
     "language": "语言",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "动画",
+    "nameCannotBeEmpty": "名称不能为空",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "searchItems": "搜索项目...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "已完成：{title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "未完成：{title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

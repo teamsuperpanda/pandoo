@@ -31,19 +31,19 @@
     "addNewList": "Thêm danh sách mới...",
     "addNewItem": "Thêm mục mới...",
     "language": "Ngôn ngữ",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Hoạt ảnh",
+    "nameCannotBeEmpty": "Tên không được để trống",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "searchItems": "Tìm mục...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Đã hoàn thành: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Chưa hoàn thành: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -92,28 +92,28 @@ class AppLocalizationsGu extends AppLocalizations {
   String get language => 'ભાષા';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'નામ ખાલી ન હોઈ શકે';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'પિન કરો';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'પિન હટાવો';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'એનિમેશન';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'આઇટમ્સ શોધો...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'પૂર્ણ: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'અપૂર્ણ: $title';
   }
 
   @override

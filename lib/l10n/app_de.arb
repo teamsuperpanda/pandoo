@@ -32,18 +32,18 @@
     "addNewItem": "Neuen Eintrag hinzufügen...",
     "language": "Sprache",
     "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "nameCannotBeEmpty": "Der Name darf nicht leer sein",
+    "pin": "Anheften",
+    "unpin": "Anheftung aufheben",
+    "searchItems": "Einträge suchen...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Erledigt: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nicht erledigt: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

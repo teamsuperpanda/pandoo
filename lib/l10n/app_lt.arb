@@ -31,19 +31,19 @@
     "addNewList": "Pridėti naują sąrašą...",
     "addNewItem": "Pridėti naują elementą...",
     "language": "Kalba",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animacija",
+    "nameCannotBeEmpty": "Pavadinimas negali būti tuščias",
+    "pin": "Prisegti",
+    "unpin": "Atsegti",
+    "searchItems": "Ieškoti elementų...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Baigta: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nebaigta: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

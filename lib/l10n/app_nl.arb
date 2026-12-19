@@ -31,19 +31,19 @@
     "addNewList": "Nieuwe lijst toevoegen...",
     "addNewItem": "Nieuw item toevoegen...",
     "language": "Taal",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animatie",
+    "nameCannotBeEmpty": "Naam mag niet leeg zijn",
+    "pin": "Vastzetten",
+    "unpin": "Losmaken",
+    "searchItems": "Items zoeken...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Voltooid: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Niet voltooid: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

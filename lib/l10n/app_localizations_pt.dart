@@ -92,28 +92,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'O nome não pode estar vazio';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fixar';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Desfixar';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animação';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Pesquisar itens...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Concluído: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Não concluído: $title';
   }
 
   @override
@@ -666,28 +666,28 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get language => 'Idioma';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'O nome não pode estar vazio';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fixar';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Desfixar';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animação';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Pesquisar itens...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Concluído: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Não concluído: $title';
   }
 
   @override
@@ -1239,28 +1239,28 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get language => 'Idioma';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'O nome não pode estar vazio';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fixar';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Desfixar';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animação';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Pesquisar itens...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Concluído: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Não concluído: $title';
   }
 
   @override

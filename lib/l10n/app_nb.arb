@@ -31,19 +31,19 @@
     "addNewList": "Legg til ny liste...",
     "addNewItem": "Legg til nytt element...",
     "language": "Språk",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animasjon",
+    "nameCannotBeEmpty": "Navnet kan ikke være tomt",
+    "pin": "Fest",
+    "unpin": "Løsne",
+    "searchItems": "Søk etter elementer...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Fullført: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Ikke fullført: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -31,19 +31,19 @@
     "addNewList": "نئی فہرست شامل کریں...",
     "addNewItem": "نیا آئٹم شامل کریں...",
     "language": "زبان",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "اینیمیشن",
+    "nameCannotBeEmpty": "نام خالی نہیں ہو سکتا",
+    "pin": "پن کریں",
+    "unpin": "پن ہٹائیں",
+    "searchItems": "آئٹمز تلاش کریں...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "مکمل: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "نامکمل: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

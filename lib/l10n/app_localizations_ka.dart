@@ -92,28 +92,28 @@ class AppLocalizationsKa extends AppLocalizations {
   String get language => 'ენა';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'სახელი არ შეიძლება იყოს ცარიელი';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'დამაგრება';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'მოცილება';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'ანიმაცია';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ელემენტების ძიება...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'დასრულებულია: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'არ არის დასრულებული: $title';
   }
 
   @override

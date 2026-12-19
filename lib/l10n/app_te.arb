@@ -31,19 +31,19 @@
     "addNewList": "కొత్త జాబితాను జోడించు...",
     "addNewItem": "కొత్త అంశాన్ని జోడించు...",
     "language": "భాష",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "యానిమేషన్",
+    "nameCannotBeEmpty": "పేరు ఖాళీగా ఉండకూడదు",
+    "pin": "పిన్ చేయి",
+    "unpin": "అన్‌పిన్ చేయి",
+    "searchItems": "అంశాలను వెతుకు...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "పూర్తయింది: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "పూర్తికాలేదు: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

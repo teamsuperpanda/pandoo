@@ -31,19 +31,19 @@
     "addNewList": "Προσθήκη νέας λίστας...",
     "addNewItem": "Προσθήκη νέου στοιχείου...",
     "language": "Γλώσσα",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Κίνηση",
+    "nameCannotBeEmpty": "Το όνομα δεν μπορεί να είναι κενό",
+    "pin": "Καρφίτσωμα",
+    "unpin": "Ξεκαρφίτσωμα",
+    "searchItems": "Αναζήτηση στοιχείων...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Ολοκληρωμένο: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Μη ολοκληρωμένο: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

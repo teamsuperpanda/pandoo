@@ -92,28 +92,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get language => 'Jazyk';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Název nemůže být prázdný';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Připnout';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Odepnout';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animace';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Hledat položky...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Dokončeno: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nedokončeno: $title';
   }
 
   @override

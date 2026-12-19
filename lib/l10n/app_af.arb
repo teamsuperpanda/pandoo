@@ -31,19 +31,19 @@
     "addNewList": "Voeg nuwe lys by...",
     "addNewItem": "Voeg nuwe item by...",
     "language": "Taal",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animasie",
+    "nameCannotBeEmpty": "Naam kan nie leeg wees nie",
+    "pin": "Vaspen",
+    "unpin": "Losmaak",
+    "searchItems": "Soek items...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Voltooi: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nie voltooi nie: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

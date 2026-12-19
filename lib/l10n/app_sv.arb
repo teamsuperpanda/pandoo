@@ -32,18 +32,18 @@
     "addNewItem": "Lägg till nytt objekt...",
     "language": "Språk",
     "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "nameCannotBeEmpty": "Namnet får inte vara tomt",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "searchItems": "Sök efter objekt...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Slutfört: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Inte slutfört: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

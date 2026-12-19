@@ -31,19 +31,19 @@
     "addNewList": "Shto listë të re...",
     "addNewItem": "Shto artikull të ri...",
     "language": "Gjuha",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animacion",
+    "nameCannotBeEmpty": "Emri nuk mund të jetë bosh",
+    "pin": "Fikso",
+    "unpin": "Hiq fiksimin",
+    "searchItems": "Kërko artikuj...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Përfunduar: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "E papërfunduar: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

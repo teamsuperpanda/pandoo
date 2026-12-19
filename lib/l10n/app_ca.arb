@@ -31,19 +31,19 @@
     "addNewList": "Afegir nova llista...",
     "addNewItem": "Afegir nou element...",
     "language": "Idioma",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animació",
+    "nameCannotBeEmpty": "El nom no pot estar buit",
+    "pin": "Fixa",
+    "unpin": "Desfixa",
+    "searchItems": "Cerca elements...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Completat: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Incomplet: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

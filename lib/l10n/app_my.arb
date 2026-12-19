@@ -31,19 +31,19 @@
     "addNewList": "စာရင်းအသစ်ထည့်ရန်...",
     "addNewItem": "အရာအသစ်ထည့်ရန်...",
     "language": "ဘာသာစကား",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "အန်နီမေးရှင်း",
+    "nameCannotBeEmpty": "အမည် ဗလာမဖြစ်ရပါ",
+    "pin": "ပင်ထိုးရန်",
+    "unpin": "ပင်ဖြုတ်ရန်",
+    "searchItems": "အရာများရှာဖွေရန်...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "ပြီးစီး: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "မပြီးစီး: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

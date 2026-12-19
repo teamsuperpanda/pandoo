@@ -92,28 +92,28 @@ class AppLocalizationsEt extends AppLocalizations {
   String get language => 'Keel';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Nimi ei saa olla tühi';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Kinnita';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Eemalda kinnitus';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animatsioon';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Otsi üksusi...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Lõpetatud: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Lõpetamata: $title';
   }
 
   @override

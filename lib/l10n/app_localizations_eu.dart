@@ -92,28 +92,28 @@ class AppLocalizationsEu extends AppLocalizations {
   String get language => 'Hizkuntza';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Izena ezin da hutsik egon';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Finkatu';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Kendu finkapena';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animazioa';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Bilatu elementuak...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Osatuta: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Osatu gabe: $title';
   }
 
   @override

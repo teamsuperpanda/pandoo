@@ -92,28 +92,28 @@ class AppLocalizationsFi extends AppLocalizations {
   String get language => 'Kieli';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Nimi ei voi olla tyhjä';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Kiinnitä';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Poista kiinnitys';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animaatio';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Hae kohteita...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Valmis: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Kesken: $title';
   }
 
   @override

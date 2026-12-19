@@ -31,19 +31,19 @@
     "addNewList": "ახალი სიის დამატება...",
     "addNewItem": "ახალი ელემენტის დამატება...",
     "language": "ენა",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "ანიმაცია",
+    "nameCannotBeEmpty": "სახელი არ შეიძლება იყოს ცარიელი",
+    "pin": "დამაგრება",
+    "unpin": "მოცილება",
+    "searchItems": "ელემენტების ძიება...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "დასრულებულია: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "არ არის დასრულებული: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -91,28 +91,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String get language => 'ภาษา';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'ชื่อต้องไม่ว่างเปล่า';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ปักหมุด';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'เลิกปักหมุด';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'แอนิเมชัน';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ค้นหารายการ...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'เสร็จสิ้น: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'ยังไม่เสร็จ: $title';
   }
 
   @override

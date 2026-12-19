@@ -31,19 +31,19 @@
     "addNewList": "નવી યાદી ઉમેરો...",
     "addNewItem": "નવી વસ્તુ ઉમેરો...",
     "language": "ભાષા",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "એનિમેશન",
+    "nameCannotBeEmpty": "નામ ખાલી ન હોઈ શકે",
+    "pin": "પિન કરો",
+    "unpin": "પિન હટાવો",
+    "searchItems": "આઇટમ્સ શોધો...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "પૂર્ણ: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "અપૂર્ણ: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

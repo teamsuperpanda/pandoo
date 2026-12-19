@@ -31,19 +31,19 @@
     "addNewList": "הוסף רשימה חדשה...",
     "addNewItem": "הוסף פריט חדש...",
     "language": "שפה",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "אנימציה",
+    "nameCannotBeEmpty": "השם לא יכול להיות ריק",
+    "pin": "הצמד",
+    "unpin": "הסר הצמדה",
+    "searchItems": "חיפוש פריטים...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "הושלם: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "לא הושלם: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

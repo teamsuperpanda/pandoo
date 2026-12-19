@@ -92,28 +92,28 @@ class AppLocalizationsMn extends AppLocalizations {
   String get language => 'Хэл';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Нэр хоосон байж болохгүй';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Бэхлэх';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Бэхлэлтийг авах';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Анимаци';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Зүйлс хайх...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Дууссан: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Дуусаагүй: $title';
   }
 
   @override

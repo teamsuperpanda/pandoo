@@ -91,28 +91,28 @@ class AppLocalizationsAm extends AppLocalizations {
   String get language => 'ቋንቋ';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'ስም ባዶ መሆን አይችልም';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ስክ';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'ንቀል';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'አኒሜሽን';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ንጥሎችን ፈልግ...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'ተጠናቅቋል: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'አልተጠናቀቀም: $title';
   }
 
   @override

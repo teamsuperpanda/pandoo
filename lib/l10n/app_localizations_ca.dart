@@ -92,28 +92,28 @@ class AppLocalizationsCa extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'El nom no pot estar buit';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fixa';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Desfixa';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animació';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Cerca elements...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Completat: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Incomplet: $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "Tambah daftar baru...",
     "addNewItem": "Tambah item baru...",
     "language": "Bahasa",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animasi",
+    "nameCannotBeEmpty": "Nama tidak boleh kosong",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "searchItems": "Cari item...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Selesai: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Belum selesai: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

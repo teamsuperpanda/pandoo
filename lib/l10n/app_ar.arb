@@ -31,19 +31,19 @@
     "addNewList": "إضافة قائمة جديدة...",
     "addNewItem": "إضافة عنصر جديد...",
     "language": "اللغة",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "الحركة",
+    "nameCannotBeEmpty": "لا يمكن أن يكون الاسم فارغًا",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت",
+    "searchItems": "ابحث في العناصر...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "مكتمل: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "غير مكتمل: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -92,28 +92,28 @@ class AppLocalizationsDa extends AppLocalizations {
   String get language => 'Sprog';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Navnet må ikke være tomt';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fastgør';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Løsn';
 
   @override
   String get animateAddButton => 'Animation';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Søg efter elementer...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Fuldført: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Ikke fuldført: $title';
   }
 
   @override

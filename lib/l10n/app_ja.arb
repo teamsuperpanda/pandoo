@@ -31,19 +31,19 @@
     "addNewList": "新しいリストを追加...",
     "addNewItem": "新しいアイテムを追加...",
     "language": "言語",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "アニメーション",
+    "nameCannotBeEmpty": "名前を空にすることはできません",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを解除",
+    "searchItems": "アイテムを検索...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "完了：{title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "未完了：{title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

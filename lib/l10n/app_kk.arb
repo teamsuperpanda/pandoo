@@ -31,19 +31,19 @@
     "addNewList": "Жаңа тізім қосу...",
     "addNewItem": "Жаңа элемент қосу...",
     "language": "Тіл",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Анимация",
+    "nameCannotBeEmpty": "Атауы бос болмауы керек",
+    "pin": "Бекіту",
+    "unpin": "Бекітуден шығару",
+    "searchItems": "Элементтерді іздеу...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Аяқталды: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Аяқталмады: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

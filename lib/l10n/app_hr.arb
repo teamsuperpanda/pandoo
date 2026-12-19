@@ -31,19 +31,19 @@
     "addNewList": "Dodaj novu listu...",
     "addNewItem": "Dodaj novu stavku...",
     "language": "Jezik",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animacija",
+    "nameCannotBeEmpty": "Naziv ne može biti prazan",
+    "pin": "Prikvači",
+    "unpin": "Otkvači",
+    "searchItems": "Pretraži stavke...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Završeno: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nezavršeno: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

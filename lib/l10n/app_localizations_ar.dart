@@ -91,28 +91,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'لا يمكن أن يكون الاسم فارغًا';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'تثبيت';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'إلغاء التثبيت';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'الحركة';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ابحث في العناصر...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'مكتمل: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'غير مكتمل: $title';
   }
 
   @override

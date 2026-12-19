@@ -91,28 +91,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get language => '언어';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '이름은 비워 둘 수 없습니다';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '고정';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '고정 해제';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '애니메이션';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '항목 검색...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '완료: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '미완료: $title';
   }
 
   @override

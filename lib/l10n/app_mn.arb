@@ -31,19 +31,19 @@
     "addNewList": "Шинэ жагсаалт нэмэх...",
     "addNewItem": "Шинэ зүйл нэмэх...",
     "language": "Хэл",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Анимаци",
+    "nameCannotBeEmpty": "Нэр хоосон байж болохгүй",
+    "pin": "Бэхлэх",
+    "unpin": "Бэхлэлтийг авах",
+    "searchItems": "Зүйлс хайх...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Дууссан: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Дуусаагүй: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -92,28 +92,28 @@ class AppLocalizationsEl extends AppLocalizations {
   String get language => 'Γλώσσα';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Το όνομα δεν μπορεί να είναι κενό';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Καρφίτσωμα';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Ξεκαρφίτσωμα';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Κίνηση';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Αναζήτηση στοιχείων...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Ολοκληρωμένο: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Μη ολοκληρωμένο: $title';
   }
 
   @override

@@ -92,28 +92,28 @@ class AppLocalizationsKk extends AppLocalizations {
   String get language => 'Тіл';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Атауы бос болмауы керек';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Бекіту';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Бекітуден шығару';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Анимация';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Элементтерді іздеу...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Аяқталды: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Аяқталмады: $title';
   }
 
   @override

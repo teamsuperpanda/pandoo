@@ -92,28 +92,28 @@ class AppLocalizationsMl extends AppLocalizations {
   String get language => 'ഭാഷ';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'പേര് ശൂന്യമാകാൻ പാടില്ല';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'പിൻ ചെയ്യുക';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'അൺപിൻ ചെയ്യുക';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'ആനിമേഷൻ';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ഇനങ്ങൾ തിരയുക...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'പൂർത്തിയായി: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'പൂർത്തിയായിട്ടില്ല: $title';
   }
 
   @override

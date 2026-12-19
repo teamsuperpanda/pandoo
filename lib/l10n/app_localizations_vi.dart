@@ -92,28 +92,28 @@ class AppLocalizationsVi extends AppLocalizations {
   String get language => 'Ngôn ngữ';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Tên không được để trống';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Ghim';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Bỏ ghim';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Hoạt ảnh';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Tìm mục...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Đã hoàn thành: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Chưa hoàn thành: $title';
   }
 
   @override

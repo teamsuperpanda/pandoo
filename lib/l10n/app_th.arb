@@ -31,19 +31,19 @@
     "addNewList": "เพิ่มรายการใหม่...",
     "addNewItem": "เพิ่มรายการใหม่...",
     "language": "ภาษา",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "แอนิเมชัน",
+    "nameCannotBeEmpty": "ชื่อต้องไม่ว่างเปล่า",
+    "pin": "ปักหมุด",
+    "unpin": "เลิกปักหมุด",
+    "searchItems": "ค้นหารายการ...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "เสร็จสิ้น: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "ยังไม่เสร็จ: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -31,19 +31,19 @@
     "addNewList": "Új lista hozzáadása...",
     "addNewItem": "Új elem hozzáadása...",
     "language": "Nyelv",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animáció",
+    "nameCannotBeEmpty": "A név nem lehet üres",
+    "pin": "Rögzítés",
+    "unpin": "Rögzítés feloldása",
+    "searchItems": "Elemek keresése...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Kész: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nincs kész: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

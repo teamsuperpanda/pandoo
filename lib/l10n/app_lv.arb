@@ -31,19 +31,19 @@
     "addNewList": "Pievienot jaunu sarakstu...",
     "addNewItem": "Pievienot jaunu vienumu...",
     "language": "Valoda",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animācija",
+    "nameCannotBeEmpty": "Nosaukums nevar būt tukšs",
+    "pin": "Piespraust",
+    "unpin": "Atspraust",
+    "searchItems": "Meklēt vienumus...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Pabeigts: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Nav pabeigts: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

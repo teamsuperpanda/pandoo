@@ -31,19 +31,19 @@
     "addNewList": "Magdagdag ng bagong listahan...",
     "addNewItem": "Magdagdag ng bagong item...",
     "language": "Wika",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animasyon",
+    "nameCannotBeEmpty": "Hindi maaaring maging walang laman ang pangalan",
+    "pin": "I-pin",
+    "unpin": "I-unpin",
+    "searchItems": "Maghanap ng mga item...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Nakumpleto: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Hindi nakumpleto: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

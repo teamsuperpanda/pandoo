@@ -562,9 +562,11 @@ plugin. All of them run locally.
   tablet (`tablet_golden_test`) of the two-pane layout.
 - **Linting:** `very_good_analysis`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
-  Every key in `app_en.arb` is translated in every locale;
-  `tool/check_l10n.dart` fails on a new untranslated key.
-  `tool/l10n_baseline.json` is empty and exists only for documented
+  Every ARB file carries every key in `app_en.arb`; the six regional English
+  files override spellings and the other 68 locales hold translated strings.
+  `tool/check_l10n.dart` fails on a new untranslated key or on a non-English
+  value identical to English unless the key and locale are on its deliberate
+  allowlist. `tool/l10n_baseline.json` is empty and exists only for documented
   exceptions.
 - **Injection for tests:** `StorageService.setTestInstance()` and
   `SettingsService.setTestInstance()` swap in test boxes.

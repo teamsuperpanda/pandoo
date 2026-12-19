@@ -92,28 +92,29 @@ class AppLocalizationsFil extends AppLocalizations {
   String get language => 'Wika';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty =>
+      'Hindi maaaring maging walang laman ang pangalan';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'I-pin';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'I-unpin';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasyon';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Maghanap ng mga item...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Nakumpleto: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Hindi nakumpleto: $title';
   }
 
   @override

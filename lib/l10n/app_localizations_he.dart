@@ -91,28 +91,28 @@ class AppLocalizationsHe extends AppLocalizations {
   String get language => 'שפה';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'השם לא יכול להיות ריק';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'הצמד';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'הסר הצמדה';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'אנימציה';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'חיפוש פריטים...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'הושלם: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'לא הושלם: $title';
   }
 
   @override

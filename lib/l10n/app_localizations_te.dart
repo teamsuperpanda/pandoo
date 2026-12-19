@@ -92,28 +92,28 @@ class AppLocalizationsTe extends AppLocalizations {
   String get language => 'భాష';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'పేరు ఖాళీగా ఉండకూడదు';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'పిన్ చేయి';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'అన్‌పిన్ చేయి';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'యానిమేషన్';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'అంశాలను వెతుకు...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'పూర్తయింది: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'పూర్తికాలేదు: $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "Lisää uusi lista...",
     "addNewItem": "Lisää uusi kohde...",
     "language": "Kieli",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animaatio",
+    "nameCannotBeEmpty": "Nimi ei voi olla tyhjä",
+    "pin": "Kiinnitä",
+    "unpin": "Poista kiinnitys",
+    "searchItems": "Hae kohteita...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Valmis: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Kesken: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

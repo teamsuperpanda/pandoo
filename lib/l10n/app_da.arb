@@ -32,18 +32,18 @@
     "addNewItem": "Tilføj nyt element...",
     "language": "Sprog",
     "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "nameCannotBeEmpty": "Navnet må ikke være tomt",
+    "pin": "Fastgør",
+    "unpin": "Løsn",
+    "searchItems": "Søg efter elementer...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Fuldført: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Ikke fuldført: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

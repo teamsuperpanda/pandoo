@@ -32,18 +32,18 @@
     "addNewItem": "Ajouter un nouvel élément...",
     "language": "Langue",
     "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "nameCannotBeEmpty": "Le nom ne peut pas être vide",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "searchItems": "Rechercher des éléments...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Terminé : {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Non terminé : {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

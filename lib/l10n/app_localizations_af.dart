@@ -92,28 +92,28 @@ class AppLocalizationsAf extends AppLocalizations {
   String get language => 'Taal';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Naam kan nie leeg wees nie';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Vaspen';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Losmaak';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasie';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Soek items...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Voltooi: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nie voltooi nie: $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "புதிய பட்டியலைச் சேர்...",
     "addNewItem": "புதிய உருப்படியைச் சேர்...",
     "language": "மொழி",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "அனிமேஷன்",
+    "nameCannotBeEmpty": "பெயர் காலியாக இருக்கக்கூடாது",
+    "pin": "பின் செய்",
+    "unpin": "பின் நீக்கு",
+    "searchItems": "உருப்படிகளைத் தேடு...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "முடிந்தது: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "முடியவில்லை: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

@@ -37,8 +37,10 @@ Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1.
 
 ## Translations
 
-All ARB files under `lib/l10n` translate every key in `app_en.arb`.
-Community translation PRs are welcome and can target a single locale:
+Every ARB file under `lib/l10n` carries every key in `app_en.arb`. The
+regional English files (`app_en_AU.arb` and the like) override regional
+spellings; the other 68 locales hold translated strings. Community
+translation PRs are welcome and can target a single locale:
 
 1. Edit `lib/l10n/app_<locale>.arb` (the file name uses the locale code, e.g.
    `app_iw.arb` for Hebrew).
@@ -53,10 +55,12 @@ Community translation PRs are welcome and can target a single locale:
 English copy lives in `app_en.arb`. A PR that adds an English string must add
 its translation to every ARB in the same change. `flutter gen-l10n` writes
 `lib/l10n/untranslated.json`, and CI runs `dart run tool/check_l10n.dart`,
-which fails on any key missing from a locale. If a translation is genuinely
-not possible yet, record the gap in `tool/l10n_baseline.json` in the same PR
-and explain why in the PR body. The baseline is currently empty; removing
-entries is always welcome, and do not expand it silently.
+which fails on any key missing from a locale and on any non-English value
+identical to English that is not a deliberate cognate or brand on the
+allowlist in `tool/check_l10n.dart`. If a translation is genuinely not
+possible yet, record the gap in `tool/l10n_baseline.json` in the same PR and
+explain why in the PR body. The baseline is currently empty; removing entries
+is always welcome, and do not expand it silently.
 
 ## Manual adapter workflow
 

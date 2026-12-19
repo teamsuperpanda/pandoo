@@ -92,28 +92,28 @@ class AppLocalizationsLv extends AppLocalizations {
   String get language => 'Valoda';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Nosaukums nevar būt tukšs';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Piespraust';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Atspraust';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animācija';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Meklēt vienumus...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Pabeigts: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nav pabeigts: $title';
   }
 
   @override

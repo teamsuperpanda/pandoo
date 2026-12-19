@@ -92,28 +92,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get language => 'Langue';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Le nom ne peut pas être vide';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Épingler';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Désépingler';
 
   @override
   String get animateAddButton => 'Animation';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Rechercher des éléments...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Terminé : $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Non terminé : $title';
   }
 
   @override
@@ -665,28 +665,28 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get language => 'Langue';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Le nom ne peut pas être vide';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Épingler';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Désépingler';
 
   @override
   String get animateAddButton => 'Animation';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Rechercher des éléments...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Terminé : $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Non terminé : $title';
   }
 
   @override
@@ -1238,28 +1238,28 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get language => 'Langue';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Le nom ne peut pas être vide';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Épingler';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Désépingler';
 
   @override
   String get animateAddButton => 'Animation';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Rechercher des éléments...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Terminé : $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Non terminé : $title';
   }
 
   @override

@@ -31,19 +31,19 @@
     "addNewList": "አዲስ ዝርዝር ጨምር...",
     "addNewItem": "አዲስ ንጥል ጨምር...",
     "language": "ቋንቋ",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "አኒሜሽን",
+    "nameCannotBeEmpty": "ስም ባዶ መሆን አይችልም",
+    "pin": "ስክ",
+    "unpin": "ንቀል",
+    "searchItems": "ንጥሎችን ፈልግ...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "ተጠናቅቋል: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "አልተጠናቀቀም: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

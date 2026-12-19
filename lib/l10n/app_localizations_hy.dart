@@ -92,28 +92,28 @@ class AppLocalizationsHy extends AppLocalizations {
   String get language => 'Լեզու';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Անունը չի կարող դատարկ լինել';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Ամրացնել';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Ամրացումը հանել';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Անիմացիա';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Որոնել տարրեր...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Ավարտված է՝ $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Ավարտված չէ՝ $title';
   }
 
   @override

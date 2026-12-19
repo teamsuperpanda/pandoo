@@ -31,19 +31,19 @@
     "addNewList": "Lisa uus loend...",
     "addNewItem": "Lisa uus üksus...",
     "language": "Keel",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "Animatsioon",
+    "nameCannotBeEmpty": "Nimi ei saa olla tühi",
+    "pin": "Kinnita",
+    "unpin": "Eemalda kinnitus",
+    "searchItems": "Otsi üksusi...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "Lõpetatud: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "Lõpetamata: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}

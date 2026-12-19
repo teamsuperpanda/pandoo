@@ -31,19 +31,19 @@
     "addNewList": "افزودن لیست جدید...",
     "addNewItem": "افزودن مورد جدید...",
     "language": "زبان",
-    "animateAddButton": "Animation",
-    "nameCannotBeEmpty": "Name cannot be empty",
-    "pin": "Pin",
-    "unpin": "Unpin",
-    "searchItems": "Search items...",
+    "animateAddButton": "انیمیشن",
+    "nameCannotBeEmpty": "نام نمی‌تواند خالی باشد",
+    "pin": "سنجاق کردن",
+    "unpin": "برداشتن سنجاق",
+    "searchItems": "جستجوی موارد...",
     "@searchItems": {},
-    "completedItemLabel": "Completed: {title}",
+    "completedItemLabel": "تکمیل‌شده: {title}",
     "@completedItemLabel": {
         "placeholders": {
             "title": {}
         }
     },
-    "incompleteItemLabel": "Incomplete: {title}",
+    "incompleteItemLabel": "تکمیل‌نشده: {title}",
     "@incompleteItemLabel": {
         "placeholders": {
             "title": {}
