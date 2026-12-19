@@ -8,27 +8,21 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build_android:
-    name: Build signed Android release
+  validate_tag:
+    name: Validate tag
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.50.1'
-          channel: 'stable'
-
+      # Fails fast for anything that is not vMAJOR.MINOR.PATCH matching
+      # pubspec.yaml. The build number stays in pubspec.yaml.
       - name: Verify tag matches pubspec version
         run: |
           set -euo pipefail
@@ -41,11 +35,48 @@ jobs:
             exit 1
           fi
 
+  # Re-runs the main CI checks on the tagged commit, so a red commit cannot
+  # publish even if CI was skipped, cancelled or never ran for the tag.
+  checks:
+    name: Release gate
+    needs: validate_tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache Pub
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.pub-cache
+            .dart_tool
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          channel: stable
+          cache: true
+
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Install Noto fonts for screenshot generation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk || true
+          sudo apt-get install -y -qq fonts-noto-arabic fonts-noto-devanagari || true
+
       - name: Generate localization
         run: flutter gen-l10n
+
+      - name: Check l10n completeness
+        run: dart run tool/check_l10n.dart
 
       - name: Verify formatting
         run: dart format --set-exit-if-changed lib/ test/
@@ -56,51 +87,34 @@ jobs:
       - name: Run tests
         run: flutter test --coverage
 
-      - name: Decode upload keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          set -euo pipefail
-          if [ -z "${KEYSTORE_BASE64:-}" ]; then
-            echo "::error::Secret ANDROID_KEYSTORE_BASE64 is not set"
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+  play:
+    name: Google Play
+    needs: [validate_tag, checks]
+    uses: ./.github/workflows/play.yml
+    with:
+      upload: true
+      track: internal
+    secrets: inherit
 
-      - name: Build App Bundle
-        env:
-          KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
-          STOREPASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-          KEYALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEYPASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: flutter build appbundle --release
+  apple:
+    name: Apple
+    needs: [validate_tag, checks]
+    uses: ./.github/workflows/apple.yml
+    with:
+      upload: true
+      destination: testflight
+    secrets: inherit
 
-      - name: Build APK
-        env:
-          KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
-          STOREPASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-          KEYALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEYPASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: flutter build apk --release
+  github_release:
+    name: GitHub Release
+    needs: [play, apple]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Rename artifacts
-        run: |
-          set -euo pipefail
-          version="$(grep -E '^version:' pubspec.yaml | awk '{print $2}')"
-          mkdir -p dist
-          cp build/app/outputs/bundle/release/app-release.aab "dist/pandoo-${version}.aab"
-          cp build/app/outputs/flutter-apk/app-release.apk "dist/pandoo-${version}.apk"
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: android-release
-          path: dist/*
-          if-no-files-found: error
-
-      - name: Attach to GitHub release
+      - name: Create the GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: dist/*
-          fail_on_unmatched_files: true
           generate_release_notes: true
