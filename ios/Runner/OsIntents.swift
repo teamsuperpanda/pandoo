@@ -22,11 +22,22 @@ enum OsIntentsLink {
     return allowed
   }()
 
+  private static let queryValueAllowed = CharacterSet(
+    charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"
+  )
+
   static func quickAdd(text: String) -> URL? {
+    guard
+      let encoded = text.addingPercentEncoding(
+        withAllowedCharacters: queryValueAllowed
+      )
+    else { return nil }
     var components = URLComponents()
     components.scheme = "pandoo"
     components.host = "quick-add"
-    components.queryItems = [URLQueryItem(name: "text", value: text)]
+    // URLComponents.queryItems leaves "+" unencoded, but Dart's Uri reads it
+    // as a space. Percent-encode the value instead so "+" round-trips as %2B.
+    components.percentEncodedQuery = "text=\(encoded)"
     return components.url
   }
 
@@ -39,8 +50,6 @@ enum OsIntentsLink {
     else { return nil }
     return URL(string: "pandoo://list/\(encoded)")
   }
-
-  static let today = URL(string: "pandoo://today")
 }
 
 /// Reads the dated summary the app wrote beside its Hive boxes.
@@ -77,7 +86,11 @@ enum TodaySnapshot {
   }
 
   static func localDate(_ date: Date) -> String {
-    let parts = Calendar.current.dateComponents(
+    // Dart writes the stamp with its proleptic Gregorian year; Calendar.current
+    // could be Buddhist, Japanese or another calendar and never match it.
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone.current
+    let parts = calendar.dateComponents(
       [.year, .month, .day],
       from: date
     )
