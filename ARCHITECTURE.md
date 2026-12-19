@@ -351,7 +351,54 @@ writes `today.txt.tmp` and renames it over `today.txt`, so a reader racing a
 write sees either the old complete document or the new one, never a truncated
 file. The date stamp lets a later-day read reject yesterday's snapshot instead
 of speaking stale items. The document is started from `main.dart` and is iOS
-only; the native shells that read it ship separately.
+only.
+
+**Native shells.** The Swift and Kotlin targets only route and format; they
+hold no list or item logic.
+
+- iOS: `ios/Runner/OsIntents.swift` defines `AddItemIntent`,
+  `OpenListIntent`, `ReadTodayIntent`, the offline `PandooShortcuts` phrases,
+  `OsIntentsLink` and `TodaySnapshot`. Add and Open build a `pandoo://` link
+  with the same percent-encoding as Dart (a slash, `?`, `#` or `%` in a list
+  name stays inside one path segment) and open the app once from `perform`
+  with `openAppWhenRun` off, so iOS cannot foreground the app without the
+  link and drop the preview. Read Today runs without opening the app, checks
+  the `date=` stamp of `today.txt` against the current local date and speaks
+  the lines; a missing file answers `Nothing is due today.`, a stale day asks
+  the user to open Pandoo to refresh. `AppDelegate` calls
+  `OsIntents.updateShortcuts()` on launch, and `project.pbxproj` lists
+  `OsIntents.swift` in the Runner target. The deployment target stays at
+  13.0: the App Intents are `@available(iOS 16.0, *)` guarded and simply do
+  not appear before iOS 16.
+- Android: `res/xml/shortcuts.xml` declares the quick-add and Today static
+  shortcuts, both opening the shared routes through `MainActivity`.
+  `QuickAddTileService` is a stateless `TileService` that opens
+  `pandoo://quick-add` with `startActivityAndCollapse` (the `PendingIntent`
+  overload on API 34+). `AndroidManifest.xml` registers it with the
+  system-held `android.permission.BIND_QUICK_SETTINGS_TILE`; it adds no
+  `uses-permission`, so the app set stays `POST_NOTIFICATIONS`,
+  `RECEIVE_BOOT_COMPLETED` and `SCHEDULE_EXACT_ALARM` (no `INTERNET`).
+  `res/values/strings.xml` holds the English native labels and
+  `res/drawable/ic_quick_add_tile.xml` the tile glyph; ARB files cannot
+  localize launcher labels or intents.
+
+**OS integration setup to confirm on a Mac.** The iOS shell needs Xcode to
+compile and run on a device:
+
+1. Confirm `OsIntents.swift` is in the Runner target (file group and Sources
+   phase in `project.pbxproj`), build, and check Siri, Spotlight and the
+   Shortcuts app show Add item, Open list and Read Today and their phrases.
+   No Info.plist key or App Group is needed while the intents live in the app
+   target; moving them to an intent extension needs both, plus the App Group
+   id in both targets.
+2. Confirm the deployment target can stay at iOS 13.0 (the intents are
+   availability-guarded for iOS 16+) and that `Read Today` returns the current
+   day's lines after `TodaySnapshotService` writes a fresh `today.txt`.
+3. Android: build, confirm both launcher shortcuts appear from
+   `android.app.shortcuts` and add the tile from the quick settings edit
+   screen; the tile must open the quick-add preview and the Today shortcut
+   must open the Today and Upcoming agenda. The permission set stays as
+   listed above.
 
 ### 3.5. Home-screen Widgets
 
