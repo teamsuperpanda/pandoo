@@ -49,6 +49,33 @@ void main() {
     });
   });
 
+  group('parseVersionName', () {
+    test('reads the version name from the version line', () {
+      expect(parseVersionName('name: pandoo\nversion: 3.0.0+15\n'), '3.0.0');
+      expect(parseVersionName('version: 1.2.3+7'), '1.2.3');
+    });
+
+    test('fails when the version has no build number', () {
+      expect(() => parseVersionName('name: pandoo\n'), throwsFormatException);
+      expect(() => parseVersionName('version: 3.0.0'), throwsFormatException);
+    });
+  });
+
+  group('validateTag', () {
+    test('accepts a matching vMAJOR.MINOR.PATCH tag', () {
+      expect(() => validateTag('v3.0.0', '3.0.0'), returnsNormally);
+    });
+
+    test('rejects a tag without the v prefix or build-free name', () {
+      expect(() => validateTag('3.0.0', '3.0.0'), throwsFormatException);
+      expect(() => validateTag('v3.0.0+15', '3.0.0'), throwsFormatException);
+    });
+
+    test('rejects a tag that does not match the pubspec version', () {
+      expect(() => validateTag('v3.0.1', '3.0.0'), throwsFormatException);
+    });
+  });
+
   group('locale mappings', () {
     test('maps the codes whose store directory differs from the note', () {
       expect(playLocales['it'], 'it-IT');

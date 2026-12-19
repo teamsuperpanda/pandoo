@@ -115,6 +115,34 @@ int parseVersionCode(String pubspec) {
   return int.parse(build);
 }
 
+String parseVersionName(String pubspec) {
+  final match = RegExp(
+    r'^version:\s*(\d+\.\d+\.\d+)\+\d+\s*$',
+    multiLine: true,
+  ).firstMatch(pubspec);
+  if (match == null) {
+    throw const FormatException('pubspec.yaml has no version: x.y.z+build');
+  }
+  return match.group(1)!;
+}
+
+/// Rejects anything that is not `vMAJOR.MINOR.PATCH` matching pubspec.
+void validateTag(String tag, String versionName) {
+  final match = RegExp(r'^v([0-9]+\.[0-9]+\.[0-9]+)$').firstMatch(tag);
+  if (match == null) {
+    throw FormatException(
+      'Tag "$tag" is invalid. Use vMAJOR.MINOR.PATCH, for example '
+      'v$versionName. The build number lives in pubspec.yaml.',
+    );
+  }
+  if (match.group(1) != versionName) {
+    throw FormatException(
+      'Tag "$tag" does not match pubspec version $versionName. '
+      'Bump pubspec.yaml or retag.',
+    );
+  }
+}
+
 String renderChangelog(ReleaseNote note) => '${note.text}\n';
 
 /// Writes one file per existing store locale below [root] and returns the
@@ -151,11 +179,20 @@ List<String> writeChangelogs({
   return written;
 }
 
-void main() {
+void main(List<String> args) {
+  final pubspec = File('pubspec.yaml').readAsStringSync();
+  final versionCode = parseVersionCode(pubspec);
+  final tagIndex = args.indexOf('--tag');
+  if (tagIndex >= 0 && tagIndex + 1 < args.length) {
+    final tag = args[tagIndex + 1];
+    final versionName = parseVersionName(pubspec);
+    validateTag(tag, versionName);
+    stdout.writeln('Tag $tag matches pubspec version $versionName.');
+    return;
+  }
   final notes = parseReleaseNotes(
     File('release_notes.json').readAsStringSync(),
   );
-  final versionCode = parseVersionCode(File('pubspec.yaml').readAsStringSync());
   final written = writeChangelogs(
     root: Directory.current,
     notes: notes,
