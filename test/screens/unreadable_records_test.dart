@@ -74,21 +74,52 @@ void main() {
       .where((file) => file.path.contains('lists.hive.quarantine-'))
       .toList();
 
+  /// Taps Export inside a real async zone and waits for its real file I/O to
+  /// finish, then pumps so the queued UI continuation (snackbar) is built.
+  /// Polling the side effect avoids fixed delays that flaked on loaded runners.
+  Future<void> exportAndWait(
+    WidgetTester tester, {
+    required Future<void> Function() tap,
+    required bool Function() done,
+  }) async {
+    await tester.runAsync(() async {
+      await tap();
+      final deadline = DateTime.now().add(const Duration(seconds: 5));
+      while (!done()) {
+        if (DateTime.now().isAfter(deadline)) {
+          fail('Timed out waiting for the raw-data export to finish');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    await tester.pump();
+    await tester.pump();
+  }
+
   testWidgets('shows the unreadable count and exports the raw bytes', (
     tester,
   ) async {
-    await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+    var shared = false;
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        HomeScreen(
+          shareRawData: (file) async {
+            expect(file.existsSync(), isTrue);
+            shared = true;
+          },
+        ),
+      ),
+    );
     await tester.pump();
 
     expect(find.text('1 item could not be read'), findsOneWidget);
     expect(find.text('Good'), findsOneWidget);
 
-    await tester.runAsync(() async {
-      await tester.tap(find.text('Export raw data'));
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    await exportAndWait(
+      tester,
+      tap: () => tester.tap(find.text('Export raw data')),
+      done: () => shared && exportFile() != null && quarantineCopies().isEmpty,
+    );
 
     final exported = exportFile();
     expect(exported, isNotNull);
@@ -106,17 +137,31 @@ void main() {
   testWidgets('a second export tap while the first is pending is ignored', (
     tester,
   ) async {
-    await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+    var exports = 0;
+    var shared = false;
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        HomeScreen(
+          exportRawData: () {
+            exports++;
+            return StorageService().exportUnreadableRawData();
+          },
+          shareRawData: (file) async => shared = true,
+        ),
+      ),
+    );
     await tester.pump();
 
-    await tester.runAsync(() async {
-      await tester.tap(find.text('Export raw data'));
-      await tester.tap(find.text('Export raw data'));
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    await exportAndWait(
+      tester,
+      tap: () async {
+        await tester.tap(find.text('Export raw data'));
+        await tester.tap(find.text('Export raw data'));
+      },
+      done: () => shared && exports == 1,
+    );
 
+    expect(exports, 1);
     expect(find.textContaining('Raw data saved to'), findsOneWidget);
     expect(find.text('Could not save the raw data. Try again.'), findsNothing);
   });
@@ -126,16 +171,29 @@ void main() {
     (tester) async {
       // The quarantine file disappearing between renders makes the read throw.
       quarantineCopies().forEach((file) => file.deleteSync());
+      var attempted = false;
 
-      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          HomeScreen(
+            exportRawData: () async {
+              try {
+                return await StorageService().exportUnreadableRawData();
+              } finally {
+                attempted = true;
+              }
+            },
+            shareRawData: (file) async {},
+          ),
+        ),
+      );
       await tester.pump();
 
-      await tester.runAsync(() async {
-        await tester.tap(find.text('Export raw data'));
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-      });
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await exportAndWait(
+        tester,
+        tap: () => tester.tap(find.text('Export raw data')),
+        done: () => attempted,
+      );
 
       expect(
         find.text('Could not save the raw data. Try again.'),

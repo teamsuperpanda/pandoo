@@ -18,6 +18,7 @@ import 'package:pandoo/services/notifications/notification_window_keeper.dart';
 import 'package:pandoo/services/quick_add_intent_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/today_snapshot_service.dart';
 import 'package:pandoo/services/widget/widget_service.dart';
 
 /// One instance for every start path, so a retry never adds a second listener.
@@ -144,6 +145,7 @@ class _MyAppState extends State<MyApp> {
       if (!mounted) return;
       links.start(linkStream: widget.linkStream);
       unawaited(intents?.start() ?? Future<void>.value());
+      TodaySnapshotService().start();
       unawaited(notifications.deliverLaunchTap(links));
     });
   }

@@ -20,6 +20,7 @@ pandoo/
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── os_intent.dart         # OS intent links, list lookup by name and Today snapshot
 │   │   ├── widget_snapshot.dart   # Home-screen widget data contract and JSON
 │   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
@@ -76,6 +77,7 @@ pandoo/
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
+│   │   ├── today_snapshot_service.dart # Writes the dated today.txt for the Read Today intent
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
@@ -329,6 +331,28 @@ shared line is cut to it. Android delivers a share or a text selection through
 `pandoo://quick-add` link. There is no iOS share extension; an extension target
 needs Xcode, so iOS uses the in-app button and the link.
 
+**OS integration contract.** `core/os_intent.dart` holds the contract native
+and Dart share. `buildIntentAddLink`, `buildIntentListLink` and
+`buildIntentTodayLink` build the same `pandoo://` routes that `parseDeepLink`
+reads, with a slash in a list name percent-encoded so "Home/Work" stays one
+path segment. `findListByName` prefers an exact name before trimming and
+ignoring case, so a spoken name reaches a stored list while a typed link never
+lands in a list that differs only by case; `DeepLinkService` resolves every
+list route through it and opens the canonical stored name. `todaySummary`
+renders the Today tab's `dueToday` entries as `- item (list)` lines, and
+`buildTodaySnapshot` prefixes them with a `date=YYYY-MM-DD` local date stamp
+(an empty day still carries the stamp).
+
+`services/today_snapshot_service.dart` writes `today.txt` in the iOS Documents
+directory through an injectable `TodaySnapshotSink`. It writes on start, after
+every stored change, and on resume, covering the same points as the widget
+refresh because the app runs no background work. `FileTodaySnapshotSink`
+writes `today.txt.tmp` and renames it over `today.txt`, so a reader racing a
+write sees either the old complete document or the new one, never a truncated
+file. The date stamp lets a later-day read reject yesterday's snapshot instead
+of speaking stale items. The document is started from `main.dart` and is iOS
+only; the native shells that read it ship separately.
+
 ### 3.5. Home-screen Widgets
 
 One Dart contract feeds both widgets. `core/widget_snapshot.dart` renders a
@@ -552,7 +576,7 @@ plugin. All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 80 Dart files under `test/`: 74 `*_test.dart` suites covering
+- **Tests:** 82 Dart files under `test/`: 76 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 6 support files (the
@@ -610,7 +634,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-11
+- **Last updated:** 2026-12-20
 
 ## 12. Glossary
 

@@ -60,7 +60,7 @@ when Pandoo is closed (cold start) and when it is already running.
 | `pandoo://list/<name>/item/<itemId>` | The list that contains that item |
 | `pandoo://list/<name>/item/<itemId>/complete` | Completes that item, then opens its list |
 | `pandoo://list/<name>/add?text=<item>` | Adds `<item>` to the list, then opens it |
-| `pandoo://today` | The list called `Today` |
+| `pandoo://today` | The Today and Upcoming agenda |
 | `pandoo://quick-add?text=<item>` | Previews `<item>` as a new item before saving |
 
 Lists are keyed by name, so a link's id is the list name. Percent-encode
