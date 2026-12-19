@@ -2026,22 +2026,23 @@ class _TodoItemTileState extends State<_TodoItemTile>
               alignment: AlignmentDirectional.centerStart,
               child: _buildPriorityPicker(context),
             ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: Key('repeatButton-${widget.itemId}'),
-                onPressed: () => unawaited(_pickRecurrence()),
-                icon: const Icon(Icons.repeat),
-                label: Text(
-                  recurrenceLabel(
-                    l10n,
-                    widget.recurrence,
-                    widget.recurrenceInterval,
+            if (!widget.isCompleted)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: Key('repeatButton-${widget.itemId}'),
+                  onPressed: () => unawaited(_pickRecurrence()),
+                  icon: const Icon(Icons.repeat),
+                  label: Text(
+                    recurrenceLabel(
+                      l10n,
+                      widget.recurrence,
+                      widget.recurrenceInterval,
+                    ),
+                    softWrap: true,
                   ),
-                  softWrap: true,
                 ),
               ),
-            ),
             TextField(
               key: Key('editNoteField-${widget.itemId}'),
               controller: _noteController,
@@ -2181,6 +2182,12 @@ class _TodoItemTileState extends State<_TodoItemTile>
               if (widget.progressLabel != null) widget.progressLabel!,
               if (widget.dueDate != null)
                 '${l10n.dueDate} ${_formatDueDate(context)}',
+              if (widget.recurrence != RecurrenceFrequency.none)
+                recurrenceLabel(
+                  l10n,
+                  widget.recurrence,
+                  widget.recurrenceInterval,
+                ),
               if (widget.priority != ItemPriority.none)
                 '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
               if (widget.tags.isNotEmpty)

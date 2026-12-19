@@ -217,6 +217,17 @@ void main() {
       );
     });
 
+    test('monthly keeps the month-end anchor after a clamped day passes', () {
+      expect(
+        nextOccurrenceOnOrAfter(
+          DateTime(2026, 1, 31, 9),
+          RecurrenceFrequency.monthly,
+          now: DateTime(2026, 2, 28, 10),
+        ),
+        DateTime(2026, 3, 31, 9),
+      );
+    });
+
     test('honours a custom interval', () {
       expect(
         nextOccurrenceOnOrAfter(
@@ -283,6 +294,32 @@ void main() {
       final next = nextRecurrence(item, now: DateTime(2026, 12, 9, 10))!;
 
       expect(next.dueDate, DateTime(2026, 12, 10, 10));
+      expect(next.hasDueTime, isFalse);
+    });
+
+    test('moves an overdue successor to the occurrence on or after now', () {
+      final item = TodoItem(
+        text: 'Take the bins out',
+        dueDate: DateTime(2026, 12, 1, 7),
+        hasDueTime: true,
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+
+      final next = nextRecurrence(item, now: DateTime(2026, 12, 19, 10))!;
+
+      expect(next.dueDate, DateTime(2026, 12, 20, 7));
+    });
+
+    test('an overdue date-only successor lands on today', () {
+      final item = TodoItem(
+        text: 'Water the plants',
+        dueDate: DateTime(2026, 12),
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+
+      final next = nextRecurrence(item, now: DateTime(2026, 12, 19, 10))!;
+
+      expect(next.dueDate, DateTime(2026, 12, 19));
       expect(next.hasDueTime, isFalse);
     });
 

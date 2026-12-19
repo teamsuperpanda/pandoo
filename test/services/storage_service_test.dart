@@ -1075,7 +1075,7 @@ void main() {
       await storage.setItemDueDate(
         'Test',
         item.id,
-        DateTime(2026, 1, 31, 9),
+        DateTime(2030, 1, 31, 9),
         hasTime: true,
       );
       await storage.setItemRecurrence(
@@ -1095,10 +1095,41 @@ void main() {
       final next = items.firstWhere((entry) => entry.id != item.id);
       expect(next.isCompleted, isFalse);
       expect(next.text, 'Pay rent');
-      expect(next.dueDate, DateTime(2026, 2, 28, 9));
+      expect(next.dueDate, DateTime(2030, 2, 28, 9));
       expect(next.hasDueTime, isTrue);
       expect(next.recurrence, RecurrenceFrequency.monthly);
     });
+
+    test(
+      'completing an overdue repeat starts its successor on or after now',
+      () async {
+        await storage.addList('Test', items: ['Take the bins out']);
+        final item = storage.getList('Test')!.items.single;
+        await storage.setItemDueDate(
+          'Test',
+          item.id,
+          DateTime(2020, 1, 1, 7),
+          hasTime: true,
+        );
+        await storage.setItemRecurrence(
+          'Test',
+          item.id,
+          RecurrenceFrequency.daily,
+        );
+
+        final before = DateTime.now();
+        await storage.toggleItemCompletion('Test', item.id);
+
+        final next = storage
+            .getList('Test')!
+            .items
+            .firstWhere((entry) => entry.id != item.id);
+        expect(next.isRecurring, isTrue);
+        expect(next.dueDate!.isBefore(before), isFalse);
+        expect(next.dueDate!.hour, 7);
+        expect(next.dueDate!.minute, 0);
+      },
+    );
 
     test('completing a one-off item adds nothing', () async {
       await storage.addList('Test', items: ['Post the letter']);
@@ -1264,7 +1295,7 @@ void main() {
           .getList('Test')!
           .items
           .firstWhere((entry) => entry.id != item.id);
-      expect(next.dueDate, DateTime(2026, 12, 10));
+      expect(next.dueDate, DateTime(2026, 12, 9));
     });
   });
 }

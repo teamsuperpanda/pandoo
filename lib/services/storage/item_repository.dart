@@ -596,7 +596,7 @@ class HiveItemRepository implements ItemRepository {
               due,
               item.recurrence,
               interval: item.recurrenceInterval,
-              now: now,
+              now: item.hasDueTime ? now : today,
             )!;
             items.add(
               occurrenceCopy(

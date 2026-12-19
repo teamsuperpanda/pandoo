@@ -42,7 +42,10 @@ void main() async {
     await NotificationService().init();
     // The next occurrence of a lapsed repeat is created here, at launch, so the
     // sweep below arms its reminder in the same pass.
-    await StorageService().rollOverdueRecurringItems();
+    final rollResult = await StorageService().rollOverdueRecurringItems();
+    if (rollResult case StorageFailure(:final error)) {
+      debugPrint('Recurring rollover failed: $error');
+    }
     unawaited(NotificationService().syncWindow());
     _widgetService.start();
     runApp(const MyApp());

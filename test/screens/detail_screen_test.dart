@@ -2643,5 +2643,32 @@ void main() {
 
       expect(find.byKey(Key('repeatLabel-${item.id}')), findsNothing);
     });
+
+    testWidgets('announces the repeat rule with the row', (tester) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(
+        text: 'Water the plants',
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      expect(
+        find.bySemanticsLabel('Incomplete: Water the plants, Daily'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('a completed item hides the repeat control', (tester) async {
+      final item = TodoItem(text: 'Water the plants', isCompleted: true);
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Water the plants'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('repeatButton-${item.id}')), findsNothing);
+    });
   });
 }

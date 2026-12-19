@@ -52,11 +52,28 @@ TodoItem? nextRecurrence(TodoItem item, {required DateTime now}) {
   final frequency = item.recurrence;
   if (frequency == RecurrenceFrequency.none) return null;
   final due = item.dueDate;
-  final next = nextOccurrence(
-    due ?? now,
-    frequency,
-    interval: item.recurrenceInterval,
-  )!;
+  final DateTime next;
+  if (due == null) {
+    next = nextOccurrence(now, frequency, interval: item.recurrenceInterval)!;
+  } else {
+    final localNow = now.toLocal();
+    final threshold = item.hasDueTime
+        ? now
+        : DateTime(localNow.year, localNow.month, localNow.day);
+    final base = nextOccurrence(
+      due,
+      frequency,
+      interval: item.recurrenceInterval,
+    )!;
+    next = base.isBefore(threshold)
+        ? nextOccurrenceOnOrAfter(
+            due,
+            frequency,
+            interval: item.recurrenceInterval,
+            now: threshold,
+          )!
+        : base;
+  }
   return occurrenceCopy(item, next, keepsTime: due != null && item.hasDueTime);
 }
 
@@ -108,12 +125,13 @@ DateTime? nextOccurrenceOnOrAfter(
     case RecurrenceFrequency.yearly:
       rawJumps = _monthsBetween(local, target) ~/ (12 * step);
   }
-  final jumps = rawJumps < 0 ? 0 : rawJumps;
+  var jumps = rawJumps < 0 ? 0 : rawJumps;
   var next = jumps == 0
       ? local
       : nextOccurrence(due, frequency, interval: step * jumps)!;
   while (next.isBefore(now)) {
-    next = nextOccurrence(next, frequency, interval: step)!;
+    jumps++;
+    next = nextOccurrence(due, frequency, interval: step * jumps)!;
   }
   return next;
 }

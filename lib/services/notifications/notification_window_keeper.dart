@@ -50,7 +50,10 @@ class _NotificationWindowKeeperState extends State<NotificationWindowKeeper>
   /// closed is only rolled forward here, on resume, and the next occurrence it
   /// creates is armed by the same sweep.
   Future<void> _rearm() async {
-    await StorageService().rollOverdueRecurringItems();
+    final rollResult = await StorageService().rollOverdueRecurringItems();
+    if (rollResult case StorageFailure(:final error)) {
+      debugPrint('Recurring rollover failed: $error');
+    }
     await (widget.service ?? NotificationService()).syncWindow();
   }
 
