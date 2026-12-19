@@ -49,9 +49,9 @@ class AppLocalizationsKk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count элемент',
+      one: '1 элемент',
+      zero: 'Элемент жоқ',
     );
     return '$_temp0';
   }
@@ -92,181 +92,183 @@ class AppLocalizationsKk extends AppLocalizations {
   String get language => 'Тіл';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Атауы бос болмауы керек';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Бекіту';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Бекітуден шығару';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Анимация';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Элементтерді іздеу...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Аяқталды: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Аяқталмады: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Тізімнің ретін өзгерту';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Бекітілген тізім';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Қосымша параметрлер';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Бекітілген тізімдер жоғарыда қалады. Бекіту немесе бекітуден шығару үшін мәзірді пайдаланыңыз.';
 
   @override
-  String get about => 'About';
+  String get about => 'Қолданба туралы';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Нұсқа $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda жасаған';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Құпиялылық';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo барлығын сіздің құрылғыңызда сақтайды. Тіркелгілер, желілік сұраулар және телеметрия жоқ. Деректеріңіз ешқашан құрылғыдан кетпейді.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Үшінші тарап лицензиялары';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Бастапқы код';
 
   @override
-  String get license => 'License';
+  String get license => 'Лицензия';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT лицензиясы';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Параметрді сақтау мүмкін болмады';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Өзгеріс қайтарылды. Қайталап көріңіз.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Болдырмау';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Элемент жойылды';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Аяқталған элементтер жойылды';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Тізім жойылды';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Сақтау мүмкін болмады';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Өзгерісті сақтау мүмкін болмады. Қайталап көріңіз.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Жергілікті сақтау орнын ашу мүмкін болмады';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Деректеріңіз әлі де осы құрылғыда. Алдымен қайталап көріңіз. Қайталау қатар сәтсіз болса, диагностиканы көшіріңіз немесе соңғы шара ретінде жергілікті деректерді қалпына келтіріңіз.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Қайталау';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Диагностиканы көшіру';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Диагностика көшірілді';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Жергілікті деректерді қалпына келтіру';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Жергілікті деректер қалпына келтірілсін бе?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Бұл осы құрылғыдағы барлық тізім мен параметрді жояды және оны болдырмау мүмкін емес. Деректерді қалпына келтіруге көмек керек болса, алдымен диагностиканы көшіріңіз.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Атауы 80 таңбадан аспауы керек';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count элементті оқу мүмкін болмады',
+      one: '1 элементті оқу мүмкін болмады',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Бүкіл деректер файлын оқу мүмкін болмады';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Өңделмеген деректерді экспорттау';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Өңделмеген деректер $path жеріне сақталды';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Өңделмеген деректерді сақтау мүмкін болмады. Қайталап көріңіз.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Сілтемені ашу мүмкін болмады';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" атты тізім жоқ';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Бұл элемент енді \"$name\" тізімінде жоқ';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Бұл Pandoo сілтемесі емес';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Сақтық көшірмені экспорттау';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Сақтық көшірме сақталды';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path жеріне сақталды';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Сақтық көшірмені жазу мүмкін болмады. Қайталап көріңіз.';
 
   @override
   String get importBackup => 'Сақтық көшірмені импорттау';
@@ -396,30 +398,30 @@ class AppLocalizationsKk extends AppLocalizations {
   String get firstRunSkip => 'Өткізіп жіберу';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Әзірге тізімдер жоқ';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Бастау үшін тізім жасаңыз.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Тізім жасау';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Мұнда әзірге ештеңе жоқ';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Элемент қосу';
 
   @override
   String get noResultsTitle => 'Нәтиже жоқ';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" сұранысына сәйкес элемент жоқ';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Іздеуді тазалау';
 
   @override
   String get dueDate => 'Мерзімі';
@@ -563,12 +565,12 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Басты экран виджеті';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Виджет көрсетеді';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Виджет Pandoo ашылғанда немесе тізімдеріңіз өзгергенде жаңарады.';
 }

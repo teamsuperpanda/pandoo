@@ -48,9 +48,9 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count आइटम',
+      one: '1 आइटम',
+      zero: 'कोई आइटम नहीं',
     );
     return '$_temp0';
   }
@@ -91,181 +91,184 @@ class AppLocalizationsHi extends AppLocalizations {
   String get language => 'भाषा';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'नाम खाली नहीं हो सकता';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'पिन करें';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'पिन हटाएं';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'एनिमेशन';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'आइटम खोजें...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'पूर्ण: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'अपूर्ण: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'सूची का क्रम बदलें';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'पिन की गई सूची';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'अधिक विकल्प';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'पिन की गई सूचियाँ सबसे ऊपर रहती हैं। पिन करने या हटाने के लिए मेनू का उपयोग करें।';
 
   @override
-  String get about => 'About';
+  String get about => 'परिचय';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'संस्करण $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda द्वारा निर्मित';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'गोपनीयता';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo सब कुछ आपके डिवाइस पर संग्रहीत करता है। कोई खाता नहीं, कोई नेटवर्क अनुरोध नहीं और कोई टेलीमेट्री नहीं। आपका डेटा कभी डिवाइस छोड़कर नहीं जाता।';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'तृतीय-पक्ष लाइसेंस';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'स्रोत कोड';
 
   @override
-  String get license => 'License';
+  String get license => 'लाइसेंस';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT लाइसेंस';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'सेटिंग सहेजी नहीं जा सकी';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'बदलाव वापस कर दिया गया। फिर से प्रयास करें।';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'पूर्ववत करें';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'आइटम हटाया गया';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'पूर्ण आइटम हटा दिए गए';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'सूची हटाई गई';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'सहेजा नहीं जा सका';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'बदलाव सहेजा नहीं जा सका। फिर से प्रयास करें।';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'स्थानीय संग्रहण नहीं खोला जा सका';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'आपका डेटा अभी भी इस डिवाइस पर है। पहले फिर से प्रयास करें। अगर बार-बार प्रयास विफल हो, तो अंतिम उपाय के रूप में डायग्नोस्टिक्स कॉपी करें या स्थानीय डेटा रीसेट करें।';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'फिर से प्रयास करें';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'डायग्नोस्टिक्स कॉपी करें';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'डायग्नोस्टिक्स कॉपी किए गए';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'स्थानीय डेटा रीसेट करें';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'स्थानीय डेटा रीसेट करें?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'इससे इस डिवाइस की हर सूची और सेटिंग हट जाएगी और इसे पूर्ववत नहीं किया जा सकता। अगर आप डेटा वापस पाने में मदद चाहते हैं, तो पहले डायग्नोस्टिक्स कॉपी करें।';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'नाम 80 अक्षर या उससे कम होना चाहिए';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count आइटम पढ़े नहीं जा सके',
+      one: '1 आइटम पढ़ा नहीं जा सका',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'पूरी डेटा फ़ाइल पढ़ी नहीं जा सकी';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'कच्चा डेटा निर्यात करें';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'कच्चा डेटा $path में सहेजा गया';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'कच्चा डेटा सहेजा नहीं जा सका। फिर से प्रयास करें।';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'लिंक नहीं खोला जा सका';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" नाम की कोई सूची नहीं';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'वह आइटम अब \"$name\" में नहीं है';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'यह Pandoo लिंक नहीं है';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'बैकअप निर्यात करें';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'बैकअप सहेजा गया';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path में सहेजा गया';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'बैकअप लिखा नहीं जा सका। फिर से प्रयास करें।';
 
   @override
   String get importBackup => 'बैकअप आयात करें';
@@ -394,30 +397,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String get firstRunSkip => 'छोड़ें';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'अभी कोई सूची नहीं';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'शुरू करने के लिए एक सूची बनाएं।';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'सूची बनाएं';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'आइटम जोड़ें';
 
   @override
   String get noResultsTitle => 'कोई परिणाम नहीं';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" से मेल खाता कोई आइटम नहीं';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'खोज साफ़ करें';
 
   @override
   String get dueDate => 'नियत तारीख';
@@ -561,12 +564,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'होम-स्क्रीन विजेट';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'विजेट दिखाता है';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'जब Pandoo खुलता है या आपकी सूचियाँ बदलती हैं, तब विजेट अपडेट होता है।';
 }

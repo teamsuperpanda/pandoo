@@ -49,9 +49,9 @@ class AppLocalizationsLt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count elementų',
+      one: '1 elementas',
+      zero: 'Nėra elementų',
     );
     return '$_temp0';
   }
@@ -92,181 +92,185 @@ class AppLocalizationsLt extends AppLocalizations {
   String get language => 'Kalba';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Pavadinimas negali būti tuščias';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Prisegti';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Atsegti';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animacija';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Ieškoti elementų...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Baigta: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nebaigta: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Pertvarkyti sąrašą';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Prisegtas sąrašas';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Daugiau parinkčių';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Prisegti sąrašai lieka viršuje. Naudokite meniu, kad prisegtumėte ar atsegintumėte.';
 
   @override
-  String get about => 'About';
+  String get about => 'Apie';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versija $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Sukūrė Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privatumas';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo visa saugo jūsų įrenginyje. Nėra paskyrų, tinklo užklausų ar telemetrijos. Jūsų duomenys niekada nepalieka įrenginio.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Trečiųjų šalių licencijos';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Šaltinio kodas';
 
   @override
-  String get license => 'License';
+  String get license => 'Licencija';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT licencija';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Nepavyko išsaugoti nustatymo';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Pakeitimas atšauktas. Bandykite dar kartą.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Anuliuoti';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Elementas ištrintas';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Baigti elementai pašalinti';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Sąrašas ištrintas';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nepavyko išsaugoti';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Pakeitimo išsaugoti nepavyko. Bandykite dar kartą.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Nepavyko atidaryti vietinės saugyklos';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Jūsų duomenys vis dar yra šiame įrenginyje. Pirmiausia bandykite dar kartą. Jei kartojimas vis nepavyksta, nukopijuokite diagnostiką arba kaip paskutinę priemonę iš naujo nustatykite vietinius duomenis.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Bandyti dar kartą';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopijuoti diagnostiką';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostika nukopijuota';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Iš naujo nustatyti vietinius duomenis';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Iš naujo nustatyti vietinius duomenis?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Tai ištrins visus šio įrenginio sąrašus ir nustatymus, ir to atšaukti negalima. Jei norite pagalbos atkuriant duomenis, pirmiausia nukopijuokite diagnostiką.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong =>
+      'Pavadinimas gali būti ne ilgesnis kaip 80 simbolių';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count elementų nepavyko perskaityti',
+      one: '1 elemento nepavyko perskaityti',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Nepavyko perskaityti viso duomenų failo';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Eksportuoti neapdorotus duomenis';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Neapdoroti duomenys išsaugoti: $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Nepavyko išsaugoti neapdorotų duomenų. Bandykite dar kartą.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Nepavyko atidaryti nuorodos';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Nėra sąrašo pavadinimu \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'To elemento nebėra sąraše \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Tai ne Pandoo nuoroda';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Eksportuoti atsarginę kopiją';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Atsarginė kopija išsaugota';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Išsaugota: $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Nepavyko įrašyti atsarginės kopijos. Bandykite dar kartą.';
 
   @override
   String get importBackup => 'Importuoti atsarginę kopiją';
@@ -395,30 +399,30 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstRunSkip => 'Praleisti';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Sąrašų dar nėra';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Pradėkite sukūrę sąrašą.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Sukurti sąrašą';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Čia dar nieko nėra';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Pridėti elementą';
 
   @override
   String get noResultsTitle => 'Rezultatų nėra';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Nė vienas elementas neatitinka paieškos \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Išvalyti paiešką';
 
   @override
   String get dueDate => 'Terminas';
@@ -562,12 +566,12 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Pagrindinio ekrano valdiklis';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Valdiklis rodo';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Valdiklis atnaujinamas, kai atidaromas Pandoo arba pasikeičia jūsų sąrašai.';
 }

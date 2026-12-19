@@ -48,9 +48,9 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count 个项目',
+      one: '1 个项目',
+      zero: '无项目',
     );
     return '$_temp0';
   }
@@ -91,181 +91,179 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名称不能为空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置顶';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置顶';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '动画';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜索项目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => '重新排序列表';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => '已置顶列表';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => '更多选项';
 
   @override
-  String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+  String get pinnedBoundaryMessage => '置顶的列表始终位于顶部。使用菜单来置顶或取消置顶。';
 
   @override
-  String get about => 'About';
+  String get about => '关于';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return '版本 $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => '由 Team Super Panda 开发';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => '隐私';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo 将所有数据保存在你的设备上。没有账户、没有网络请求，也没有遥测。你的数据永远不会离开此设备。';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => '第三方许可证';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => '源代码';
 
   @override
-  String get license => 'License';
+  String get license => '许可证';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT 许可证';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => '无法保存设置';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => '更改已还原。请重试。';
 
   @override
-  String get undo => 'Undo';
+  String get undo => '撤销';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => '项目已删除';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => '已移除已完成项目';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => '列表已删除';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => '无法保存';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => '无法保存更改。请重试。';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => '无法打开本地存储';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      '你的数据仍在此设备上。请先重试。如果重试持续失败，可复制诊断信息或重置本地数据作为最后手段。';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '重试';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => '复制诊断信息';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => '已复制诊断信息';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => '重置本地数据';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => '重置本地数据？';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      '这会删除此设备上的所有列表和设置，且无法撤销。如果你需要帮助恢复数据，请先复制诊断信息。';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => '名称不能超过 80 个字符';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count 个项目无法读取',
+      one: '1 个项目无法读取',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => '无法读取整个数据文件';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => '导出原始数据';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return '原始数据已保存至 $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed => '无法保存原始数据。请重试。';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => '无法打开链接';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '没有名为“$name”的列表';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return '该项目已不在“$name”中';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => '这不是 Pandoo 链接';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => '导出备份';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => '备份已保存';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '已保存至 $path';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => '无法写入备份。请重试。';
 
   @override
   String get importBackup => '导入备份';
@@ -389,30 +387,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstRunSkip => '跳过';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => '还没有列表';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => '创建一个列表即可开始。';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => '创建列表';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => '这里还没有内容';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => '添加项目';
 
   @override
   String get noResultsTitle => '无结果';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '没有与“$query”匹配的项目';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '清除搜索';
 
   @override
   String get dueDate => '截止日期';
@@ -556,14 +554,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => '主屏幕小组件';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => '小组件显示';
 
   @override
-  String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+  String get widgetSourceHint => '小组件会在打开 Pandoo 或列表发生变化时更新。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -606,6 +603,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个项目',
+      one: '1 个项目',
+      zero: '无项目',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => '设置';
 
   @override
@@ -641,29 +650,179 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get language => '语言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名称不能为空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置顶';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置顶';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '动画';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜索项目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
+
+  @override
+  String get reorderList => '重新排序列表';
+
+  @override
+  String get pinnedList => '已置顶列表';
+
+  @override
+  String get moreOptions => '更多选项';
+
+  @override
+  String get pinnedBoundaryMessage => '置顶的列表始终位于顶部。使用菜单来置顶或取消置顶。';
+
+  @override
+  String get about => '关于';
+
+  @override
+  String versionLabel(Object version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get builtBy => '由 Team Super Panda 开发';
+
+  @override
+  String get privacy => '隐私';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo 将所有数据保存在你的设备上。没有账户、没有网络请求，也没有遥测。你的数据永远不会离开此设备。';
+
+  @override
+  String get thirdPartyLicenses => '第三方许可证';
+
+  @override
+  String get sourceCode => '源代码';
+
+  @override
+  String get license => '许可证';
+
+  @override
+  String get mitLicense => 'MIT 许可证';
+
+  @override
+  String get settingsErrorTitle => '无法保存设置';
+
+  @override
+  String get settingsErrorMessage => '更改已还原。请重试。';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get itemDeleted => '项目已删除';
+
+  @override
+  String get completedItemsRemoved => '已移除已完成项目';
+
+  @override
+  String get listDeleted => '列表已删除';
+
+  @override
+  String get storageErrorTitle => '无法保存';
+
+  @override
+  String get storageErrorMessage => '无法保存更改。请重试。';
+
+  @override
+  String get startupErrorTitle => '无法打开本地存储';
+
+  @override
+  String get startupErrorMessage =>
+      '你的数据仍在此设备上。请先重试。如果重试持续失败，可复制诊断信息或重置本地数据作为最后手段。';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get copyDiagnostics => '复制诊断信息';
+
+  @override
+  String get diagnosticsCopied => '已复制诊断信息';
+
+  @override
+  String get resetLocalData => '重置本地数据';
+
+  @override
+  String get resetConfirmTitle => '重置本地数据？';
+
+  @override
+  String get resetConfirmMessage =>
+      '这会删除此设备上的所有列表和设置，且无法撤销。如果你需要帮助恢复数据，请先复制诊断信息。';
+
+  @override
+  String get nameTooLong => '名称不能超过 80 个字符';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个项目无法读取',
+      one: '1 个项目无法读取',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => '无法读取整个数据文件';
+
+  @override
+  String get exportRawData => '导出原始数据';
+
+  @override
+  String rawDataSaved(String path) {
+    return '原始数据已保存至 $path';
+  }
+
+  @override
+  String get rawDataExportFailed => '无法保存原始数据。请重试。';
+
+  @override
+  String get deepLinkNotFoundTitle => '无法打开链接';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return '没有名为“$name”的列表';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return '该项目已不在“$name”中';
+  }
+
+  @override
+  String get deepLinkInvalid => '这不是 Pandoo 链接';
+
+  @override
+  String get exportBackup => '导出备份';
+
+  @override
+  String get backupSavedTitle => '备份已保存';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return '已保存至 $path';
+  }
+
+  @override
+  String get backupFailedMessage => '无法写入备份。请重试。';
 
   @override
   String get importBackup => '导入备份';
@@ -787,7 +946,30 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get firstRunSkip => '跳过';
 
   @override
+  String get emptyHomeTitle => '还没有列表';
+
+  @override
+  String get emptyHomeBody => '创建一个列表即可开始。';
+
+  @override
+  String get emptyHomeCta => '创建列表';
+
+  @override
+  String get emptyListTitle => '这里还没有内容';
+
+  @override
+  String get emptyListCta => '添加项目';
+
+  @override
   String get noResultsTitle => '无结果';
+
+  @override
+  String noResultsMessage(Object query) {
+    return '没有与“$query”匹配的项目';
+  }
+
+  @override
+  String get clearSearch => '清除搜索';
 
   @override
   String get dueDate => '截止日期';
@@ -929,6 +1111,15 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => '主屏幕小组件';
+
+  @override
+  String get widgetSourceLabel => '小组件显示';
+
+  @override
+  String get widgetSourceHint => '小组件会在打开 Pandoo 或列表发生变化时更新。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -971,6 +1162,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目',
+      one: '1 個項目',
+      zero: '無項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => '設定';
 
   @override
@@ -1006,29 +1209,179 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get language => '語言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名稱不可為空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置頂';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置頂';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '動畫';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜尋項目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
+
+  @override
+  String get reorderList => '重新排序清單';
+
+  @override
+  String get pinnedList => '已置頂清單';
+
+  @override
+  String get moreOptions => '更多選項';
+
+  @override
+  String get pinnedBoundaryMessage => '置頂的清單會保持在最上方。使用選單來置頂或取消置頂。';
+
+  @override
+  String get about => '關於';
+
+  @override
+  String versionLabel(Object version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get builtBy => '由 Team Super Panda 開發';
+
+  @override
+  String get privacy => '私隱';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo 會將所有資料儲存在你的裝置上。沒有帳戶、沒有網絡請求，也沒有遙測。你的資料永遠不會離開此裝置。';
+
+  @override
+  String get thirdPartyLicenses => '第三方授權';
+
+  @override
+  String get sourceCode => '原始碼';
+
+  @override
+  String get license => '授權';
+
+  @override
+  String get mitLicense => 'MIT 授權';
+
+  @override
+  String get settingsErrorTitle => '無法儲存設定';
+
+  @override
+  String get settingsErrorMessage => '變更已還原。請再試一次。';
+
+  @override
+  String get undo => '復原';
+
+  @override
+  String get itemDeleted => '項目已刪除';
+
+  @override
+  String get completedItemsRemoved => '已移除已完成項目';
+
+  @override
+  String get listDeleted => '清單已刪除';
+
+  @override
+  String get storageErrorTitle => '無法儲存';
+
+  @override
+  String get storageErrorMessage => '無法儲存變更。請再試一次。';
+
+  @override
+  String get startupErrorTitle => '無法開啟本機儲存空間';
+
+  @override
+  String get startupErrorMessage =>
+      '你的資料仍在此裝置上。請先再試一次。如果重試持續失敗，可複製診斷資料或重設本機資料作為最後手段。';
+
+  @override
+  String get retry => '再試一次';
+
+  @override
+  String get copyDiagnostics => '複製診斷資料';
+
+  @override
+  String get diagnosticsCopied => '已複製診斷資料';
+
+  @override
+  String get resetLocalData => '重設本機資料';
+
+  @override
+  String get resetConfirmTitle => '重設本機資料？';
+
+  @override
+  String get resetConfirmMessage =>
+      '這會刪除此裝置上的所有清單和設定，且無法復原。如果你需要協助救援資料，請先複製診斷資料。';
+
+  @override
+  String get nameTooLong => '名稱不可超過 80 個字元';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目無法讀取',
+      one: '1 個項目無法讀取',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => '無法讀取整個資料檔案';
+
+  @override
+  String get exportRawData => '匯出原始資料';
+
+  @override
+  String rawDataSaved(String path) {
+    return '原始資料已儲存至 $path';
+  }
+
+  @override
+  String get rawDataExportFailed => '無法儲存原始資料。請再試一次。';
+
+  @override
+  String get deepLinkNotFoundTitle => '無法開啟連結';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return '沒有名為「$name」的清單';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return '該項目已不在「$name」中';
+  }
+
+  @override
+  String get deepLinkInvalid => '這不是 Pandoo 連結';
+
+  @override
+  String get exportBackup => '匯出備份';
+
+  @override
+  String get backupSavedTitle => '備份已儲存';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return '已儲存至 $path';
+  }
+
+  @override
+  String get backupFailedMessage => '無法寫入備份。請再試一次。';
 
   @override
   String get importBackup => '匯入備份';
@@ -1152,7 +1505,30 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
+  String get emptyHomeTitle => '還沒有清單';
+
+  @override
+  String get emptyHomeBody => '建立清單即可開始。';
+
+  @override
+  String get emptyHomeCta => '建立清單';
+
+  @override
+  String get emptyListTitle => '這裡還沒有內容';
+
+  @override
+  String get emptyListCta => '新增項目';
+
+  @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String noResultsMessage(Object query) {
+    return '沒有符合「$query」的項目';
+  }
+
+  @override
+  String get clearSearch => '清除搜尋';
 
   @override
   String get dueDate => '截止日期';
@@ -1294,6 +1670,15 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => '主畫面小工具';
+
+  @override
+  String get widgetSourceLabel => '小工具顯示';
+
+  @override
+  String get widgetSourceHint => '小工具會在開啟 Pandoo 或清單變更時更新。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1336,6 +1721,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get clean => '清除';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目',
+      one: '1 個項目',
+      zero: '無項目',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => '設定';
 
   @override
@@ -1371,29 +1768,179 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get language => '語言';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名稱不可為空';
 
   @override
-  String get pin => 'Pin';
+  String get pin => '置頂';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置頂';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => '動畫';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => '搜尋項目...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '已完成：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完成：$title';
   }
+
+  @override
+  String get reorderList => '重新排序清單';
+
+  @override
+  String get pinnedList => '已置頂清單';
+
+  @override
+  String get moreOptions => '更多選項';
+
+  @override
+  String get pinnedBoundaryMessage => '置頂的清單會保持在最上方。使用選單來置頂或取消置頂。';
+
+  @override
+  String get about => '關於';
+
+  @override
+  String versionLabel(Object version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get builtBy => '由 Team Super Panda 開發';
+
+  @override
+  String get privacy => '隱私';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo 會將所有資料儲存在你的裝置上。沒有帳戶、沒有網路請求，也沒有遙測。你的資料永遠不會離開此裝置。';
+
+  @override
+  String get thirdPartyLicenses => '第三方授權';
+
+  @override
+  String get sourceCode => '原始碼';
+
+  @override
+  String get license => '授權';
+
+  @override
+  String get mitLicense => 'MIT 授權';
+
+  @override
+  String get settingsErrorTitle => '無法儲存設定';
+
+  @override
+  String get settingsErrorMessage => '變更已還原。請再試一次。';
+
+  @override
+  String get undo => '復原';
+
+  @override
+  String get itemDeleted => '項目已刪除';
+
+  @override
+  String get completedItemsRemoved => '已移除已完成項目';
+
+  @override
+  String get listDeleted => '清單已刪除';
+
+  @override
+  String get storageErrorTitle => '無法儲存';
+
+  @override
+  String get storageErrorMessage => '無法儲存變更。請再試一次。';
+
+  @override
+  String get startupErrorTitle => '無法開啟本機儲存空間';
+
+  @override
+  String get startupErrorMessage =>
+      '你的資料仍在此裝置上。請先再試一次。如果重試持續失敗，可複製診斷資料或重設本機資料作為最後手段。';
+
+  @override
+  String get retry => '再試一次';
+
+  @override
+  String get copyDiagnostics => '複製診斷資料';
+
+  @override
+  String get diagnosticsCopied => '已複製診斷資料';
+
+  @override
+  String get resetLocalData => '重設本機資料';
+
+  @override
+  String get resetConfirmTitle => '重設本機資料？';
+
+  @override
+  String get resetConfirmMessage =>
+      '這會刪除此裝置上的所有清單和設定，且無法復原。如果你需要協助救援資料，請先複製診斷資料。';
+
+  @override
+  String get nameTooLong => '名稱不可超過 80 個字元';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個項目無法讀取',
+      one: '1 個項目無法讀取',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => '無法讀取整個資料檔案';
+
+  @override
+  String get exportRawData => '匯出原始資料';
+
+  @override
+  String rawDataSaved(String path) {
+    return '原始資料已儲存至 $path';
+  }
+
+  @override
+  String get rawDataExportFailed => '無法儲存原始資料。請再試一次。';
+
+  @override
+  String get deepLinkNotFoundTitle => '無法開啟連結';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return '沒有名為「$name」的清單';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return '該項目已不在「$name」中';
+  }
+
+  @override
+  String get deepLinkInvalid => '這不是 Pandoo 連結';
+
+  @override
+  String get exportBackup => '匯出備份';
+
+  @override
+  String get backupSavedTitle => '備份已儲存';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return '已儲存至 $path';
+  }
+
+  @override
+  String get backupFailedMessage => '無法寫入備份。請再試一次。';
 
   @override
   String get importBackup => '匯入備份';
@@ -1517,7 +2064,30 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get firstRunSkip => '略過';
 
   @override
+  String get emptyHomeTitle => '還沒有清單';
+
+  @override
+  String get emptyHomeBody => '建立清單即可開始。';
+
+  @override
+  String get emptyHomeCta => '建立清單';
+
+  @override
+  String get emptyListTitle => '這裡還沒有內容';
+
+  @override
+  String get emptyListCta => '新增項目';
+
+  @override
   String get noResultsTitle => '沒有結果';
+
+  @override
+  String noResultsMessage(Object query) {
+    return '沒有符合「$query」的項目';
+  }
+
+  @override
+  String get clearSearch => '清除搜尋';
 
   @override
   String get dueDate => '截止日期';
@@ -1659,4 +2229,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => '主畫面小工具';
+
+  @override
+  String get widgetSourceLabel => '小工具顯示';
+
+  @override
+  String get widgetSourceHint => '小工具會在開啟 Pandoo 或清單變更時更新。';
 }

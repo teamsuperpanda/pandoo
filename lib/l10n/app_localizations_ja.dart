@@ -48,9 +48,9 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count件のアイテム',
+      one: '1件のアイテム',
+      zero: 'アイテムなし',
     );
     return '$_temp0';
   }
@@ -91,181 +91,180 @@ class AppLocalizationsJa extends AppLocalizations {
   String get language => '言語';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => '名前を空にすることはできません';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ピン留め';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'ピン留めを解除';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'アニメーション';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'アイテムを検索...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return '完了：$title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return '未完了：$title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'リストを並べ替え';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'ピン留めしたリスト';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'その他のオプション';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'ピン留めしたリストは常に一番上に表示されます。メニューからピン留めまたは解除できます。';
 
   @override
-  String get about => 'About';
+  String get about => 'アプリについて';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'バージョン $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda による開発';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'プライバシー';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo はすべてのデータを端末内に保存します。アカウント、ネットワークリクエスト、テレメトリはありません。データが端末の外に出ることはありません。';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'サードパーティライセンス';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'ソースコード';
 
   @override
-  String get license => 'License';
+  String get license => 'ライセンス';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT ライセンス';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => '設定を保存できませんでした';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => '変更は元に戻されました。もう一度お試しください。';
 
   @override
-  String get undo => 'Undo';
+  String get undo => '元に戻す';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'アイテムを削除しました';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => '完了したアイテムを削除しました';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'リストを削除しました';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => '保存できませんでした';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => '変更を保存できませんでした。もう一度お試しください。';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'ローカルストレージを開けませんでした';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'データはこの端末に残っています。まずは再試行してください。再試行しても失敗する場合は、最後の手段として診断情報をコピーするか、ローカルデータをリセットしてください。';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '再試行';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => '診断情報をコピー';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => '診断情報をコピーしました';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'ローカルデータをリセット';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'ローカルデータをリセットしますか？';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'この端末上のすべてのリストと設定が削除され、元に戻せません。データの復旧のサポートが必要な場合は、先に診断情報をコピーしてください。';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => '名前は 80 文字以内で入力してください';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count件のアイテムを読み込めませんでした',
+      one: '1件のアイテムを読み込めませんでした',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'データファイル全体を読み込めませんでした';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => '生データをエクスポート';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return '生データを $path に保存しました';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed => '生データを保存できませんでした。もう一度お試しください。';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'リンクを開けませんでした';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '「$name」というリストはありません';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'そのアイテムは「$name」にありません';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'これは Pandoo のリンクではありません';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'バックアップをエクスポート';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'バックアップを保存しました';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path に保存しました';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'バックアップを書き込めませんでした。もう一度お試しください。';
 
   @override
   String get importBackup => 'バックアップをインポート';
@@ -392,30 +391,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstRunSkip => 'スキップ';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'リストはまだありません';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'リストを作成して始めましょう。';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'リストを作成';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'まだ何もありません';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'アイテムを追加';
 
   @override
   String get noResultsTitle => '結果なし';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '「$query」に一致するアイテムはありません';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '検索をクリア';
 
   @override
   String get dueDate => '期日';
@@ -559,12 +558,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'ホーム画面ウィジェット';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'ウィジェットの表示';
 
   @override
-  String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+  String get widgetSourceHint => 'ウィジェットは Pandoo を開いたとき、またはリストが変更されたときに更新されます。';
 }

@@ -49,9 +49,9 @@ class AppLocalizationsSq extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count artikuj',
+      one: '1 artikull',
+      zero: 'Nuk ka artikuj',
     );
     return '$_temp0';
   }
@@ -92,181 +92,183 @@ class AppLocalizationsSq extends AppLocalizations {
   String get language => 'Gjuha';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Emri nuk mund të jetë bosh';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fikso';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Hiq fiksimin';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animacion';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Kërko artikuj...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Përfunduar: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'E papërfunduar: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Rirendit listën';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Listë e fiksuar';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Më shumë opsione';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Listat e fiksuara qëndrojnë në krye. Përdorni menynë për t\'i fiksuar ose për t\'u hequr fiksimin.';
 
   @override
-  String get about => 'About';
+  String get about => 'Rreth aplikacionit';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versioni $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Ndërtuar nga ekipi Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privatësia';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo ruan gjithçka në pajisjen tënde. Nuk ka llogari, kërkesa rrjeti ose telemetri. Të dhënat e tua nuk largohen kurrë nga pajisja.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Licencat e palëve të treta';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Kodi burim';
 
   @override
-  String get license => 'License';
+  String get license => 'Licenca';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Licenca MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Cilësimi nuk u ruajt';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Ndryshimi u kthye mbrapsht. Provo përsëri.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Zhbëj';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Artikulli u fshi';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Artikujt e përfunduar u hoqën';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Lista u fshi';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nuk u ruajt';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => 'Ndryshimi nuk u ruajt. Provo përsëri.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Ruajtja lokale nuk u hap';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Të dhënat e tua janë ende në këtë pajisje. Provo përsëri së pari. Nëse përpjekjet e përsëritura vazhdojnë të dështojnë, kopjo diagnostikën ose rivendos të dhënat lokale si zgjidhje të fundit.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Provo përsëri';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopjo diagnostikën';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostika u kopjua';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Rivendos të dhënat lokale';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Rivendos të dhënat lokale?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Kjo fshin çdo listë dhe cilësim në këtë pajisje dhe nuk mund të zhbëhet. Kopjo diagnostikën së pari nëse dëshiron ndihmë për rikuperimin e të dhënave.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Emri duhet të ketë 80 karaktere ose më pak';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count artikuj nuk u lexuan',
+      one: '1 artikull nuk u lexua',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'I gjithë skedari i të dhënave nuk u lexua';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Eksporto të dhënat e papërpunuara';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Të dhënat e papërpunuara u ruajtën në $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Të dhënat e papërpunuara nuk u ruajtën. Provo përsëri.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Lidhja nuk u hap';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Nuk ka listë me emrin \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Ai artikull nuk ndodhet më në \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Kjo nuk është një lidhje Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Eksporto kopjen rezervë';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Kopja rezervë u ruajt';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'U ruajt në $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Kopja rezervë nuk u shkrua. Provo përsëri.';
 
   @override
   String get importBackup => 'Importo kopje rezervë';
@@ -395,30 +397,30 @@ class AppLocalizationsSq extends AppLocalizations {
   String get firstRunSkip => 'Kalo';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Ende nuk ka lista';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Krijo një listë për të filluar.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Krijo një listë';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Ende nuk ka asgjë këtu';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Shto një artikull';
 
   @override
   String get noResultsTitle => 'Nuk ka rezultate';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Asnjë artikull nuk përputhet me \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Pastro kërkimin';
 
   @override
   String get dueDate => 'Data e afatit';
@@ -562,12 +564,12 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Miniaplikacioni në ekranin bazë';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Miniaplikacioni shfaq';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Miniaplikacioni përditësohet kur hapet Pandoo ose kur ndryshojnë listat e tua.';
 }

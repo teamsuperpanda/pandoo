@@ -48,9 +48,9 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count öğe',
+      one: '1 öğe',
+      zero: 'Öğe yok',
     );
     return '$_temp0';
   }
@@ -91,181 +91,181 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language => 'Dil';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Ad boş olamaz';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Sabitle';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Sabitlemeyi kaldır';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasyon';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Öğeleri ara...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Tamamlandı: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Tamamlanmadı: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Listeyi yeniden sırala';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Sabitlenmiş liste';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Diğer seçenekler';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Sabitlenen listeler en üstte kalır. Sabitlemek veya sabitlemeyi kaldırmak için menüyü kullanın.';
 
   @override
-  String get about => 'About';
+  String get about => 'Hakkında';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Sürüm $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda tarafından yapıldı';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Gizlilik';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo her şeyi cihazınızda saklar. Hesap, ağ isteği ve telemetri yoktur. Verileriniz cihazı asla terk etmez.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Üçüncü taraf lisansları';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Kaynak kodu';
 
   @override
-  String get license => 'License';
+  String get license => 'Lisans';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT Lisansı';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Ayar kaydedilemedi';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Değişiklik geri alındı. Tekrar deneyin.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Geri al';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Öğe silindi';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Tamamlanan öğeler kaldırıldı';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Liste silindi';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Kaydedilemedi';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => 'Değişiklik kaydedilemedi. Tekrar deneyin.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Yerel depolama açılamadı';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Verileriniz hâlâ bu cihazda. Önce tekrar deneyin. Tekrar denemek sürekli başarısız olursa tanılamayı kopyalayın veya son çare olarak yerel verileri sıfırlayın.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Tekrar dene';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Tanılamayı kopyala';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Tanılama kopyalandı';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Yerel verileri sıfırla';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Yerel veriler sıfırlansın mı?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Bu işlem bu cihazdaki tüm listeleri ve ayarları siler ve geri alınamaz. Verilerin kurtarılması için yardım istiyorsanız önce tanılamayı kopyalayın.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Ad en fazla 80 karakter olmalıdır';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count öğe okunamadı',
+      one: '1 öğe okunamadı',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Veri dosyasının tamamı okunamadı';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Ham verileri dışa aktar';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Ham veriler $path konumuna kaydedildi';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Ham veriler kaydedilemedi. Tekrar deneyin.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Bağlantı açılamadı';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" adlı liste yok';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Bu öğe artık \"$name\" içinde değil';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Bu bir Pandoo bağlantısı değil';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Yedeği dışa aktar';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Yedek kaydedildi';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path konumuna kaydedildi';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'Yedek yazılamadı. Tekrar deneyin.';
 
   @override
   String get importBackup => 'Yedeği içe aktar';
@@ -393,30 +393,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstRunSkip => 'Atla';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Henüz liste yok';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Başlamak için bir liste oluşturun.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Liste oluştur';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Burada henüz bir şey yok';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Öğe ekle';
 
   @override
   String get noResultsTitle => 'Sonuç yok';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" ile eşleşen öğe yok';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Aramayı temizle';
 
   @override
   String get dueDate => 'Bitiş tarihi';
@@ -560,12 +560,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Ana ekran widget\'ı';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget gösterir';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widget, Pandoo açıldığında veya listeleriniz değiştiğinde güncellenir.';
 }
