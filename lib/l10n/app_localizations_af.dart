@@ -51,7 +51,7 @@ class AppLocalizationsAf extends AppLocalizations {
       locale: localeName,
       other: '$count items',
       one: '1 item',
-      zero: 'No items',
+      zero: 'Geen items',
     );
     return '$_temp0';
   }
@@ -92,181 +92,184 @@ class AppLocalizationsAf extends AppLocalizations {
   String get language => 'Taal';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Naam kan nie leeg wees nie';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Vaspen';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Losmaak';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasie';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Soek items...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Voltooi: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nie voltooi nie: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Herrangskik lys';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Vasgepende lys';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Meer opsies';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Vasgepende lyste bly bo. Gebruik die kieslys om vas te pen of los te maak.';
 
   @override
-  String get about => 'About';
+  String get about => 'Aangaande';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Weergawe $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Gebou deur Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privaatheid';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo stoor alles op jou toestel. Daar is geen rekeninge, geen netwerkversoeke en geen telemetrie nie. Jou data verlaat nooit die toestel nie.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Derde-party-lisensies';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Bronkode';
 
   @override
-  String get license => 'License';
+  String get license => 'Lisensie';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT-lisensie';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Kon nie instelling stoor nie';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Die verandering is teruggedraai. Probeer weer.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Maak ongedaan';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Item uitgevee';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Voltooide items verwyder';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Lys uitgevee';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Kon nie stoor nie';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Die verandering kon nie gestoor word nie. Probeer weer.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Kon nie plaaslike berging oopmaak nie';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Jou data is steeds op hierdie toestel. Probeer eers weer. As dit aanhou misluk, kopieer die diagnostiek of stel plaaslike data as laaste uitweg terug.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Probeer weer';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopieer diagnostiek';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostiek gekopieer';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Stel plaaslike data terug';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Plaaslike data terugstel?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Dit vee elke lys en instelling op hierdie toestel uit en kan nie ongedaan gemaak word nie. Kopieer eers die diagnostiek as jy hulp wil met die herstel van die data.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Naam moet 80 karakters of minder wees';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count items kon nie gelees word nie',
+      one: '1 item kon nie gelees word nie',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Die hele datalêer kon nie gelees word nie';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Voer rou data uit';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Rou data gestoor in $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Kon nie die rou data stoor nie. Probeer weer.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Kon nie skakel oopmaak nie';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Geen lys met die naam \"$name\" nie';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Daardie item is nie meer in \"$name\" nie';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Dit is nie \'n Pandoo-skakel nie';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Voer rugsteun uit';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Rugsteun gestoor';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Gestoor in $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Die rugsteun kon nie geskryf word nie. Probeer weer.';
 
   @override
   String get importBackup => 'Voer rugsteun in';
@@ -396,30 +399,30 @@ class AppLocalizationsAf extends AppLocalizations {
   String get firstRunSkip => 'Slaan oor';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Nog geen lyste nie';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Skep \'n lys om te begin.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Skep \'n lys';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Nog niks hier nie';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Voeg \'n item by';
 
   @override
   String get noResultsTitle => 'Geen resultate';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Geen items stem ooreen met \"$query\" nie';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Vee soektog uit';
 
   @override
   String get dueDate => 'Sperdatum';
@@ -564,12 +567,12 @@ class AppLocalizationsAf extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Tuisblad-widget';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget wys';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Die widget word opgedateer wanneer Pandoo oopmaak of jou lyste verander.';
 }

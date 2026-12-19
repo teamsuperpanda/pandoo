@@ -49,9 +49,9 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count item',
       one: '1 item',
-      zero: 'No items',
+      zero: 'Tidak ada item',
     );
     return '$_temp0';
   }
@@ -92,181 +92,182 @@ class AppLocalizationsId extends AppLocalizations {
   String get language => 'Bahasa';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Nama tidak boleh kosong';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Sematkan';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Lepas sematan';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animasi';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Cari item...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Selesai: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Belum selesai: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Urutkan ulang daftar';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Daftar disematkan';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Opsi lainnya';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Daftar yang disematkan tetap di atas. Gunakan menu untuk menyematkan atau melepas sematan.';
 
   @override
-  String get about => 'About';
+  String get about => 'Tentang';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versi $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Dibuat oleh Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privasi';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo menyimpan semuanya di perangkat Anda. Tidak ada akun, tidak ada permintaan jaringan, dan tidak ada telemetri. Data Anda tidak pernah meninggalkan perangkat.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Lisensi pihak ketiga';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Kode sumber';
 
   @override
-  String get license => 'License';
+  String get license => 'Lisensi';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Lisensi MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Tidak dapat menyimpan pengaturan';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Perubahan telah dikembalikan. Coba lagi.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Urungkan';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Item dihapus';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Item selesai dihapus';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Daftar dihapus';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Tidak dapat menyimpan';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Perubahan tidak dapat disimpan. Coba lagi.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Penyimpanan lokal tidak dapat dibuka';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Data Anda masih ada di perangkat ini. Coba lagi dulu. Jika mencoba lagi terus gagal, salin diagnostik atau reset data lokal sebagai upaya terakhir.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Coba lagi';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Salin diagnostik';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostik disalin';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Reset data lokal';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Reset data lokal?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Ini menghapus semua daftar dan pengaturan di perangkat ini dan tidak dapat dibatalkan. Salin diagnostik terlebih dahulu jika Anda ingin bantuan memulihkan data.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Nama harus 80 karakter atau kurang';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count item tidak dapat dibaca',
+      one: '1 item tidak dapat dibaca',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Seluruh file data tidak dapat dibaca';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Ekspor data mentah';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Data mentah disimpan ke $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Tidak dapat menyimpan data mentah. Coba lagi.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Tidak dapat membuka tautan';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Tidak ada daftar bernama \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Item tersebut tidak lagi ada di \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Itu bukan tautan Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Ekspor cadangan';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Cadangan disimpan';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Disimpan ke $path';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'Cadangan tidak dapat ditulis. Coba lagi.';
 
   @override
   String get importBackup => 'Impor cadangan';
@@ -394,30 +395,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get firstRunSkip => 'Lewati';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Belum ada daftar';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Buat daftar untuk memulai.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Buat daftar';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Belum ada apa pun di sini';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Tambah item';
 
   @override
   String get noResultsTitle => 'Tidak ada hasil';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Tidak ada item yang cocok dengan \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Hapus pencarian';
 
   @override
   String get dueDate => 'Tenggat waktu';
@@ -561,12 +562,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Widget layar utama';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget menampilkan';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widget diperbarui saat Pandoo dibuka atau daftar Anda berubah.';
 }
