@@ -48,9 +48,9 @@ class AppLocalizationsHr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count stavki',
+      one: '1 stavka',
+      zero: 'Nema stavki',
     );
     return '$_temp0';
   }
@@ -116,156 +116,159 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Promijeni redoslijed popisa';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Prikvačeni popis';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Više opcija';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Prikvačeni popisi ostaju na vrhu. Upotrijebite izbornik za prikvačivanje ili otkvačivanje.';
 
   @override
-  String get about => 'About';
+  String get about => 'O aplikaciji';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Verzija $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Izradio tim Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privatnost';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo sve pohranjuje na ovom uređaju. Nema računa, mrežnih zahtjeva ni telemetrije. Vaši podaci nikada ne napuštaju uređaj.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Licence trećih strana';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Izvorni kod';
 
   @override
-  String get license => 'License';
+  String get license => 'Licenca';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT licenca';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Postavku nije bilo moguće spremiti';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Promjena je vraćena. Pokušaj ponovno.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Poništi';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Stavka izbrisana';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Završene stavke uklonjene';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Popis izbrisan';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nije bilo moguće spremiti';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Promjenu nije bilo moguće spremiti. Pokušaj ponovno.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Nije bilo moguće otvoriti lokalnu pohranu';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Vaši podaci i dalje su na ovom uređaju. Najprije pokušajte ponovno. Ako ponovni pokušaji stalno ne uspijevaju, kopirajte dijagnostiku ili kao posljednju mjeru resetirajte lokalne podatke.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Pokušaj ponovno';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopiraj dijagnostiku';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Dijagnostika kopirana';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Resetiraj lokalne podatke';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Resetirati lokalne podatke?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Ovo briše sve popise i postavke na ovom uređaju i ne može se poništiti. Prvo kopirajte dijagnostiku ako želite pomoć pri oporavku podataka.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Naziv može imati najviše 80 znakova';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: 'Nije bilo moguće pročitati $count stavki',
+      one: 'Nije bilo moguće pročitati 1 stavku',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox =>
+      'Cijelu datoteku podataka nije bilo moguće pročitati';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Izvezi sirove podatke';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Sirovi podaci spremljeni u $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Sirove podatke nije bilo moguće spremiti. Pokušaj ponovno.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Nije bilo moguće otvoriti poveznicu';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Nema popisa s nazivom \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Ta stavka više nije u \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Ovo nije Pandoo poveznica';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Izvezi sigurnosnu kopiju';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Sigurnosna kopija spremljena';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Spremljeno u $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Sigurnosnu kopiju nije bilo moguće zapisati. Pokušaj ponovno.';
 
   @override
   String get importBackup => 'Uvezi sigurnosnu kopiju';
@@ -395,30 +398,30 @@ class AppLocalizationsHr extends AppLocalizations {
   String get firstRunSkip => 'Preskoči';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Još nema popisa';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Izradite popis da biste počeli.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Izradi popis';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Ovdje još nema ničega';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Dodaj stavku';
 
   @override
   String get noResultsTitle => 'Nema rezultata';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Nijedna stavka ne odgovara \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Očisti pretragu';
 
   @override
   String get dueDate => 'Rok dospijeća';
@@ -562,12 +565,12 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Widget na početnom zaslonu';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget prikazuje';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widget se ažurira kada se Pandoo otvori ili kada se vaši popisi promijene.';
 }

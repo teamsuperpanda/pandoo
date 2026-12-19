@@ -35,16 +35,28 @@ SPDX header:
 or add the file to the matching `[[annotations]]` block in `REUSE.toml`.
 Code is MIT, bundled artwork is CC BY 4.0, and the Inter font is OFL-1.1.
 
-## Localization gate
+## Translations
 
-`flutter gen-l10n` writes `lib/l10n/untranslated.json`. CI runs
-`dart run tool/check_l10n.dart`, which fails when a key is missing in a locale
-and is not already recorded in `tool/l10n_baseline.json`.
+All ARB files under `lib/l10n` translate every key in `app_en.arb`.
+Community translation PRs are welcome and can target a single locale:
 
-- Add new keys to `app_en.arb` and translate them in the ARB files.
-- If you cannot translate yet, add the pair to the baseline in the same PR and
-  say why in the PR body. Do not expand the baseline silently.
-- Removing entries from the baseline is always welcome.
+1. Edit `lib/l10n/app_<locale>.arb` (the file name uses the locale code, e.g.
+   `app_iw.arb` for Hebrew).
+2. Keep every placeholder (`{path}`, `{name}`, `{query}`, `{version}`,
+   `{count}`) and ICU plural block (`{count, plural, ...}`) intact; translate
+   only the readable text.
+3. Run `flutter gen-l10n && dart run tool/check_l10n.dart` and commit the
+   regenerated `lib/l10n/app_localizations*.dart` files.
+4. Open one PR per locale (or a small set of related locales) and name the
+   locale in the title.
+
+English copy lives in `app_en.arb`. A PR that adds an English string must add
+its translation to every ARB in the same change. `flutter gen-l10n` writes
+`lib/l10n/untranslated.json`, and CI runs `dart run tool/check_l10n.dart`,
+which fails on any key missing from a locale. If a translation is genuinely
+not possible yet, record the gap in `tool/l10n_baseline.json` in the same PR
+and explain why in the PR body. The baseline is currently empty; removing
+entries is always welcome, and do not expand it silently.
 
 ## Manual adapter workflow
 

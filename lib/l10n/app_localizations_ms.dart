@@ -49,9 +49,9 @@ class AppLocalizationsMs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
+      other: '$count item',
       one: '1 item',
-      zero: 'No items',
+      zero: 'Tiada item',
     );
     return '$_temp0';
   }
@@ -117,156 +117,157 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Susun semula senarai';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Senarai dipin';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Pilihan lain';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Senarai yang dipin kekal di atas. Gunakan menu untuk memin atau menyahpin.';
 
   @override
-  String get about => 'About';
+  String get about => 'Perihal';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versi $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Dibina oleh Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privasi';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo menyimpan semuanya pada peranti anda. Tiada akaun, tiada permintaan rangkaian dan tiada telemetri. Data anda tidak pernah meninggalkan peranti.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Lesen pihak ketiga';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Kod sumber';
 
   @override
-  String get license => 'License';
+  String get license => 'Lesen';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Lesen MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Tidak dapat menyimpan tetapan';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Perubahan telah dikembalikan. Cuba lagi.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Buat asal';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Item dipadam';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Item selesai dibuang';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Senarai dipadam';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Tidak dapat menyimpan';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Perubahan tidak dapat disimpan. Cuba lagi.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Storan setempat tidak dapat dibuka';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Data anda masih ada pada peranti ini. Cuba lagi dahulu. Jika cubaan berulang masih gagal, salin diagnostik atau set semula data setempat sebagai jalan terakhir.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Cuba lagi';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Salin diagnostik';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostik disalin';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Set semula data setempat';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Set semula data setempat?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Ini memadamkan setiap senarai dan tetapan pada peranti ini dan tidak boleh dibatalkan. Salin diagnostik dahulu jika anda mahu bantuan memulihkan data.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Nama mesti 80 aksara atau kurang';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count item tidak dapat dibaca',
+      one: '1 item tidak dapat dibaca',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Keseluruhan fail data tidak dapat dibaca';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Eksport data mentah';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Data mentah disimpan ke $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Tidak dapat menyimpan data mentah. Cuba lagi.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Tidak dapat membuka pautan';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Tiada senarai bernama \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Item tersebut tiada lagi dalam \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Itu bukan pautan Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Eksport sandaran';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Sandaran disimpan';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Disimpan ke $path';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'Sandaran tidak dapat ditulis. Cuba lagi.';
 
   @override
   String get importBackup => 'Import sandaran';
@@ -394,30 +395,30 @@ class AppLocalizationsMs extends AppLocalizations {
   String get firstRunSkip => 'Langkau';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Belum ada senarai';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Cipta senarai untuk bermula.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Cipta senarai';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Belum ada apa-apa di sini';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Tambah item';
 
   @override
   String get noResultsTitle => 'Tiada hasil';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Tiada item sepadan dengan \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Kosongkan carian';
 
   @override
   String get dueDate => 'Tarikh akhir';
@@ -561,12 +562,12 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Widget skrin utama';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget menunjukkan';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widget dikemas kini apabila Pandoo dibuka atau senarai anda berubah.';
 }

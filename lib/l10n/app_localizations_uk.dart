@@ -49,9 +49,9 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count елементів',
+      one: '1 елемент',
+      zero: 'Немає елементів',
     );
     return '$_temp0';
   }
@@ -117,156 +117,158 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Змінити порядок списку';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Закріплений список';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Більше параметрів';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Закріплені списки завжди вгорі. Закріпіть або відкріпіть їх через меню.';
 
   @override
-  String get about => 'About';
+  String get about => 'Про програму';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Версія $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Створено командою Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Конфіденційність';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo зберігає всі дані на вашому пристрої. Тут немає облікових записів, мережевих запитів чи телеметрії. Ваші дані ніколи не покидають пристрій.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Ліцензії сторонніх компонентів';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Вихідний код';
 
   @override
-  String get license => 'License';
+  String get license => 'Ліцензія';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Ліцензія MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Не вдалося зберегти налаштування';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Зміну скасовано. Спробуйте ще раз.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Відмінити';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Елемент видалено';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Завершені елементи видалено';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Список видалено';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Не вдалося зберегти';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Не вдалося зберегти зміну. Спробуйте ще раз.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Не вдалося відкрити локальне сховище';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Ваші дані все ще на цьому пристрої. Спершу повторіть спробу. Якщо повторні спроби не допомагають, скопіюйте діагностику або в крайньому разі скиньте локальні дані.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Повторити';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Копіювати діагностику';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Діагностику скопійовано';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Скинути локальні дані';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Скинути локальні дані?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Це видалить усі списки й налаштування на цьому пристрої, і скасувати це буде неможливо. Спершу скопіюйте діагностику, якщо хочете отримати допомогу з відновленням даних.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Назва має містити не більше 80 символів';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count елементів не вдалося прочитати',
+      one: '1 елемент не вдалося прочитати',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Не вдалося прочитати весь файл даних';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Експортувати необроблені дані';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Необроблені дані збережено в $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Не вдалося зберегти необроблені дані. Спробуйте ще раз.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Не вдалося відкрити посилання';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Немає списку з назвою \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Цього елемента більше немає в \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Це не посилання Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Експортувати резервну копію';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Резервну копію збережено';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Збережено в $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Не вдалося записати резервну копію. Спробуйте ще раз.';
 
   @override
   String get importBackup => 'Імпортувати резервну копію';
@@ -395,30 +397,30 @@ class AppLocalizationsUk extends AppLocalizations {
   String get firstRunSkip => 'Пропустити';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Списків ще немає';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Створіть список, щоб почати.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Створити список';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Тут ще нічого немає';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Додати елемент';
 
   @override
   String get noResultsTitle => 'Немає результатів';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Немає елементів, що відповідають \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Очистити пошук';
 
   @override
   String get dueDate => 'Термін';
@@ -562,12 +564,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Віджет на головному екрані';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Віджет показує';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Віджет оновлюється, коли відкривається Pandoo або змінюються ваші списки.';
 }

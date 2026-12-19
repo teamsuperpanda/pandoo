@@ -49,9 +49,9 @@ class AppLocalizationsAz extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count element',
+      one: '1 element',
+      zero: 'Element yoxdur',
     );
     return '$_temp0';
   }
@@ -117,156 +117,159 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Siyahının sırasını dəyiş';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Bərkidilmiş siyahı';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Daha çox seçim';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Bərkidilmiş siyahılar yuxarıda qalır. Bərkitmək və ya bərkidilməsini aradan qaldırmaq üçün menyudan istifadə edin.';
 
   @override
-  String get about => 'About';
+  String get about => 'Haqqında';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versiya $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda tərəfindən hazırlanmışdır';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Məxfilik';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo hər şeyi cihazınızda saxlayır. Hesablar, şəbəkə sorğuları və telemetriya yoxdur. Məlumatlarınız heç vaxt cihazdan çıxmır.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Üçüncü tərəf lisenziyaları';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Mənbə kodu';
 
   @override
-  String get license => 'License';
+  String get license => 'Lisenziya';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT Lisenziyası';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Parametri yadda saxlamaq alınmadı';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Dəyişiklik geri qaytarıldı. Yenidən cəhd edin.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Geri al';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Element silindi';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Tamamlanmış elementlər silindi';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Siyahı silindi';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Yadda saxlamaq alınmadı';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Dəyişikliyi yadda saxlamaq alınmadı. Yenidən cəhd edin.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Yerli yaddaş açıla bilmədi';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Məlumatlarınız hələ də bu cihazdadır. Əvvəlcə yenidən cəhd edin. Təkrar cəhdlər davamlı alınmırsa, diaqnostikanı kopyalayın və ya son çarə kimi yerli məlumatları sıfırlayın.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Təkrar cəhd';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Diaqnostikanı kopyala';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diaqnostika kopyalandı';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Yerli məlumatları sıfırla';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Yerli məlumatlar sıfırlansın?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Bu, bu cihazdakı bütün siyahıları və parametrləri silir və geri qaytarıla bilməz. Məlumatların bərpası üçün kömək istəyirsinizsə, əvvəlcə diaqnostikanı kopyalayın.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Ad 80 simvoldan çox olmamalıdır';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count element oxuna bilmədi',
+      one: '1 element oxuna bilmədi',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Bütün məlumat faylı oxuna bilmədi';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Xam məlumatı ixrac et';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Xam məlumat $path ünvanına saxlandı';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Xam məlumatı saxlamaq alınmadı. Yenidən cəhd edin.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Link açıla bilmədi';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" adlı siyahı yoxdur';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Bu element artıq \"$name\" siyahısında deyil';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Bu Pandoo linki deyil';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Ehtiyat nüsxəni ixrac et';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Ehtiyat nüsxə saxlandı';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path ünvanına saxlandı';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Ehtiyat nüsxə yazıla bilmədi. Yenidən cəhd edin.';
 
   @override
   String get importBackup => 'Ehtiyat nüsxəni idxal et';
@@ -395,30 +398,30 @@ class AppLocalizationsAz extends AppLocalizations {
   String get firstRunSkip => 'Keç';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Hələ siyahı yoxdur';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Başlamaq üçün bir siyahı yaradın.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Siyahı yarat';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Hələ burada heç nə yoxdur';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Element əlavə et';
 
   @override
   String get noResultsTitle => 'Nəticə yoxdur';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" ilə uyğun element yoxdur';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Axtarışı təmizlə';
 
   @override
   String get dueDate => 'Son tarix';
@@ -562,12 +565,12 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Ana ekran vidjeti';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Vidjet göstərir';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Vidjet Pandoo açıldıqda və ya siyahılarınız dəyişdikdə yenilənir.';
 }

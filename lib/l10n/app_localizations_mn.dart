@@ -49,9 +49,9 @@ class AppLocalizationsMn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count зүйл',
+      one: '1 зүйл',
+      zero: 'Зүйл байхгүй',
     );
     return '$_temp0';
   }
@@ -117,156 +117,158 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Жагсаалтын дарааллыг өөрчлөх';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Бэхэлсэн жагсаалт';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Илүү олон сонголт';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Бэхэлсэн жагсаалтууд дээрээ үлдэнэ. Бэхлэх эсвэл бэхлэлтийг авахын тулд цэсийг ашиглана уу.';
 
   @override
-  String get about => 'About';
+  String get about => 'Тухай';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Хувилбар $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda-аар бүтээсэн';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Нууцлал';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo бүх зүйлийг таны төхөөрөмж дээр хадгалдаг. Бүртгэл, сүлжээний хүсэлт, телеметр байхгүй. Таны өгөгдөл хэзээ ч төхөөрөмжөөс гарахгүй.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Гуравдагч талын лицензүүд';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Эх код';
 
   @override
-  String get license => 'License';
+  String get license => 'Лиценз';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT лиценз';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Тохиргоог хадгалж чадсангүй';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Өөрчлөлтийг буцаасан. Дахин оролдоно уу.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Буцаах';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Зүйл устгагдлаа';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Дууссан зүйлсийг хассан';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Жагсаалт устгагдлаа';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Хадгалж чадсангүй';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Өөрчлөлтийг хадгалж чадсангүй. Дахин оролдоно уу.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Локал хадгалалтыг нээж чадсангүй';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Таны өгөгдөл энэ төхөөрөмж дээр хэвээр байна. Эхлээд дахин оролдоно уу. Дахин оролдолт нэг бүрчлэн бүтэлгүйтвэл оношилгоог хуулж эсвэл сүүлчийн арга болгон локал өгөгдлийг дахин тохируулна уу.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Дахин оролдох';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Оношилгоог хуулах';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Оношилгоог хуулсан';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Локал өгөгдлийг дахин тохируулах';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Локал өгөгдлийг дахин тохируулах уу?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Энэ нь энэ төхөөрөмж дээрх бүх жагсаалт, тохиргоог устгах бөгөөд буцаах боломжгүй. Өгөгдлийг сэргээхэд тусламж хэрэгтэй бол эхлээд оношилгоог хуулна уу.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Нэр 80 тэмдэгт эсвэл түүнээс бага байх ёстой';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count зүйлийг уншиж чадсангүй',
+      one: '1 зүйлийг уншиж чадсангүй',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Бүх өгөгдлийн файлыг уншиж чадсангүй';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Түүхий өгөгдөл экспортлох';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Түүхий өгөгдөл $path дээр хадгалагдлаа';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Түүхий өгөгдлийг хадгалж чадсангүй. Дахин оролдоно уу.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Холбоосыг нээж чадсангүй';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" нэртэй жагсаалт байхгүй';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Энэ зүйл \"$name\" жагсаалтад байхаа больсон';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Энэ Pandoo холбоос биш';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Нөөц хуулбарыг экспортлох';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Нөөц хуулбар хадгалагдлаа';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path дээр хадгалагдлаа';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Нөөц хуулбарыг бичиж чадсангүй. Дахин оролдоно уу.';
 
   @override
   String get importBackup => 'Нөөц хуулбарыг импортлох';
@@ -395,30 +397,30 @@ class AppLocalizationsMn extends AppLocalizations {
   String get firstRunSkip => 'Алгасах';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Одоогоор жагсаалт байхгүй';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Эхлэхийн тулд жагсаалт үүсгэнэ үү.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Жагсаалт үүсгэх';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Энд одоогоор юу ч байхгүй';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Зүйл нэмэх';
 
   @override
   String get noResultsTitle => 'Үр дүн алга';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\"-тай тохирох зүйл байхгүй';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Хайлтыг цэвэрлэх';
 
   @override
   String get dueDate => 'Хугацаа';
@@ -562,12 +564,12 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Нүүр дэлгэцийн виджет';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Виджет харуулах нь';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Pandoo нээгдэх эсвэл таны жагсаалт өөрчлөгдөх үед виджет шинэчлэгдэнэ.';
 }

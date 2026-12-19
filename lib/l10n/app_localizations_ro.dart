@@ -49,9 +49,9 @@ class AppLocalizationsRo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count elemente',
+      one: '1 element',
+      zero: 'Niciun element',
     );
     return '$_temp0';
   }
@@ -117,156 +117,159 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Reordonează lista';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Listă fixată';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Mai multe opțiuni';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Listele fixate rămân în partea de sus. Folosește meniul pentru a le fixa sau a le anula.';
 
   @override
-  String get about => 'About';
+  String get about => 'Despre';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versiunea $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Creat de Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Confidențialitate';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo stochează totul pe dispozitivul tău. Nu există conturi, cereri de rețea sau telemetrie. Datele tale nu părăsesc niciodată dispozitivul.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Licențe ale terților';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Cod sursă';
 
   @override
-  String get license => 'License';
+  String get license => 'Licență';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Licență MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Setarea nu a putut fi salvată';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Modificarea a fost anulată. Încearcă din nou.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Anulează';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Element șters';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Elementele completate au fost eliminate';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Listă ștearsă';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nu s-a putut salva';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Modificarea nu a putut fi salvată. Încearcă din nou.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Stocarea locală nu a putut fi deschisă';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Datele tale sunt încă pe acest dispozitiv. Încearcă din nou mai întâi. Dacă continuă să eșueze, copiază diagnosticile sau resetează datele locale ca ultimă soluție.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Reîncearcă';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Copiază diagnosticile';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnosticile au fost copiate';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Resetează datele locale';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Resetezi datele locale?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Aceasta șterge toate listele și setările de pe acest dispozitiv și nu poate fi anulată. Copiază mai întâi diagnosticile dacă vrei ajutor pentru recuperarea datelor.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Numele trebuie să aibă cel mult 80 de caractere';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count elemente nu au putut fi citite',
+      one: '1 element nu a putut fi citit',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Tot fișierul de date nu a putut fi citit';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Exportă datele brute';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Datele brute au fost salvate în $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Datele brute nu au putut fi salvate. Încearcă din nou.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Linkul nu a putut fi deschis';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Nu există nicio listă numită \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Acest element nu mai este în \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Acesta nu este un link Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Exportă copia de siguranță';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Copie de siguranță salvată';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Salvat în $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Copia de siguranță nu a putut fi scrisă. Încearcă din nou.';
 
   @override
   String get importBackup => 'Importă copie de siguranță';
@@ -396,30 +399,30 @@ class AppLocalizationsRo extends AppLocalizations {
   String get firstRunSkip => 'Omite';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Încă nu există liste';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Creează o listă pentru a începe.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Creează o listă';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Încă nu e nimic aici';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Adaugă un element';
 
   @override
   String get noResultsTitle => 'Niciun rezultat';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Niciun element nu corespunde cu \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Șterge căutarea';
 
   @override
   String get dueDate => 'Data scadenței';
@@ -564,12 +567,12 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Widget pentru ecranul principal';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widgetul afișează';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widgetul se actualizează când deschizi Pandoo sau când se schimbă listele tale.';
 }

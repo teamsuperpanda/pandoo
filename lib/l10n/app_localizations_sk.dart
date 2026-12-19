@@ -49,9 +49,9 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count položiek',
+      one: '1 položka',
+      zero: 'Žiadne položky',
     );
     return '$_temp0';
   }
@@ -117,156 +117,158 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Zmeniť poradie zoznamu';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Pripnutý zoznam';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Ďalšie možnosti';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Pripnuté zoznamy zostávajú navrchu. Pomocou ponuky ich pripnite alebo odopnite.';
 
   @override
-  String get about => 'About';
+  String get about => 'O aplikácii';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Verzia $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Vytvorené tímom Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Súkromie';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo ukladá všetko do vášho zariadenia. Neexistujú žiadne účty, sieťové požiadavky ani telemetria. Vaše údaje nikdy neopustia zariadenie.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Licencie tretích strán';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Zdrojový kód';
 
   @override
-  String get license => 'License';
+  String get license => 'Licencia';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Licencia MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Nastavenie sa nepodarilo uložiť';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Zmena bola vrátená. Skúste to znova.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Vrátiť';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Položka vymazaná';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Dokončené položky boli odstránené';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Zoznam vymazaný';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nepodarilo sa uložiť';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Zmenu sa nepodarilo uložiť. Skúste to znova.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Lokálne úložisko sa nepodarilo otvoriť';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Vaše údaje sú stále v tomto zariadení. Najprv to skúste znova. Ak opakovanie nefunguje, skopírujte diagnostiku alebo ako poslednú možnosť resetujte lokálne údaje.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Skúsiť znova';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopírovať diagnostiku';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostika skopírovaná';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Resetovať lokálne údaje';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Resetovať lokálne údaje?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Týmto sa vymažú všetky zoznamy a nastavenia v tomto zariadení a nedá sa to vrátiť. Najprv skopírujte diagnostiku, ak chcete pomoc s obnovou údajov.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Názov môže mať najviac 80 znakov';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count položiek sa nepodarilo prečítať',
+      one: '1 položku sa nepodarilo prečítať',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Celý dátový súbor sa nepodarilo prečítať';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Exportovať surové údaje';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Surové údaje uložené do $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Surové údaje sa nepodarilo uložiť. Skúste to znova.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Odkaz sa nepodarilo otvoriť';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Neexistuje zoznam s názvom \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Táto položka už nie je v zozname \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Toto nie je odkaz Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Exportovať zálohu';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Záloha uložená';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Uložené do $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Zálohu sa nepodarilo zapísať. Skúste to znova.';
 
   @override
   String get importBackup => 'Importovať zálohu';
@@ -396,30 +398,30 @@ class AppLocalizationsSk extends AppLocalizations {
   String get firstRunSkip => 'Preskočiť';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Zatiaľ žiadne zoznamy';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Začnite vytvorením zoznamu.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Vytvoriť zoznam';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Zatiaľ tu nič nie je';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Pridať položku';
 
   @override
   String get noResultsTitle => 'Žiadne výsledky';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Žiadne položky nevyhovujú \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Vymazať hľadanie';
 
   @override
   String get dueDate => 'Termín';
@@ -563,12 +565,12 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Miniaplikácia na domovskej obrazovke';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Miniaplikácia zobrazuje';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Miniaplikácia sa aktualizuje, keď sa otvorí Pandoo alebo sa zmenia vaše zoznamy.';
 }

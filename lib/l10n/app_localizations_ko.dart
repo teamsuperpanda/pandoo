@@ -48,9 +48,9 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '항목 $count개',
+      one: '항목 1개',
+      zero: '항목 없음',
     );
     return '$_temp0';
   }
@@ -116,156 +116,155 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => '목록 순서 변경';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => '고정된 목록';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => '추가 옵션';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      '고정된 목록은 항상 맨 위에 표시됩니다. 메뉴에서 고정하거나 고정을 해제할 수 있습니다.';
 
   @override
-  String get about => 'About';
+  String get about => '앱 정보';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return '버전 $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda 개발';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => '개인정보 보호';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo는 모든 데이터를 기기에 저장합니다. 계정, 네트워크 요청, 원격 측정이 없습니다. 데이터는 절대 기기를 벗어나지 않습니다.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => '서드파티 라이선스';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => '소스 코드';
 
   @override
-  String get license => 'License';
+  String get license => '라이선스';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT 라이선스';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => '설정을 저장할 수 없음';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => '변경 사항이 되돌려졌습니다. 다시 시도하세요.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => '실행 취소';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => '항목 삭제됨';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => '완료된 항목을 제거했습니다';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => '목록 삭제됨';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => '저장할 수 없음';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => '변경 사항을 저장할 수 없습니다. 다시 시도하세요.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => '로컬 저장소를 열 수 없음';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      '데이터는 아직 이 기기에 있습니다. 먼저 다시 시도하세요. 계속 실패하면 마지막 수단으로 진단 정보를 복사하거나 로컬 데이터를 초기화하세요.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '다시 시도';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => '진단 정보 복사';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => '진단 정보가 복사됨';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => '로컬 데이터 초기화';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => '로컬 데이터를 초기화할까요?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      '이 기기의 모든 목록과 설정이 삭제되며 되돌릴 수 없습니다. 데이터 복구 지원이 필요하면 먼저 진단 정보를 복사하세요.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => '이름은 80자 이하여야 합니다';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '항목 $count개를 읽을 수 없습니다',
+      one: '항목 1개를 읽을 수 없습니다',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => '데이터 파일 전체를 읽을 수 없습니다';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => '원시 데이터 내보내기';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return '원시 데이터를 $path에 저장했습니다';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed => '원시 데이터를 저장할 수 없습니다. 다시 시도하세요.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => '링크를 열 수 없음';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\"라는 목록이 없습니다';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return '해당 항목은 더 이상 \"$name\"에 없습니다';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Pandoo 링크가 아닙니다';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => '백업 내보내기';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => '백업 저장됨';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path에 저장했습니다';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => '백업을 기록할 수 없습니다. 다시 시도하세요.';
 
   @override
   String get importBackup => '백업 가져오기';
@@ -391,30 +390,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstRunSkip => '건너뛰기';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => '아직 목록이 없습니다';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => '목록을 만들어 시작하세요.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => '목록 만들기';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => '아직 아무것도 없습니다';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => '항목 추가';
 
   @override
   String get noResultsTitle => '결과 없음';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\"와 일치하는 항목이 없습니다';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '검색 지우기';
 
   @override
   String get dueDate => '마감일';
@@ -558,12 +557,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => '홈 화면 위젯';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => '위젯 표시';
 
   @override
-  String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+  String get widgetSourceHint => '위젯은 Pandoo를 열거나 목록이 변경될 때 업데이트됩니다.';
 }

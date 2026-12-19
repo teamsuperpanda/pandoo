@@ -49,9 +49,9 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count mục',
+      one: '1 mục',
+      zero: 'Không có mục nào',
     );
     return '$_temp0';
   }
@@ -117,156 +117,155 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Sắp xếp lại danh sách';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Danh sách đã ghim';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Tùy chọn khác';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Các danh sách đã ghim luôn ở trên cùng. Dùng menu để ghim hoặc bỏ ghim.';
 
   @override
-  String get about => 'About';
+  String get about => 'Giới thiệu';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Phiên bản $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Được tạo bởi Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Quyền riêng tư';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo lưu mọi thứ trên thiết bị của bạn. Không có tài khoản, không có yêu cầu mạng và không có dữ liệu đo từ xa. Dữ liệu của bạn không bao giờ rời khỏi thiết bị.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Giấy phép bên thứ ba';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Mã nguồn';
 
   @override
-  String get license => 'License';
+  String get license => 'Giấy phép';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Giấy phép MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Không thể lưu cài đặt';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Thay đổi đã được hoàn tác. Thử lại.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Hoàn tác';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Đã xóa mục';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Đã xóa các mục đã hoàn thành';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Đã xóa danh sách';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Không thể lưu';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => 'Không thể lưu thay đổi. Thử lại.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Không thể mở bộ nhớ trên thiết bị';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Dữ liệu của bạn vẫn còn trên thiết bị này. Hãy thử lại trước. Nếu thử lại vẫn thất bại, hãy sao chép chẩn đoán hoặc đặt lại dữ liệu cục bộ như biện pháp cuối cùng.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Thử lại';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Sao chép chẩn đoán';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Đã sao chép chẩn đoán';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Đặt lại dữ liệu cục bộ';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Đặt lại dữ liệu cục bộ?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Thao tác này sẽ xóa mọi danh sách và cài đặt trên thiết bị này và không thể hoàn tác. Hãy sao chép chẩn đoán trước nếu bạn muốn được hỗ trợ khôi phục dữ liệu.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Tên phải có 80 ký tự trở xuống';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: 'Không thể đọc $count mục',
+      one: 'Không thể đọc 1 mục',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Không thể đọc toàn bộ tệp dữ liệu';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Xuất dữ liệu thô';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Đã lưu dữ liệu thô vào $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed => 'Không thể lưu dữ liệu thô. Thử lại.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Không thể mở liên kết';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Không có danh sách nào tên \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Mục đó không còn trong \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Đó không phải liên kết Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Xuất bản sao lưu';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Đã lưu bản sao lưu';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Đã lưu vào $path';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'Không thể ghi bản sao lưu. Thử lại.';
 
   @override
   String get importBackup => 'Nhập bản sao lưu';
@@ -394,30 +393,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstRunSkip => 'Bỏ qua';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Chưa có danh sách nào';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Tạo một danh sách để bắt đầu.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Tạo danh sách';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Chưa có gì ở đây';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Thêm mục';
 
   @override
   String get noResultsTitle => 'Không có kết quả';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Không có mục nào khớp với \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Xóa tìm kiếm';
 
   @override
   String get dueDate => 'Ngày đến hạn';
@@ -561,12 +560,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Tiện ích màn hình chính';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Tiện ích hiển thị';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Tiện ích cập nhật khi Pandoo mở hoặc danh sách của bạn thay đổi.';
 }
