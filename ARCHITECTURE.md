@@ -20,6 +20,7 @@ pandoo/
 │   │   ├── layout/
 │   │   │   └── app_layout.dart    # Two-pane breakpoint, pane and content widths
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
+│   │   ├── os_intent.dart         # OS intent links, list lookup by name and Today snapshot
 │   │   ├── widget_snapshot.dart   # Home-screen widget data contract and JSON
 │   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
@@ -76,6 +77,7 @@ pandoo/
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
+│   │   ├── today_snapshot_service.dart # Writes the dated today.txt for the Read Today intent
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
@@ -329,6 +331,75 @@ shared line is cut to it. Android delivers a share or a text selection through
 `pandoo://quick-add` link. There is no iOS share extension; an extension target
 needs Xcode, so iOS uses the in-app button and the link.
 
+**OS integration contract.** `core/os_intent.dart` holds the contract native
+and Dart share. `buildIntentAddLink`, `buildIntentListLink` and
+`buildIntentTodayLink` build the same `pandoo://` routes that `parseDeepLink`
+reads, with a slash in a list name percent-encoded so "Home/Work" stays one
+path segment. `findListByName` prefers an exact name before trimming and
+ignoring case, so a spoken name reaches a stored list while a typed link never
+lands in a list that differs only by case; `DeepLinkService` resolves every
+list route through it and opens the canonical stored name. `todaySummary`
+renders the Today tab's `dueToday` entries as `- item (list)` lines, and
+`buildTodaySnapshot` prefixes them with a `date=YYYY-MM-DD` local date stamp
+(an empty day still carries the stamp).
+
+`services/today_snapshot_service.dart` writes `today.txt` in the iOS Documents
+directory through an injectable `TodaySnapshotSink`. It writes on start, after
+every stored change, and on resume, covering the same points as the widget
+refresh because the app runs no background work. `FileTodaySnapshotSink`
+writes `today.txt.tmp` and renames it over `today.txt`, so a reader racing a
+write sees either the old complete document or the new one, never a truncated
+file. The date stamp lets a later-day read reject yesterday's snapshot instead
+of speaking stale items. The document is started from `main.dart` and is iOS
+only.
+
+**Native shells.** The Swift and Kotlin targets only route and format; they
+hold no list or item logic.
+
+- iOS: `ios/Runner/OsIntents.swift` defines `AddItemIntent`,
+  `OpenListIntent`, `ReadTodayIntent`, the offline `PandooShortcuts` phrases,
+  `OsIntentsLink` and `TodaySnapshot`. Add and Open build a `pandoo://` link
+  with the same percent-encoding as Dart (a slash, `?`, `#` or `%` in a list
+  name stays inside one path segment) and open the app once from `perform`
+  with `openAppWhenRun` off, so iOS cannot foreground the app without the
+  link and drop the preview. Read Today runs without opening the app, checks
+  the `date=` stamp of `today.txt` against the current local date and speaks
+  the lines; a missing file answers `Nothing is due today.`, a stale day asks
+  the user to open Pandoo to refresh. `AppDelegate` calls
+  `OsIntents.updateShortcuts()` on launch, and `project.pbxproj` lists
+  `OsIntents.swift` in the Runner target. The deployment target stays at
+  13.0: the App Intents are `@available(iOS 16.0, *)` guarded and simply do
+  not appear before iOS 16.
+- Android: `res/xml/shortcuts.xml` declares the quick-add and Today static
+  shortcuts, both opening the shared routes through `MainActivity`.
+  `QuickAddTileService` is a stateless `TileService` that opens
+  `pandoo://quick-add` with `startActivityAndCollapse` (the `PendingIntent`
+  overload on API 34+). `AndroidManifest.xml` registers it with the
+  system-held `android.permission.BIND_QUICK_SETTINGS_TILE`; it adds no
+  `uses-permission`, so the app set stays `POST_NOTIFICATIONS`,
+  `RECEIVE_BOOT_COMPLETED` and `SCHEDULE_EXACT_ALARM` (no `INTERNET`).
+  `res/values/strings.xml` holds the English native labels and
+  `res/drawable/ic_quick_add_tile.xml` the tile glyph; ARB files cannot
+  localize launcher labels or intents.
+
+**OS integration setup to confirm on a Mac.** The iOS shell needs Xcode to
+compile and run on a device:
+
+1. Confirm `OsIntents.swift` is in the Runner target (file group and Sources
+   phase in `project.pbxproj`), build, and check Siri, Spotlight and the
+   Shortcuts app show Add item, Open list and Read Today and their phrases.
+   No Info.plist key or App Group is needed while the intents live in the app
+   target; moving them to an intent extension needs both, plus the App Group
+   id in both targets.
+2. Confirm the deployment target can stay at iOS 13.0 (the intents are
+   availability-guarded for iOS 16+) and that `Read Today` returns the current
+   day's lines after `TodaySnapshotService` writes a fresh `today.txt`.
+3. Android: build, confirm both launcher shortcuts appear from
+   `android.app.shortcuts` and add the tile from the quick settings edit
+   screen; the tile must open the quick-add preview and the Today shortcut
+   must open the Today and Upcoming agenda. The permission set stays as
+   listed above.
+
 ### 3.5. Home-screen Widgets
 
 One Dart contract feeds both widgets. `core/widget_snapshot.dart` renders a
@@ -552,7 +623,7 @@ plugin. All of them run locally.
 
 ## 9. Development & Testing
 
-- **Tests:** 80 Dart files under `test/`: 74 `*_test.dart` suites covering
+- **Tests:** 82 Dart files under `test/`: 76 `*_test.dart` suites covering
   core, item and list ordering, models, adapters, services, schema migrations,
   the Hive 2 to `hive_ce` fixture, backups, localization, dialogs, widgets,
   screens, bootstrap and the large-library benchmark, plus 6 support files (the
@@ -614,7 +685,7 @@ restore flow are future work.
 - **Project:** Pandoo
 - **Repository:** https://github.com/teamsuperpanda/pandoo
 - **License:** MIT
-- **Last updated:** 2026-12-11
+- **Last updated:** 2026-12-20
 
 ## 12. Glossary
 

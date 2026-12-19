@@ -56,6 +56,34 @@ void main() {
       expect(find.text('Shopping'), findsOneWidget);
     });
 
+    testWidgets('opens a list ignoring case, as an intent may name it', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping List', 0));
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(Uri.parse('pandoo://list/shopping%20list'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(find.text('Shopping List'), findsOneWidget);
+    });
+
+    testWidgets('opens the exact-case list when two differ only by case', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Work', 0));
+      await mockBox.putList(MockBox.createMockList('work', 1));
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(Uri.parse('pandoo://list/work'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(find.text('work'), findsOneWidget);
+      expect(find.text('Work'), findsNothing);
+    });
+
     testWidgets('shows a message for a missing list', (tester) async {
       await tester.pumpWidget(harness());
 
@@ -143,6 +171,24 @@ void main() {
       expect(
         StorageService().getList('Shopping')?.items.map((item) => item.text),
         ['Milk'],
+      );
+      expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('adds to a list ignoring case, as an intent may name it', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping List', 0));
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(
+        Uri.parse('pandoo://list/shopping%20list/add?text=Milk'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping List')!.items.single.text,
+        'Milk',
       );
       expect(find.byType(DetailScreen), findsOneWidget);
     });

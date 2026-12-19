@@ -25,7 +25,15 @@ import 'package:pandoo/widgets/shared/content_width.dart';
 enum _OverflowAction { quickAdd, settings }
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.exportRawData, this.shareRawData});
+
+  /// Saves the quarantined raw bytes. Tests inject a wrapper around the real
+  /// export to observe when it finishes.
+  final Future<String?> Function()? exportRawData;
+
+  /// Hands an exported raw-data file to the OS share sheet. Tests inject a
+  /// no-op so the export finishes without touching a platform channel.
+  final Future<void> Function(File file)? shareRawData;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -381,7 +389,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       child: ContentWidth(
         child: Column(
           children: [
-            const _UnreadableRecordsBanner(),
+            _UnreadableRecordsBanner(
+              exportRawData: widget.exportRawData,
+              shareRawData: widget.shareRawData,
+            ),
             Expanded(
               child: ListenableBuilder(
                 listenable: SettingsService().notifier,
@@ -522,7 +533,10 @@ class _EmptyDetailPane extends StatelessWidget {
 /// Tells the user some records could not be read and lets them save the raw
 /// bytes before anything repairs the data.
 class _UnreadableRecordsBanner extends StatefulWidget {
-  const _UnreadableRecordsBanner();
+  const _UnreadableRecordsBanner({this.exportRawData, this.shareRawData});
+
+  final Future<String?> Function()? exportRawData;
+  final Future<void> Function(File file)? shareRawData;
 
   @override
   State<_UnreadableRecordsBanner> createState() =>
@@ -536,13 +550,15 @@ class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
     if (_exporting) return;
     setState(() => _exporting = true);
     try {
-      final path = await StorageService().exportUnreadableRawData();
+      final path =
+          await (widget.exportRawData ??
+              StorageService().exportUnreadableRawData)();
       if (path == null) return;
       await StorageService().markUnreadableExported();
       if (!mounted) return;
       // Sharing is best effort: the copy stays on disk either way.
       try {
-        await shareRawDataFile(File(path));
+        await (widget.shareRawData ?? shareRawDataFile)(File(path));
       } on Object catch (_) {}
       if (!mounted) return;
       _showMessage(context.l10n.rawDataSaved(path));
