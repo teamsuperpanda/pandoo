@@ -1047,7 +1047,7 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   /// Saves a repeat rule; the next occurrence is created when the item is
-  /// completed or when its due date lapses while the app is open.
+  /// completed or when its due date lapses on the next launch or resume.
   Future<bool> _setRecurrence(
     TodoItem item,
     RecurrenceFrequency recurrence, {
@@ -2026,7 +2026,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
               alignment: AlignmentDirectional.centerStart,
               child: _buildPriorityPicker(context),
             ),
-            if (!widget.isCompleted)
+            if (!widget.isCompleted && !widget.isSubtask)
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(

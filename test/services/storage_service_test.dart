@@ -1069,6 +1069,34 @@ void main() {
       expect(saved.isRecurring, isTrue);
     });
 
+    test('a subtask cannot take a repeat rule but its parent can', () async {
+      await storage.addList('Test', items: ['Clean the flat']);
+      final parent = storage.getList('Test')!.items.single;
+      await storage.addSubtask('Test', parent.id, 'Kitchen');
+      final child = storage.getList('Test')!.items.last;
+
+      final rejected = await storage.setItemRecurrence(
+        'Test',
+        child.id,
+        RecurrenceFrequency.daily,
+      );
+
+      expect(rejected, isA<StorageRejected>());
+      expect(storage.getList('Test')!.items.last.isRecurring, isFalse);
+
+      final accepted = await storage.setItemRecurrence(
+        'Test',
+        parent.id,
+        RecurrenceFrequency.daily,
+      );
+
+      expect(accepted, isA<StorageSuccess>());
+      expect(
+        storage.getList('Test')!.items.first.recurrence,
+        RecurrenceFrequency.daily,
+      );
+    });
+
     test('completing a recurring item adds its next occurrence', () async {
       await storage.addList('Test', items: ['Pay rent']);
       final item = storage.getList('Test')!.items.single;

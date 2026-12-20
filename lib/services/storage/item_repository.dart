@@ -468,6 +468,9 @@ class HiveItemRepository implements ItemRepository {
       if (existing.isCompleted && recurrence != RecurrenceFrequency.none) {
         return const StorageRejected();
       }
+      if (existing.isSubtask && recurrence != RecurrenceFrequency.none) {
+        return const StorageRejected();
+      }
       return await _store.guard(() async {
         final updatedItems = list.items.map((item) {
           if (item.id != itemId) return item;

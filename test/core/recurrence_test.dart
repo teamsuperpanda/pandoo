@@ -1,9 +1,28 @@
 // SPDX-FileCopyrightText: 2026 Team Super Panda
 // SPDX-License-Identifier: MIT
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/recurrence.dart';
 import 'package:pandoo/models/list_model.dart';
+
+String _findDart() {
+  try {
+    if (Process.runSync('dart', ['--version']).exitCode == 0) return 'dart';
+  } on ProcessException {
+    // Fall through to the SDK bundled with the test process.
+  }
+  final executable = Platform.resolvedExecutable;
+  const marker = '/bin/cache/artifacts/';
+  final index = executable.indexOf(marker);
+  if (index != -1) {
+    final candidate =
+        '${executable.substring(0, index)}/bin/cache/dart-sdk/bin/dart';
+    if (File(candidate).existsSync()) return candidate;
+  }
+  throw StateError('dart executable not found for the DST probe');
+}
 
 void main() {
   group('nextOccurrence', () {
@@ -151,6 +170,20 @@ void main() {
         expect(next.difference(due), isNot(const Duration(hours: 24)));
       }
     });
+
+    test('DST transitions fire in an America/New_York subprocess', () async {
+      final result = await Process.run(
+        _findDart(),
+        ['run', 'test/core/recurrence_dst_probe.dart'],
+        environment: {...Platform.environment, 'TZ': 'America/New_York'},
+      );
+
+      expect(
+        result.exitCode,
+        0,
+        reason: 'stdout: ${result.stdout}\nstderr: ${result.stderr}',
+      );
+    });
   });
 
   group('nextOccurrenceOnOrAfter', () {
@@ -285,15 +318,15 @@ void main() {
       expect(next.recurrenceInterval, 2);
     });
 
-    test('repeats from now when the item has no due date', () {
+    test('a date-only repeat with no due date starts at local midnight', () {
       final item = TodoItem(
         text: 'Stretch',
         recurrenceIndex: RecurrenceFrequency.daily.index,
       );
 
-      final next = nextRecurrence(item, now: DateTime(2026, 12, 9, 10))!;
+      final next = nextRecurrence(item, now: DateTime(2026, 12, 9, 14, 37))!;
 
-      expect(next.dueDate, DateTime(2026, 12, 10, 10));
+      expect(next.dueDate, DateTime(2026, 12, 10));
       expect(next.hasDueTime, isFalse);
     });
 

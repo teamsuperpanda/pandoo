@@ -54,7 +54,11 @@ TodoItem? nextRecurrence(TodoItem item, {required DateTime now}) {
   final due = item.dueDate;
   final DateTime next;
   if (due == null) {
-    next = nextOccurrence(now, frequency, interval: item.recurrenceInterval)!;
+    final localNow = now.toLocal();
+    final base = item.hasDueTime
+        ? now
+        : DateTime(localNow.year, localNow.month, localNow.day);
+    next = nextOccurrence(base, frequency, interval: item.recurrenceInterval)!;
   } else {
     final localNow = now.toLocal();
     final threshold = item.hasDueTime
@@ -74,7 +78,7 @@ TodoItem? nextRecurrence(TodoItem item, {required DateTime now}) {
           )!
         : base;
   }
-  return occurrenceCopy(item, next, keepsTime: due != null && item.hasDueTime);
+  return occurrenceCopy(item, next, keepsTime: item.hasDueTime);
 }
 
 /// A fresh open copy of [item] due at [due]: a new id, no completion, and the

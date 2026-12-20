@@ -2670,5 +2670,19 @@ void main() {
 
       expect(find.byKey(Key('repeatButton-${item.id}')), findsNothing);
     });
+
+    testWidgets('a subtask hides the repeat control', (tester) async {
+      final parent = TodoItem(text: 'Clean the flat');
+      final child = TodoItem(text: 'Kitchen', parentId: parent.id);
+      await mockBox.putList(
+        MockBox.createMockList('Chores', 0, items: [parent, child]),
+      );
+      await pumpDetail(tester);
+
+      await tester.longPress(find.text('Kitchen'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('repeatButton-${child.id}')), findsNothing);
+    });
   });
 }
