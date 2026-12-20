@@ -70,10 +70,9 @@ jobs:
           channel: stable
           cache: true
 
-      # Must run before pub get so .flutter-plugins-dependencies lists the
-      # plugin pods instead of Swift packages.
-      - name: Use CocoaPods, not Swift Package Manager
-        run: flutter config --no-enable-swift-package-manager
+      # Pandoo uses app_settings 9, which is Swift Package Manager only.
+      - name: Use Swift Package Manager
+        run: flutter config --enable-swift-package-manager
 
       - name: Install dependencies
         run: flutter pub get
@@ -84,10 +83,10 @@ jobs:
       - name: Generate store changelogs
         run: dart run tool/generate_changelogs.dart
 
-      # ios/Pods is gitignored and not checked in, so a fresh runner needs
-      # CocoaPods installed before fastlane builds the workspace.
-      - name: Install CocoaPods dependencies
-        run: cd ios && pod install
+      # Flutter's iOS build migrates the Xcode project to Swift Package
+      # Manager and runs pod install for any CocoaPods-only plugins.
+      - name: Build iOS without codesigning
+        run: flutter build ios --release --no-codesign
 
       - name: Build, sign and optionally upload
         env:

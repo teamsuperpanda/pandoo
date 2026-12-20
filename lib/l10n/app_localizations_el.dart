@@ -49,9 +49,9 @@ class AppLocalizationsEl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count στοιχεία',
+      one: '1 στοιχείο',
+      zero: 'Κανένα στοιχείο',
     );
     return '$_temp0';
   }
@@ -92,181 +92,187 @@ class AppLocalizationsEl extends AppLocalizations {
   String get language => 'Γλώσσα';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Το όνομα δεν μπορεί να είναι κενό';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Καρφίτσωμα';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Ξεκαρφίτσωμα';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Κίνηση';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Αναζήτηση στοιχείων...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Ολοκληρωμένο: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Μη ολοκληρωμένο: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Αναδιάταξη λίστας';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Καρφιτσωμένη λίστα';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Περισσότερες επιλογές';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Οι καρφιτσωμένες λίστες μένουν στην κορυφή. Χρησιμοποιήστε το μενού για καρφίτσωμα ή ξεκαρφίτσωμα.';
 
   @override
-  String get about => 'About';
+  String get about => 'Σχετικά';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Έκδοση $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Δημιουργήθηκε από Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Απόρρητο';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Το Pandoo αποθηκεύει τα πάντα στη συσκευή σας. Δεν υπάρχουν λογαριασμοί, αιτήματα δικτύου ή τηλεμετρία. Τα δεδομένα σας δεν φεύγουν ποτέ από τη συσκευή.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Άδειες τρίτων';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Πηγαίος κώδικας';
 
   @override
-  String get license => 'License';
+  String get license => 'Άδεια';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'Άδεια MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Δεν ήταν δυνατή η αποθήκευση της ρύθμισης';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Η αλλαγή αναιρέθηκε. Δοκιμάστε ξανά.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Αναίρεση';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Το στοιχείο διαγράφηκε';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Τα ολοκληρωμένα στοιχεία αφαιρέθηκαν';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Η λίστα διαγράφηκε';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Δεν ήταν δυνατή η αποθήκευση';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Δεν ήταν δυνατή η αποθήκευση της αλλαγής. Δοκιμάστε ξανά.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle =>
+      'Δεν ήταν δυνατό το άνοιγμα του τοπικού χώρου αποθήκευσης';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Τα δεδομένα σας βρίσκονται ακόμη σε αυτή τη συσκευή. Δοκιμάστε πρώτα ξανά. Αν οι επαναλήψεις συνεχίζουν να αποτυγχάνουν, αντιγράψτε τα διαγνωστικά ή ως τελευταία λύση επαναφέρετε τα τοπικά δεδομένα.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Επανάληψη';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Αντιγραφή διαγνωστικών';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Τα διαγνωστικά αντιγράφηκαν';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Επαναφορά τοπικών δεδομένων';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Επαναφορά τοπικών δεδομένων;';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Αυτό διαγράφει κάθε λίστα και ρύθμιση σε αυτή τη συσκευή και δεν μπορεί να αναιρεθεί. Αντιγράψτε πρώτα τα διαγνωστικά αν θέλετε βοήθεια για την ανάκτηση των δεδομένων.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong =>
+      'Το όνομα πρέπει να έχει 80 χαρακτήρες ή λιγότερους';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count στοιχεία δεν ήταν δυνατό να διαβαστούν',
+      one: '1 στοιχείο δεν ήταν δυνατό να διαβαστεί',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox =>
+      'Δεν ήταν δυνατή η ανάγνωση ολόκληρου του αρχείου δεδομένων';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Εξαγωγή μη επεξεργασμένων δεδομένων';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Τα μη επεξεργασμένα δεδομένα αποθηκεύτηκαν στο $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Δεν ήταν δυνατή η αποθήκευση των μη επεξεργασμένων δεδομένων. Δοκιμάστε ξανά.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle =>
+      'Δεν ήταν δυνατό το άνοιγμα του συνδέσμου';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Δεν υπάρχει λίστα με όνομα \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Το στοιχείο δεν βρίσκεται πλέον στη λίστα \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Αυτός δεν είναι σύνδεσμος του Pandoo';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Εξαγωγή αντιγράφου ασφαλείας';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Το αντίγραφο ασφαλείας αποθηκεύτηκε';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Αποθηκεύτηκε στο $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Δεν ήταν δυνατή η εγγραφή του αντιγράφου ασφαλείας. Δοκιμάστε ξανά.';
 
   @override
   String get importBackup => 'Εισαγωγή αντιγράφου ασφαλείας';
@@ -396,30 +402,30 @@ class AppLocalizationsEl extends AppLocalizations {
   String get firstRunSkip => 'Παράλειψη';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Δεν υπάρχουν λίστες ακόμη';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Δημιουργήστε μια λίστα για να ξεκινήσετε.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Δημιουργία λίστας';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Δεν υπάρχει τίποτα ακόμη';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Προσθήκη στοιχείου';
 
   @override
   String get noResultsTitle => 'Δεν υπάρχουν αποτελέσματα';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Κανένα στοιχείο δεν ταιριάζει με \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Εκκαθάριση αναζήτησης';
 
   @override
   String get dueDate => 'Ημερομηνία λήξης';
@@ -564,14 +570,14 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Γραφικό στοιχείο αρχικής οθόνης';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Το γραφικό στοιχείο εμφανίζει';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Το γραφικό στοιχείο ενημερώνεται όταν ανοίγει το Pandoo ή όταν αλλάζουν οι λίστες σας.';
 
   @override
   String get repeat => 'Επανάληψη';

@@ -49,9 +49,9 @@ class AppLocalizationsMy extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: 'အရာ $count ခု',
+      one: 'အရာ 1 ခု',
+      zero: 'အရာ မရှိပါ',
     );
     return '$_temp0';
   }
@@ -92,181 +92,184 @@ class AppLocalizationsMy extends AppLocalizations {
   String get language => 'ဘာသာစကား';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'အမည် ဗလာမဖြစ်ရပါ';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ပင်ထိုးရန်';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'ပင်ဖြုတ်ရန်';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'အန်နီမေးရှင်း';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'အရာများရှာဖွေရန်...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'ပြီးစီး: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'မပြီးစီး: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'စာရင်းကို အစီအစဉ်ပြန်ချိန်ရန်';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'ပင်ထိုးထားသော စာရင်း';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'နောက်ထပ်ရွေးချယ်စရာများ';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'ပင်ထိုးထားသော စာရင်းများသည် အပေါ်ဆုံးတွင် ရှိနေပါသည်။ ပင်ထိုးရန် သို့မဟုတ် ပင်ဖြုတ်ရန် မီနူးကို အသုံးပြုပါ။';
 
   @override
-  String get about => 'About';
+  String get about => 'အကြောင်း';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'ဗားရှင်း $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda မှ ဖန်တီးသည်';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'ကိုယ်ရေးအချက်အလက်';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo သည် အားလုံးကို ဤစက်ပစ္စည်းပေါ်တွင် သိမ်းဆည်းထားသည်။ အကောင့်မရှိ၊ ကွန်ရက်တောင်းဆိုမှုမရှိ၊ တယ်လီမီတာလည်း မရှိပါ။ သင့်ဒေတာသည် စက်ပစ္စည်းမှ ဘယ်တော့မှ ထွက်ခွာမည်မဟုတ်ပါ။';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'တတိယပါတီ လိုင်စင်များ';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'ရင်းမြစ်ကုဒ်';
 
   @override
-  String get license => 'License';
+  String get license => 'လိုင်စင်';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT လိုင်စင်';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'ဆက်တင်ကို သိမ်းဆည်း၍ မရပါ';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'ပြောင်းလဲမှုကို နောက်ပြန်ပြောင်းလိုက်ပါပြီ။ ထပ်စမ်းကြည့်ပါ။';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'ပြန်လုပ်ရန်';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'အရာကို ဖျက်ပြီးပါပြီ';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved =>
+      'ပြီးဆုံးသွားသော အရာများကို ဖယ်ရှားပြီးပါပြီ';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'စာရင်းကို ဖျက်ပြီးပါပြီ';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'သိမ်းဆည်း၍ မရပါ';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'ပြောင်းလဲမှုကို သိမ်းဆည်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'စက်တွင်းသိုလှောင်မှုကို ဖွင့်၍ မရပါ';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'သင့်ဒေတာသည် ဤစက်ပစ္စည်းပေါ်တွင် ရှိနေဆဲပါ။ ဦးစွာ ထပ်စမ်းကြည့်ပါ။ ထပ်ခါတလဲလဲ စမ်းကြည့်သော်လည်း မအောင်မြင်ပါက နောက်ဆုံးနည်းလမ်းအဖြစ် ဒိုင်ယာဂနော့စတစ်များကို ကူးယူပါ သို့မဟုတ် စက်တွင်းဒေတာကို ပြန်လည်သတ်မှတ်ပါ။';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'ထပ်စမ်းကြည့်ရန်';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'ဒိုင်ယာဂနော့စတစ်များကို ကူးယူရန်';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'ဒိုင်ယာဂနော့စတစ်များ ကူးယူပြီးပါပြီ';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'စက်တွင်းဒေတာကို ပြန်လည်သတ်မှတ်ရန်';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'စက်တွင်းဒေတာကို ပြန်လည်သတ်မှတ်မလား?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'ဤလုပ်ဆောင်ချက်သည် ဤစက်ပစ္စည်းပေါ်ရှိ စာရင်းအားလုံးနှင့် ဆက်တင်အားလုံးကို ဖျက်ပစ်မည်ဖြစ်ပြီး ပြန်လည်မရယူနိုင်ပါ။ ဒေတာပြန်လည်ရယူရန် အကူအညီလိုပါက ဦးစွာ ဒိုင်ယာဂနော့စတစ်များကို ကူးယူထားပါ။';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'အမည်သည် စာလုံး 80 လုံး သို့မဟုတ် ထိုထက်နည်းရမည်';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: 'အရာ $count ခုကို ဖတ်၍ မရပါ',
+      one: 'အရာ 1 ခုကို ဖတ်၍ မရပါ',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'ဒေတာဖိုင်တစ်ခုလုံးကို ဖတ်၍ မရပါ';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'အကြမ်းဒေတာ တင်ပို့ရန်';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'အကြမ်းဒေတာကို $path သို့ သိမ်းဆည်းပြီးပါပြီ';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'အကြမ်းဒေတာကို သိမ်းဆည်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'လင့်ခ်ကို ဖွင့်၍ မရပါ';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" အမည်ရှိ စာရင်း မရှိပါ';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'ထိုအရာသည် \"$name\" တွင် မရှိတော့ပါ';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => '၎င်းသည် Pandoo လင့်ခ် မဟုတ်ပါ';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'အရန်ကူးချက် တင်ပို့ရန်';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'အရန်ကူးချက် သိမ်းဆည်းပြီးပါပြီ';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path သို့ သိမ်းဆည်းပြီးပါပြီ';
   }
 
   @override
-  String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+  String get backupFailedMessage => 'အရန်ကူးချက်ကို ရေး၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။';
 
   @override
   String get importBackup => 'အရန်မိတ္တူ တင်သွင်းရန်';
@@ -394,30 +397,30 @@ class AppLocalizationsMy extends AppLocalizations {
   String get firstRunSkip => 'ကျော်မည်';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'စာရင်း မရှိသေးပါ';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'စာရင်းဖန်တီးရန်';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'ဤနေရာတွင် ဘာမှမရှိသေးပါ';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'အရာထည့်ရန်';
 
   @override
   String get noResultsTitle => 'ရလဒ်များ မရှိပါ';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" နှင့် ကိုက်ညီသော အရာ မရှိပါ';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'ရှာဖွေမှုကို ရှင်းလင်းရန်';
 
   @override
   String get dueDate => 'သတ်မှတ်ရက်';
@@ -562,14 +565,14 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'မူလစာမျက်နှာ ဝစ်ဂျက်';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'ဝစ်ဂျက်က ပြသသည်မှာ';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Pandoo ဖွင့်သည့်အခါ သို့မဟုတ် သင့်စာရင်းများ ပြောင်းလဲသည့်အခါ ဝစ်ဂျက် အပ်ဒိတ်ဖြစ်သည်။';
 
   @override
   String get repeat => 'ထပ်ကျော့ရန်';

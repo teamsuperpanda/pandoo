@@ -49,9 +49,9 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count kohdetta',
+      one: '1 kohde',
+      zero: 'Ei kohteita',
     );
     return '$_temp0';
   }
@@ -92,181 +92,183 @@ class AppLocalizationsFi extends AppLocalizations {
   String get language => 'Kieli';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Nimi ei voi olla tyhjä';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Kiinnitä';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Poista kiinnitys';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animaatio';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Hae kohteita...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Valmis: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Kesken: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Järjestä lista uudelleen';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Kiinnitetty lista';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Lisää valintoja';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Kiinnitetyt listat pysyvät ylhäällä. Kiinnitä tai poista kiinnitys valikosta.';
 
   @override
-  String get about => 'About';
+  String get about => 'Tietoja';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Versio $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Tehnyt Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Tietosuoja';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo tallentaa kaiken laitteellesi. Tilejä, verkkopyyntöjä eikä telemetriaa ole. Tietosi eivät koskaan poistu laitteelta.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Kolmannen osapuolen lisenssit';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Lähdekoodi';
 
   @override
-  String get license => 'License';
+  String get license => 'Lisenssi';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT-lisenssi';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Asetusta ei voitu tallentaa';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'Muutos peruttiin. Yritä uudelleen.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Kumoa';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Kohde poistettu';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Valmiit kohteet poistettu';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Lista poistettu';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Tallentaminen epäonnistui';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'Muutosta ei voitu tallentaa. Yritä uudelleen.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Paikallista tallennustilaa ei voitu avata';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Tietosi ovat edelleen tällä laitteella. Yritä ensin uudelleen. Jos uudelleenyritys epäonnistuu yhä, kopioi diagnostiikka tai nollaa paikalliset tiedot viimeisenä keinona.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Yritä uudelleen';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopioi diagnostiikka';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostiikka kopioitu';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Nollaa paikalliset tiedot';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Nollataanko paikalliset tiedot?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Tämä poistaa kaikki tämän laitteen listat ja asetukset, eikä sitä voi kumota. Kopioi diagnostiikka ensin, jos haluat apua tietojen palauttamiseen.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Nimen pituus saa olla enintään 80 merkkiä';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count kohdetta ei voitu lukea',
+      one: '1 kohdetta ei voitu lukea',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Koko tietotiedostoa ei voitu lukea';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Vie raakatiedot';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Raakatiedot tallennettiin: $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Raakatietoja ei voitu tallentaa. Yritä uudelleen.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Linkkiä ei voitu avata';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Listaa nimeltä \"$name\" ei ole';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Kohde ei ole enää listassa \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Tämä ei ole Pandoo-linkki';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Vie varmuuskopio';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Varmuuskopio tallennettu';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Tallennettu: $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Varmuuskopiota ei voitu kirjoittaa. Yritä uudelleen.';
 
   @override
   String get importBackup => 'Tuo varmuuskopio';
@@ -396,30 +398,30 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstRunSkip => 'Ohita';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Ei vielä listoja';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Aloita luomalla lista.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Luo lista';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Täällä ei ole vielä mitään';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Lisää kohde';
 
   @override
   String get noResultsTitle => 'Ei tuloksia';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Yksikään kohde ei vastaa hakua \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Tyhjennä haku';
 
   @override
   String get dueDate => 'Eräpäivä';
@@ -563,14 +565,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Aloitusnäytön widget';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget näyttää';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widget päivittyy, kun Pandoo avataan tai listasi muuttuvat.';
 
   @override
   String get repeat => 'Toista';

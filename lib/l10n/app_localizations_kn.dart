@@ -49,9 +49,9 @@ class AppLocalizationsKn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count ಐಟಂಗಳು',
+      one: '1 ಐಟಂ',
+      zero: 'ಐಟಂಗಳಿಲ್ಲ',
     );
     return '$_temp0';
   }
@@ -92,181 +92,184 @@ class AppLocalizationsKn extends AppLocalizations {
   String get language => 'ಭಾಷೆ';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'ಹೆಸರು ಖಾಲಿ ಇರಬಾರದು';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'ಪಿನ್ ಮಾಡಿ';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'ಅನ್‌ಪಿನ್ ಮಾಡಿ';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'ಆನಿಮೇಷನ್';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ಐಟಂಗಳನ್ನು ಹುಡುಕಿ...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'ಪೂರ್ಣಗೊಂಡಿದೆ: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'ಪೂರ್ಣಗೊಂಡಿಲ್ಲ: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'ಪಟ್ಟಿಯ ಕ್ರಮವನ್ನು ಬದಲಾಯಿಸಿ';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'ಪಿನ್ ಮಾಡಿದ ಪಟ್ಟಿ';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳು';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'ಪಿನ್ ಮಾಡಿದ ಪಟ್ಟಿಗಳು ಮೇಲ್ಭಾಗದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಪಿನ್ ಅಥವಾ ಅನ್‌ಪಿನ್ ಮಾಡಲು ಮೆನು ಬಳಸಿ.';
 
   @override
-  String get about => 'About';
+  String get about => 'ಕುರಿತು';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'ಆವೃತ್ತಿ $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Team Super Panda ನಿರ್ಮಿಸಿದೆ';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'ಗೋಪ್ಯತೆ';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo ಎಲ್ಲವನ್ನೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಸಂಗ್ರಹಿಸುತ್ತದೆ. ಖಾತೆಗಳಿಲ್ಲ, ನೆಟ್‌ವರ್ಕ್ ವಿನಂತಿಗಳಿಲ್ಲ ಮತ್ತು ಟೆಲಿಮೆಟ್ರಿಯಿಲ್ಲ. ನಿಮ್ಮ ಡೇಟಾ ಎಂದಿಗೂ ಸಾಧನವನ್ನು ಬಿಡುವುದಿಲ್ಲ.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'ಮೂರನೇ ಪಕ್ಷದ ಪರವಾನಗಿಗಳು';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'ಮೂಲ ಕೋಡ್';
 
   @override
-  String get license => 'License';
+  String get license => 'ಪರವಾನಗಿ';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT ಪರವಾನಗಿ';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'ಸೆಟ್ಟಿಂಗ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'ಬದಲಾವಣೆಯನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'ರದ್ದುಗೊಳಿಸಿ';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'ಐಟಂ ಅಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'ಪಟ್ಟಿ ಅಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'ಸ್ಥಳೀಯ ಸಂಗ್ರಹಣೆಯನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'ನಿಮ್ಮ ಡೇಟಾ ಇನ್ನೂ ಈ ಸಾಧನದಲ್ಲೇ ಇದೆ. ಮೊದಲು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ವಿಫಲವಾದರೆ, ಕೊನೆಯ ಉಪಾಯವಾಗಿ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಿ ಅಥವಾ ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ಮರುಹೊಂದಿಸಿ.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಿ';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಲಾಗಿದೆ';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ಮರುಹೊಂದಿಸಿ';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ಮರುಹೊಂದಿಸುವುದೇ?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'ಇದು ಈ ಸಾಧನದ ಎಲ್ಲಾ ಪಟ್ಟಿಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಡೇಟಾ ಮರಳಿ ಪಡೆಯಲು ಸಹಾಯ ಬೇಕಿದ್ದರೆ, ಮೊದಲು ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಿ.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'ಹೆಸರು 80 ಅಕ್ಷರಗಳು ಅಥವಾ ಕಡಿಮೆ ಇರಬೇಕು';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count ಐಟಂಗಳನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
+      one: '1 ಐಟಂ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'ಇಡೀ ಡೇಟಾ ಫೈಲ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'ಕಚ್ಚಾ ಡೇಟಾ ರಫ್ತು ಮಾಡಿ';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'ಕಚ್ಚಾ ಡೇಟಾವನ್ನು $path ಗೆ ಉಳಿಸಲಾಗಿದೆ';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'ಕಚ್ಚಾ ಡೇಟಾವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'ಲಿಂಕ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return '\"$name\" ಎಂಬ ಪಟ್ಟಿ ಇಲ್ಲ';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'ಆ ಐಟಂ ಈಗ \"$name\" ನಲ್ಲಿ ಇಲ್ಲ';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'ಇದು Pandoo ಲಿಂಕ್ ಅಲ್ಲ';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಾಡಿ';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return '$path ಗೆ ಉಳಿಸಲಾಗಿದೆ';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'ಬ್ಯಾಕಪ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
   String get importBackup => 'ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ';
@@ -395,30 +398,30 @@ class AppLocalizationsKn extends AppLocalizations {
   String get firstRunSkip => 'ಬಿಟ್ಟುಬಿಡಿ';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'ಇನ್ನೂ ಪಟ್ಟಿಗಳಿಲ್ಲ';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಪಟ್ಟಿ ರಚಿಸಿ.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'ಪಟ್ಟಿ ರಚಿಸಿ';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'ಐಟಂ ಸೇರಿಸಿ';
 
   @override
   String get noResultsTitle => 'ಫಲಿತಾಂಶಗಳಿಲ್ಲ';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\" ಗೆ ಹೊಂದುವ ಐಟಂಗಳಿಲ್ಲ';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ';
 
   @override
   String get dueDate => 'ಗಡುವು';
@@ -563,14 +566,14 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'ಹೋಮ್-ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'ವಿಜೆಟ್ ತೋರಿಸುತ್ತದೆ';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Pandoo ತೆರೆದಾಗ ಅಥವಾ ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾದಾಗ ವಿಜೆಟ್ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ.';
 
   @override
   String get repeat => 'ಪುನರಾವರ್ತಿಸಿ';

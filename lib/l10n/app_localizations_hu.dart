@@ -49,9 +49,9 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count elem',
+      one: '1 elem',
+      zero: 'Nincsenek elemek',
     );
     return '$_temp0';
   }
@@ -92,181 +92,184 @@ class AppLocalizationsHu extends AppLocalizations {
   String get language => 'Nyelv';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'A név nem lehet üres';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Rögzítés';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Rögzítés feloldása';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'Animáció';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Elemek keresése...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Kész: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Nincs kész: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Lista átrendezése';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Rögzített lista';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'További lehetőségek';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'A rögzített listák felül maradnak. A rögzítéshez vagy feloldásához használd a menüt.';
 
   @override
-  String get about => 'About';
+  String get about => 'Névjegy';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'Verzió $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Készítette: Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Adatvédelem';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'A Pandoo mindent az eszközén tárol. Nincsenek fiókok, hálózati kérések vagy telemetria. Az adatai soha nem hagyják el az eszközt.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Harmadik féltől származó licencek';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Forráskód';
 
   @override
-  String get license => 'License';
+  String get license => 'Licenc';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT licenc';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Nem sikerült menteni a beállítást';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'A módosítás visszavonásra került. Próbáld újra.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Visszavonás';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Elem törölve';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'A befejezett elemek eltávolítva';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Lista törölve';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Nem sikerült menteni';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'A módosítást nem sikerült menteni. Próbáld újra.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Nem sikerült megnyitni a helyi tárhelyet';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Az adatai még mindig ezen az eszközön vannak. Először próbáld újra. Ha az újrapróbálkozás folyamatosan sikertelen, másold a diagnosztikát vagy végső megoldásként állítsd vissza a helyi adatokat.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Újrapróbálás';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Diagnosztika másolása';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnosztika másolva';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Helyi adatok visszaállítása';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Visszaállítja a helyi adatokat?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Ez minden listát és beállítást töröl ezen az eszközön, és nem vonható vissza. Ha segítségre van szükséged az adatok helyreállításához, először másold a diagnosztikát.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'A név legfeljebb 80 karakter lehet';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count elem nem olvasható',
+      one: '1 elem nem olvasható',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'A teljes adatfájl nem olvasható';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Nyers adatok exportálása';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Nyers adatok mentve: $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'Nem sikerült menteni a nyers adatokat. Próbáld újra.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Nem sikerült megnyitni a hivatkozást';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Nincs \"$name\" nevű lista';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Ez az elem már nincs a(z) \"$name\" listában';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Ez nem Pandoo-hivatkozás';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Biztonsági másolat exportálása';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Biztonsági másolat mentve';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Mentve: $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Nem sikerült írni a biztonsági másolatot. Próbáld újra.';
 
   @override
   String get importBackup => 'Biztonsági másolat importálása';
@@ -394,30 +397,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstRunSkip => 'Kihagyás';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Még nincsenek listák';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Kezdéshez hozz létre egy listát.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Lista létrehozása';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Itt még nincs semmi';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Elem hozzáadása';
 
   @override
   String get noResultsTitle => 'Nincs találat';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Egyetlen elem sem felel meg a(z) \"$query\" keresésnek';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Keresés törlése';
 
   @override
   String get dueDate => 'Határidő';
@@ -562,14 +565,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Főképernyő-widget';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'A widget ezt mutatja';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'A widget akkor frissül, amikor a Pandoo megnyílik vagy a listái változnak.';
 
   @override
   String get repeat => 'Ismétlés';

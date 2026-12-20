@@ -49,9 +49,9 @@ class AppLocalizationsKa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count ელემენტი',
+      one: '1 ელემენტი',
+      zero: 'ელემენტები არ არის',
     );
     return '$_temp0';
   }
@@ -92,181 +92,183 @@ class AppLocalizationsKa extends AppLocalizations {
   String get language => 'ენა';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'სახელი არ შეიძლება იყოს ცარიელი';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'დამაგრება';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'მოცილება';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'ანიმაცია';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'ელემენტების ძიება...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'დასრულებულია: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'არ არის დასრულებული: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'სიის გადალაგება';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'დამაგრებული სია';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'მეტი პარამეტრი';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'დამაგრებული სიები ზემოთ რჩება. დასამაგრებლად ან მოცილებლად გამოიყენეთ მენიუ.';
 
   @override
-  String get about => 'About';
+  String get about => 'ინფორმაცია';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'ვერსია $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'შექმნილია Team Super Panda-ს მიერ';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'კონფიდენციალურობა';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo ყველაფერს თქვენს მოწყობილობაზე ინახავს. ანგარიშები, ქსელური მოთხოვნები და ტელემეტრია არ არსებობს. თქვენი მონაცემები არასდროს ტოვებს მოწყობილობას.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'მესამე მხარის ლიცენზიები';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'საწყისი კოდი';
 
   @override
-  String get license => 'License';
+  String get license => 'ლიცენზია';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT ლიცენზია';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'პარამეტრის შენახვა ვერ მოხერხდა';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'ცვლილება გაუქმდა. სცადეთ ხელახლა.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'გაუქმება';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'ელემენტი წაიშალა';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'დასრულებული ელემენტები წაიშალა';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'სია წაიშალა';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'შენახვა ვერ მოხერხდა';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage =>
+      'ცვლილების შენახვა ვერ მოხერხდა. სცადეთ ხელახლა.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'ლოკალური საცავის გახსნა ვერ მოხერხდა';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'თქვენი მონაცემები კვლავ ამ მოწყობილობაზეა. ჯერ სცადეთ ხელახლა. თუ განმეორებითი ცდები კვლავ ვერ ხერხდება, დააკოპირეთ დიაგნოსტიკა ან ბოლო საშუალებად გადააყენეთ ლოკალური მონაცემები.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'ხელახლა ცდა';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'დიაგნოსტიკის კოპირება';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'დიაგნოსტიკა დაკოპირდა';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'ლოკალური მონაცემების გადაყენება';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'გადავაყენოთ ლოკალური მონაცემები?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'ეს წაშლის ყველა სიას და პარამეტრს ამ მოწყობილობაზე და მისი გაუქმება შეუძლებელია. თუ მონაცემების აღდგენაში დახმარება გჭირდებათ, ჯერ დააკოპირეთ დიაგნოსტიკა.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'სახელი უნდა იყოს 80 სიმბოლო ან ნაკლები';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count ელემენტის წაკითხვა ვერ მოხერხდა',
+      one: '1 ელემენტის წაკითხვა ვერ მოხერხდა',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'მონაცემთა მთელი ფაილის წაკითხვა ვერ მოხერხდა';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'ნედლი მონაცემების ექსპორტი';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'ნედლი მონაცემები შენახულია: $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'ნედლი მონაცემების შენახვა ვერ მოხერხდა. სცადეთ ხელახლა.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'ბმულის გახსნა ვერ მოხერხდა';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'სია სახელით \"$name\" არ არსებობს';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'ეს ელემენტი აღარ არის \"$name\"-ში';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'ეს არ არის Pandoo-ს ბმული';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'სარეზერვო ასლის ექსპორტი';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'სარეზერვო ასლი შენახულია';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'შენახულია: $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'სარეზერვო ასლის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.';
 
   @override
   String get importBackup => 'სარეზერვო ასლის იმპორტი';
@@ -395,30 +397,30 @@ class AppLocalizationsKa extends AppLocalizations {
   String get firstRunSkip => 'გამოტოვება';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'სიები ჯერ არ არის';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'დასაწყებად შექმენით სია.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'სიის შექმნა';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'აქ ჯერ არაფერია';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'ელემენტის დამატება';
 
   @override
   String get noResultsTitle => 'შედეგი არ არის';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return '\"$query\"-ს არცერთი ელემენტი არ შეესაბამება';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'ძიების გასუფთავება';
 
   @override
   String get dueDate => 'ვადა';
@@ -562,14 +564,14 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'მთავარი ეკრანის ვიჯეტი';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'ვიჯეტი აჩვენებს';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება.';
 
   @override
   String get repeat => 'გამეორება';

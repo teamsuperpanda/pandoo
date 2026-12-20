@@ -68,7 +68,7 @@ jobs:
       - name: Generate store changelogs
         run: dart run tool/generate_changelogs.dart
 
-      - name: Decode upload keystore
+      - name: Restore upload keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |

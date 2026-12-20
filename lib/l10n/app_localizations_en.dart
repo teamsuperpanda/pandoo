@@ -673,6 +673,18 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => 'Settings';
 
   @override
@@ -733,6 +745,158 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -781,6 +945,16 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -847,6 +1021,32 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -988,6 +1188,78 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -1028,6 +1300,18 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
+
+  @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settings => 'Settings';
@@ -1090,6 +1374,158 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -1138,6 +1574,16 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -1204,6 +1650,32 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -1345,6 +1817,78 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -1385,6 +1929,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
+
+  @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settings => 'Settings';
@@ -1447,6 +2003,158 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -1495,6 +2203,16 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -1561,6 +2279,32 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -1699,6 +2443,78 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       locale: localeName,
       other: '$count subtasks will also be deleted.',
       one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
     );
     return '$_temp0';
   }
@@ -1744,6 +2560,18 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => 'Settings';
 
   @override
@@ -1804,6 +2632,158 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -1852,6 +2832,16 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -1918,6 +2908,32 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -2056,6 +3072,78 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       locale: localeName,
       other: '$count subtasks will also be deleted.',
       one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
     );
     return '$_temp0';
   }
@@ -2101,6 +3189,18 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get clean => 'Clean';
 
   @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get settings => 'Settings';
 
   @override
@@ -2161,6 +3261,158 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -2209,6 +3461,16 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -2275,6 +3537,32 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -2416,6 +3704,78 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -2456,6 +3816,18 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get clean => 'Clean';
+
+  @override
+  String itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settings => 'Settings';
@@ -2518,6 +3890,158 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   }
 
   @override
+  String get reorderList => 'Reorder list';
+
+  @override
+  String get pinnedList => 'Pinned list';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get pinnedBoundaryMessage =>
+      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String versionLabel(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get builtBy => 'Built by Team Super Panda';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyStatement =>
+      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+
+  @override
+  String get thirdPartyLicenses => 'Third-party licenses';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get license => 'License';
+
+  @override
+  String get mitLicense => 'MIT License';
+
+  @override
+  String get settingsErrorTitle => 'Could not save setting';
+
+  @override
+  String get settingsErrorMessage => 'The change was reverted. Try again.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get itemDeleted => 'Item deleted';
+
+  @override
+  String get completedItemsRemoved => 'Completed items removed';
+
+  @override
+  String get listDeleted => 'List deleted';
+
+  @override
+  String get storageErrorTitle => 'Could not save';
+
+  @override
+  String get storageErrorMessage => 'The change could not be saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'Local storage could not be opened';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get copyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get diagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get resetLocalData => 'Reset local data';
+
+  @override
+  String get resetConfirmTitle => 'Reset local data?';
+
+  @override
+  String get resetConfirmMessage =>
+      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+
+  @override
+  String get nameTooLong => 'Name must be 80 characters or fewer';
+
+  @override
+  String unreadableRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items could not be read',
+      one: '1 item could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadableBox => 'The whole data file could not be read';
+
+  @override
+  String get exportRawData => 'Export raw data';
+
+  @override
+  String rawDataSaved(String path) {
+    return 'Raw data saved to $path';
+  }
+
+  @override
+  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+
+  @override
+  String get deepLinkNotFoundTitle => 'Could not open link';
+
+  @override
+  String deepLinkListNotFound(Object name) {
+    return 'No list named \"$name\"';
+  }
+
+  @override
+  String deepLinkItemNotFound(Object name) {
+    return 'That item is no longer in \"$name\"';
+  }
+
+  @override
+  String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get exportBackup => 'Export backup';
+
+  @override
+  String get backupSavedTitle => 'Backup saved';
+
+  @override
+  String backupSavedMessage(Object path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get backupFailedMessage =>
+      'The backup could not be written. Try again.';
+
+  @override
   String get importBackup => 'Import backup';
 
   @override
@@ -2566,6 +4090,16 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get exportCalendar => 'Export calendar';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get csvFailedMessage => 'The file could not be written. Try again.';
+
+  @override
+  String get csvShareFailedMessage =>
+      'The file could not be shared. Try again.';
 
   @override
   String get encryptExport => 'Encrypt export';
@@ -2632,6 +4166,32 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get firstRunSkip => 'Skip';
+
+  @override
+  String get emptyHomeTitle => 'No lists yet';
+
+  @override
+  String get emptyHomeBody => 'Create a list to get started.';
+
+  @override
+  String get emptyHomeCta => 'Create a list';
+
+  @override
+  String get emptyListTitle => 'Nothing here yet';
+
+  @override
+  String get emptyListCta => 'Add an item';
+
+  @override
+  String get noResultsTitle => 'No results';
+
+  @override
+  String noResultsMessage(Object query) {
+    return 'No items match \"$query\"';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
 
   @override
   String get dueDate => 'Due date';
@@ -2770,6 +4330,78 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
       locale: localeName,
       other: '$count subtasks will also be deleted.',
       one: '1 subtask will also be deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetSectionTitle => 'Home-screen widget';
+
+  @override
+  String get widgetSourceLabel => 'Widget shows';
+
+  @override
+  String get widgetSourceHint =>
+      'The widget updates when Pandoo opens or your lists change.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatEvery => 'Every';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatYearly => 'Yearly';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
     );
     return '$_temp0';
   }

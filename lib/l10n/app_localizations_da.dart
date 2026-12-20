@@ -49,9 +49,9 @@ class AppLocalizationsDa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count elementer',
+      one: '1 element',
+      zero: 'Igen elementer',
     );
     return '$_temp0';
   }
@@ -92,45 +92,45 @@ class AppLocalizationsDa extends AppLocalizations {
   String get language => 'Sprog';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'Navnet må ikke være tomt';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'Fastgør';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Løsn';
 
   @override
   String get animateAddButton => 'Animation';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'Søg efter elementer...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'Fuldført: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'Ikke fuldført: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'Omarrangér liste';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'Fastgjort liste';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'Flere valgmuligheder';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'Fastgjorte lister bliver øverst. Brug menuen til at fastgøre eller løsne.';
 
   @override
-  String get about => 'About';
+  String get about => 'Om';
 
   @override
   String versionLabel(Object version) {
@@ -138,135 +138,136 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'Bygget af Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'Privatliv';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo gemmer alt på din enhed. Der er ingen konti, ingen netværksanmodninger og ingen telemetri. Dine data forlader aldrig enheden.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'Tredjepartslicenser';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Kildekode';
 
   @override
-  String get license => 'License';
+  String get license => 'Licens';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'MIT-licens';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'Indstillingen kunne ikke gemmes';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage =>
+      'Ændringen blev rullet tilbage. Prøv igen.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Fortryd';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'Element slettet';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'Færdige elementer fjernet';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'Liste slettet';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'Kunne ikke gemme';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => 'Ændringen kunne ikke gemmes. Prøv igen.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'Lokal lagring kunne ikke åbnes';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'Dine data ligger stadig på denne enhed. Prøv igen først. Hvis det bliver ved med at fejle, kan du kopiere diagnostikken eller nulstille lokale data som en sidste udvej.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Prøv igen';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'Kopiér diagnostik';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'Diagnostik kopieret';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'Nulstil lokale data';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'Nulstil lokale data?';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'Dette sletter hver liste og indstilling på denne enhed og kan ikke fortrydes. Kopiér først diagnostikken, hvis du vil have hjælp til at gendanne dataene.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'Navnet må højst være på 80 tegn';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: '$count elementer kunne ikke læses',
+      one: '1 element kunne ikke læses',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'Hele datafilen kunne ikke læses';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'Eksportér rådata';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'Rådata gemt i $path';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed => 'Rådataene kunne ikke gemmes. Prøv igen.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'Kunne ikke åbne link';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'Ingen liste med navnet \"$name\"';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'Det element findes ikke længere i \"$name\"';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'Det er ikke et Pandoo-link';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'Eksportér sikkerhedskopi';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'Sikkerhedskopi gemt';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'Gemt i $path';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'Sikkerhedskopien kunne ikke skrives. Prøv igen.';
 
   @override
   String get importBackup => 'Importér sikkerhedskopi';
@@ -394,30 +395,30 @@ class AppLocalizationsDa extends AppLocalizations {
   String get firstRunSkip => 'Spring over';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'Ingen lister endnu';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'Opret en liste for at komme i gang.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'Opret en liste';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'Ikke noget her endnu';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'Tilføj et element';
 
   @override
   String get noResultsTitle => 'Ingen resultater';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'Ingen elementer matcher \"$query\"';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Ryd søgning';
 
   @override
   String get dueDate => 'Forfaldsdato';
@@ -562,14 +563,14 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'Startskærms-widget';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'Widget viser';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'Widgetten opdateres, når Pandoo åbnes, eller dine lister ændres.';
 
   @override
   String get repeat => 'Gentag';

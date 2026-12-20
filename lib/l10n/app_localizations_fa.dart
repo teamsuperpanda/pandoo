@@ -48,9 +48,9 @@ class AppLocalizationsFa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
-      zero: 'No items',
+      other: '$count مورد',
+      one: '۱ مورد',
+      zero: 'هیچ موردی نیست',
     );
     return '$_temp0';
   }
@@ -91,181 +91,182 @@ class AppLocalizationsFa extends AppLocalizations {
   String get language => 'زبان';
 
   @override
-  String get nameCannotBeEmpty => 'Name cannot be empty';
+  String get nameCannotBeEmpty => 'نام نمی‌تواند خالی باشد';
 
   @override
-  String get pin => 'Pin';
+  String get pin => 'سنجاق کردن';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'برداشتن سنجاق';
 
   @override
-  String get animateAddButton => 'Animation';
+  String get animateAddButton => 'انیمیشن';
 
   @override
-  String get searchItems => 'Search items...';
+  String get searchItems => 'جستجوی موارد...';
 
   @override
   String completedItemLabel(Object title) {
-    return 'Completed: $title';
+    return 'تکمیل‌شده: $title';
   }
 
   @override
   String incompleteItemLabel(Object title) {
-    return 'Incomplete: $title';
+    return 'تکمیل‌نشده: $title';
   }
 
   @override
-  String get reorderList => 'Reorder list';
+  String get reorderList => 'تغییر ترتیب فهرست';
 
   @override
-  String get pinnedList => 'Pinned list';
+  String get pinnedList => 'فهرست سنجاق‌شده';
 
   @override
-  String get moreOptions => 'More options';
+  String get moreOptions => 'گزینه‌های بیشتر';
 
   @override
   String get pinnedBoundaryMessage =>
-      'Pinned lists stay at the top. Use the menu to pin or unpin.';
+      'فهرست‌های سنجاق‌شده در بالا می‌مانند. برای سنجاق کردن یا برداشتن سنجاق از منو استفاده کنید.';
 
   @override
-  String get about => 'About';
+  String get about => 'درباره';
 
   @override
   String versionLabel(Object version) {
-    return 'Version $version';
+    return 'نسخه $version';
   }
 
   @override
-  String get builtBy => 'Built by Team Super Panda';
+  String get builtBy => 'ساخته‌شده توسط Team Super Panda';
 
   @override
-  String get privacy => 'Privacy';
+  String get privacy => 'حریم خصوصی';
 
   @override
   String get privacyStatement =>
-      'Pandoo stores everything on your device. There are no accounts, no network requests and no telemetry. Your data never leaves the device.';
+      'Pandoo همه چیز را روی دستگاه شما ذخیره می‌کند. هیچ حساب کاربری، درخواست شبکه یا ردیابی وجود ندارد. داده‌های شما هرگز از دستگاه خارج نمی‌شود.';
 
   @override
-  String get thirdPartyLicenses => 'Third-party licenses';
+  String get thirdPartyLicenses => 'مجوزهای شخص ثالث';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'کد منبع';
 
   @override
-  String get license => 'License';
+  String get license => 'مجوز';
 
   @override
-  String get mitLicense => 'MIT License';
+  String get mitLicense => 'مجوز MIT';
 
   @override
-  String get settingsErrorTitle => 'Could not save setting';
+  String get settingsErrorTitle => 'تنظیم ذخیره نشد';
 
   @override
-  String get settingsErrorMessage => 'The change was reverted. Try again.';
+  String get settingsErrorMessage => 'تغییر برگردانده شد. دوباره تلاش کنید.';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'واگرد';
 
   @override
-  String get itemDeleted => 'Item deleted';
+  String get itemDeleted => 'مورد حذف شد';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsRemoved => 'موارد تکمیل‌شده حذف شدند';
 
   @override
-  String get listDeleted => 'List deleted';
+  String get listDeleted => 'فهرست حذف شد';
 
   @override
-  String get storageErrorTitle => 'Could not save';
+  String get storageErrorTitle => 'ذخیره نشد';
 
   @override
-  String get storageErrorMessage => 'The change could not be saved. Try again.';
+  String get storageErrorMessage => 'تغییر ذخیره نشد. دوباره تلاش کنید.';
 
   @override
-  String get startupErrorTitle => 'Local storage could not be opened';
+  String get startupErrorTitle => 'ذخیره‌سازی محلی باز نشد';
 
   @override
   String get startupErrorMessage =>
-      'Your data is still on this device. Retry first. If retrying keeps failing, copy the diagnostics or reset local data as a last resort.';
+      'داده‌های شما هنوز روی این دستگاه است. ابتدا دوباره تلاش کنید. اگر تلاش دوباره ادامه یافت، تشخیص‌ها را کپی کنید یا به‌عنوان آخرین راه، داده‌های محلی را بازنشانی کنید.';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'تلاش دوباره';
 
   @override
-  String get copyDiagnostics => 'Copy diagnostics';
+  String get copyDiagnostics => 'کپی تشخیص‌ها';
 
   @override
-  String get diagnosticsCopied => 'Diagnostics copied';
+  String get diagnosticsCopied => 'تشخیص‌ها کپی شدند';
 
   @override
-  String get resetLocalData => 'Reset local data';
+  String get resetLocalData => 'بازنشانی داده‌های محلی';
 
   @override
-  String get resetConfirmTitle => 'Reset local data?';
+  String get resetConfirmTitle => 'داده‌های محلی بازنشانی شوند؟';
 
   @override
   String get resetConfirmMessage =>
-      'This deletes every list and setting on this device and cannot be undone. Copy the diagnostics first if you want help recovering the data.';
+      'این کار همه فهرست‌ها و تنظیمات این دستگاه را حذف می‌کند و قابل بازگشت نیست. اگر کمک برای بازیابی داده‌ها می‌خواهید، ابتدا تشخیص‌ها را کپی کنید.';
 
   @override
-  String get nameTooLong => 'Name must be 80 characters or fewer';
+  String get nameTooLong => 'نام باید ۸۰ نویسه یا کمتر باشد';
 
   @override
   String unreadableRecords(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items could not be read',
-      one: '1 item could not be read',
+      other: 'خواندن $count مورد ممکن نشد',
+      one: 'خواندن ۱ مورد ممکن نشد',
     );
     return '$_temp0';
   }
 
   @override
-  String get unreadableBox => 'The whole data file could not be read';
+  String get unreadableBox => 'کل فایل داده خوانده نشد';
 
   @override
-  String get exportRawData => 'Export raw data';
+  String get exportRawData => 'خروجی داده‌های خام';
 
   @override
   String rawDataSaved(String path) {
-    return 'Raw data saved to $path';
+    return 'داده‌های خام در $path ذخیره شد';
   }
 
   @override
-  String get rawDataExportFailed => 'Could not save the raw data. Try again.';
+  String get rawDataExportFailed =>
+      'ذخیره داده‌های خام ممکن نشد. دوباره تلاش کنید.';
 
   @override
-  String get deepLinkNotFoundTitle => 'Could not open link';
+  String get deepLinkNotFoundTitle => 'پیوند باز نشد';
 
   @override
   String deepLinkListNotFound(Object name) {
-    return 'No list named \"$name\"';
+    return 'فهرستی با نام \"$name\" وجود ندارد';
   }
 
   @override
   String deepLinkItemNotFound(Object name) {
-    return 'That item is no longer in \"$name\"';
+    return 'این مورد دیگر در \"$name\" نیست';
   }
 
   @override
-  String get deepLinkInvalid => 'That is not a Pandoo link';
+  String get deepLinkInvalid => 'این پیوند Pandoo نیست';
 
   @override
-  String get exportBackup => 'Export backup';
+  String get exportBackup => 'خروجی نسخه پشتیبان';
 
   @override
-  String get backupSavedTitle => 'Backup saved';
+  String get backupSavedTitle => 'نسخه پشتیبان ذخیره شد';
 
   @override
   String backupSavedMessage(Object path) {
-    return 'Saved to $path';
+    return 'در $path ذخیره شد';
   }
 
   @override
   String get backupFailedMessage =>
-      'The backup could not be written. Try again.';
+      'نوشتن نسخه پشتیبان ممکن نشد. دوباره تلاش کنید.';
 
   @override
   String get importBackup => 'وارد کردن نسخه پشتیبان';
@@ -394,30 +395,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String get firstRunSkip => 'رد کردن';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'هنوز فهرستی وجود ندارد';
 
   @override
-  String get emptyHomeBody => 'Create a list to get started.';
+  String get emptyHomeBody => 'برای شروع یک فهرست بسازید.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
+  String get emptyHomeCta => 'ساختن فهرست';
 
   @override
-  String get emptyListTitle => 'Nothing here yet';
+  String get emptyListTitle => 'هنوز چیزی اینجا نیست';
 
   @override
-  String get emptyListCta => 'Add an item';
+  String get emptyListCta => 'افزودن مورد';
 
   @override
   String get noResultsTitle => 'نتیجهای یافت نشد';
 
   @override
   String noResultsMessage(Object query) {
-    return 'No items match \"$query\"';
+    return 'هیچ موردی با \"$query\" مطابقت ندارد';
   }
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'پاک کردن جستجو';
 
   @override
   String get dueDate => 'تاریخ سررسید';
@@ -561,14 +562,14 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get widgetSectionTitle => 'Home-screen widget';
+  String get widgetSectionTitle => 'ویجت صفحه اصلی';
 
   @override
-  String get widgetSourceLabel => 'Widget shows';
+  String get widgetSourceLabel => 'ویجت نشان می‌دهد';
 
   @override
   String get widgetSourceHint =>
-      'The widget updates when Pandoo opens or your lists change.';
+      'ویجت هنگام باز شدن Pandoo یا تغییر فهرست‌های شما به‌روزرسانی می‌شود.';
 
   @override
   String get repeat => 'تکرار';
