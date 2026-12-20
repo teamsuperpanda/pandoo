@@ -572,4 +572,66 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Logrīks atjauninās, kad tiek atvērts Pandoo vai mainās jūsu saraksti.';
+
+  @override
+  String get repeat => 'Atkārtot';
+
+  @override
+  String get repeatEvery => 'Ik pēc';
+
+  @override
+  String get repeatDaily => 'Katru dienu';
+
+  @override
+  String get repeatWeekly => 'Katru nedēļu';
+
+  @override
+  String get repeatMonthly => 'Katru mēnesi';
+
+  @override
+  String get repeatYearly => 'Katru gadu';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ik pēc $count dienām',
+      one: 'Katru dienu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ik pēc $count nedēļām',
+      one: 'Katru nedēļu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ik pēc $count mēnešiem',
+      one: 'Katru mēnesi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ik pēc $count gadiem',
+      one: 'Katru gadu',
+    );
+    return '$_temp0';
+  }
 }

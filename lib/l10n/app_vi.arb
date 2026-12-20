@@ -198,5 +198,15 @@
     "clearSearch": "Xóa tìm kiếm",
     "widgetSectionTitle": "Tiện ích màn hình chính",
     "widgetSourceLabel": "Tiện ích hiển thị",
-    "widgetSourceHint": "Tiện ích cập nhật khi Pandoo mở hoặc danh sách của bạn thay đổi."
+    "widgetSourceHint": "Tiện ích cập nhật khi Pandoo mở hoặc danh sách của bạn thay đổi.",
+    "repeat": "Lặp lại",
+    "repeatEvery": "Mỗi",
+    "repeatDaily": "Hàng ngày",
+    "repeatWeekly": "Hàng tuần",
+    "repeatMonthly": "Hàng tháng",
+    "repeatYearly": "Hàng năm",
+    "repeatEveryDays": "{count, plural, =1{Hàng ngày} other{Mỗi {count} ngày}}",
+    "repeatEveryWeeks": "{count, plural, =1{Hàng tuần} other{Mỗi {count} tuần}}",
+    "repeatEveryMonths": "{count, plural, =1{Hàng tháng} other{Mỗi {count} tháng}}",
+    "repeatEveryYears": "{count, plural, =1{Hàng năm} other{Mỗi {count} năm}}"
 }

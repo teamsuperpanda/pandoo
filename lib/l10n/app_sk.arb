@@ -198,5 +198,15 @@
     "clearSearch": "Vymazať hľadanie",
     "widgetSectionTitle": "Miniaplikácia na domovskej obrazovke",
     "widgetSourceLabel": "Miniaplikácia zobrazuje",
-    "widgetSourceHint": "Miniaplikácia sa aktualizuje, keď sa otvorí Pandoo alebo sa zmenia vaše zoznamy."
+    "widgetSourceHint": "Miniaplikácia sa aktualizuje, keď sa otvorí Pandoo alebo sa zmenia vaše zoznamy.",
+    "repeat": "Opakovať",
+    "repeatEvery": "Každé",
+    "repeatDaily": "Denne",
+    "repeatWeekly": "Týždenne",
+    "repeatMonthly": "Mesačne",
+    "repeatYearly": "Ročne",
+    "repeatEveryDays": "{count, plural, =1{Každý deň} few{Každé {count} dni} other{Každých {count} dní}}",
+    "repeatEveryWeeks": "{count, plural, =1{Každý týždeň} few{Každé {count} týždne} other{Každých {count} týždňov}}",
+    "repeatEveryMonths": "{count, plural, =1{Každý mesiac} few{Každé {count} mesiace} other{Každých {count} mesiacov}}",
+    "repeatEveryYears": "{count, plural, =1{Každý rok} few{Každé {count} roky} other{Každých {count} rokov}}"
 }

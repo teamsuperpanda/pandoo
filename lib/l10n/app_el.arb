@@ -198,5 +198,15 @@
     "clearSearch": "Εκκαθάριση αναζήτησης",
     "widgetSectionTitle": "Γραφικό στοιχείο αρχικής οθόνης",
     "widgetSourceLabel": "Το γραφικό στοιχείο εμφανίζει",
-    "widgetSourceHint": "Το γραφικό στοιχείο ενημερώνεται όταν ανοίγει το Pandoo ή όταν αλλάζουν οι λίστες σας."
+    "widgetSourceHint": "Το γραφικό στοιχείο ενημερώνεται όταν ανοίγει το Pandoo ή όταν αλλάζουν οι λίστες σας.",
+    "repeat": "Επανάληψη",
+    "repeatEvery": "Κάθε",
+    "repeatDaily": "Καθημερινά",
+    "repeatWeekly": "Εβδομαδιαία",
+    "repeatMonthly": "Μηνιαία",
+    "repeatYearly": "Ετήσια",
+    "repeatEveryDays": "{count, plural, =1{Κάθε μέρα} other{Κάθε {count} ημέρες}}",
+    "repeatEveryWeeks": "{count, plural, =1{Κάθε εβδομάδα} other{Κάθε {count} εβδομάδες}}",
+    "repeatEveryMonths": "{count, plural, =1{Κάθε μήνα} other{Κάθε {count} μήνες}}",
+    "repeatEveryYears": "{count, plural, =1{Κάθε χρόνο} other{Κάθε {count} χρόνια}}"
 }

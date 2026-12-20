@@ -198,5 +198,15 @@
     "clearSearch": "ရှာဖွေမှုကို ရှင်းလင်းရန်",
     "widgetSectionTitle": "မူလစာမျက်နှာ ဝစ်ဂျက်",
     "widgetSourceLabel": "ဝစ်ဂျက်က ပြသသည်မှာ",
-    "widgetSourceHint": "Pandoo ဖွင့်သည့်အခါ သို့မဟုတ် သင့်စာရင်းများ ပြောင်းလဲသည့်အခါ ဝစ်ဂျက် အပ်ဒိတ်ဖြစ်သည်။"
+    "widgetSourceHint": "Pandoo ဖွင့်သည့်အခါ သို့မဟုတ် သင့်စာရင်းများ ပြောင်းလဲသည့်အခါ ဝစ်ဂျက် အပ်ဒိတ်ဖြစ်သည်။",
+    "repeat": "ထပ်ကျော့ရန်",
+    "repeatEvery": "တိုင်း",
+    "repeatDaily": "နေ့စဉ်",
+    "repeatWeekly": "အပတ်စဉ်",
+    "repeatMonthly": "လစဉ်",
+    "repeatYearly": "နှစ်စဉ်",
+    "repeatEveryDays": "{count, plural, =1{နေ့တိုင်း} other{{count} ရက်တိုင်း}}",
+    "repeatEveryWeeks": "{count, plural, =1{အပတ်တိုင်း} other{{count} ပတ်တိုင်း}}",
+    "repeatEveryMonths": "{count, plural, =1{လတိုင်း} other{{count} လတိုင်း}}",
+    "repeatEveryYears": "{count, plural, =1{နှစ်တိုင်း} other{{count} နှစ်တိုင်း}}"
 }

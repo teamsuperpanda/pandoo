@@ -198,5 +198,15 @@
     "clearSearch": "Tyhjennä haku",
     "widgetSectionTitle": "Aloitusnäytön widget",
     "widgetSourceLabel": "Widget näyttää",
-    "widgetSourceHint": "Widget päivittyy, kun Pandoo avataan tai listasi muuttuvat."
+    "widgetSourceHint": "Widget päivittyy, kun Pandoo avataan tai listasi muuttuvat.",
+    "repeat": "Toista",
+    "repeatEvery": "Joka",
+    "repeatDaily": "Päivittäin",
+    "repeatWeekly": "Viikoittain",
+    "repeatMonthly": "Kuukausittain",
+    "repeatYearly": "Vuosittain",
+    "repeatEveryDays": "{count, plural, =1{Joka päivä} other{Joka {count} päivä}}",
+    "repeatEveryWeeks": "{count, plural, =1{Joka viikko} other{Joka {count} viikko}}",
+    "repeatEveryMonths": "{count, plural, =1{Joka kuukausi} other{Joka {count} kuukausi}}",
+    "repeatEveryYears": "{count, plural, =1{Joka vuosi} other{Joka {count} vuosi}}"
 }

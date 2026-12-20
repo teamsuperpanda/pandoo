@@ -572,4 +572,74 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Віджет оновлюється, коли відкривається Pandoo або змінюються ваші списки.';
+
+  @override
+  String get repeat => 'Повторювати';
+
+  @override
+  String get repeatEvery => 'Кожні';
+
+  @override
+  String get repeatDaily => 'Щодня';
+
+  @override
+  String get repeatWeekly => 'Щотижня';
+
+  @override
+  String get repeatMonthly => 'Щомісяця';
+
+  @override
+  String get repeatYearly => 'Щороку';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожні $count дня',
+      many: 'Кожні $count днів',
+      few: 'Кожні $count дні',
+      one: 'Щодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожні $count тижня',
+      many: 'Кожні $count тижнів',
+      few: 'Кожні $count тижні',
+      one: 'Щотижня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожні $count місяця',
+      many: 'Кожні $count місяців',
+      few: 'Кожні $count місяці',
+      one: 'Щомісяця',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Кожні $count року',
+      many: 'Кожні $count років',
+      few: 'Кожні $count роки',
+      one: 'Щороку',
+    );
+    return '$_temp0';
+  }
 }

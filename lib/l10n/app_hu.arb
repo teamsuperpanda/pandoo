@@ -198,5 +198,15 @@
     "clearSearch": "Keresés törlése",
     "widgetSectionTitle": "Főképernyő-widget",
     "widgetSourceLabel": "A widget ezt mutatja",
-    "widgetSourceHint": "A widget akkor frissül, amikor a Pandoo megnyílik vagy a listái változnak."
+    "widgetSourceHint": "A widget akkor frissül, amikor a Pandoo megnyílik vagy a listái változnak.",
+    "repeat": "Ismétlés",
+    "repeatEvery": "Minden",
+    "repeatDaily": "Naponta",
+    "repeatWeekly": "Hetente",
+    "repeatMonthly": "Havonta",
+    "repeatYearly": "Évente",
+    "repeatEveryDays": "{count, plural, =1{Minden nap} other{Minden {count} nap}}",
+    "repeatEveryWeeks": "{count, plural, =1{Minden héten} other{Minden {count} hét}}",
+    "repeatEveryMonths": "{count, plural, =1{Minden hónapban} other{Minden {count} hónap}}",
+    "repeatEveryYears": "{count, plural, =1{Minden évben} other{Minden {count} év}}"
 }

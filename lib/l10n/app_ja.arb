@@ -198,5 +198,15 @@
     "clearSearch": "検索をクリア",
     "widgetSectionTitle": "ホーム画面ウィジェット",
     "widgetSourceLabel": "ウィジェットの表示",
-    "widgetSourceHint": "ウィジェットは Pandoo を開いたとき、またはリストが変更されたときに更新されます。"
+    "widgetSourceHint": "ウィジェットは Pandoo を開いたとき、またはリストが変更されたときに更新されます。",
+    "repeat": "繰り返し",
+    "repeatEvery": "間隔",
+    "repeatDaily": "毎日",
+    "repeatWeekly": "毎週",
+    "repeatMonthly": "毎月",
+    "repeatYearly": "毎年",
+    "repeatEveryDays": "{count, plural, =1{毎日} other{{count} 日ごと}}",
+    "repeatEveryWeeks": "{count, plural, =1{毎週} other{{count} 週間ごと}}",
+    "repeatEveryMonths": "{count, plural, =1{毎月} other{{count} か月ごと}}",
+    "repeatEveryYears": "{count, plural, =1{毎年} other{{count} 年ごと}}"
 }

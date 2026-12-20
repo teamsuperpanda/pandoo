@@ -198,5 +198,15 @@
     "clearSearch": "Vymazat hledání",
     "widgetSectionTitle": "Widget na domovské obrazovce",
     "widgetSourceLabel": "Widget zobrazuje",
-    "widgetSourceHint": "Widget se aktualizuje, když se Pandoo otevře nebo když se změní vaše seznamy."
+    "widgetSourceHint": "Widget se aktualizuje, když se Pandoo otevře nebo když se změní vaše seznamy.",
+    "repeat": "Opakování",
+    "repeatEvery": "Každý",
+    "repeatDaily": "Denně",
+    "repeatWeekly": "Týdně",
+    "repeatMonthly": "Měsíčně",
+    "repeatYearly": "Ročně",
+    "repeatEveryDays": "{count, plural, =1{Každý den} other{Každých {count} dní}}",
+    "repeatEveryWeeks": "{count, plural, =1{Každý týden} other{Každých {count} týdnů}}",
+    "repeatEveryMonths": "{count, plural, =1{Každý měsíc} other{Každých {count} měsíců}}",
+    "repeatEveryYears": "{count, plural, =1{Každý rok} other{Každých {count} let}}"
 }

@@ -571,4 +571,66 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Nag-a-update ang widget kapag binuksan ang Pandoo o nagbago ang iyong mga listahan.';
+
+  @override
+  String get repeat => 'Ulitin';
+
+  @override
+  String get repeatEvery => 'Bawat';
+
+  @override
+  String get repeatDaily => 'Araw-araw';
+
+  @override
+  String get repeatWeekly => 'Linggo-linggo';
+
+  @override
+  String get repeatMonthly => 'Buwan-buwan';
+
+  @override
+  String get repeatYearly => 'Taun-taon';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bawat $count araw',
+      one: 'Bawat araw',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bawat $count linggo',
+      one: 'Bawat linggo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bawat $count buwan',
+      one: 'Bawat buwan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bawat $count taon',
+      one: 'Bawat taon',
+    );
+    return '$_temp0';
+  }
 }

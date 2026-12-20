@@ -198,5 +198,15 @@
     "clearSearch": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
     "widgetSectionTitle": "ಹೋಮ್-ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್",
     "widgetSourceLabel": "ವಿಜೆಟ್ ತೋರಿಸುತ್ತದೆ",
-    "widgetSourceHint": "Pandoo ತೆರೆದಾಗ ಅಥವಾ ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾದಾಗ ವಿಜೆಟ್ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ."
+    "widgetSourceHint": "Pandoo ತೆರೆದಾಗ ಅಥವಾ ನಿಮ್ಮ ಪಟ್ಟಿಗಳು ಬದಲಾದಾಗ ವಿಜೆಟ್ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ.",
+    "repeat": "ಪುನರಾವರ್ತಿಸಿ",
+    "repeatEvery": "ಪ್ರತಿ",
+    "repeatDaily": "ದೈನಂದಿನ",
+    "repeatWeekly": "ಸಾಪ್ತಾಹಿಕ",
+    "repeatMonthly": "ಮಾಸಿಕ",
+    "repeatYearly": "ವಾರ್ಷಿಕ",
+    "repeatEveryDays": "{count, plural, =1{ಪ್ರತಿದಿನ} other{ಪ್ರತಿ {count} ದಿನಗಳಿಗೆ}}",
+    "repeatEveryWeeks": "{count, plural, =1{ಪ್ರತಿ ವಾರ} other{ಪ್ರತಿ {count} ವಾರಗಳಿಗೆ}}",
+    "repeatEveryMonths": "{count, plural, =1{ಪ್ರತಿ ತಿಂಗಳು} other{ಪ್ರತಿ {count} ತಿಂಗಳುಗಳಿಗೆ}}",
+    "repeatEveryYears": "{count, plural, =1{ಪ್ರತಿ ವರ್ಷ} other{ಪ್ರತಿ {count} ವರ್ಷಗಳಿಗೆ}}"
 }

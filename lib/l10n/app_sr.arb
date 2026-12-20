@@ -198,5 +198,15 @@
     "clearSearch": "Обриши претрагу",
     "widgetSectionTitle": "Виџет на почетном екрану",
     "widgetSourceLabel": "Виџет приказује",
-    "widgetSourceHint": "Виџет се ажурира када се Pandoo отвори или када се ваше листе промене."
+    "widgetSourceHint": "Виџет се ажурира када се Pandoo отвори или када се ваше листе промене.",
+    "repeat": "Понови",
+    "repeatEvery": "Сваких",
+    "repeatDaily": "Дневно",
+    "repeatWeekly": "Недељно",
+    "repeatMonthly": "Месечно",
+    "repeatYearly": "Годишње",
+    "repeatEveryDays": "{count, plural, =1{Сваки дан} other{Сваких {count} дана}}",
+    "repeatEveryWeeks": "{count, plural, =1{Сваке недеље} other{Сваких {count} недеља}}",
+    "repeatEveryMonths": "{count, plural, =1{Сваког месеца} other{Сваких {count} месеци}}",
+    "repeatEveryYears": "{count, plural, =1{Сваке године} other{Сваких {count} година}}"
 }

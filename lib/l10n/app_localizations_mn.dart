@@ -572,4 +572,66 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo нээгдэх эсвэл таны жагсаалт өөрчлөгдөх үед виджет шинэчлэгдэнэ.';
+
+  @override
+  String get repeat => 'Давтах';
+
+  @override
+  String get repeatEvery => 'Тутам';
+
+  @override
+  String get repeatDaily => 'Өдөр бүр';
+
+  @override
+  String get repeatWeekly => 'Долоо хоног бүр';
+
+  @override
+  String get repeatMonthly => 'Сар бүр';
+
+  @override
+  String get repeatYearly => 'Жил бүр';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count өдөр тутам',
+      one: 'Өдөр бүр',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count долоо хоног тутам',
+      one: 'Долоо хоног бүр',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сар тутам',
+      one: 'Сар бүр',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жил тутам',
+      one: 'Жил бүр',
+    );
+    return '$_temp0';
+  }
 }

@@ -198,5 +198,15 @@
     "clearSearch": "Očisti pretragu",
     "widgetSectionTitle": "Widget na početnom zaslonu",
     "widgetSourceLabel": "Widget prikazuje",
-    "widgetSourceHint": "Widget se ažurira kada se Pandoo otvori ili kada se vaši popisi promijene."
+    "widgetSourceHint": "Widget se ažurira kada se Pandoo otvori ili kada se vaši popisi promijene.",
+    "repeat": "Ponavljanje",
+    "repeatEvery": "Svakih",
+    "repeatDaily": "Dnevno",
+    "repeatWeekly": "Tjedno",
+    "repeatMonthly": "Mjesečno",
+    "repeatYearly": "Godišnje",
+    "repeatEveryDays": "{count, plural, =1{Svaki dan} other{Svakih {count} dana}}",
+    "repeatEveryWeeks": "{count, plural, =1{Svaki tjedan} other{Svakih {count} tjedana}}",
+    "repeatEveryMonths": "{count, plural, =1{Svaki mjesec} other{Svakih {count} mjeseci}}",
+    "repeatEveryYears": "{count, plural, =1{Svaku godinu} other{Svakih {count} godina}}"
 }

@@ -198,5 +198,15 @@
     "clearSearch": "ძიების გასუფთავება",
     "widgetSectionTitle": "მთავარი ეკრანის ვიჯეტი",
     "widgetSourceLabel": "ვიჯეტი აჩვენებს",
-    "widgetSourceHint": "ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება."
+    "widgetSourceHint": "ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება.",
+    "repeat": "გამეორება",
+    "repeatEvery": "ყოველ",
+    "repeatDaily": "ყოველდღიური",
+    "repeatWeekly": "ყოველკვირეული",
+    "repeatMonthly": "ყოველთვიური",
+    "repeatYearly": "ყოველწლიური",
+    "repeatEveryDays": "{count, plural, =1{ყოველ დღეს} other{ყოველ {count} დღეში}}",
+    "repeatEveryWeeks": "{count, plural, =1{ყოველ კვირას} other{ყოველ {count} კვირაში}}",
+    "repeatEveryMonths": "{count, plural, =1{ყოველ თვეს} other{ყოველ {count} თვეში}}",
+    "repeatEveryYears": "{count, plural, =1{ყოველ წელს} other{ყოველ {count} წელში}}"
 }

@@ -576,6 +576,68 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'O widget é atualizado quando o Pandoo é aberto ou quando as suas listas mudam.';
+
+  @override
+  String get repeat => 'Repetir';
+
+  @override
+  String get repeatEvery => 'A cada';
+
+  @override
+  String get repeatDaily => 'Diário';
+
+  @override
+  String get repeatWeekly => 'Semanal';
+
+  @override
+  String get repeatMonthly => 'Mensal';
+
+  @override
+  String get repeatYearly => 'Anual';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count dias',
+      one: 'Todos os dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count semanas',
+      one: 'Todas as semanas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count meses',
+      one: 'Todos os meses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count anos',
+      one: 'Todos os anos',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1149,6 +1211,68 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get widgetSourceHint =>
       'O widget é atualizado quando o Pandoo é aberto ou quando suas listas mudam.';
+
+  @override
+  String get repeat => 'Repetir';
+
+  @override
+  String get repeatEvery => 'A cada';
+
+  @override
+  String get repeatDaily => 'Diário';
+
+  @override
+  String get repeatWeekly => 'Semanal';
+
+  @override
+  String get repeatMonthly => 'Mensal';
+
+  @override
+  String get repeatYearly => 'Anual';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count dias',
+      one: 'Todos os dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count semanas',
+      one: 'Toda semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count meses',
+      one: 'Todo mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count anos',
+      one: 'Todo ano',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1723,4 +1847,66 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get widgetSourceHint =>
       'O widget é atualizado quando o Pandoo é aberto ou quando as suas listas mudam.';
+
+  @override
+  String get repeat => 'Repetir';
+
+  @override
+  String get repeatEvery => 'A cada';
+
+  @override
+  String get repeatDaily => 'Diário';
+
+  @override
+  String get repeatWeekly => 'Semanal';
+
+  @override
+  String get repeatMonthly => 'Mensal';
+
+  @override
+  String get repeatYearly => 'Anual';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count dias',
+      one: 'Todos os dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count semanas',
+      one: 'Todas as semanas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count meses',
+      one: 'Todos os meses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count anos',
+      one: 'Todos os anos',
+    );
+    return '$_temp0';
+  }
 }

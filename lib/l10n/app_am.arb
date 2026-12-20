@@ -198,5 +198,15 @@
     "clearSearch": "ፍለጋን አጽዳ",
     "widgetSectionTitle": "የመነሻ ስክሪን ዊጄት",
     "widgetSourceLabel": "ዊጄቱ የሚያሳየው",
-    "widgetSourceHint": "ዊጄቱ Pandoo ሲከፈት ወይም ዝርዝሮችዎ ሲቀየሩ ይዘምናል።"
+    "widgetSourceHint": "ዊጄቱ Pandoo ሲከፈት ወይም ዝርዝሮችዎ ሲቀየሩ ይዘምናል።",
+    "repeat": "ድገም",
+    "repeatEvery": "በየ",
+    "repeatDaily": "ዕለታዊ",
+    "repeatWeekly": "ሳምንታዊ",
+    "repeatMonthly": "ወርሃዊ",
+    "repeatYearly": "ዓመታዊ",
+    "repeatEveryDays": "{count, plural, =1{በየቀኑ} other{በየ {count} ቀናት}}",
+    "repeatEveryWeeks": "{count, plural, =1{በየሳምንቱ} other{በየ {count} ሳምንታት}}",
+    "repeatEveryMonths": "{count, plural, =1{በየወሩ} other{በየ {count} ወራት}}",
+    "repeatEveryYears": "{count, plural, =1{በየዓመቱ} other{በየ {count} ዓመታት}}"
 }

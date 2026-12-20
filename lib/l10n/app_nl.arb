@@ -198,5 +198,15 @@
     "clearSearch": "Zoekopdracht wissen",
     "widgetSectionTitle": "Widget op het startscherm",
     "widgetSourceLabel": "Widget toont",
-    "widgetSourceHint": "De widget wordt bijgewerkt wanneer Pandoo wordt geopend of je lijsten veranderen."
+    "widgetSourceHint": "De widget wordt bijgewerkt wanneer Pandoo wordt geopend of je lijsten veranderen.",
+    "repeat": "Herhalen",
+    "repeatEvery": "Elke",
+    "repeatDaily": "Dagelijks",
+    "repeatWeekly": "Wekelijks",
+    "repeatMonthly": "Maandelijks",
+    "repeatYearly": "Jaarlijks",
+    "repeatEveryDays": "{count, plural, =1{Elke dag} other{Elke {count} dagen}}",
+    "repeatEveryWeeks": "{count, plural, =1{Elke week} other{Elke {count} weken}}",
+    "repeatEveryMonths": "{count, plural, =1{Elke maand} other{Elke {count} maanden}}",
+    "repeatEveryYears": "{count, plural, =1{Elk jaar} other{Elke {count} jaar}}"
 }

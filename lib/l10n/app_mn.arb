@@ -198,5 +198,15 @@
     "clearSearch": "Хайлтыг цэвэрлэх",
     "widgetSectionTitle": "Нүүр дэлгэцийн виджет",
     "widgetSourceLabel": "Виджет харуулах нь",
-    "widgetSourceHint": "Pandoo нээгдэх эсвэл таны жагсаалт өөрчлөгдөх үед виджет шинэчлэгдэнэ."
+    "widgetSourceHint": "Pandoo нээгдэх эсвэл таны жагсаалт өөрчлөгдөх үед виджет шинэчлэгдэнэ.",
+    "repeat": "Давтах",
+    "repeatEvery": "Тутам",
+    "repeatDaily": "Өдөр бүр",
+    "repeatWeekly": "Долоо хоног бүр",
+    "repeatMonthly": "Сар бүр",
+    "repeatYearly": "Жил бүр",
+    "repeatEveryDays": "{count, plural, =1{Өдөр бүр} other{{count} өдөр тутам}}",
+    "repeatEveryWeeks": "{count, plural, =1{Долоо хоног бүр} other{{count} долоо хоног тутам}}",
+    "repeatEveryMonths": "{count, plural, =1{Сар бүр} other{{count} сар тутам}}",
+    "repeatEveryYears": "{count, plural, =1{Жил бүр} other{{count} жил тутам}}"
 }

@@ -198,5 +198,15 @@
     "clearSearch": "खोज साफ़ करें",
     "widgetSectionTitle": "होम-स्क्रीन विजेट",
     "widgetSourceLabel": "विजेट दिखाता है",
-    "widgetSourceHint": "जब Pandoo खुलता है या आपकी सूचियाँ बदलती हैं, तब विजेट अपडेट होता है।"
+    "widgetSourceHint": "जब Pandoo खुलता है या आपकी सूचियाँ बदलती हैं, तब विजेट अपडेट होता है।",
+    "repeat": "दोहराएं",
+    "repeatEvery": "हर",
+    "repeatDaily": "दैनिक",
+    "repeatWeekly": "साप्ताहिक",
+    "repeatMonthly": "मासिक",
+    "repeatYearly": "वार्षिक",
+    "repeatEveryDays": "{count, plural, =1{हर दिन} other{हर {count} दिन}}",
+    "repeatEveryWeeks": "{count, plural, =1{हर सप्ताह} other{हर {count} सप्ताह}}",
+    "repeatEveryMonths": "{count, plural, =1{हर महीने} other{हर {count} महीने}}",
+    "repeatEveryYears": "{count, plural, =1{हर साल} other{हर {count} साल}}"
 }

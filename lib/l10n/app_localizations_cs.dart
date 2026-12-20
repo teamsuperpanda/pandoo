@@ -574,4 +574,66 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widget se aktualizuje, když se Pandoo otevře nebo když se změní vaše seznamy.';
+
+  @override
+  String get repeat => 'Opakování';
+
+  @override
+  String get repeatEvery => 'Každý';
+
+  @override
+  String get repeatDaily => 'Denně';
+
+  @override
+  String get repeatWeekly => 'Týdně';
+
+  @override
+  String get repeatMonthly => 'Měsíčně';
+
+  @override
+  String get repeatYearly => 'Ročně';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count dní',
+      one: 'Každý den',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count týdnů',
+      one: 'Každý týden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count měsíců',
+      one: 'Každý měsíc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Každých $count let',
+      one: 'Každý rok',
+    );
+    return '$_temp0';
+  }
 }

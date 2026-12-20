@@ -198,5 +198,15 @@
     "clearSearch": "Axtarışı təmizlə",
     "widgetSectionTitle": "Ana ekran vidjeti",
     "widgetSourceLabel": "Vidjet göstərir",
-    "widgetSourceHint": "Vidjet Pandoo açıldıqda və ya siyahılarınız dəyişdikdə yenilənir."
+    "widgetSourceHint": "Vidjet Pandoo açıldıqda və ya siyahılarınız dəyişdikdə yenilənir.",
+    "repeat": "Təkrarla",
+    "repeatEvery": "Hər",
+    "repeatDaily": "Gündəlik",
+    "repeatWeekly": "Həftəlik",
+    "repeatMonthly": "Aylıq",
+    "repeatYearly": "İllik",
+    "repeatEveryDays": "{count, plural, =1{Hər gün} other{Hər {count} gün}}",
+    "repeatEveryWeeks": "{count, plural, =1{Hər həftə} other{Hər {count} həftə}}",
+    "repeatEveryMonths": "{count, plural, =1{Hər ay} other{Hər {count} ay}}",
+    "repeatEveryYears": "{count, plural, =1{Hər il} other{Hər {count} il}}"
 }

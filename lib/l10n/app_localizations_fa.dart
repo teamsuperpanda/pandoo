@@ -570,4 +570,66 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'ویجت هنگام باز شدن Pandoo یا تغییر فهرست‌های شما به‌روزرسانی می‌شود.';
+
+  @override
+  String get repeat => 'تکرار';
+
+  @override
+  String get repeatEvery => 'هر';
+
+  @override
+  String get repeatDaily => 'روزانه';
+
+  @override
+  String get repeatWeekly => 'هفتگی';
+
+  @override
+  String get repeatMonthly => 'ماهانه';
+
+  @override
+  String get repeatYearly => 'سالانه';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هر $count روز',
+      one: 'هر روز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هر $count هفته',
+      one: 'هر هفته',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هر $count ماه',
+      one: 'هر ماه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هر $count سال',
+      one: 'هر سال',
+    );
+    return '$_temp0';
+  }
 }

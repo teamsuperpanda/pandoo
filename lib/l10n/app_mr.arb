@@ -198,5 +198,15 @@
     "clearSearch": "शोध साफ करा",
     "widgetSectionTitle": "होम-स्क्रीन विजेट",
     "widgetSourceLabel": "विजेट दाखवते",
-    "widgetSourceHint": "Pandoo उघडल्यावर किंवा तुमच्या याद्या बदलल्यावर विजेट अपडेट होते."
+    "widgetSourceHint": "Pandoo उघडल्यावर किंवा तुमच्या याद्या बदलल्यावर विजेट अपडेट होते.",
+    "repeat": "पुनरावृत्ती",
+    "repeatEvery": "दर",
+    "repeatDaily": "दररोज",
+    "repeatWeekly": "साप्ताहिक",
+    "repeatMonthly": "मासिक",
+    "repeatYearly": "वार्षिक",
+    "repeatEveryDays": "{count, plural, =1{दररोज} other{दर {count} दिवसांनी}}",
+    "repeatEveryWeeks": "{count, plural, =1{दर आठवड्याला} other{दर {count} आठवड्यांनी}}",
+    "repeatEveryMonths": "{count, plural, =1{दर महिन्याला} other{दर {count} महिन्यांनी}}",
+    "repeatEveryYears": "{count, plural, =1{दर वर्षी} other{दर {count} वर्षांनी}}"
 }

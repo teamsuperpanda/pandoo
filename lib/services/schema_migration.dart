@@ -7,7 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 11;
+const int currentSchemaVersion = 12;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -25,7 +25,9 @@ typedef SchemaMigration = Future<void> Function();
 /// (the default look) when absent, so it has nothing to rewrite. Version 10
 /// added `TodoItem.parentId`, which decodes as null (top level) when absent.
 /// Version 11 added `Settings.widgetListName`, which decodes as null (Today)
-/// when absent, so it has nothing to rewrite.
+/// when absent, so it has nothing to rewrite. Version 12 added
+/// `TodoItem.recurrenceIndex` and `TodoItem.recurrenceInterval`, which decode
+/// as none and 1 (no repeat) when absent, so it has nothing to rewrite either.
 ///
 /// The box must already be open: versions 3 and 7 need decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.
@@ -44,6 +46,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     9: () async {},
     10: () async {},
     11: () async {},
+    12: () async {},
   };
 }
 

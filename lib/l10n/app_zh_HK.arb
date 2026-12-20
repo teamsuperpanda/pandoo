@@ -198,5 +198,15 @@
     "clearSearch": "清除搜尋",
     "widgetSectionTitle": "主畫面小工具",
     "widgetSourceLabel": "小工具顯示",
-    "widgetSourceHint": "小工具會在開啟 Pandoo 或清單變更時更新。"
+    "widgetSourceHint": "小工具會在開啟 Pandoo 或清單變更時更新。",
+    "repeat": "重複",
+    "repeatEvery": "每",
+    "repeatDaily": "每日",
+    "repeatWeekly": "每週",
+    "repeatMonthly": "每月",
+    "repeatYearly": "每年",
+    "repeatEveryDays": "{count, plural, =1{每日} other{每 {count} 天}}",
+    "repeatEveryWeeks": "{count, plural, =1{每週} other{每 {count} 週}}",
+    "repeatEveryMonths": "{count, plural, =1{每月} other{每 {count} 個月}}",
+    "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}"
 }

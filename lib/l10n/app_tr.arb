@@ -198,5 +198,15 @@
     "clearSearch": "Aramayı temizle",
     "widgetSectionTitle": "Ana ekran widget'ı",
     "widgetSourceLabel": "Widget gösterir",
-    "widgetSourceHint": "Widget, Pandoo açıldığında veya listeleriniz değiştiğinde güncellenir."
+    "widgetSourceHint": "Widget, Pandoo açıldığında veya listeleriniz değiştiğinde güncellenir.",
+    "repeat": "Tekrarla",
+    "repeatEvery": "Her",
+    "repeatDaily": "Günlük",
+    "repeatWeekly": "Haftalık",
+    "repeatMonthly": "Aylık",
+    "repeatYearly": "Yıllık",
+    "repeatEveryDays": "{count, plural, =1{Her gün} other{Her {count} günde bir}}",
+    "repeatEveryWeeks": "{count, plural, =1{Her hafta} other{Her {count} haftada bir}}",
+    "repeatEveryMonths": "{count, plural, =1{Her ay} other{Her {count} ayda bir}}",
+    "repeatEveryYears": "{count, plural, =1{Her yıl} other{Her {count} yılda bir}}"
 }

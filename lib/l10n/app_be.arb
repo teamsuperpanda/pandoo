@@ -198,5 +198,15 @@
     "clearSearch": "Ачысціць пошук",
     "widgetSectionTitle": "Віджэт на галоўным экране",
     "widgetSourceLabel": "Віджэт паказвае",
-    "widgetSourceHint": "Віджэт абнаўляецца, калі Pandoo адкрываецца або калі змяняюцца вашыя спісы."
+    "widgetSourceHint": "Віджэт абнаўляецца, калі Pandoo адкрываецца або калі змяняюцца вашыя спісы.",
+    "repeat": "Паўтарэнне",
+    "repeatEvery": "Кожны",
+    "repeatDaily": "Штодзённа",
+    "repeatWeekly": "Штотыдзень",
+    "repeatMonthly": "Штомесяц",
+    "repeatYearly": "Штогод",
+    "repeatEveryDays": "{count, plural, =1{Кожны дзень} other{Кожныя {count} дзён}}",
+    "repeatEveryWeeks": "{count, plural, =1{Кожны тыдзень} other{Кожныя {count} тыдняў}}",
+    "repeatEveryMonths": "{count, plural, =1{Кожны месяц} other{Кожныя {count} месяцаў}}",
+    "repeatEveryYears": "{count, plural, =1{Кожны год} other{Кожныя {count} гадоў}}"
 }

@@ -198,5 +198,15 @@
     "clearSearch": "Șterge căutarea",
     "widgetSectionTitle": "Widget pentru ecranul principal",
     "widgetSourceLabel": "Widgetul afișează",
-    "widgetSourceHint": "Widgetul se actualizează când deschizi Pandoo sau când se schimbă listele tale."
+    "widgetSourceHint": "Widgetul se actualizează când deschizi Pandoo sau când se schimbă listele tale.",
+    "repeat": "Repetă",
+    "repeatEvery": "La fiecare",
+    "repeatDaily": "Zilnic",
+    "repeatWeekly": "Săptămânal",
+    "repeatMonthly": "Lunar",
+    "repeatYearly": "Anual",
+    "repeatEveryDays": "{count, plural, =1{În fiecare zi} few{La fiecare {count} zile} other{La fiecare {count} de zile}}",
+    "repeatEveryWeeks": "{count, plural, =1{În fiecare săptămână} few{La fiecare {count} săptămâni} other{La fiecare {count} de săptămâni}}",
+    "repeatEveryMonths": "{count, plural, =1{În fiecare lună} few{La fiecare {count} luni} other{La fiecare {count} de luni}}",
+    "repeatEveryYears": "{count, plural, =1{În fiecare an} few{La fiecare {count} ani} other{La fiecare {count} de ani}}"
 }

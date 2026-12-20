@@ -198,5 +198,15 @@
     "clearSearch": "Esborra la cerca",
     "widgetSectionTitle": "Giny de la pantalla d'inici",
     "widgetSourceLabel": "El giny mostra",
-    "widgetSourceHint": "El giny s'actualitza quan s'obre Pandoo o canvien les teves llistes."
+    "widgetSourceHint": "El giny s'actualitza quan s'obre Pandoo o canvien les teves llistes.",
+    "repeat": "Repetició",
+    "repeatEvery": "Cada",
+    "repeatDaily": "Diari",
+    "repeatWeekly": "Setmanal",
+    "repeatMonthly": "Mensual",
+    "repeatYearly": "Anual",
+    "repeatEveryDays": "{count, plural, =1{Cada dia} other{Cada {count} dies}}",
+    "repeatEveryWeeks": "{count, plural, =1{Cada setmana} other{Cada {count} setmanes}}",
+    "repeatEveryMonths": "{count, plural, =1{Cada mes} other{Cada {count} mesos}}",
+    "repeatEveryYears": "{count, plural, =1{Cada any} other{Cada {count} anys}}"
 }

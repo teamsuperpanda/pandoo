@@ -198,5 +198,15 @@
     "clearSearch": "נקה חיפוש",
     "widgetSectionTitle": "וידג'ט מסך הבית",
     "widgetSourceLabel": "הווידג'ט מציג",
-    "widgetSourceHint": "הווידג'ט מתעדכן כשפותחים את Pandoo או כשהרשימות משתנות."
+    "widgetSourceHint": "הווידג'ט מתעדכן כשפותחים את Pandoo או כשהרשימות משתנות.",
+    "repeat": "חזרה",
+    "repeatEvery": "כל",
+    "repeatDaily": "יומי",
+    "repeatWeekly": "שבועי",
+    "repeatMonthly": "חודשי",
+    "repeatYearly": "שנתי",
+    "repeatEveryDays": "{count, plural, =1{כל יום} other{כל {count} ימים}}",
+    "repeatEveryWeeks": "{count, plural, =1{כל שבוע} other{כל {count} שבועות}}",
+    "repeatEveryMonths": "{count, plural, =1{כל חודש} other{כל {count} חודשים}}",
+    "repeatEveryYears": "{count, plural, =1{כל שנה} other{כל {count} שנים}}"
 }

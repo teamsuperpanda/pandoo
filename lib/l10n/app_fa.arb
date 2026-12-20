@@ -198,5 +198,15 @@
     "clearSearch": "پاک کردن جستجو",
     "widgetSectionTitle": "ویجت صفحه اصلی",
     "widgetSourceLabel": "ویجت نشان می‌دهد",
-    "widgetSourceHint": "ویجت هنگام باز شدن Pandoo یا تغییر فهرست‌های شما به‌روزرسانی می‌شود."
+    "widgetSourceHint": "ویجت هنگام باز شدن Pandoo یا تغییر فهرست‌های شما به‌روزرسانی می‌شود.",
+    "repeat": "تکرار",
+    "repeatEvery": "هر",
+    "repeatDaily": "روزانه",
+    "repeatWeekly": "هفتگی",
+    "repeatMonthly": "ماهانه",
+    "repeatYearly": "سالانه",
+    "repeatEveryDays": "{count, plural, =1{هر روز} other{هر {count} روز}}",
+    "repeatEveryWeeks": "{count, plural, =1{هر هفته} other{هر {count} هفته}}",
+    "repeatEveryMonths": "{count, plural, =1{هر ماه} other{هر {count} ماه}}",
+    "repeatEveryYears": "{count, plural, =1{هر سال} other{هر {count} سال}}"
 }

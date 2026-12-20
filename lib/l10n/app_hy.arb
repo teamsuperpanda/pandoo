@@ -198,5 +198,15 @@
     "clearSearch": "Մաքրել որոնումը",
     "widgetSectionTitle": "Գլխավոր էկրանի վիդջեթ",
     "widgetSourceLabel": "Վիդջեթը ցույց է տալիս",
-    "widgetSourceHint": "Վիդջեթը թարմացվում է, երբ Pandoo-ն բացվում է կամ ձեր ցուցակները փոխվում են։"
+    "widgetSourceHint": "Վիդջեթը թարմացվում է, երբ Pandoo-ն բացվում է կամ ձեր ցուցակները փոխվում են։",
+    "repeat": "Կրկնել",
+    "repeatEvery": "Ամեն",
+    "repeatDaily": "Օրական",
+    "repeatWeekly": "Շաբաթական",
+    "repeatMonthly": "Ամսական",
+    "repeatYearly": "Տարեկան",
+    "repeatEveryDays": "{count, plural, =1{Ամեն օր} other{Ամեն {count} օրը}}",
+    "repeatEveryWeeks": "{count, plural, =1{Ամեն շաբաթ} other{Ամեն {count} շաբաթը}}",
+    "repeatEveryMonths": "{count, plural, =1{Ամեն ամիս} other{Ամեն {count} ամիսը}}",
+    "repeatEveryYears": "{count, plural, =1{Ամեն տարի} other{Ամեն {count} տարին}}"
 }

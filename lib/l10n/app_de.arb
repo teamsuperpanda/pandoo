@@ -198,5 +198,15 @@
     "clearSearch": "Suche löschen",
     "widgetSectionTitle": "Homescreen-Widget",
     "widgetSourceLabel": "Widget zeigt",
-    "widgetSourceHint": "Das Widget wird aktualisiert, wenn Pandoo geöffnet wird oder sich deine Listen ändern."
+    "widgetSourceHint": "Das Widget wird aktualisiert, wenn Pandoo geöffnet wird oder sich deine Listen ändern.",
+    "repeat": "Wiederholen",
+    "repeatEvery": "Alle",
+    "repeatDaily": "Täglich",
+    "repeatWeekly": "Wöchentlich",
+    "repeatMonthly": "Monatlich",
+    "repeatYearly": "Jährlich",
+    "repeatEveryDays": "{count, plural, =1{Jeden Tag} other{Alle {count} Tage}}",
+    "repeatEveryWeeks": "{count, plural, =1{Jede Woche} other{Alle {count} Wochen}}",
+    "repeatEveryMonths": "{count, plural, =1{Jeden Monat} other{Alle {count} Monate}}",
+    "repeatEveryYears": "{count, plural, =1{Jedes Jahr} other{Alle {count} Jahre}}"
 }

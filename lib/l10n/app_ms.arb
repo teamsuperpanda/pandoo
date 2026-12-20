@@ -198,5 +198,15 @@
     "clearSearch": "Kosongkan carian",
     "widgetSectionTitle": "Widget skrin utama",
     "widgetSourceLabel": "Widget menunjukkan",
-    "widgetSourceHint": "Widget dikemas kini apabila Pandoo dibuka atau senarai anda berubah."
+    "widgetSourceHint": "Widget dikemas kini apabila Pandoo dibuka atau senarai anda berubah.",
+    "repeat": "Ulang",
+    "repeatEvery": "Setiap",
+    "repeatDaily": "Harian",
+    "repeatWeekly": "Mingguan",
+    "repeatMonthly": "Bulanan",
+    "repeatYearly": "Tahunan",
+    "repeatEveryDays": "{count, plural, =1{Setiap hari} other{Setiap {count} hari}}",
+    "repeatEveryWeeks": "{count, plural, =1{Setiap minggu} other{Setiap {count} minggu}}",
+    "repeatEveryMonths": "{count, plural, =1{Setiap bulan} other{Setiap {count} bulan}}",
+    "repeatEveryYears": "{count, plural, =1{Setiap tahun} other{Setiap {count} tahun}}"
 }

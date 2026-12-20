@@ -198,5 +198,15 @@
     "clearSearch": "వెతుకుడును క్లియర్ చేయి",
     "widgetSectionTitle": "హోమ్-స్క్రీన్ విడ్జెట్",
     "widgetSourceLabel": "విడ్జెట్ చూపేది",
-    "widgetSourceHint": "Pandoo తెరిచినప్పుడు లేదా మీ జాబితాలు మారినప్పుడు విడ్జెట్ అప్‌డేట్ అవుతుంది."
+    "widgetSourceHint": "Pandoo తెరిచినప్పుడు లేదా మీ జాబితాలు మారినప్పుడు విడ్జెట్ అప్‌డేట్ అవుతుంది.",
+    "repeat": "పునరావృతం చేయి",
+    "repeatEvery": "ప్రతి",
+    "repeatDaily": "రోజువారీ",
+    "repeatWeekly": "వారపు",
+    "repeatMonthly": "నెలవారీ",
+    "repeatYearly": "వార్షిక",
+    "repeatEveryDays": "{count, plural, =1{ప్రతిరోజూ} other{ప్రతి {count} రోజులకు}}",
+    "repeatEveryWeeks": "{count, plural, =1{ప్రతి వారం} other{ప్రతి {count} వారాలకు}}",
+    "repeatEveryMonths": "{count, plural, =1{ప్రతి నెల} other{ప్రతి {count} నెలలకు}}",
+    "repeatEveryYears": "{count, plural, =1{ప్రతి సంవత్సరం} other{ప్రతి {count} సంవత్సరాలకు}}"
 }

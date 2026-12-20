@@ -575,4 +575,66 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Vidin värskendub, kui Pandoo avatakse või sinu loendid muutuvad.';
+
+  @override
+  String get repeat => 'Kordamine';
+
+  @override
+  String get repeatEvery => 'Iga';
+
+  @override
+  String get repeatDaily => 'Igapäevane';
+
+  @override
+  String get repeatWeekly => 'Iganädalane';
+
+  @override
+  String get repeatMonthly => 'Igakuine';
+
+  @override
+  String get repeatYearly => 'Iga-aastane';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Iga $count päeva',
+      one: 'Iga päev',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Iga $count nädalat',
+      one: 'Iga nädal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Iga $count kuud',
+      one: 'Iga kuu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Iga $count aastat',
+      one: 'Iga aasta',
+    );
+    return '$_temp0';
+  }
 }

@@ -198,5 +198,15 @@
     "clearSearch": "Изчисти търсенето",
     "widgetSectionTitle": "Уиджет на началния екран",
     "widgetSourceLabel": "Уиджетът показва",
-    "widgetSourceHint": "Уиджетът се обновява, когато Pandoo се отвори или когато списъците ви се променят."
+    "widgetSourceHint": "Уиджетът се обновява, когато Pandoo се отвори или когато списъците ви се променят.",
+    "repeat": "Повтаряне",
+    "repeatEvery": "Всеки",
+    "repeatDaily": "Ежедневно",
+    "repeatWeekly": "Седмично",
+    "repeatMonthly": "Месечно",
+    "repeatYearly": "Годишно",
+    "repeatEveryDays": "{count, plural, =1{Всеки ден} other{Всеки {count} дни}}",
+    "repeatEveryWeeks": "{count, plural, =1{Всяка седмица} other{Всяка {count} седмици}}",
+    "repeatEveryMonths": "{count, plural, =1{Всеки месец} other{Всеки {count} месеца}}",
+    "repeatEveryYears": "{count, plural, =1{Всяка година} other{Всяка {count} години}}"
 }

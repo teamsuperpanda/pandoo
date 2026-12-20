@@ -573,4 +573,66 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo उघडल्यावर किंवा तुमच्या याद्या बदलल्यावर विजेट अपडेट होते.';
+
+  @override
+  String get repeat => 'पुनरावृत्ती';
+
+  @override
+  String get repeatEvery => 'दर';
+
+  @override
+  String get repeatDaily => 'दररोज';
+
+  @override
+  String get repeatWeekly => 'साप्ताहिक';
+
+  @override
+  String get repeatMonthly => 'मासिक';
+
+  @override
+  String get repeatYearly => 'वार्षिक';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दर $count दिवसांनी',
+      one: 'दररोज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दर $count आठवड्यांनी',
+      one: 'दर आठवड्याला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दर $count महिन्यांनी',
+      one: 'दर महिन्याला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दर $count वर्षांनी',
+      one: 'दर वर्षी',
+    );
+    return '$_temp0';
+  }
 }

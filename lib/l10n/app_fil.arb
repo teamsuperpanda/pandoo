@@ -198,5 +198,15 @@
     "clearSearch": "Burahin ang paghahanap",
     "widgetSectionTitle": "Widget sa home screen",
     "widgetSourceLabel": "Ipinapakita ng widget",
-    "widgetSourceHint": "Nag-a-update ang widget kapag binuksan ang Pandoo o nagbago ang iyong mga listahan."
+    "widgetSourceHint": "Nag-a-update ang widget kapag binuksan ang Pandoo o nagbago ang iyong mga listahan.",
+    "repeat": "Ulitin",
+    "repeatEvery": "Bawat",
+    "repeatDaily": "Araw-araw",
+    "repeatWeekly": "Linggo-linggo",
+    "repeatMonthly": "Buwan-buwan",
+    "repeatYearly": "Taun-taon",
+    "repeatEveryDays": "{count, plural, =1{Bawat araw} other{Bawat {count} araw}}",
+    "repeatEveryWeeks": "{count, plural, =1{Bawat linggo} other{Bawat {count} linggo}}",
+    "repeatEveryMonths": "{count, plural, =1{Bawat buwan} other{Bawat {count} buwan}}",
+    "repeatEveryYears": "{count, plural, =1{Bawat taon} other{Bawat {count} taon}}"
 }

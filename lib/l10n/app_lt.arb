@@ -198,5 +198,15 @@
     "clearSearch": "Išvalyti paiešką",
     "widgetSectionTitle": "Pagrindinio ekrano valdiklis",
     "widgetSourceLabel": "Valdiklis rodo",
-    "widgetSourceHint": "Valdiklis atnaujinamas, kai atidaromas Pandoo arba pasikeičia jūsų sąrašai."
+    "widgetSourceHint": "Valdiklis atnaujinamas, kai atidaromas Pandoo arba pasikeičia jūsų sąrašai.",
+    "repeat": "Kartoti",
+    "repeatEvery": "Kas",
+    "repeatDaily": "Kasdien",
+    "repeatWeekly": "Kas savaitę",
+    "repeatMonthly": "Kas mėnesį",
+    "repeatYearly": "Kasmet",
+    "repeatEveryDays": "{count, plural, =1{Kas dieną} other{Kas {count} dienas}}",
+    "repeatEveryWeeks": "{count, plural, =1{Kas savaitę} other{Kas {count} savaites}}",
+    "repeatEveryMonths": "{count, plural, =1{Kas mėnesį} other{Kas {count} mėnesius}}",
+    "repeatEveryYears": "{count, plural, =1{Kas metus} other{Kas {count} metus}}"
 }

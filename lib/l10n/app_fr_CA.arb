@@ -198,5 +198,15 @@
     "clearSearch": "Effacer la recherche",
     "widgetSectionTitle": "Widget d'écran d'accueil",
     "widgetSourceLabel": "Le widget affiche",
-    "widgetSourceHint": "Le widget se met à jour lorsque Pandoo s'ouvre ou que vos listes changent."
+    "widgetSourceHint": "Le widget se met à jour lorsque Pandoo s'ouvre ou que vos listes changent.",
+    "repeat": "Répéter",
+    "repeatEvery": "Chaque",
+    "repeatDaily": "Quotidien",
+    "repeatWeekly": "Hebdomadaire",
+    "repeatMonthly": "Mensuel",
+    "repeatYearly": "Annuel",
+    "repeatEveryDays": "{count, plural, =1{Chaque jour} other{Tous les {count} jours}}",
+    "repeatEveryWeeks": "{count, plural, =1{Chaque semaine} other{Toutes les {count} semaines}}",
+    "repeatEveryMonths": "{count, plural, =1{Chaque mois} other{Tous les {count} mois}}",
+    "repeatEveryYears": "{count, plural, =1{Chaque année} other{Tous les {count} ans}}"
 }

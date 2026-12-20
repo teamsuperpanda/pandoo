@@ -198,5 +198,15 @@
     "clearSearch": "Notīrīt meklēšanu",
     "widgetSectionTitle": "Sākuma ekrāna logrīks",
     "widgetSourceLabel": "Logrīks rāda",
-    "widgetSourceHint": "Logrīks atjauninās, kad tiek atvērts Pandoo vai mainās jūsu saraksti."
+    "widgetSourceHint": "Logrīks atjauninās, kad tiek atvērts Pandoo vai mainās jūsu saraksti.",
+    "repeat": "Atkārtot",
+    "repeatEvery": "Ik pēc",
+    "repeatDaily": "Katru dienu",
+    "repeatWeekly": "Katru nedēļu",
+    "repeatMonthly": "Katru mēnesi",
+    "repeatYearly": "Katru gadu",
+    "repeatEveryDays": "{count, plural, =1{Katru dienu} other{Ik pēc {count} dienām}}",
+    "repeatEveryWeeks": "{count, plural, =1{Katru nedēļu} other{Ik pēc {count} nedēļām}}",
+    "repeatEveryMonths": "{count, plural, =1{Katru mēnesi} other{Ik pēc {count} mēnešiem}}",
+    "repeatEveryYears": "{count, plural, =1{Katru gadu} other{Ik pēc {count} gadiem}}"
 }

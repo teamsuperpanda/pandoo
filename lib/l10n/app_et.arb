@@ -198,5 +198,15 @@
     "clearSearch": "Tühjenda otsing",
     "widgetSectionTitle": "Avakuva vidin",
     "widgetSourceLabel": "Vidin näitab",
-    "widgetSourceHint": "Vidin värskendub, kui Pandoo avatakse või sinu loendid muutuvad."
+    "widgetSourceHint": "Vidin värskendub, kui Pandoo avatakse või sinu loendid muutuvad.",
+    "repeat": "Kordamine",
+    "repeatEvery": "Iga",
+    "repeatDaily": "Igapäevane",
+    "repeatWeekly": "Iganädalane",
+    "repeatMonthly": "Igakuine",
+    "repeatYearly": "Iga-aastane",
+    "repeatEveryDays": "{count, plural, =1{Iga päev} other{Iga {count} päeva}}",
+    "repeatEveryWeeks": "{count, plural, =1{Iga nädal} other{Iga {count} nädalat}}",
+    "repeatEveryMonths": "{count, plural, =1{Iga kuu} other{Iga {count} kuud}}",
+    "repeatEveryYears": "{count, plural, =1{Iga aasta} other{Iga {count} aastat}}"
 }

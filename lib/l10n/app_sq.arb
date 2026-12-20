@@ -198,5 +198,15 @@
     "clearSearch": "Pastro kërkimin",
     "widgetSectionTitle": "Miniaplikacioni në ekranin bazë",
     "widgetSourceLabel": "Miniaplikacioni shfaq",
-    "widgetSourceHint": "Miniaplikacioni përditësohet kur hapet Pandoo ose kur ndryshojnë listat e tua."
+    "widgetSourceHint": "Miniaplikacioni përditësohet kur hapet Pandoo ose kur ndryshojnë listat e tua.",
+    "repeat": "Përsërit",
+    "repeatEvery": "Çdo",
+    "repeatDaily": "Ditor",
+    "repeatWeekly": "Javor",
+    "repeatMonthly": "Mujor",
+    "repeatYearly": "Vjetor",
+    "repeatEveryDays": "{count, plural, =1{Çdo ditë} other{Çdo {count} ditë}}",
+    "repeatEveryWeeks": "{count, plural, =1{Çdo javë} other{Çdo {count} javë}}",
+    "repeatEveryMonths": "{count, plural, =1{Çdo muaj} other{Çdo {count} muaj}}",
+    "repeatEveryYears": "{count, plural, =1{Çdo vit} other{Çdo {count} vjet}}"
 }

@@ -572,4 +572,66 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება.';
+
+  @override
+  String get repeat => 'გამეორება';
+
+  @override
+  String get repeatEvery => 'ყოველ';
+
+  @override
+  String get repeatDaily => 'ყოველდღიური';
+
+  @override
+  String get repeatWeekly => 'ყოველკვირეული';
+
+  @override
+  String get repeatMonthly => 'ყოველთვიური';
+
+  @override
+  String get repeatYearly => 'ყოველწლიური';
+
+  @override
+  String repeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ყოველ $count დღეში',
+      one: 'ყოველ დღეს',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ყოველ $count კვირაში',
+      one: 'ყოველ კვირას',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ყოველ $count თვეში',
+      one: 'ყოველ თვეს',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ყოველ $count წელში',
+      one: 'ყოველ წელს',
+    );
+    return '$_temp0';
+  }
 }

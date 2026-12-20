@@ -198,5 +198,15 @@
     "clearSearch": "ล้างการค้นหา",
     "widgetSectionTitle": "วิดเจ็ตหน้าจอหลัก",
     "widgetSourceLabel": "วิดเจ็ตแสดง",
-    "widgetSourceHint": "วิดเจ็ตจะอัปเดตเมื่อเปิด Pandoo หรือรายการของคุณเปลี่ยนแปลง"
+    "widgetSourceHint": "วิดเจ็ตจะอัปเดตเมื่อเปิด Pandoo หรือรายการของคุณเปลี่ยนแปลง",
+    "repeat": "ทำซ้ำ",
+    "repeatEvery": "ทุก",
+    "repeatDaily": "รายวัน",
+    "repeatWeekly": "รายสัปดาห์",
+    "repeatMonthly": "รายเดือน",
+    "repeatYearly": "รายปี",
+    "repeatEveryDays": "{count, plural, =1{ทุกวัน} other{ทุก {count} วัน}}",
+    "repeatEveryWeeks": "{count, plural, =1{ทุกสัปดาห์} other{ทุก {count} สัปดาห์}}",
+    "repeatEveryMonths": "{count, plural, =1{ทุกเดือน} other{ทุก {count} เดือน}}",
+    "repeatEveryYears": "{count, plural, =1{ทุกปี} other{ทุก {count} ปี}}"
 }

@@ -198,5 +198,15 @@
     "clearSearch": "Rensa sökningen",
     "widgetSectionTitle": "Widget på hemskärmen",
     "widgetSourceLabel": "Widget visar",
-    "widgetSourceHint": "Widgeten uppdateras när Pandoo öppnas eller dina listor ändras."
+    "widgetSourceHint": "Widgeten uppdateras när Pandoo öppnas eller dina listor ändras.",
+    "repeat": "Upprepa",
+    "repeatEvery": "Var",
+    "repeatDaily": "Dagligen",
+    "repeatWeekly": "Veckovis",
+    "repeatMonthly": "Månadsvis",
+    "repeatYearly": "Årligen",
+    "repeatEveryDays": "{count, plural, =1{Varje dag} other{Var {count} dagar}}",
+    "repeatEveryWeeks": "{count, plural, =1{Varje vecka} other{Var {count} veckor}}",
+    "repeatEveryMonths": "{count, plural, =1{Varje månad} other{Var {count} månader}}",
+    "repeatEveryYears": "{count, plural, =1{Varje år} other{Var {count} år}}"
 }

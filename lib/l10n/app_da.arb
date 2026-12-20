@@ -198,5 +198,15 @@
     "clearSearch": "Ryd søgning",
     "widgetSectionTitle": "Startskærms-widget",
     "widgetSourceLabel": "Widget viser",
-    "widgetSourceHint": "Widgetten opdateres, når Pandoo åbnes, eller dine lister ændres."
+    "widgetSourceHint": "Widgetten opdateres, når Pandoo åbnes, eller dine lister ændres.",
+    "repeat": "Gentag",
+    "repeatEvery": "Hver",
+    "repeatDaily": "Dagligt",
+    "repeatWeekly": "Ugentligt",
+    "repeatMonthly": "Månedligt",
+    "repeatYearly": "Årligt",
+    "repeatEveryDays": "{count, plural, =1{Hver dag} other{Hver {count} dage}}",
+    "repeatEveryWeeks": "{count, plural, =1{Hver uge} other{Hver {count} uger}}",
+    "repeatEveryMonths": "{count, plural, =1{Hver måned} other{Hver {count} måneder}}",
+    "repeatEveryYears": "{count, plural, =1{Hvert år} other{Hvert {count} år}}"
 }
