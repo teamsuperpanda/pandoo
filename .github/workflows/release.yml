@@ -34,14 +34,14 @@ jobs:
       # Fails fast with a clear message for anything that is not
       # vMAJOR.MINOR.PATCH matching pubspec.yaml. The build number stays there.
       - name: Validate tag and pubspec version
-        run: dart run tool/generate_changelogs.dart --tag "$GITHUB_REF_NAME"
+        run: dart tool/release_notes.dart --tag "$GITHUB_REF_NAME"
 
       # The tag must carry a changelog entry for the version it publishes.
       - name: Verify the bundled changelog matches CHANGELOG.md
         run: dart run tool/build_changelog.dart --check
 
-      - name: Validate store release notes and metadata
-        run: dart run tool/generate_changelogs.dart --check
+      - name: Validate store release notes
+        run: dart run tool/release_notes.dart --check
 
   # Re-runs the main CI checks on the tagged commit, so a red commit cannot
   # publish even if CI was skipped, cancelled or never ran for the tag.
@@ -57,9 +57,7 @@ jobs:
       - name: Cache Pub
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.pub-cache
-            .dart_tool
+          path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
           restore-keys: |
             ${{ runner.os }}-pub-
@@ -74,7 +72,7 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Install Noto fonts for screenshot generation
+      - name: Install Noto fonts for golden tests
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk || true
@@ -83,8 +81,11 @@ jobs:
       - name: Generate localization
         run: flutter gen-l10n
 
-      - name: Check l10n completeness
+      - name: Check localization key parity
         run: dart run tool/check_l10n.dart
+
+      - name: Format generated localization
+        run: dart format lib/l10n
 
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed lib test
@@ -92,8 +93,11 @@ jobs:
       - name: Run flutter analyze
         run: flutter analyze
 
+      - name: dart_code_linter ratchet
+        run: dart run tool/dcl_ratchet.dart
+
       - name: Run tests
-        run: flutter test --coverage --concurrency=2
+        run: flutter test --concurrency=2
 
   play:
     name: Google Play

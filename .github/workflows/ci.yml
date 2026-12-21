@@ -37,8 +37,8 @@ jobs:
       - name: Verify the bundled changelog matches CHANGELOG.md
         run: dart run tool/build_changelog.dart --check
 
-      - name: Validate store release notes and metadata
-        run: dart run tool/generate_changelogs.dart --check
+      - name: Validate store release notes
+        run: dart run tool/release_notes.dart --check
 
   reuse:
     name: REUSE compliance
@@ -59,12 +59,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check documentation
+        run: bash tool/check_docs.sh
+
       - name: Cache Pub
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.pub-cache
-            .dart_tool
+          path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
           restore-keys: |
             ${{ runner.os }}-pub-
@@ -79,7 +80,7 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Install Noto fonts for screenshot generation
+      - name: Install Noto fonts for golden tests
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk || true
@@ -88,17 +89,57 @@ jobs:
       - name: Generate localization
         run: flutter gen-l10n
 
-      - name: Check l10n completeness
+      - name: Check localization key parity
         run: dart run tool/check_l10n.dart
 
+      # The generated l10n files are formatter output, not contributor code.
+      - name: Format generated localization
+        run: dart format lib/l10n
+
+      # This is the real gate: it fails instead of rewriting the tree, so an
+      # unformatted file cannot slip through.
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Run flutter analyze
         run: flutter analyze
 
+      - name: dart_code_linter ratchet
+        run: dart run tool/dcl_ratchet.dart
+
+      - name: Check runtime asset budget
+        run: tool/asset_budget.sh
+
       - name: Run tests
         run: flutter test --coverage --concurrency=2
+
+      # Fixtures live in the temp directory. If a test writes into the repo,
+      # this fails instead of silently dirtying the tree. It runs before the
+      # coverage uploads, whose tools write their own untracked files.
+      - name: Verify tests did not modify the tree
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "Tests modified tracked files:"
+            git status --porcelain
+            exit 1
+          fi
+
+      - name: Coverage gate (app code only, floor 55%)
+        run: tool/coverage_gate.sh coverage/lcov.info
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/lcov.app.info
+          if-no-files-found: error
+
+      - name: Upload to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage/lcov.app.info
+          fail_ci_if_error: false
 
   # Compiles the Android app so a manifest, Gradle or Kotlin break fails before
   # merge. Uses the debug key, so no signing secrets are needed on PRs.

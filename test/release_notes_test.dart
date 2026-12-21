@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../tool/generate_changelogs.dart';
+import '../tool/release_notes.dart';
 
 void main() {
   group('parseReleaseNotes', () {
@@ -100,14 +100,14 @@ void main() {
     test('validates version, locale coverage and em dashes', () {
       final notes = [
         const ReleaseNote(language: 'en-US', text: 'New in 3.0.0'),
-        const ReleaseNote(language: 'ar-SA', text: 'جديد في 3.0.0'),
+        const ReleaseNote(language: 'ar', text: 'جديد في 3.0.0'),
       ];
       expect(
         () => validateReleaseNotes(
           notes,
           version: '3.0.0',
           androidFolders: ['en-US', 'ar'],
-          iosFolders: ['en-US', 'ar-SA'],
+          iosFolders: ['en-AU', 'ar-SA'],
         ),
         returnsNormally,
       );
@@ -127,7 +127,15 @@ void main() {
         () => validateReleaseNotes(
           notes,
           version: '3.0.0',
-          iosFolders: ['en-US', 'id'],
+          iosFolders: ['en-AU', 'id'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(
+          notes,
+          version: '3.0.0',
+          iosFolders: ['en-US', 'ar-SA'],
         ),
         throwsFormatException,
       );
@@ -155,7 +163,7 @@ void main() {
           [const ReleaseNote(language: 'en-US', text: 'New in 3.0.0')],
           version: '3.0.0',
           androidFolders: ['ar'],
-          iosFolders: ['en-US'],
+          iosFolders: ['en-AU'],
         ),
         throwsFormatException,
       );
@@ -165,6 +173,15 @@ void main() {
           version: '3.0.0',
           androidFolders: ['en-US'],
           iosFolders: ['ar-SA'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(
+          [const ReleaseNote(language: 'en-US', text: 'New in 3.0.0')],
+          version: '3.0.0',
+          androidFolders: ['en-US'],
+          iosFolders: ['en-US'],
         ),
         throwsFormatException,
       );
@@ -203,10 +220,10 @@ void main() {
     }
 
     test('accepts complete iOS metadata and optional fields', () {
-      writeIosLocale('en-US');
+      writeIosLocale('en-AU');
       writeIosLocale('es-MX');
       File(
-        '${temp.path}/ios/en-US/promotional_text.txt',
+        '${temp.path}/ios/en-AU/promotional_text.txt',
       ).writeAsStringSync('Local-first todo lists.');
       expect(
         () => validateIosMetadata(Directory('${temp.path}/ios')),
@@ -222,7 +239,7 @@ void main() {
     });
 
     test('rejects missing iOS metadata files', () {
-      writeIosLocale('en-US', skip: 'keywords.txt');
+      writeIosLocale('en-AU', skip: 'keywords.txt');
       expect(
         () => validateIosMetadata(Directory('${temp.path}/ios')),
         throwsFormatException,
@@ -230,7 +247,7 @@ void main() {
     });
 
     test('rejects missing iOS release notes unless generating', () {
-      writeIosLocale('en-US', skip: 'release_notes.txt');
+      writeIosLocale('en-AU', skip: 'release_notes.txt');
       final root = Directory('${temp.path}/ios');
       expect(() => validateIosMetadata(root), throwsFormatException);
       expect(
@@ -240,31 +257,31 @@ void main() {
     });
 
     test('rejects over-limit iOS fields', () {
-      writeIosLocale('en-US');
+      writeIosLocale('en-AU');
       final root = Directory('${temp.path}/ios');
-      File('${root.path}/en-US/name.txt').writeAsStringSync('x' * 31);
+      File('${root.path}/en-AU/name.txt').writeAsStringSync('x' * 31);
       expect(() => validateIosMetadata(root), throwsFormatException);
 
-      File('${root.path}/en-US/name.txt').writeAsStringSync('Pandoo');
-      File('${root.path}/en-US/keywords.txt').writeAsStringSync('x' * 101);
+      File('${root.path}/en-AU/name.txt').writeAsStringSync('Pandoo');
+      File('${root.path}/en-AU/keywords.txt').writeAsStringSync('x' * 101);
       expect(() => validateIosMetadata(root), throwsFormatException);
 
-      File('${root.path}/en-US/keywords.txt').writeAsStringSync('todo');
+      File('${root.path}/en-AU/keywords.txt').writeAsStringSync('todo');
       File(
-        '${root.path}/en-US/promotional_text.txt',
+        '${root.path}/en-AU/promotional_text.txt',
       ).writeAsStringSync('x' * 171);
       expect(() => validateIosMetadata(root), throwsFormatException);
     });
 
     test('rejects non-brand iOS names and em dashes', () {
-      writeIosLocale('en-US');
+      writeIosLocale('en-AU');
       final root = Directory('${temp.path}/ios');
-      File('${root.path}/en-US/name.txt').writeAsStringSync('Todo');
+      File('${root.path}/en-AU/name.txt').writeAsStringSync('Todo');
       expect(() => validateIosMetadata(root), throwsFormatException);
 
-      File('${root.path}/en-US/name.txt').writeAsStringSync('Pandoo');
+      File('${root.path}/en-AU/name.txt').writeAsStringSync('Pandoo');
       File(
-        '${root.path}/en-US/description.txt',
+        '${root.path}/en-AU/description.txt',
       ).writeAsStringSync('Local-first \u2014 private.');
       expect(() => validateIosMetadata(root), throwsFormatException);
     });
@@ -318,20 +335,58 @@ void main() {
   });
 
   group('locale mappings', () {
-    test('maps the codes whose store directory differs from the note', () {
-      expect(playLocales['it'], 'it-IT');
-      expect(playLocales['ja'], 'ja-JP');
-      expect(playLocales['ko'], 'ko-KR');
-      expect(playLocales['hi'], 'hi-IN');
-      expect(playLocales['ru'], 'ru-RU');
-      expect(playLocales['sv'], 'sv-SE');
-      expect(playLocales['tr'], 'tr-TR');
-      expect(playLocales['pl'], 'pl-PL');
-      expect(playLocales['zh-Hans'], 'zh-CN');
-      expect(playLocales['zh-Hant'], 'zh-TW');
-      expect(playLocales['ar-SA'], 'ar');
-      expect(playLocales['es-MX'], 'es-419');
-      expect(iosLocales['es-MX'], 'es-MX');
+    test('keys Play locales by Play locale codes', () {
+      expect(playLocales, hasLength(32));
+      for (final entry in playLocales.entries) {
+        expect(entry.value, entry.key);
+      }
+    });
+
+    test('maps Play codes to App Store locale shortcodes', () {
+      expect(iosLocales, hasLength(32));
+      expect(iosLocales['en-US'], 'en-AU');
+      expect(iosLocales['ar'], 'ar-SA');
+      expect(iosLocales['cs-CZ'], 'cs');
+      expect(iosLocales['da-DK'], 'da');
+      expect(iosLocales['es-419'], 'es-MX');
+      expect(iosLocales['fi-FI'], 'fi');
+      expect(iosLocales['hi-IN'], 'hi');
+      expect(iosLocales['hu-HU'], 'hu');
+      expect(iosLocales['it-IT'], 'it');
+      expect(iosLocales['iw-IL'], 'he');
+      expect(iosLocales['ja-JP'], 'ja');
+      expect(iosLocales['ko-KR'], 'ko');
+      expect(iosLocales['no-NO'], 'no');
+      expect(iosLocales['pl-PL'], 'pl');
+      expect(iosLocales['ru-RU'], 'ru');
+      expect(iosLocales['sk'], 'sk');
+      expect(iosLocales['sv-SE'], 'sv');
+      expect(iosLocales['th'], 'th');
+      expect(iosLocales['tr-TR'], 'tr');
+      expect(iosLocales['uk'], 'uk');
+      expect(iosLocales['zh-CN'], 'zh-Hans');
+      expect(iosLocales['zh-TW'], 'zh-Hant');
+      expect(iosLocales.keys.toSet(), playLocales.keys.toSet());
+    });
+
+    test('keeps matching codes unchanged for both stores', () {
+      for (final locale in [
+        'en-GB',
+        'de-DE',
+        'es-ES',
+        'id',
+        'fr-FR',
+        'nl-NL',
+        'pt-BR',
+        'pt-PT',
+        'ro',
+        'sk',
+        'th',
+        'uk',
+        'vi',
+      ]) {
+        expect(iosLocales[locale], locale);
+      }
     });
 
     test('never maps two languages onto one store locale', () {
@@ -340,10 +395,12 @@ void main() {
     });
 
     test('matches the committed release notes and store directories', () {
-      final languages = parseReleaseNotes(
+      final notes = parseReleaseNotes(
         File('release_notes.json').readAsStringSync(),
-      ).map((note) => note.language);
+      );
+      final languages = notes.map((note) => note.language);
 
+      expect(notes, hasLength(32));
       expect(languages, everyElement(isIn(playLocales.keys)));
       expect(languages, everyElement(isIn(iosLocales.keys)));
       for (final locale in playLocales.values) {
@@ -377,6 +434,85 @@ void main() {
     });
   });
 
+  group('changelog fallback', () {
+    const changelog = '''
+# Changelog
+
+## [3.0.0](https://example.com/compare/v2.5.0...v3.0.0) (2026-12-21)
+
+### Features
+
+* add reminders ([#87](https://example.com/87))
+* keep offline data safe
+
+## [2.5.0](https://example.com/compare/v2.4.0...v2.5.0) (2026-11-01)
+
+* old release
+''';
+
+    test('builds plain store copy from the newest changelog entry', () {
+      final entry = latestChangelogEntry(changelog);
+      expect(entry, startsWith('Features:'));
+      expect(entry, contains('• add reminders (#87)'));
+      expect(entry, contains('• keep offline data safe'));
+      expect(entry, isNot(contains('old release')));
+      expect(entry, isNot(contains('https://example.com')));
+    });
+
+    test('returns an empty string when there is no changelog section', () {
+      expect(latestChangelogEntry('# Changelog\n\nNo releases yet.'), '');
+    });
+
+    test('truncates generated store copy to the Play limit', () {
+      final long = List.filled(60, '• a release note line').join('\n');
+      final note = truncateStoreNote(long);
+      expect(note.length, lessThanOrEqualTo(500));
+      expect(note.endsWith('…'), isTrue);
+      expect(truncateStoreNote('short note'), 'short note');
+    });
+
+    test('derives en-US from the changelog when it is missing', () {
+      final notes = withEnglishFallback(
+        const [ReleaseNote(language: 'ar', text: 'جديد في Pandoo 3.0.0')],
+        changelog: changelog,
+        version: '3.0.0',
+      );
+      expect(notes, hasLength(2));
+      final english = notes.singleWhere((note) => note.language == 'en-US');
+      expect(english.text, startsWith("What's new in 3.0.0:\nFeatures:"));
+      expect(english.text.length, lessThanOrEqualTo(500));
+      expect(
+        () => validateReleaseNotes(
+          notes,
+          version: '3.0.0',
+          androidFolders: ['ar', 'en-US'],
+          iosFolders: ['ar-SA', 'en-AU'],
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('keeps an explicit en-US note as the override', () {
+      final notes = withEnglishFallback(
+        const [ReleaseNote(language: 'en-US', text: 'Custom 3.0.0 note')],
+        changelog: changelog,
+        version: '3.0.0',
+      );
+      expect(notes, hasLength(1));
+      expect(notes.single.text, 'Custom 3.0.0 note');
+    });
+
+    test('adds nothing when the changelog has no entry to derive', () {
+      final notes = withEnglishFallback(
+        const [ReleaseNote(language: 'ar', text: 'جديد في Pandoo 3.0.0')],
+        changelog: '# Changelog\n',
+        version: '3.0.0',
+      );
+      expect(notes, hasLength(1));
+      expect(notes.single.language, 'ar');
+    });
+  });
+
   group('writeChangelogs', () {
     late Directory root;
 
@@ -385,7 +521,7 @@ void main() {
       for (final path in [
         'android/fastlane/metadata/android/en-US',
         'android/fastlane/metadata/android/es-419',
-        'ios/fastlane/metadata/en-US',
+        'ios/fastlane/metadata/en-AU',
         'ios/fastlane/metadata/es-MX',
       ]) {
         Directory('${root.path}/$path').createSync(recursive: true);
@@ -403,7 +539,7 @@ void main() {
         root: root,
         notes: const [
           ReleaseNote(language: 'en-US', text: 'English'),
-          ReleaseNote(language: 'es-MX', text: 'Español'),
+          ReleaseNote(language: 'es-419', text: 'Español'),
         ],
         versionCode: 15,
       );
@@ -413,7 +549,7 @@ void main() {
         unorderedEquals([
           'android/fastlane/metadata/android/en-US/changelogs/15.txt',
           'android/fastlane/metadata/android/es-419/changelogs/15.txt',
-          'ios/fastlane/metadata/en-US/release_notes.txt',
+          'ios/fastlane/metadata/en-AU/release_notes.txt',
           'ios/fastlane/metadata/es-MX/release_notes.txt',
         ]),
       );
@@ -431,6 +567,12 @@ void main() {
       );
       expect(
         File(
+          '${root.path}/ios/fastlane/metadata/en-AU/release_notes.txt',
+        ).readAsStringSync(),
+        'English\n',
+      );
+      expect(
+        File(
           '${root.path}/ios/fastlane/metadata/es-MX/release_notes.txt',
         ).readAsStringSync(),
         'Español\n',
@@ -444,17 +586,21 @@ void main() {
         versionCode: 7,
       );
 
-      final file = File(
+      final playFile = File(
         '${root.path}/android/fastlane/metadata/android/es-419/changelogs/7.txt',
       );
-      expect(file.readAsStringSync(), 'English\n');
+      expect(playFile.readAsStringSync(), 'English\n');
+      final iosFile = File(
+        '${root.path}/ios/fastlane/metadata/es-MX/release_notes.txt',
+      );
+      expect(iosFile.readAsStringSync(), 'English\n');
     });
 
     test('throws when there is no en-US note to fall back on', () {
       expect(
         () => writeChangelogs(
           root: root,
-          notes: const [ReleaseNote(language: 'ja', text: 'こんにちは')],
+          notes: const [ReleaseNote(language: 'ja-JP', text: 'こんにちは')],
           versionCode: 15,
         ),
         throwsFormatException,

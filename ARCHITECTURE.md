@@ -129,7 +129,7 @@ pandoo/
 ├── .github/                # CI and release workflows, templates, dependabot
 ├── tool/                   # Store metadata, changelog, l10n and release checks
 ├── CHANGELOG.md            # Curated in-app changelog source for 3.0.0
-├── release_notes.json      # Localized store release notes for every store locale
+├── release_notes.json      # Play-keyed store release notes for 32 store locales
 ├── release-please-config.json
 ├── pubspec.yaml
 ├── analysis_options.yaml
@@ -647,27 +647,34 @@ plugin. All of them run locally.
 ## 7. Deployment & Infrastructure
 
 - **CI/CD:** `.github/workflows/ci.yml` runs a `changelog` job that checks the
-  bundled changelog and the store release notes and metadata, a `reuse` job for
-  `reuse lint`, and an analyze/test job running `flutter pub get`, `gen-l10n`,
-  the `check_l10n` gate, a format check, `flutter analyze` and
-  `flutter test --coverage --concurrency=2`.
+  bundled changelog and store release notes and metadata, a `reuse` job for
+  `reuse lint`, and an analyze/test job running `bash tool/check_docs.sh`,
+  `flutter pub get`, `gen-l10n`, the `check_l10n` gate, formatting, `flutter
+  analyze`, `dart run tool/dcl_ratchet.dart`, `tool/asset_budget.sh`,
+  `flutter test --coverage --concurrency=2`, `tool/coverage_gate.sh
+  coverage/lcov.info` (55% floor on app code) and coverage uploads.
 - **Release:** `.github/workflows/release.yml` validates a `vX.Y.Z` tag against
   `pubspec.yaml`, checks the bundled changelog and store release notes and
-  metadata, re-runs the CI gate on the tagged commit, then calls
+  metadata, re-runs the CI gate on the tagged commit (formatting, analyze,
+  `dart_code_linter` ratchet and tests), then calls
   `.github/workflows/play.yml` (Google Play production) and
   `.github/workflows/apple.yml` (App Store) with upload enabled. Both callable
   workflows can also be dispatched by hand and default to `upload: false`
-  (build and sign only). Store changelogs come from `release_notes.json` via
-  `tool/generate_changelogs.dart`; the in-app changelog data comes from
-  `CHANGELOG.md` via `tool/build_changelog.dart`. The Apple lane uploads the
-  localized metadata folder and release notes with the build, creates missing
-  App Store localizations, submits for review and releases automatically. Play
-  prunes metadata folders without a Play listing before uploading.
+  (build and sign only). Store changelogs come from `release_notes.json` (keyed
+  by Play locale code, with App Store locales mapped including `en-US` ->
+  `en-AU`) via `tool/release_notes.dart` across 32 store locales; when
+  `release_notes.json` has no `en-US` entry, `tool/release_notes.dart` derives
+  it from the newest `CHANGELOG.md` section and truncates it to 500 characters.
+  The in-app changelog data comes from `CHANGELOG.md` via
+  `tool/build_changelog.dart`. The Apple lane uploads the localized metadata
+  folder and release notes with the build, creates missing App Store
+  localizations, submits for review and releases automatically. Play prunes
+  metadata folders without a Play listing before uploading.
 - **Platforms:** Android and iOS.
 - **Code generation:** Hive adapters are committed and edited in place; the
   in-app changelog data file is generated from `CHANGELOG.md`.
-- **Distribution:** Google Play and App Store Connect; the tag workflow also
-  publishes a GitHub Release with generated notes.
+- **Distribution:** Google Play and App Store Connect; release-please creates
+  the GitHub Release.
 - **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
@@ -690,7 +697,8 @@ plugin. All of them run locally.
   wrapper, the mock box and the store frame).
   Golden screenshots cover five devices in light and dark, plus a landscape
   tablet (`tablet_golden_test`) of the two-pane layout.
-- **Linting:** `very_good_analysis`.
+- **Linting:** `very_good_analysis`, plus `dart_code_linter` ratcheted against
+  `tool/dcl_baseline.json` via `dart run tool/dcl_ratchet.dart`.
 - **Localization:** `l10n.yaml` at the repo root, 75 ARB files in `lib/l10n`.
   Every ARB file carries every key in `app_en.arb`; the six regional English
   files override spellings and the other 68 locales hold translated strings.

@@ -1,0 +1,31 @@
+Pandoo je rychlý, soukromý seznam úkolů, který funguje především lokálně. Vaše seznamy a úkoly zůstávají na vašem zařízení: žádný účet, žádný cloud a žádné sledování.
+
+MĚJTE POŘÁDEK
+• Několik seznamů, které můžete připnout, přeřadit a upravit pomocí ikony nebo barvy
+• Termíny s volitelným časem a připomínkami, navíc pohledy Dnes a Nadcházející
+• Priority, štítky, poznámky a jedna úroveň podúkolů
+• Pravidla opakování pro denní, týdenní, měsíční, roční nebo vlastní intervaly
+• Hledání, řazení a filtrování položek v libovolném seznamu
+• Archivace starých položek nebo rychlé čištění hotových jedním krokem
+
+ZAPISUJTE RYCHLE
+• Rychlé přidání rozumí datům a časům offline
+• Widgety na domovské obrazovce pro váš seznam nebo Dnes
+• Sdílejte text nebo používejte zástupce spouštěče na Androidu
+• Přímé odkazy, zkratky Siri a podpora Taskeru
+
+VAŠE DATA, VAŠE ZÁLOHA
+• Export a import záloh JSON s volitelným šifrováním AES-256
+• Export seznamu do CSV nebo úkolů do kalendáře
+• Vše funguje offline, ať jste kdekoli
+
+PŘIZPŮSOBTE SI TO
+• Světlý a tmavý motiv podle systému, navíc barvy zvýraznění
+• 75 jazyků součástí, nic není třeba stahovat
+
+SOUKROMÍ UŽ Z NÁVRHU
+• Žádný účet, žádná registrace a žádná synchronizace s cloudem
+• Žádné oprávnění k síti, žádná analytika, žádné reklamy a žádné sledování
+• Otevřený zdroj pod licencí MIT
+
+Pandoo udržuje seznamy natolik jednoduché, aby vám nepřekážely, a natolik soukromé, abyste mu mohli svěřit cokoli, co si potřebujete zapamatovat.

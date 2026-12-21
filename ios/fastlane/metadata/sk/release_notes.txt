@@ -1,0 +1,7 @@
+Novinky v Pandoo 3.0.0:
+• Termíny s voliteľným časom, pripomienky a pravidlá opakovania.
+• Podúlohy, priority, štítky a poznámky, navyše pohľady Dnes a Nadchádzajúce.
+• Rýchle pridanie offline, widgety na domovskej obrazovke, priame odkazy a skratky Siri.
+• Export a import šifrovaných záloh, export do CSV a kalendára.
+• Archív, svetlý a tmavý motív, farby zvýraznenia a 75 jazykov.
+Pandoo je zadarmo a open source pod licenciou MIT.

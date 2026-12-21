@@ -1,0 +1,31 @@
+Pandoo este o listă de sarcini rapidă, privată și locală. Listele și sarcinile tale rămân pe dispozitiv: fără cont, fără cloud și fără urmărire.
+
+FII ORGANIZAT
+• Mai multe liste pe care le poți fixa, reordona și personaliza cu o pictogramă sau o culoare
+• Termene opționale cu oră și memento-uri, plus vizualizările Azi și Următoare
+• Priorități, etichete, notițe și un nivel de subsarcini
+• Reguli de repetare pentru intervale zilnice, săptămânale, lunare, anuale sau personalizate
+• Caută, sortează și filtrează elemente din orice listă
+• Arhivează elementele vechi sau curăță sarcinile finalizate dintr-o singură acțiune
+
+CAPTUREAZĂ RAPID
+• Adăugarea rapidă înțelege datele și orele offline
+• Widgeturi pe ecranul principal pentru listă sau vizualizarea Azi
+• Partajează text sau folosește comenzile rapide ale lansatorului pe Android
+• Linkuri directe, Comenzile rapide Siri și suport Tasker
+
+DATELE TALE, COPIA TA DE SIGURANȚĂ
+• Exportă și importă copii de siguranță JSON, cu criptare AES-256 opțională
+• Exportă o listă în CSV sau sarcinile în calendar
+• Totul funcționează offline, oriunde te-ai afla
+
+FĂ-L AL TĂU
+• Teme deschise și întunecate care urmează sistemul, plus culori de accent
+• 75 de limbi incluse, fără descărcări
+
+PRIVAT DIN CONSTRUCȚIE
+• Fără cont, fără înregistrare și fără sincronizare în cloud
+• Fără permisiune de rețea, fără analize, fără reclame și fără urmărire
+• Sursă deschisă sub licența MIT
+
+Pandoo păstrează listele destul de simple ca să nu te încurce și destul de private ca să le poți încredința orice trebuie să-ți amintești.

@@ -15,6 +15,18 @@ committed. A normal build needs no code generation. If you change a Hive model
 field, update the matching `*.g.dart` adapter by hand to keep it in sync
 (`build_runner` is not a dependency).
 
+## Checks
+
+CI runs these in addition to the test suite:
+
+- `bash tool/check_docs.sh` - documentation paths and commands resolve
+- `dart run tool/check_l10n.dart` - localization key parity
+- `dart run tool/dcl_ratchet.dart` - dart_code_linter findings stay at or under
+  `tool/dcl_baseline.json`; burn the baseline down with refactors, not `--update`
+- `tool/asset_budget.sh` - runtime asset byte budget
+- `tool/coverage_gate.sh coverage/lcov.info` - app-only line coverage floor of
+  55%
+
 ## Branches and pull requests
 
 - `main` is the development branch and holds the unreleased 3.0.0; releases
@@ -124,16 +136,19 @@ Both store workflows can also be run on their own from the Actions tab with
   listing copy and the per-locale changelog for the build number from
   `android/fastlane/metadata/android/<locale>/changelogs/<build>.txt`, and prunes
   locale folders that have no store listing in the Play Console (Play rejects
-  changelogs for those languages).
+  changelogs for those languages). Currently the listing has 27 languages;
+  `en-GB`, `pt-PT`, `vi`, `zh-TW` and `uk` are pruned before upload.
 - Apple `destination`: `testflight` (default) or `app-store`. `testflight` sets
-  the en-US What to Test note from `ios/fastlane/metadata/en-US/release_notes.txt`;
-  `app-store` uploads the build plus the localized metadata and
-  `release_notes.txt` for every locale folder in `ios/fastlane/metadata`,
-  creates any missing App Info and Version localizations, submits the version
-  for review and sets automatic release after approval.
+  the en-AU What to Test note from `ios/fastlane/metadata/en-AU/release_notes.txt`
+  (Pandoo's primary App Store locale is `en-AU`); `app-store` uploads the build
+  plus the localized metadata and `release_notes.txt` for every locale folder in
+  `ios/fastlane/metadata` (32 locales), creates any missing App Info and Version
+  localizations, submits the version for review and sets automatic release after
+  approval.
 
 Put the publishing secrets in a `Release` environment (Settings ->
-Environments) and configure required reviewers there. Secret names:
+Environments). Do not add required reviewers: both stores publish automatically
+from a tag. Secret names:
 
 - Android: `ANDROID_KEYSTORE_BASE64`, `ANDROID_STORE_PASSWORD`,
   `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, and `PLAY_SERVICE_ACCOUNT_KEY`
@@ -149,26 +164,32 @@ Environments) and configure required reviewers there. Secret names:
 
 ### Store metadata and release notes
 
-Store listings are localized beside the release copy:
+Store listings are localized beside the release copy for 32 locales:
 
 - App Store folders in `ios/fastlane/metadata/<locale>` hold `name.txt` (brand
   `Pandoo`), `subtitle.txt`, `description.txt`, `keywords.txt`,
   `support_url.txt`, `privacy_url.txt` and the generated `release_notes.txt`.
   The folder names use App Store Connect locale shortcodes (`zh-Hans`, `es-MX`,
-  `hi`, `id`, `vi`, ...).
+  `hi`, `id`, `vi`, ...); Pandoo's primary App Store locale is `en-AU`.
 - Google Play folders in `android/fastlane/metadata/android/<locale>` hold
   `title.txt` (brand `Pandoo`), `short_description.txt`,
   `full_description.txt` and the generated `changelogs/<build>.txt`. The folder
   names use Play locale codes (`es-419`, `hi-IN`, `it-IT`, ...).
 
-Store copy lives in `release_notes.json` for every locale in the store locale
-tables in `tool/generate_changelogs.dart` (Play allows 500 characters per
-note), including an explicit `en-US` note. Every note must mention the current
-`pubspec.yaml` version. `dart run tool/generate_changelogs.dart`
-regenerates the per-locale Play changelogs and iOS release notes, and CI runs
-`dart run tool/generate_changelogs.dart --check` so stale or missing copy fails
-before release. `--check` also validates every listing folder: required files
-must be non-empty, App Store fields must fit their limits (name 30, subtitle 30,
+Store copy lives in `release_notes.json`, keyed by Play locale code, for every
+locale in the store locale tables in `tool/release_notes.dart` (Play allows 500
+characters per note). Every note must mention the current `pubspec.yaml`
+version. Include an explicit `en-US` note to override the fallback; when
+`release_notes.json` has no `en-US` entry, `tool/release_notes.dart` derives it
+from the newest `## ` section of `CHANGELOG.md` and truncates it to 500
+characters. `iosLocales` maps each Play code to its App Store folder shortcode:
+`en-US` -> `en-AU` because the primary App Store locale is `en-AU` (and e.g.
+`ar` -> `ar-SA`, `es-419` -> `es-MX`, `iw-IL` -> `he`, `zh-CN` -> `zh-Hans`,
+`zh-TW` -> `zh-Hant`). `dart run tool/release_notes.dart` regenerates the
+per-locale Play changelogs and iOS release notes, and CI runs
+`dart run tool/release_notes.dart --check` so stale or missing copy fails before
+release. `--check` also validates every listing folder: required files must be
+non-empty, App Store fields must fit their limits (name 30, subtitle 30,
 description 4000, keywords 100, release notes 4000, optional promotional text
 170), Play fields must fit theirs (title 30, short description 80, full
 description 4000), titles must be exactly `Pandoo`, and no listing text or
@@ -182,15 +203,17 @@ stale or when `pubspec.yaml` has no non-empty `CHANGELOG.md` entry.
 The Play listing locale set and the metadata folders must match. If a language
 has no Play listing in the Play Console, either add the listing there or remove
 its folder; the Play workflow prunes folders without a listing before upload.
-For Apple, deliver uploads every locale folder present and creates missing App
-Info and Version localizations, so adding a language means adding the matching
-folder and a `release_notes.json` entry. App Store version metadata is locked
-while a version is waiting for review or in review, so apply metadata changes
-before submitting or in the next version.
+`--check` requires a note for every metadata folder and a folder for every note
+in both stores. For Apple, deliver uploads every locale folder present and
+creates missing App Info and Version localizations, so adding a language means
+adding the matching folder and a `release_notes.json` entry. App Store version
+metadata is locked while a version is waiting for review or in review, so apply
+metadata changes before submitting or in the next version.
 
 To add a new language, add folders under both metadata trees with their listing
 files, extend the `playLocales` and `iosLocales` maps in
-`tool/generate_changelogs.dart`, and add a matching `release_notes.json` entry.
+`tool/release_notes.dart`, and add a matching Play-keyed `release_notes.json`
+entry.
 
 ### Privacy manifest and data safety
 
@@ -207,17 +230,21 @@ Before merging a release PR:
 1. Add or refresh the curated `CHANGELOG.md` entry for the target version. The
    in-app changelog data is generated from this file with
    `dart run tool/build_changelog.dart`.
-2. Update `release_notes.json` for the target version in all store locales,
-   including `en-US`, and mention the version (Play limit 500 characters). Keep
-   the localized listing copy in `ios/fastlane/metadata` and
+2. Update `release_notes.json` for the target version in all 32 store locales
+   and mention the version (Play limit 500 characters). An explicit `en-US`
+   entry overrides the fallback; without one, `en-US` is generated from the
+   newest `CHANGELOG.md` entry and truncated to 500 characters. Keep the
+   localized listing copy in `ios/fastlane/metadata` and
    `android/fastlane/metadata/android` within each store's limits.
 3. Run `flutter gen-l10n`, `flutter analyze`,
    `flutter test --concurrency=2`,
    `dart run tool/build_changelog.dart`,
-   `dart run tool/generate_changelogs.dart`,
+   `dart run tool/release_notes.dart`,
+   `dart run tool/dcl_ratchet.dart`, `bash tool/check_docs.sh`,
+   `tool/asset_budget.sh`, `tool/coverage_gate.sh coverage/lcov.info`,
    `dart run tool/build_changelog.dart --check`, and
-   `dart run tool/generate_changelogs.dart --check`. Commit any regenerated
-   files so `git status` is clean.
+   `dart run tool/release_notes.dart --check`. Commit any regenerated files
+   so `git status` is clean.
 4. Push any changelog or release-note edits to `main` and let Release Please
    refresh its PR, then merge the release PR once CI is green. Release Please
    bumps `pubspec.yaml`, tags `vX.Y.Z` and creates the GitHub Release.
@@ -226,9 +253,10 @@ Before merging a release PR:
    listing copy and notes (Play review then publishes it) and the App Store
    gets the build with localized metadata and release notes, a review
    submission, and automatic release after Apple approves.
-6. Before a release, dry-run the Play and Apple workflows with `upload: false`,
-   then do an internal/TestFlight upload, confirm the localized notes and listing
-   copy on both stores, and promote to production.
+6. Before a release, dry-run the Play and Apple workflows with
+   `upload: false` to check both builds and their signing; the tag workflow
+   itself publishes to production on both stores with no internal/TestFlight
+   promotion step.
 7. If `release-please-config.json` ever pins `release-as` for a one-off version,
    remove it after the release PR merges so later versions use normal semver
    bumps.

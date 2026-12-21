@@ -35,7 +35,7 @@ jobs:
     name: Google Play
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # Environment secrets and required reviewers for publishing.
+    # Environment secrets for publishing.
     environment: Release
     steps:
       - name: Checkout
@@ -66,7 +66,7 @@ jobs:
           flutter gen-l10n
 
       - name: Generate store changelogs
-        run: dart run tool/generate_changelogs.dart
+        run: dart tool/release_notes.dart
 
       - name: Restore upload keystore
         env:

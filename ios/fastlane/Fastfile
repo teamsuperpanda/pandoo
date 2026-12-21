@@ -79,7 +79,7 @@ platform :ios do
           skip_waiting_for_build_processing: true
         }
         # Fastlane runs lanes from ios/fastlane, so resolve paths from there.
-        changelog_path = File.expand_path("metadata/en-US/release_notes.txt")
+        changelog_path = File.expand_path("metadata/en-AU/release_notes.txt")
         if File.exist?(changelog_path)
           upload_options[:changelog] = File.read(changelog_path)
         end

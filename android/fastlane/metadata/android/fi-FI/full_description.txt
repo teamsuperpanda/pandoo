@@ -1,0 +1,31 @@
+Pandoo on nopea, yksityinen ja paikallisesti toimiva tehtävälista. Listasi ja tehtäväsi pysyvät laitteellasi: ei tiliä, ei pilveä eikä seurantaa.
+
+PIDÄ ASIAT JÄRJESTYKSESSÄ
+• Useita listoja, jotka voit kiinnittää, järjestää uudelleen ja mukauttaa kuvakkeella tai värillä
+• Eräpäivät valinnaisella kellonajalla ja muistutuksilla, sekä Tänään ja Tulevat -näkymät
+• Prioriteetit, tunnisteet, muistiinpanot ja yksi alatason tehtävätaso
+• Toistosäännöt päivittäin, viikoittain, kuukausittain, vuosittain tai mukautetuin välein
+• Hae, lajittele ja suodata kohteita missä tahansa listassa
+• Arkistoi vanhat kohteet tai siivoa valmiit yhdellä toiminnolla
+
+LISÄÄ NOPEASTI
+• Pikalisi ymmärtää päivämäärät ja kellonajat offline-tilassa
+• Kotinäytön widgetit listallesi tai Tänään-näkymälle
+• Jaa tekstiä tai käytä käynnistimen pikakuvakkeita Androidissa
+• Syvälinkit, Siri-pikakomennot ja Tasker-tuki
+
+TIEDOT JA VARMUUSKOPIOT
+• Vie ja tuo JSON-varmuuskopioita valinnaisella AES-256-salauksella
+• Vie lista CSV-tiedostoon tai tehtävät kalenteriin
+• Kaikki toimii offline-tilassa missä tahansa oletkin
+
+TEE SIITÄ OMASI
+• Vaalea ja tumma teema järjestelmän mukaan, sekä korostusvärit
+• 75 kieltä mukana, latauksia ei tarvita
+
+YKSITYISYYS SUUNNITTELUN LÄHTÖKOHTANA
+• Ei tiliä, ei rekisteröitymistä eikä pilvisynkronointia
+• Ei verkkokäyttöoikeutta, analytiikkaa, mainoksia eikä seurantaa
+• Avoin lähdekoodi MIT-lisenssillä
+
+Pandoo pitää listat riittävän yksinkertaisina, jotta ne pysyvät poissa tieltä, ja riittävän yksityisinä, jotta niihin voi luottaa kaiken muistettavan.

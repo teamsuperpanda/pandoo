@@ -5,17 +5,23 @@
 // build number from release_notes.json, and validates store metadata.
 // Run from the repository root:
 //
-//   dart run tool/generate_changelogs.dart          # write store files
-//   dart run tool/generate_changelogs.dart --check  # validate metadata and notes
-//   dart run tool/generate_changelogs.dart --tag v3.0.0
+//   dart run tool/release_notes.dart          # write store files
+//   dart run tool/release_notes.dart --check  # validate metadata and notes
+//   dart run tool/release_notes.dart --tag v3.0.0
+//
+// release_notes.json keys are Google Play locale codes. Play folders use those
+// codes directly, while App Store folders use App Store Connect shortcodes, so
+// iosLocales maps each Play code to its App Store locale. Pandoo's primary App
+// Store locale is en-AU, so the en-US note maps to en-AU.
+//
+// When release_notes.json has no en-US entry, the newest `## ` section of
+// CHANGELOG.md supplies en-US copy, truncated to Play's 500 character limit.
+// An explicit en-US entry in release_notes.json overrides that fallback.
 //
 // Only locales that already have a store directory are written, so the script
 // never invents a locale the stores do not publish. A language with no entry in
 // release_notes.json falls back to the en-US text when writing, while --check
 // requires every store locale to have its own note.
-//
-// Play has no es-MX locale (supply uses es-419 for Latin American Spanish), so
-// es-MX publishes to es-419 instead of a locale Play would reject.
 
 import 'dart:convert';
 import 'dart:io';
@@ -23,56 +29,76 @@ import 'dart:io';
 /// Brand name used in every store listing.
 const String storeBrand = 'Pandoo';
 
-/// release_notes.json language to Google Play metadata locale.
+/// release_notes.json (Play locale code) to Google Play metadata locale.
 const Map<String, String> playLocales = {
-  'en-US': 'en-US',
-  'en-GB': 'en-GB',
-  'es-ES': 'es-ES',
-  'es-MX': 'es-419',
-  'fr-FR': 'fr-FR',
+  'ar': 'ar',
+  'cs-CZ': 'cs-CZ',
+  'da-DK': 'da-DK',
   'de-DE': 'de-DE',
+  'en-GB': 'en-GB',
+  'en-US': 'en-US',
+  'es-419': 'es-419',
+  'es-ES': 'es-ES',
+  'fi-FI': 'fi-FI',
+  'fr-FR': 'fr-FR',
+  'hi-IN': 'hi-IN',
+  'hu-HU': 'hu-HU',
+  'id': 'id',
+  'it-IT': 'it-IT',
+  'iw-IL': 'iw-IL',
+  'ja-JP': 'ja-JP',
+  'ko-KR': 'ko-KR',
+  'nl-NL': 'nl-NL',
+  'no-NO': 'no-NO',
+  'pl-PL': 'pl-PL',
   'pt-BR': 'pt-BR',
   'pt-PT': 'pt-PT',
-  'it': 'it-IT',
-  'ja': 'ja-JP',
-  'ko': 'ko-KR',
-  'zh-Hans': 'zh-CN',
-  'zh-Hant': 'zh-TW',
-  'ru': 'ru-RU',
-  'tr': 'tr-TR',
-  'nl-NL': 'nl-NL',
-  'sv': 'sv-SE',
-  'pl': 'pl-PL',
-  'ar-SA': 'ar',
-  'hi': 'hi-IN',
-  'id': 'id',
+  'ro': 'ro',
+  'ru-RU': 'ru-RU',
+  'sk': 'sk',
+  'sv-SE': 'sv-SE',
+  'th': 'th',
+  'tr-TR': 'tr-TR',
+  'uk': 'uk',
   'vi': 'vi',
+  'zh-CN': 'zh-CN',
+  'zh-TW': 'zh-TW',
 };
 
-/// release_notes.json language to App Store metadata locale.
+/// release_notes.json (Play locale code) to App Store metadata locale.
 const Map<String, String> iosLocales = {
-  'en-US': 'en-US',
-  'en-GB': 'en-GB',
-  'es-ES': 'es-ES',
-  'es-MX': 'es-MX',
-  'fr-FR': 'fr-FR',
+  'ar': 'ar-SA',
+  'cs-CZ': 'cs',
+  'da-DK': 'da',
   'de-DE': 'de-DE',
+  'en-GB': 'en-GB',
+  'en-US': 'en-AU',
+  'es-419': 'es-MX',
+  'es-ES': 'es-ES',
+  'fi-FI': 'fi',
+  'fr-FR': 'fr-FR',
+  'hi-IN': 'hi',
+  'hu-HU': 'hu',
+  'id': 'id',
+  'it-IT': 'it',
+  'iw-IL': 'he',
+  'ja-JP': 'ja',
+  'ko-KR': 'ko',
+  'nl-NL': 'nl-NL',
+  'no-NO': 'no',
+  'pl-PL': 'pl',
   'pt-BR': 'pt-BR',
   'pt-PT': 'pt-PT',
-  'it': 'it',
-  'ja': 'ja',
-  'ko': 'ko',
-  'zh-Hans': 'zh-Hans',
-  'zh-Hant': 'zh-Hant',
-  'ru': 'ru',
-  'tr': 'tr',
-  'nl-NL': 'nl-NL',
-  'sv': 'sv',
-  'pl': 'pl',
-  'ar-SA': 'ar-SA',
-  'hi': 'hi',
-  'id': 'id',
+  'ro': 'ro',
+  'ru-RU': 'ru',
+  'sk': 'sk',
+  'sv-SE': 'sv',
+  'th': 'th',
+  'tr-TR': 'tr',
+  'uk': 'uk',
   'vi': 'vi',
+  'zh-CN': 'zh-Hans',
+  'zh-TW': 'zh-Hant',
 };
 
 const String _androidMetadata = 'android/fastlane/metadata/android';
@@ -160,6 +186,63 @@ void validateTag(String tag, String version) {
       'Bump pubspec.yaml or retag.',
     );
   }
+}
+
+/// Adds an `en-US` note derived from the newest [changelog] section when
+/// [notes] has no explicit `en-US` entry.
+List<ReleaseNote> withEnglishFallback(
+  List<ReleaseNote> notes, {
+  required String changelog,
+  required String version,
+}) {
+  if (notes.any((note) => note.language == 'en-US')) return notes;
+  final generated = latestChangelogEntry(changelog);
+  if (generated.isEmpty) return notes;
+  return [
+    ...notes,
+    ReleaseNote(
+      language: 'en-US',
+      text: truncateStoreNote("What's new in $version:\n$generated"),
+    ),
+  ];
+}
+
+/// Extracts the newest `## ` section of CHANGELOG.md as plain store copy.
+String latestChangelogEntry(String changelog) {
+  final lines = changelog.split('\n');
+  final start = lines.indexWhere((line) => line.startsWith('## '));
+  if (start < 0) return '';
+  var end = lines.indexWhere((line) => line.startsWith('## '), start + 1);
+  if (end < 0) end = lines.length;
+  final buffer = StringBuffer();
+  for (var i = start + 1; i < end; i++) {
+    var line = lines[i].trimRight();
+    if (line.trim().isEmpty) continue;
+    if (line.startsWith('### ')) {
+      if (buffer.isNotEmpty) buffer.writeln();
+      buffer.writeln('${line.substring(4).trim()}:');
+      continue;
+    }
+    line = line.replaceAllMapped(
+      RegExp(r'\[([^\]]+)\]\([^)]+\)'),
+      (match) => match.group(1)!,
+    );
+    if (line.startsWith('* ')) {
+      line = '• ${line.substring(2)}';
+    }
+    buffer.writeln(line);
+  }
+  return buffer.toString().trim();
+}
+
+/// Truncates generated store copy to the 500 character Play limit.
+String truncateStoreNote(String text, {int maxLength = 500}) {
+  if (text.length <= maxLength) return text;
+  final cut = text.lastIndexOf('\n', maxLength - 1);
+  final trimmed =
+      (cut > 0 ? text.substring(0, cut) : text.substring(0, maxLength - 1))
+          .trimRight();
+  return '$trimmed…';
 }
 
 String renderChangelog(ReleaseNote note) => '${note.text}\n';
@@ -410,9 +493,19 @@ Future<void> main(List<String> args) async {
       if (!args.contains('--check')) return;
     }
 
-    final notes = parseReleaseNotes(
+    var notes = parseReleaseNotes(
       File('${root.path}/release_notes.json').readAsStringSync(),
     );
+    if (!notes.any((note) => note.language == 'en-US')) {
+      final changelogFile = File('${root.path}/CHANGELOG.md');
+      if (changelogFile.existsSync()) {
+        notes = withEnglishFallback(
+          notes,
+          changelog: changelogFile.readAsStringSync(),
+          version: version,
+        );
+      }
+    }
     final androidMetadata = Directory('${root.path}/$_androidMetadata');
     final iosMetadata = Directory('${root.path}/$_iosMetadata');
     final androidLocales = storeLocales(androidMetadata);

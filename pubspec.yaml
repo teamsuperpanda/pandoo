@@ -36,6 +36,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   very_good_analysis: ^11.1.0
+  dart_code_linter: ^4.4.5
   mockito: ^5.9.0
   flutter_launcher_icons: ^0.14.4
   icalendar_parser: ^2.1.0
@@ -45,7 +46,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/icon/icon.png
-    - assets/fonts/
   fonts:
     - family: Inter
       fonts:

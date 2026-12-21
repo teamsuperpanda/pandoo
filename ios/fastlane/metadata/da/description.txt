@@ -1,0 +1,31 @@
+Pandoo er en hurtig, privat og lokal huskeliste. Dine lister og opgaver bliver på din enhed: ingen konto, ingen sky og ingen sporing.
+
+HOLD STYR PÅ DET HELE
+• Flere lister, som du kan fastgøre, omarrangere og tilpasse med et ikon eller en farve
+• Forfaldsdatoer med valgfrie tidspunkter og påmindelser, plus visningerne I dag og Kommende
+• Prioriteter, etiketter, noter og ét niveau af underopgaver
+• Gentagelsesregler for daglige, ugentlige, månedlige, årlige eller tilpassede intervaller
+• Søg, sorter og filtrer elementer i enhver liste
+• Arkivér gamle elementer eller ryd op i afsluttede med én handling
+
+FANG TING HURTIGT
+• Hurtig tilføjelse forstår datoer og tidspunkter offline
+• Widgets på hjemmeskærmen til din liste eller I dag
+• Del tekst eller brug genveje fra startskærmen på Android
+• Deeplinks, Siri-genveje og Tasker-understøttelse
+
+DINE DATA, DIN BACKUP
+• Eksporter og importer JSON-backups med valgfri AES-256-kryptering
+• Eksporter en liste til CSV eller dine opgaver til din kalender
+• Alt virker offline, uanset hvor du er
+
+GØR DET TIL DIT
+• Lyse og mørke temaer, der følger dit system, plus accentfarver
+• 75 sprog inkluderet, ingen downloads nødvendige
+
+PRIVAT FRA STARTEN
+• Ingen konto, ingen tilmelding og ingen skysynkronisering
+• Ingen netværkstilladelse, ingen analyser, ingen reklamer og ingen sporing
+• Open source under MIT-licensen
+
+Pandoo holder listerne enkle nok til ikke at være i vejen og private nok til at betro dem alt, du skal huske.
