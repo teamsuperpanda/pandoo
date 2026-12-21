@@ -5,7 +5,6 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/recurrence.dart';
 import 'package:pandoo/core/tags.dart';
@@ -21,7 +20,7 @@ import 'package:share_plus/share_plus.dart';
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
 /// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 10;
+const int backupSchemaVersion = 11;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -65,7 +64,6 @@ Map<String, Object?> buildBackupDocument({
       'locale': settings.locale == null
           ? null
           : tagFromLocale(settings.locale!),
-      'theme': settings.theme.name,
       'fabAnimation': settings.fabAnimation,
       'accent': settings.accent,
     },
@@ -425,10 +423,8 @@ BackupSnapshot parseBackup(String source) {
 Settings _settingsFromJson(Object? value) {
   final json = _asMap(value, 'settings');
   final localeRaw = json['locale'];
-  final themeRaw = json['theme'];
-  if (themeRaw is! String) {
-    throw const FormatException('Backup settings.theme must be a string');
-  }
+  // Backups up to version 10 carried settings.theme; it is ignored on import
+  // regardless of its value.
   final fabAnimation = json['fabAnimation'];
   if (fabAnimation is! bool) {
     throw const FormatException('Backup settings.fabAnimation must be a bool');
@@ -441,9 +437,6 @@ Settings _settingsFromJson(Object? value) {
     locale: localeRaw == null
         ? null
         : localeFromTag(_asString(localeRaw, 'settings.locale')),
-    theme:
-        ThemeMode.values.asNameMap()[themeRaw] ??
-        (throw FormatException('Unknown backup theme: $themeRaw')),
     fabAnimation: fabAnimation,
     accent: accentRaw,
   );

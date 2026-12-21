@@ -37,7 +37,6 @@ void main() {
     });
 
     test('initializes with default settings', () {
-      expect(settingsService.getThemeMode(), equals(ThemeMode.system));
       expect(settingsService.getLocale(), isNull);
       expect(settingsService.getFabAnimation(), isTrue);
       expect(settingsService.getAccent(), AppAccent.green);
@@ -51,14 +50,6 @@ void main() {
       expect(settingsService.getAccent(), AppAccent.blue);
     });
 
-    test('can set and get theme mode', () async {
-      await settingsService.setThemeMode(ThemeMode.dark);
-      expect(settingsService.getThemeMode(), equals(ThemeMode.dark));
-
-      await settingsService.setThemeMode(ThemeMode.light);
-      expect(settingsService.getThemeMode(), equals(ThemeMode.light));
-    });
-
     test('can set and get locale', () async {
       const locale = Locale('es', 'ES');
       await settingsService.setLocale(locale);
@@ -69,15 +60,12 @@ void main() {
     });
 
     test('persists settings across instances', () async {
-      // Set some settings
-      await settingsService.setThemeMode(ThemeMode.dark);
       await settingsService.setLocale(const Locale('fr', 'FR'));
 
       // Create new instance (simulating app restart)
       final newService = SettingsService();
       await newService.init();
 
-      expect(newService.getThemeMode(), equals(ThemeMode.dark));
       expect(newService.getLocale(), equals(const Locale('fr', 'FR')));
     });
 
@@ -93,47 +81,42 @@ void main() {
 
     test('concurrent setters preserve every setting', () async {
       await Future.wait([
-        settingsService.setThemeMode(ThemeMode.dark),
+        settingsService.setAccent(AppAccent.purple),
         settingsService.setLocale(const Locale('de', 'DE')),
         settingsService.setFabAnimation(false),
       ]);
 
-      expect(settingsService.getThemeMode(), ThemeMode.dark);
+      expect(settingsService.getAccent(), AppAccent.purple);
       expect(settingsService.getLocale(), const Locale('de', 'DE'));
       expect(settingsService.getFabAnimation(), isFalse);
 
       final stored = Hive.box<Settings>('settings_db').get('app_settings');
-      expect(stored?.theme, ThemeMode.dark);
+      expect(stored?.accent, AppAccent.purple.name);
       expect(stored?.locale, const Locale('de', 'DE'));
       expect(stored?.fabAnimation, isFalse);
     });
 
     test('a failed mutation does not poison the queue', () async {
       final box = _FailOnceSettingsBox(
-        Settings(
-          locale: const Locale('en', 'AU'),
-          theme: ThemeMode.light,
-          fabAnimation: false,
-        ),
+        Settings(locale: const Locale('en', 'AU'), fabAnimation: false),
       );
       SettingsService.setTestInstance(box);
       settingsService = SettingsService();
 
       await expectLater(
-        settingsService.setThemeMode(ThemeMode.dark),
+        settingsService.setAccent(AppAccent.blue),
         throwsStateError,
       );
       await settingsService.setLocale(const Locale('fr', 'FR'));
 
-      expect(box.stored.theme, ThemeMode.light);
+      expect(box.stored.accent, 'green');
       expect(box.stored.locale, const Locale('fr', 'FR'));
       expect(box.stored.fabAnimation, isFalse);
-      expect(settingsService.getThemeMode(), ThemeMode.light);
+      expect(settingsService.getAccent(), AppAccent.green);
       expect(settingsService.getLocale(), const Locale('fr', 'FR'));
     });
 
-    test('theme, locale, accent and FAB animation survive a restart', () async {
-      await settingsService.setThemeMode(ThemeMode.dark);
+    test('locale, accent and FAB animation survive a restart', () async {
       await settingsService.setLocale(const Locale('pt', 'BR'));
       await settingsService.setFabAnimation(false);
       await settingsService.setAccent(AppAccent.orange);
@@ -142,7 +125,6 @@ void main() {
       final restarted = SettingsService();
       await restarted.init();
 
-      expect(restarted.getThemeMode(), ThemeMode.dark);
       expect(restarted.getLocale(), const Locale('pt', 'BR'));
       expect(restarted.getFabAnimation(), isFalse);
       expect(restarted.getAccent(), AppAccent.orange);

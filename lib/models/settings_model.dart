@@ -7,7 +7,6 @@ part 'settings_model.g.dart';
 class Settings {
   Settings({
     this.locale,
-    this.theme = ThemeMode.system,
     this.fabAnimation = true,
     this.onboardingDismissed = false,
     this.accent = 'green',
@@ -15,9 +14,6 @@ class Settings {
   });
   @HiveField(0)
   final Locale? locale;
-
-  @HiveField(1)
-  final ThemeMode theme;
 
   @HiveField(2)
   final bool fabAnimation;
@@ -37,7 +33,6 @@ class Settings {
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
-    ThemeMode? theme,
     bool? fabAnimation,
     bool? onboardingDismissed,
     String? accent,
@@ -46,7 +41,6 @@ class Settings {
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
-      theme: theme ?? this.theme,
       fabAnimation: fabAnimation ?? this.fabAnimation,
       onboardingDismissed: onboardingDismissed ?? this.onboardingDismissed,
       accent: accent ?? this.accent,

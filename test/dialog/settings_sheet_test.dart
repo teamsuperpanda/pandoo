@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
 import 'package:pandoo/dialog/settings/settings_language_section.dart';
@@ -74,6 +75,7 @@ void main() {
       expect(find.text('Theme'), findsOneWidget);
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('System'), findsAtLeast(1));
+      expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
       expect(find.text('Animation'), findsAtLeast(1));
       expect(find.text('Close'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
@@ -384,7 +386,9 @@ void main() {
     // Note: widget tests for dropdown/switch persistence are not feasible in
     // testWidgets because Hive's I/O is incompatible with the fakeAsync zone.
     // Those persistence paths are covered in test/services/settings_service_test.dart.
-    testWidgets('reverts a theme change when the write fails', (tester) async {
+    testWidgets('reverts an accent change when the write fails', (
+      tester,
+    ) async {
       final box = _FailOnceSettingsBox(Settings());
       SettingsService.setTestInstance(box);
 
@@ -393,17 +397,17 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final theme = tester
-          .widgetList<DropdownButtonFormField<ThemeMode>>(
-            find.byType(DropdownButtonFormField<ThemeMode>),
+      final accent = tester
+          .widgetList<DropdownButtonFormField<AppAccent>>(
+            find.byType(DropdownButtonFormField<AppAccent>),
           )
           .first;
-      theme.onChanged!(ThemeMode.dark);
+      accent.onChanged!(AppAccent.blue);
       await tester.pump();
       await tester.pump();
 
       expect(find.text('Could not save setting'), findsOneWidget);
-      expect(SettingsService().getThemeMode(), ThemeMode.system);
+      expect(SettingsService().getAccent(), AppAccent.green);
     });
 
     testWidgets('importing previews counts and applies the chosen mode', (

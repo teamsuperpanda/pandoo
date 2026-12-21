@@ -16,9 +16,10 @@ class SettingsAdapter extends TypeAdapter<Settings> {
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
+    // Field 1 (the retired Settings.theme) is ignored so legacy records keep
+    // decoding.
     return Settings(
       locale: fields[0] as Locale?,
-      theme: fields[1] as ThemeMode,
       fabAnimation: fields[2] as bool? ?? true,
       onboardingDismissed: fields[3] as bool? ?? false,
       accent: fields[4] as String? ?? 'green',
@@ -32,8 +33,10 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       ..writeByte(6)
       ..writeByte(0)
       ..write(obj.locale)
+      // Field 1 (the retired Settings.theme) is still written as a placeholder
+      // so an older build can still decode the record.
       ..writeByte(1)
-      ..write(obj.theme)
+      ..write(ThemeMode.system)
       ..writeByte(2)
       ..write(obj.fabAnimation)
       ..writeByte(3)

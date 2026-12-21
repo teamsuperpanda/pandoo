@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
+import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
@@ -342,6 +343,27 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             icon: Icon(Icons.search, color: theme.appBarTheme.foregroundColor),
             tooltip: context.l10n.searchItems,
             onPressed: _openSearch,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: ListenableBuilder(
+            listenable: ThemeController(),
+            builder: (context, _) {
+              final controller = ThemeController();
+              final label = controller.effectiveBrightness == Brightness.dark
+                  ? context.l10n.dark
+                  : context.l10n.light;
+              return IconButton(
+                key: const Key('themeToggleButton'),
+                icon: Icon(
+                  controller.icon,
+                  color: theme.appBarTheme.foregroundColor,
+                ),
+                tooltip: label,
+                onPressed: controller.toggleTheme,
+              );
+            },
           ),
         ),
         if (useCompactAppBar(context))

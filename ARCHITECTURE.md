@@ -27,6 +27,7 @@ pandoo/
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
+│   │       ├── theme_controller.dart # Session-only light/dark override, follows the system
 │   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
@@ -38,7 +39,7 @@ pandoo/
 │   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
 │   │   └── settings/                # Settings bottom sheet pieces
 │   │       ├── settings_section.dart        # Section heading and shared field padding
-│   │       ├── settings_theme_section.dart  # System / light / dark and accent pickers
+│   │       ├── settings_theme_section.dart  # Accent picker
 │   │       ├── settings_language_section.dart # Language picker
 │   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
 │   │       ├── settings_widget_section.dart # Home-screen widget source picker
@@ -194,7 +195,8 @@ only the salvaged records are written into a fresh box. The home screen shows
 "N items could not be read" with an export action when the count is non-zero.
 
 **Adapters:** `ListModel` (0), `TodoItem` (1), `Settings` (2),
-`ThemeModeAdapter` (100), `LocaleAdapter` (101). The generated `*.g.dart`
+`ThemeModeAdapter` (100, kept registered so legacy records and the retired
+Settings field still decode), `LocaleAdapter` (101). The generated `*.g.dart`
 adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
@@ -222,9 +224,11 @@ the row handle rewrites the whole list's order to 0..n-1 in one write through
 the handle is hidden while a due-date or priority sort or a search is active,
 because neither has a single insertion point. New items take one past the
 highest order, and the undo path renumbers on restore.
-- `Settings` - `locale`, `theme`, `fabAnimation`, `onboardingDismissed`,
+- `Settings` - `locale`, `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`) and `widgetListName`
-  (the list the home-screen widget mirrors, or null for Today)
+  (the list the home-screen widget mirrors, or null for Today). Field 1 is
+  the retired `theme`; reads ignore it and writes keep a `ThemeMode.system`
+  placeholder so an older build can still decode the record.
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -245,10 +249,12 @@ fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 10 (the current `backupSchemaVersion` is 10, adding the item
-archive fields, the accent, the item priority, the item note, the item order,
-the item tags, the list icon and colour, the item `parentId` and then the item
-repeat rule (`repeat` and `repeatInterval`, an unknown name is refused); an item
+`schemaVersion` 1 to 11 (the current `backupSchemaVersion` is 11, which drops
+`settings.theme`; a legacy `theme` key is ignored whatever its value. It adds the
+item archive fields, the accent, the item priority, the item note, the item
+order, the item tags, the list icon and colour, the item `parentId` and then the
+item repeat rule (`repeat` and `repeatInterval`, an unknown name is refused); an
+item
 without a `priority` reads as none, one without a `note` as no note, one
 without an `order` takes its position in the document, one without `tags` as no
 tags, one without a `parentId` as top level, and a list without an `icon` or
@@ -276,6 +282,13 @@ no ids or completion times and skips archived items.
 `AppTheme` builds Material 3 light and dark `ThemeData` from a bamboo-green
 palette and sets `fontFamily: 'Inter'`. Inter is bundled under `assets/fonts/`
 and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
+
+`ThemeController` owns the effective light/dark mode. The app follows the
+system brightness at launch and live while open (it is a `WidgetsBindingObserver`
+and `MaterialApp` listens to it). The home app bar has a one-tap toggle; a tap
+sets a session-only override to the opposite of the effective mode and nothing
+is persisted, so the next launch follows the system again. The icon and tooltip
+always show the effective light or dark mode, never an auto/system option.
 
 `AppAccent` offers green, blue, purple and orange seeds. Every accent other
 than green derives its `primary`/`onPrimary` pair with `ColorScheme.fromSeed`;
@@ -609,7 +622,10 @@ absent, so it has nothing to rewrite. Version 9 added the list `icon` and
 nothing to rewrite either. Version 10 added the item `parentId` field, which
 decodes as null (top level) when absent, so it has nothing to rewrite. Version
 11 added `Settings.widgetListName`, which decodes as null (Today) when absent,
-so it has nothing to rewrite either.
+so it has nothing to rewrite either. Version 12 added the repeat rule fields,
+which decode as no repeat when absent, so it has nothing to rewrite. Version 13
+retired `Settings.theme`: the adapter ignores legacy field 1 on read and keeps
+writing a compat placeholder, so it has nothing to rewrite.
 
 Rules for changing a model:
 
