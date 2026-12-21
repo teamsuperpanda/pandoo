@@ -82,6 +82,8 @@ platform :ios do
         changelog_path = File.expand_path("metadata/en-AU/release_notes.txt")
         if File.exist?(changelog_path)
           upload_options[:changelog] = File.read(changelog_path)
+        else
+          UI.important("Missing #{changelog_path}; TestFlight What to Test will be omitted.")
         end
         upload_to_testflight(**upload_options)
       else

@@ -77,7 +77,7 @@ void main() {
   });
 
   group('release note validation', () {
-    test('rejects empty, duplicate, over-limit and em-dash notes', () {
+    test('rejects empty, duplicate and over-limit notes', () {
       expect(
         () => parseReleaseNotes('[{"language": "en-US", "text": "  "}]'),
         throwsFormatException,
@@ -201,7 +201,7 @@ void main() {
       }
     });
 
-    void writeIosLocale(String locale, {String? skip}) {
+    void writeIosLocale(String locale, {String? omitFile}) {
       final dir = Directory('${temp.path}/ios/$locale')
         ..createSync(recursive: true);
       final files = {
@@ -214,7 +214,7 @@ void main() {
         'release_notes.txt': "What's new in Pandoo 3.0.0",
       };
       for (final entry in files.entries) {
-        if (skip == entry.key) continue;
+        if (omitFile == entry.key) continue;
         File('${dir.path}/${entry.key}').writeAsStringSync(entry.value);
       }
     }
@@ -239,7 +239,7 @@ void main() {
     });
 
     test('rejects missing iOS metadata files', () {
-      writeIosLocale('en-AU', skip: 'keywords.txt');
+      writeIosLocale('en-AU', omitFile: 'keywords.txt');
       expect(
         () => validateIosMetadata(Directory('${temp.path}/ios')),
         throwsFormatException,
@@ -247,7 +247,7 @@ void main() {
     });
 
     test('rejects missing iOS release notes unless generating', () {
-      writeIosLocale('en-AU', skip: 'release_notes.txt');
+      writeIosLocale('en-AU', omitFile: 'release_notes.txt');
       final root = Directory('${temp.path}/ios');
       expect(() => validateIosMetadata(root), throwsFormatException);
       expect(

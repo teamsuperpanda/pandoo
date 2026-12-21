@@ -91,8 +91,8 @@ jobs:
           printf '%s' "$PLAY_SERVICE_ACCOUNT_KEY_JSON" > play-service-account.json
 
       # Play rejects changelogs for languages that have no store listing in the
-      # Play Console, so only keep the locales the app listing actually has.
-      - name: Keep metadata for Play listing languages
+      # Play Console, so prune only locale folders the app listing does not have.
+      - name: Prune metadata folders without a Play listing
         if: ${{ inputs.upload }}
         env:
           PLAY_SERVICE_ACCOUNT_KEY: ${{ github.workspace }}/play-service-account.json
@@ -115,10 +115,17 @@ jobs:
           ensure
             service.delete_edit(package_name, edit.id) rescue nil
           end
+          if languages.empty?
+            raise "Play returned no listing languages; refusing to prune metadata"
+          end
           root = File.expand_path("android/fastlane/metadata/android")
+          locale_pattern = /\A[a-z]{2,3}(?:-[A-Za-z0-9]{2,4})*\z/
           Dir.children(root).each do |locale|
+            path = File.join(root, locale)
+            next unless File.directory?(path)
+            next unless locale.match?(locale_pattern)
             next if languages.include?(locale)
-            FileUtils.rm_rf(File.join(root, locale))
+            FileUtils.rm_rf(path)
           end
           puts "Play listing languages: #{languages.sort.join(", ")}"
           RUBY

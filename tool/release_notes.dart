@@ -26,6 +26,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'tool_utils.dart';
+
 /// Brand name used in every store listing.
 const String storeBrand = 'Pandoo';
 
@@ -105,11 +107,6 @@ const String _androidMetadata = 'android/fastlane/metadata/android';
 const String _iosMetadata = 'ios/fastlane/metadata';
 const String _emDash = '\u2014';
 
-final RegExp _versionLine = RegExp(
-  r'^version:\s*\d+\.\d+\.\d+\+(\d+)\s*$',
-  multiLine: true,
-);
-
 class ReleaseNote {
   const ReleaseNote({required this.language, required this.text});
 
@@ -124,7 +121,6 @@ List<ReleaseNote> parseReleaseNotes(String json) {
   }
 
   final notes = <ReleaseNote>[];
-  final seen = <String>{};
   for (final entry in decoded) {
     if (entry is! Map ||
         entry['language'] is! String ||
@@ -133,43 +129,49 @@ List<ReleaseNote> parseReleaseNotes(String json) {
         'release_notes.json entry is not {language, text}: $entry',
       );
     }
-    final language = entry['language'] as String;
-    final text = entry['text'] as String;
-    if (seen.contains(language)) {
-      throw FormatException('release note for $language is duplicated.');
-    }
-    if (text.trim().isEmpty) {
-      throw FormatException('release note for $language is empty.');
-    }
-    if (text.length > 500) {
-      throw FormatException(
-        'release note for $language is ${text.length} characters; '
-        'Play allows 500.',
-      );
-    }
-    seen.add(language);
-    notes.add(ReleaseNote(language: language, text: text));
+    notes.add(
+      ReleaseNote(
+        language: entry['language'] as String,
+        text: entry['text'] as String,
+      ),
+    );
   }
+  _validateNoteBasics(notes);
   return notes;
 }
 
+void _validateNoteBasics(Iterable<ReleaseNote> notes) {
+  final seen = <String>{};
+  for (final note in notes) {
+    if (!seen.add(note.language)) {
+      throw FormatException('release note for ${note.language} is duplicated.');
+    }
+    if (note.text.trim().isEmpty) {
+      throw FormatException('release note for ${note.language} is empty.');
+    }
+    if (note.text.length > 500) {
+      throw FormatException(
+        'release note for ${note.language} is ${note.text.length} characters; '
+        'Play allows 500.',
+      );
+    }
+  }
+}
+
 int parseVersionCode(String pubspec) {
-  final build = _versionLine.firstMatch(pubspec)?.group(1);
-  if (build == null) {
+  final version = parsePubspecVersionLine(pubspec);
+  if (version == null) {
     throw const FormatException('pubspec.yaml has no version: x.y.z+build');
   }
-  return int.parse(build);
+  return version.build;
 }
 
 String parseVersionName(String pubspec) {
-  final match = RegExp(
-    r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+\s*$',
-    multiLine: true,
-  ).firstMatch(pubspec);
-  if (match == null) {
+  final version = parsePubspecVersionLine(pubspec);
+  if (version == null) {
     throw const FormatException('pubspec.yaml has no version: x.y.z+build');
   }
-  return match.group(1)!;
+  return version.name;
 }
 
 void validateTag(String tag, String version) {
@@ -266,9 +268,13 @@ List<String> writeChangelogs({
     if (!Directory(directory).existsSync()) {
       return;
     }
+    final note = ReleaseNote(
+      language: locale.key,
+      text: texts[locale.key] ?? fallback,
+    );
     File('$directory/$file')
       ..createSync(recursive: true)
-      ..writeAsStringSync('${texts[locale.key] ?? fallback}\n');
+      ..writeAsStringSync(renderChangelog(note));
     written.add('$metadata/${locale.value}/$file');
   }
 
@@ -295,20 +301,8 @@ void validateReleaseNotes(
   if (notes.isEmpty) {
     throw const FormatException('No store release notes are configured.');
   }
-  final seen = <String>{};
+  _validateNoteBasics(notes);
   for (final note in notes) {
-    if (!seen.add(note.language)) {
-      throw FormatException('release note for ${note.language} is duplicated.');
-    }
-    if (note.text.trim().isEmpty) {
-      throw FormatException('release note for ${note.language} is empty.');
-    }
-    if (note.text.length > 500) {
-      throw FormatException(
-        'release note for ${note.language} is ${note.text.length} characters; '
-        'Play allows 500.',
-      );
-    }
     if (!note.text.contains(version)) {
       throw FormatException(
         'release note for ${note.language} does not mention $version. '
@@ -486,7 +480,7 @@ Future<void> main(List<String> args) async {
     final root = Directory.current;
     final pubspec = File('${root.path}/pubspec.yaml').readAsStringSync();
     final version = parseVersionName(pubspec);
-    final tag = _arg(args, '--tag');
+    final tag = argValue(args, '--tag');
     if (tag != null) {
       validateTag(tag, version);
       stdout.writeln('Tag $tag matches pubspec version $version.');
@@ -549,11 +543,8 @@ Future<void> main(List<String> args) async {
   } on FormatException catch (error) {
     stderr.writeln('Store metadata check failed: ${error.message}');
     exitCode = 1;
+  } on IOException catch (error) {
+    stderr.writeln('Store metadata check failed: $error');
+    exitCode = 1;
   }
-}
-
-String? _arg(List<String> args, String name) {
-  final index = args.indexOf(name);
-  if (index < 0 || index == args.length - 1) return null;
-  return args[index + 1];
 }

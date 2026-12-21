@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fails when the runtime asset bundle grows past its budget. Assets are listed
-# explicitly in pubspec.yaml so directory globs cannot silently pull in unused
+# Fails when the runtime asset bundle grows past its budget. Assets and fonts
+# are read from pubspec.yaml so directory globs cannot silently pull in unused
 # files (icon_bg.png and launchscreen/logo.png used to be bundled for nothing).
 set -euo pipefail
 
-BUDGET="${ASSET_BUDGET_BYTES:-1000000}"
+BUDGET="${ASSET_BUDGET_BYTES:-1500000}"
 PUBSPEC="${1:-pubspec.yaml}"
 
 if [[ ! -f "$PUBSPEC" ]]; then
@@ -14,9 +14,11 @@ fi
 
 mapfile -t assets < <(
   awk '
-    /^  assets:/ { in_assets = 1; next }
-    in_assets && /^  [a-zA-Z_]+:/ { in_assets = 0 }
-    in_assets && /^    - / { sub(/^    - /, ""); print }
+    /^  assets:/ { section = "assets"; next }
+    /^  fonts:/ { section = "fonts"; next }
+    /^  [a-zA-Z_]+:/ { section = "" }
+    section == "assets" && /^    - / { sub(/^    - /, ""); print }
+    section == "fonts" && /- asset: / { sub(/^.*- asset: /, ""); print }
   ' "$PUBSPEC"
 )
 
@@ -26,16 +28,25 @@ if [[ ${#assets[@]} -eq 0 ]]; then
 fi
 
 total=0
+files=0
 for asset in "${assets[@]}"; do
-  if [[ ! -f "$asset" ]]; then
+  if [[ -d "$asset" ]]; then
+    while IFS= read -r -d '' file; do
+      size=$(stat -c%s "$file")
+      total=$((total + size))
+      files=$((files + 1))
+    done < <(find "$asset" -type f -print0 | sort -z)
+  elif [[ -f "$asset" ]]; then
+    size=$(stat -c%s "$asset")
+    total=$((total + size))
+    files=$((files + 1))
+  else
     echo "asset budget: missing asset $asset" >&2
     exit 1
   fi
-  size=$(stat -c%s "$asset")
-  total=$((total + size))
 done
 
-echo "Runtime assets: $total bytes across ${#assets[@]} files (budget $BUDGET bytes)"
+echo "Runtime assets: $total bytes across $files files (budget $BUDGET bytes)"
 if (( total > BUDGET )); then
   echo "asset budget: over budget by $((total - BUDGET)) bytes" >&2
   exit 1

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'tool_utils.dart';
+
 /// Ratchets dart_code_linter findings against a checked-in baseline.
 ///
 /// `dart_code_linter` cannot be used as an analyzer plugin on this Dart
@@ -13,12 +15,25 @@ import 'dart:io';
 ///   dart run tool/dcl_ratchet.dart             # check against the baseline
 ///   dart run tool/dcl_ratchet.dart --update    # rewrite the baseline
 Future<void> main(List<String> args) async {
+  try {
+    await _run(args);
+  } on FormatException catch (error) {
+    stderr.writeln('dcl_ratchet: ${error.message}');
+    exitCode = 1;
+  } on IOException catch (error) {
+    stderr.writeln('dcl_ratchet: $error');
+    exitCode = 1;
+  }
+}
+
+Future<void> _run(List<String> args) async {
   final update = args.contains('--update');
-  final baselinePath =
-      _argValue(args, '--baseline') ?? 'tool/dcl_baseline.json';
+  final baselinePath = argValue(args, '--baseline') ?? 'tool/dcl_baseline.json';
   final reportPath =
-      _argValue(args, '--report') ??
+      argValue(args, '--report') ??
       '${Directory.systemTemp.path}/dcl_report.json';
+  final reportFile = File(reportPath);
+  if (reportFile.existsSync()) reportFile.deleteSync();
 
   final result = await Process.run('dart', [
     'run',
@@ -32,23 +47,21 @@ Future<void> main(List<String> args) async {
   ]);
   // The metrics command exits non-zero when it reports findings. The report
   // file is the source of truth, so only a missing report is a hard failure.
-  if (!File(reportPath).existsSync()) {
+  if (!reportFile.existsSync()) {
     stderr.writeln('dart_code_linter produced no report:');
     stderr.writeln(result.stdout);
     stderr.writeln(result.stderr);
     exit(result.exitCode == 0 ? 1 : result.exitCode);
   }
 
-  final report =
-      jsonDecode(File(reportPath).readAsStringSync()) as Map<String, dynamic>;
+  final report = _asMap(jsonDecode(reportFile.readAsStringSync()), 'report');
   final current = summarize(report);
 
   if (update) {
-    File(baselinePath)
-      ..createSync(recursive: true)
-      ..writeAsStringSync(
-        '${const JsonEncoder.withIndent('  ').convert({'total': current.values.fold<int>(0, (sum, count) => sum + count), 'findings': current})}\n',
-      );
+    writeFileAtomic(
+      baselinePath,
+      '${const JsonEncoder.withIndent('  ').convert({'total': current.values.fold<int>(0, (sum, count) => sum + count), 'findings': current})}\n',
+    );
     stdout.writeln(
       'Baseline written to $baselinePath (${current.length} entries).',
     );
@@ -60,12 +73,21 @@ Future<void> main(List<String> args) async {
     stderr.writeln('Missing $baselinePath. Run with --update to create it.');
     exit(1);
   }
-  final baseline =
-      (jsonDecode(baselineFile.readAsStringSync()) as Map<String, dynamic>)
-          .cast<String, dynamic>();
-
-  final baselineFindings = (baseline['findings'] as Map<String, dynamic>)
-      .cast<String, int>();
+  final baseline = _asMap(
+    jsonDecode(baselineFile.readAsStringSync()),
+    baselinePath,
+  );
+  final baselineFindings = <String, int>{};
+  for (final entry in _asMap(
+    baseline['findings'],
+    'baseline findings',
+  ).entries) {
+    final count = entry.value;
+    if (count is! int) {
+      throw FormatException('baseline finding ${entry.key} is not an integer');
+    }
+    baselineFindings[entry.key] = count;
+  }
   final regressions = regressionsBetween(baselineFindings, current);
   final fixed = fixedBetween(baselineFindings, current);
 
@@ -96,8 +118,9 @@ Map<String, int> summarize(Map<String, dynamic> report) {
   final counts = <String, int>{};
   void bump(String key) => counts[key] = (counts[key] ?? 0) + 1;
 
-  void addMetrics(String path, List<dynamic> metrics) {
-    for (final metric in metrics.cast<Map<String, dynamic>>()) {
+  void addMetrics(String path, Object? rawMetrics) {
+    for (final rawMetric in _optionalList(rawMetrics, 'metrics')) {
+      final metric = _asMap(rawMetric, 'metric');
       final level = metric['level'];
       if (level == 'warning' || level == 'error') {
         bump('$path|metric:${metric['metricsId']}');
@@ -105,39 +128,59 @@ Map<String, int> summarize(Map<String, dynamic> report) {
     }
   }
 
-  void addClasses(String path, Map<String, dynamic> classes) {
-    for (final entry in classes.values) {
-      final data = entry as Map<String, dynamic>;
-      addMetrics(path, (data['metrics'] as List<dynamic>?) ?? const []);
+  void addClasses(String path, Object? rawClasses) {
+    for (final entry in _optionalMap(rawClasses, 'classes').values) {
+      addMetrics(path, _asMap(entry, 'class')['metrics']);
     }
   }
 
-  for (final record
-      in (report['records'] as List<dynamic>).cast<Map<String, dynamic>>()) {
-    final path = record['path'] as String;
-    for (final issue in (record['issues'] as List<dynamic>?) ?? const []) {
-      bump('$path|issue:${(issue as Map<String, dynamic>)['ruleId']}');
+  for (final rawRecord in _asList(report['records'], 'records')) {
+    final record = _asMap(rawRecord, 'record');
+    final path = record['path'];
+    if (path is! String) {
+      throw const FormatException('report record has no path');
     }
-    for (final pattern
-        in (record['antiPatternCases'] as List<dynamic>?) ?? const []) {
-      bump(
-        '$path|anti-pattern:${(pattern as Map<String, dynamic>)['patternId']}',
-      );
+    for (final rawIssue in _optionalList(record['issues'], 'issues')) {
+      bump('$path|issue:${_asMap(rawIssue, 'issue')['ruleId']}');
     }
-    addMetrics(path, (record['fileMetrics'] as List<dynamic>?) ?? const []);
-    addClasses(path, (record['classes'] as Map<String, dynamic>?) ?? const {});
-    final functions =
-        (record['functions'] as Map<String, dynamic>?) ?? const {};
-    for (final function in functions.values) {
-      addMetrics(
-        path,
-        ((function as Map<String, dynamic>)['metrics'] as List<dynamic>?) ??
-            const [],
-      );
+    for (final rawPattern in _optionalList(
+      record['antiPatternCases'],
+      'antiPatternCases',
+    )) {
+      final pattern = _asMap(rawPattern, 'antiPatternCase');
+      bump('$path|anti-pattern:${pattern['patternId']}');
+    }
+    addMetrics(path, record['fileMetrics']);
+    addClasses(path, record['classes']);
+    for (final function in _optionalMap(
+      record['functions'],
+      'functions',
+    ).values) {
+      addMetrics(path, _asMap(function, 'function')['metrics']);
     }
   }
   return counts;
 }
+
+Map<String, dynamic> _asMap(Object? value, String what) {
+  if (value is! Map<String, dynamic>) {
+    throw FormatException('$what is not a JSON object');
+  }
+  return value;
+}
+
+List<dynamic> _asList(Object? value, String what) {
+  if (value is! List) {
+    throw FormatException('$what is not a JSON array');
+  }
+  return value;
+}
+
+List<dynamic> _optionalList(Object? value, String what) =>
+    value == null ? const [] : _asList(value, what);
+
+Map<String, dynamic> _optionalMap(Object? value, String what) =>
+    value == null ? const {} : _asMap(value, what);
 
 /// Keys whose count is higher than the baseline.
 List<String> regressionsBetween(
@@ -164,10 +207,4 @@ List<String> fixedBetween(Map<String, int> baseline, Map<String, int> current) {
     }
   }
   return result..sort();
-}
-
-String? _argValue(List<String> args, String name) {
-  final index = args.indexOf(name);
-  if (index < 0 || index == args.length - 1) return null;
-  return args[index + 1];
 }

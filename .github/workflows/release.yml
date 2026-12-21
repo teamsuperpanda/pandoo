@@ -84,8 +84,8 @@ jobs:
       - name: Check localization key parity
         run: dart run tool/check_l10n.dart
 
-      - name: Format generated localization
-        run: dart format lib/l10n
+      - name: Verify generated localization formatting
+        run: dart format --output=none --set-exit-if-changed lib/l10n
 
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed lib test

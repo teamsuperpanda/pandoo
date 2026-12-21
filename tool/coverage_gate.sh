@@ -17,7 +17,10 @@ fi
 
 rm -f "$FILTERED"
 
-read -r LH LF < <(awk -v out="$FILTERED" '
+SUMMARY="$(mktemp)"
+trap 'rm -f "$SUMMARY"' EXIT
+
+if ! awk -v out="$FILTERED" '
   /^SF:/ {
     file = substr($0, 4)
     include = (file ~ /^lib\//) &&
@@ -32,7 +35,12 @@ read -r LH LF < <(awk -v out="$FILTERED" '
   /^LF:/ { if (include) lf += substr($0, 4) }
   /^LH:/ { if (include) lh += substr($0, 4) }
   END { print lh + 0, lf + 0 }
-' "$LCOV")
+' "$LCOV" > "$SUMMARY"; then
+  echo "coverage: failed to filter $LCOV" >&2
+  exit 1
+fi
+
+read -r LH LF < "$SUMMARY"
 
 if [[ "$LF" -eq 0 ]]; then
   echo "coverage: no app lines found in $LCOV" >&2

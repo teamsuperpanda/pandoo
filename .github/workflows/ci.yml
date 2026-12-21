@@ -113,13 +113,14 @@ jobs:
       - name: Run tests
         run: flutter test --coverage --concurrency=2
 
-      # Fixtures live in the temp directory. If a test writes into the repo,
-      # this fails instead of silently dirtying the tree. It runs before the
-      # coverage uploads, whose tools write their own untracked files.
-      - name: Verify tests did not modify the tree
+      # Fixtures live in the temp directory. If the formatter or a test writes
+      # into the repo, this fails instead of silently dirtying the tree. It
+      # runs before the coverage uploads, whose tools write their own untracked
+      # files.
+      - name: Verify the tree stayed clean
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
-            echo "Tests modified tracked files:"
+            echo "Working tree was modified during CI (formatter or tests):"
             git status --porcelain
             exit 1
           fi

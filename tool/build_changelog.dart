@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'package:pandoo/models/changelog_entry.dart';
 
+import 'tool_utils.dart';
+
 /// Generates the bundled in-app changelog from `CHANGELOG.md`.
 ///
 ///   dart run tool/build_changelog.dart          # write lib/services/changelog_data.dart
@@ -17,6 +19,15 @@ import 'package:pandoo/models/changelog_entry.dart';
 /// so a release PR without a changelog entry cannot merge once the CI job is a
 /// required check.
 Future<void> main(List<String> args) async {
+  try {
+    await _run(args);
+  } on IOException catch (error) {
+    stderr.writeln('Changelog build failed: $error');
+    exitCode = 1;
+  }
+}
+
+Future<void> _run(List<String> args) async {
   const changelogPath = 'CHANGELOG.md';
   const outputPath = 'lib/services/changelog_data.dart';
   final check = args.contains('--check');
@@ -71,17 +82,12 @@ Future<void> main(List<String> args) async {
     );
     return;
   }
-  outputFile.writeAsStringSync(generated);
+  writeFileAtomic(outputPath, generated);
   stdout.writeln('Wrote $outputPath (${entries.length} entries).');
 }
 
-String? parsePubspecVersion(String pubspec) {
-  final match = RegExp(
-    r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+\s*$',
-    multiLine: true,
-  ).firstMatch(pubspec);
-  return match?.group(1);
-}
+String? parsePubspecVersion(String pubspec) =>
+    parsePubspecVersionLine(pubspec)?.name;
 
 List<ChangelogEntry> parseChangelog(String markdown) {
   final entries = <ChangelogEntry>[];
