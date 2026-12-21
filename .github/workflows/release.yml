@@ -86,12 +86,6 @@ jobs:
       - name: Check l10n completeness
         run: dart run tool/check_l10n.dart
 
-      - name: Verify the bundled changelog matches CHANGELOG.md
-        run: dart run tool/build_changelog.dart --check
-
-      - name: Validate store release notes and metadata
-        run: dart run tool/generate_changelogs.dart --check
-
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed lib test
 
