@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Vsak dan} two{Vsaka {count} dneva} few{Vsake {count} dni} other{Vsakih {count} dni}}",
     "repeatEveryWeeks": "{count, plural, =1{Vsak teden} two{Vsaka {count} tedna} few{Vsake {count} tedne} other{Vsakih {count} tednov}}",
     "repeatEveryMonths": "{count, plural, =1{Vsak mesec} two{Vsaka {count} meseca} few{Vsake {count} mesece} other{Vsakih {count} mesecev}}",
-    "repeatEveryYears": "{count, plural, =1{Vsako leto} two{Vsaki {count} leti} few{Vsaka {count} leta} other{Vsakih {count} let}}"
+    "repeatEveryYears": "{count, plural, =1{Vsako leto} two{Vsaki {count} leti} few{Vsaka {count} leta} other{Vsakih {count} let}}",
+    "whatsNew": "Kaj je novega"
 }

@@ -632,4 +632,7 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Apa yang baharu';
 }

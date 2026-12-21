@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Çdo ditë} other{Çdo {count} ditë}}",
     "repeatEveryWeeks": "{count, plural, =1{Çdo javë} other{Çdo {count} javë}}",
     "repeatEveryMonths": "{count, plural, =1{Çdo muaj} other{Çdo {count} muaj}}",
-    "repeatEveryYears": "{count, plural, =1{Çdo vit} other{Çdo {count} vjet}}"
+    "repeatEveryYears": "{count, plural, =1{Çdo vit} other{Çdo {count} vjet}}",
+    "whatsNew": "Çfarë ka të re"
 }

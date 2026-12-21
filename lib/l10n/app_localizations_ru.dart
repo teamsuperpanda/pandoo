@@ -643,4 +643,7 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Что нового';
 }

@@ -635,4 +635,7 @@ class AppLocalizationsHy extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Ինչ նոր կա';
 }

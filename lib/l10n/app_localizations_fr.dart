@@ -637,6 +637,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Nouveautés';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -1272,6 +1275,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Nouveautés';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -1907,4 +1913,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Nouveautés';
 }

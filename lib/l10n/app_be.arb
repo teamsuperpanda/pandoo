@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Кожны дзень} other{Кожныя {count} дзён}}",
     "repeatEveryWeeks": "{count, plural, =1{Кожны тыдзень} other{Кожныя {count} тыдняў}}",
     "repeatEveryMonths": "{count, plural, =1{Кожны месяц} other{Кожныя {count} месяцаў}}",
-    "repeatEveryYears": "{count, plural, =1{Кожны год} other{Кожныя {count} гадоў}}"
+    "repeatEveryYears": "{count, plural, =1{Кожны год} other{Кожныя {count} гадоў}}",
+    "whatsNew": "Што новага"
 }

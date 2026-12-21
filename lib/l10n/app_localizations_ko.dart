@@ -626,4 +626,7 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => '새로운 기능';
 }

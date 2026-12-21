@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{എല്ലാ ദിവസവും} other{ഓരോ {count} ദിവസവും}}",
     "repeatEveryWeeks": "{count, plural, =1{എല്ലാ ആഴ്ചയും} other{ഓരോ {count} ആഴ്ചയും}}",
     "repeatEveryMonths": "{count, plural, =1{എല്ലാ മാസവും} other{ഓരോ {count} മാസവും}}",
-    "repeatEveryYears": "{count, plural, =1{എല്ലാ വർഷവും} other{ഓരോ {count} വർഷവും}}"
+    "repeatEveryYears": "{count, plural, =1{എല്ലാ വർഷവും} other{ഓരോ {count} വർഷവും}}",
+    "whatsNew": "പുതിയത്"
 }

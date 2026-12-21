@@ -15,6 +15,7 @@ void main() {
             fabAnimation: false,
             onFabAnimationChanged: (value) => animated = value,
             onOpenNotifications: () {},
+            onOpenWhatsNew: () {},
             onOpenAbout: () {},
           ),
         ),
@@ -39,6 +40,7 @@ void main() {
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
             onOpenNotifications: () {},
+            onOpenWhatsNew: () {},
             onOpenAbout: () => opened++,
           ),
         ),
@@ -55,6 +57,29 @@ void main() {
     );
   });
 
+  testWidgets("opens What's new", (tester) async {
+    var opened = 0;
+
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Scaffold(
+          body: SettingsOtherSection(
+            fabAnimation: true,
+            onFabAnimationChanged: (_) {},
+            onOpenNotifications: () {},
+            onOpenWhatsNew: () => opened++,
+            onOpenAbout: () {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text("What's new"));
+    await tester.pump();
+
+    expect(opened, 1);
+  });
+
   testWidgets('offers the reminder prompt', (tester) async {
     var opened = 0;
 
@@ -65,6 +90,7 @@ void main() {
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
             onOpenNotifications: () => opened++,
+            onOpenWhatsNew: () {},
             onOpenAbout: () {},
           ),
         ),

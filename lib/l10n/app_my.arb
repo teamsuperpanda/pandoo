@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{နေ့တိုင်း} other{{count} ရက်တိုင်း}}",
     "repeatEveryWeeks": "{count, plural, =1{အပတ်တိုင်း} other{{count} ပတ်တိုင်း}}",
     "repeatEveryMonths": "{count, plural, =1{လတိုင်း} other{{count} လတိုင်း}}",
-    "repeatEveryYears": "{count, plural, =1{နှစ်တိုင်း} other{{count} နှစ်တိုင်း}}"
+    "repeatEveryYears": "{count, plural, =1{နှစ်တိုင်း} other{{count} နှစ်တိုင်း}}",
+    "whatsNew": "အသစ်များ"
 }

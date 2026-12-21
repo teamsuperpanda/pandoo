@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Elke dag} other{Elke {count} dagen}}",
     "repeatEveryWeeks": "{count, plural, =1{Elke week} other{Elke {count} weken}}",
     "repeatEveryMonths": "{count, plural, =1{Elke maand} other{Elke {count} maanden}}",
-    "repeatEveryYears": "{count, plural, =1{Elk jaar} other{Elke {count} jaar}}"
+    "repeatEveryYears": "{count, plural, =1{Elk jaar} other{Elke {count} jaar}}",
+    "whatsNew": "Wat is er nieuw"
 }

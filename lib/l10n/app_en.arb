@@ -305,5 +305,6 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "whatsNew": "What's new"
 }

@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Hər gün} other{Hər {count} gün}}",
     "repeatEveryWeeks": "{count, plural, =1{Hər həftə} other{Hər {count} həftə}}",
     "repeatEveryMonths": "{count, plural, =1{Hər ay} other{Hər {count} ay}}",
-    "repeatEveryYears": "{count, plural, =1{Hər il} other{Hər {count} il}}"
+    "repeatEveryYears": "{count, plural, =1{Hər il} other{Hər {count} il}}",
+    "whatsNew": "Yeniliklər"
 }

@@ -623,6 +623,9 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => '有什么新内容';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1244,6 +1247,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => '有什么新内容';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1865,6 +1871,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => '有什麼新內容';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2486,4 +2495,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => '有什麼新內容';
 }

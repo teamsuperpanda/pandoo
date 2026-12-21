@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Katru dienu} other{Ik pēc {count} dienām}}",
     "repeatEveryWeeks": "{count, plural, =1{Katru nedēļu} other{Ik pēc {count} nedēļām}}",
     "repeatEveryMonths": "{count, plural, =1{Katru mēnesi} other{Ik pēc {count} mēnešiem}}",
-    "repeatEveryYears": "{count, plural, =1{Katru gadu} other{Ik pēc {count} gadiem}}"
+    "repeatEveryYears": "{count, plural, =1{Katru gadu} other{Ik pēc {count} gadiem}}",
+    "whatsNew": "Kas jauns"
 }

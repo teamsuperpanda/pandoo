@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Egun bakoitzean} other{{count} egunetik behin}}",
     "repeatEveryWeeks": "{count, plural, =1{Aste bakoitzean} other{{count} astetik behin}}",
     "repeatEveryMonths": "{count, plural, =1{Hilabete bakoitzean} other{{count} hilabetetik behin}}",
-    "repeatEveryYears": "{count, plural, =1{Urte bakoitzean} other{{count} urtetik behin}}"
+    "repeatEveryYears": "{count, plural, =1{Urte bakoitzean} other{{count} urtetik behin}}",
+    "whatsNew": "Berrikuntzak"
 }

@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{ಪ್ರತಿದಿನ} other{ಪ್ರತಿ {count} ದಿನಗಳಿಗೆ}}",
     "repeatEveryWeeks": "{count, plural, =1{ಪ್ರತಿ ವಾರ} other{ಪ್ರತಿ {count} ವಾರಗಳಿಗೆ}}",
     "repeatEveryMonths": "{count, plural, =1{ಪ್ರತಿ ತಿಂಗಳು} other{ಪ್ರತಿ {count} ತಿಂಗಳುಗಳಿಗೆ}}",
-    "repeatEveryYears": "{count, plural, =1{ಪ್ರತಿ ವರ್ಷ} other{ಪ್ರತಿ {count} ವರ್ಷಗಳಿಗೆ}}"
+    "repeatEveryYears": "{count, plural, =1{ಪ್ರತಿ ವರ್ಷ} other{ಪ್ರತಿ {count} ವರ್ಷಗಳಿಗೆ}}",
+    "whatsNew": "ಹೊಸದೇನು"
 }

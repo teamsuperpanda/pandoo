@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Joka päivä} other{Joka {count} päivä}}",
     "repeatEveryWeeks": "{count, plural, =1{Joka viikko} other{Joka {count} viikko}}",
     "repeatEveryMonths": "{count, plural, =1{Joka kuukausi} other{Joka {count} kuukausi}}",
-    "repeatEveryYears": "{count, plural, =1{Joka vuosi} other{Joka {count} vuosi}}"
+    "repeatEveryYears": "{count, plural, =1{Joka vuosi} other{Joka {count} vuosi}}",
+    "whatsNew": "Uutta"
 }

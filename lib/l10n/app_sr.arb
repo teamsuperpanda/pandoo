@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Сваки дан} other{Сваких {count} дана}}",
     "repeatEveryWeeks": "{count, plural, =1{Сваке недеље} other{Сваких {count} недеља}}",
     "repeatEveryMonths": "{count, plural, =1{Сваког месеца} other{Сваких {count} месеци}}",
-    "repeatEveryYears": "{count, plural, =1{Сваке године} other{Сваких {count} година}}"
+    "repeatEveryYears": "{count, plural, =1{Сваке године} other{Сваких {count} година}}",
+    "whatsNew": "Шта је ново"
 }

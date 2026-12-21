@@ -638,6 +638,9 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Novidades';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1273,6 +1276,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Novidades';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1909,4 +1915,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Novidades';
 }
