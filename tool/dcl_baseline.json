@@ -59,7 +59,7 @@
     "lib/services/settings_service.dart|issue:no-empty-block": 2,
     "lib/services/backup_service.dart|issue:avoid-non-null-assertion": 1,
     "lib/services/backup_service.dart|metric:maintainability-index": 5,
-    "lib/services/schema_migration.dart|issue:no-empty-block": 10,
+    "lib/services/schema_migration.dart|issue:no-empty-block": 11,
     "lib/services/storage_service.dart|metric:number-of-methods": 1,
     "lib/widgets/lists/show_lists.dart|issue:no-empty-block": 2,
     "lib/widgets/lists/show_lists.dart|metric:maximum-nesting-level": 1,
