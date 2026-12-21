@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{दररोज} other{दर {count} दिवसांनी}}",
     "repeatEveryWeeks": "{count, plural, =1{दर आठवड्याला} other{दर {count} आठवड्यांनी}}",
     "repeatEveryMonths": "{count, plural, =1{दर महिन्याला} other{दर {count} महिन्यांनी}}",
-    "repeatEveryYears": "{count, plural, =1{दर वर्षी} other{दर {count} वर्षांनी}}"
+    "repeatEveryYears": "{count, plural, =1{दर वर्षी} other{दर {count} वर्षांनी}}",
+    "whatsNew": "नवीन काय आहे"
 }

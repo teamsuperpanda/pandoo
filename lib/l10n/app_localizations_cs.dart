@@ -636,4 +636,7 @@ class AppLocalizationsCs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'Co je nového';
 }

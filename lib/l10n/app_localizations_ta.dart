@@ -637,4 +637,7 @@ class AppLocalizationsTa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'புதிதாக என்ன';
 }

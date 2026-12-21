@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Bawat araw} other{Bawat {count} araw}}",
     "repeatEveryWeeks": "{count, plural, =1{Bawat linggo} other{Bawat {count} linggo}}",
     "repeatEveryMonths": "{count, plural, =1{Bawat buwan} other{Bawat {count} buwan}}",
-    "repeatEveryYears": "{count, plural, =1{Bawat taon} other{Bawat {count} taon}}"
+    "repeatEveryYears": "{count, plural, =1{Bawat taon} other{Bawat {count} taon}}",
+    "whatsNew": "Ano ang bago"
 }

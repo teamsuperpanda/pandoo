@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Minden nap} other{Minden {count} nap}}",
     "repeatEveryWeeks": "{count, plural, =1{Minden héten} other{Minden {count} hét}}",
     "repeatEveryMonths": "{count, plural, =1{Minden hónapban} other{Minden {count} hónap}}",
-    "repeatEveryYears": "{count, plural, =1{Minden évben} other{Minden {count} év}}"
+    "repeatEveryYears": "{count, plural, =1{Minden évben} other{Minden {count} év}}",
+    "whatsNew": "Újdonságok"
 }

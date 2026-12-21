@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/core/theme/theme_controller.dart';
+import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -142,6 +143,30 @@ void main() {
 
         expect(find.byKey(const Key('quickAddButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowButton')), findsNothing);
+      });
+
+      testWidgets("opens What's new from the narrow overflow menu", (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('homeOverflowWhatsNew')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(WhatsNewDialog), findsOneWidget);
+        expect(find.text("What's new"), findsOneWidget);
       });
 
       testWidgets('moves quick add into the overflow on a narrow screen', (

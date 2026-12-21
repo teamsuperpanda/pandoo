@@ -1274,6 +1274,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Every year} other{Every {count} years}}'**
   String repeatEveryYears(int count);
+
+  /// No description provided for @whatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get whatsNew;
 }
 
 class _AppLocalizationsDelegate

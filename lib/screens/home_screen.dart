@@ -8,6 +8,7 @@ import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
+import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
@@ -23,7 +24,7 @@ import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
-enum _OverflowAction { quickAdd, settings }
+enum _OverflowAction { quickAdd, whatsNew, settings }
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.exportRawData, this.shareRawData});
@@ -116,6 +117,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         isScrollControlled: true,
         useSafeArea: true,
         builder: (context) => const SettingsSheet(),
+      ),
+    );
+  }
+
+  void _openWhatsNew() {
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (context) => const WhatsNewDialog(),
       ),
     );
   }
@@ -375,6 +385,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
             onSelected: (action) => switch (action) {
               _OverflowAction.quickAdd => _openQuickAdd(),
+              _OverflowAction.whatsNew => _openWhatsNew(),
               _OverflowAction.settings => _openSettings(context),
             },
             itemBuilder: (context) => [
@@ -382,6 +393,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 key: const Key('homeOverflowQuickAdd'),
                 value: _OverflowAction.quickAdd,
                 child: Text(context.l10n.quickAddTitle),
+              ),
+              PopupMenuItem(
+                key: const Key('homeOverflowWhatsNew'),
+                value: _OverflowAction.whatsNew,
+                child: Text(context.l10n.whatsNew),
               ),
               PopupMenuItem(
                 key: const Key('homeOverflowSettings'),

@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Hver dag} other{Hver {count}. dag}}",
     "repeatEveryWeeks": "{count, plural, =1{Hver uke} other{Hver {count}. uke}}",
     "repeatEveryMonths": "{count, plural, =1{Hver måned} other{Hver {count}. måned}}",
-    "repeatEveryYears": "{count, plural, =1{Hvert år} other{Hvert {count}. år}}"
+    "repeatEveryYears": "{count, plural, =1{Hvert år} other{Hvert {count}. år}}",
+    "whatsNew": "Hva er nytt"
 }

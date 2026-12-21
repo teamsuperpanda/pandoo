@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{每天} other{每 {count} 天}}",
     "repeatEveryWeeks": "{count, plural, =1{每周} other{每 {count} 周}}",
     "repeatEveryMonths": "{count, plural, =1{每月} other{每 {count} 个月}}",
-    "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}"
+    "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}",
+    "whatsNew": "有什么新内容"
 }

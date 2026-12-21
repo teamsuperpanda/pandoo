@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{ஒவ்வொரு நாளும்} other{ஒவ்வொரு {count} நாட்களும்}}",
     "repeatEveryWeeks": "{count, plural, =1{ஒவ்வொரு வாரமும்} other{ஒவ்வொரு {count} வாரங்களும்}}",
     "repeatEveryMonths": "{count, plural, =1{ஒவ்வொரு மாதமும்} other{ஒவ்வொரு {count} மாதங்களும்}}",
-    "repeatEveryYears": "{count, plural, =1{ஒவ்வொரு ஆண்டும்} other{ஒவ்வொரு {count} ஆண்டுகளும்}}"
+    "repeatEveryYears": "{count, plural, =1{ஒவ்வொரு ஆண்டும்} other{ஒவ்வொரு {count} ஆண்டுகளும்}}",
+    "whatsNew": "புதிதாக என்ன"
 }

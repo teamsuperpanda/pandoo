@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Hàng ngày} other{Mỗi {count} ngày}}",
     "repeatEveryWeeks": "{count, plural, =1{Hàng tuần} other{Mỗi {count} tuần}}",
     "repeatEveryMonths": "{count, plural, =1{Hàng tháng} other{Mỗi {count} tháng}}",
-    "repeatEveryYears": "{count, plural, =1{Hàng năm} other{Mỗi {count} năm}}"
+    "repeatEveryYears": "{count, plural, =1{Hàng năm} other{Mỗi {count} năm}}",
+    "whatsNew": "Có gì mới"
 }

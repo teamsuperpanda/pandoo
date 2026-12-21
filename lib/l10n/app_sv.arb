@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Varje dag} other{Var {count} dagar}}",
     "repeatEveryWeeks": "{count, plural, =1{Varje vecka} other{Var {count} veckor}}",
     "repeatEveryMonths": "{count, plural, =1{Varje månad} other{Var {count} månader}}",
-    "repeatEveryYears": "{count, plural, =1{Varje år} other{Var {count} år}}"
+    "repeatEveryYears": "{count, plural, =1{Varje år} other{Var {count} år}}",
+    "whatsNew": "Nyheter"
 }

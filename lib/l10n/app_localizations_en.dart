@@ -631,6 +631,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -1260,6 +1263,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -1889,6 +1895,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -2518,6 +2527,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -3147,6 +3159,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in Singapore (`en_SG`).
@@ -3776,6 +3791,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }
 
 /// The translations for English, as used in South Africa (`en_ZA`).
@@ -4405,4 +4423,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
     );
     return '$_temp0';
   }
+
+  @override
+  String get whatsNew => 'What\'s new';
 }

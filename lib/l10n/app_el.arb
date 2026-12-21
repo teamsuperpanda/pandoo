@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Κάθε μέρα} other{Κάθε {count} ημέρες}}",
     "repeatEveryWeeks": "{count, plural, =1{Κάθε εβδομάδα} other{Κάθε {count} εβδομάδες}}",
     "repeatEveryMonths": "{count, plural, =1{Κάθε μήνα} other{Κάθε {count} μήνες}}",
-    "repeatEveryYears": "{count, plural, =1{Κάθε χρόνο} other{Κάθε {count} χρόνια}}"
+    "repeatEveryYears": "{count, plural, =1{Κάθε χρόνο} other{Κάθε {count} χρόνια}}",
+    "whatsNew": "Τι νέο υπάρχει"
 }

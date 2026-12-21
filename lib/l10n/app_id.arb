@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Setiap hari} other{Setiap {count} hari}}",
     "repeatEveryWeeks": "{count, plural, =1{Setiap minggu} other{Setiap {count} minggu}}",
     "repeatEveryMonths": "{count, plural, =1{Setiap bulan} other{Setiap {count} bulan}}",
-    "repeatEveryYears": "{count, plural, =1{Setiap tahun} other{Setiap {count} tahun}}"
+    "repeatEveryYears": "{count, plural, =1{Setiap tahun} other{Setiap {count} tahun}}",
+    "whatsNew": "Apa yang baru"
 }

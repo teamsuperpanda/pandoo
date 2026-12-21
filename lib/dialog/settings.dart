@@ -11,6 +11,7 @@ import 'package:pandoo/dialog/settings/settings_language_section.dart';
 import 'package:pandoo/dialog/settings/settings_other_section.dart';
 import 'package:pandoo/dialog/settings/settings_theme_section.dart';
 import 'package:pandoo/dialog/settings/settings_widget_section.dart';
+import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/l10n/language_options.dart';
@@ -321,6 +322,15 @@ class _SettingsSheetState extends State<SettingsSheet> {
   Future<void> _openNotifications() =>
       promptForNotificationPermission(context, offerExact: true);
 
+  void _openWhatsNew() {
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (context) => const WhatsNewDialog(),
+      ),
+    );
+  }
+
   void _openAbout() {
     Navigator.push(
       context,
@@ -425,6 +435,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             onFabAnimationChanged: _onFabAnimationChanged,
                             onOpenNotifications: () =>
                                 unawaited(_openNotifications()),
+                            onOpenWhatsNew: _openWhatsNew,
                             onOpenAbout: _openAbout,
                           ),
                         ],

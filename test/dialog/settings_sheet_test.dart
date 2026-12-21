@@ -10,6 +10,7 @@ import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
 import 'package:pandoo/dialog/settings/settings_language_section.dart';
+import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
@@ -81,6 +82,21 @@ void main() {
       expect(find.text('About'), findsOneWidget);
       expect(find.text('Export backup'), findsOneWidget);
       expect(find.text('Import backup'), findsOneWidget);
+    });
+
+    testWidgets("opens What's new from the sheet", (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const SettingsSheet()));
+      await tester.pumpAndSettle();
+
+      await _tapSetting(tester, "What's new");
+      await tester.pumpAndSettle();
+
+      expect(find.byType(WhatsNewDialog), findsOneWidget);
+      expect(find.text('Version 3.0.0'), findsOneWidget);
+
+      await tester.tap(find.text('Close').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(WhatsNewDialog), findsNothing);
     });
 
     testWidgets('tapping Export backup shares the file and shows success', (

@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{毎日} other{{count} 日ごと}}",
     "repeatEveryWeeks": "{count, plural, =1{毎週} other{{count} 週間ごと}}",
     "repeatEveryMonths": "{count, plural, =1{毎月} other{{count} か月ごと}}",
-    "repeatEveryYears": "{count, plural, =1{毎年} other{{count} 年ごと}}"
+    "repeatEveryYears": "{count, plural, =1{毎年} other{{count} 年ごと}}",
+    "whatsNew": "新着情報"
 }

@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Күн сайын} other{Әр {count} күнде}}",
     "repeatEveryWeeks": "{count, plural, =1{Апта сайын} other{Әр {count} аптада}}",
     "repeatEveryMonths": "{count, plural, =1{Ай сайын} other{Әр {count} айда}}",
-    "repeatEveryYears": "{count, plural, =1{Жыл сайын} other{Әр {count} жылда}}"
+    "repeatEveryYears": "{count, plural, =1{Жыл сайын} other{Әр {count} жылда}}",
+    "whatsNew": "Жаңалықтар"
 }

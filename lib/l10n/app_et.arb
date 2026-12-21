@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Iga päev} other{Iga {count} päeva}}",
     "repeatEveryWeeks": "{count, plural, =1{Iga nädal} other{Iga {count} nädalat}}",
     "repeatEveryMonths": "{count, plural, =1{Iga kuu} other{Iga {count} kuud}}",
-    "repeatEveryYears": "{count, plural, =1{Iga aasta} other{Iga {count} aastat}}"
+    "repeatEveryYears": "{count, plural, =1{Iga aasta} other{Iga {count} aastat}}",
+    "whatsNew": "Mis on uus"
 }

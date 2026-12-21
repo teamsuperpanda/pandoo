@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{كل يوم} other{كل {count} أيام}}",
     "repeatEveryWeeks": "{count, plural, =1{كل أسبوع} other{كل {count} أسابيع}}",
     "repeatEveryMonths": "{count, plural, =1{كل شهر} other{كل {count} أشهر}}",
-    "repeatEveryYears": "{count, plural, =1{كل سنة} other{كل {count} سنوات}}"
+    "repeatEveryYears": "{count, plural, =1{كل سنة} other{كل {count} سنوات}}",
+    "whatsNew": "ما الجديد"
 }

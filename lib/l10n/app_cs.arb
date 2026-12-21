@@ -208,5 +208,6 @@
     "repeatEveryDays": "{count, plural, =1{Každý den} other{Každých {count} dní}}",
     "repeatEveryWeeks": "{count, plural, =1{Každý týden} other{Každých {count} týdnů}}",
     "repeatEveryMonths": "{count, plural, =1{Každý měsíc} other{Každých {count} měsíců}}",
-    "repeatEveryYears": "{count, plural, =1{Každý rok} other{Každých {count} let}}"
+    "repeatEveryYears": "{count, plural, =1{Každý rok} other{Každých {count} let}}",
+    "whatsNew": "Co je nového"
 }
