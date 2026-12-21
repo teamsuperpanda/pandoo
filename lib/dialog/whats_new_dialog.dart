@@ -12,49 +12,10 @@ class WhatsNewDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = context.l10n;
     return AlertDialog(
       title: Semantics(header: true, child: Text(l10n.whatsNew)),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (index, entry) in entries.indexed) ...[
-              if (index > 0) const SizedBox(height: 16),
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.versionLabel(entry.version),
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-              for (final group in entry.groups) ...[
-                const SizedBox(height: 8),
-                Semantics(
-                  header: true,
-                  child: Text(group.title, style: theme.textTheme.titleSmall),
-                ),
-                const SizedBox(height: 4),
-                for (final item in group.items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('•  ', style: theme.textTheme.bodyMedium),
-                        Expanded(
-                          child: Text(item, style: theme.textTheme.bodyMedium),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ],
-          ],
-        ),
-      ),
+      content: SingleChildScrollView(child: _ChangelogList(entries: entries)),
       actions: [
         Semantics(
           button: true,
@@ -66,6 +27,83 @@ class WhatsNewDialog extends StatelessWidget {
         ),
       ],
       actionsPadding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+    );
+  }
+}
+
+class _ChangelogList extends StatelessWidget {
+  const _ChangelogList({required this.entries});
+
+  final List<ChangelogEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (index, entry) in entries.indexed) ...[
+          if (index > 0) const SizedBox(height: 16),
+          _ChangelogEntryView(entry: entry),
+        ],
+      ],
+    );
+  }
+}
+
+class _ChangelogEntryView extends StatelessWidget {
+  const _ChangelogEntryView({required this.entry});
+
+  final ChangelogEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            context.l10n.versionLabel(entry.version),
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        for (final group in entry.groups) _ChangelogGroupView(group: group),
+      ],
+    );
+  }
+}
+
+class _ChangelogGroupView extends StatelessWidget {
+  const _ChangelogGroupView({required this.group});
+
+  final ChangelogGroup group;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Semantics(
+          header: true,
+          child: Text(group.title, style: theme.textTheme.titleSmall),
+        ),
+        const SizedBox(height: 4),
+        for (final item in group.items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('•  ', style: theme.textTheme.bodyMedium),
+                Expanded(child: Text(item, style: theme.textTheme.bodyMedium)),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
