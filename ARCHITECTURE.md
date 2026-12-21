@@ -55,7 +55,8 @@ pandoo/
 │   │   ├── settings_model.dart      # Settings Hive object
 │   │   ├── settings_model.g.dart    # Committed Hive adapter (typeId 2)
 │   │   ├── locale_adapter.dart      # TypeAdapter<Locale> (typeId 101)
-│   │   └── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
+│   │   ├── theme_mode_adapter.dart  # TypeAdapter<ThemeMode> (typeId 100)
+│   │   └── changelog_entry.dart     # In-app changelog group and entry model
 │   ├── screens/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
 │   │   ├── detail.dart              # Todo items for one list, search (with an
@@ -89,7 +90,9 @@ pandoo/
 │   │   │   ├── widget_service.dart  # Renders and pushes the widget snapshot
 │   │   │   └── widget_snapshot_sink.dart # Platform channel sink and file sink
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
-│   │   └── csv_export.dart          # RFC 4180 CSV export of a single list
+│   │   ├── csv_export.dart          # RFC 4180 CSV export of a single list
+│   │   ├── ics_export.dart          # Calendar export of task due dates
+│   │   ├── changelog_data.dart      # Generated in-app changelog from CHANGELOG.md
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
@@ -124,6 +127,10 @@ pandoo/
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
 ├── .github/                # CI and release workflows, templates, dependabot
+├── tool/                   # Store metadata, changelog, l10n and release checks
+├── CHANGELOG.md            # Curated in-app changelog source for 3.0.0
+├── release_notes.json      # Localized store release notes for every store locale
+├── release-please-config.json
 ├── pubspec.yaml
 ├── analysis_options.yaml
 ├── l10n.yaml
@@ -639,18 +646,26 @@ plugin. All of them run locally.
 
 ## 7. Deployment & Infrastructure
 
-- **CI/CD:** `.github/workflows/ci.yml` runs `flutter pub get`, `gen-l10n`, the
-  `check_l10n` gate, a format check, `flutter analyze` and
-  `flutter test --coverage`; a separate `reuse` job runs `reuse lint`.
+- **CI/CD:** `.github/workflows/ci.yml` runs a `changelog` job that checks the
+  bundled changelog and the store release notes and metadata, a `reuse` job for
+  `reuse lint`, and an analyze/test job running `flutter pub get`, `gen-l10n`,
+  the `check_l10n` gate, a format check, `flutter analyze` and
+  `flutter test --coverage --concurrency=2`.
 - **Release:** `.github/workflows/release.yml` validates a `vX.Y.Z` tag against
-  `pubspec.yaml`, re-runs the CI gate on the tagged commit, then calls
-  `.github/workflows/play.yml` (Google Play) and `.github/workflows/apple.yml`
-  (App Store Connect) with upload enabled. Both callable workflows can also be
-  dispatched by hand and default to `upload: false` (build and sign only).
-  Store changelogs come from `release_notes.json` via
-  `tool/generate_changelogs.dart`.
+  `pubspec.yaml`, checks the bundled changelog and store release notes and
+  metadata, re-runs the CI gate on the tagged commit, then calls
+  `.github/workflows/play.yml` (Google Play production) and
+  `.github/workflows/apple.yml` (App Store) with upload enabled. Both callable
+  workflows can also be dispatched by hand and default to `upload: false`
+  (build and sign only). Store changelogs come from `release_notes.json` via
+  `tool/generate_changelogs.dart`; the in-app changelog data comes from
+  `CHANGELOG.md` via `tool/build_changelog.dart`. The Apple lane uploads the
+  localized metadata folder and release notes with the build, creates missing
+  App Store localizations, submits for review and releases automatically. Play
+  prunes metadata folders without a Play listing before uploading.
 - **Platforms:** Android and iOS.
-- **Code generation:** Hive adapters are committed and edited in place.
+- **Code generation:** Hive adapters are committed and edited in place; the
+  in-app changelog data file is generated from `CHANGELOG.md`.
 - **Distribution:** Google Play and App Store Connect; the tag workflow also
   publishes a GitHub Release with generated notes.
 - **Dependabot:** weekly pub and GitHub Actions updates.

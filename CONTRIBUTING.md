@@ -92,6 +92,147 @@ The same keys can be set as uppercased environment variables (`STOREFILE`,
 alias for `storeFile`. The release build fails with a clear message rather than
 fall back to the debug key. Never commit a keystore or its passwords.
 
+## Releasing
+
+Releases are driven by release-please: merge the release PR and it bumps the
+`pubspec.yaml` version and build number, creates the `vMAJOR.MINOR.PATCH` tag and
+the GitHub Release. `release-please-config.json` sets `skip-changelog`, so
+`CHANGELOG.md` stays the curated, user-facing source of truth and is never
+replaced by release-please's commit list. Add a fine-grained PAT with contents
+and pull requests write access as the `RELEASE_PLEASE_TOKEN` repository secret:
+tags created with the default `GITHUB_TOKEN` do not trigger the tag workflow.
+
+The tag runs `.github/workflows/release.yml`. It validates that the tag is
+`vMAJOR.MINOR.PATCH` and matches `pubspec.yaml`, checks that `CHANGELOG.md` has
+an entry for the version and that the bundled `lib/services/changelog_data.dart`
+is current, and checks every store locale's release notes and listing metadata.
+A second job re-runs the CI checks on the tagged commit. Only then does it call
+the reusable `.github/workflows/play.yml` and `.github/workflows/apple.yml`
+workflows with `upload: true`, publishing to the Google Play production track
+and the App Store destination. Google Play submissions go to review
+automatically when the upload finishes; Apple uploads the build and localized
+metadata, creates any missing App Store localizations, submits the version for
+review and releases it automatically after approval.
+
+Both store workflows can also be run on their own from the Actions tab with
+"Run workflow", against any branch or tag:
+
+- `upload` (both, default `false`): `false` builds and signs without uploading,
+  `true` publishes. A Play dry run still needs the upload keystore; an Apple dry
+  run still needs App Store Connect credentials.
+- Google Play `track`: `internal` (default) or `production`. Play uploads the
+  listing copy and the per-locale changelog for the build number from
+  `android/fastlane/metadata/android/<locale>/changelogs/<build>.txt`, and prunes
+  locale folders that have no store listing in the Play Console (Play rejects
+  changelogs for those languages).
+- Apple `destination`: `testflight` (default) or `app-store`. `testflight` sets
+  the en-US What to Test note from `ios/fastlane/metadata/en-US/release_notes.txt`;
+  `app-store` uploads the build plus the localized metadata and
+  `release_notes.txt` for every locale folder in `ios/fastlane/metadata`,
+  creates any missing App Info and Version localizations, submits the version
+  for review and sets automatic release after approval.
+
+Put the publishing secrets in a `Release` environment (Settings ->
+Environments) and configure required reviewers there. Secret names:
+
+- Android: `ANDROID_KEYSTORE_BASE64`, `ANDROID_STORE_PASSWORD`,
+  `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, and `PLAY_SERVICE_ACCOUNT_KEY`
+  (only needed when `upload` is true). The service account needs Play Console
+  app access with release and store-listing permissions.
+- iOS signing and upload: `TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`,
+  `ASC_KEY_CONTENT` (the App Store Connect API key `.p8`, raw or base64). The
+  iOS lane uses Xcode automatic signing with the API key; no `match` repo is
+  needed.
+- Release Please: `RELEASE_PLEASE_TOKEN` (repository secret, not the Release
+  environment).
+
+
+### Store metadata and release notes
+
+Store listings are localized beside the release copy:
+
+- App Store folders in `ios/fastlane/metadata/<locale>` hold `name.txt` (brand
+  `Pandoo`), `subtitle.txt`, `description.txt`, `keywords.txt`,
+  `support_url.txt`, `privacy_url.txt` and the generated `release_notes.txt`.
+  The folder names use App Store Connect locale shortcodes (`zh-Hans`, `es-MX`,
+  `hi`, `id`, `vi`, ...).
+- Google Play folders in `android/fastlane/metadata/android/<locale>` hold
+  `title.txt` (brand `Pandoo`), `short_description.txt`,
+  `full_description.txt` and the generated `changelogs/<build>.txt`. The folder
+  names use Play locale codes (`es-419`, `hi-IN`, `it-IT`, ...).
+
+Store copy lives in `release_notes.json` for every locale in the store locale
+tables in `tool/generate_changelogs.dart` (Play allows 500 characters per
+note), including an explicit `en-US` note. Every note must mention the current
+`pubspec.yaml` version. `dart run tool/generate_changelogs.dart`
+regenerates the per-locale Play changelogs and iOS release notes, and CI runs
+`dart run tool/generate_changelogs.dart --check` so stale or missing copy fails
+before release. `--check` also validates every listing folder: required files
+must be non-empty, App Store fields must fit their limits (name 30, subtitle 30,
+description 4000, keywords 100, release notes 4000, optional promotional text
+170), Play fields must fit theirs (title 30, short description 80, full
+description 4000), titles must be exactly `Pandoo`, and no listing text or
+release note may contain an em dash (use a hyphen, comma or parentheses).
+
+`CHANGELOG.md` is the curated in-app changelog source. Run
+`dart run tool/build_changelog.dart` to regenerate
+`lib/services/changelog_data.dart`; `--check` fails when the generated file is
+stale or when `pubspec.yaml` has no non-empty `CHANGELOG.md` entry.
+
+The Play listing locale set and the metadata folders must match. If a language
+has no Play listing in the Play Console, either add the listing there or remove
+its folder; the Play workflow prunes folders without a listing before upload.
+For Apple, deliver uploads every locale folder present and creates missing App
+Info and Version localizations, so adding a language means adding the matching
+folder and a `release_notes.json` entry. App Store version metadata is locked
+while a version is waiting for review or in review, so apply metadata changes
+before submitting or in the next version.
+
+To add a new language, add folders under both metadata trees with their listing
+files, extend the `playLocales` and `iosLocales` maps in
+`tool/generate_changelogs.dart`, and add a matching `release_notes.json` entry.
+
+### Privacy manifest and data safety
+
+`release_notes.json` is the single source of store changelog copy. Re-audit the
+iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`), which declares the
+required-reason codes `C617.1` and `CA92.1` and must keep
+`ITSAppUsesNonExemptEncryption` false, and the Play Data safety form on every
+dependency bump.
+
+### Release checklist
+
+Before merging a release PR:
+
+1. Add or refresh the curated `CHANGELOG.md` entry for the target version. The
+   in-app changelog data is generated from this file with
+   `dart run tool/build_changelog.dart`.
+2. Update `release_notes.json` for the target version in all store locales,
+   including `en-US`, and mention the version (Play limit 500 characters). Keep
+   the localized listing copy in `ios/fastlane/metadata` and
+   `android/fastlane/metadata/android` within each store's limits.
+3. Run `flutter gen-l10n`, `flutter analyze`,
+   `flutter test --concurrency=2`,
+   `dart run tool/build_changelog.dart`,
+   `dart run tool/generate_changelogs.dart`,
+   `dart run tool/build_changelog.dart --check`, and
+   `dart run tool/generate_changelogs.dart --check`. Commit any regenerated
+   files so `git status` is clean.
+4. Push any changelog or release-note edits to `main` and let Release Please
+   refresh its PR, then merge the release PR once CI is green. Release Please
+   bumps `pubspec.yaml`, tags `vX.Y.Z` and creates the GitHub Release.
+5. Merging the release PR triggers the tag workflow, which builds and uploads
+   automatically: Google Play gets the production release with localized
+   listing copy and notes (Play review then publishes it) and the App Store
+   gets the build with localized metadata and release notes, a review
+   submission, and automatic release after Apple approves.
+6. Before a release, dry-run the Play and Apple workflows with `upload: false`,
+   then do an internal/TestFlight upload, confirm the localized notes and listing
+   copy on both stores, and promote to production.
+7. If `release-please-config.json` ever pins `release-as` for a one-off version,
+   remove it after the release PR merges so later versions use normal semver
+   bumps.
+
 ## Labels
 
 Unlabelled issues default to `medium`. New work targets the current milestone.

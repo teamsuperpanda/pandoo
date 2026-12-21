@@ -1,0 +1,7 @@
+Novidades do Pandoo 3.0.0:
+• Datas de vencimento com hora opcional, lembretes e regras de repetição.
+• Subtarefas, prioridades, etiquetas e notas, além das vistas Hoje e Próximos.
+• Adição rápida offline, widgets do ecrã principal, ligações diretas e atalhos da Siri.
+• Exporte e importe cópias de segurança encriptadas, CSV e calendário.
+• Arquivo, temas claro e escuro, cores de destaque e 75 idiomas.
+O Pandoo é gratuito e de código aberto sob a licença MIT.

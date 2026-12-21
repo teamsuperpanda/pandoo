@@ -1,0 +1,31 @@
+Pandoo hızlı, özel ve yerel öncelikli bir yapılacaklar listesidir. Listeleriniz ve görevleriniz cihazınızda kalır: hesap, bulut ve izleme yok.
+
+DÜZENLİ KALIN
+• Sabitleyebileceğiniz, yeniden sıralayabileceğiniz, simge veya renkle özelleştirebileceğiniz birden çok liste
+• İsteğe bağlı saatli son tarihler ve hatırlatıcılar, ayrıca Bugün ve Yaklaşan görünümleri
+• Öncelikler, etiketler, notlar ve tek düzey alt görevler
+• Günlük, haftalık, aylık, yıllık veya özel aralıklı yineleme kuralları
+• Herhangi bir listede öğeleri arayın, sıralayın ve filtreleyin
+• Eski öğeleri arşivleyin veya tamamlananları tek işlemle temizleyin
+
+HIZLI NOT ALIN
+• Çevrimdışı hızlı ekleme tarih ve saatleri anlar
+• Listenizi veya Bugün'ü gösteren ana ekran bileşenleri
+• Android'de metin paylaşın veya başlatıcı kısayollarını kullanın
+• Doğrudan bağlantılar, Siri kısayolları ve Tasker desteği
+
+VERİLERİNİZ, YEDEĞİNİZ
+• JSON yedeklerini dışa ve içe aktarın, isteğe bağlı AES-256 şifrelemeyle
+• Bir listeyi CSV'ye veya görevleri takvime aktarın
+• Her şey çevrimdışı çalışır, nerede olursanız olun
+
+SİZE GÖRE
+• Sisteminizi izleyen açık ve koyu temalar, vurgu renkleri
+• 75 dil dahil, indirme gerekmez
+
+TASARIM GEREĞİ ÖZEL
+• Hesap, kayıt ve bulut eşitleme yok
+• Ağ izni, analiz, reklam ve izleme yok
+• MIT lisansıyla açık kaynak
+
+Pandoo listeleri önünüze çıkmayacak kadar basit, hatırlamanız gereken her şeyi emanet edebileceğiniz kadar özel tutar.

@@ -1,7 +1,7 @@
-Pandoo ahora es de código abierto bajo la licencia MIT (noviembre de 2026).
-
-Novedades:
-• Fija tus listas más usadas y reordénalas como quieras.
-• Busca elementos en cualquier lista para encontrar lo que necesites rápido.
-• Desliza para eliminar tareas individuales.
-• Etiquetas de accesibilidad mejoradas para elementos completados y pendientes.
+Novedades de Pandoo 3.0.0:
+• Fechas de vencimiento, horas opcionales, recordatorios y reglas de repetición.
+• Subtareas, prioridades, etiquetas y notas, más vistas Hoy y Próximos.
+• Agregado rápido sin conexión, widgets de inicio, enlaces directos y atajos de Siri.
+• Copias de seguridad cifradas, exportación a CSV y al calendario.
+• Archivo, temas claro y oscuro, colores de acento y 75 idiomas.
+Pandoo es gratis y de código abierto con licencia MIT.

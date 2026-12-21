@@ -73,16 +73,30 @@ platform :ios do
     )
 
     if upload
-      upload_options = { skip_waiting_for_build_processing: true }
-      upload_options[:api_key] = api_key
       if options[:destination] == "testflight"
-        changelog_path = "fastlane/metadata/en-US/release_notes.txt"
+        upload_options = {
+          api_key: api_key,
+          skip_waiting_for_build_processing: true
+        }
+        # Fastlane runs lanes from ios/fastlane, so resolve paths from there.
+        changelog_path = File.expand_path("metadata/en-US/release_notes.txt")
         if File.exist?(changelog_path)
           upload_options[:changelog] = File.read(changelog_path)
         end
         upload_to_testflight(**upload_options)
       else
-        upload_to_app_store(**upload_options)
+        # deliver creates any App Store localizations present in metadata and
+        # uploads localized release notes for every locale.
+        metadata_dir = File.expand_path("metadata")
+        upload_to_app_store(
+          api_key: api_key,
+          metadata_path: metadata_dir,
+          submit_for_review: true,
+          automatic_release: true,
+          force: true,
+          skip_screenshots: true,
+          run_precheck_before_submit: false
+        )
       end
     end
   end

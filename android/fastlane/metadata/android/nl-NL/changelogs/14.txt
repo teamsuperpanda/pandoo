@@ -1,0 +1,7 @@
+Nieuw in Pandoo 3.0.0:
+• Vervaldata met optionele tijd, herinneringen en herhaalregels.
+• Subtaken, prioriteiten, tags en notities, plus de weergaven Vandaag en Binnenkort.
+• Offline snel toevoegen, startschermwidgets, directe links en Siri-opdrachten.
+• Versleutelde back-ups exporteren en importeren, CSV- en kalenderexport.
+• Archief, lichte en donkere thema's, accentkleuren en 75 talen.
+Pandoo is gratis en open source onder de MIT-licentie.

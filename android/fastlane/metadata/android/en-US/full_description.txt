@@ -1,0 +1,31 @@
+Pandoo is a fast, private, local-first todo list. Your lists and tasks stay on your device: no account, no cloud and no tracking.
+
+STAY ORGANIZED
+• Multiple lists you can pin, reorder, and customize with an icon or colour
+• Due dates with optional times and reminders, plus Today and Upcoming views
+• Priorities, tags, notes and one level of subtasks
+• Repeat rules for daily, weekly, monthly, yearly or custom intervals
+• Search, sort and filter items in any list
+• Archive old items or clean up completed ones in one action
+
+CAPTURE THINGS FAST
+• Quick add understands dates and times offline
+• Home-screen widgets for your list or Today
+• Share text or use launcher shortcuts on Android
+• Deep links, Siri Shortcuts and Tasker support
+
+YOUR DATA, YOUR BACKUP
+• Export and import JSON backups, with optional AES-256 encryption
+• Export a list to CSV or your tasks to your calendar
+• Everything works offline, wherever you are
+
+MAKE IT YOURS
+• Light and dark themes that follow your system, plus accent colours
+• 75 languages bundled, no downloads needed
+
+PRIVATE BY DESIGN
+• No account, no sign-up and no cloud sync
+• No network permission, no analytics, no ads and no tracking
+• Open source under the MIT license
+
+Pandoo keeps lists simple enough to stay out of your way and private enough to trust with anything you need to remember.

@@ -76,6 +76,247 @@ void main() {
     });
   });
 
+  group('release note validation', () {
+    test('rejects empty, duplicate, over-limit and em-dash notes', () {
+      expect(
+        () => parseReleaseNotes('[{"language": "en-US", "text": "  "}]'),
+        throwsFormatException,
+      );
+      expect(
+        () => parseReleaseNotes(
+          '[{"language": "en-US", "text": "One"}, '
+          '{"language": "en-US", "text": "Two"}]',
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseReleaseNotes(
+          '[{"language": "en-US", "text": "${'x' * 501}"}]',
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test('validates version, locale coverage and em dashes', () {
+      final notes = [
+        const ReleaseNote(language: 'en-US', text: 'New in 3.0.0'),
+        const ReleaseNote(language: 'ar-SA', text: 'جديد في 3.0.0'),
+      ];
+      expect(
+        () => validateReleaseNotes(
+          notes,
+          version: '3.0.0',
+          androidFolders: ['en-US', 'ar'],
+          iosFolders: ['en-US', 'ar-SA'],
+        ),
+        returnsNormally,
+      );
+      expect(
+        () => validateReleaseNotes(notes, version: '3.1.0'),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(
+          notes,
+          version: '3.0.0',
+          androidFolders: ['en-US', 'ar', 'ja-JP'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(
+          notes,
+          version: '3.0.0',
+          iosFolders: ['en-US', 'id'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes([
+          const ReleaseNote(language: 'en-US', text: 'New in 3.0.0 \u2014'),
+        ], version: '3.0.0'),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(const [], version: '3.0.0'),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes([
+          const ReleaseNote(language: 'xx', text: 'New in 3.0.0'),
+        ], version: '3.0.0'),
+        throwsFormatException,
+      );
+    });
+
+    test('rejects notes that map to missing store folders', () {
+      expect(
+        () => validateReleaseNotes(
+          [const ReleaseNote(language: 'en-US', text: 'New in 3.0.0')],
+          version: '3.0.0',
+          androidFolders: ['ar'],
+          iosFolders: ['en-US'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => validateReleaseNotes(
+          [const ReleaseNote(language: 'en-US', text: 'New in 3.0.0')],
+          version: '3.0.0',
+          androidFolders: ['en-US'],
+          iosFolders: ['ar-SA'],
+        ),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('store metadata validation', () {
+    late Directory temp;
+
+    setUp(() {
+      temp = Directory.systemTemp.createTempSync('pandoo_metadata_test_');
+    });
+
+    tearDown(() {
+      if (temp.existsSync()) {
+        temp.deleteSync(recursive: true);
+      }
+    });
+
+    void writeIosLocale(String locale, {String? skip}) {
+      final dir = Directory('${temp.path}/ios/$locale')
+        ..createSync(recursive: true);
+      final files = {
+        'name.txt': 'Pandoo',
+        'subtitle.txt': 'Private offline todo list',
+        'description.txt': 'A private local-first todo list.',
+        'keywords.txt': 'todo,list,tasks',
+        'support_url.txt': 'https://www.teamsuperpanda.com',
+        'privacy_url.txt': 'https://teamsuperpanda.com/policy/pandoo/',
+        'release_notes.txt': "What's new in Pandoo 3.0.0",
+      };
+      for (final entry in files.entries) {
+        if (skip == entry.key) continue;
+        File('${dir.path}/${entry.key}').writeAsStringSync(entry.value);
+      }
+    }
+
+    test('accepts complete iOS metadata and optional fields', () {
+      writeIosLocale('en-US');
+      writeIosLocale('es-MX');
+      File(
+        '${temp.path}/ios/en-US/promotional_text.txt',
+      ).writeAsStringSync('Local-first todo lists.');
+      expect(
+        () => validateIosMetadata(Directory('${temp.path}/ios')),
+        returnsNormally,
+      );
+      expect(
+        () => validateIosMetadata(
+          Directory('${temp.path}/ios'),
+          requireReleaseNotes: false,
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('rejects missing iOS metadata files', () {
+      writeIosLocale('en-US', skip: 'keywords.txt');
+      expect(
+        () => validateIosMetadata(Directory('${temp.path}/ios')),
+        throwsFormatException,
+      );
+    });
+
+    test('rejects missing iOS release notes unless generating', () {
+      writeIosLocale('en-US', skip: 'release_notes.txt');
+      final root = Directory('${temp.path}/ios');
+      expect(() => validateIosMetadata(root), throwsFormatException);
+      expect(
+        () => validateIosMetadata(root, requireReleaseNotes: false),
+        returnsNormally,
+      );
+    });
+
+    test('rejects over-limit iOS fields', () {
+      writeIosLocale('en-US');
+      final root = Directory('${temp.path}/ios');
+      File('${root.path}/en-US/name.txt').writeAsStringSync('x' * 31);
+      expect(() => validateIosMetadata(root), throwsFormatException);
+
+      File('${root.path}/en-US/name.txt').writeAsStringSync('Pandoo');
+      File('${root.path}/en-US/keywords.txt').writeAsStringSync('x' * 101);
+      expect(() => validateIosMetadata(root), throwsFormatException);
+
+      File('${root.path}/en-US/keywords.txt').writeAsStringSync('todo');
+      File(
+        '${root.path}/en-US/promotional_text.txt',
+      ).writeAsStringSync('x' * 171);
+      expect(() => validateIosMetadata(root), throwsFormatException);
+    });
+
+    test('rejects non-brand iOS names and em dashes', () {
+      writeIosLocale('en-US');
+      final root = Directory('${temp.path}/ios');
+      File('${root.path}/en-US/name.txt').writeAsStringSync('Todo');
+      expect(() => validateIosMetadata(root), throwsFormatException);
+
+      File('${root.path}/en-US/name.txt').writeAsStringSync('Pandoo');
+      File(
+        '${root.path}/en-US/description.txt',
+      ).writeAsStringSync('Local-first \u2014 private.');
+      expect(() => validateIosMetadata(root), throwsFormatException);
+    });
+
+    void writePlayLocale(String locale) {
+      final dir = Directory('${temp.path}/android/$locale')
+        ..createSync(recursive: true);
+      File('${dir.path}/title.txt').writeAsStringSync('Pandoo');
+      File(
+        '${dir.path}/short_description.txt',
+      ).writeAsStringSync('Private offline todo lists');
+      File(
+        '${dir.path}/full_description.txt',
+      ).writeAsStringSync('A private local-first todo list.');
+    }
+
+    test('accepts complete Play metadata', () {
+      writePlayLocale('en-US');
+      writePlayLocale('es-419');
+      expect(
+        () => validateAndroidMetadata(Directory('${temp.path}/android')),
+        returnsNormally,
+      );
+    });
+
+    test('rejects missing, over-limit, non-brand and em-dash Play fields', () {
+      writePlayLocale('en-US');
+      final root = Directory('${temp.path}/android');
+      final dir = '${root.path}/en-US';
+      final full = File('$dir/full_description.txt');
+      full.deleteSync();
+      expect(() => validateAndroidMetadata(root), throwsFormatException);
+
+      full.writeAsStringSync('x' * 4001);
+      expect(() => validateAndroidMetadata(root), throwsFormatException);
+
+      full.writeAsStringSync('A private local-first todo list.');
+      File('$dir/short_description.txt').writeAsStringSync('x' * 81);
+      expect(() => validateAndroidMetadata(root), throwsFormatException);
+
+      File('$dir/short_description.txt').writeAsStringSync('Todo list');
+      File('$dir/title.txt').writeAsStringSync('Pandoo Todo');
+      expect(() => validateAndroidMetadata(root), throwsFormatException);
+
+      File('$dir/title.txt').writeAsStringSync('Pandoo');
+      File(
+        '$dir/full_description.txt',
+      ).writeAsStringSync('A list \u2014 private.');
+      expect(() => validateAndroidMetadata(root), throwsFormatException);
+    });
+  });
+
   group('locale mappings', () {
     test('maps the codes whose store directory differs from the note', () {
       expect(playLocales['it'], 'it-IT');

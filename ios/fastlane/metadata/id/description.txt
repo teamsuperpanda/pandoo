@@ -1,0 +1,31 @@
+Pandoo adalah daftar tugas yang cepat, pribadi, dan lokal. Daftar dan tugas Anda tetap di perangkat: tanpa akun, tanpa cloud, dan tanpa pelacakan.
+
+TETAP TERATUR
+• Beberapa daftar yang bisa Anda sematkan, urutkan ulang, dan sesuaikan dengan ikon atau warna
+• Tanggal jatuh tempo dengan waktu opsional dan pengingat, serta tampilan Hari ini dan Mendatang
+• Prioritas, tag, catatan, dan sub tugas satu tingkat
+• Aturan pengulangan harian, mingguan, bulanan, tahunan, atau interval khusus
+• Cari, urutkan, dan filter item di daftar mana pun
+• Arsipkan item lama atau bersihkan item selesai dalam satu tindakan
+
+CATAT DENGAN CEPAT
+• Tambah cepat memahami tanggal dan waktu secara offline
+• Widget layar utama untuk daftar Anda atau Hari ini
+• Bagikan teks atau gunakan pintasan peluncur di Android
+• Tautan langsung, pintasan Siri, dan dukungan Tasker
+
+DATA ANDA, CADANGAN ANDA
+• Ekspor dan impor cadangan JSON, dengan enkripsi AES-256 opsional
+• Ekspor daftar ke CSV atau tugas ke kalender
+• Semuanya berfungsi offline, di mana pun Anda berada
+
+SESUAIKAN SELERA ANDA
+• Tema terang dan gelap yang mengikuti sistem, plus warna aksen
+• 75 bahasa disertakan, tanpa unduhan
+
+PRIVAT SEJAK RANCANGAN
+• Tanpa akun, tanpa pendaftaran, dan tanpa sinkronisasi cloud
+• Tanpa izin jaringan, tanpa analitik, tanpa iklan, dan tanpa pelacakan
+• Sumber terbuka di bawah lisensi MIT
+
+Pandoo menjaga daftar cukup sederhana agar tidak mengganggu dan cukup pribadi untuk dipercaya menyimpan semua yang perlu Anda ingat.

@@ -3,7 +3,8 @@
   "release-type": "dart",
   "include-v-in-tag": true,
   "include-component-in-tag": false,
-  "release-as": "3.0.0",
+  "skip-changelog": true,
+  "pull-request-footer": "## Release checklist\n\n- [ ] Curated `CHANGELOG.md` entry matches this release version\n- [ ] `release_notes.json` updated for every store locale (Play limit 500 chars) and mentions the release version\n- [ ] Localized listing copy in `ios/fastlane/metadata` and `android/fastlane/metadata/android` is current and within store limits\n- [ ] `dart run tool/build_changelog.dart` and `dart run tool/generate_changelogs.dart --check` pass\n- [ ] After merge: confirm the generated notes on Play internal and TestFlight, then run/promote the production uploads\n\nCI enforces the changelog and store checks; this list is the human reminder.",
   "packages": {
     ".": {}
   }

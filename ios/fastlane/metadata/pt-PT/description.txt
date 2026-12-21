@@ -1,0 +1,31 @@
+O Pandoo é uma lista de tarefas rápida, privada e local. As suas listas e tarefas ficam no dispositivo: sem conta, sem nuvem e sem rastreio.
+
+MANTENHA-SE ORGANIZADO
+• Várias listas que pode fixar, reordenar e personalizar com ícone ou cor
+• Datas de vencimento com hora opcional e lembretes, além das vistas Hoje e Próximos
+• Prioridades, etiquetas, notas e subtarefas de um nível
+• Regras de repetição diária, semanal, mensal, anual ou com intervalo personalizado
+• Pesquise, ordene e filtre itens em qualquer lista
+• Arquive itens antigos ou limpe os concluídos numa ação
+
+REGISTE RAPIDAMENTE
+• A adição rápida entende datas e horas offline
+• Widgets do ecrã principal para a sua lista ou Hoje
+• Partilhe texto ou use atalhos do launcher no Android
+• Ligações diretas, atalhos da Siri e suporte para Tasker
+
+OS SEUS DADOS, A SUA CÓPIA
+• Exporte e importe cópias JSON, com encriptação AES-256 opcional
+• Exporte uma lista para CSV ou tarefas para o calendário
+• Tudo funciona offline, onde quer que esteja
+
+À SUA MANEIRA
+• Temas claro e escuro que seguem o sistema, e cores de destaque
+• 75 idiomas incluídos, sem downloads
+
+PRIVADO POR CONCEÇÃO
+• Sem conta, sem registo e sem sincronização na nuvem
+• Sem permissão de rede, sem análise, sem anúncios e sem rastreio
+• Código aberto sob a licença MIT
+
+O Pandoo mantém as listas simples para não atrapalhar e privadas para guardar tudo o que precisa de lembrar.

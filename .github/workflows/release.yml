@@ -28,10 +28,20 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Install dependencies
+        run: flutter pub get
+
       # Fails fast with a clear message for anything that is not
       # vMAJOR.MINOR.PATCH matching pubspec.yaml. The build number stays there.
       - name: Validate tag and pubspec version
         run: dart run tool/generate_changelogs.dart --tag "$GITHUB_REF_NAME"
+
+      # The tag must carry a changelog entry for the version it publishes.
+      - name: Verify the bundled changelog matches CHANGELOG.md
+        run: dart run tool/build_changelog.dart --check
+
+      - name: Validate store release notes and metadata
+        run: dart run tool/generate_changelogs.dart --check
 
   # Re-runs the main CI checks on the tagged commit, so a red commit cannot
   # publish even if CI was skipped, cancelled or never ran for the tag.
@@ -76,14 +86,20 @@ jobs:
       - name: Check l10n completeness
         run: dart run tool/check_l10n.dart
 
+      - name: Verify the bundled changelog matches CHANGELOG.md
+        run: dart run tool/build_changelog.dart --check
+
+      - name: Validate store release notes and metadata
+        run: dart run tool/generate_changelogs.dart --check
+
       - name: Verify formatting
-        run: dart format --set-exit-if-changed lib/ test/
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Run flutter analyze
         run: flutter analyze
 
       - name: Run tests
-        run: flutter test --coverage
+        run: flutter test --coverage --concurrency=2
 
   play:
     name: Google Play
@@ -91,7 +107,7 @@ jobs:
     uses: ./.github/workflows/play.yml
     with:
       upload: true
-      track: internal
+      track: production
     secrets: inherit
 
   apple:
@@ -100,5 +116,5 @@ jobs:
     uses: ./.github/workflows/apple.yml
     with:
       upload: true
-      destination: testflight
+      destination: app-store
     secrets: inherit

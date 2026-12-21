@@ -2,18 +2,26 @@
 // SPDX-License-Identifier: MIT
 
 // Writes the Play changelog and the App Store release note for the current
-// build number from release_notes.json.
-// Run from the repository root: dart run tool/generate_changelogs.dart
+// build number from release_notes.json, and validates store metadata.
+// Run from the repository root:
+//
+//   dart run tool/generate_changelogs.dart          # write store files
+//   dart run tool/generate_changelogs.dart --check  # validate metadata and notes
+//   dart run tool/generate_changelogs.dart --tag v3.0.0
 //
 // Only locales that already have a store directory are written, so the script
 // never invents a locale the stores do not publish. A language with no entry in
-// release_notes.json falls back to the en-US text.
+// release_notes.json falls back to the en-US text when writing, while --check
+// requires every store locale to have its own note.
 //
 // Play has no es-MX locale (supply uses es-419 for Latin American Spanish), so
 // es-MX publishes to es-419 instead of a locale Play would reject.
 
 import 'dart:convert';
 import 'dart:io';
+
+/// Brand name used in every store listing.
+const String storeBrand = 'Pandoo';
 
 /// release_notes.json language to Google Play metadata locale.
 const Map<String, String> playLocales = {
@@ -69,6 +77,7 @@ const Map<String, String> iosLocales = {
 
 const String _androidMetadata = 'android/fastlane/metadata/android';
 const String _iosMetadata = 'ios/fastlane/metadata';
+const String _emDash = '\u2014';
 
 final RegExp _versionLine = RegExp(
   r'^version:\s*\d+\.\d+\.\d+\+(\d+)\s*$',
@@ -89,6 +98,7 @@ List<ReleaseNote> parseReleaseNotes(String json) {
   }
 
   final notes = <ReleaseNote>[];
+  final seen = <String>{};
   for (final entry in decoded) {
     if (entry is! Map ||
         entry['language'] is! String ||
@@ -97,12 +107,22 @@ List<ReleaseNote> parseReleaseNotes(String json) {
         'release_notes.json entry is not {language, text}: $entry',
       );
     }
-    notes.add(
-      ReleaseNote(
-        language: entry['language'] as String,
-        text: entry['text'] as String,
-      ),
-    );
+    final language = entry['language'] as String;
+    final text = entry['text'] as String;
+    if (seen.contains(language)) {
+      throw FormatException('release note for $language is duplicated.');
+    }
+    if (text.trim().isEmpty) {
+      throw FormatException('release note for $language is empty.');
+    }
+    if (text.length > 500) {
+      throw FormatException(
+        'release note for $language is ${text.length} characters; '
+        'Play allows 500.',
+      );
+    }
+    seen.add(language);
+    notes.add(ReleaseNote(language: language, text: text));
   }
   return notes;
 }
@@ -117,7 +137,7 @@ int parseVersionCode(String pubspec) {
 
 String parseVersionName(String pubspec) {
   final match = RegExp(
-    r'^version:\s*(\d+\.\d+\.\d+)\+\d+\s*$',
+    r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+\s*$',
     multiLine: true,
   ).firstMatch(pubspec);
   if (match == null) {
@@ -126,18 +146,17 @@ String parseVersionName(String pubspec) {
   return match.group(1)!;
 }
 
-/// Rejects anything that is not `vMAJOR.MINOR.PATCH` matching pubspec.
-void validateTag(String tag, String versionName) {
+void validateTag(String tag, String version) {
   final match = RegExp(r'^v([0-9]+\.[0-9]+\.[0-9]+)$').firstMatch(tag);
   if (match == null) {
     throw FormatException(
       'Tag "$tag" is invalid. Use vMAJOR.MINOR.PATCH, for example '
-      'v$versionName. The build number lives in pubspec.yaml.',
+      'v$version. The build number lives in pubspec.yaml.',
     );
   }
-  if (match.group(1) != versionName) {
+  if (match.group(1) != version) {
     throw FormatException(
-      'Tag "$tag" does not match pubspec version $versionName. '
+      'Tag "$tag" does not match pubspec version $version. '
       'Bump pubspec.yaml or retag.',
     );
   }
@@ -179,26 +198,269 @@ List<String> writeChangelogs({
   return written;
 }
 
-void main(List<String> args) {
-  final pubspec = File('pubspec.yaml').readAsStringSync();
-  final versionCode = parseVersionCode(pubspec);
-  final tagIndex = args.indexOf('--tag');
-  if (tagIndex >= 0 && tagIndex + 1 < args.length) {
-    final tag = args[tagIndex + 1];
-    final versionName = parseVersionName(pubspec);
-    validateTag(tag, versionName);
-    stdout.writeln('Tag $tag matches pubspec version $versionName.');
-    return;
+/// Validates release notes for the next release.
+///
+/// Every note must mention [version] and fit the 500 character Play limit.
+/// When store folders are supplied, every folder must have a note and every
+/// note must map to an existing folder for both stores.
+void validateReleaseNotes(
+  List<ReleaseNote> notes, {
+  required String version,
+  Iterable<String> androidFolders = const [],
+  Iterable<String> iosFolders = const [],
+}) {
+  if (notes.isEmpty) {
+    throw const FormatException('No store release notes are configured.');
   }
-  final notes = parseReleaseNotes(
-    File('release_notes.json').readAsStringSync(),
-  );
-  final written = writeChangelogs(
-    root: Directory.current,
-    notes: notes,
-    versionCode: versionCode,
-  );
-  stdout.writeln(
-    'Wrote ${written.length} changelog files for versionCode $versionCode',
-  );
+  final seen = <String>{};
+  for (final note in notes) {
+    if (!seen.add(note.language)) {
+      throw FormatException('release note for ${note.language} is duplicated.');
+    }
+    if (note.text.trim().isEmpty) {
+      throw FormatException('release note for ${note.language} is empty.');
+    }
+    if (note.text.length > 500) {
+      throw FormatException(
+        'release note for ${note.language} is ${note.text.length} characters; '
+        'Play allows 500.',
+      );
+    }
+    if (!note.text.contains(version)) {
+      throw FormatException(
+        'release note for ${note.language} does not mention $version. '
+        'Update release_notes.json for this release.',
+      );
+    }
+    if (note.text.contains(_emDash)) {
+      throw FormatException(
+        'release note for ${note.language} contains an em dash (U+2014); '
+        'use a hyphen, comma or parentheses instead.',
+      );
+    }
+    if (!playLocales.containsKey(note.language)) {
+      throw FormatException(
+        'release note language "${note.language}" has no Google Play locale '
+        'mapping.',
+      );
+    }
+    if (!iosLocales.containsKey(note.language)) {
+      throw FormatException(
+        'release note language "${note.language}" has no App Store locale '
+        'mapping.',
+      );
+    }
+  }
+
+  final androidSet = androidFolders.toSet();
+  final iosSet = iosFolders.toSet();
+  for (final note in notes) {
+    final playLocale = playLocales[note.language]!;
+    if (androidSet.isNotEmpty && !androidSet.contains(playLocale)) {
+      throw FormatException(
+        'Release note for ${note.language} maps to Play locale "$playLocale" '
+        'but that metadata folder does not exist.',
+      );
+    }
+    final iosLocale = iosLocales[note.language]!;
+    if (iosSet.isNotEmpty && !iosSet.contains(iosLocale)) {
+      throw FormatException(
+        'Release note for ${note.language} maps to App Store locale '
+        '"$iosLocale" but that metadata folder does not exist.',
+      );
+    }
+  }
+  final notePlayLocales = notes.map((note) => playLocales[note.language]!);
+  for (final locale in androidSet) {
+    if (!notePlayLocales.contains(locale)) {
+      throw FormatException(
+        'Android store locale "$locale" has no release note in '
+        'release_notes.json.',
+      );
+    }
+  }
+  final noteIosLocales = notes.map((note) => iosLocales[note.language]!);
+  for (final locale in iosSet) {
+    if (!noteIosLocales.contains(locale)) {
+      throw FormatException(
+        'iOS store locale "$locale" has no release note in '
+        'release_notes.json.',
+      );
+    }
+  }
+}
+
+/// Validates every App Store metadata folder under [root].
+///
+/// Each locale folder must contain non-empty name, subtitle, description,
+/// keywords, support URL and privacy URL files, plus release notes unless
+/// [requireReleaseNotes] is false because they will be generated. Store copy
+/// must fit App Store limits, keep the brand name and avoid em dashes.
+void validateIosMetadata(Directory root, {bool requireReleaseNotes = true}) {
+  final fields = <({String name, int? maxLength, bool? brand})>[
+    (name: 'name.txt', maxLength: 30, brand: true),
+    (name: 'subtitle.txt', maxLength: 30, brand: null),
+    (name: 'description.txt', maxLength: 4000, brand: null),
+    (name: 'keywords.txt', maxLength: 100, brand: null),
+    (name: 'support_url.txt', maxLength: null, brand: null),
+    (name: 'privacy_url.txt', maxLength: null, brand: null),
+    if (requireReleaseNotes)
+      (name: 'release_notes.txt', maxLength: 4000, brand: null),
+  ];
+  final locales = storeLocales(root);
+  for (final locale in locales) {
+    for (final field in fields) {
+      final text = _validateMetadataFile(
+        '${root.path}/$locale/${field.name}',
+        maxLength: field.maxLength,
+      );
+      if (field.brand == true && text != storeBrand) {
+        throw FormatException(
+          'App Store name must be "$storeBrand": '
+          '${root.path}/$locale/${field.name}.',
+        );
+      }
+    }
+    _validateOptionalMetadataFile(
+      '${root.path}/$locale/promotional_text.txt',
+      maxLength: 170,
+    );
+    _validateOptionalMetadataFile(
+      '${root.path}/$locale/marketing_url.txt',
+      maxLength: null,
+    );
+  }
+}
+
+/// Validates every Google Play listing folder under [root].
+///
+/// Each locale folder must contain non-empty title, short description and full
+/// description files within Play limits, with the brand name and no em dashes.
+void validateAndroidMetadata(Directory root) {
+  final fields = <({String name, int? maxLength, bool? brand})>[
+    (name: 'title.txt', maxLength: 30, brand: true),
+    (name: 'short_description.txt', maxLength: 80, brand: null),
+    (name: 'full_description.txt', maxLength: 4000, brand: null),
+  ];
+  for (final locale in storeLocales(root)) {
+    for (final field in fields) {
+      final text = _validateMetadataFile(
+        '${root.path}/$locale/${field.name}',
+        maxLength: field.maxLength,
+      );
+      if (field.brand == true && text != storeBrand) {
+        throw FormatException(
+          'Play title must be "$storeBrand": '
+          '${root.path}/$locale/${field.name}.',
+        );
+      }
+    }
+  }
+}
+
+String _validateMetadataFile(String path, {required int? maxLength}) {
+  final file = File(path);
+  if (!file.existsSync()) {
+    throw FormatException('Missing store metadata file: $path.');
+  }
+  final text = file.readAsStringSync().trim();
+  if (text.isEmpty) {
+    throw FormatException('Store metadata file is empty: $path.');
+  }
+  if (text.contains(_emDash)) {
+    throw FormatException(
+      'Store metadata file contains an em dash (U+2014); use a hyphen, comma '
+      'or parentheses instead: $path.',
+    );
+  }
+  if (maxLength != null && text.length > maxLength) {
+    throw FormatException(
+      'Store metadata file is ${text.length} characters; limit is '
+      '$maxLength: $path.',
+    );
+  }
+  return text;
+}
+
+void _validateOptionalMetadataFile(String path, {required int? maxLength}) {
+  if (!File(path).existsSync()) return;
+  _validateMetadataFile(path, maxLength: maxLength);
+}
+
+/// Sorted locale directory names under [root].
+List<String> storeLocales(Directory root) {
+  if (!root.existsSync()) return const [];
+  return root
+      .listSync()
+      .whereType<Directory>()
+      .map((dir) => dir.path.replaceAll(r'\', '/').split('/').last)
+      .toList()
+    ..sort();
+}
+
+Future<void> main(List<String> args) async {
+  try {
+    final root = Directory.current;
+    final pubspec = File('${root.path}/pubspec.yaml').readAsStringSync();
+    final version = parseVersionName(pubspec);
+    final tag = _arg(args, '--tag');
+    if (tag != null) {
+      validateTag(tag, version);
+      stdout.writeln('Tag $tag matches pubspec version $version.');
+      if (!args.contains('--check')) return;
+    }
+
+    final notes = parseReleaseNotes(
+      File('${root.path}/release_notes.json').readAsStringSync(),
+    );
+    final androidMetadata = Directory('${root.path}/$_androidMetadata');
+    final iosMetadata = Directory('${root.path}/$_iosMetadata');
+    final androidLocales = storeLocales(androidMetadata);
+    final iosLocalesFound = storeLocales(iosMetadata);
+
+    if (args.contains('--check')) {
+      validateReleaseNotes(
+        notes,
+        version: version,
+        androidFolders: androidLocales,
+        iosFolders: iosLocalesFound,
+      );
+      validateIosMetadata(iosMetadata);
+      validateAndroidMetadata(androidMetadata);
+      stdout.writeln(
+        'Store metadata OK: ${notes.length} locales for $version '
+        '(${androidLocales.length} Play, ${iosLocalesFound.length} App Store).',
+      );
+      return;
+    }
+
+    validateReleaseNotes(
+      notes,
+      version: version,
+      androidFolders: androidLocales,
+      iosFolders: iosLocalesFound,
+    );
+    validateIosMetadata(iosMetadata, requireReleaseNotes: false);
+    validateAndroidMetadata(androidMetadata);
+
+    final versionCode = parseVersionCode(pubspec);
+    final written = writeChangelogs(
+      root: root,
+      notes: notes,
+      versionCode: versionCode,
+    );
+    stdout.writeln(
+      'Wrote ${written.length} changelog files for versionCode $versionCode '
+      '(${notes.length} locales).',
+    );
+  } on FormatException catch (error) {
+    stderr.writeln('Store metadata check failed: ${error.message}');
+    exitCode = 1;
+  }
+}
+
+String? _arg(List<String> args, String name) {
+  final index = args.indexOf(name);
+  if (index < 0 || index == args.length - 1) return null;
+  return args[index + 1];
 }
