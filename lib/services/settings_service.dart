@@ -44,17 +44,6 @@ class SettingsService {
 
   Settings get _settings => _cached ??= _box.get(_settingsKey) ?? Settings();
 
-  ThemeMode getThemeMode() {
-    return _settings.theme;
-  }
-
-  Future<void> setThemeMode(ThemeMode mode) async {
-    await _mutateSettings(
-      'setThemeMode',
-      (settings) => settings.copyWith(theme: mode),
-    );
-  }
-
   AppAccent getAccent() {
     return AppAccent.fromName(_settings.accent);
   }

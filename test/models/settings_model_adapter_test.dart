@@ -43,8 +43,18 @@ void main() {
 
     final settings = SettingsAdapter().read(reader);
 
-    expect(settings.theme, ThemeMode.dark);
     expect(settings.fabAnimation, isTrue);
+  });
+
+  test('SettingsAdapter ignores a legacy stored theme', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([2, 0, 1]);
+    when(reader.read()).thenReturnInOrder([null, ThemeMode.dark]);
+
+    final settings = SettingsAdapter().read(reader);
+
+    expect(settings.locale, isNull);
+    expect(settings.onboardingDismissed, isFalse);
   });
 
   test('SettingsAdapter defaults a missing onboarding flag to false', () {
@@ -59,14 +69,19 @@ void main() {
 
   test('SettingsAdapter round-trips the onboarding flag', () {
     final writer = _RecordingWriter();
-    SettingsAdapter().write(
-      writer,
-      Settings(theme: ThemeMode.dark, onboardingDismissed: true),
-    );
+    SettingsAdapter().write(writer, Settings(onboardingDismissed: true));
 
     final settings = SettingsAdapter().read(_ReplayReader(writer.calls));
 
-    expect(settings.theme, ThemeMode.dark);
     expect(settings.onboardingDismissed, isTrue);
+  });
+
+  test('SettingsAdapter writes a compat placeholder for the retired theme', () {
+    final writer = _RecordingWriter();
+    SettingsAdapter().write(writer, Settings());
+
+    final themeIndex = writer.calls.indexOf(1);
+    expect(themeIndex, greaterThanOrEqualTo(0));
+    expect(writer.calls[themeIndex + 1], ThemeMode.system);
   });
 }

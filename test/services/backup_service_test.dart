@@ -92,7 +92,6 @@ void main() {
         'app_settings',
         Settings(
           locale: const Locale('es', 'ES'),
-          theme: ThemeMode.dark,
           fabAnimation: false,
           accent: 'purple',
         ),
@@ -115,7 +114,6 @@ void main() {
         lists: storage.getAllLists(),
         settings: Settings(
           locale: settingsService.getLocale(),
-          theme: settingsService.getThemeMode(),
           fabAnimation: settingsService.getFabAnimation(),
           accent: settingsService.getAccent().name,
         ),
@@ -155,7 +153,6 @@ void main() {
         expect(actual.items, expected.items);
       }
       expect(snapshot.settings.locale, const Locale('es', 'ES'));
-      expect(snapshot.settings.theme, ThemeMode.dark);
       expect(snapshot.settings.fabAnimation, isFalse);
       expect(snapshot.settings.accent, 'purple');
     }, timeout: const Timeout(Duration(seconds: 30)));
@@ -174,10 +171,8 @@ void main() {
       );
 
       final settings = document['settings']! as Map<String, Object?>;
-      expect(
-        settings.keys,
-        containsAll(['locale', 'theme', 'fabAnimation', 'accent']),
-      );
+      expect(settings.keys, containsAll(['locale', 'fabAnimation', 'accent']));
+      expect(settings.containsKey('theme'), isFalse);
 
       final lists = document['lists']! as List<Object?>;
       expect(lists, hasLength(3));
@@ -1086,6 +1081,28 @@ void main() {
           ),
         ),
       );
+    });
+
+    test('parseBackup ignores a legacy stored settings.theme value', () {
+      for (final theme in <Object?>['system', 'dark', 'neon', 3, null]) {
+        final snapshot = parseBackup(
+          jsonEncode(<String, Object?>{
+            'schemaVersion': 10,
+            'exportedAt': '2026-12-06T00:00:00.000Z',
+            'settings': <String, Object?>{
+              'locale': null,
+              'theme': theme,
+              'fabAnimation': true,
+              'accent': 'blue',
+            },
+            'lists': <Object?>[],
+          }),
+        );
+
+        expect(snapshot.schemaVersion, 10);
+        expect(snapshot.settings.accent, 'blue');
+        expect(snapshot.settings.fabAnimation, isTrue);
+      }
     });
 
     test('parseBackup rejects malformed, older and newer documents', () {

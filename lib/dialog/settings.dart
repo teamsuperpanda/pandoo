@@ -64,7 +64,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
   final List<LanguageOption> _languageOptions = languageOptionsFor(
     AppLocalizations.supportedLocales,
   );
-  late ThemeMode _themeMode;
   late AppAccent _accent;
   late String _languageTag;
   late bool _fabAnimation;
@@ -80,7 +79,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
   void initState() {
     super.initState();
     final service = SettingsService();
-    _themeMode = service.getThemeMode();
     _accent = service.getAccent();
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
@@ -125,17 +123,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
         message: context.l10n.settingsErrorMessage,
       );
     }
-  }
-
-  void _onThemeChanged(ThemeMode value) {
-    final previous = _themeMode;
-    setState(() => _themeMode = value);
-    unawaited(
-      _persist(
-        write: () => SettingsService().setThemeMode(value),
-        revert: () => setState(() => _themeMode = previous),
-      ),
-    );
   }
 
   void _onAccentChanged(AppAccent value) {
@@ -189,7 +176,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
       lists: StorageService().getAllLists(),
       settings: Settings(
         locale: settings.getLocale(),
-        theme: settings.getThemeMode(),
         fabAnimation: settings.getFabAnimation(),
         accent: settings.getAccent().name,
       ),
@@ -242,7 +228,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
       storage: StorageService(),
       settings: Settings(
         locale: settings.getLocale(),
-        theme: settings.getThemeMode(),
         fabAnimation: settings.getFabAnimation(),
         accent: settings.getAccent().name,
       ),
@@ -399,8 +384,6 @@ class _SettingsSheetState extends State<SettingsSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SettingsThemeSection(
-                            value: _themeMode,
-                            onChanged: _onThemeChanged,
                             accent: _accent,
                             onAccentChanged: _onAccentChanged,
                           ),

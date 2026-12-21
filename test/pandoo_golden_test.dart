@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
+import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -88,7 +89,14 @@ Future<void> _pumpSettingsSheet(
 
 /// Waits for the panda asset to decode before capturing, so the golden does
 /// not depend on whether an earlier test already warmed the image cache.
+void _usePlatformBrightness(WidgetTester tester, ThemeMode themeMode) {
+  tester.platformDispatcher.platformBrightnessTestValue =
+      themeMode == ThemeMode.dark ? Brightness.dark : Brightness.light;
+  addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+}
+
 Future<void> _pumpHomeScreen(WidgetTester tester, ThemeMode themeMode) async {
+  _usePlatformBrightness(tester, themeMode);
   await tester.pumpWidget(_buildHomeScreen(themeMode: themeMode));
   await tester.runAsync(
     () => precacheImage(
@@ -378,6 +386,9 @@ List<TodoItem> _longListItems() => [
 void main() {
   Directory? hiveDir;
 
+  setUp(() => ThemeController().resetForTest());
+  tearDown(() => ThemeController().resetForTest());
+
   setUpAll(() async {
     hiveDir = await initializeHiveForTesting();
     if (!Hive.isAdapterRegistered(2)) {
@@ -415,6 +426,7 @@ void main() {
       testWidgets('home_screen', (tester) async {
         await setViewport(tester);
 
+        _usePlatformBrightness(tester, ThemeMode.light);
         await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
         await tester.pumpAndSettle();
 
@@ -427,6 +439,7 @@ void main() {
       testWidgets('home_screen_dark', (tester) async {
         await setViewport(tester);
 
+        _usePlatformBrightness(tester, ThemeMode.dark);
         await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
         await tester.pumpAndSettle();
 
@@ -471,6 +484,7 @@ void main() {
         testWidgets('first_run', (tester) async {
           await setViewport(tester);
 
+          _usePlatformBrightness(tester, ThemeMode.light);
           await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
           await tester.pumpAndSettle();
 
@@ -483,6 +497,7 @@ void main() {
         testWidgets('first_run_dark', (tester) async {
           await setViewport(tester);
 
+          _usePlatformBrightness(tester, ThemeMode.dark);
           await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
           await tester.pumpAndSettle();
 
@@ -872,6 +887,7 @@ void main() {
       }
 
       testWidgets('store_home_screen', (tester) async {
+        _usePlatformBrightness(tester, ThemeMode.light);
         await pumpStore(
           tester: tester,
           label: 'home_screen',
@@ -882,6 +898,7 @@ void main() {
       });
 
       testWidgets('store_home_screen_dark', (tester) async {
+        _usePlatformBrightness(tester, ThemeMode.dark);
         await pumpStore(
           tester: tester,
           label: 'home_screen_dark',

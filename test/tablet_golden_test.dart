@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
+import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/models/locale_adapter.dart';
@@ -87,6 +88,9 @@ Future<void> _populate() async {
 void main() {
   Directory? hiveDir;
 
+  setUp(() => ThemeController().resetForTest());
+  tearDown(() => ThemeController().resetForTest());
+
   setUpAll(() async {
     hiveDir = await initializeHiveForTesting();
     if (!Hive.isAdapterRegistered(2)) {
@@ -107,6 +111,12 @@ void main() {
 
   setUp(_populate);
 
+  void usePlatformBrightness(WidgetTester tester, ThemeMode themeMode) {
+    tester.platformDispatcher.platformBrightnessTestValue =
+        themeMode == ThemeMode.dark ? Brightness.dark : Brightness.light;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+  }
+
   void setViewport(WidgetTester tester) {
     tester.view.physicalSize = _size * _dpr;
     tester.view.devicePixelRatio = _dpr;
@@ -118,6 +128,7 @@ void main() {
 
   testWidgets('two_pane_home', (tester) async {
     setViewport(tester);
+    usePlatformBrightness(tester, ThemeMode.light);
 
     await tester.pumpWidget(
       _app(themeMode: ThemeMode.light, home: const HomeScreen()),
@@ -132,6 +143,7 @@ void main() {
 
   testWidgets('two_pane_home_dark', (tester) async {
     setViewport(tester);
+    usePlatformBrightness(tester, ThemeMode.dark);
 
     await tester.pumpWidget(
       _app(themeMode: ThemeMode.dark, home: const HomeScreen()),
@@ -146,6 +158,7 @@ void main() {
 
   testWidgets('two_pane_detail', (tester) async {
     setViewport(tester);
+    usePlatformBrightness(tester, ThemeMode.light);
 
     await tester.pumpWidget(
       _app(themeMode: ThemeMode.light, home: const HomeScreen()),

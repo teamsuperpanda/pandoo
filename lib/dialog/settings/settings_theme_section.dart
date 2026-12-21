@@ -4,18 +4,14 @@ import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
 
-/// Theme picker: system, light or dark, plus the accent seed color.
+/// Theme section: the accent seed colour picker.
 class SettingsThemeSection extends StatelessWidget {
   const SettingsThemeSection({
     super.key,
-    required this.value,
-    required this.onChanged,
     required this.accent,
     required this.onAccentChanged,
   });
 
-  final ThemeMode value;
-  final ValueChanged<ThemeMode> onChanged;
   final AppAccent accent;
   final ValueChanged<AppAccent> onAccentChanged;
 
@@ -28,60 +24,26 @@ class SettingsThemeSection extends StatelessWidget {
       children: [
         SettingsSectionHeader(l10n.theme),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                child: DropdownButtonFormField<ThemeMode>(
-                  key: ValueKey('theme-$value'),
-                  initialValue: value,
-                  isExpanded: true,
-                  decoration: settingsFieldDecoration,
-                  items: [
-                    DropdownMenuItem(
-                      value: ThemeMode.system,
-                      child: Text(l10n.system, overflow: TextOverflow.ellipsis),
-                    ),
-                    DropdownMenuItem(
-                      value: ThemeMode.light,
-                      child: Text(l10n.light, overflow: TextOverflow.ellipsis),
-                    ),
-                    DropdownMenuItem(
-                      value: ThemeMode.dark,
-                      child: Text(l10n.dark, overflow: TextOverflow.ellipsis),
-                    ),
-                  ],
-                  onChanged: (selected) {
-                    if (selected != null) onChanged(selected);
-                  },
+        Semantics(
+          child: DropdownButtonFormField<AppAccent>(
+            key: ValueKey('accent-${accent.name}'),
+            initialValue: accent,
+            isExpanded: true,
+            decoration: settingsFieldDecoration,
+            items: [
+              for (final option in AppAccent.values)
+                DropdownMenuItem(
+                  value: option,
+                  child: _AccentItem(
+                    accent: option,
+                    label: _labelFor(l10n, option),
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Semantics(
-                child: DropdownButtonFormField<AppAccent>(
-                  key: ValueKey('accent-${accent.name}'),
-                  initialValue: accent,
-                  isExpanded: true,
-                  decoration: settingsFieldDecoration,
-                  items: [
-                    for (final option in AppAccent.values)
-                      DropdownMenuItem(
-                        value: option,
-                        child: _AccentItem(
-                          accent: option,
-                          label: _labelFor(l10n, option),
-                        ),
-                      ),
-                  ],
-                  onChanged: (selected) {
-                    if (selected != null) onAccentChanged(selected);
-                  },
-                ),
-              ),
-            ),
-          ],
+            ],
+            onChanged: (selected) {
+              if (selected != null) onAccentChanged(selected);
+            },
+          ),
         ),
       ],
     );

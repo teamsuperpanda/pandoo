@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/core/theme/app_theme.dart';
+import 'package:pandoo/core/theme/theme_controller.dart';
+import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/locale_adapter.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
@@ -45,6 +48,9 @@ void main() {
       await Hive.close();
       hiveDir?.deleteSync(recursive: true);
     });
+
+    setUp(() => ThemeController().resetForTest());
+    tearDown(() => ThemeController().resetForTest());
 
     testWidgets('does not animate the FAB when animations are disabled', (
       tester,
@@ -159,6 +165,89 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(QuickAddScreen), findsOneWidget);
+      });
+    });
+
+    group('theme toggle', () {
+      Widget buildApp() {
+        final controller = ThemeController();
+        return ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            themeMode: controller.themeMode,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const HomeScreen(),
+          ),
+        );
+      }
+
+      void useSystemBrightness(WidgetTester tester, Brightness brightness) {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      }
+
+      Brightness appBrightness(WidgetTester tester) =>
+          Theme.of(tester.element(find.byType(Scaffold))).brightness;
+
+      testWidgets('shows the effective light mode and flips on tap', (
+        tester,
+      ) async {
+        useSystemBrightness(tester, Brightness.light);
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        final button = find.byKey(const Key('themeToggleButton'));
+        expect(button, findsOneWidget);
+        expect(find.byIcon(Icons.light_mode), findsOneWidget);
+        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(appBrightness(tester), Brightness.light);
+
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
+        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(find.byIcon(Icons.light_mode), findsNothing);
+        expect(appBrightness(tester), Brightness.dark);
+      });
+
+      testWidgets('starts dark and flips to light on tap', (tester) async {
+        useSystemBrightness(tester, Brightness.dark);
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
+        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(appBrightness(tester), Brightness.dark);
+
+        await tester.tap(find.byKey(const Key('themeToggleButton')));
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(Icons.light_mode), findsOneWidget);
+        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(appBrightness(tester), Brightness.light);
+      });
+
+      testWidgets('follows a live system brightness switch without a tap', (
+        tester,
+      ) async {
+        useSystemBrightness(tester, Brightness.light);
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        expect(find.byIcon(Icons.light_mode), findsOneWidget);
+        expect(find.byTooltip('Light'), findsOneWidget);
+
+        tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
+        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(appBrightness(tester), Brightness.dark);
       });
     });
   });

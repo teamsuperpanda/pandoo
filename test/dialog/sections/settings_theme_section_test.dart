@@ -7,15 +7,12 @@ import '../../helpers/widget_wrapper.dart';
 
 void main() {
   Widget buildSection({
-    ThemeMode value = ThemeMode.system,
     AppAccent accent = AppAccent.green,
     ValueChanged<AppAccent>? onAccentChanged,
   }) {
     return wrapWithMaterialApp(
       Scaffold(
         body: SettingsThemeSection(
-          value: value,
-          onChanged: (_) {},
           accent: accent,
           onAccentChanged: onAccentChanged ?? (_) {},
         ),
@@ -23,43 +20,27 @@ void main() {
     );
   }
 
-  testWidgets('shows the current theme and reports a new choice', (
+  testWidgets('shows the theme header and accent picker without a theme mode', (
     tester,
   ) async {
-    ThemeMode? selected;
-
-    await tester.pumpWidget(
-      wrapWithMaterialApp(
-        Scaffold(
-          body: SettingsThemeSection(
-            value: ThemeMode.system,
-            onChanged: (value) => selected = value,
-            accent: AppAccent.green,
-            onAccentChanged: (_) {},
-          ),
-        ),
-      ),
-    );
+    await tester.pumpWidget(buildSection());
 
     expect(find.text('Theme'), findsOneWidget);
-    expect(find.text('System'), findsOneWidget);
-
-    await tester.tap(find.byType(DropdownButtonFormField<ThemeMode>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Dark').last);
-    await tester.pumpAndSettle();
-
-    expect(selected, ThemeMode.dark);
+    expect(find.byKey(const ValueKey('accent-green')), findsOneWidget);
+    expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
+    expect(find.text('System'), findsNothing);
+    expect(find.text('Light'), findsNothing);
+    expect(find.text('Dark'), findsNothing);
   });
 
-  testWidgets('renders the stored theme', (tester) async {
-    await tester.pumpWidget(buildSection(value: ThemeMode.light));
+  testWidgets('renders the stored accent', (tester) async {
+    await tester.pumpWidget(buildSection(accent: AppAccent.blue));
 
-    final field = tester.widget<DropdownButtonFormField<ThemeMode>>(
-      find.byType(DropdownButtonFormField<ThemeMode>),
+    final field = tester.widget<DropdownButtonFormField<AppAccent>>(
+      find.byType(DropdownButtonFormField<AppAccent>),
     );
-    expect(field.initialValue, ThemeMode.light);
-    expect(find.text('Light'), findsOneWidget);
+    expect(field.initialValue, AppAccent.blue);
+    expect(find.text('Blue'), findsOneWidget);
   });
 
   testWidgets('shows the accent and reports a new choice', (tester) async {

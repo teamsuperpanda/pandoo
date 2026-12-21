@@ -141,6 +141,18 @@ void main() {
   );
 
   test(
+    'the theme retirement migration needs no box, because the field is ignored',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () =>
+            throw UnimplementedError('the retired field is ignored'),
+      );
+
+      await migrations[13]!();
+    },
+  );
+
+  test(
     'the subtask migration needs no box, because the field decodes as null',
     () async {
       final migrations = buildSchemaMigrations(
