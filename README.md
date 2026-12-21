@@ -179,8 +179,9 @@ Goldens are part of the suite. Update them with
 new images.
 
 Store release notes come from `release_notes.json` via
-`dart run tool/release_notes.dart`; when `en-US` is omitted, the newest
-`CHANGELOG.md` entry is used instead (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+`dart run tool/release_notes.dart`; the newest `CHANGELOG.md` entry supplies
+the `en-US` copy, with an explicit `en-US` entry used only as fallback (see
+[CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ---
 
