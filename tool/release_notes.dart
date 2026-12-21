@@ -14,9 +14,9 @@
 // iosLocales maps each Play code to its App Store locale. Pandoo's primary App
 // Store locale is en-AU, so the en-US note maps to en-AU.
 //
-// When release_notes.json has no en-US entry, the newest `## ` section of
-// CHANGELOG.md supplies en-US copy, truncated to Play's 500 character limit.
-// An explicit en-US entry in release_notes.json overrides that fallback.
+// When CHANGELOG.md has a non-empty newest `## ` section, it supplies en-US
+// copy, truncated to Play's 500 character limit. An explicit en-US entry in
+// release_notes.json is the fallback when the changelog is missing or empty.
 //
 // Only locales that already have a store directory are written, so the script
 // never invents a locale the stores do not publish. A language with no entry in
@@ -190,22 +190,26 @@ void validateTag(String tag, String version) {
   }
 }
 
-/// Adds an `en-US` note derived from the newest [changelog] section when
-/// [notes] has no explicit `en-US` entry.
-List<ReleaseNote> withEnglishFallback(
+/// Replaces or adds the `en-US` note with copy derived from the newest
+/// [changelog] section. An explicit `en-US` entry in [notes] is kept only when
+/// the changelog has no entry to derive.
+List<ReleaseNote> withEnglishChangelog(
   List<ReleaseNote> notes, {
   required String changelog,
   required String version,
 }) {
-  if (notes.any((note) => note.language == 'en-US')) return notes;
   final generated = latestChangelogEntry(changelog);
   if (generated.isEmpty) return notes;
+  final english = ReleaseNote(
+    language: 'en-US',
+    text: truncateStoreNote("What's new in $version:\n$generated"),
+  );
+  if (!notes.any((note) => note.language == 'en-US')) {
+    return [...notes, english];
+  }
   return [
-    ...notes,
-    ReleaseNote(
-      language: 'en-US',
-      text: truncateStoreNote("What's new in $version:\n$generated"),
-    ),
+    for (final note in notes)
+      if (note.language == 'en-US') english else note,
   ];
 }
 
@@ -490,15 +494,13 @@ Future<void> main(List<String> args) async {
     var notes = parseReleaseNotes(
       File('${root.path}/release_notes.json').readAsStringSync(),
     );
-    if (!notes.any((note) => note.language == 'en-US')) {
-      final changelogFile = File('${root.path}/CHANGELOG.md');
-      if (changelogFile.existsSync()) {
-        notes = withEnglishFallback(
-          notes,
-          changelog: changelogFile.readAsStringSync(),
-          version: version,
-        );
-      }
+    final changelogFile = File('${root.path}/CHANGELOG.md');
+    if (changelogFile.existsSync()) {
+      notes = withEnglishChangelog(
+        notes,
+        changelog: changelogFile.readAsStringSync(),
+        version: version,
+      );
     }
     final androidMetadata = Directory('${root.path}/$_androidMetadata');
     final iosMetadata = Directory('${root.path}/$_iosMetadata');

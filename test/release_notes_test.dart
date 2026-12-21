@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../tool/release_notes.dart';
+import '../tool/release_notes.dart' as release_notes;
 
 void main() {
   group('parseReleaseNotes', () {
@@ -472,7 +473,7 @@ void main() {
     });
 
     test('derives en-US from the changelog when it is missing', () {
-      final notes = withEnglishFallback(
+      final notes = withEnglishChangelog(
         const [ReleaseNote(language: 'ar', text: 'جديد في Pandoo 3.0.0')],
         changelog: changelog,
         version: '3.0.0',
@@ -492,10 +493,29 @@ void main() {
       );
     });
 
-    test('keeps an explicit en-US note as the override', () {
-      final notes = withEnglishFallback(
-        const [ReleaseNote(language: 'en-US', text: 'Custom 3.0.0 note')],
+    test('prefers the changelog over an explicit en-US note', () {
+      final notes = withEnglishChangelog(
+        const [
+          ReleaseNote(language: 'en-US', text: 'Custom 3.0.0 note'),
+          ReleaseNote(language: 'ar', text: 'جديد في Pandoo 3.0.0'),
+        ],
         changelog: changelog,
+        version: '3.0.0',
+      );
+      expect(notes, hasLength(2));
+      final english = notes.singleWhere((note) => note.language == 'en-US');
+      expect(english.text, startsWith("What's new in 3.0.0:\nFeatures:"));
+      expect(english.text, isNot(contains('Custom 3.0.0 note')));
+      expect(
+        notes.singleWhere((note) => note.language == 'ar').text,
+        'جديد في Pandoo 3.0.0',
+      );
+    });
+
+    test('keeps an explicit en-US note when the changelog has no entry', () {
+      final notes = withEnglishChangelog(
+        const [ReleaseNote(language: 'en-US', text: 'Custom 3.0.0 note')],
+        changelog: '# Changelog\n',
         version: '3.0.0',
       );
       expect(notes, hasLength(1));
@@ -503,13 +523,131 @@ void main() {
     });
 
     test('adds nothing when the changelog has no entry to derive', () {
-      final notes = withEnglishFallback(
+      final notes = withEnglishChangelog(
         const [ReleaseNote(language: 'ar', text: 'جديد في Pandoo 3.0.0')],
         changelog: '# Changelog\n',
         version: '3.0.0',
       );
       expect(notes, hasLength(1));
       expect(notes.single.language, 'ar');
+    });
+  });
+
+  group('release_notes tool', () {
+    late Directory root;
+    late Directory original;
+
+    setUp(() {
+      original = Directory.current;
+      root = Directory.systemTemp.createTempSync('pandoo_release_notes_tool_');
+      Directory.current = root;
+    });
+
+    tearDown(() {
+      Directory.current = original;
+      if (root.existsSync()) {
+        root.deleteSync(recursive: true);
+      }
+      exitCode = 0;
+    });
+
+    void writeStoreFixture({
+      required String releaseNotesJson,
+      String? changelog,
+    }) {
+      File('${root.path}/pubspec.yaml')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('name: pandoo\nversion: 3.0.0+14\n');
+      File(
+        '${root.path}/release_notes.json',
+      ).writeAsStringSync(releaseNotesJson);
+      if (changelog != null) {
+        File('${root.path}/CHANGELOG.md').writeAsStringSync(changelog);
+      }
+      final android = Directory(
+        '${root.path}/android/fastlane/metadata/android/en-US',
+      )..createSync(recursive: true);
+      File('${android.path}/title.txt').writeAsStringSync('Pandoo');
+      File(
+        '${android.path}/short_description.txt',
+      ).writeAsStringSync('Private offline todo lists');
+      File(
+        '${android.path}/full_description.txt',
+      ).writeAsStringSync('A private local-first todo list.');
+      final ios = Directory('${root.path}/ios/fastlane/metadata/en-AU')
+        ..createSync(recursive: true);
+      final iosFiles = {
+        'name.txt': 'Pandoo',
+        'subtitle.txt': 'Private offline todo list',
+        'description.txt': 'A private local-first todo list.',
+        'keywords.txt': 'todo,list,tasks',
+        'support_url.txt': 'https://www.teamsuperpanda.com',
+        'privacy_url.txt': 'https://teamsuperpanda.com/policy/pandoo/',
+      };
+      for (final entry in iosFiles.entries) {
+        File('${ios.path}/${entry.key}').writeAsStringSync(entry.value);
+      }
+    }
+
+    String playChangelog() => File(
+      '${root.path}/android/fastlane/metadata/android/en-US/changelogs/14.txt',
+    ).readAsStringSync();
+
+    String iosReleaseNotes() => File(
+      '${root.path}/ios/fastlane/metadata/en-AU/release_notes.txt',
+    ).readAsStringSync();
+
+    const staticNotes = '[{"language": "en-US", "text": "Static 3.0.0 note"}]';
+
+    test('writes changelog copy over an explicit en-US note', () async {
+      writeStoreFixture(
+        releaseNotesJson: staticNotes,
+        changelog: '# Changelog\n\n## [3.0.0]\n\n* add reminders\n',
+      );
+      await release_notes.main(const []);
+      expect(exitCode, 0);
+      expect(playChangelog(), contains('• add reminders'));
+      expect(playChangelog(), isNot(contains('Static 3.0.0 note')));
+      expect(iosReleaseNotes(), playChangelog());
+    });
+
+    test('truncates the generated Play changelog to 500 characters', () async {
+      final longEntry = List.filled(60, '* a release note line').join('\n');
+      writeStoreFixture(
+        releaseNotesJson: staticNotes,
+        changelog: '# Changelog\n\n## [3.0.0]\n\n$longEntry\n',
+      );
+      await release_notes.main(const []);
+      expect(exitCode, 0);
+      final play = playChangelog().trim();
+      expect(play.length, lessThanOrEqualTo(500));
+      expect(play.endsWith('…'), isTrue);
+    });
+
+    test('falls back to release_notes.json without CHANGELOG.md', () async {
+      writeStoreFixture(releaseNotesJson: staticNotes);
+      await release_notes.main(const []);
+      expect(exitCode, 0);
+      expect(playChangelog(), 'Static 3.0.0 note\n');
+      expect(iosReleaseNotes(), 'Static 3.0.0 note\n');
+    });
+
+    test('falls back to release_notes.json for an empty changelog', () async {
+      writeStoreFixture(
+        releaseNotesJson: staticNotes,
+        changelog: '# Changelog\n\nNo releases yet.\n',
+      );
+      await release_notes.main(const []);
+      expect(exitCode, 0);
+      expect(playChangelog(), 'Static 3.0.0 note\n');
+    });
+
+    test('validates --tag without reading CHANGELOG.md', () async {
+      File('${root.path}/pubspec.yaml')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('name: pandoo\nversion: 3.0.0+14\n');
+      await release_notes.main(const ['--tag', 'v3.0.0']);
+      expect(exitCode, 0);
     });
   });
 

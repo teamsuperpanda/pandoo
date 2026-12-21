@@ -179,10 +179,9 @@ Store listings are localized beside the release copy for 32 locales:
 Store copy lives in `release_notes.json`, keyed by Play locale code, for every
 locale in the store locale tables in `tool/release_notes.dart` (Play allows 500
 characters per note). Every note must mention the current `pubspec.yaml`
-version. Include an explicit `en-US` note to override the fallback; when
-`release_notes.json` has no `en-US` entry, `tool/release_notes.dart` derives it
-from the newest `## ` section of `CHANGELOG.md` and truncates it to 500
-characters. `iosLocales` maps each Play code to its App Store folder shortcode:
+version. The newest `## ` section of `CHANGELOG.md` supplies the `en-US` note,
+truncated to 500 characters; an explicit `en-US` entry in `release_notes.json`
+is only the fallback when the changelog is missing or has no entry. `iosLocales` maps each Play code to its App Store folder shortcode:
 `en-US` -> `en-AU` because the primary App Store locale is `en-AU` (and e.g.
 `ar` -> `ar-SA`, `es-419` -> `es-MX`, `iw-IL` -> `he`, `zh-CN` -> `zh-Hans`,
 `zh-TW` -> `zh-Hant`). `dart run tool/release_notes.dart` regenerates the
@@ -232,8 +231,8 @@ Before merging a release PR:
    `dart run tool/build_changelog.dart`.
 2. Update `release_notes.json` for the target version in all 32 store locales
    and mention the version (Play limit 500 characters). An explicit `en-US`
-   entry overrides the fallback; without one, `en-US` is generated from the
-   newest `CHANGELOG.md` entry and truncated to 500 characters. Keep the
+   entry is only the fallback; normally `en-US` is generated from the newest
+   `CHANGELOG.md` entry and truncated to 500 characters. Keep the
    localized listing copy in `ios/fastlane/metadata` and
    `android/fastlane/metadata/android` within each store's limits.
 3. Run `flutter gen-l10n`, `flutter analyze`,

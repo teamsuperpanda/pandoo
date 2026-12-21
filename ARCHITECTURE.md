@@ -678,9 +678,10 @@ plugin. All of them run locally.
   workflows can also be dispatched by hand and default to `upload: false`
   (build and sign only). Store changelogs come from `release_notes.json` (keyed
   by Play locale code, with App Store locales mapped including `en-US` ->
-  `en-AU`) via `tool/release_notes.dart` across 32 store locales; when
-  `release_notes.json` has no `en-US` entry, `tool/release_notes.dart` derives
-  it from the newest `CHANGELOG.md` section and truncates it to 500 characters.
+  `en-AU`) via `tool/release_notes.dart` across 32 store locales; the newest
+  `CHANGELOG.md` section supplies the `en-US` copy, truncated to 500
+  characters, and an explicit `en-US` entry in `release_notes.json` is the
+  fallback when the changelog is missing or has no entry.
   The in-app changelog data comes from `CHANGELOG.md` via
   `tool/build_changelog.dart`. The Apple lane uploads the localized metadata
   folder and release notes with the build, creates missing App Store
