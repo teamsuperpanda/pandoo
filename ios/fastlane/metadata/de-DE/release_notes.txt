@@ -1,7 +1,7 @@
-Pandoo ist jetzt Open Source unter der MIT-Lizenz (November 2026).
-
-Neuigkeiten:
-• Halte deine wichtigsten Listen fest und ordne sie nach Belieben neu.
-• Durchsuche Elemente in jeder Liste, um schnell zu finden, was du brauchst.
-• Wische, um einzelne Aufgaben zu löschen.
-• Verbesserte Barrierefreiheitskennzeichnungen für erledigte und unerledigte Elemente.
+Neu in Pandoo 3.0.0:
+• Fälligkeitsdaten mit optionaler Uhrzeit, Erinnerungen und Wiederholungsregeln.
+• Unteraufgaben, Prioritäten, Tags und Notizen sowie die Ansichten Heute und Anstehend.
+• Schnell hinzufügen offline, Startbildschirm-Widgets, direkte Links und Siri-Kurzbefehle.
+• Verschlüsselte Backups exportieren und importieren, CSV- und Kalenderexport.
+• Archiv, helles und dunkles Design, Akzentfarben und 75 Sprachen.
+Pandoo ist kostenlos und Open Source unter der MIT-Lizenz.

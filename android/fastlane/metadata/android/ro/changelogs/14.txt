@@ -1,0 +1,7 @@
+Noutăți în Pandoo 3.0.0:
+• Termene cu oră opțională, memento-uri și reguli de repetare.
+• Subsarcini, priorități, etichete și notițe, plus Azi și Următoare.
+• Adăugare rapidă offline, widgeturi pe ecran principal, linkuri directe și comenzi rapide Siri.
+• Export și import copii de siguranță criptate, export CSV și calendar.
+• Arhivă, teme deschise și întunecate, culori de accent și 75 limbi.
+Pandoo este gratuită și open source sub licența MIT.

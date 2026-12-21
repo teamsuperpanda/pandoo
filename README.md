@@ -156,8 +156,17 @@ field, update the matching `*.g.dart` adapter by hand (see
 ### Tests
 
 ```bash
-flutter test --coverage
+flutter test --concurrency=2
 ```
+
+CI runs the suite with `--coverage --concurrency=2` and adds the repo checks:
+
+- `bash tool/check_docs.sh` - documentation paths and commands stay current
+- `dart run tool/check_l10n.dart` - every locale keeps the full key set
+- `dart run tool/dcl_ratchet.dart` - dart_code_linter findings stay at or under
+  `tool/dcl_baseline.json`
+- `tool/asset_budget.sh` - runtime assets stay within budget
+- `tool/coverage_gate.sh coverage/lcov.info` - app-only line coverage floor of 55%
 
 Run the integration smoke test on a connected emulator or device with:
 
@@ -168,6 +177,10 @@ flutter test integration_test/app_test.dart
 Goldens are part of the suite. Update them with
 `flutter test --update-goldens` when a UI change is intentional, and commit the
 new images.
+
+Store release notes come from `release_notes.json` via
+`dart run tool/release_notes.dart`; when `en-US` is omitted, the newest
+`CHANGELOG.md` entry is used instead (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ---
 

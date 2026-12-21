@@ -1,7 +1,7 @@
-Pandoo is now open source under the MIT license (November 2026).
-
-What's new:
-• Pin your most-used lists and reorder them however you like.
-• Search items in any list to find what you need fast.
-• Swipe to delete individual todo items.
-• Improved accessibility labels for completed and incomplete items.
+What's new in Pandoo 3.0.0:
+• Due dates, optional times, reminders and repeat rules.
+• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.
+• Offline quick add, home-screen widgets, deep links and Siri Shortcuts.
+• Encrypted backup export and import, CSV and calendar export.
+• Archive, light and dark themes, accent colours and 75 languages.
+Pandoo is free and open source under the MIT license.

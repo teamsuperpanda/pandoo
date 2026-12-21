@@ -1,0 +1,31 @@
+A Pandoo gyors, privát, helyben működő teendőlista. A listák és teendők a készülékeden maradnak: nincs fiók, nincs felhő és nincs követés.
+
+MARADJ RENDBEN
+• Több lista, amelyeket rögzíthetsz, átrendezhetsz és ikonnal vagy színnel testre szabhatsz
+• Határidők választható időponttal és emlékeztetőkkel, valamint a Mai és a Közelgő nézetek
+• Prioritások, címkék, jegyzetek és egy szintű alfeladatok
+• Ismétlési szabályok napi, heti, havi, éves vagy egyéni időközökhöz
+• Keresés, rendezés és szűrés bármely listában
+• Régi elemek archiválása vagy a befejezettek egy lépésben történő tisztítása
+
+RÖGZÍTS GYORSAN
+• A gyors hozzáadás offline is érti a dátumokat és időpontokat
+• Kezdőképernyő-widgetek a listádhoz vagy a Mai nézethez
+• Ossz meg szöveget, vagy használj indítóparancsokat Androidon
+• Mélylinkek, Siri-parancsok és Tasker-támogatás
+
+AZ ADATAID, A MENTÉSED
+• JSON-mentések exportálása és importálása opcionális AES-256 titkosítással
+• Lista exportálása CSV-be, vagy a teendők exportálása a naptárba
+• Minden offline működik, bárhol is vagy
+
+TEDD A SAJÁTODDÁ
+• Világos és sötét témák, amelyek követik a rendszert, valamint kiemelőszínek
+• 75 nyelv beépítve, letöltés nélkül
+
+ADATVÉDELEM AZ ALAPOKTÓL
+• Nincs fiók, nincs regisztráció és nincs felhőszinkronizálás
+• Nincs hálózati engedély, nincs analitika, nincs hirdetés és nincs követés
+• Nyílt forráskódú, MIT-licenccel
+
+A Pandoo elég egyszerűnek tartja a listákat, hogy ne álljanak utadba, és elég privátnak, hogy bármit rábízhass, amire emlékezned kell.

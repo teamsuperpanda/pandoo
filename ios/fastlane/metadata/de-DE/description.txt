@@ -1,0 +1,31 @@
+Pandoo ist eine schnelle, private und lokale Aufgabenliste. Deine Listen und Aufgaben bleiben auf deinem Gerät: kein Konto, keine Cloud und kein Tracking.
+
+GUT ORGANISIERT
+• Mehrere Listen, die du anheften, neu anordnen und mit Symbol oder Farbe anpassen kannst
+• Fälligkeitsdaten mit optionaler Uhrzeit und Erinnerungen sowie die Ansichten Heute und Anstehend
+• Prioritäten, Tags, Notizen und Unteraufgaben auf einer Ebene
+• Wiederholungen täglich, wöchentlich, monatlich, jährlich oder in eigenem Intervall
+• Elemente in jeder Liste durchsuchen, sortieren und filtern
+• Alte Elemente archivieren oder erledigte in einem Schritt aufräumen
+
+SCHNELL NOTIEREN
+• Schnell hinzufügen versteht Datum und Uhrzeit offline
+• Startbildschirm-Widgets für deine Liste oder Heute
+• Text teilen oder App-Verknüpfungen unter Android nutzen
+• Direkte Links, Siri-Kurzbefehle und Tasker-Unterstützung
+
+DEINE DATEN, DEINE SICHERUNG
+• JSON-Backups exportieren und importieren, optional mit AES-256-Verschlüsselung
+• Eine Liste als CSV oder Aufgaben in deinen Kalender exportieren
+• Alles funktioniert offline, wo du auch bist
+
+GANZ DEINS
+• Helles und dunkles Design, das deinem System folgt, dazu Akzentfarben
+• 75 Sprachen integriert, keine Downloads nötig
+
+PRIVAT VON GRUND AUF
+• Kein Konto, keine Anmeldung und keine Cloud-Synchronisierung
+• Keine Netzwerkberechtigung, keine Analyse, keine Werbung und kein Tracking
+• Open Source unter der MIT-Lizenz
+
+Pandoo hält Listen so einfach, dass sie nicht stören, und so privat, dass du ihnen alles anvertrauen kannst, was du dir merken willst.

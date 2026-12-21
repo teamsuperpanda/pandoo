@@ -34,8 +34,8 @@ jobs:
   apple:
     name: iOS
     runs-on: macos-latest
-    timeout-minutes: 60
-    # Environment secrets and required reviewers for publishing.
+    timeout-minutes: 90
+    # Environment secrets for publishing.
     environment: Release
     steps:
       - name: Checkout
@@ -81,7 +81,7 @@ jobs:
         run: flutter gen-l10n
 
       - name: Generate store changelogs
-        run: dart run tool/generate_changelogs.dart
+        run: dart tool/release_notes.dart
 
       # Flutter's iOS build migrates the Xcode project to Swift Package
       # Manager and runs pod install for any CocoaPods-only plugins.

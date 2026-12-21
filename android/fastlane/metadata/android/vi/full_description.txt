@@ -1,0 +1,31 @@
+Pandoo là danh sách việc cần làm nhanh, riêng tư và ưu tiên cục bộ. Danh sách và công việc của bạn ở lại trên thiết bị: không tài khoản, không đám mây và không theo dõi.
+
+GỌN GÀNG MỖI NGÀY
+• Nhiều danh sách có thể ghim, sắp xếp lại và tùy chỉnh bằng biểu tượng hoặc màu
+• Ngày đến hạn với giờ tùy chọn và nhắc nhở, cùng chế độ xem Hôm nay và Sắp tới
+• Mức ưu tiên, thẻ, ghi chú và việc con một cấp
+• Quy tắc lặp lại hằng ngày, hằng tuần, hằng tháng, hằng năm hoặc khoảng tùy chỉnh
+• Tìm kiếm, sắp xếp và lọc mục trong bất kỳ danh sách nào
+• Lưu trữ mục cũ hoặc dọn mục đã xong bằng một thao tác
+
+GHI NHANH
+• Thêm nhanh hiểu ngày và giờ khi ngoại tuyến
+• Tiện ích màn hình chính cho danh sách của bạn hoặc Hôm nay
+• Chia sẻ văn bản hoặc dùng lối tắt trình khởi chạy trên Android
+• Liên kết sâu, Phím tắt Siri và hỗ trợ Tasker
+
+DỮ LIỆU CỦA BẠN, BẢN SAO CỦA BẠN
+• Xuất và nhập bản sao lưu JSON, với mã hóa AES-256 tùy chọn
+• Xuất một danh sách sang CSV hoặc công việc sang lịch
+• Mọi thứ hoạt động ngoại tuyến, dù bạn ở đâu
+
+TÙY BIẾN CỦA BẠN
+• Giao diện sáng và tối theo hệ thống, cùng màu nhấn
+• 75 ngôn ngữ đi kèm, không cần tải xuống
+
+RIÊNG TƯ TỪ THIẾT KẾ
+• Không tài khoản, không đăng ký và không đồng bộ đám mây
+• Không quyền mạng, không phân tích, không quảng cáo và không theo dõi
+• Mã nguồn mở theo giấy phép MIT
+
+Pandoo giữ danh sách đủ đơn giản để không gây vướng víu và đủ riêng tư để bạn tin giao mọi điều cần nhớ.

@@ -1,0 +1,1 @@
+opgaver,liste,to-do,tjekliste,offline,privat,lokal,påmindelse,backup,etiketter,widget

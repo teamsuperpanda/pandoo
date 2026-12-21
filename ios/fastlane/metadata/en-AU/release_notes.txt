@@ -1,0 +1,7 @@
+What's new in Pandoo 3.0.0:
+• Due dates, optional times, reminders and repeat rules.
+• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.
+• Offline quick add, home-screen widgets, deep links and Siri Shortcuts.
+• Encrypted backup export and import, CSV and calendar export.
+• Archive, light and dark themes, accent colours and 75 languages.
+Pandoo is free and open source under the MIT license.

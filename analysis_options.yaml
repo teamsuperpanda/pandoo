@@ -29,3 +29,27 @@ linter:
     # very_good_analysis 11.1.0 flags every material.dart import. Opt out
     # until the material_ui migration is planned.
     migrate_design_widgets: false
+
+# dart_code_linter is a CI gate, not an analyzer plugin: the legacy analyzer
+# plugin mechanism is deprecated in Dart 3.13 and reports no diagnostics, so
+# tool/dcl_ratchet.dart runs the metrics CLI against tool/dcl_baseline.json.
+dart_code_linter:
+  metrics:
+    cyclomatic-complexity: 20
+    source-lines-of-code: 200
+    number-of-parameters: 6
+    maximum-nesting-level: 5
+    number-of-methods: 25
+    maintainability-index: 50
+  metrics-exclude:
+    - test/**
+  rules:
+    - avoid-non-null-assertion
+    - always-remove-listener
+    - avoid-unnecessary-setstate
+    - no-empty-block
+    - no-equal-then-else
+    - missing-test-assertion
+  anti-patterns:
+    - long-method
+    - long-parameter-list

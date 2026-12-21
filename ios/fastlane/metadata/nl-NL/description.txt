@@ -1,0 +1,31 @@
+Pandoo is een snelle, privé en lokale takenlijst. Je lijsten en taken blijven op je apparaat: geen account, geen cloud en geen tracking.
+
+BLIJF GEORGANISEERD
+• Meerdere lijsten die je kunt vastzetten, herordenen en aanpassen met een pictogram of kleur
+• Vervaldata met optionele tijd en herinneringen, plus de weergaven Vandaag en Binnenkort
+• Prioriteiten, tags, notities en één niveau subtaken
+• Herhaalregels voor dagelijks, wekelijks, maandelijks, jaarlijks of een eigen interval
+• Zoek, sorteer en filter items in elke lijst
+• Archiveer oude items of ruim voltooide items in één actie op
+
+SNEL NOTEREN
+• Snel toevoegen begrijpt datums en tijden offline
+• Startschermwidgets voor je lijst of Vandaag
+• Deel tekst of gebruik launcher-snelkoppelingen op Android
+• Directe links, Siri-opdrachten en Tasker-ondersteuning
+
+JOUW GEGEVENS, JOUW BACK-UP
+• Exporteer en importeer JSON-back-ups, met optionele AES-256-versleuteling
+• Exporteer een lijst naar CSV of je taken naar je agenda
+• Alles werkt offline, waar je ook bent
+
+MAAK HET VAN JOU
+• Lichte en donkere thema's die je systeem volgen, plus accentkleuren
+• 75 talen ingebouwd, geen downloads nodig
+
+PRIVÉ ONTWORPEN
+• Geen account, geen registratie en geen cloudsynchronisatie
+• Geen netwerktoestemming, geen analyse, geen advertenties en geen tracking
+• Open source onder de MIT-licentie
+
+Pandoo houdt lijsten simpel genoeg om je niet in de weg te zitten en privé genoeg om alles toe te vertrouwen wat je moet onthouden.

@@ -1,0 +1,7 @@
+Có gì mới trong Pandoo 3.0.0:
+• Ngày đến hạn với giờ tùy chọn, nhắc nhở và quy tắc lặp lại.
+• Việc con, mức ưu tiên, thẻ và ghi chú, cùng chế độ xem Hôm nay và Sắp tới.
+• Thêm nhanh ngoại tuyến, tiện ích màn hình chính, liên kết sâu và Phím tắt Siri.
+• Xuất và nhập bản sao lưu mã hóa, CSV và lịch.
+• Lưu trữ, giao diện sáng và tối, màu nhấn và 75 ngôn ngữ.
+Pandoo miễn phí và mã nguồn mở theo giấy phép MIT.
