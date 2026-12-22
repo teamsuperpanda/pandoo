@@ -27,7 +27,7 @@ pandoo/
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
-│   │       ├── theme_controller.dart # Session-only light/dark override, follows the system
+│   │       ├── theme_controller.dart # Light/dark mode: legacy choice, session override, system fallback
 │   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
@@ -231,11 +231,11 @@ the row handle rewrites the whole list's order to 0..n-1 in one write through
 the handle is hidden while a due-date or priority sort or a search is active,
 because neither has a single insertion point. New items take one past the
 highest order, and the undo path renumbers on restore.
-- `Settings` - `locale`, `fabAnimation`, `onboardingDismissed`,
+- `Settings` - `locale`, `legacyTheme` (the pre-3.0 light/dark choice,
+  honored at launch until the user changes the theme, then cleared back to the
+  `ThemeMode.system` placeholder), `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`) and `widgetListName`
-  (the list the home-screen widget mirrors, or null for Today). Field 1 is
-  the retired `theme`; reads ignore it and writes keep a `ThemeMode.system`
-  placeholder so an older build can still decode the record.
+  (the list the home-screen widget mirrors, or null for Today).
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -291,11 +291,14 @@ palette and sets `fontFamily: 'Inter'`. Inter is bundled under `assets/fonts/`
 and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
 
 `ThemeController` owns the effective light/dark mode. The app follows the
-system brightness at launch and live while open (it is a `WidgetsBindingObserver`
-and `MaterialApp` listens to it). The home app bar has a one-tap toggle; a tap
-sets a session-only override to the opposite of the effective mode and nothing
-is persisted, so the next launch follows the system again. The icon and tooltip
-always show the effective light or dark mode, never an auto/system option.
+system brightness live while open (it is a `WidgetsBindingObserver` and
+`MaterialApp` listens to it). At launch it adopts a light or dark choice saved
+by a pre-3.0 build and keeps it while the system changes. The saved choice is
+cleared when the user taps the home app bar toggle, so the toggle sets a
+session-only override to the opposite of the effective mode and the next launch
+follows the system again. The icon and tooltip always show the effective light
+or dark mode, never an auto/system option. The Settings "Theme color" section
+only picks the accent seed.
 
 `AppAccent` offers green, blue, purple and orange seeds. Every accent other
 than green derives its `primary`/`onPrimary` pair with `ColorScheme.fromSeed`;
@@ -631,8 +634,9 @@ decodes as null (top level) when absent, so it has nothing to rewrite. Version
 11 added `Settings.widgetListName`, which decodes as null (Today) when absent,
 so it has nothing to rewrite either. Version 12 added the repeat rule fields,
 which decode as no repeat when absent, so it has nothing to rewrite. Version 13
-retired `Settings.theme`: the adapter ignores legacy field 1 on read and keeps
-writing a compat placeholder, so it has nothing to rewrite.
+retired `Settings.theme`: the adapter still reads legacy field 1 so the saved
+light/dark choice is honored at launch until the user changes it, and writes
+keep a `ThemeMode.system` placeholder, so it has nothing to rewrite.
 
 Rules for changing a model:
 
