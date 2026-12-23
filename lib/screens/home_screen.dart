@@ -253,6 +253,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
+  void _toggleTheme() {
+    ThemeController().toggleTheme();
+    unawaited(_clearLegacyTheme());
+  }
+
+  Future<void> _clearLegacyTheme() async {
+    try {
+      await SettingsService().clearLegacyTheme();
+    } on Object catch (error) {
+      debugPrint('Failed to clear legacy theme: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -336,7 +349,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   color: theme.appBarTheme.foregroundColor,
                 ),
                 tooltip: label,
-                onPressed: controller.toggleTheme,
+                onPressed: _toggleTheme,
               );
             },
           ),

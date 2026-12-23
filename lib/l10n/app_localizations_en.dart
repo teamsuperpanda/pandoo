@@ -59,7 +59,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -691,7 +691,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -1323,7 +1323,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -1955,7 +1955,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -2587,7 +2587,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -3219,7 +3219,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -3851,7 +3851,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';

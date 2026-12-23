@@ -7,6 +7,7 @@ part 'settings_model.g.dart';
 class Settings {
   Settings({
     this.locale,
+    this.legacyTheme,
     this.fabAnimation = true,
     this.onboardingDismissed = false,
     this.accent = 'green',
@@ -14,6 +15,11 @@ class Settings {
   });
   @HiveField(0)
   final Locale? locale;
+
+  /// Pre-3.0 persisted light/dark choice, honored until the user changes the
+  /// theme; null follows the system.
+  @HiveField(1)
+  final ThemeMode? legacyTheme;
 
   @HiveField(2)
   final bool fabAnimation;
@@ -33,6 +39,8 @@ class Settings {
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
+    ThemeMode? legacyTheme,
+    bool clearLegacyTheme = false,
     bool? fabAnimation,
     bool? onboardingDismissed,
     String? accent,
@@ -41,6 +49,7 @@ class Settings {
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
+      legacyTheme: clearLegacyTheme ? null : legacyTheme ?? this.legacyTheme,
       fabAnimation: fabAnimation ?? this.fabAnimation,
       onboardingDismissed: onboardingDismissed ?? this.onboardingDismissed,
       accent: accent ?? this.accent,

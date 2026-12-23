@@ -46,7 +46,7 @@ void main() {
     expect(settings.fabAnimation, isTrue);
   });
 
-  test('SettingsAdapter ignores a legacy stored theme', () {
+  test('SettingsAdapter preserves a legacy stored theme', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([2, 0, 1]);
     when(reader.read()).thenReturnInOrder([null, ThemeMode.dark]);
@@ -54,7 +54,18 @@ void main() {
     final settings = SettingsAdapter().read(reader);
 
     expect(settings.locale, isNull);
+    expect(settings.legacyTheme, ThemeMode.dark);
     expect(settings.onboardingDismissed, isFalse);
+  });
+
+  test('SettingsAdapter treats a legacy system theme as no choice', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturnInOrder([2, 0, 1]);
+    when(reader.read()).thenReturnInOrder([null, ThemeMode.system]);
+
+    final settings = SettingsAdapter().read(reader);
+
+    expect(settings.legacyTheme, isNull);
   });
 
   test('SettingsAdapter defaults a missing onboarding flag to false', () {
@@ -76,7 +87,16 @@ void main() {
     expect(settings.onboardingDismissed, isTrue);
   });
 
-  test('SettingsAdapter writes a compat placeholder for the retired theme', () {
+  test('SettingsAdapter round-trips a legacy theme', () {
+    final writer = _RecordingWriter();
+    SettingsAdapter().write(writer, Settings(legacyTheme: ThemeMode.dark));
+
+    final settings = SettingsAdapter().read(_ReplayReader(writer.calls));
+
+    expect(settings.legacyTheme, ThemeMode.dark);
+  });
+
+  test('SettingsAdapter writes a compat placeholder for a cleared theme', () {
     final writer = _RecordingWriter();
     SettingsAdapter().write(writer, Settings());
 

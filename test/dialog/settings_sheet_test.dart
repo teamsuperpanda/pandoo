@@ -73,7 +73,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Settings'), findsOneWidget);
-      expect(find.text('Theme'), findsOneWidget);
+      expect(find.text('Theme color'), findsOneWidget);
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('System'), findsAtLeast(1));
       expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);

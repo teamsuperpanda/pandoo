@@ -129,6 +129,49 @@ void main() {
       expect(restarted.getFabAnimation(), isFalse);
       expect(restarted.getAccent(), AppAccent.orange);
     });
+
+    test('reads the legacy theme saved by an older build', () async {
+      await Hive.box<Settings>(
+        'settings_db',
+      ).put('app_settings', Settings(legacyTheme: ThemeMode.dark));
+      await Hive.box<Settings>('settings_db').close();
+
+      final restarted = SettingsService();
+      await restarted.init();
+
+      expect(restarted.getLegacyTheme(), ThemeMode.dark);
+    });
+
+    test(
+      'clearing the legacy theme keeps other settings across restart',
+      () async {
+        await Hive.box<Settings>('settings_db').put(
+          'app_settings',
+          Settings(
+            locale: const Locale('es', 'ES'),
+            accent: AppAccent.purple.name,
+            legacyTheme: ThemeMode.dark,
+          ),
+        );
+        await Hive.box<Settings>('settings_db').close();
+
+        final service = SettingsService();
+        await service.init();
+        await service.clearLegacyTheme();
+
+        expect(service.getLegacyTheme(), isNull);
+        expect(service.getLocale(), const Locale('es', 'ES'));
+        expect(service.getAccent(), AppAccent.purple);
+
+        await Hive.box<Settings>('settings_db').close();
+        final restarted = SettingsService();
+        await restarted.init();
+
+        expect(restarted.getLegacyTheme(), isNull);
+        expect(restarted.getLocale(), const Locale('es', 'ES'));
+        expect(restarted.getAccent(), AppAccent.purple);
+      },
+    );
   });
 }
 
