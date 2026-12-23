@@ -80,6 +80,7 @@ pandoo/
 │   │   │   ├── item_repository.dart # ItemRepository and its Hive implementation
 │   │   │   └── storage_result.dart  # StorageResult outcomes and LibraryRestoreException
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
+│   │   ├── haptics.dart              # Shared light haptic, gated by the setting
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
 │   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
 │   │   ├── today_snapshot_service.dart # Writes the dated today.txt for the Read Today intent
@@ -236,8 +237,9 @@ highest order, and the undo path renumbers on restore.
 - `Settings` - `locale`, `legacyTheme` (the pre-3.0 light/dark choice,
   honored at launch until the user changes the theme, then cleared back to the
   `ThemeMode.system` placeholder), `fabAnimation`, `onboardingDismissed`,
-  `accent` (the `AppAccent` name, defaulting to `green`) and `widgetListName`
-  (the list the home-screen widget mirrors, or null for Today).
+  `accent` (the `AppAccent` name, defaulting to `green`), `widgetListName`
+  (the list the home-screen widget mirrors, or null for Today) and
+  `hapticsEnabled` (light app haptics, defaulting to true).
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -640,7 +642,9 @@ so it has nothing to rewrite either. Version 12 added the repeat rule fields,
 which decode as no repeat when absent, so it has nothing to rewrite. Version 13
 retired `Settings.theme`: the adapter still reads legacy field 1 so the saved
 light/dark choice is honored at launch until the user changes it, and writes
-keep a `ThemeMode.system` placeholder, so it has nothing to rewrite.
+keep a `ThemeMode.system` placeholder, so it has nothing to rewrite. Version 14
+added `Settings.hapticsEnabled`, which decodes as enabled when absent, so it has
+nothing to rewrite either.
 
 Rules for changing a model:
 

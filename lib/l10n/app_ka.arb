@@ -32,6 +32,7 @@
     "addNewItem": "ახალი ელემენტის დამატება...",
     "language": "ენა",
     "animateAddButton": "ანიმაცია",
+    "hapticFeedback": "ჰაპტური გამოხმაურება",
     "nameCannotBeEmpty": "სახელი არ შეიძლება იყოს ცარიელი",
     "pin": "დამაგრება",
     "unpin": "მოცილება",

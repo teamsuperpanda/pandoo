@@ -32,6 +32,7 @@
     "addNewItem": "নতুন আইটেম যোগ করুন...",
     "language": "ভাষা",
     "animateAddButton": "অ্যানিমেশন",
+    "hapticFeedback": "হ্যাপটিক ফিডব্যাক",
     "nameCannotBeEmpty": "নাম খালি হতে পারে না",
     "pin": "পিন করুন",
     "unpin": "পিন সরান",

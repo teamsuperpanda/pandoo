@@ -3,12 +3,14 @@ import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/l10n.dart';
 
-/// Everything else: the add button animation, What's new and About.
+/// Everything else: the switch options, What's new and About.
 class SettingsOtherSection extends StatelessWidget {
   const SettingsOtherSection({
     super.key,
     required this.fabAnimation,
     required this.onFabAnimationChanged,
+    required this.hapticsEnabled,
+    required this.onHapticsChanged,
     required this.onOpenNotifications,
     required this.onOpenWhatsNew,
     required this.onOpenAbout,
@@ -16,34 +18,55 @@ class SettingsOtherSection extends StatelessWidget {
 
   final bool fabAnimation;
   final ValueChanged<bool> onFabAnimationChanged;
+  final bool hapticsEnabled;
+  final ValueChanged<bool> onHapticsChanged;
   final VoidCallback onOpenNotifications;
   final VoidCallback onOpenWhatsNew;
   final VoidCallback onOpenAbout;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [_animationSection(context), _aboutSection(context)],
+      children: [
+        _switchSection(
+          context,
+          label: l10n.animateAddButton,
+          value: fabAnimation,
+          onChanged: onFabAnimationChanged,
+        ),
+        _switchSection(
+          context,
+          label: l10n.hapticFeedback,
+          value: hapticsEnabled,
+          onChanged: onHapticsChanged,
+        ),
+        _aboutSection(context),
+      ],
     );
   }
 
-  Widget _animationSection(BuildContext context) {
-    final l10n = context.l10n;
+  Widget _switchSection(
+    BuildContext context, {
+    required String label,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
     return SettingsSection(
-      title: l10n.animateAddButton,
+      title: label,
       children: [
         Semantics(
           button: true,
-          label: l10n.animateAddButton,
+          label: label,
           child: SwitchListTile(
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.gapMd,
             ),
-            title: Text(l10n.animateAddButton),
-            value: fabAnimation,
-            onChanged: onFabAnimationChanged,
+            title: Text(label),
+            value: value,
+            onChanged: onChanged,
           ),
         ),
       ],

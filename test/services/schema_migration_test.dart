@@ -151,6 +151,18 @@ void main() {
   });
 
   test(
+    'the haptics migration needs no box, because the field decodes as enabled',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () =>
+            throw UnimplementedError('the field decodes as enabled'),
+      );
+
+      await migrations[14]!();
+    },
+  );
+
+  test(
     'the subtask migration needs no box, because the field decodes as null',
     () async {
       final migrations = buildSchemaMigrations(

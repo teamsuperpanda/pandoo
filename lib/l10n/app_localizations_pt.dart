@@ -104,6 +104,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get animateAddButton => 'Animação';
 
   @override
+  String get hapticFeedback => 'Retorno háptico';
+
+  @override
   String get searchItems => 'Pesquisar itens...';
 
   @override
@@ -752,6 +755,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get animateAddButton => 'Animação';
 
   @override
+  String get hapticFeedback => 'Retorno háptico';
+
+  @override
   String get searchItems => 'Pesquisar itens...';
 
   @override
@@ -1397,6 +1403,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get animateAddButton => 'Animação';
+
+  @override
+  String get hapticFeedback => 'Retorno háptico';
 
   @override
   String get searchItems => 'Pesquisar itens...';

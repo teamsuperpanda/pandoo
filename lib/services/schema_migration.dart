@@ -7,7 +7,7 @@ import 'package:pandoo/models/list_model.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 13;
+const int currentSchemaVersion = 14;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -31,7 +31,8 @@ typedef SchemaMigration = Future<void> Function();
 /// Version 13 retired `Settings.theme`: the adapter still reads legacy field 1
 /// so an upgraded launch honors the saved light/dark choice until the user
 /// changes it, and writes keep a `ThemeMode.system` placeholder, so it has
-/// nothing to rewrite.
+/// nothing to rewrite. Version 14 added `Settings.hapticsEnabled`, which
+/// decodes as enabled when absent, so it has nothing to rewrite either.
 ///
 /// The box must already be open: versions 3 and 7 need decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.
@@ -52,6 +53,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     11: () async {},
     12: () async {},
     13: () async {},
+    14: Future<void>.value,
   };
 }
 

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/haptics.dart';
+import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
 
@@ -10,7 +14,18 @@ import 'helpers/widget_wrapper.dart';
 import 'widgets/helpers/mock_box.dart';
 
 const light = 'HapticFeedbackType.lightImpact';
-const medium = 'HapticFeedbackType.mediumImpact';
+
+class _MemorySettingsBox extends Fake implements Box<Settings> {
+  _MemorySettingsBox(this.stored);
+
+  Settings stored;
+
+  @override
+  Settings? get(dynamic key, {Settings? defaultValue}) => stored;
+
+  @override
+  Future<void> put(dynamic key, Settings value) async => stored = value;
+}
 
 void main() {
   group('Haptics', () {
@@ -20,6 +35,7 @@ void main() {
     setUp(() {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      SettingsService.setTestInstance(_MemorySettingsBox(Settings()));
       haptics.clear();
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -64,7 +80,7 @@ void main() {
       expect(haptics, [light]);
     });
 
-    testWidgets('deleting an item fires a medium impact', (tester) async {
+    testWidgets('deleting an item fires a light impact', (tester) async {
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
@@ -76,10 +92,10 @@ void main() {
       await tester.drag(find.text('Milk'), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
-      expect(haptics, [medium]);
+      expect(haptics, [light]);
     });
 
-    testWidgets('cleaning completed items fires a medium impact', (
+    testWidgets('cleaning completed items fires a light impact', (
       tester,
     ) async {
       await mockBox.putList(
@@ -99,7 +115,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
       await tester.pumpAndSettle();
 
-      expect(haptics, [medium]);
+      expect(haptics, [light]);
     });
 
     testWidgets('pinning a list fires a light impact', (tester) async {
@@ -145,6 +161,65 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(haptics, isEmpty);
+    });
+
+    testWidgets('disabled haptics fires no impact', (tester) async {
+      SettingsService.setTestInstance(
+        _MemorySettingsBox(Settings(hapticsEnabled: false)),
+      );
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).last, 'Milk');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(haptics, isEmpty);
+    });
+  });
+
+  group('lightHaptic', () {
+    final haptics = <String>[];
+
+    setUp(() {
+      haptics.clear();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'HapticFeedback.vibrate') {
+              haptics.add(call.arguments as String);
+            }
+            return null;
+          });
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+
+    testWidgets('respects an explicit enabled flag', (tester) async {
+      lightHaptic(enabled: false);
+      expect(haptics, isEmpty);
+
+      lightHaptic(enabled: true);
+      await tester.pump();
+      expect(haptics, [light]);
+    });
+
+    testWidgets('follows the saved setting', (tester) async {
+      SettingsService.setTestInstance(
+        _MemorySettingsBox(Settings(hapticsEnabled: false)),
+      );
+      lightHaptic();
+      expect(haptics, isEmpty);
+
+      SettingsService.setTestInstance(_MemorySettingsBox(Settings()));
+      lightHaptic();
+      await tester.pump();
+      expect(haptics, [light]);
     });
   });
 }

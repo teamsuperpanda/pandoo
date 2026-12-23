@@ -32,6 +32,7 @@
     "addNewItem": "새 항목 추가...",
     "language": "언어",
     "animateAddButton": "애니메이션",
+    "hapticFeedback": "햅틱 피드백",
     "nameCannotBeEmpty": "이름은 비워 둘 수 없습니다",
     "pin": "고정",
     "unpin": "고정 해제",

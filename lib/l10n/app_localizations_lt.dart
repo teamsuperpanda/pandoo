@@ -104,6 +104,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get animateAddButton => 'Animacija';
 
   @override
+  String get hapticFeedback => 'Haptinis atsakas';
+
+  @override
   String get searchItems => 'Ieškoti elementų...';
 
   @override

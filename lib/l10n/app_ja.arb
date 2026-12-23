@@ -32,6 +32,7 @@
     "addNewItem": "新しいアイテムを追加...",
     "language": "言語",
     "animateAddButton": "アニメーション",
+    "hapticFeedback": "触覚フィードバック",
     "nameCannotBeEmpty": "名前を空にすることはできません",
     "pin": "ピン留め",
     "unpin": "ピン留めを解除",

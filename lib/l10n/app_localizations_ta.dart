@@ -104,6 +104,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get animateAddButton => 'அனிமேஷன்';
 
   @override
+  String get hapticFeedback => 'ஹாப்டிக் பின்னூட்டம்';
+
+  @override
   String get searchItems => 'உருப்படிகளைத் தேடு...';
 
   @override

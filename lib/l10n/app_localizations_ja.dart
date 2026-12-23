@@ -103,6 +103,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get animateAddButton => 'アニメーション';
 
   @override
+  String get hapticFeedback => '触覚フィードバック';
+
+  @override
   String get searchItems => 'アイテムを検索...';
 
   @override

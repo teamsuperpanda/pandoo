@@ -104,6 +104,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get animateAddButton => 'Animație';
 
   @override
+  String get hapticFeedback => 'Feedback haptic';
+
+  @override
   String get searchItems => 'Caută elemente...';
 
   @override

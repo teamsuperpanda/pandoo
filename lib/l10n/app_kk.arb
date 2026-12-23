@@ -32,6 +32,7 @@
     "addNewItem": "Жаңа элемент қосу...",
     "language": "Тіл",
     "animateAddButton": "Анимация",
+    "hapticFeedback": "Хаптикалық кері байланыс",
     "nameCannotBeEmpty": "Атауы бос болмауы керек",
     "pin": "Бекіту",
     "unpin": "Бекітуден шығару",

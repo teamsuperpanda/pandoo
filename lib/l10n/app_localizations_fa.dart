@@ -103,6 +103,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get animateAddButton => 'انیمیشن';
 
   @override
+  String get hapticFeedback => 'بازخورد لمسی';
+
+  @override
   String get searchItems => 'جستجوی موارد...';
 
   @override

@@ -104,6 +104,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get animateAddButton => 'Անիմացիա';
 
   @override
+  String get hapticFeedback => 'Հապտիկ հետադարձ կապ';
+
+  @override
   String get searchItems => 'Որոնել տարրեր...';
 
   @override

@@ -32,6 +32,7 @@
     "addNewItem": "Dodaj novu stavku...",
     "language": "Jezik",
     "animateAddButton": "Animacija",
+    "hapticFeedback": "Haptska povratna informacija",
     "nameCannotBeEmpty": "Naziv ne može biti prazan",
     "pin": "Prikvači",
     "unpin": "Otkvači",

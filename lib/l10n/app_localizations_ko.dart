@@ -103,6 +103,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get animateAddButton => '애니메이션';
 
   @override
+  String get hapticFeedback => '햅틱 피드백';
+
+  @override
   String get searchItems => '항목 검색...';
 
   @override

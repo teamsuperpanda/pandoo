@@ -13,7 +13,7 @@ class SettingsService {
 
   static SettingsService _instance = SettingsService._internal();
 
-  late Box<Settings> _box;
+  Box<Settings>? _box;
   Settings? _cached;
   Future<void>? _mutationQueue;
   final ValueNotifier<Settings> notifier = ValueNotifier<Settings>(Settings());
@@ -29,12 +29,13 @@ class SettingsService {
       if (!Hive.isAdapterRegistered(101)) {
         Hive.registerAdapter(LocaleAdapter());
       }
-      _box = await Hive.openBox<Settings>(boxName);
+      final box = await Hive.openBox<Settings>(boxName);
+      _box = box;
 
-      if (_box.isEmpty) {
-        await _box.put(_settingsKey, Settings());
+      if (box.isEmpty) {
+        await box.put(_settingsKey, Settings());
       }
-      _cached = _box.get(_settingsKey) ?? Settings();
+      _cached = box.get(_settingsKey) ?? Settings();
       notifier.value = _cached!;
     } on Object catch (e) {
       debugPrint('SettingsService init error: $e');
@@ -42,7 +43,7 @@ class SettingsService {
     }
   }
 
-  Settings get _settings => _cached ??= _box.get(_settingsKey) ?? Settings();
+  Settings get _settings => _cached ??= _box?.get(_settingsKey) ?? Settings();
 
   AppAccent getAccent() {
     return AppAccent.fromName(_settings.accent);
@@ -80,6 +81,17 @@ class SettingsService {
 
   bool getOnboardingDismissed() {
     return _settings.onboardingDismissed;
+  }
+
+  bool getHapticsEnabled() {
+    return _settings.hapticsEnabled;
+  }
+
+  Future<void> setHapticsEnabled(bool value) async {
+    await _mutateSettings(
+      'setHapticsEnabled',
+      (settings) => settings.copyWith(hapticsEnabled: value),
+    );
   }
 
   Future<void> setOnboardingDismissed(bool value) async {
@@ -124,8 +136,12 @@ class SettingsService {
   ) {
     final operation = (_mutationQueue ?? Future<void>.value()).then((_) async {
       try {
+        final box = _box;
+        if (box == null) {
+          throw StateError('SettingsService is not initialized');
+        }
         final newSettings = update(_settings);
-        await _box.put(_settingsKey, newSettings);
+        await box.put(_settingsKey, newSettings);
         _cached = newSettings;
         notifier.value = newSettings;
       } on Object catch (error) {

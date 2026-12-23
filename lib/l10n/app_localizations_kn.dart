@@ -104,6 +104,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get animateAddButton => 'ಆನಿಮೇಷನ್';
 
   @override
+  String get hapticFeedback => 'ಹ್ಯಾಪ್ಟಿಕ್ ಪ್ರತಿಕ್ರಿಯೆ';
+
+  @override
   String get searchItems => 'ಐಟಂಗಳನ್ನು ಹುಡುಕಿ...';
 
   @override

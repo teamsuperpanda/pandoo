@@ -32,6 +32,7 @@
     "addNewItem": "புதிய உருப்படியைச் சேர்...",
     "language": "மொழி",
     "animateAddButton": "அனிமேஷன்",
+    "hapticFeedback": "ஹாப்டிக் பின்னூட்டம்",
     "nameCannotBeEmpty": "பெயர் காலியாக இருக்கக்கூடாது",
     "pin": "பின் செய்",
     "unpin": "பின் நீக்கு",

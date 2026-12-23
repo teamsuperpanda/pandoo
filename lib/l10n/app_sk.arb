@@ -32,6 +32,7 @@
     "addNewItem": "Pridať novú položku...",
     "language": "Jazyk",
     "animateAddButton": "Animácia",
+    "hapticFeedback": "Haptická odozva",
     "nameCannotBeEmpty": "Názov nemôže byť prázdny",
     "pin": "Pripnúť",
     "unpin": "Odopnúť",

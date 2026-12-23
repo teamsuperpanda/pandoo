@@ -32,6 +32,7 @@
     "addNewItem": "Új elem hozzáadása...",
     "language": "Nyelv",
     "animateAddButton": "Animáció",
+    "hapticFeedback": "Haptikus visszajelzés",
     "nameCannotBeEmpty": "A név nem lehet üres",
     "pin": "Rögzítés",
     "unpin": "Rögzítés feloldása",

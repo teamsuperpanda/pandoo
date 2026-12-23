@@ -32,6 +32,7 @@
     "addNewItem": "Lägg till nytt objekt...",
     "language": "Språk",
     "animateAddButton": "Animation",
+    "hapticFeedback": "Haptisk återkoppling",
     "nameCannotBeEmpty": "Namnet får inte vara tomt",
     "pin": "Fäst",
     "unpin": "Lossa",

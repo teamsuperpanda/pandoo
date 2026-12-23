@@ -14,6 +14,8 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: false,
             onFabAnimationChanged: (value) => animated = value,
+            hapticsEnabled: true,
+            onHapticsChanged: (_) {},
             onOpenNotifications: () {},
             onOpenWhatsNew: () {},
             onOpenAbout: () {},
@@ -24,10 +26,37 @@ void main() {
 
     expect(find.text('Animation'), findsNWidgets(2));
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Animation'));
     await tester.pump();
 
     expect(animated, isTrue);
+  });
+
+  testWidgets('toggles haptic feedback', (tester) async {
+    bool? enabled;
+
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Scaffold(
+          body: SettingsOtherSection(
+            fabAnimation: true,
+            onFabAnimationChanged: (_) {},
+            hapticsEnabled: true,
+            onHapticsChanged: (value) => enabled = value,
+            onOpenNotifications: () {},
+            onOpenWhatsNew: () {},
+            onOpenAbout: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Haptic feedback'), findsNWidgets(2));
+
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Haptic feedback'));
+    await tester.pump();
+
+    expect(enabled, isFalse);
   });
 
   testWidgets('opens About', (tester) async {
@@ -39,6 +68,8 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
+            hapticsEnabled: true,
+            onHapticsChanged: (_) {},
             onOpenNotifications: () {},
             onOpenWhatsNew: () {},
             onOpenAbout: () => opened++,
@@ -52,7 +83,11 @@ void main() {
 
     expect(opened, 1);
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      tester
+          .widget<SwitchListTile>(
+            find.widgetWithText(SwitchListTile, 'Animation'),
+          )
+          .value,
       isTrue,
     );
   });
@@ -66,6 +101,8 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
+            hapticsEnabled: true,
+            onHapticsChanged: (_) {},
             onOpenNotifications: () {},
             onOpenWhatsNew: () => opened++,
             onOpenAbout: () {},
@@ -89,6 +126,8 @@ void main() {
           body: SettingsOtherSection(
             fabAnimation: true,
             onFabAnimationChanged: (_) {},
+            hapticsEnabled: true,
+            onHapticsChanged: (_) {},
             onOpenNotifications: () => opened++,
             onOpenWhatsNew: () {},
             onOpenAbout: () {},
