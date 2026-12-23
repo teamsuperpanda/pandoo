@@ -287,6 +287,27 @@ void main() {
         expect(find.byTooltip('Dark'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
       });
+
+      testWidgets('tapping clears the saved legacy theme', (tester) async {
+        useSystemBrightness(tester, Brightness.light);
+        final box = _LegacyThemeSettingsBox(
+          Settings(legacyTheme: ThemeMode.dark, fabAnimation: false),
+        );
+        SettingsService.setTestInstance(box);
+        ThemeController().adoptLegacyTheme(ThemeMode.dark);
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        expect(appBrightness(tester), Brightness.dark);
+        expect(SettingsService().getLegacyTheme(), ThemeMode.dark);
+
+        await tester.tap(find.byKey(const Key('themeToggleButton')));
+        await tester.pumpAndSettle();
+
+        expect(appBrightness(tester), Brightness.light);
+        expect(SettingsService().getLegacyTheme(), isNull);
+        expect(box.stored.legacyTheme, isNull);
+      });
     });
   });
 }
@@ -301,4 +322,18 @@ Matrix4 _fabTransform(WidgetTester tester) {
         .first,
   );
   return transform.transform;
+}
+
+class _LegacyThemeSettingsBox extends Fake implements Box<Settings> {
+  _LegacyThemeSettingsBox(this.stored);
+
+  Settings stored;
+
+  @override
+  Settings? get(dynamic key, {Settings? defaultValue}) => stored;
+
+  @override
+  Future<void> put(dynamic key, Settings value) async {
+    stored = value;
+  }
 }

@@ -89,6 +89,20 @@ class SettingsService {
     );
   }
 
+  /// The light/dark choice saved by a pre-3.0 build, or null to follow the
+  /// system.
+  ThemeMode? getLegacyTheme() {
+    return _settings.legacyTheme;
+  }
+
+  Future<void> clearLegacyTheme() async {
+    if (_settings.legacyTheme == null) return;
+    await _mutateSettings(
+      'clearLegacyTheme',
+      (settings) => settings.copyWith(clearLegacyTheme: true),
+    );
+  }
+
   /// The list the home-screen widget mirrors, or null for Today.
   String? getWidgetListName() {
     return _settings.widgetListName;

@@ -21,21 +21,22 @@ void main() {
     );
   }
 
-  testWidgets('shows the theme header and accent swatches without a mode', (
-    tester,
-  ) async {
-    await tester.pumpWidget(buildSection());
+  testWidgets(
+    'shows the theme color header and accent swatches without a mode',
+    (tester) async {
+      await tester.pumpWidget(buildSection());
 
-    expect(find.text('Theme'), findsOneWidget);
-    for (final accent in AppAccent.values) {
-      expect(find.byKey(ValueKey('accent-${accent.name}')), findsOneWidget);
-    }
-    expect(find.byType(DropdownButtonFormField<AppAccent>), findsNothing);
-    expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
-    expect(find.text('System'), findsNothing);
-    expect(find.text('Light'), findsNothing);
-    expect(find.text('Dark'), findsNothing);
-  });
+      expect(find.text('Theme color'), findsOneWidget);
+      for (final accent in AppAccent.values) {
+        expect(find.byKey(ValueKey('accent-${accent.name}')), findsOneWidget);
+      }
+      expect(find.byType(DropdownButtonFormField<AppAccent>), findsNothing);
+      expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
+      expect(find.text('System'), findsNothing);
+      expect(find.text('Light'), findsNothing);
+      expect(find.text('Dark'), findsNothing);
+    },
+  );
 
   testWidgets('marks only the stored accent as selected', (tester) async {
     await tester.pumpWidget(buildSection(accent: AppAccent.blue));
