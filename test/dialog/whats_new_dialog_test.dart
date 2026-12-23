@@ -150,5 +150,15 @@ void main() {
       expect(find.byType(WhatsNewPage), findsNothing);
       expect(find.text('Close'), findsOneWidget);
     });
+
+    testWidgets('opens a dialog on portrait mid-size tablets', (tester) async {
+      setViewport(tester, const Size(768, 1024));
+
+      await openWhatsNew(tester);
+
+      expect(find.byType(WhatsNewDialog), findsOneWidget);
+      expect(find.byType(WhatsNewPage), findsNothing);
+      expect(find.text('Close'), findsOneWidget);
+    });
   });
 }

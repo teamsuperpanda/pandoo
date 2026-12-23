@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/changelog_entry.dart';
 import 'package:pandoo/services/changelog_data.dart';
@@ -9,7 +8,7 @@ Future<void> showWhatsNew(
   BuildContext context, {
   List<ChangelogEntry> entries = changelogEntries,
 }) {
-  final isTablet = MediaQuery.sizeOf(context).shortestSide >= twoPaneBreakpoint;
+  final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
   if (isTablet) {
     return showDialog<void>(
       context: context,
@@ -38,7 +37,7 @@ class WhatsNewDialog extends StatelessWidget {
       title: Semantics(header: true, child: Text(l10n.whatsNew)),
       content: SizedBox(
         width: double.maxFinite,
-        child: WhatsNewEntriesView(entries: entries, shrinkWrap: true),
+        child: _WhatsNewEntriesView(entries: entries, shrinkWrap: true),
       ),
       actions: [
         Semantics(
@@ -69,19 +68,15 @@ class WhatsNewPage extends StatelessWidget {
       appBar: AppBar(
         title: Semantics(header: true, child: Text(l10n.whatsNew)),
       ),
-      body: SafeArea(child: WhatsNewEntriesView(entries: entries)),
+      body: SafeArea(child: _WhatsNewEntriesView(entries: entries)),
     );
   }
 }
 
 /// Scrollable version list. The newest entry starts expanded; older versions
 /// stay collapsed under their version heading.
-class WhatsNewEntriesView extends StatelessWidget {
-  const WhatsNewEntriesView({
-    super.key,
-    required this.entries,
-    this.shrinkWrap = false,
-  });
+class _WhatsNewEntriesView extends StatelessWidget {
+  const _WhatsNewEntriesView({required this.entries, this.shrinkWrap = false});
 
   final List<ChangelogEntry> entries;
   final bool shrinkWrap;

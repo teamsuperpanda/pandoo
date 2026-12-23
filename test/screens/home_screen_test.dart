@@ -181,7 +181,7 @@ void main() {
         await tester.tap(find.byKey(const Key('whatsNewButton')));
         await tester.pumpAndSettle();
 
-        expect(find.byType(WhatsNewPage), findsOneWidget);
+        expect(find.byType(WhatsNewDialog), findsOneWidget);
         expect(find.text("What's new"), findsOneWidget);
       });
 
