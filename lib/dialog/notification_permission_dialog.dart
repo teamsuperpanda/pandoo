@@ -22,7 +22,7 @@ class NotificationPermissionDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context, false),
           child: Text(context.l10n.cancel),
         ),
-        FilledButton(
+        TextButton(
           onPressed: () => Navigator.pop(context, true),
           child: Text(context.l10n.notificationPermissionAction),
         ),

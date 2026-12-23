@@ -23,7 +23,7 @@ import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
-enum _OverflowAction { quickAdd, whatsNew, settings }
+enum _OverflowAction { quickAdd, agenda, whatsNew }
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.exportRawData, this.shareRawData});
@@ -263,6 +263,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isCompactAppBar = useCompactAppBar(context);
 
     final appBar = AppBar(
       backgroundColor: theme.appBarTheme.backgroundColor,
@@ -294,7 +295,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
       ),
       actions: [
-        if (!useCompactAppBar(context))
+        if (!isCompactAppBar)
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: IconButton(
@@ -307,18 +308,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               onPressed: _openQuickAdd,
             ),
           ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: IconButton(
-            key: const Key('agendaButton'),
-            icon: Icon(
-              Icons.event_note,
-              color: theme.appBarTheme.foregroundColor,
+        if (!isCompactAppBar)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: IconButton(
+              key: const Key('agendaButton'),
+              icon: Icon(
+                Icons.event_note,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: context.l10n.agendaTitle,
+              onPressed: _openAgenda,
             ),
-            tooltip: context.l10n.agendaTitle,
-            onPressed: _openAgenda,
           ),
-        ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
           child: IconButton(
@@ -361,7 +363,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             },
           ),
         ),
-        if (useCompactAppBar(context))
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: IconButton(
+            key: const Key('settingsButton'),
+            icon: Icon(
+              Icons.settings,
+              color: theme.appBarTheme.foregroundColor,
+            ),
+            tooltip: context.l10n.settings,
+            onPressed: () => _openSettings(context),
+          ),
+        ),
+        if (isCompactAppBar)
           PopupMenuButton<_OverflowAction>(
             key: const Key('homeOverflowButton'),
             icon: Icon(
@@ -370,8 +384,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
             onSelected: (action) => switch (action) {
               _OverflowAction.quickAdd => _openQuickAdd(),
+              _OverflowAction.agenda => _openAgenda(),
               _OverflowAction.whatsNew => _openWhatsNew(),
-              _OverflowAction.settings => _openSettings(context),
             },
             itemBuilder: (context) => [
               PopupMenuItem(
@@ -380,28 +394,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 child: Text(context.l10n.quickAddTitle),
               ),
               PopupMenuItem(
+                key: const Key('homeOverflowAgenda'),
+                value: _OverflowAction.agenda,
+                child: Text(context.l10n.agendaTitle),
+              ),
+              PopupMenuItem(
                 key: const Key('homeOverflowWhatsNew'),
                 value: _OverflowAction.whatsNew,
                 child: Text(context.l10n.whatsNew),
               ),
-              PopupMenuItem(
-                key: const Key('homeOverflowSettings'),
-                value: _OverflowAction.settings,
-                child: Text(context.l10n.settings),
-              ),
             ],
-          )
-        else
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: IconButton(
-              icon: Icon(
-                Icons.settings,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.settings,
-              onPressed: () => _openSettings(context),
-            ),
           ),
       ],
     );
