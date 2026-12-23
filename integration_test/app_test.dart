@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
-import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/main.dart' as app;
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
@@ -122,7 +121,7 @@ void main() {
       );
     }
 
-    // Create a list, then keep the default look in the style dialog.
+    // Create a list; the default look needs no style dialog.
     await tester.tap(find.byIcon(Icons.add));
     await pumpUntilVisible(
       tester,
@@ -135,17 +134,6 @@ void main() {
       find.descendant(
         of: find.byType(AlertDialog),
         matching: find.byType(FilledButton),
-      ),
-    );
-    await pumpUntilVisible(
-      tester,
-      find.byType(ListStyleDialog),
-      reason: 'the list style dialog',
-    );
-    await tester.tap(
-      find.descendant(
-        of: find.byType(ListStyleDialog),
-        matching: find.byType(TextButton),
       ),
     );
     await pumpUntilVisible(
