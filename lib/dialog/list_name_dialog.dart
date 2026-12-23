@@ -79,7 +79,7 @@ class _ListNameDialogState extends State<ListNameDialog> {
         Semantics(
           button: true,
           label: widget.buttonLabel,
-          child: FilledButton(
+          child: TextButton(
             onPressed: _submit,
             child: Text(widget.buttonLabel),
           ),
