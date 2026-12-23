@@ -256,6 +256,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get deepLinkInvalid => 'Ovo nije Pandoo poveznica';
 
   @override
+  String get backup => 'Sigurnosna kopija';
+
+  @override
+  String get storageUsed => 'Iskorišteno spremište';
+
+  @override
   String get exportBackup => 'Izvezi sigurnosnu kopiju';
 
   @override
@@ -352,6 +358,9 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Nema arhiviranih stavki';
+
+  @override
+  String get allArchivedTitle => 'Sve stavke su arhivirane';
 
   @override
   String get restore => 'Vrati';

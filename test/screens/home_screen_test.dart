@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/core/theme/theme_controller.dart';
+import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/locale_adapter.dart';
@@ -169,6 +170,18 @@ void main() {
         expect(find.text("What's new"), findsOneWidget);
       });
 
+      testWidgets('opens settings as a full-screen page', (tester) async {
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byIcon(Icons.settings));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SettingsScreen), findsOneWidget);
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(find.text('Backup'), findsOneWidget);
+      });
+
       testWidgets('moves quick add into the overflow on a narrow screen', (
         tester,
       ) async {
@@ -274,6 +287,27 @@ void main() {
         expect(find.byTooltip('Dark'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
       });
+
+      testWidgets('tapping clears the saved legacy theme', (tester) async {
+        useSystemBrightness(tester, Brightness.light);
+        final box = _LegacyThemeSettingsBox(
+          Settings(legacyTheme: ThemeMode.dark, fabAnimation: false),
+        );
+        SettingsService.setTestInstance(box);
+        ThemeController().adoptLegacyTheme(ThemeMode.dark);
+        await tester.pumpWidget(buildApp());
+        await tester.pump();
+
+        expect(appBrightness(tester), Brightness.dark);
+        expect(SettingsService().getLegacyTheme(), ThemeMode.dark);
+
+        await tester.tap(find.byKey(const Key('themeToggleButton')));
+        await tester.pumpAndSettle();
+
+        expect(appBrightness(tester), Brightness.light);
+        expect(SettingsService().getLegacyTheme(), isNull);
+        expect(box.stored.legacyTheme, isNull);
+      });
     });
   });
 }
@@ -288,4 +322,18 @@ Matrix4 _fabTransform(WidgetTester tester) {
         .first,
   );
   return transform.transform;
+}
+
+class _LegacyThemeSettingsBox extends Fake implements Box<Settings> {
+  _LegacyThemeSettingsBox(this.stored);
+
+  Settings stored;
+
+  @override
+  Settings? get(dynamic key, {Settings? defaultValue}) => stored;
+
+  @override
+  Future<void> put(dynamic key, Settings value) async {
+    stored = value;
+  }
 }

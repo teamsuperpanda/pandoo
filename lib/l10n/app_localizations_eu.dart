@@ -256,6 +256,12 @@ class AppLocalizationsEu extends AppLocalizations {
   String get deepLinkInvalid => 'Hori ez da Pandoo esteka';
 
   @override
+  String get backup => 'Segurtasun-kopia';
+
+  @override
+  String get storageUsed => 'Erabilitako biltegiratzea';
+
+  @override
   String get exportBackup => 'Esportatu babeskopia';
 
   @override
@@ -352,6 +358,9 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Ez dago elementu artxibaturik';
+
+  @override
+  String get allArchivedTitle => 'Elementu guztiak artxibatu dira';
 
   @override
   String get restore => 'Berreskuratu';

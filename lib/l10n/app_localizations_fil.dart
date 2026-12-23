@@ -256,6 +256,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get deepLinkInvalid => 'Hindi iyon link ng Pandoo';
 
   @override
+  String get backup => 'Kopya ng backup';
+
+  @override
+  String get storageUsed => 'Ginamit na storage';
+
+  @override
   String get exportBackup => 'I-export ang backup';
 
   @override
@@ -349,6 +355,9 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Walang naka-archive na item';
+
+  @override
+  String get allArchivedTitle => 'Naka-archive ang lahat ng item';
 
   @override
   String get restore => 'Ibalik';

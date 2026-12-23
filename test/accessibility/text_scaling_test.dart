@@ -170,8 +170,8 @@ void main() {
       _expectNoOverflow(tester, 'first run');
     });
 
-    testWidgets('settings sheet', (tester) async {
-      await _pumpPhone(tester, const SettingsSheet());
+    testWidgets('settings page', (tester) async {
+      await _pumpPhone(tester, const SettingsScreen());
 
       expect(find.text('Export backup'), findsOneWidget);
       _expectNoOverflow(tester, 'settings');

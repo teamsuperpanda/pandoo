@@ -254,6 +254,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deepLinkInvalid => 'Bu bir Pandoo bağlantısı değil';
 
   @override
+  String get backup => 'Yedek';
+
+  @override
+  String get storageUsed => 'Kullanılan depolama';
+
+  @override
   String get exportBackup => 'Yedeği dışa aktar';
 
   @override
@@ -347,6 +353,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Arşivlenmiş öğe yok';
+
+  @override
+  String get allArchivedTitle => 'Tüm öğeler arşivlendi';
 
   @override
   String get restore => 'Geri yükle';

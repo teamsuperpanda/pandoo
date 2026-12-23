@@ -257,6 +257,12 @@ class AppLocalizationsHy extends AppLocalizations {
   String get deepLinkInvalid => 'Սա Pandoo-ի հղում չէ';
 
   @override
+  String get backup => 'Պահուստային պատճեն';
+
+  @override
+  String get storageUsed => 'Օգտագործված պահոց';
+
+  @override
   String get exportBackup => 'Արտահանել պահուստային պատճենը';
 
   @override
@@ -351,6 +357,9 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Արխիվացված տարրեր չկան';
+
+  @override
+  String get allArchivedTitle => 'Բոլոր տարրերը արխիվացված են';
 
   @override
   String get restore => 'Վերականգնել';

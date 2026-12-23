@@ -258,6 +258,12 @@ class AppLocalizationsMk extends AppLocalizations {
   String get deepLinkInvalid => 'Ова не е врска на Pandoo';
 
   @override
+  String get backup => 'Резервна копија';
+
+  @override
+  String get storageUsed => 'Искористено складиште';
+
+  @override
   String get exportBackup => 'Извези резервна копија';
 
   @override
@@ -354,6 +360,9 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Нема архивирани ставки';
+
+  @override
+  String get allArchivedTitle => 'Сите ставки се архивирани';
 
   @override
   String get restore => 'Врати';
