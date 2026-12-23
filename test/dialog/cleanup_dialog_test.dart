@@ -19,6 +19,26 @@ void main() {
       expect(find.text('Clean'), findsOneWidget);
     });
 
+    testWidgets('uses text actions with error colour for clean', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        ),
+        findsNothing,
+      );
+      expect(find.byType(TextButton), findsNWidgets(2));
+      final context = tester.element(find.byType(CleanDialog));
+      final errorColor = Theme.of(context).colorScheme.error;
+      expect(dialogActionForegroundColor(tester, 'Clean'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+    });
+
     testWidgets('returns true when clean is pressed', (tester) async {
       bool? result;
       await tester.pumpWidget(
