@@ -991,10 +991,14 @@ class _TodoListViewState extends State<_TodoListView> {
       // Swallows the tap so it does not fall through to the row's editor.
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () {},
+        onTap: _absorbDragHandleTap,
         child: handle,
       ),
     );
+  }
+
+  void _absorbDragHandleTap() {
+    return;
   }
 
   bool _canDropOn(String draggedId, String targetId) {
@@ -2231,6 +2235,9 @@ class _TodoItemTileState extends State<_TodoItemTile> {
               onTap: _startEditing,
               leading: Checkbox(
                 value: completed,
+                semanticLabel: completed
+                    ? l10n.completedItemLabel(widget.title)
+                    : l10n.incompleteItemLabel(widget.title),
                 onChanged: (_) => unawaited(_toggle()),
               ),
               title: ExcludeSemantics(

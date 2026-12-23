@@ -689,13 +689,21 @@ void main() {
         incomplete.getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
       );
+      expect(incomplete.getSemanticsData().label, 'Incomplete: Milk');
 
       final completed = checkbox('Bread');
       expect(completed.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
       expect(completed.hasFlag(SemanticsFlag.isChecked), isTrue);
+      expect(completed.getSemanticsData().label, 'Completed: Bread');
 
       final rows = tester.getSemantics(
-        find.bySemanticsLabel('Incomplete: Milk'),
+        find.ancestor(
+          of: find.descendant(
+            of: find.widgetWithText(ListTile, 'Milk'),
+            matching: find.byType(Checkbox),
+          ),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        ),
       );
       expect(rows.hasFlag(SemanticsFlag.hasCheckedState), isFalse);
       expect(rows.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
@@ -716,7 +724,10 @@ void main() {
       await tester.pumpAndSettle();
 
       final row = tester.getSemantics(
-        find.bySemanticsLabel('Incomplete: Milk'),
+        find.ancestor(
+          of: find.byType(Checkbox),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        ),
       );
       tester.binding.pipelineOwner.semanticsOwner!.performAction(
         row.id,
@@ -1763,7 +1774,10 @@ void main() {
       );
       await pumpDetail(tester);
 
-      final row = find.bySemanticsLabel(RegExp('^Incomplete: Milk'));
+      final row = find.ancestor(
+        of: find.byType(Checkbox),
+        matching: find.bySemanticsLabel(RegExp('^Incomplete: Milk')),
+      );
       List<String?> actionLabels() => tester
           .getSemantics(row)
           .getSemanticsData()
