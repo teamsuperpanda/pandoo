@@ -112,7 +112,7 @@ class _ListStyleDialogState extends State<ListStyleDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        FilledButton(
+        TextButton(
           onPressed: () => Navigator.pop(
             context,
             ListStyleSelection(icon: _icon, color: _color),

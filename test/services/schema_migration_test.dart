@@ -3,9 +3,15 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
+import 'package:pandoo/services/settings_service.dart';
+import 'package:pandoo/services/storage_service.dart';
 
 import '../widgets/helpers/mock_box.dart';
+
+Future<Box<Settings>> _unusedSettingsBox() async =>
+    throw UnimplementedError('this migration does not touch settings');
 
 void main() {
   test('walks versions in order and persists each one', () async {
@@ -87,6 +93,7 @@ void main() {
   test('maps a migration for every version up to the current one', () {
     final migrations = buildSchemaMigrations(
       listsBox: () => throw UnimplementedError('no box needed here'),
+      settingsBox: _unusedSettingsBox,
     );
 
     expect(migrations.keys, [
@@ -99,6 +106,7 @@ void main() {
     () async {
       final migrations = buildSchemaMigrations(
         listsBox: () => throw UnimplementedError('the field decodes as none'),
+        settingsBox: _unusedSettingsBox,
       );
 
       await migrations[5]!();
@@ -110,6 +118,7 @@ void main() {
     () async {
       final migrations = buildSchemaMigrations(
         listsBox: () => throw UnimplementedError('the field decodes as empty'),
+        settingsBox: _unusedSettingsBox,
       );
 
       await migrations[6]!();
@@ -122,6 +131,7 @@ void main() {
       final migrations = buildSchemaMigrations(
         listsBox: () =>
             throw UnimplementedError('the fields decode as the default look'),
+        settingsBox: _unusedSettingsBox,
       );
 
       await migrations[9]!();
@@ -134,6 +144,7 @@ void main() {
       final migrations = buildSchemaMigrations(
         listsBox: () =>
             throw UnimplementedError('the fields decode as no repeat'),
+        settingsBox: _unusedSettingsBox,
       );
 
       await migrations[12]!();
@@ -145,6 +156,7 @@ void main() {
     final migrations = buildSchemaMigrations(
       listsBox: () =>
           throw UnimplementedError('the adapter keeps the legacy field'),
+      settingsBox: _unusedSettingsBox,
     );
 
     await migrations[13]!();
@@ -156,9 +168,10 @@ void main() {
       final migrations = buildSchemaMigrations(
         listsBox: () =>
             throw UnimplementedError('the field decodes as enabled'),
+        settingsBox: _unusedSettingsBox,
       );
 
-      await migrations[14]!();
+      await migrations[15]!();
     },
   );
 
@@ -167,6 +180,7 @@ void main() {
     () async {
       final migrations = buildSchemaMigrations(
         listsBox: () => throw UnimplementedError('the field decodes as null'),
+        settingsBox: _unusedSettingsBox,
       );
 
       await migrations[10]!();
@@ -203,7 +217,10 @@ void main() {
     final reached = await runSchemaMigrations(
       fromVersion: 9,
       targetVersion: 10,
-      migrations: buildSchemaMigrations(listsBox: () => box),
+      migrations: buildSchemaMigrations(
+        listsBox: () => box,
+        settingsBox: _unusedSettingsBox,
+      ),
       persistVersion: (version) async => persisted.add(version),
     );
 
@@ -243,7 +260,10 @@ void main() {
     final reached = await runSchemaMigrations(
       fromVersion: 8,
       targetVersion: 9,
-      migrations: buildSchemaMigrations(listsBox: () => box),
+      migrations: buildSchemaMigrations(
+        listsBox: () => box,
+        settingsBox: _unusedSettingsBox,
+      ),
       persistVersion: (version) async => persisted.add(version),
     );
 
@@ -268,7 +288,10 @@ void main() {
           ],
         ),
       );
-      final migrations = buildSchemaMigrations(listsBox: () => box);
+      final migrations = buildSchemaMigrations(
+        listsBox: () => box,
+        settingsBox: _unusedSettingsBox,
+      );
 
       await migrations[7]!();
 
@@ -289,7 +312,10 @@ void main() {
           ],
         ),
       );
-      final migrations = buildSchemaMigrations(listsBox: () => box);
+      final migrations = buildSchemaMigrations(
+        listsBox: () => box,
+        settingsBox: _unusedSettingsBox,
+      );
 
       await migrations[7]!();
       final first = box.values.single.items.map((item) => item.order).toList();
@@ -330,7 +356,10 @@ void main() {
       final reached = await runSchemaMigrations(
         fromVersion: 6,
         targetVersion: 7,
-        migrations: buildSchemaMigrations(listsBox: () => box),
+        migrations: buildSchemaMigrations(
+          listsBox: () => box,
+          settingsBox: _unusedSettingsBox,
+        ),
         persistVersion: (version) async => persisted.add(version),
       );
 
@@ -342,6 +371,162 @@ void main() {
       final migrated = reopened.get(list.id)!;
       expect(migrated.items.map((item) => item.text), ['Milk', 'Bread']);
       expect(migrated.items.map((item) => item.order), [0, 1]);
+    });
+  });
+
+  group('the onboarding migration', () {
+    test('dismisses onboarding when a settings record exists', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_schema_onboarding_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+      Hive.init(hiveDir.path);
+      final settingsBox = await SettingsService.openBox();
+      await settingsBox.put(
+        SettingsService.settingsKey,
+        Settings(fabAnimation: false),
+      );
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the lists box is empty'),
+        settingsBox: () async => settingsBox,
+      );
+
+      await migrations[14]!();
+
+      final updated = settingsBox.get(SettingsService.settingsKey)!;
+      expect(updated.onboardingDismissed, isTrue);
+      expect(updated.fabAnimation, isFalse);
+    });
+
+    test('leaves a fresh install undismissed', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_schema_fresh_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+      Hive.init(hiveDir.path);
+      final settingsBox = await SettingsService.openBox();
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the lists box is empty'),
+        settingsBox: () async => settingsBox,
+      );
+
+      await migrations[14]!();
+
+      expect(settingsBox.get(SettingsService.settingsKey), isNull);
+    });
+
+    test('is idempotent', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_schema_onboarding_twice_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+      Hive.init(hiveDir.path);
+      final settingsBox = await SettingsService.openBox();
+      await settingsBox.put(SettingsService.settingsKey, Settings());
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError('the lists box is empty'),
+        settingsBox: () async => settingsBox,
+      );
+
+      await migrations[14]!();
+      await migrations[14]!();
+
+      expect(
+        settingsBox.get(SettingsService.settingsKey)!.onboardingDismissed,
+        isTrue,
+      );
+    });
+
+    test('walks 13 to 14 over an empty lists box', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_schema_walk_14_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+      Hive.init(hiveDir.path);
+      if (!Hive.isAdapterRegistered(0)) {
+        Hive.registerAdapter(ListModelAdapter());
+      }
+      if (!Hive.isAdapterRegistered(1)) {
+        Hive.registerAdapter(TodoItemAdapter());
+      }
+      final listsBox = await Hive.openBox<ListModel>('lists');
+      final settingsBox = await SettingsService.openBox();
+      await settingsBox.put(SettingsService.settingsKey, Settings());
+      final persisted = <int>[];
+
+      final reached = await runSchemaMigrations(
+        fromVersion: 13,
+        targetVersion: 14,
+        migrations: buildSchemaMigrations(
+          listsBox: () => listsBox,
+          settingsBox: () async => settingsBox,
+        ),
+        persistVersion: (version) async => persisted.add(version),
+      );
+
+      expect(reached, 14);
+      expect(persisted, [14]);
+      expect(listsBox.isEmpty, isTrue);
+      await settingsBox.close();
+      final reopened = await Hive.openBox<Settings>(SettingsService.boxName);
+      expect(
+        reopened.get(SettingsService.settingsKey)!.onboardingDismissed,
+        isTrue,
+      );
+    });
+
+    test(
+      'an upgraded schema 13 install with no lists becomes dismissed',
+      () async {
+        final hiveDir = Directory.systemTemp.createTempSync(
+          'pandoo_upgrade_13_onboarding_',
+        );
+        addTearDown(() async {
+          await Hive.close();
+          hiveDir.deleteSync(recursive: true);
+        });
+        Hive.init(hiveDir.path);
+        final settingsBox = await SettingsService.openBox();
+        await settingsBox.put(SettingsService.settingsKey, Settings());
+        await settingsBox.close();
+        final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+        await meta.put('schema_version', 13);
+        await meta.close();
+
+        await StorageService().init(testPath: hiveDir.path);
+        await SettingsService().init();
+
+        expect(StorageService().getAllLists(), isEmpty);
+        expect(SettingsService().getOnboardingDismissed(), isTrue);
+      },
+    );
+
+    test('a fresh install stays undismissed', () async {
+      final hiveDir = Directory.systemTemp.createTempSync(
+        'pandoo_fresh_onboarding_',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        hiveDir.deleteSync(recursive: true);
+      });
+
+      await StorageService().init(testPath: hiveDir.path);
+      await SettingsService().init();
+
+      expect(StorageService().getAllLists(), isEmpty);
+      expect(SettingsService().getOnboardingDismissed(), isFalse);
     });
   });
 }

@@ -9,9 +9,28 @@ class SettingsService {
   factory SettingsService() => _instance;
   SettingsService._internal();
   static const String boxName = 'settings_db';
-  static const String _settingsKey = 'app_settings';
+  static const String settingsKey = 'app_settings';
 
   static SettingsService _instance = SettingsService._internal();
+
+  static void registerAdapters() {
+    if (!Hive.isAdapterRegistered(2)) {
+      Hive.registerAdapter(SettingsAdapter());
+    }
+    if (!Hive.isAdapterRegistered(100)) {
+      Hive.registerAdapter(ThemeModeAdapter());
+    }
+    if (!Hive.isAdapterRegistered(101)) {
+      Hive.registerAdapter(LocaleAdapter());
+    }
+  }
+
+  /// Opens the settings box, registering adapters first so a schema migration
+  /// can reach it before [init] runs.
+  static Future<Box<Settings>> openBox() {
+    registerAdapters();
+    return Hive.openBox<Settings>(boxName);
+  }
 
   Box<Settings>? _box;
   Settings? _cached;
@@ -20,22 +39,13 @@ class SettingsService {
 
   Future<void> init() async {
     try {
-      if (!Hive.isAdapterRegistered(2)) {
-        Hive.registerAdapter(SettingsAdapter());
-      }
-      if (!Hive.isAdapterRegistered(100)) {
-        Hive.registerAdapter(ThemeModeAdapter());
-      }
-      if (!Hive.isAdapterRegistered(101)) {
-        Hive.registerAdapter(LocaleAdapter());
-      }
-      final box = await Hive.openBox<Settings>(boxName);
+      final box = await openBox();
       _box = box;
 
       if (box.isEmpty) {
-        await box.put(_settingsKey, Settings());
+        await box.put(settingsKey, Settings());
       }
-      _cached = box.get(_settingsKey) ?? Settings();
+      _cached = box.get(settingsKey) ?? Settings();
       notifier.value = _cached!;
     } on Object catch (e) {
       debugPrint('SettingsService init error: $e');
@@ -43,7 +53,7 @@ class SettingsService {
     }
   }
 
-  Settings get _settings => _cached ??= _box?.get(_settingsKey) ?? Settings();
+  Settings get _settings => _cached ??= _box?.get(settingsKey) ?? Settings();
 
   AppAccent getAccent() {
     return AppAccent.fromName(_settings.accent);
@@ -141,7 +151,7 @@ class SettingsService {
           throw StateError('SettingsService is not initialized');
         }
         final newSettings = update(_settings);
-        await box.put(_settingsKey, newSettings);
+        await box.put(settingsKey, newSettings);
         _cached = newSettings;
         notifier.value = newSettings;
       } on Object catch (error) {

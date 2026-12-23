@@ -1,13 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/models/settings_model.dart';
+import 'package:pandoo/services/settings_service.dart';
 
 /// Current on-disk schema version.
 ///
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 14;
+const int currentSchemaVersion = 15;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -31,13 +33,17 @@ typedef SchemaMigration = Future<void> Function();
 /// Version 13 retired `Settings.theme`: the adapter still reads legacy field 1
 /// so an upgraded launch honors the saved light/dark choice until the user
 /// changes it, and writes keep a `ThemeMode.system` placeholder, so it has
-/// nothing to rewrite. Version 14 added `Settings.hapticsEnabled`, which
-/// decodes as enabled when absent, so it has nothing to rewrite either.
+/// nothing to rewrite. Version 14 sets `Settings.onboardingDismissed` for an
+/// existing install so an upgraded user with no lists does not see the
+/// first-run screen; a fresh install has no settings record yet and keeps the
+/// default false. Version 15 added `Settings.hapticsEnabled`, which decodes as
+/// enabled when absent, so it has nothing to rewrite either.
 ///
-/// The box must already be open: versions 3 and 7 need decoded records, and the
-/// quarantine probe has to run before anything touches the raw file.
+/// The lists box must already be open: versions 3 and 7 need decoded records,
+/// and the quarantine probe has to run before anything touches the raw file.
 Map<int, SchemaMigration> buildSchemaMigrations({
   required Box<ListModel> Function() listsBox,
+  required Future<Box<Settings>> Function() settingsBox,
 }) {
   return {
     1: () async {},
@@ -53,8 +59,24 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     11: () async {},
     12: () async {},
     13: () async {},
-    14: Future<void>.value,
+    14: () async {
+      await _dismissOnboardingForExistingInstall(await settingsBox());
+    },
+    15: Future<void>.value,
   };
+}
+
+/// Marks onboarding dismissed only when [box] already has a settings record.
+///
+/// Settings init runs after storage init and writes a default record into an
+/// empty box, so a fresh install has no record here and stays undismissed.
+Future<void> _dismissOnboardingForExistingInstall(Box<Settings> box) async {
+  final current = box.get(SettingsService.settingsKey);
+  if (current == null || current.onboardingDismissed) return;
+  await box.put(
+    SettingsService.settingsKey,
+    current.copyWith(onboardingDismissed: true),
+  );
 }
 
 /// Stable id derived from a legacy list name (FNV-1a, so it is the same in
