@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/home_screen.dart';
@@ -110,7 +111,9 @@ void main() {
       expect(find.byType(DetailScreen), findsOneWidget);
     });
 
-    testWidgets('creating a list offers the style picker', (tester) async {
+    testWidgets('creating a list does not open the style picker', (
+      tester,
+    ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
@@ -120,16 +123,12 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Customize list'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('listStyleColor-blue')));
-      await tester.tap(find.byKey(const Key('listStyleIcon-star')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
-
-      final list = StorageService().getList('Mine')!;
-      expect(list.icon, 'star');
-      expect(list.color, const Color(0xFF2196F3).toARGB32());
+      expect(find.text('Customize list'), findsNothing);
+      expect(find.byType(ListStyleDialog), findsNothing);
+      final list = StorageService().getList('Mine');
+      expect(list, isNotNull);
+      expect(list!.icon, isNull);
+      expect(list.color, isNull);
     });
 
     testWidgets('skip dismisses the first-run screen and persists the flag', (

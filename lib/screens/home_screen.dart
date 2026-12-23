@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
-import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -188,40 +187,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       case StorageSuccess():
         await _dismissOnboarding();
         unawaited(HapticFeedback.lightImpact());
-        await _customizeList(name);
-    }
-  }
-
-  /// Offers the icon and colour picker right after a list is created, so a
-  /// new list can be made scannable without a second trip. Cancelling keeps
-  /// the default look.
-  Future<void> _customizeList(String name) async {
-    final selection = await showDialog<ListStyleSelection>(
-      context: context,
-      builder: (context) => const ListStyleDialog(),
-    );
-    if (selection == null || !mounted) return;
-    final result = await StorageService().setListStyle(
-      name,
-      icon: selection.icon,
-      color: selection.color,
-    );
-    if (!mounted) return;
-    switch (result) {
-      case StorageFailure():
-        showErrorSnackBar(
-          context,
-          title: context.l10n.storageErrorTitle,
-          message: context.l10n.storageErrorMessage,
-        );
-      case StorageRejected():
-        showErrorSnackBar(
-          context,
-          title: context.l10n.listExists,
-          message: context.l10n.listExistsMessage(name),
-        );
-      case StorageSuccess():
-        break;
     }
   }
 
