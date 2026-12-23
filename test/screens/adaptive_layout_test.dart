@@ -65,7 +65,7 @@ void main() {
   }
 
   Future<void> openGroceries(WidgetTester tester) async {
-    await tester.tap(find.text('0 / 5'));
+    await tester.tap(find.text('0 of 5 completed'));
     await tester.pumpAndSettle();
   }
 

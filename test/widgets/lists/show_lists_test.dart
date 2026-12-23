@@ -50,6 +50,7 @@ void main() {
 
       expect(find.text('Shopping'), findsOneWidget);
       expect(find.text('Work'), findsOneWidget);
+      expect(find.text('No items'), findsNWidgets(2));
     });
 
     testWidgets('shows item count for each list', (tester) async {
@@ -67,7 +68,7 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pumpAndSettle();
 
-      expect(find.text('0 / 2'), findsOneWidget);
+      expect(find.text('0 of 2 completed'), findsOneWidget);
     });
 
     testWidgets('excludes archived items from progress', (tester) async {
@@ -86,7 +87,28 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
       await tester.pumpAndSettle();
 
-      expect(find.text('1 / 2'), findsOneWidget);
+      expect(find.text('1 of 2 completed'), findsOneWidget);
+    });
+
+    testWidgets('shows the item count for a list of only archived items', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', isCompleted: true, isArchived: true),
+            TodoItem(text: 'Bread', isCompleted: true, isArchived: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(wrapWithMaterialApp(const ShowLists()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 items'), findsOneWidget);
+      expect(find.text('No items'), findsNothing);
     });
 
     testWidgets('the reorder handle moves an unpinned list', (tester) async {
