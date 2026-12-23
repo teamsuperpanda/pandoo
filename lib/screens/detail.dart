@@ -1179,7 +1179,42 @@ class _TodoListViewState extends State<_TodoListView> {
     );
   }
 
+  /// Ids with a completion write in flight, and ids tapped again while it
+  /// runs. A queued tap re-reads the stored item, so a quick double tap
+  /// toggles back instead of writing the same state twice from a stale row.
+  final Set<String> _toggling = <String>{};
+  final Set<String> _queuedToggles = <String>{};
+
+  TodoItem? _storedItem(String id) {
+    final list = widget.storage.getList(widget.listTitle);
+    if (list == null) return null;
+    for (final item in list.items) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
   Future<bool> _toggleItem(TodoItem item) async {
+    if (_toggling.contains(item.id)) {
+      _queuedToggles.add(item.id);
+      return false;
+    }
+    _toggling.add(item.id);
+    try {
+      var current = _storedItem(item.id) ?? item;
+      var saved = await _toggleStoredItem(current);
+      while (_queuedToggles.remove(item.id)) {
+        current = _storedItem(item.id) ?? current;
+        saved = await _toggleStoredItem(current);
+      }
+      return saved;
+    } finally {
+      _queuedToggles.remove(item.id);
+      _toggling.remove(item.id);
+    }
+  }
+
+  Future<bool> _toggleStoredItem(TodoItem item) async {
     if (item.isCompleted) {
       return await _setCompletion(item, completed: false);
     }
@@ -2133,6 +2168,7 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     final l10n = context.l10n;
     final localizations = MaterialLocalizations.of(context);
     final showNote = widget.isNoteExpanded;
+    final subtitle = _buildSubtitle(context, completed, theme);
     return Dismissible(
       key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
@@ -2146,10 +2182,9 @@ class _TodoItemTileState extends State<_TodoItemTile> {
       ),
       confirmDismiss: (_) => widget.onDelete(),
       child: Semantics(
-        // The row hides its children from the reader, so the subtitle has to
-        // be part of the label or a due date or priority goes unannounced.
-        // The note toggle is a child too, so it is exposed here as an action
-        // instead.
+        // The row carries the details and opens the editor on tap, while the
+        // checkbox stays its own control for completion. The note toggle is a
+        // custom action instead, and Delete is Dismissible-only otherwise.
         label: [
           if (completed)
             l10n.completedItemLabel(widget.title)
@@ -2166,9 +2201,7 @@ class _TodoItemTileState extends State<_TodoItemTile> {
           if (widget.note.isNotEmpty)
             if (showNote) widget.note else l10n.note,
         ].join(', '),
-        checked: completed,
-        onTap: () => unawaited(_toggle()),
-        onLongPress: _startEditing,
+        onTap: _startEditing,
         customSemanticsActions: {
           if (widget.note.isNotEmpty)
             CustomSemanticsAction(
@@ -2178,7 +2211,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
           CustomSemanticsAction(label: l10n.delete): () =>
               unawaited(_confirmDelete()),
         },
-        excludeSemantics: true,
         child: Material(
           type: MaterialType.transparency,
           child: Padding(
@@ -2187,62 +2219,69 @@ class _TodoItemTileState extends State<_TodoItemTile> {
                 : EdgeInsets.zero,
             child: ListTile(
               onTap: _startEditing,
-              onLongPress: _startEditing,
               leading: Checkbox(
                 value: completed,
                 onChanged: (_) => unawaited(_toggle()),
               ),
-              title: Builder(
-                builder: (titleContext) => AnimatedDefaultTextStyle(
-                  duration: reduceMotion ? Duration.zero : _completionDuration,
-                  style: DefaultTextStyle.of(titleContext).style.copyWith(
-                    decoration: completed
-                        ? TextDecoration.lineThrough
-                        : TextDecoration.none,
+              title: ExcludeSemantics(
+                child: Builder(
+                  builder: (titleContext) => AnimatedDefaultTextStyle(
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : _completionDuration,
+                    style: DefaultTextStyle.of(titleContext).style.copyWith(
+                      decoration: completed
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                    ),
+                    child: Text(widget.title),
                   ),
-                  child: Text(widget.title),
                 ),
               ),
-              subtitle: _buildSubtitle(context, completed, theme),
+              subtitle: subtitle == null
+                  ? null
+                  : ExcludeSemantics(child: subtitle),
               trailing:
                   widget.dragHandle == null &&
                       widget.note.isEmpty &&
                       widget.priority == ItemPriority.none &&
                       widget.onAddSubtask == null
                   ? null
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ?widget.dragHandle,
-                        if (widget.note.isNotEmpty)
-                          IconButton(
-                            key: Key('noteToggle-${widget.itemId}'),
-                            icon: Icon(
-                              showNote ? Icons.expand_less : Icons.notes,
+                  : ExcludeSemantics(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ?widget.dragHandle,
+                          if (widget.note.isNotEmpty)
+                            IconButton(
+                              key: Key('noteToggle-${widget.itemId}'),
+                              icon: Icon(
+                                showNote ? Icons.expand_less : Icons.notes,
+                              ),
+                              tooltip: l10n.note,
+                              onPressed: widget.onToggleNote,
                             ),
-                            tooltip: l10n.note,
-                            onPressed: widget.onToggleNote,
-                          ),
-                        if (widget.priority != ItemPriority.none)
-                          Icon(
-                            _priorityIcon,
-                            key: Key('priorityMarker-${widget.itemId}'),
-                            size: 20,
-                            color: _priorityColor(
-                              theme.colorScheme,
-                            ).withValues(alpha: completed ? 0.5 : 1),
-                          ),
-                        if (widget.onAddSubtask != null)
-                          IconButton(
-                            key: Key('itemMenu-${widget.itemId}'),
-                            icon: const Icon(
-                              Icons.subdirectory_arrow_right,
+                          if (widget.priority != ItemPriority.none)
+                            Icon(
+                              _priorityIcon,
+                              key: Key('priorityMarker-${widget.itemId}'),
                               size: 20,
+                              color: _priorityColor(
+                                theme.colorScheme,
+                              ).withValues(alpha: completed ? 0.5 : 1),
                             ),
-                            tooltip: l10n.addSubtask,
-                            onPressed: widget.onAddSubtask,
-                          ),
-                      ],
+                          if (widget.onAddSubtask != null)
+                            IconButton(
+                              key: Key('itemMenu-${widget.itemId}'),
+                              icon: const Icon(
+                                Icons.subdirectory_arrow_right,
+                                size: 20,
+                              ),
+                              tooltip: l10n.addSubtask,
+                              onPressed: widget.onAddSubtask,
+                            ),
+                        ],
+                      ),
                     ),
             ),
           ),

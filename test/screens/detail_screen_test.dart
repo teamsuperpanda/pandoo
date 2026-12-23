@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -653,7 +654,7 @@ void main() {
       );
     });
 
-    testWidgets('exposes completion as a checked control, not a button', (
+    testWidgets('exposes completion on the checkbox, not a button', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -673,18 +674,61 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final incomplete = tester.getSemantics(
-        find.bySemanticsLabel('Incomplete: Milk'),
+      SemanticsNode checkbox(String title) => tester.getSemantics(
+        find.descendant(
+          of: find.widgetWithText(ListTile, title),
+          matching: find.byType(Checkbox),
+        ),
       );
+
+      final incomplete = checkbox('Milk');
       expect(incomplete.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
       expect(incomplete.hasFlag(SemanticsFlag.isChecked), isFalse);
       expect(incomplete.hasFlag(SemanticsFlag.isButton), isFalse);
-
-      final completed = tester.getSemantics(
-        find.bySemanticsLabel('Completed: Bread'),
+      expect(
+        incomplete.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
       );
+
+      final completed = checkbox('Bread');
       expect(completed.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
       expect(completed.hasFlag(SemanticsFlag.isChecked), isTrue);
+
+      final rows = tester.getSemantics(
+        find.bySemanticsLabel('Incomplete: Milk'),
+      );
+      expect(rows.hasFlag(SemanticsFlag.hasCheckedState), isFalse);
+      expect(rows.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('a screen-reader tap opens the editor without completing', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final row = tester.getSemantics(
+        find.bySemanticsLabel('Incomplete: Milk'),
+      );
+      tester.binding.pipelineOwner.semanticsOwner!.performAction(
+        row.id,
+        SemanticsAction.tap,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
       handle.dispose();
     });
 
@@ -732,43 +776,47 @@ void main() {
       );
     });
 
-    testWidgets('long press starts an inline edit and cancel keeps the item', (
-      tester,
-    ) async {
-      final item = TodoItem(text: 'Milc');
-      await mockBox.putList(
-        MockBox.createMockList(
-          'Shopping',
-          0,
-          items: [
-            item,
-            TodoItem(text: 'Bread'),
-          ],
-        ),
-      );
+    testWidgets(
+      'tapping a row starts an inline edit and cancel keeps the item',
+      (tester) async {
+        final item = TodoItem(text: 'Milc');
+        await mockBox.putList(
+          MockBox.createMockList(
+            'Shopping',
+            0,
+            items: [
+              item,
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        );
 
-      await tester.pumpWidget(
-        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Milc'));
+        await tester.pumpAndSettle();
 
-      final editField = find.byKey(Key('editItemField-${item.id}'));
-      expect(editField, findsOneWidget);
+        final editField = find.byKey(Key('editItemField-${item.id}'));
+        expect(editField, findsOneWidget);
 
-      await tester.enterText(editField, 'Milk');
-      await tester.tap(find.byTooltip('Cancel'));
-      await tester.pumpAndSettle();
+        await tester.enterText(editField, 'Milk');
+        await tester.tap(find.byTooltip('Cancel'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Milc'), findsOneWidget);
-      expect(
-        find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
-        findsNothing,
-      );
-      expect(StorageService().getList('Shopping')!.items.first.text, 'Milc');
-    });
+        expect(find.text('Milc'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(ListTile),
+            matching: find.text('Milk'),
+          ),
+          findsNothing,
+        );
+        expect(StorageService().getList('Shopping')!.items.first.text, 'Milc');
+      },
+    );
 
     testWidgets('editing an item saves the text and keeps completion', (
       tester,
@@ -787,7 +835,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
+      await tester.tap(find.text('Milc'));
       await tester.pumpAndSettle();
 
       await tester.enterText(
@@ -821,7 +869,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
+      await tester.tap(find.text('Milc'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editItemField-${item.id}')),
@@ -982,7 +1030,9 @@ void main() {
       expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
     });
 
-    testWidgets('rapid checkbox taps are not ignored', (tester) async {
+    testWidgets('two checkbox taps before a rebuild toggle back', (
+      tester,
+    ) async {
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
@@ -993,8 +1043,40 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(Checkbox));
-      await tester.pump();
       await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+    });
+
+    testWidgets('a second tap during a slow completion write toggles back', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      final gate = Completer<void>();
+      mockBox.putGate = gate;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      gate.complete();
+      mockBox.putGate = null;
       await tester.pumpAndSettle();
 
       expect(
@@ -1192,7 +1274,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1225,7 +1307,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1250,7 +1332,7 @@ void main() {
 
       expect(find.byKey(Key('dueDateLabel-${item.id}')), findsOneWidget);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1304,7 +1386,7 @@ void main() {
       await pumpDetail(tester);
       mockBox.putError = StateError('disk full');
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1356,7 +1438,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -1382,7 +1464,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('priorityButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1706,7 +1788,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editNoteField-${item.id}')),
@@ -1732,7 +1814,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editNoteField-${item.id}')),
@@ -1762,7 +1844,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       expect(find.byKey(Key('editNoteField-${item.id}')), findsOneWidget);
       await tester.enterText(find.byKey(Key('editNoteField-${item.id}')), '');
@@ -2023,7 +2105,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editTagsField-${item.id}')),
@@ -2054,7 +2136,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -2161,7 +2243,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editTagsField-${item.id}')),
@@ -2186,7 +2268,7 @@ void main() {
 
       final tooLong = 'x' * (maxTagLength + 1);
       final field = find.byKey(Key('editTagsField-${item.id}'));
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(field, tooLong);
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -2678,7 +2760,7 @@ void main() {
       await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Water the plants'));
+      await tester.tap(find.text('Water the plants'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('repeatButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -2728,7 +2810,7 @@ void main() {
       await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Water the plants'));
+      await tester.tap(find.text('Water the plants'));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('repeatButton-${item.id}')), findsNothing);
@@ -2742,7 +2824,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Kitchen'));
+      await tester.tap(find.text('Kitchen'));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('repeatButton-${child.id}')), findsNothing);
