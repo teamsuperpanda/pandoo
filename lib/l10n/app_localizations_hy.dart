@@ -257,6 +257,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get deepLinkInvalid => 'Սա Pandoo-ի հղում չէ';
 
   @override
+  String get backup => 'Պահուստային պատճեն';
+
+  @override
   String get exportBackup => 'Արտահանել պահուստային պատճենը';
 
   @override

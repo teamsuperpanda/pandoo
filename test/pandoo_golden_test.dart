@@ -49,9 +49,7 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
   );
 }
 
-/// Hosts the sheet behind a button so the goldens capture the real
-/// `showModalBottomSheet` route, including its surface and drag handle.
-Widget _buildSettingsSheet({required ThemeMode themeMode}) {
+Widget _buildSettingsScreen({required ThemeMode themeMode}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light(),
@@ -59,31 +57,16 @@ Widget _buildSettingsSheet({required ThemeMode themeMode}) {
     themeMode: themeMode,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Builder(
-      builder: (context) => Scaffold(
-        body: Center(
-          child: TextButton(
-            onPressed: () => showModalBottomSheet<void>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (context) => const SettingsSheet(),
-            ),
-            child: const Text('Open settings'),
-          ),
-        ),
-      ),
-    ),
+    home: const SettingsScreen(),
   );
 }
 
-Future<void> _pumpSettingsSheet(
+Future<void> _pumpSettingsScreen(
   WidgetTester tester,
   ThemeMode themeMode,
 ) async {
-  await tester.pumpWidget(_buildSettingsSheet(themeMode: themeMode));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Open settings'));
+  _usePlatformBrightness(tester, themeMode);
+  await tester.pumpWidget(_buildSettingsScreen(themeMode: themeMode));
   await tester.pumpAndSettle();
 }
 
@@ -449,26 +432,26 @@ void main() {
         );
       });
 
-      testWidgets('settings_sheet', (tester) async {
+      testWidgets('settings_screen', (tester) async {
         await setViewport(tester);
 
-        await _pumpSettingsSheet(tester, ThemeMode.light);
+        await _pumpSettingsScreen(tester, ThemeMode.light);
 
         await expectLater(
-          find.byType(BottomSheet),
-          matchesGoldenFile('$_goldenDir/$deviceName/raw/settings_sheet.png'),
+          find.byType(SettingsScreen),
+          matchesGoldenFile('$_goldenDir/$deviceName/raw/settings_screen.png'),
         );
       });
 
-      testWidgets('settings_sheet_dark', (tester) async {
+      testWidgets('settings_screen_dark', (tester) async {
         await setViewport(tester);
 
-        await _pumpSettingsSheet(tester, ThemeMode.dark);
+        await _pumpSettingsScreen(tester, ThemeMode.dark);
 
         await expectLater(
-          find.byType(BottomSheet),
+          find.byType(SettingsScreen),
           matchesGoldenFile(
-            '$_goldenDir/$deviceName/raw/settings_sheet_dark.png',
+            '$_goldenDir/$deviceName/raw/settings_screen_dark.png',
           ),
         );
       });

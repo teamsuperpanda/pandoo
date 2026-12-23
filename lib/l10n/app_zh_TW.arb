@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "沒有名為「{name}」的清單",
     "deepLinkItemNotFound": "該項目已不在「{name}」中",
     "deepLinkInvalid": "這不是 Pandoo 連結",
+    "backup": "備份",
     "exportBackup": "匯出備份",
     "backupSavedTitle": "備份已儲存",
     "backupSavedMessage": "已儲存至 {path}",

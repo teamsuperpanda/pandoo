@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "\"{name}\" የሚባል ዝርዝር የለም",
     "deepLinkItemNotFound": "ይህ ንጥል ከእንግዲህ በ\"{name}\" ውስጥ የለም",
     "deepLinkInvalid": "ይህ የPandoo አገናኝ አይደለም",
+    "backup": "ምትኬ",
     "exportBackup": "ምትኬ ላክ",
     "backupSavedTitle": "ምትኬ ተቀምጧል",
     "backupSavedMessage": "ወደ {path} ተቀምጧል",

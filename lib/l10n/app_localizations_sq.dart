@@ -256,6 +256,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get deepLinkInvalid => 'Kjo nuk është një lidhje Pandoo';
 
   @override
+  String get backup => 'Kopje rezervë';
+
+  @override
   String get exportBackup => 'Eksporto kopjen rezervë';
 
   @override

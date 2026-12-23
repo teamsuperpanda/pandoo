@@ -111,12 +111,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   void _openSettings(BuildContext context) {
-    unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (context) => const SettingsSheet(),
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => const SettingsScreen(),
+        settings: const RouteSettings(name: '/settings'),
       ),
     );
   }

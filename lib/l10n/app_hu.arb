@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Nincs \"{name}\" nevű lista",
     "deepLinkItemNotFound": "Ez az elem már nincs a(z) \"{name}\" listában",
     "deepLinkInvalid": "Ez nem Pandoo-hivatkozás",
+    "backup": "Biztonsági mentés",
     "exportBackup": "Biztonsági másolat exportálása",
     "backupSavedTitle": "Biztonsági másolat mentve",
     "backupSavedMessage": "Mentve: {path}",

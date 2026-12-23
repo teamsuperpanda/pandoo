@@ -256,6 +256,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get deepLinkInvalid => 'Itu bukan tautan Pandoo';
 
   @override
+  String get backup => 'Cadangan';
+
+  @override
   String get exportBackup => 'Ekspor cadangan';
 
   @override

@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "فهرستی با نام \"{name}\" وجود ندارد",
     "deepLinkItemNotFound": "این مورد دیگر در \"{name}\" نیست",
     "deepLinkInvalid": "این پیوند Pandoo نیست",
+    "backup": "پشتیبان‌گیری",
     "exportBackup": "خروجی نسخه پشتیبان",
     "backupSavedTitle": "نسخه پشتیبان ذخیره شد",
     "backupSavedMessage": "در {path} ذخیره شد",

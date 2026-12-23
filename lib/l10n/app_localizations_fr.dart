@@ -258,6 +258,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -896,6 +899,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -1532,6 +1538,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
+
+  @override
+  String get backup => 'Sauvegarde';
 
   @override
   String get exportBackup => 'Exporter la sauvegarde';

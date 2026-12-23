@@ -27,6 +27,7 @@ void main() {
       ),
     );
 
+    expect(find.text('Backup'), findsOneWidget);
     expect(find.text('Encrypt export'), findsOneWidget);
     expect(find.text('Export backup'), findsOneWidget);
     expect(find.text('Import backup'), findsOneWidget);

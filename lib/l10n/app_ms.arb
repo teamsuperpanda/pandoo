@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Tiada senarai bernama \"{name}\"",
     "deepLinkItemNotFound": "Item tersebut tiada lagi dalam \"{name}\"",
     "deepLinkInvalid": "Itu bukan pautan Pandoo",
+    "backup": "Sandaran",
     "exportBackup": "Eksport sandaran",
     "backupSavedTitle": "Sandaran disimpan",
     "backupSavedMessage": "Disimpan ke {path}",

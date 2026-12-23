@@ -256,6 +256,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get deepLinkInvalid => 'Ovo nije Pandoo poveznica';
 
   @override
+  String get backup => 'Sigurnosna kopija';
+
+  @override
   String get exportBackup => 'Izvezi sigurnosnu kopiju';
 
   @override

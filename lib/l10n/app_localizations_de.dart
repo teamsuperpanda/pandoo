@@ -260,6 +260,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deepLinkInvalid => 'Das ist kein Pandoo-Link';
 
   @override
+  String get backup => 'Sicherung';
+
+  @override
   String get exportBackup => 'Sicherung exportieren';
 
   @override

@@ -256,6 +256,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deepLinkInvalid => 'Tämä ei ole Pandoo-linkki';
 
   @override
+  String get backup => 'Varmuuskopio';
+
+  @override
   String get exportBackup => 'Vie varmuuskopio';
 
   @override

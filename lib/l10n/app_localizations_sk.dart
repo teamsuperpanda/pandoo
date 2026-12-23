@@ -256,6 +256,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get deepLinkInvalid => 'Toto nie je odkaz Pandoo';
 
   @override
+  String get backup => 'Záloha';
+
+  @override
   String get exportBackup => 'Exportovať zálohu';
 
   @override

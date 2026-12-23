@@ -256,6 +256,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get deepLinkInvalid => 'Энэ Pandoo холбоос биш';
 
   @override
+  String get backup => 'Нөөц хуулбар';
+
+  @override
   String get exportBackup => 'Нөөц хуулбарыг экспортлох';
 
   @override

@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Няма списък с име \"{name}\"",
     "deepLinkItemNotFound": "Този елемент вече не е в \"{name}\"",
     "deepLinkInvalid": "Това не е връзка към Pandoo",
+    "backup": "Резервно копие",
     "exportBackup": "Експортирай резервно копие",
     "backupSavedTitle": "Резервното копие е запазено",
     "backupSavedMessage": "Запазено в {path}",

@@ -257,6 +257,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deepLinkInvalid => 'Ez nem Pandoo-hivatkozás';
 
   @override
+  String get backup => 'Biztonsági mentés';
+
+  @override
   String get exportBackup => 'Biztonsági másolat exportálása';
 
   @override

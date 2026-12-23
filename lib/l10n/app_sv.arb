@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Ingen lista med namnet \"{name}\"",
     "deepLinkItemNotFound": "Det objektet finns inte längre i \"{name}\"",
     "deepLinkInvalid": "Det är inte en Pandoo-länk",
+    "backup": "Säkerhetskopia",
     "exportBackup": "Exportera säkerhetskopia",
     "backupSavedTitle": "Säkerhetskopia sparad",
     "backupSavedMessage": "Sparad i {path}",

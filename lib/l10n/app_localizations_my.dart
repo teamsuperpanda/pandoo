@@ -258,6 +258,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get deepLinkInvalid => '၎င်းသည် Pandoo လင့်ခ် မဟုတ်ပါ';
 
   @override
+  String get backup => 'အရန်သိမ်းဆည်းမှု';
+
+  @override
   String get exportBackup => 'အရန်ကူးချက် တင်ပို့ရန်';
 
   @override

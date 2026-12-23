@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "\"{name}\" అనే జాబితా లేదు",
     "deepLinkItemNotFound": "ఆ అంశం ఇప్పుడు \"{name}\" లో లేదు",
     "deepLinkInvalid": "ఇది Pandoo లింక్ కాదు",
+    "backup": "బ్యాకప్",
     "exportBackup": "బ్యాకప్ ఎగుమతి చేయి",
     "backupSavedTitle": "బ్యాకప్ సేవ్ అయింది",
     "backupSavedMessage": "{path} లో సేవ్ అయింది",

@@ -253,6 +253,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get deepLinkInvalid => 'ይህ የPandoo አገናኝ አይደለም';
 
   @override
+  String get backup => 'ምትኬ';
+
+  @override
   String get exportBackup => 'ምትኬ ላክ';
 
   @override

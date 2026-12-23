@@ -254,6 +254,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deepLinkInvalid => 'Đó không phải liên kết Pandoo';
 
   @override
+  String get backup => 'Sao lưu';
+
+  @override
   String get exportBackup => 'Xuất bản sao lưu';
 
   @override

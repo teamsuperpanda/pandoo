@@ -253,6 +253,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -883,6 +886,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get backup => 'Backup';
 
   @override
   String get exportBackup => 'Export backup';
@@ -1517,6 +1523,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -2147,6 +2156,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get backup => 'Backup';
 
   @override
   String get exportBackup => 'Export backup';
@@ -2781,6 +2793,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -3413,6 +3428,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -4043,6 +4061,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get deepLinkInvalid => 'That is not a Pandoo link';
+
+  @override
+  String get backup => 'Backup';
 
   @override
   String get exportBackup => 'Export backup';

@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Không có danh sách nào tên \"{name}\"",
     "deepLinkItemNotFound": "Mục đó không còn trong \"{name}\"",
     "deepLinkInvalid": "Đó không phải liên kết Pandoo",
+    "backup": "Sao lưu",
     "exportBackup": "Xuất bản sao lưu",
     "backupSavedTitle": "Đã lưu bản sao lưu",
     "backupSavedMessage": "Đã lưu vào {path}",

@@ -252,6 +252,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deepLinkInvalid => '这不是 Pandoo 链接';
 
   @override
+  String get backup => '备份';
+
+  @override
   String get exportBackup => '导出备份';
 
   @override
@@ -874,6 +877,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get deepLinkInvalid => '这不是 Pandoo 链接';
+
+  @override
+  String get backup => '备份';
 
   @override
   String get exportBackup => '导出备份';
@@ -1500,6 +1506,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get deepLinkInvalid => '這不是 Pandoo 連結';
 
   @override
+  String get backup => '備份';
+
+  @override
   String get exportBackup => '匯出備份';
 
   @override
@@ -2122,6 +2131,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get deepLinkInvalid => '這不是 Pandoo 連結';
+
+  @override
+  String get backup => '備份';
 
   @override
   String get exportBackup => '匯出備份';

@@ -257,6 +257,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get deepLinkInvalid => 'Това не е връзка към Pandoo';
 
   @override
+  String get backup => 'Резервно копие';
+
+  @override
   String get exportBackup => 'Експортирай резервно копие';
 
   @override

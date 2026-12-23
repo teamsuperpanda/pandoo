@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "ไม่มีรายการชื่อ \"{name}\"",
     "deepLinkItemNotFound": "รายการย่อยนั้นไม่อยู่ใน \"{name}\" แล้ว",
     "deepLinkInvalid": "นี่ไม่ใช่ลิงก์ Pandoo",
+    "backup": "สำรองข้อมูล",
     "exportBackup": "ส่งออกข้อมูลสำรอง",
     "backupSavedTitle": "บันทึกข้อมูลสำรองแล้ว",
     "backupSavedMessage": "บันทึกไปที่ {path} แล้ว",

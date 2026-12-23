@@ -258,6 +258,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get deepLinkInvalid => 'Dat is geen Pandoo-link';
 
   @override
+  String get backup => 'Back-up';
+
+  @override
   String get exportBackup => 'Back-up exporteren';
 
   @override

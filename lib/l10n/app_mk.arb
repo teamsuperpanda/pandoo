@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Нема листа со име \"{name}\"",
     "deepLinkItemNotFound": "Оваа ставка веќе не е во \"{name}\"",
     "deepLinkInvalid": "Ова не е врска на Pandoo",
+    "backup": "Резервна копија",
     "exportBackup": "Извези резервна копија",
     "backupSavedTitle": "Резервната копија е зачувана",
     "backupSavedMessage": "Зачувано во {path}",

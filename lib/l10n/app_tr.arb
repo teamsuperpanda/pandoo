@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "\"{name}\" adlı liste yok",
     "deepLinkItemNotFound": "Bu öğe artık \"{name}\" içinde değil",
     "deepLinkInvalid": "Bu bir Pandoo bağlantısı değil",
+    "backup": "Yedek",
     "exportBackup": "Yedeği dışa aktar",
     "backupSavedTitle": "Yedek kaydedildi",
     "backupSavedMessage": "{path} konumuna kaydedildi",

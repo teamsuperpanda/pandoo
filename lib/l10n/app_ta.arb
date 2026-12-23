@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "\"{name}\" என்ற பட்டியல் இல்லை",
     "deepLinkItemNotFound": "அந்த உருப்படி இப்போது \"{name}\" இல் இல்லை",
     "deepLinkInvalid": "இது Pandoo இணைப்பு அல்ல",
+    "backup": "காப்புப்பிரதி",
     "exportBackup": "காப்புப்பிரதியை ஏற்றுமதி செய்",
     "backupSavedTitle": "காப்புப்பிரதி சேமிக்கப்பட்டது",
     "backupSavedMessage": "{path} இல் சேமிக்கப்பட்டது",

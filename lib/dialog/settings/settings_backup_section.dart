@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
+import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/l10n.dart';
 
 /// Backup controls: encryption toggle plus the export and import actions.
@@ -28,46 +30,62 @@ class SettingsBackupSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsSection(
+      title: l10n.backup,
       children: [
         SwitchListTile(
-          contentPadding: EdgeInsets.zero,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.gapMd,
+          ),
           title: Text(l10n.encryptExport),
           subtitle: Text(l10n.encryptExportWarning),
           value: encryptExport,
           onChanged: onEncryptExportChanged,
         ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: exporting
-              ? const _TileSpinner()
-              : const Icon(Icons.save_alt),
-          title: Text(l10n.exportBackup),
-          onTap: exporting ? null : onExportBackup,
+        settingsDivider(context),
+        _BackupActionTile(
+          icon: Icons.save_alt,
+          label: l10n.exportBackup,
+          busy: exporting,
+          onTap: onExportBackup,
         ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: importing
-              ? const _TileSpinner()
-              : const Icon(Icons.file_open),
-          title: Text(l10n.importBackup),
-          onTap: importing ? null : onImportBackup,
+        settingsDivider(context),
+        _BackupActionTile(
+          icon: Icons.file_open,
+          label: l10n.importBackup,
+          busy: importing,
+          onTap: onImportBackup,
         ),
       ],
     );
   }
 }
 
-class _TileSpinner extends StatelessWidget {
-  const _TileSpinner();
+class _BackupActionTile extends StatelessWidget {
+  const _BackupActionTile({
+    required this.icon,
+    required this.label,
+    required this.busy,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool busy;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox.square(
-      dimension: 24,
-      child: CircularProgressIndicator(strokeWidth: 2),
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gapMd),
+      leading: busy
+          ? const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Icon(icon),
+      title: Text(label),
+      onTap: busy ? null : onTap,
     );
   }
 }

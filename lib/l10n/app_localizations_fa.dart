@@ -254,6 +254,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get deepLinkInvalid => 'این پیوند Pandoo نیست';
 
   @override
+  String get backup => 'پشتیبان‌گیری';
+
+  @override
   String get exportBackup => 'خروجی نسخه پشتیبان';
 
   @override

@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "لا توجد قائمة باسم \"{name}\"",
     "deepLinkItemNotFound": "هذا العنصر لم يعد موجودًا في \"{name}\"",
     "deepLinkInvalid": "هذا ليس رابط Pandoo",
+    "backup": "نسخة احتياطية",
     "exportBackup": "تصدير النسخة الاحتياطية",
     "backupSavedTitle": "تم حفظ النسخة الاحتياطية",
     "backupSavedMessage": "تم الحفظ في {path}",

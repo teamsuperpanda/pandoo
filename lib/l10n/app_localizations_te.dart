@@ -256,6 +256,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deepLinkInvalid => 'ఇది Pandoo లింక్ కాదు';
 
   @override
+  String get backup => 'బ్యాకప్';
+
+  @override
   String get exportBackup => 'బ్యాకప్ ఎగుమతి చేయి';
 
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/l10n.dart';
 
@@ -21,32 +22,51 @@ class SettingsOtherSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_animationSection(context), _aboutSection(context)],
+    );
+  }
+
+  Widget _animationSection(BuildContext context) {
+    final l10n = context.l10n;
+    return SettingsSection(
+      title: l10n.animateAddButton,
       children: [
-        SettingsSectionHeader(l10n.animateAddButton),
         Semantics(
           button: true,
           label: l10n.animateAddButton,
           child: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.gapMd,
+            ),
             title: Text(l10n.animateAddButton),
             value: fabAnimation,
             onChanged: onFabAnimationChanged,
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _aboutSection(BuildContext context) {
+    final l10n = context.l10n;
+    return SettingsSection(
+      title: l10n.appTitle,
+      children: [
         _SectionLinkTile(
           icon: Icons.notifications_outlined,
           label: l10n.notificationPermissionTitle,
           onTap: onOpenNotifications,
         ),
+        settingsDivider(context),
         _SectionLinkTile(
           icon: Icons.new_releases_outlined,
           label: l10n.whatsNew,
           onTap: onOpenWhatsNew,
         ),
+        settingsDivider(context),
         _SectionLinkTile(
           icon: Icons.info_outline,
           label: l10n.about,
@@ -71,7 +91,7 @@ class _SectionLinkTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gapMd),
       leading: Icon(icon),
       title: Text(label),
       onTap: onTap,

@@ -257,6 +257,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deepLinkInvalid => 'Ese no es un enlace de Pandoo';
 
   @override
+  String get backup => 'Copia de seguridad';
+
+  @override
   String get exportBackup => 'Exportar copia de seguridad';
 
   @override
@@ -893,6 +896,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get deepLinkInvalid => 'Ese no es un enlace de Pandoo';
+
+  @override
+  String get backup => 'Copia de seguridad';
 
   @override
   String get exportBackup => 'Exportar copia de seguridad';

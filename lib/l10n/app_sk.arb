@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Neexistuje zoznam s názvom \"{name}\"",
     "deepLinkItemNotFound": "Táto položka už nie je v zozname \"{name}\"",
     "deepLinkInvalid": "Toto nie je odkaz Pandoo",
+    "backup": "Záloha",
     "exportBackup": "Exportovať zálohu",
     "backupSavedTitle": "Záloha uložená",
     "backupSavedMessage": "Uložené do {path}",

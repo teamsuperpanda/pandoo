@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Ez dago \"{name}\" izeneko zerrendarik",
     "deepLinkItemNotFound": "Elementu hori ez dago jada \"{name}\" zerrendan",
     "deepLinkInvalid": "Hori ez da Pandoo esteka",
+    "backup": "Segurtasun-kopia",
     "exportBackup": "Esportatu babeskopia",
     "backupSavedTitle": "Babeskopia gorde da",
     "backupSavedMessage": "Hona gorde da: {path}",

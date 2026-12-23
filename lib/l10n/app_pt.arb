@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Não existe nenhuma lista com o nome \"{name}\"",
     "deepLinkItemNotFound": "Esse item já não está em \"{name}\"",
     "deepLinkInvalid": "Isto não é uma ligação do Pandoo",
+    "backup": "Cópia de segurança",
     "exportBackup": "Exportar cópia de segurança",
     "backupSavedTitle": "Cópia de segurança guardada",
     "backupSavedMessage": "Guardada em {path}",

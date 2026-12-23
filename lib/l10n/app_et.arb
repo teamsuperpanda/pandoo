@@ -185,6 +185,7 @@
     "deepLinkListNotFound": "Loendit nimega \"{name}\" pole",
     "deepLinkItemNotFound": "See üksus ei ole enam loendis \"{name}\"",
     "deepLinkInvalid": "See pole Pandoo link",
+    "backup": "Varukoopia",
     "exportBackup": "Ekspordi varukoopia",
     "backupSavedTitle": "Varukoopia salvestatud",
     "backupSavedMessage": "Salvestatud asukohta {path}",

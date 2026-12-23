@@ -644,6 +644,12 @@ abstract class AppLocalizations {
   /// **'That is not a Pandoo link'**
   String get deepLinkInvalid;
 
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
   /// No description provided for @exportBackup.
   ///
   /// In en, this message translates to:

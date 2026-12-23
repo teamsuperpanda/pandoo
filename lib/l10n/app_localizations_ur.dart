@@ -255,6 +255,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deepLinkInvalid => 'یہ Pandoo لنک نہیں ہے';
 
   @override
+  String get backup => 'بیک اپ';
+
+  @override
   String get exportBackup => 'بیک اپ برآمد کریں';
 
   @override

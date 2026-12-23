@@ -36,14 +36,15 @@ pandoo/
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
 │   │   ├── notification_permission_dialog.dart # Due reminder permission explanation
-│   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
-│   │   └── settings/                # Settings bottom sheet pieces
-│   │       ├── settings_section.dart        # Section heading and shared field padding
-│   │       ├── settings_theme_section.dart  # Accent picker
-│   │       ├── settings_language_section.dart # Language picker
-│   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
+│   │   ├── settings.dart            # Settings screen: state, persistence, sections
+│   │   └── settings/                # Settings screen pieces
+│   │       ├── settings_section.dart        # Titled card group and row divider
+│   │       ├── settings_theme_section.dart  # Accent swatch grid
+│   │       ├── settings_language_section.dart # Language row and picker dialog
+│   │       ├── language_picker_dialog.dart  # Searchable language picker
+│   │       ├── settings_backup_section.dart # Backup header, encrypt, export and import
 │   │       ├── settings_widget_section.dart # Home-screen widget source picker
-│   │       ├── settings_other_section.dart  # FAB animation and About
+│   │       ├── settings_other_section.dart  # FAB animation, What's new and About
 │   │       ├── passphrase_dialog.dart       # Backup passphrase prompt
 │   │       └── import_preview_dialog.dart   # Import preview and mode choice
 │   ├── l10n/               # 75 ARB files, the committed generated
@@ -249,7 +250,7 @@ The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
-so an earlier backup is never overwritten. The settings sheet exposes it as
+so an earlier backup is never overwritten. The settings screen exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
 and shows the path in a snackbar (or an error snackbar if writing or sharing
 fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
@@ -315,8 +316,9 @@ unstyled list renders no badge, so the default look is unchanged. The card menu
 and the create flow open `ListStyleDialog` to pick an icon, an emoji or one of
 the app accent colours, and the foreground of the badge is chosen from the
 colour's luminance so it stays readable in both themes.
-Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
-dialog, so a searchable language list fits.
+Settings open as a full-screen page pushed with `MaterialPageRoute`. The page
+groups its controls into rounded, titled section cards; the accent picker is a
+swatch grid and the language row opens a separate searchable picker dialog.
 
 The app runs in every orientation. From `twoPaneBreakpoint` (840 logical
 pixels, `core/layout/app_layout.dart`) upward the home screen stops pushing the
@@ -325,7 +327,7 @@ instead: `ShowLists` calls back in place of `Navigator.push`, and the opened
 list is addressed by its stable id so a rename keeps the pane open.
 `DetailScreen` renders without a `Scaffold` or back button when `embedded` is
 set. On a single-pane screen a wide layout still caps a column of content at
-`maxContentWidth` (600) through `ContentWidth`, and the settings sheet keeps
+`maxContentWidth` (600) through `ContentWidth`, and the settings page keeps
 its safe area. Both layouts resize with the on-screen keyboard.
 
 The home screen app bar opens the agenda: a Today tab listing every open item
@@ -440,7 +442,7 @@ builds the document and writes it through an injectable `WidgetSnapshotSink`:
 stores list data; it only formats the document and forwards taps.
 
 The widget shows the list named by `Settings.widgetListName`, or Today when
-that is null. The settings sheet's widget section sets it; a renamed or deleted
+that is null. The settings screen's widget section sets it; a renamed or deleted
 list falls back to Today and clears the stored name after the fallback write,
 so a failure to clear the setting never loses the snapshot. The document is
 rewritten on start, on any list or settings change, and when the app resumes,
@@ -590,7 +592,7 @@ reminder is armed in the same pass.
 - `screens/` - full screens, compose widgets and may use services.
 - `widgets/` - reusable components; no direct service access except the shared
   list actions that the screen wires in. Never import a screen.
-- `dialog/` - modal dialogs; may read and write settings.
+- `dialog/` - modal dialogs and the settings screen; may read and write settings.
 - `services/` - singleton Hive access, exposing `ValueListenable`.
 - `models/` - Hive models and adapters, no app-layer dependencies.
 - `core/` - cross-cutting theme and spacing tokens, list ordering, deep link
@@ -761,7 +763,7 @@ row here when that feature lands.
 Named routes are tracked as v3 work rather than implemented here. Lists already
 carry stable ids and schema migrations are in place (see 5.2).
 
-Backup export ships from the settings sheet (see 3.2). Import and the in-app
+Backup export ships from the settings screen (see 3.2). Import and the in-app
 restore flow are future work.
 
 ## 11. Project Identification

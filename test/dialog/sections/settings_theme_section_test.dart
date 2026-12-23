@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/dialog/settings/settings_theme_section.dart';
@@ -20,41 +21,73 @@ void main() {
     );
   }
 
-  testWidgets('shows the theme header and accent picker without a theme mode', (
+  testWidgets('shows the theme header and accent swatches without a mode', (
     tester,
   ) async {
     await tester.pumpWidget(buildSection());
 
     expect(find.text('Theme'), findsOneWidget);
-    expect(find.byKey(const ValueKey('accent-green')), findsOneWidget);
+    for (final accent in AppAccent.values) {
+      expect(find.byKey(ValueKey('accent-${accent.name}')), findsOneWidget);
+    }
+    expect(find.byType(DropdownButtonFormField<AppAccent>), findsNothing);
     expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
     expect(find.text('System'), findsNothing);
     expect(find.text('Light'), findsNothing);
     expect(find.text('Dark'), findsNothing);
   });
 
-  testWidgets('renders the stored accent', (tester) async {
+  testWidgets('marks only the stored accent as selected', (tester) async {
     await tester.pumpWidget(buildSection(accent: AppAccent.blue));
 
-    final field = tester.widget<DropdownButtonFormField<AppAccent>>(
-      find.byType(DropdownButtonFormField<AppAccent>),
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('accent-blue')),
+        matching: find.byIcon(Icons.check),
+      ),
+      findsOneWidget,
     );
-    expect(field.initialValue, AppAccent.blue);
-    expect(find.text('Blue'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('accent-green')),
+        matching: find.byIcon(Icons.check),
+      ),
+      findsNothing,
+    );
   });
 
-  testWidgets('shows the accent and reports a new choice', (tester) async {
+  testWidgets('reports a new accent choice', (tester) async {
     AppAccent? selected;
 
     await tester.pumpWidget(buildSection(onAccentChanged: (a) => selected = a));
 
-    expect(find.byKey(const ValueKey('accent-green')), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('accent-green')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Blue').last);
-    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('accent-blue')));
+    await tester.pump();
 
     expect(selected, AppAccent.blue);
+  });
+
+  testWidgets('exposes labelled swatches with 48 dp touch targets', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(buildSection(accent: AppAccent.purple));
+
+    for (final label in ['Green', 'Blue', 'Purple', 'Orange']) {
+      expect(find.bySemanticsLabel(label), findsOneWidget);
+    }
+    for (final accent in AppAccent.values) {
+      final size = tester.getSize(
+        find.byKey(ValueKey('accent-${accent.name}')),
+      );
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+    }
+    final selected = tester.getSemantics(find.bySemanticsLabel('Purple'));
+    expect(
+      selected.getSemanticsData().hasFlag(SemanticsFlag.isSelected),
+      isTrue,
+    );
+    handle.dispose();
   });
 }
