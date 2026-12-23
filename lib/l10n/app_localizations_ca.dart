@@ -258,6 +258,12 @@ class AppLocalizationsCa extends AppLocalizations {
   String get deepLinkInvalid => 'Aquest no és un enllaç de Pandoo';
 
   @override
+  String get backup => 'Còpia de seguretat';
+
+  @override
+  String get storageUsed => 'Emmagatzematge utilitzat';
+
+  @override
   String get exportBackup => 'Exporta la còpia de seguretat';
 
   @override

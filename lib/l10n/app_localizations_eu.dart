@@ -256,6 +256,12 @@ class AppLocalizationsEu extends AppLocalizations {
   String get deepLinkInvalid => 'Hori ez da Pandoo esteka';
 
   @override
+  String get backup => 'Segurtasun-kopia';
+
+  @override
+  String get storageUsed => 'Erabilitako biltegiratzea';
+
+  @override
   String get exportBackup => 'Esportatu babeskopia';
 
   @override

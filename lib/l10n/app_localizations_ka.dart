@@ -256,6 +256,12 @@ class AppLocalizationsKa extends AppLocalizations {
   String get deepLinkInvalid => 'ეს არ არის Pandoo-ს ბმული';
 
   @override
+  String get backup => 'სარეზერვო ასლი';
+
+  @override
+  String get storageUsed => 'გამოყენებული საცავი';
+
+  @override
   String get exportBackup => 'სარეზერვო ასლის ექსპორტი';
 
   @override

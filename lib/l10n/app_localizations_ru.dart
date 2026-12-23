@@ -256,6 +256,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deepLinkInvalid => 'Это не ссылка Pandoo';
 
   @override
+  String get backup => 'Резервная копия';
+
+  @override
+  String get storageUsed => 'Используемое хранилище';
+
+  @override
   String get exportBackup => 'Экспортировать резервную копию';
 
   @override

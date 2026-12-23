@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "\"{name}\" အမည်ရှိ စာရင်း မရှိပါ",
     "deepLinkItemNotFound": "ထိုအရာသည် \"{name}\" တွင် မရှိတော့ပါ",
     "deepLinkInvalid": "၎င်းသည် Pandoo လင့်ခ် မဟုတ်ပါ",
+    "backup": "အရန်သိမ်းဆည်းမှု",
+    "storageUsed": "အသုံးပြုထားသော သိုလှောင်မှု",
     "exportBackup": "အရန်ကူးချက် တင်ပို့ရန်",
     "backupSavedTitle": "အရန်ကူးချက် သိမ်းဆည်းပြီးပါပြီ",
     "backupSavedMessage": "{path} သို့ သိမ်းဆည်းပြီးပါပြီ",

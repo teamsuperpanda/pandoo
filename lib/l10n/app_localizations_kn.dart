@@ -257,6 +257,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get deepLinkInvalid => 'ಇದು Pandoo ಲಿಂಕ್ ಅಲ್ಲ';
 
   @override
+  String get backup => 'ಬ್ಯಾಕಪ್';
+
+  @override
+  String get storageUsed => 'ಬಳಸಿದ ಸಂಗ್ರಹಣೆ';
+
+  @override
   String get exportBackup => 'ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಾಡಿ';
 
   @override

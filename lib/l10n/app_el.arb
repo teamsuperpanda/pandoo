@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "Δεν υπάρχει λίστα με όνομα \"{name}\"",
     "deepLinkItemNotFound": "Το στοιχείο δεν βρίσκεται πλέον στη λίστα \"{name}\"",
     "deepLinkInvalid": "Αυτός δεν είναι σύνδεσμος του Pandoo",
+    "backup": "Αντίγραφο ασφαλείας",
+    "storageUsed": "Χρησιμοποιούμενος χώρος",
     "exportBackup": "Εξαγωγή αντιγράφου ασφαλείας",
     "backupSavedTitle": "Το αντίγραφο ασφαλείας αποθηκεύτηκε",
     "backupSavedMessage": "Αποθηκεύτηκε στο {path}",

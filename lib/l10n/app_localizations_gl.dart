@@ -256,6 +256,12 @@ class AppLocalizationsGl extends AppLocalizations {
   String get deepLinkInvalid => 'Esa non é unha ligazón de Pandoo';
 
   @override
+  String get backup => 'Copia de seguridade';
+
+  @override
+  String get storageUsed => 'Almacenamento usado';
+
+  @override
   String get exportBackup => 'Exportar a copia de seguridade';
 
   @override

@@ -260,6 +260,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get deepLinkInvalid => 'Αυτός δεν είναι σύνδεσμος του Pandoo';
 
   @override
+  String get backup => 'Αντίγραφο ασφαλείας';
+
+  @override
+  String get storageUsed => 'Χρησιμοποιούμενος χώρος';
+
+  @override
   String get exportBackup => 'Εξαγωγή αντιγράφου ασφαλείας';
 
   @override

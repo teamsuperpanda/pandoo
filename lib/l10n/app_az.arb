@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "\"{name}\" adlı siyahı yoxdur",
     "deepLinkItemNotFound": "Bu element artıq \"{name}\" siyahısında deyil",
     "deepLinkInvalid": "Bu Pandoo linki deyil",
+    "backup": "Ehtiyat nüsxə",
+    "storageUsed": "İstifadə olunan yaddaş",
     "exportBackup": "Ehtiyat nüsxəni ixrac et",
     "backupSavedTitle": "Ehtiyat nüsxə saxlandı",
     "backupSavedMessage": "{path} ünvanına saxlandı",

@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "\"{name}\" атты тізім жоқ",
     "deepLinkItemNotFound": "Бұл элемент енді \"{name}\" тізімінде жоқ",
     "deepLinkInvalid": "Бұл Pandoo сілтемесі емес",
+    "backup": "Сақтық көшірме",
+    "storageUsed": "Қолданылған сақтау орны",
     "exportBackup": "Сақтық көшірмені экспорттау",
     "backupSavedTitle": "Сақтық көшірме сақталды",
     "backupSavedMessage": "{path} жеріне сақталды",

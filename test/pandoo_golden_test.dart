@@ -49,6 +49,9 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
   );
 }
 
+/// Fixed storage figure so the golden does not follow the seed box size.
+int _fixedStorageUsage() => 1536;
+
 /// Hosts the sheet behind a button so the goldens capture the real
 /// `showModalBottomSheet` route, including its surface and drag handle.
 Widget _buildSettingsSheet({required ThemeMode themeMode}) {
@@ -67,7 +70,8 @@ Widget _buildSettingsSheet({required ThemeMode themeMode}) {
               context: context,
               isScrollControlled: true,
               useSafeArea: true,
-              builder: (context) => const SettingsSheet(),
+              builder: (context) =>
+                  const SettingsSheet(storageUsage: _fixedStorageUsage),
             ),
             child: const Text('Open settings'),
           ),

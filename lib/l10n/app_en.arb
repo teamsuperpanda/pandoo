@@ -126,6 +126,8 @@
         }
     },
     "deepLinkInvalid": "That is not a Pandoo link",
+    "backup": "Backup",
+    "storageUsed": "Storage used",
     "exportBackup": "Export backup",
     "backupSavedTitle": "Backup saved",
     "backupSavedMessage": "Saved to {path}",

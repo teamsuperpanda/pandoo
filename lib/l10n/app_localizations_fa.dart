@@ -254,6 +254,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get deepLinkInvalid => 'این پیوند Pandoo نیست';
 
   @override
+  String get backup => 'پشتیبان‌گیری';
+
+  @override
+  String get storageUsed => 'فضای ذخیره‌سازی استفاده‌شده';
+
+  @override
   String get exportBackup => 'خروجی نسخه پشتیبان';
 
   @override

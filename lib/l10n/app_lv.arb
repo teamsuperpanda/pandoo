@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "Nav saraksta ar nosaukumu \"{name}\"",
     "deepLinkItemNotFound": "Šis vienums vairs nav sarakstā \"{name}\"",
     "deepLinkInvalid": "Šī nav Pandoo saite",
+    "backup": "Rezerves kopija",
+    "storageUsed": "Izmantotā krātuve",
     "exportBackup": "Eksportēt dublējumu",
     "backupSavedTitle": "Dublējums saglabāts",
     "backupSavedMessage": "Saglabāts: {path}",

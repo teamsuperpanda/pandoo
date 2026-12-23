@@ -21,6 +21,7 @@ import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/storage_usage.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class SettingsSheet extends StatefulWidget {
@@ -31,6 +32,7 @@ class SettingsSheet extends StatefulWidget {
     this.exportBackup,
     this.pickBackup,
     this.importBackup,
+    this.storageUsage,
   });
 
   /// Destination for the backup file. Defaults to the documents directory.
@@ -57,6 +59,10 @@ class SettingsSheet extends StatefulWidget {
   )?
   importBackup;
 
+  /// Reads the on-disk data size. Defaults to [readStorageUsage]; tests can
+  /// inject a fixed figure so no Hive files are read.
+  final int Function()? storageUsage;
+
   @override
   State<SettingsSheet> createState() => _SettingsSheetState();
 }
@@ -72,6 +78,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
   bool _exporting = false;
   bool _importing = false;
   bool _encryptExport = false;
+  int? _storageBytes;
+  String? _backupStatusTitle;
+  String? _backupStatusMessage;
+  bool _backupStatusIsError = false;
 
   final GlobalKey<ScaffoldMessengerState> _messengerKey =
       GlobalKey<ScaffoldMessengerState>();
@@ -84,6 +94,19 @@ class _SettingsSheetState extends State<SettingsSheet> {
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
     _widgetListName = service.getWidgetListName();
+    _storageBytes = (widget.storageUsage ?? readStorageUsage)();
+  }
+
+  void _setBackupStatus({
+    String? title,
+    String? message,
+    bool isError = false,
+  }) {
+    setState(() {
+      _backupStatusTitle = title;
+      _backupStatusMessage = message;
+      _backupStatusIsError = isError;
+    });
   }
 
   void _showSnackBar({
@@ -197,19 +220,23 @@ class _SettingsSheetState extends State<SettingsSheet> {
       );
       if (passphrase == null || !mounted) return;
     }
-    setState(() => _exporting = true);
+    setState(() {
+      _exporting = true;
+      _backupStatusTitle = null;
+      _backupStatusMessage = null;
+    });
     try {
       final file = await (widget.exportBackup ?? _runExport)(passphrase);
       await (widget.shareBackup ?? shareBackupFile)(file);
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         title: l10n.backupSavedTitle,
         message: l10n.backupSavedMessage(file.path),
       );
     } on Object catch (error) {
       debugPrint('SettingsSheet failed to export backup: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.settingsErrorTitle,
         message: l10n.backupFailedMessage,
@@ -240,7 +267,11 @@ class _SettingsSheetState extends State<SettingsSheet> {
   Future<void> _importBackup() async {
     if (_importing) return;
     final l10n = context.l10n;
-    setState(() => _importing = true);
+    setState(() {
+      _importing = true;
+      _backupStatusTitle = null;
+      _backupStatusMessage = null;
+    });
     try {
       final picked = await (widget.pickBackup ?? pickBackupFile)();
       if (picked == null) return;
@@ -286,20 +317,25 @@ class _SettingsSheetState extends State<SettingsSheet> {
         }
         if (!mounted) return;
       }
-      _showSnackBar(title: l10n.importCompleteTitle, message: message);
+      setState(() {
+        _backupStatusTitle = l10n.importCompleteTitle;
+        _backupStatusMessage = message;
+        _backupStatusIsError = false;
+        _storageBytes = (widget.storageUsage ?? readStorageUsage)();
+      });
       // Imported items may carry a due time, so give them their reminders now.
       unawaited(NotificationService().syncWindow());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: l10n.importRestoreFailedMessage,
       );
     } on BackupImportException catch (error) {
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: error.message,
@@ -307,7 +343,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
     } on Object catch (error) {
       debugPrint('SettingsSheet failed to import backup: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: l10n.importFailedMessage,
@@ -428,6 +464,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             importing: _importing,
                             onExportBackup: () => unawaited(_exportBackup()),
                             onImportBackup: () => unawaited(_importBackup()),
+                            storageBytes: _storageBytes,
+                            statusTitle: _backupStatusTitle,
+                            statusMessage: _backupStatusMessage,
+                            statusIsError: _backupStatusIsError,
                           ),
                           const SizedBox(height: 24),
                           SettingsOtherSection(

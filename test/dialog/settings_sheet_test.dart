@@ -84,6 +84,21 @@ void main() {
       expect(find.text('Import backup'), findsOneWidget);
     });
 
+    testWidgets('shows the storage usage row in the backup section', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Scaffold(body: SettingsSheet(storageUsage: () => 2048)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Backup'), findsOneWidget);
+      expect(find.text('Storage used'), findsOneWidget);
+      expect(find.text('2.0 KB'), findsOneWidget);
+    });
+
     testWidgets("opens What's new from the sheet", (tester) async {
       await tester.pumpWidget(wrapWithMaterialApp(const SettingsSheet()));
       await tester.pumpAndSettle();

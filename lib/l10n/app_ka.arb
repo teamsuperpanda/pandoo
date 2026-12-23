@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "სია სახელით \"{name}\" არ არსებობს",
     "deepLinkItemNotFound": "ეს ელემენტი აღარ არის \"{name}\"-ში",
     "deepLinkInvalid": "ეს არ არის Pandoo-ს ბმული",
+    "backup": "სარეზერვო ასლი",
+    "storageUsed": "გამოყენებული საცავი",
     "exportBackup": "სარეზერვო ასლის ექსპორტი",
     "backupSavedTitle": "სარეზერვო ასლი შენახულია",
     "backupSavedMessage": "შენახულია: {path}",

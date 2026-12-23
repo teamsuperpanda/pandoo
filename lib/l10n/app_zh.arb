@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "没有名为“{name}”的列表",
     "deepLinkItemNotFound": "该项目已不在“{name}”中",
     "deepLinkInvalid": "这不是 Pandoo 链接",
+    "backup": "备份",
+    "storageUsed": "已用存储空间",
     "exportBackup": "导出备份",
     "backupSavedTitle": "备份已保存",
     "backupSavedMessage": "已保存至 {path}",
