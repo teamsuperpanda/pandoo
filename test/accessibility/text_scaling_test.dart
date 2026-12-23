@@ -111,6 +111,15 @@ void main() {
       _expectNoOverflow(tester, 'home with lists');
     });
 
+    testWidgets('home keeps settings one tap away', (tester) async {
+      await _pumpPhone(tester, const HomeScreen());
+
+      await tester.tap(find.byKey(const Key('settingsButton')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SettingsScreen), findsOneWidget);
+    });
+
     testWidgets('home empty', (tester) async {
       useLists([]);
 
@@ -235,15 +244,17 @@ void main() {
         await _pumpPhone(tester, const HomeScreen(), locale: locale);
 
         expect(_direction(tester), TextDirection.rtl);
-        final agenda = tester.getCenter(find.byKey(const Key('agendaButton')));
+        final settings = tester.getCenter(
+          find.byKey(const Key('settingsButton')),
+        );
         final overflow = tester.getCenter(
           find.byKey(const Key('homeOverflowButton')),
         );
-        expect(agenda.dx, greaterThan(overflow.dx));
+        expect(settings.dx, greaterThan(overflow.dx));
         final actionPadding = tester.widget<Padding>(
           find
               .ancestor(
-                of: find.byKey(const Key('agendaButton')),
+                of: find.byKey(const Key('settingsButton')),
                 matching: find.byType(Padding),
               )
               .first,

@@ -477,7 +477,7 @@ void main() {
         find.text('Remove all completed items from this list?'),
         findsOneWidget,
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
+      await tester.tap(find.widgetWithText(TextButton, 'Clean'));
       await tester.pumpAndSettle();
 
       expect(find.text('Completed items removed'), findsOneWidget);
@@ -2675,7 +2675,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2 subtasks will also be deleted.'), findsOneWidget);
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      final dialog = find.byType(AlertDialog);
+      final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+      expect(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+        findsNothing,
+      );
+      expect(dialogActionForegroundColor(tester, 'Delete'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Chores')!.items.map((i) => i.text), [
@@ -2703,7 +2711,7 @@ void main() {
 
       await tester.drag(find.text('Clean the flat'), const Offset(-500, 0));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Chores')!.items.map((i) => i.id), [
@@ -2719,6 +2727,44 @@ void main() {
       expect(items[1].parentId, 'parent');
       expect(items[2].parentId, 'parent');
     });
+
+    testWidgets(
+      'the item delete confirmation uses text actions with error colour',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        await seed(items: [TodoItem(text: 'Milk')]);
+        await pumpDetail(tester);
+
+        final row = find.bySemanticsLabel('Incomplete: Milk');
+        final node = tester.getSemantics(row);
+        final deleteId = node
+            .getSemanticsData()
+            .customSemanticsActionIds!
+            .firstWhere(
+              (id) => CustomSemanticsAction.getAction(id)?.label == 'Delete',
+            );
+        tester.binding.pipelineOwner.semanticsOwner!.performAction(
+          node.id,
+          SemanticsAction.customAction,
+          deleteId,
+        );
+        await tester.pumpAndSettle();
+
+        final dialog = find.byType(AlertDialog);
+        final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+        expect(
+          find.descendant(of: dialog, matching: find.byType(FilledButton)),
+          findsNothing,
+        );
+        expect(dialogActionForegroundColor(tester, 'Delete'), errorColor);
+        expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+
+        await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+        await tester.pumpAndSettle();
+        expect(find.text('Milk'), findsNothing);
+        handle.dispose();
+      },
+    );
 
     testWidgets('deleting a child keeps its parent', (tester) async {
       await seed(
