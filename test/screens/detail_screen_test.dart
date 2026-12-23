@@ -381,7 +381,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.add));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(find.text('New item'), findsOneWidget);
     });
 
@@ -399,7 +402,10 @@ void main() {
       await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('surfaces a swipe delete failure and keeps the row', (
@@ -418,7 +424,10 @@ void main() {
       await tester.drag(find.text('Milk'), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(find.text('Milk'), findsOneWidget);
     });
     testWidgets('clean completed archives items and undo restores them', (
@@ -1266,7 +1275,10 @@ void main() {
       await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(
         StorageService().getList('Shopping')!.items.single.dueDate,
         item.dueDate,

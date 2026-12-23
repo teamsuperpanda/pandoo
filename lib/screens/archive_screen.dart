@@ -64,11 +64,7 @@ class ArchiveScreen extends StatelessWidget {
   }
 
   void _showStorageError(BuildContext context) {
-    showErrorSnackBar(
-      context,
-      title: context.l10n.storageErrorTitle,
-      message: context.l10n.storageErrorMessage,
-    );
+    showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
   }
 
   @override

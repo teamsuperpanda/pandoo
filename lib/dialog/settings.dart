@@ -86,16 +86,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
     _widgetListName = service.getWidgetListName();
   }
 
-  void _showSnackBar({
-    required String title,
-    required String message,
-    bool isError = false,
-  }) {
+  void _showSnackBar({required String message, bool isError = false}) {
     _messengerKey.currentState
       ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        appSnackBar(context, title: title, message: message, isError: isError),
-      );
+      ..showSnackBar(appSnackBar(context, message: message, isError: isError));
   }
 
   /// Maps the stored locale to a tag the picker offers. A locale this build no
@@ -118,11 +112,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
       debugPrint('SettingsSheet failed to save: $error');
       if (!mounted) return;
       revert();
-      _showSnackBar(
-        isError: true,
-        title: context.l10n.settingsErrorTitle,
-        message: context.l10n.settingsErrorMessage,
-      );
+      _showSnackBar(isError: true, message: context.l10n.settingsErrorMessage);
     }
   }
 
@@ -202,18 +192,11 @@ class _SettingsSheetState extends State<SettingsSheet> {
       final file = await (widget.exportBackup ?? _runExport)(passphrase);
       await (widget.shareBackup ?? shareBackupFile)(file);
       if (!mounted) return;
-      _showSnackBar(
-        title: l10n.backupSavedTitle,
-        message: l10n.backupSavedMessage(file.path),
-      );
+      _showSnackBar(message: l10n.backupSavedMessage(file.path));
     } on Object catch (error) {
       debugPrint('SettingsSheet failed to export backup: $error');
       if (!mounted) return;
-      _showSnackBar(
-        isError: true,
-        title: l10n.settingsErrorTitle,
-        message: l10n.backupFailedMessage,
-      );
+      _showSnackBar(isError: true, message: l10n.backupFailedMessage);
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -276,7 +259,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
       );
       final backup = result.preImportBackup;
       if (backup != null) {
-        message = '$message\n${l10n.backupSavedMessage(backup.path)}';
+        message = '$message ${l10n.backupSavedMessage(backup.path)}';
         try {
           await (widget.shareBackup ?? shareBackupFile)(backup);
         } on Object catch (error) {
@@ -286,32 +269,20 @@ class _SettingsSheetState extends State<SettingsSheet> {
         }
         if (!mounted) return;
       }
-      _showSnackBar(title: l10n.importCompleteTitle, message: message);
+      _showSnackBar(message: message);
       // Imported items may carry a due time, so give them their reminders now.
       unawaited(NotificationService().syncWindow());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');
       if (!mounted) return;
-      _showSnackBar(
-        isError: true,
-        title: l10n.importFailedTitle,
-        message: l10n.importRestoreFailedMessage,
-      );
+      _showSnackBar(isError: true, message: l10n.importRestoreFailedMessage);
     } on BackupImportException catch (error) {
       if (!mounted) return;
-      _showSnackBar(
-        isError: true,
-        title: l10n.importFailedTitle,
-        message: error.message,
-      );
+      _showSnackBar(isError: true, message: error.message);
     } on Object catch (error) {
       debugPrint('SettingsSheet failed to import backup: $error');
       if (!mounted) return;
-      _showSnackBar(
-        isError: true,
-        title: l10n.importFailedTitle,
-        message: l10n.importFailedMessage,
-      );
+      _showSnackBar(isError: true, message: l10n.importFailedMessage);
     } finally {
       if (mounted) setState(() => _importing = false);
     }

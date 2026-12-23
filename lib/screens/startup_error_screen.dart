@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
 class StartupErrorScreen extends StatefulWidget {
   const StartupErrorScreen({
@@ -40,9 +41,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> {
   Future<void> _copyDiagnostics() async {
     await Clipboard.setData(ClipboardData(text: _diagnostics));
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.l10n.diagnosticsCopied)));
+    showAppSnackBar(context, message: context.l10n.diagnosticsCopied);
   }
 
   Future<void> _confirmReset() async {

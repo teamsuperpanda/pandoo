@@ -92,7 +92,10 @@ void main() {
       await tester.tap(find.byTooltip('Restore'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(
         StorageService().getList('Shopping')!.items.single.isArchived,
         isTrue,

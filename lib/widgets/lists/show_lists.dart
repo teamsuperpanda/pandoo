@@ -27,22 +27,14 @@ class ShowListsState extends State<ShowLists> {
   final StorageService _storage = StorageService();
 
   void _showPinnedBoundaryMessage() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(context.l10n.pinnedBoundaryMessage)),
-      );
+    showAppSnackBar(context, message: context.l10n.pinnedBoundaryMessage);
   }
 
   Future<void> _move(int oldIndex, int newIndex) async {
     final result = await _storage.reorderLists(oldIndex, newIndex);
     if (result is StorageFailure) {
       if (!mounted) return;
-      showErrorSnackBar(
-        context,
-        title: context.l10n.storageErrorTitle,
-        message: context.l10n.storageErrorMessage,
-      );
+      showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
     }
   }
 
@@ -59,11 +51,7 @@ class ShowListsState extends State<ShowLists> {
       color: selection.color,
     );
     if (result is StorageFailure && mounted) {
-      showErrorSnackBar(
-        context,
-        title: context.l10n.storageErrorTitle,
-        message: context.l10n.storageErrorMessage,
-      );
+      showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
     }
   }
 
@@ -133,7 +121,6 @@ class ShowListsState extends State<ShowLists> {
                   if (!mounted) return;
                   showErrorSnackBar(
                     this.context,
-                    title: this.context.l10n.storageErrorTitle,
                     message: this.context.l10n.storageErrorMessage,
                   );
                   return;
@@ -148,32 +135,25 @@ class ShowListsState extends State<ShowLists> {
                 if (!mounted || removed == null) return;
                 setState(() {});
                 final l10n = this.context.l10n;
-                ScaffoldMessenger.of(this.context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    SnackBar(
-                      duration: const Duration(seconds: 5),
-                      content: Text(l10n.listDeleted),
-                      action: SnackBarAction(
-                        label: l10n.undo,
-                        onPressed: () async {
-                          final restoreResult = await _storage.restoreList(
-                            removed,
-                          );
-                          if (restoreResult is StorageFailure) {
-                            if (!mounted) return;
-                            showErrorSnackBar(
-                              this.context,
-                              title: this.context.l10n.storageErrorTitle,
-                              message: this.context.l10n.storageErrorMessage,
-                            );
-                            return;
-                          }
-                          if (mounted) setState(() {});
-                        },
-                      ),
-                    ),
-                  );
+                showAppSnackBar(
+                  this.context,
+                  message: l10n.listDeleted,
+                  action: SnackBarAction(
+                    label: l10n.undo,
+                    onPressed: () async {
+                      final restoreResult = await _storage.restoreList(removed);
+                      if (restoreResult is StorageFailure) {
+                        if (!mounted) return;
+                        showErrorSnackBar(
+                          this.context,
+                          message: this.context.l10n.storageErrorMessage,
+                        );
+                        return;
+                      }
+                      if (mounted) setState(() {});
+                    },
+                  ),
+                );
               },
               onRename: (newName) async {
                 final l10n = context.l10n;
@@ -183,13 +163,11 @@ class ShowListsState extends State<ShowLists> {
                   case StorageFailure():
                     showErrorSnackBar(
                       this.context,
-                      title: l10n.storageErrorTitle,
                       message: l10n.storageErrorMessage,
                     );
                   case StorageRejected():
                     showErrorSnackBar(
                       this.context,
-                      title: l10n.listExists,
                       message: l10n.listExistsMessage(newName),
                     );
                   case StorageSuccess():

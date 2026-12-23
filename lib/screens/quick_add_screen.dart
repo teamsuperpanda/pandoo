@@ -75,11 +75,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
     setState(() => _saving = false);
     if (saved is! StorageSuccess) {
       final l10n = context.l10n;
-      showErrorSnackBar(
-        context,
-        title: l10n.storageErrorTitle,
-        message: l10n.storageErrorMessage,
-      );
+      showErrorSnackBar(context, message: l10n.storageErrorMessage);
       return;
     }
     Navigator.of(context).pop(true);

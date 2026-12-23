@@ -69,11 +69,7 @@ class _AgendaScreenState extends State<AgendaScreen>
     } on Object catch (error) {
       debugPrint('AgendaScreen failed to export calendar: $error');
       if (mounted) {
-        showErrorSnackBar(
-          context,
-          title: l10n.exportCalendar,
-          message: l10n.csvFailedMessage,
-        );
+        showErrorSnackBar(context, message: l10n.csvFailedMessage);
       }
       return;
     }
@@ -82,20 +78,12 @@ class _AgendaScreenState extends State<AgendaScreen>
     } on Object catch (error) {
       debugPrint('AgendaScreen failed to share calendar: $error');
       if (mounted) {
-        showErrorSnackBar(
-          context,
-          title: l10n.exportCalendar,
-          message: l10n.csvShareFailedMessage,
-        );
+        showErrorSnackBar(context, message: l10n.csvShareFailedMessage);
       }
       return;
     }
     if (!mounted) return;
-    showAppSnackBar(
-      context,
-      title: l10n.exportCalendar,
-      message: l10n.backupSavedMessage(file.path),
-    );
+    showAppSnackBar(context, message: l10n.backupSavedMessage(file.path));
   }
 
   @override
