@@ -42,9 +42,6 @@ class AppLocalizationsEu extends AppLocalizations {
       'Zerrenda honetatik osatutako elementu guztiak kendu?';
 
   @override
-  String get clean => 'Garbitu';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get itemDeleted => 'Elementua ezabatu da';
 
   @override
-  String get completedItemsRemoved => 'Osatutako elementuak kendu dira';
+  String get completedItemsArchived => 'Osatutako elementuak kendu dira';
 
   @override
   String get listDeleted => 'Zerrenda ezabatu da';

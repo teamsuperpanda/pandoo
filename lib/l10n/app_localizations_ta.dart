@@ -42,9 +42,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்த பட்டியலில் உள்ள அனைத்து முடிந்த உருப்படிகளையும் நீக்கவா?';
 
   @override
-  String get clean => 'அழி';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get itemDeleted => 'உருப்படி நீக்கப்பட்டது';
 
   @override
-  String get completedItemsRemoved => 'முடிந்த உருப்படிகள் நீக்கப்பட்டன';
+  String get completedItemsArchived => 'முடிந்த உருப்படிகள் நீக்கப்பட்டன';
 
   @override
   String get listDeleted => 'பட்டியல் நீக்கப்பட்டது';

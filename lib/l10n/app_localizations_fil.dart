@@ -42,9 +42,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Alisin lahat ng nakumpletong item mula sa listahang ito?';
 
   @override
-  String get clean => 'Linisin';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get itemDeleted => 'Tinanggal ang item';
 
   @override
-  String get completedItemsRemoved => 'Tinanggal ang mga nakumpletong item';
+  String get completedItemsArchived => 'Tinanggal ang mga nakumpletong item';
 
   @override
   String get listDeleted => 'Tinanggal ang listahan';

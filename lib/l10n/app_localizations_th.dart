@@ -41,9 +41,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cleanConfirmation => 'ลบรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?';
 
   @override
-  String get clean => 'ล้าง';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get itemDeleted => 'ลบรายการย่อยแล้ว';
 
   @override
-  String get completedItemsRemoved => 'ลบรายการย่อยที่เสร็จสิ้นแล้ว';
+  String get completedItemsArchived => 'ลบรายการย่อยที่เสร็จสิ้นแล้ว';
 
   @override
   String get listDeleted => 'ลบรายการแล้ว';

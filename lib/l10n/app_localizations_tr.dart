@@ -41,9 +41,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cleanConfirmation => 'Bu listeden tüm tamamlanan öğeleri kaldır?';
 
   @override
-  String get clean => 'Temizle';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get itemDeleted => 'Öğe silindi';
 
   @override
-  String get completedItemsRemoved => 'Tamamlanan öğeler kaldırıldı';
+  String get completedItemsArchived => 'Tamamlanan öğeler kaldırıldı';
 
   @override
   String get listDeleted => 'Liste silindi';

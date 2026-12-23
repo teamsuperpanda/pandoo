@@ -42,9 +42,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Törli az összes befejezett elemet ebből a listából?';
 
   @override
-  String get clean => 'Törlés';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get itemDeleted => 'Elem törölve';
 
   @override
-  String get completedItemsRemoved => 'A befejezett elemek eltávolítva';
+  String get completedItemsArchived => 'A befejezett elemek eltávolítva';
 
   @override
   String get listDeleted => 'Lista törölve';

@@ -42,9 +42,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'Eliminar tots els elements completats d\'aquesta llista?';
 
   @override
-  String get clean => 'Netejar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get itemDeleted => 'Element eliminat';
 
   @override
-  String get completedItemsRemoved => 'Elements completats eliminats';
+  String get completedItemsArchived => 'Elements completats eliminats';
 
   @override
   String get listDeleted => 'Llista eliminada';

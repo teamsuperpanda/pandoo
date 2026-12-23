@@ -42,9 +42,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ta bort alla färdiga objekt från denna lista?';
 
   @override
-  String get clean => 'Rensa';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get itemDeleted => 'Objekt borttaget';
 
   @override
-  String get completedItemsRemoved => 'Färdiga objekt borttagna';
+  String get completedItemsArchived => 'Färdiga objekt borttagna';
 
   @override
   String get listDeleted => 'Lista borttagen';

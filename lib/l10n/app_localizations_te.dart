@@ -42,9 +42,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను తొలగించాలా?';
 
   @override
-  String get clean => 'శుభ్రం చేయి';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get itemDeleted => 'అంశం తొలగించబడింది';
 
   @override
-  String get completedItemsRemoved => 'పూర్తయిన అంశాలు తొలగించబడ్డాయి';
+  String get completedItemsArchived => 'పూర్తయిన అంశాలు తొలగించబడ్డాయి';
 
   @override
   String get listDeleted => 'జాబితా తొలగించబడింది';

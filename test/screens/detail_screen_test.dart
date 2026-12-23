@@ -444,13 +444,14 @@ void main() {
       await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
       await tester.pumpAndSettle();
       expect(
-        find.text('Remove all completed items from this list?'),
+        find.text('Archive all completed items from this list?'),
         findsOneWidget,
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Archive'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Completed items removed'), findsOneWidget);
+      expect(find.text('Completed items archived'), findsOneWidget);
+      expect(find.text('Show archived'), findsOneWidget);
       final archived = StorageService().getList('Shopping')!.items;
       expect(archived.map((i) => i.text), ['Done one', 'Keep', 'Done two']);
       expect(archived.where((i) => i.isArchived).map((i) => i.text), [
@@ -471,6 +472,35 @@ void main() {
       expect(restored.any((i) => i.isArchived), isFalse);
       expect(find.text('Done one'), findsOneWidget);
       expect(find.text('Done two'), findsOneWidget);
+    });
+
+    testWidgets('the archived snackbar opens the archive screen', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Done one', isCompleted: true)],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Archive'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Show archived'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArchiveScreen), findsOneWidget);
+      expect(find.text('Done one'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('archived items are hidden from the list and search', (

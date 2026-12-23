@@ -42,9 +42,6 @@ class AppLocalizationsKa extends AppLocalizations {
       'წავშალოთ ყველა დასრულებული ელემენტი ამ სიიდან?';
 
   @override
-  String get clean => 'გასუფთავება';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get itemDeleted => 'ელემენტი წაიშალა';
 
   @override
-  String get completedItemsRemoved => 'დასრულებული ელემენტები წაიშალა';
+  String get completedItemsArchived => 'დასრულებული ელემენტები წაიშალა';
 
   @override
   String get listDeleted => 'სია წაიშალა';

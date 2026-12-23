@@ -41,9 +41,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get cleanConfirmation => 'Уклонити све завршене ставке са ове листе?';
 
   @override
-  String get clean => 'Очисти';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get itemDeleted => 'Ставка је избрисана';
 
   @override
-  String get completedItemsRemoved => 'Завршене ставке су уклоњене';
+  String get completedItemsArchived => 'Завршене ставке су уклоњене';
 
   @override
   String get listDeleted => 'Листа је избрисана';

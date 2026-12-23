@@ -41,9 +41,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cleanConfirmation => '이 목록에서 모든 완료된 항목을 제거하시겠습니까?';
 
   @override
-  String get clean => '정리';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemDeleted => '항목 삭제됨';
 
   @override
-  String get completedItemsRemoved => '완료된 항목을 제거했습니다';
+  String get completedItemsArchived => '완료된 항목을 제거했습니다';
 
   @override
   String get listDeleted => '목록 삭제됨';

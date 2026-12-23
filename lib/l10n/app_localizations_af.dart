@@ -42,9 +42,6 @@ class AppLocalizationsAf extends AppLocalizations {
       'Verwyder alle voltooide items van hierdie lys?';
 
   @override
-  String get clean => 'Verwyder';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get itemDeleted => 'Item uitgevee';
 
   @override
-  String get completedItemsRemoved => 'Voltooide items verwyder';
+  String get completedItemsArchived => 'Voltooide items verwyder';
 
   @override
   String get listDeleted => 'Lys uitgevee';

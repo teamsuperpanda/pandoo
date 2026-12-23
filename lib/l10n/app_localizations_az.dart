@@ -42,9 +42,6 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu siyahıdan bütün tamamlanmış elementlər silinsin?';
 
   @override
-  String get clean => 'Təmizlə';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get itemDeleted => 'Element silindi';
 
   @override
-  String get completedItemsRemoved => 'Tamamlanmış elementlər silindi';
+  String get completedItemsArchived => 'Tamamlanmış elementlər silindi';
 
   @override
   String get listDeleted => 'Siyahı silindi';

@@ -41,9 +41,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cleanConfirmation => 'ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን ማስወገድ?';
 
   @override
-  String get clean => 'አጽዳ';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get itemDeleted => 'ንጥሉ ተሰርዟል';
 
   @override
-  String get completedItemsRemoved => 'የተጠናቀቁ ንጥሎች ተወግደዋል';
+  String get completedItemsArchived => 'የተጠናቀቁ ንጥሎች ተወግደዋል';
 
   @override
   String get listDeleted => 'ዝርዝሩ ተሰርዟል';

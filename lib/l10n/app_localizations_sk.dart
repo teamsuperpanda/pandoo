@@ -42,9 +42,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Odstrániť všetky dokončené položky z tohto zoznamu?';
 
   @override
-  String get clean => 'Vyčistiť';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get itemDeleted => 'Položka vymazaná';
 
   @override
-  String get completedItemsRemoved => 'Dokončené položky boli odstránené';
+  String get completedItemsArchived => 'Dokončené položky boli odstránené';
 
   @override
   String get listDeleted => 'Zoznam vymazaný';

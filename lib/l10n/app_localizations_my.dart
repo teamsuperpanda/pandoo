@@ -42,9 +42,6 @@ class AppLocalizationsMy extends AppLocalizations {
       'ဤစာရင်းမှ ပြီးဆုံးသွားသောအရာအားလုံးကို ဖယ်ရှားမလား?';
 
   @override
-  String get clean => 'ရှင်းလင်းရန်';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get itemDeleted => 'အရာကို ဖျက်ပြီးပါပြီ';
 
   @override
-  String get completedItemsRemoved =>
+  String get completedItemsArchived =>
       'ပြီးဆုံးသွားသော အရာများကို ဖယ်ရှားပြီးပါပြီ';
 
   @override

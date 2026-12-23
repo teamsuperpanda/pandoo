@@ -10,13 +10,13 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Clean Completed Items'), findsOneWidget);
+      expect(find.text('Archive Completed Items'), findsOneWidget);
       expect(
-        find.text('Remove all completed items from this list?'),
+        find.text('Archive all completed items from this list?'),
         findsOneWidget,
       );
       expect(find.text('Cancel'), findsOneWidget);
-      expect(find.text('Clean'), findsOneWidget);
+      expect(find.text('Archive'), findsOneWidget);
     });
 
     testWidgets('returns true when clean is pressed', (tester) async {
@@ -41,7 +41,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Clean'));
+      await tester.tap(find.text('Archive'));
       await tester.pumpAndSettle();
 
       expect(result, isTrue);

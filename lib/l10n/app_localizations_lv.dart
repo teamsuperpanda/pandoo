@@ -42,9 +42,6 @@ class AppLocalizationsLv extends AppLocalizations {
       'Noņemt visus pabeigtos vienumus no šī saraksta?';
 
   @override
-  String get clean => 'Notīrīt';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get itemDeleted => 'Vienums izdzēsts';
 
   @override
-  String get completedItemsRemoved => 'Pabeigtie vienumi noņemti';
+  String get completedItemsArchived => 'Pabeigtie vienumi noņemti';
 
   @override
   String get listDeleted => 'Saraksts izdzēsts';

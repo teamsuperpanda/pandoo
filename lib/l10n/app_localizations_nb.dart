@@ -42,9 +42,6 @@ class AppLocalizationsNb extends AppLocalizations {
       'Fjerne alle fullførte elementer fra denne listen?';
 
   @override
-  String get clean => 'Fjern';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get itemDeleted => 'Element slettet';
 
   @override
-  String get completedItemsRemoved => 'Fullførte elementer fjernet';
+  String get completedItemsArchived => 'Fullførte elementer fjernet';
 
   @override
   String get listDeleted => 'Liste slettet';

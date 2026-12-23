@@ -41,9 +41,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cleanConfirmation => 'このリストから完了したアイテムをすべて削除しますか？';
 
   @override
-  String get clean => '削除';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get itemDeleted => 'アイテムを削除しました';
 
   @override
-  String get completedItemsRemoved => '完了したアイテムを削除しました';
+  String get completedItemsArchived => '完了したアイテムを削除しました';
 
   @override
   String get listDeleted => 'リストを削除しました';

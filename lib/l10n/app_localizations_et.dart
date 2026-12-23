@@ -42,9 +42,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kas eemaldada kõik lõpetatud üksused sellest loendist?';
 
   @override
-  String get clean => 'Puhasta';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get itemDeleted => 'Üksus kustutatud';
 
   @override
-  String get completedItemsRemoved => 'Lõpetatud üksused eemaldatud';
+  String get completedItemsArchived => 'Lõpetatud üksused eemaldatud';
 
   @override
   String get listDeleted => 'Loend kustutatud';

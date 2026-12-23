@@ -42,9 +42,6 @@ class AppLocalizationsKk extends AppLocalizations {
       'Осы тізімнен барлық аяқталған элементтерді жою керек пе?';
 
   @override
-  String get clean => 'Тазалау';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get itemDeleted => 'Элемент жойылды';
 
   @override
-  String get completedItemsRemoved => 'Аяқталған элементтер жойылды';
+  String get completedItemsArchived => 'Аяқталған элементтер жойылды';
 
   @override
   String get listDeleted => 'Тізім жойылды';

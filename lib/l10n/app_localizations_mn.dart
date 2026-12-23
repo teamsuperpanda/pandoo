@@ -42,9 +42,6 @@ class AppLocalizationsMn extends AppLocalizations {
       'Энэ жагсаалтаас бүх дууссан зүйлсийг хасах уу?';
 
   @override
-  String get clean => 'Цэвэрлэх';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get itemDeleted => 'Зүйл устгагдлаа';
 
   @override
-  String get completedItemsRemoved => 'Дууссан зүйлсийг хассан';
+  String get completedItemsArchived => 'Дууссан зүйлсийг хассан';
 
   @override
   String get listDeleted => 'Жагсаалт устгагдлаа';

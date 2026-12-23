@@ -41,9 +41,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cleanConfirmation => 'इस सूची से सभी पूर्ण आइटम हटाएं?';
 
   @override
-  String get clean => 'साफ़ करें';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemDeleted => 'आइटम हटाया गया';
 
   @override
-  String get completedItemsRemoved => 'पूर्ण आइटम हटा दिए गए';
+  String get completedItemsArchived => 'पूर्ण आइटम हटा दिए गए';
 
   @override
   String get listDeleted => 'सूची हटाई गई';

@@ -42,9 +42,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Remover todos os itens concluídos desta lista?';
 
   @override
-  String get clean => 'Limpar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get itemDeleted => 'Item excluído';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos removidos';
 
   @override
   String get listDeleted => 'Lista excluída';
@@ -681,9 +678,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Remover todos os itens concluídos desta lista?';
 
   @override
-  String get clean => 'Limpar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -812,7 +806,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get itemDeleted => 'Item excluído';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos removidos';
 
   @override
   String get listDeleted => 'Lista excluída';
@@ -1319,9 +1313,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Remover todos os itens concluídos desta lista?';
 
   @override
-  String get clean => 'Limpar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1450,7 +1441,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get itemDeleted => 'Item eliminado';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos removidos';
 
   @override
   String get listDeleted => 'Lista eliminada';

@@ -42,9 +42,6 @@ class AppLocalizationsHy extends AppLocalizations {
       'Հեռացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:';
 
   @override
-  String get clean => 'Մաքրել';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get itemDeleted => 'Տարրը ջնջվեց';
 
   @override
-  String get completedItemsRemoved => 'Ավարտված տարրերը հեռացվեցին';
+  String get completedItemsArchived => 'Ավարտված տարրերը հեռացվեցին';
 
   @override
   String get listDeleted => 'Ցուցակը ջնջվեց';

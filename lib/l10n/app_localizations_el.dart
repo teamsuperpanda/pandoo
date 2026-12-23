@@ -42,9 +42,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αφαίρεση όλων των ολοκληρωμένων στοιχείων από αυτή τη λίστα;';
 
   @override
-  String get clean => 'Εκκαθάριση';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get itemDeleted => 'Το στοιχείο διαγράφηκε';
 
   @override
-  String get completedItemsRemoved => 'Τα ολοκληρωμένα στοιχεία αφαιρέθηκαν';
+  String get completedItemsArchived => 'Τα ολοκληρωμένα στοιχεία αφαιρέθηκαν';
 
   @override
   String get listDeleted => 'Η λίστα διαγράφηκε';

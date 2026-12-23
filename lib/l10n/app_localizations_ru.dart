@@ -42,9 +42,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Удалить все завершенные элементы из этого списка?';
 
   @override
-  String get clean => 'Очистить';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get itemDeleted => 'Элемент удалён';
 
   @override
-  String get completedItemsRemoved => 'Завершённые элементы удалены';
+  String get completedItemsArchived => 'Завершённые элементы удалены';
 
   @override
   String get listDeleted => 'Список удалён';

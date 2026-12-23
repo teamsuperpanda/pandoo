@@ -23,10 +23,10 @@ class CleanDialog extends StatelessWidget {
         ),
         Semantics(
           button: true,
-          label: context.l10n.clean,
+          label: context.l10n.archive,
           child: FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.clean),
+            child: Text(context.l10n.archive),
           ),
         ),
       ],

@@ -42,9 +42,6 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Eliminar todos los elementos completados de esta lista?';
 
   @override
-  String get clean => 'Limpiar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemDeleted => 'Elemento eliminado';
 
   @override
-  String get completedItemsRemoved => 'Elementos completados eliminados';
+  String get completedItemsArchived => 'Elementos completados eliminados';
 
   @override
   String get listDeleted => 'Lista eliminada';
@@ -680,9 +677,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       '¿Eliminar todos los elementos completados de esta lista?';
 
   @override
-  String get clean => 'Limpiar';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -811,7 +805,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get itemDeleted => 'Elemento eliminado';
 
   @override
-  String get completedItemsRemoved => 'Elementos completados eliminados';
+  String get completedItemsArchived => 'Elementos completados eliminados';
 
   @override
   String get listDeleted => 'Lista eliminada';

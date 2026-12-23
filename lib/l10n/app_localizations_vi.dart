@@ -42,9 +42,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xóa tất cả các mục đã hoàn thành khỏi danh sách này?';
 
   @override
-  String get clean => 'Xóa';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get itemDeleted => 'Đã xóa mục';
 
   @override
-  String get completedItemsRemoved => 'Đã xóa các mục đã hoàn thành';
+  String get completedItemsArchived => 'Đã xóa các mục đã hoàn thành';
 
   @override
   String get listDeleted => 'Đã xóa danh sách';

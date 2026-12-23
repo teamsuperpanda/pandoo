@@ -42,9 +42,6 @@ class AppLocalizationsSq extends AppLocalizations {
       'Të hiqen të gjithë artikujt e përfunduar nga kjo listë?';
 
   @override
-  String get clean => 'Pastro';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -173,7 +170,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get itemDeleted => 'Artikulli u fshi';
 
   @override
-  String get completedItemsRemoved => 'Artikujt e përfunduar u hoqën';
+  String get completedItemsArchived => 'Artikujt e përfunduar u hoqën';
 
   @override
   String get listDeleted => 'Lista u fshi';

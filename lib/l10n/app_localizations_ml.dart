@@ -42,9 +42,6 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഈ ലിസ്റ്റിൽ നിന്ന് എല്ലാ പൂർത്തിയായ ഇനങ്ങളും നീക്കം ചെയ്യണോ?';
 
   @override
-  String get clean => 'മായ്ക്കുക';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get itemDeleted => 'ഇനം ഇല്ലാതാക്കി';
 
   @override
-  String get completedItemsRemoved => 'പൂർത്തിയായ ഇനങ്ങൾ നീക്കി';
+  String get completedItemsArchived => 'പൂർത്തിയായ ഇനങ്ങൾ നീക്കി';
 
   @override
   String get listDeleted => 'ലിസ്റ്റ് ഇല്ലാതാക്കി';

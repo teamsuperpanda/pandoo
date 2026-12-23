@@ -41,9 +41,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cleanConfirmation => 'همه موارد تکمیل شده از این لیست حذف شوند؟';
 
   @override
-  String get clean => 'پاک کردن';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -171,7 +168,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get itemDeleted => 'مورد حذف شد';
 
   @override
-  String get completedItemsRemoved => 'موارد تکمیل‌شده حذف شدند';
+  String get completedItemsArchived => 'موارد تکمیل‌شده حذف شدند';
 
   @override
   String get listDeleted => 'فهرست حذف شد';

@@ -522,7 +522,21 @@ class _DetailScreenState extends State<DetailScreen> {
       ..showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 5),
-          content: Text(l10n.completedItemsRemoved),
+          content: Row(
+            children: [
+              Expanded(child: Text(l10n.completedItemsArchived)),
+              TextButton(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  unawaited(_openArchive());
+                },
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.inversePrimary,
+                ),
+                child: Text(l10n.showArchived),
+              ),
+            ],
+          ),
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () async {

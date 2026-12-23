@@ -42,9 +42,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Hapus semua item yang telah selesai dari daftar ini?';
 
   @override
-  String get clean => 'Bersihkan';
-
-  @override
   String itemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -172,7 +169,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get itemDeleted => 'Item dihapus';
 
   @override
-  String get completedItemsRemoved => 'Item selesai dihapus';
+  String get completedItemsArchived => 'Item selesai dihapus';
 
   @override
   String get listDeleted => 'Daftar dihapus';

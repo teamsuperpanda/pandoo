@@ -96,7 +96,7 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Archive'));
       await tester.pumpAndSettle();
 
       expect(haptics, [medium]);
