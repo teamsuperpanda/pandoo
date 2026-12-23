@@ -988,7 +988,12 @@ class _TodoListViewState extends State<_TodoListView> {
         ),
       ),
       childWhenDragging: Opacity(opacity: 0.3, child: handle),
-      child: handle,
+      // Swallows the tap so it does not fall through to the row's editor.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {},
+        child: handle,
+      ),
     );
   }
 
@@ -1179,11 +1184,11 @@ class _TodoListViewState extends State<_TodoListView> {
     );
   }
 
-  /// Ids with a completion write in flight, and ids tapped again while it
-  /// runs. A queued tap re-reads the stored item, so a quick double tap
-  /// toggles back instead of writing the same state twice from a stale row.
+  /// Ids with a completion write in flight, and how many taps arrived while
+  /// it ran. A queued tap re-reads the stored item, so rapid taps keep their
+  /// parity instead of writing the same state twice from a stale row.
   final Set<String> _toggling = <String>{};
-  final Set<String> _queuedToggles = <String>{};
+  final Map<String, int> _queuedToggles = <String, int>{};
 
   TodoItem? _storedItem(String id) {
     final list = widget.storage.getList(widget.listTitle);
@@ -1196,27 +1201,31 @@ class _TodoListViewState extends State<_TodoListView> {
 
   Future<bool> _toggleItem(TodoItem item) async {
     if (_toggling.contains(item.id)) {
-      _queuedToggles.add(item.id);
+      _queuedToggles.update(item.id, (count) => count + 1, ifAbsent: () => 1);
       return false;
     }
     _toggling.add(item.id);
     try {
       var current = _storedItem(item.id) ?? item;
-      var saved = await _toggleStoredItem(current);
-      while (_queuedToggles.remove(item.id)) {
+      var outcome = await _toggleStoredItem(current);
+      while (outcome.replayQueued && (_queuedToggles[item.id] ?? 0) > 0) {
+        _queuedToggles.update(item.id, (count) => count - 1);
         current = _storedItem(item.id) ?? current;
-        saved = await _toggleStoredItem(current);
+        outcome = await _toggleStoredItem(current);
       }
-      return saved;
+      return outcome.saved;
     } finally {
       _queuedToggles.remove(item.id);
       _toggling.remove(item.id);
     }
   }
 
-  Future<bool> _toggleStoredItem(TodoItem item) async {
+  Future<({bool saved, bool replayQueued})> _toggleStoredItem(
+    TodoItem item,
+  ) async {
     if (item.isCompleted) {
-      return await _setCompletion(item, completed: false);
+      final saved = await _setCompletion(item, completed: false);
+      return (saved: saved, replayQueued: saved);
     }
     final list = widget.storage.getList(widget.listTitle);
     final openChildren = list == null
@@ -1228,14 +1237,15 @@ class _TodoListViewState extends State<_TodoListView> {
     var includeChildren = false;
     if (openChildren.isNotEmpty) {
       final choice = await _askAboutChildren();
-      if (choice == null) return false;
+      if (choice == null) return (saved: false, replayQueued: false);
       includeChildren = choice;
     }
-    return await _setCompletion(
+    final saved = await _setCompletion(
       item,
       completed: true,
       includeChildren: includeChildren,
     );
+    return (saved: saved, replayQueued: saved && openChildren.isEmpty);
   }
 
   /// Asks how far a completion reaches. Null means the user cancelled.

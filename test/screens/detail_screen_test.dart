@@ -1085,6 +1085,35 @@ void main() {
       );
     });
 
+    testWidgets('three taps during a slow completion write keep tap parity', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      final gate = Completer<void>();
+      mockBox.putGate = gate;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      gate.complete();
+      mockBox.putGate = null;
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isTrue,
+      );
+    });
+
     testWidgets('toggling the last row twice clears the check and strike', (
       tester,
     ) async {
@@ -2042,6 +2071,25 @@ void main() {
       expect(titles(tester), ['Bread', 'Milk', 'Done']);
     });
 
+    testWidgets('tapping the drag handle does not open the editor', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(id: 'milk', text: 'Milk')],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('dragHandle-milk')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('editItemField-milk')), findsNothing);
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
     testWidgets('the drag handle disappears while a sort is active', (
       tester,
     ) async {
@@ -2500,6 +2548,65 @@ void main() {
       expect(items.map((item) => item.isCompleted), [false, false]);
       final checkbox = tester.widget<Checkbox>(find.byType(Checkbox).first);
       expect(checkbox.value, isFalse);
+    });
+
+    testWidgets('a queued tap does not undo completing only the parent', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Clean the flat'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsOneWidget);
+      await tester.tap(find.text('Only this item'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.first.isCompleted, isTrue);
+      expect(items.last.isCompleted, isFalse);
+      expect(find.text('Complete subtasks?'), findsNothing);
+    });
+
+    testWidgets('a queued tap does not reopen the prompt after cancel', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Clean the flat'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsNothing);
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.isCompleted), [false, false]);
     });
 
     testWidgets('un-completing a parent leaves the children alone', (
