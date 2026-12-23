@@ -45,10 +45,10 @@ class ArchiveScreen extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: Text(
-                  l10n.permanentDelete,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
                 ),
+                child: Text(l10n.permanentDelete),
               ),
             ],
           ),

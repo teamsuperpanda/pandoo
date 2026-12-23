@@ -537,6 +537,16 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
+      final dialog = find.byType(AlertDialog);
+      final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+      expect(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+        findsNothing,
+      );
+      expect(dialogActionForegroundColor(tester, 'Replace all'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Merge'), isNull);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+
       await tester.tap(find.text('Replace all'));
       await tester.pump();
       await tester.pump();

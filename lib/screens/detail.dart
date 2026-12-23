@@ -1366,10 +1366,10 @@ class _TodoListViewState extends State<_TodoListView> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(
-              l10n.delete,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
             ),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -1888,10 +1888,10 @@ class _TodoItemTileState extends State<_TodoItemTile>
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: Text(
-                  context.l10n.delete,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
                 ),
+                child: Text(context.l10n.delete),
               ),
             ],
           ),

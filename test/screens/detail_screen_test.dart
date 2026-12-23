@@ -2438,6 +2438,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2 subtasks will also be deleted.'), findsOneWidget);
+      final dialog = find.byType(AlertDialog);
+      final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+      expect(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+        findsNothing,
+      );
+      expect(dialogActionForegroundColor(tester, 'Delete'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
       await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
@@ -2482,6 +2490,44 @@ void main() {
       expect(items[1].parentId, 'parent');
       expect(items[2].parentId, 'parent');
     });
+
+    testWidgets(
+      'the item delete confirmation uses text actions with error colour',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        await seed(items: [TodoItem(text: 'Milk')]);
+        await pumpDetail(tester);
+
+        final row = find.bySemanticsLabel('Incomplete: Milk');
+        final node = tester.getSemantics(row);
+        final deleteId = node
+            .getSemanticsData()
+            .customSemanticsActionIds!
+            .firstWhere(
+              (id) => CustomSemanticsAction.getAction(id)?.label == 'Delete',
+            );
+        tester.binding.pipelineOwner.semanticsOwner!.performAction(
+          node.id,
+          SemanticsAction.customAction,
+          deleteId,
+        );
+        await tester.pumpAndSettle();
+
+        final dialog = find.byType(AlertDialog);
+        final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+        expect(
+          find.descendant(of: dialog, matching: find.byType(FilledButton)),
+          findsNothing,
+        );
+        expect(dialogActionForegroundColor(tester, 'Delete'), errorColor);
+        expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+
+        await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+        await tester.pumpAndSettle();
+        expect(find.text('Milk'), findsNothing);
+        handle.dispose();
+      },
+    );
 
     testWidgets('deleting a child keeps its parent', (tester) async {
       await seed(

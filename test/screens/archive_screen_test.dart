@@ -122,6 +122,17 @@ void main() {
 
       await tester.tap(find.byTooltip('Delete').first);
       await tester.pumpAndSettle();
+      final dialog = find.byType(AlertDialog);
+      final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+      expect(
+        find.descendant(of: dialog, matching: find.byType(FilledButton)),
+        findsNothing,
+      );
+      expect(
+        dialogActionForegroundColor(tester, 'Permanently Delete'),
+        errorColor,
+      );
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
       await tester.tap(find.widgetWithText(TextButton, 'Permanently Delete'));
       await tester.pumpAndSettle();
       await tester.pumpAndSettle();

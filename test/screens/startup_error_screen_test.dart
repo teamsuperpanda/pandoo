@@ -65,6 +65,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Reset local data?'), findsOneWidget);
+    final dialog = find.byType(AlertDialog);
+    final errorColor = Theme.of(tester.element(dialog)).colorScheme.error;
+    expect(
+      find.descendant(of: dialog, matching: find.byType(FilledButton)),
+      findsNothing,
+    );
+    expect(dialogActionForegroundColor(tester, 'Reset local data'), errorColor);
+    expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
     expect(resets, 0);
 
     await tester.tap(find.text('Cancel'));

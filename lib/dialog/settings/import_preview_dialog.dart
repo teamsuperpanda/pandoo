@@ -45,10 +45,10 @@ class ImportPreviewDialog extends StatelessWidget {
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, BackupImportMode.replace),
-          child: Text(
-            l10n.importReplace,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.error,
           ),
+          child: Text(l10n.importReplace),
         ),
       ],
     );

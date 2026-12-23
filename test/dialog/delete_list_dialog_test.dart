@@ -33,10 +33,8 @@ void main() {
       expect(find.byType(TextButton), findsNWidgets(2));
       final context = tester.element(find.byType(DeleteListDialog));
       final errorColor = Theme.of(context).colorScheme.error;
-      final deleteText = tester.widget<Text>(find.text('Delete'));
-      expect(deleteText.style?.color, errorColor);
-      final cancelText = tester.widget<Text>(find.text('Cancel'));
-      expect(cancelText.style?.color, isNot(errorColor));
+      expect(dialogActionForegroundColor(tester, 'Delete'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
     });
 
     testWidgets('returns true when delete is pressed', (tester) async {

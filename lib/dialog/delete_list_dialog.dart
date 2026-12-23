@@ -28,10 +28,10 @@ class DeleteListDialog extends StatelessWidget {
           label: context.l10n.delete,
           child: TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(
-              context.l10n.delete,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
             ),
+            child: Text(context.l10n.delete),
           ),
         ),
       ],
