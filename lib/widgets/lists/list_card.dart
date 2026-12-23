@@ -24,6 +24,7 @@ class ListCard extends StatelessWidget {
     required this.index,
     required this.pinned,
     this.completedCount = 0,
+    this.archivedCount = 0,
     this.heroTag,
     this.icon,
     this.color,
@@ -36,6 +37,9 @@ class ListCard extends StatelessWidget {
   final String title;
   final int itemCount;
   final int completedCount;
+
+  /// Archived items, shown in place of progress when no active items remain.
+  final int archivedCount;
 
   /// Must stay unique on the home screen, which list names are not. Use the
   /// list id. Null leaves the title without a hero.
@@ -89,10 +93,10 @@ class ListCard extends StatelessWidget {
     );
   }
 
-  /// The completed count and the progress bar. The count scales with the text
-  /// size, so it is capped to leave the bar a minimum width and shrunk rather
-  /// than overflowing the card at 200 percent.
-  Widget _buildProgress(ThemeData theme) {
+  /// The progress label and bar. The count scales with the text size, so it is
+  /// capped to leave the bar a minimum width and shrunk rather than overflowing
+  /// the card at 200 percent.
+  Widget _buildProgress(ThemeData theme, String progressLabel) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final badgeMaxWidth = constraints.maxWidth - _minBarWidth;
@@ -115,7 +119,7 @@ class ListCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '$completedCount / $itemCount',
+                    progressLabel,
                     style: TextStyle(
                       color: theme.colorScheme.onPrimary,
                       fontSize: 12,
@@ -178,6 +182,9 @@ class ListCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final progressLabel = itemCount == 0
+        ? context.l10n.itemsCount(archivedCount)
+        : context.l10n.listProgress(completedCount, itemCount);
 
     return Dismissible(
       key: ValueKey(title),
@@ -228,8 +235,7 @@ class ListCard extends StatelessWidget {
         child: Semantics(
           container: true,
           header: true,
-          label:
-              '$title. ${context.l10n.listProgress(completedCount, itemCount)}',
+          label: '$title. $progressLabel',
           child: InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(16),
@@ -276,7 +282,9 @@ class ListCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        ExcludeSemantics(child: _buildProgress(theme)),
+                        ExcludeSemantics(
+                          child: _buildProgress(theme, progressLabel),
+                        ),
                       ],
                     ),
                   ),

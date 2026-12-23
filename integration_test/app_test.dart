@@ -70,11 +70,11 @@ void main() {
   Finder cardNamed(String name) =>
       find.ancestor(of: find.text(name), matching: find.byType(Card));
 
-  // The title starts a rename, so opening a list taps the progress badge, which
+  // The title starts a rename, so opening a list taps the progress bar, which
   // still sits inside the card's open action.
   Finder openTarget(String name) => find.descendant(
     of: cardNamed(name),
-    matching: find.textContaining(' / '),
+    matching: find.byType(LinearProgressIndicator),
   );
 
   Finder progressIn(String name, String progress) =>
@@ -155,7 +155,7 @@ void main() {
     );
     await pumpFrames(tester, count: 5);
 
-    expect(progressIn(listName, '0 / 0'), findsOneWidget);
+    expect(progressIn(listName, 'No items'), findsOneWidget);
 
     // Add and complete the first item.
     await tester.tap(openTarget(listName));
@@ -185,7 +185,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await pumpUntilVisible(
       tester,
-      progressIn(listName, '1 / 1'),
+      progressIn(listName, '1 of 1 completed'),
       reason: 'the updated progress count',
     );
     await pumpFrames(tester, count: 5);
@@ -216,7 +216,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await pumpUntilVisible(
       tester,
-      progressIn(listName, '1 / 2'),
+      progressIn(listName, '1 of 2 completed'),
       reason: 'the progress count with both items',
     );
     await pumpFrames(tester, count: 5);
@@ -236,7 +236,7 @@ void main() {
     await tester.pump();
     await pumpUntilVisible(
       tester,
-      progressIn(listName, '1 / 2'),
+      progressIn(listName, '1 of 2 completed'),
       reason: 'the list after the restart',
     );
     await pumpFrames(tester, count: 5);
@@ -252,7 +252,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await pumpUntilVisible(
       tester,
-      progressIn(listName, '1 / 2'),
+      progressIn(listName, '1 of 2 completed'),
       reason: 'the home screen before the delete',
     );
     await pumpFrames(tester, count: 5);
