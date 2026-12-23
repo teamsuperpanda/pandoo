@@ -371,17 +371,34 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo에 오신 것을 환영합니다';
+  String get onboardingTitle1 => 'Pandoo에 오신 것을 환영합니다';
 
   @override
-  String get firstRunBody =>
-      '목록은 이 기기에 저장됩니다. 아래에서 목록을 만들고 메뉴에서 고정, 이름 변경 또는 삭제할 수 있습니다.';
+  String get onboardingBody1 => '무료이고 개인적인 할 일 목록 앱. 계정도 클라우드도 없습니다.';
 
   @override
-  String get firstRunCreateList => '첫 목록 만들기';
+  String get onboardingTitle2 => '목록은 이 기기에 저장됩니다';
 
   @override
-  String get firstRunSample => '샘플 목록으로 시작';
+  String get onboardingBody2 => '모든 것이 기기에 저장됩니다. 원할 때 언제든 백업을 내보내세요.';
+
+  @override
+  String get onboardingTitle3 => '빠르게 찾아보세요';
+
+  @override
+  String get onboardingBody3 => '목록과 태그로 정리하세요. 목록을 고정하면 맨 위에 유지됩니다.';
+
+  @override
+  String get onboardingNext => '다음';
+
+  @override
+  String get onboardingStart => '시작하기';
+
+  @override
+  String get onboardingSample => '샘플 목록으로 시작';
+
+  @override
+  String get onboardingSkip => '건너뛰기';
 
   @override
   String get sampleListName => '식료품';
@@ -396,7 +413,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sampleItemBread => '빵';
 
   @override
-  String get firstRunSkip => '건너뛰기';
+  String get sampleListAdded => '샘플 목록이 추가되었습니다';
 
   @override
   String get emptyHomeTitle => '아직 목록이 없습니다';

@@ -3,13 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/models/settings_model.dart';
-import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/home_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
-import 'package:pandoo/widgets/onboarding/first_run_view.dart';
+import 'package:pandoo/widgets/onboarding/onboarding_welcome.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -18,12 +17,17 @@ class _MockSettingsBox extends Fake implements Box<Settings> {
   _MockSettingsBox(Settings settings) : _settings = settings;
 
   Settings _settings;
+  Error? putError;
 
   @override
   Settings? get(dynamic key, {Settings? defaultValue}) => _settings;
 
   @override
-  Future<void> put(dynamic key, Settings value) async => _settings = value;
+  Future<void> put(dynamic key, Settings value) async {
+    final error = putError;
+    if (error != null) throw error;
+    _settings = value;
+  }
 
   @override
   bool get isOpen => true;
@@ -32,9 +36,23 @@ class _MockSettingsBox extends Fake implements Box<Settings> {
 void main() {
   group('First run', () {
     late MockBox listsBox;
+    late _MockSettingsBox settingsBox;
 
     void useSettings(Settings settings) {
-      SettingsService.setTestInstance(_MockSettingsBox(settings));
+      settingsBox = _MockSettingsBox(settings);
+      SettingsService.setTestInstance(settingsBox);
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> openLastCard(WidgetTester tester) async {
+      await tester.tap(find.text('Next'));
+      await settle(tester);
+      await tester.tap(find.text('Next'));
+      await settle(tester);
     }
 
     setUp(() {
@@ -43,17 +61,36 @@ void main() {
       useSettings(Settings(fabAnimation: false));
     });
 
-    testWidgets('shows when there are no lists and it was not dismissed', (
+    testWidgets('shows as a dialog when there are no lists and it was not '
+        'dismissed', (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(OnboardingWelcome), findsOneWidget);
+      expect(find.text('Welcome to Pandoo'), findsOneWidget);
+      expect(find.text('Next'), findsOneWidget);
+      expect(find.text('Skip'), findsOneWidget);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
+      expect(find.byType(ShowLists), findsNothing);
+    });
+
+    testWidgets('swipes through the three cards to the last action', (
       tester,
     ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      expect(find.byType(FirstRunView), findsOneWidget);
       expect(find.text('Welcome to Pandoo'), findsOneWidget);
-      expect(find.text('Create your first list'), findsOneWidget);
+      await tester.drag(find.byType(PageView), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('Your lists stay on this device'), findsOneWidget);
+      await tester.drag(find.byType(PageView), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Find things fast'), findsOneWidget);
+      expect(find.text('Get started'), findsOneWidget);
       expect(find.text('Start with a sample list'), findsOneWidget);
-      expect(find.byType(ShowLists), findsNothing);
+      expect(find.text('Next'), findsNothing);
     });
 
     testWidgets('is hidden when a list already exists', (tester) async {
@@ -62,7 +99,7 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      expect(find.byType(FirstRunView), findsNothing);
+      expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(ShowLists), findsOneWidget);
       expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
@@ -73,7 +110,7 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      expect(find.byType(FirstRunView), findsNothing);
+      expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(HomeEmptyState), findsOneWidget);
       expect(find.text('No lists yet'), findsOneWidget);
     });
@@ -90,16 +127,14 @@ void main() {
       expect(find.byType(TextFormField), findsOneWidget);
     });
 
-    testWidgets('the sample action creates a Groceries list and opens it', (
-      tester,
-    ) async {
+    testWidgets('the sample action creates a Groceries list and undo removes '
+        'it', (tester) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
+      await openLastCard(tester);
 
       await tester.tap(find.text('Start with a sample list'));
-      await tester.pumpAndSettle();
-      await tester.pump();
-      await tester.pumpAndSettle();
+      await settle(tester);
 
       final list = StorageService().getList('Groceries');
       expect(list, isNotNull);
@@ -108,7 +143,15 @@ void main() {
         orderedEquals(['Milk', 'Eggs', 'Bread']),
       );
       expect(SettingsService().getOnboardingDismissed(), isTrue);
-      expect(find.byType(DetailScreen), findsOneWidget);
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(find.text('Sample list added'), findsOneWidget);
+      expect(find.text('Undo'), findsOneWidget);
+
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+
+      expect(StorageService().getList('Groceries'), isNull);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
     });
 
     testWidgets('creating a list does not open the style picker', (
@@ -116,12 +159,14 @@ void main() {
     ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Skip'));
+      await settle(tester);
 
-      await tester.tap(find.text('Create your first list'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), 'Mine');
       await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
-      await tester.pumpAndSettle();
+      await settle(tester);
 
       expect(find.text('Customize list'), findsNothing);
       expect(find.byType(ListStyleDialog), findsNothing);
@@ -131,35 +176,115 @@ void main() {
       expect(list.color, isNull);
     });
 
-    testWidgets('skip dismisses the first-run screen and persists the flag', (
+    testWidgets('skip dismisses the welcome and persists the flag', (
       tester,
     ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Skip'));
-      await tester.pumpAndSettle();
+      await settle(tester);
 
-      expect(find.byType(FirstRunView), findsNothing);
+      expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(HomeEmptyState), findsOneWidget);
       expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
 
-    testWidgets('creating a list dismisses the first-run screen', (
+    testWidgets('starting dismisses the welcome and persists the flag', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openLastCard(tester);
+
+      await tester.tap(find.text('Get started'));
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
+      expect(StorageService().getAllLists(), isEmpty);
+    });
+
+    testWidgets('the system back gesture records the flag and closes', (
       tester,
     ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Create your first list'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField), 'Mine');
-      await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
+      expect(find.byType(OnboardingWelcome), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
+    });
+
+    testWidgets('tapping outside the dialog does not dismiss it', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      expect(StorageService().getList('Mine'), isNotNull);
-      expect(find.byType(FirstRunView), findsNothing);
+      await tester.tapAt(const Offset(5, 5));
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isFalse);
+    });
+
+    testWidgets('a failed flag write still closes and reports the failure', (
+      tester,
+    ) async {
+      settingsBox.putError = StateError('disk full');
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Skip'));
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
+      expect(find.text('Could not save'), findsOneWidget);
+      expect(SettingsService().getOnboardingDismissed(), isFalse);
+    });
+
+    testWidgets('a failed sample write still closes and reports the failure', (
+      tester,
+    ) async {
+      listsBox.putError = StateError('write failed');
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openLastCard(tester);
+
+      await tester.tap(find.text('Start with a sample list'));
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(find.byType(HomeEmptyState), findsOneWidget);
+      expect(find.text('Could not save'), findsOneWidget);
+      expect(StorageService().getList('Groceries'), isNull);
       expect(SettingsService().getOnboardingDismissed(), isTrue);
+    });
+
+    testWidgets('a failed sample removal is caught', (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openLastCard(tester);
+
+      await tester.tap(find.text('Start with a sample list'));
+      await settle(tester);
+      listsBox.deleteError = StateError('delete failed');
+
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(StorageService().getList('Groceries'), isNotNull);
     });
   });
 }

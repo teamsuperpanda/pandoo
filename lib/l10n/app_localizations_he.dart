@@ -374,17 +374,36 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'ברוכים הבאים ל-Pandoo';
+  String get onboardingTitle1 => 'ברוכים הבאים ל-Pandoo';
 
   @override
-  String get firstRunBody =>
-      'הרשימות שלך נשארות במכשיר הזה. צרו אחת למטה, ואז הצמידו, שנו את השם או מחקו אותה מהתפריט שלה.';
+  String get onboardingBody1 =>
+      'אפליקציית רשימות מטלות חינמית ופרטית. בלי חשבון ובלי ענן.';
 
   @override
-  String get firstRunCreateList => 'צור את הרשימה הראשונה שלך';
+  String get onboardingTitle2 => 'הרשימות שלך נשארות במכשיר הזה';
 
   @override
-  String get firstRunSample => 'התחל עם רשימת דוגמה';
+  String get onboardingBody2 => 'הכול נשמר מקומית. ייצאו גיבוי מתי שתרצו.';
+
+  @override
+  String get onboardingTitle3 => 'מצאו דברים במהירות';
+
+  @override
+  String get onboardingBody3 =>
+      'ארגנו עם רשימות ותגיות. הצמידו רשימה כדי שתשאר למעלה.';
+
+  @override
+  String get onboardingNext => 'הבא';
+
+  @override
+  String get onboardingStart => 'בואו נתחיל';
+
+  @override
+  String get onboardingSample => 'התחל עם רשימת דוגמה';
+
+  @override
+  String get onboardingSkip => 'דלג';
 
   @override
   String get sampleListName => 'קניות';
@@ -399,7 +418,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get sampleItemBread => 'לחם';
 
   @override
-  String get firstRunSkip => 'דלג';
+  String get sampleListAdded => 'רשימת הדוגמה נוספה';
 
   @override
   String get emptyHomeTitle => 'אין עדיין רשימות';

@@ -380,17 +380,37 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Vítejte v Pandoo';
+  String get onboardingTitle1 => 'Vítejte v Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Vaše seznamy zůstávají v tomto zařízení. Vytvořte jeden níže a poté jej připněte, přejmenujte nebo smažte z jeho nabídky.';
+  String get onboardingBody1 =>
+      'Bezplatná soukromá aplikace na seznamy úkolů. Bez účtu a bez cloudu.';
 
   @override
-  String get firstRunCreateList => 'Vytvořit první seznam';
+  String get onboardingTitle2 => 'Vaše seznamy zůstávají v tomto zařízení';
 
   @override
-  String get firstRunSample => 'Začít s ukázkovým seznamem';
+  String get onboardingBody2 =>
+      'Vše se ukládá lokálně. Kdykoli exportujte zálohu.';
+
+  @override
+  String get onboardingTitle3 => 'Rychle najděte vše';
+
+  @override
+  String get onboardingBody3 =>
+      'Organizujte pomocí seznamů a štítků. Připněte seznam, aby zůstal nahoře.';
+
+  @override
+  String get onboardingNext => 'Další';
+
+  @override
+  String get onboardingStart => 'Začít';
+
+  @override
+  String get onboardingSample => 'Začít s ukázkovým seznamem';
+
+  @override
+  String get onboardingSkip => 'Přeskočit';
 
   @override
   String get sampleListName => 'Potraviny';
@@ -405,7 +425,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get sampleItemBread => 'Chléb';
 
   @override
-  String get firstRunSkip => 'Přeskočit';
+  String get sampleListAdded => 'Ukázkový seznam přidán';
 
   @override
   String get emptyHomeTitle => 'Zatím žádné seznamy';

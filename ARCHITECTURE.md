@@ -102,7 +102,7 @@ pandoo/
 │       │   ├── show_lists.dart     # ReorderableListView of ListCards
 │       │   └── list_card.dart      # List card: drag handle, pin, menu, swipe actions
 │       ├── onboarding/
-│       │   └── first_run_view.dart # Empty-library welcome, CTA and sample list
+│       │   └── onboarding_welcome.dart # Three-card welcome dialog and sample list
 │       └── shared/
 │           ├── add_input_bar.dart  # Text field plus submit button
 │           ├── app_snackbar.dart   # Error snackbar helper

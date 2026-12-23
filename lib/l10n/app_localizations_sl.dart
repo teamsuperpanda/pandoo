@@ -381,17 +381,37 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Dobrodošli v Pandoo';
+  String get onboardingTitle1 => 'Dobrodošli v Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Vaši seznami ostanejo v tej napravi. Ustvarite enega spodaj in ga nato pripnite, preimenujte ali izbrišite v njegovem meniju.';
+  String get onboardingBody1 =>
+      'Brezplačna in zasebna aplikacija za sezname opravil. Brez računa in brez oblaka.';
 
   @override
-  String get firstRunCreateList => 'Ustvari prvi seznam';
+  String get onboardingTitle2 => 'Vaši seznami ostanejo v tej napravi';
 
   @override
-  String get firstRunSample => 'Začni s primerom seznama';
+  String get onboardingBody2 =>
+      'Vse se shrani lokalno. Izvozite varnostno kopijo, kadar želite.';
+
+  @override
+  String get onboardingTitle3 => 'Hitro poiščite stvari';
+
+  @override
+  String get onboardingBody3 =>
+      'Organizirajte s seznami in oznakami. Pripnite seznam, da ostane na vrhu.';
+
+  @override
+  String get onboardingNext => 'Naslednje';
+
+  @override
+  String get onboardingStart => 'Začni';
+
+  @override
+  String get onboardingSample => 'Začni s primerom seznama';
+
+  @override
+  String get onboardingSkip => 'Preskoči';
 
   @override
   String get sampleListName => 'Živila';
@@ -406,7 +426,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get sampleItemBread => 'Kruh';
 
   @override
-  String get firstRunSkip => 'Preskoči';
+  String get sampleListAdded => 'Dodan je primer seznama';
 
   @override
   String get emptyHomeTitle => 'Ni še seznamov';

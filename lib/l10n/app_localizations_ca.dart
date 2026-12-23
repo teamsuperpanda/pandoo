@@ -381,17 +381,38 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Benvingut a Pandoo';
+  String get onboardingTitle1 => 'Benvingut a Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Les teves llistes es queden en aquest dispositiu. Crea\'n una a sota i després fixa-la, canvia\'n el nom o elimina-la des del seu menú.';
+  String get onboardingBody1 =>
+      'Una aplicació gratuïta i privada de llistes de tasques. Sense compte i sense núvol.';
 
   @override
-  String get firstRunCreateList => 'Crea la teva primera llista';
+  String get onboardingTitle2 =>
+      'Les teves llistes es queden en aquest dispositiu';
 
   @override
-  String get firstRunSample => 'Comença amb una llista d\'exemple';
+  String get onboardingBody2 =>
+      'Tot es desa localment. Exporta una còpia de seguretat quan vulguis.';
+
+  @override
+  String get onboardingTitle3 => 'Troba les coses de pressa';
+
+  @override
+  String get onboardingBody3 =>
+      'Organitza amb llistes i etiquetes. Fixa una llista perquè quedi a dalt.';
+
+  @override
+  String get onboardingNext => 'Següent';
+
+  @override
+  String get onboardingStart => 'Comença';
+
+  @override
+  String get onboardingSample => 'Comença amb una llista d\'exemple';
+
+  @override
+  String get onboardingSkip => 'Omet';
 
   @override
   String get sampleListName => 'Queviures';
@@ -406,7 +427,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get sampleItemBread => 'Pa';
 
   @override
-  String get firstRunSkip => 'Omet';
+  String get sampleListAdded => 'Llista d\'exemple afegida';
 
   @override
   String get emptyHomeTitle => 'Encara no hi ha llistes';

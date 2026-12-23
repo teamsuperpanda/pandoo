@@ -376,17 +376,37 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Selamat datang ke Pandoo';
+  String get onboardingTitle1 => 'Selamat datang ke Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Senarai anda kekal pada peranti ini. Cipta satu di bawah, kemudian pin, namakan semula atau padamkannya daripada menunya.';
+  String get onboardingBody1 =>
+      'Aplikasi senarai tugasan percuma dan peribadi. Tiada akaun dan tiada awan.';
 
   @override
-  String get firstRunCreateList => 'Cipta senarai pertama anda';
+  String get onboardingTitle2 => 'Senarai anda kekal pada peranti ini';
 
   @override
-  String get firstRunSample => 'Mulakan dengan senarai contoh';
+  String get onboardingBody2 =>
+      'Semuanya disimpan secara setempat. Eksport sandaran bila-bila masa.';
+
+  @override
+  String get onboardingTitle3 => 'Cari barang dengan cepat';
+
+  @override
+  String get onboardingBody3 =>
+      'Susun dengan senarai dan tag. Pin senarai supaya kekal di atas.';
+
+  @override
+  String get onboardingNext => 'Seterusnya';
+
+  @override
+  String get onboardingStart => 'Mula';
+
+  @override
+  String get onboardingSample => 'Mulakan dengan senarai contoh';
+
+  @override
+  String get onboardingSkip => 'Langkau';
 
   @override
   String get sampleListName => 'Barang dapur';
@@ -401,7 +421,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get sampleItemBread => 'Roti';
 
   @override
-  String get firstRunSkip => 'Langkau';
+  String get sampleListAdded => 'Senarai contoh ditambah';
 
   @override
   String get emptyHomeTitle => 'Belum ada senarai';

@@ -379,17 +379,37 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Dobro došli u Pandoo';
+  String get onboardingTitle1 => 'Dobro došli u Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Vaši popisi ostaju na ovom uređaju. Izradite jedan u nastavku, a zatim ga prikvačite, preimenujte ili izbrišite iz njegova izbornika.';
+  String get onboardingBody1 =>
+      'Besplatna i privatna aplikacija za popise zadataka. Bez računa i bez oblaka.';
 
   @override
-  String get firstRunCreateList => 'Izradi svoj prvi popis';
+  String get onboardingTitle2 => 'Vaši popisi ostaju na ovom uređaju';
 
   @override
-  String get firstRunSample => 'Započni s primjerom popisa';
+  String get onboardingBody2 =>
+      'Sve se pohranjuje lokalno. Izvezite sigurnosnu kopiju kad god želite.';
+
+  @override
+  String get onboardingTitle3 => 'Brzo pronađite stvari';
+
+  @override
+  String get onboardingBody3 =>
+      'Organizirajte s popisima i oznakama. Prikvačite popis da ostane na vrhu.';
+
+  @override
+  String get onboardingNext => 'Dalje';
+
+  @override
+  String get onboardingStart => 'Započni';
+
+  @override
+  String get onboardingSample => 'Započni s primjerom popisa';
+
+  @override
+  String get onboardingSkip => 'Preskoči';
 
   @override
   String get sampleListName => 'Namirnice';
@@ -404,7 +424,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get sampleItemBread => 'Kruh';
 
   @override
-  String get firstRunSkip => 'Preskoči';
+  String get sampleListAdded => 'Dodan je primjer popisa';
 
   @override
   String get emptyHomeTitle => 'Još nema popisa';

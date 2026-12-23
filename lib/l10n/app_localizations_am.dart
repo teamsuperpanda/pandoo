@@ -373,17 +373,35 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'ወደ Pandoo እንኳን በደህና መጡ';
+  String get onboardingTitle1 => 'ወደ Pandoo እንኳን በደህና መጡ';
 
   @override
-  String get firstRunBody =>
-      'ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ከታች አንዱን ይፍጠሩ፣ ከዚያ ከምናሌው ውስጥ ይሰኩት፣ ይሰይሙት ወይም ይሰርዙት።';
+  String get onboardingBody1 =>
+      'ነጻ፣ የግል የመሥሪያ ዝርዝር መተግበሪያ። ምንም መለያ እና ምንም ደመና የለም።';
 
   @override
-  String get firstRunCreateList => 'የመጀመሪያ ዝርዝርዎን ይፍጠሩ';
+  String get onboardingTitle2 => 'ዝርዝሮችዎ በዚህ መሣሪያ ላይ ይቆያሉ';
 
   @override
-  String get firstRunSample => 'በናሙና ዝርዝር ይጀምሩ';
+  String get onboardingBody2 => 'ሁሉም ነገር በአካባቢው ተቀምጧል። በማንኛውም ጊዜ ምትኬ ላክ።';
+
+  @override
+  String get onboardingTitle3 => 'ነገሮችን በፍጥነት ያግኙ';
+
+  @override
+  String get onboardingBody3 => 'በዝርዝሮች እና መለያዎች ያደራጁ። አንድ ዝርዝር ከላይ እንዲቆይ ስኩት።';
+
+  @override
+  String get onboardingNext => 'ቀጣይ';
+
+  @override
+  String get onboardingStart => 'ይጀምሩ';
+
+  @override
+  String get onboardingSample => 'በናሙና ዝርዝር ይጀምሩ';
+
+  @override
+  String get onboardingSkip => 'ዝለል';
 
   @override
   String get sampleListName => 'የግዢ ዝርዝር';
@@ -398,7 +416,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get sampleItemBread => 'ዳቦ';
 
   @override
-  String get firstRunSkip => 'ዝለል';
+  String get sampleListAdded => 'የናሙና ዝርዝር ተጨምሯል';
 
   @override
   String get emptyHomeTitle => 'እስካሁን ምንም ዝርዝር የለም';

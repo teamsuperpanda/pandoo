@@ -374,17 +374,37 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'مرحبًا بك في Pandoo';
+  String get onboardingTitle1 => 'مرحبًا بك في Pandoo';
 
   @override
-  String get firstRunBody =>
-      'تبقى قوائمك على هذا الجهاز. أنشئ قائمة أدناه، ثم ثبّتها أو أعد تسميتها أو احذفها من قائمتها.';
+  String get onboardingBody1 =>
+      'تطبيق قوائم مهام مجاني وخاص. بدون حساب وبدون سحابة.';
 
   @override
-  String get firstRunCreateList => 'أنشئ قائمتك الأولى';
+  String get onboardingTitle2 => 'تبقى قوائمك على هذا الجهاز';
 
   @override
-  String get firstRunSample => 'ابدأ بقائمة نموذجية';
+  String get onboardingBody2 =>
+      'يتم تخزين كل شيء محليًا. صدّر نسخة احتياطية في أي وقت.';
+
+  @override
+  String get onboardingTitle3 => 'اعثر على الأشياء بسرعة';
+
+  @override
+  String get onboardingBody3 =>
+      'نظّم باستخدام القوائم والوسوم. ثبّت قائمة لتبقى في الأعلى.';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingStart => 'ابدأ الآن';
+
+  @override
+  String get onboardingSample => 'ابدأ بقائمة نموذجية';
+
+  @override
+  String get onboardingSkip => 'تخطٍّ';
 
   @override
   String get sampleListName => 'البقالة';
@@ -399,7 +419,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sampleItemBread => 'خبز';
 
   @override
-  String get firstRunSkip => 'تخطٍّ';
+  String get sampleListAdded => 'تمت إضافة القائمة النموذجية';
 
   @override
   String get emptyHomeTitle => 'لا توجد قوائم بعد';

@@ -377,17 +377,38 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo-ലേക്ക് സ്വാഗതം';
+  String get onboardingTitle1 => 'Pandoo-ലേക്ക് സ്വാഗതം';
 
   @override
-  String get firstRunBody =>
-      'നിങ്ങളുടെ ലിസ്റ്റുകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും. താഴെ ഒന്ന് സൃഷ്ടിച്ച ശേഷം അതിന്റെ മെനുവിൽ നിന്ന് പിൻ ചെയ്യുക, പേരുമാറ്റുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക.';
+  String get onboardingBody1 =>
+      'ടാസ്ക് ലിസ്റ്റുകൾക്കായി സൗജന്യവും സ്വകാര്യവുമായ ആപ്പ്. അക്കൗണ്ടും ക്ലൗഡും ഇല്ല.';
 
   @override
-  String get firstRunCreateList => 'ആദ്യ ലിസ്റ്റ് സൃഷ്ടിക്കുക';
+  String get onboardingTitle2 =>
+      'നിങ്ങളുടെ ലിസ്റ്റുകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും';
 
   @override
-  String get firstRunSample => 'മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക';
+  String get onboardingBody2 =>
+      'എല്ലാം പ്രാദേശികമായി സൂക്ഷിക്കുന്നു. എപ്പോൾ വേണമെങ്കിലും ബാക്കപ്പ് കയറ്റുമതി ചെയ്യുക.';
+
+  @override
+  String get onboardingTitle3 => 'കാര്യങ്ങൾ വേഗത്തിൽ കണ്ടെത്തുക';
+
+  @override
+  String get onboardingBody3 =>
+      'ലിസ്റ്റുകളും ടാഗുകളും ഉപയോഗിച്ച് ക്രമീകരിക്കുക. ലിസ്റ്റ് മുകളിൽ നിർത്താൻ പിൻ ചെയ്യുക.';
+
+  @override
+  String get onboardingNext => 'അടുത്തത്';
+
+  @override
+  String get onboardingStart => 'ആരംഭിക്കുക';
+
+  @override
+  String get onboardingSample => 'മാതൃകാ ലിസ്റ്റുമായി ആരംഭിക്കുക';
+
+  @override
+  String get onboardingSkip => 'ഒഴിവാക്കുക';
 
   @override
   String get sampleListName => 'പലചരക്ക്';
@@ -402,7 +423,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get sampleItemBread => 'ബ്രെഡ്';
 
   @override
-  String get firstRunSkip => 'ഒഴിവാക്കുക';
+  String get sampleListAdded => 'മാതൃകാ ലിസ്റ്റ് ചേർത്തു';
 
   @override
   String get emptyHomeTitle => 'ഇതുവരെ ലിസ്റ്റുകളില്ല';

@@ -376,17 +376,38 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Maligayang pagdating sa Pandoo';
+  String get onboardingTitle1 => 'Maligayang pagdating sa Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Nananatili sa device na ito ang iyong mga listahan. Gumawa ng isa sa ibaba, pagkatapos i-pin, palitan ang pangalan o tanggalin ito mula sa menu nito.';
+  String get onboardingBody1 =>
+      'Isang libre at pribadong app para sa mga listahan ng gawain. Walang account at walang cloud.';
 
   @override
-  String get firstRunCreateList => 'Gumawa ng iyong unang listahan';
+  String get onboardingTitle2 =>
+      'Nananatili sa device na ito ang iyong mga listahan';
 
   @override
-  String get firstRunSample => 'Magsimula sa isang halimbawang listahan';
+  String get onboardingBody2 =>
+      'Lahat ay nakaimbak nang lokal. Mag-export ng backup kahit kailan.';
+
+  @override
+  String get onboardingTitle3 => 'Hanapin ang mga bagay nang mabilis';
+
+  @override
+  String get onboardingBody3 =>
+      'Ayusin gamit ang mga listahan at tag. I-pin ang isang listahan para manatili sa itaas.';
+
+  @override
+  String get onboardingNext => 'Susunod';
+
+  @override
+  String get onboardingStart => 'Magsimula';
+
+  @override
+  String get onboardingSample => 'Magsimula sa isang halimbawang listahan';
+
+  @override
+  String get onboardingSkip => 'Laktawan';
 
   @override
   String get sampleListName => 'Groseri';
@@ -401,7 +422,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get sampleItemBread => 'Tinapay';
 
   @override
-  String get firstRunSkip => 'Laktawan';
+  String get sampleListAdded => 'Naidagdag ang halimbawang listahan';
 
   @override
   String get emptyHomeTitle => 'Wala pang listahan';

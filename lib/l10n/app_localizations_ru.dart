@@ -379,17 +379,37 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Добро пожаловать в Pandoo';
+  String get onboardingTitle1 => 'Добро пожаловать в Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Ваши списки остаются на этом устройстве. Создайте список ниже, а затем закрепите, переименуйте или удалите его из меню.';
+  String get onboardingBody1 =>
+      'Бесплатное и приватное приложение для списков задач. Без аккаунта и без облака.';
 
   @override
-  String get firstRunCreateList => 'Создать первый список';
+  String get onboardingTitle2 => 'Ваши списки остаются на этом устройстве';
 
   @override
-  String get firstRunSample => 'Начать с примера списка';
+  String get onboardingBody2 =>
+      'Всё хранится локально. Экспортируйте резервную копию когда захотите.';
+
+  @override
+  String get onboardingTitle3 => 'Находите всё быстро';
+
+  @override
+  String get onboardingBody3 =>
+      'Организуйте с помощью списков и тегов. Закрепите список, чтобы он оставался вверху.';
+
+  @override
+  String get onboardingNext => 'Далее';
+
+  @override
+  String get onboardingStart => 'Начать';
+
+  @override
+  String get onboardingSample => 'Начать с примера списка';
+
+  @override
+  String get onboardingSkip => 'Пропустить';
 
   @override
   String get sampleListName => 'Продукты';
@@ -404,7 +424,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sampleItemBread => 'Хлеб';
 
   @override
-  String get firstRunSkip => 'Пропустить';
+  String get sampleListAdded => 'Пример списка добавлен';
 
   @override
   String get emptyHomeTitle => 'Списков пока нет';

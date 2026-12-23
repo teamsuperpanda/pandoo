@@ -379,17 +379,37 @@ class AppLocalizationsGl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Benvido a Pandoo';
+  String get onboardingTitle1 => 'Benvido a Pandoo';
 
   @override
-  String get firstRunBody =>
-      'As túas listas quedan neste dispositivo. Crea unha abaixo e despois fixa, renomea ou elimina desde o seu menú.';
+  String get onboardingBody1 =>
+      'Unha aplicación gratuíta e privada de listas de tarefas. Sen conta e sen nube.';
 
   @override
-  String get firstRunCreateList => 'Crear a túa primeira lista';
+  String get onboardingTitle2 => 'As túas listas quedan neste dispositivo';
 
   @override
-  String get firstRunSample => 'Comezar cunha lista de exemplo';
+  String get onboardingBody2 =>
+      'Todo se garda localmente. Exporta unha copia de seguridade cando queiras.';
+
+  @override
+  String get onboardingTitle3 => 'Atopa as cousas rápido';
+
+  @override
+  String get onboardingBody3 =>
+      'Organiza con listas e etiquetas. Fixa unha lista para que quede arriba.';
+
+  @override
+  String get onboardingNext => 'Seguinte';
+
+  @override
+  String get onboardingStart => 'Comezar';
+
+  @override
+  String get onboardingSample => 'Comezar cunha lista de exemplo';
+
+  @override
+  String get onboardingSkip => 'Omitir';
 
   @override
   String get sampleListName => 'Compra';
@@ -404,7 +424,7 @@ class AppLocalizationsGl extends AppLocalizations {
   String get sampleItemBread => 'Pan';
 
   @override
-  String get firstRunSkip => 'Omitir';
+  String get sampleListAdded => 'Lista de exemplo engadida';
 
   @override
   String get emptyHomeTitle => 'Aínda non hai listas';

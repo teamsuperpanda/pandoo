@@ -381,17 +381,37 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Welkom bij Pandoo';
+  String get onboardingTitle1 => 'Welkom bij Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Je lijsten blijven op dit apparaat. Maak er hieronder een en pin, hernoem of verwijder hem daarna via het menu.';
+  String get onboardingBody1 =>
+      'Een gratis en privé-app voor takenlijsten. Geen account en geen cloud.';
 
   @override
-  String get firstRunCreateList => 'Maak je eerste lijst';
+  String get onboardingTitle2 => 'Je lijsten blijven op dit apparaat';
 
   @override
-  String get firstRunSample => 'Begin met een voorbeeldlijst';
+  String get onboardingBody2 =>
+      'Alles wordt lokaal opgeslagen. Exporteer een back-up wanneer je wilt.';
+
+  @override
+  String get onboardingTitle3 => 'Vind dingen snel';
+
+  @override
+  String get onboardingBody3 =>
+      'Organiseer met lijsten en labels. Zet een lijst vast zodat hij bovenaan blijft.';
+
+  @override
+  String get onboardingNext => 'Volgende';
+
+  @override
+  String get onboardingStart => 'Aan de slag';
+
+  @override
+  String get onboardingSample => 'Begin met een voorbeeldlijst';
+
+  @override
+  String get onboardingSkip => 'Overslaan';
 
   @override
   String get sampleListName => 'Boodschappen';
@@ -406,7 +426,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sampleItemBread => 'Brood';
 
   @override
-  String get firstRunSkip => 'Overslaan';
+  String get sampleListAdded => 'Voorbeeldlijst toegevoegd';
 
   @override
   String get emptyHomeTitle => 'Nog geen lijsten';

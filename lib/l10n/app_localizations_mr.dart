@@ -378,17 +378,37 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo मध्ये आपले स्वागत आहे';
+  String get onboardingTitle1 => 'Pandoo मध्ये आपले स्वागत आहे';
 
   @override
-  String get firstRunBody =>
-      'तुमच्या याद्या याच डिव्हाइसवर राहतात. खाली एक तयार करा, नंतर तिच्या मेनूमधून पिन करा, नाव बदला किंवा हटवा.';
+  String get onboardingBody1 =>
+      'कार्यांच्या याद्यांसाठी मोफत आणि खाजगी अॅप. खाते नाही आणि क्लाउड नाही.';
 
   @override
-  String get firstRunCreateList => 'पहिली यादी तयार करा';
+  String get onboardingTitle2 => 'तुमच्या याद्या याच डिव्हाइसवर राहतात';
 
   @override
-  String get firstRunSample => 'नमुना यादीसह प्रारंभ करा';
+  String get onboardingBody2 =>
+      'सर्व काही स्थानिकरित्या साठवले जाते. वाटेल तेव्हा बॅकअप निर्यात करा.';
+
+  @override
+  String get onboardingTitle3 => 'गोष्टी पटकन शोधा';
+
+  @override
+  String get onboardingBody3 =>
+      'याद्या आणि टॅगने आयोजित करा. यादी वर ठेवण्यासाठी पिन करा.';
+
+  @override
+  String get onboardingNext => 'पुढील';
+
+  @override
+  String get onboardingStart => 'सुरू करा';
+
+  @override
+  String get onboardingSample => 'नमुना यादीसह प्रारंभ करा';
+
+  @override
+  String get onboardingSkip => 'वगळा';
 
   @override
   String get sampleListName => 'किराणा';
@@ -403,7 +423,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get sampleItemBread => 'ब्रेड';
 
   @override
-  String get firstRunSkip => 'वगळा';
+  String get sampleListAdded => 'नमुना यादी जोडली';
 
   @override
   String get emptyHomeTitle => 'अजून याद्या नाहीत';

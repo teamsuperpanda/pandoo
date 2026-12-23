@@ -374,17 +374,37 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo\'ya hoş geldiniz';
+  String get onboardingTitle1 => 'Pandoo\'ya hoş geldiniz';
 
   @override
-  String get firstRunBody =>
-      'Listeleriniz bu cihazda kalır. Aşağıda bir liste oluşturun, ardından menüsünden sabitleyin, yeniden adlandırın veya silin.';
+  String get onboardingBody1 =>
+      'Ücretsiz ve gizli bir yapılacaklar listesi uygulaması. Hesap yok, bulut yok.';
 
   @override
-  String get firstRunCreateList => 'İlk listenizi oluşturun';
+  String get onboardingTitle2 => 'Listeleriniz bu cihazda kalır';
 
   @override
-  String get firstRunSample => 'Örnek bir listeyle başlayın';
+  String get onboardingBody2 =>
+      'Her şey yerel olarak saklanır. İstediğiniz zaman yedek dışa aktarın.';
+
+  @override
+  String get onboardingTitle3 => 'Her şeyi hızlıca bulun';
+
+  @override
+  String get onboardingBody3 =>
+      'Listeler ve etiketlerle düzenleyin. Listenin en üstte kalması için sabitleyin.';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'Başlayın';
+
+  @override
+  String get onboardingSample => 'Örnek bir listeyle başlayın';
+
+  @override
+  String get onboardingSkip => 'Atla';
 
   @override
   String get sampleListName => 'Market';
@@ -399,7 +419,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sampleItemBread => 'Ekmek';
 
   @override
-  String get firstRunSkip => 'Atla';
+  String get sampleListAdded => 'Örnek liste eklendi';
 
   @override
   String get emptyHomeTitle => 'Henüz liste yok';

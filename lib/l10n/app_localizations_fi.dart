@@ -379,17 +379,37 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Tervetuloa Pandooseen';
+  String get onboardingTitle1 => 'Tervetuloa Pandooseen';
 
   @override
-  String get firstRunBody =>
-      'Listasi pysyvät tässä laitteessa. Luo lista alla ja kiinnitä, nimeä uudelleen tai poista se sen valikosta.';
+  String get onboardingBody1 =>
+      'Ilmainen ja yksityinen tehtävälistasovellus. Ei tiliä eikä pilveä.';
 
   @override
-  String get firstRunCreateList => 'Luo ensimmäinen listasi';
+  String get onboardingTitle2 => 'Listasi pysyvät tässä laitteessa';
 
   @override
-  String get firstRunSample => 'Aloita esimerkkilistalla';
+  String get onboardingBody2 =>
+      'Kaikki tallennetaan paikallisesti. Vie varmuuskopio milloin haluat.';
+
+  @override
+  String get onboardingTitle3 => 'Löydä asiat nopeasti';
+
+  @override
+  String get onboardingBody3 =>
+      'Järjestä listoilla ja tunnisteilla. Kiinnitä lista, jotta se pysyy ylhäällä.';
+
+  @override
+  String get onboardingNext => 'Seuraava';
+
+  @override
+  String get onboardingStart => 'Aloita';
+
+  @override
+  String get onboardingSample => 'Aloita esimerkkilistalla';
+
+  @override
+  String get onboardingSkip => 'Ohita';
 
   @override
   String get sampleListName => 'Ruokaostokset';
@@ -404,7 +424,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sampleItemBread => 'Leipä';
 
   @override
-  String get firstRunSkip => 'Ohita';
+  String get sampleListAdded => 'Esimerkkilista lisätty';
 
   @override
   String get emptyHomeTitle => 'Ei vielä listoja';

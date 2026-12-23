@@ -379,17 +379,37 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo-ға қош келдіңіз';
+  String get onboardingTitle1 => 'Pandoo-ға қош келдіңіз';
 
   @override
-  String get firstRunBody =>
-      'Тізімдеріңіз осы құрылғыда қалады. Төменде біреуін жасаңыз, содан кейін оның мәзірінен бекітіңіз, атын өзгертіңіз немесе жойыңыз.';
+  String get onboardingBody1 =>
+      'Тегін және жеке тапсырмалар тізімі қолданбасы. Тіркелгісіз және бұлтсыз.';
 
   @override
-  String get firstRunCreateList => 'Бірінші тізімді жасау';
+  String get onboardingTitle2 => 'Тізімдеріңіз осы құрылғыда қалады';
 
   @override
-  String get firstRunSample => 'Үлгі тізімнен бастау';
+  String get onboardingBody2 =>
+      'Барлығы жергілікті сақталады. Қалаған кезде сақтық көшірмені экспорттаңыз.';
+
+  @override
+  String get onboardingTitle3 => 'Заттарды тез табыңыз';
+
+  @override
+  String get onboardingBody3 =>
+      'Тізімдер мен тегтермен реттеңіз. Тізім жоғарыда қалуы үшін бекітіңіз.';
+
+  @override
+  String get onboardingNext => 'Келесі';
+
+  @override
+  String get onboardingStart => 'Бастау';
+
+  @override
+  String get onboardingSample => 'Үлгі тізімнен бастау';
+
+  @override
+  String get onboardingSkip => 'Өткізіп жіберу';
 
   @override
   String get sampleListName => 'Азық-түлік';
@@ -404,7 +424,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get sampleItemBread => 'Нан';
 
   @override
-  String get firstRunSkip => 'Өткізіп жіберу';
+  String get sampleListAdded => 'Үлгі тізім қосылды';
 
   @override
   String get emptyHomeTitle => 'Әзірге тізімдер жоқ';
