@@ -355,6 +355,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get archiveEmpty => 'Brak zarchiwizowanych elementów';
 
   @override
+  String get allArchivedTitle => 'Wszystkie elementy są zarchiwizowane';
+
+  @override
   String get restore => 'Przywróć';
 
   @override

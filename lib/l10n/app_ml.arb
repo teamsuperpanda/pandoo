@@ -87,6 +87,7 @@
     "passphraseMismatch": "പാസ്ഫ്രേസുകൾ പൊരുത്തപ്പെടുന്നില്ല.",
     "archive": "ആർക്കൈവ്",
     "archiveEmpty": "ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല",
+    "allArchivedTitle": "എല്ലാ ഇനങ്ങളും ആർക്കൈവ് ചെയ്തു",
     "restore": "പുനഃസ്ഥാപിക്കുക",
     "permanentDelete": "ശാശ്വതമായി ഇല്ലാതാക്കുക",
     "permanentDeleteConfirmation": "\"{listTitle}\" ശാശ്വതമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",

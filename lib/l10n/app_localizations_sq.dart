@@ -353,6 +353,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get archiveEmpty => 'Nuk ka artikuj të arkivuar';
 
   @override
+  String get allArchivedTitle => 'Të gjithë artikujt janë arkivuar';
+
+  @override
   String get restore => 'Rikthe';
 
   @override

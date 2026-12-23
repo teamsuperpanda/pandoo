@@ -351,6 +351,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get archiveEmpty => 'Tidak ada item yang diarsipkan';
 
   @override
+  String get allArchivedTitle => 'Semua item diarsipkan';
+
+  @override
   String get restore => 'Pulihkan';
 
   @override

@@ -349,6 +349,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get archiveEmpty => 'ไม่มีรายการที่เก็บถาวร';
 
   @override
+  String get allArchivedTitle => 'รายการทั้งหมดถูกเก็บถาวรแล้ว';
+
+  @override
   String get restore => 'กู้คืน';
 
   @override

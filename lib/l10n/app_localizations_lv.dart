@@ -353,6 +353,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get archiveEmpty => 'Nav arhivētu vienumu';
 
   @override
+  String get allArchivedTitle => 'Visas vienības ir arhivētas';
+
+  @override
   String get restore => 'Atjaunot';
 
   @override

@@ -349,6 +349,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get archiveEmpty => 'لا توجد عناصر مؤرشفة';
 
   @override
+  String get allArchivedTitle => 'كل العناصر مؤرشفة';
+
+  @override
   String get restore => 'استعادة';
 
   @override

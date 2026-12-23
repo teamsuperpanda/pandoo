@@ -87,6 +87,7 @@
     "passphraseMismatch": "Лозинке се не поклапају.",
     "archive": "Архива",
     "archiveEmpty": "Нема архивираних ставки",
+    "allArchivedTitle": "Све ставке су архивиране",
     "restore": "Врати",
     "permanentDelete": "Трајно избриши",
     "permanentDeleteConfirmation": "Трајно избрисати \"{listTitle}\"? Ово се не може опозвати.",

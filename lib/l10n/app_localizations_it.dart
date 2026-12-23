@@ -351,6 +351,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get archiveEmpty => 'Nessun elemento archiviato';
 
   @override
+  String get allArchivedTitle => 'Tutti gli elementi sono archiviati';
+
+  @override
   String get restore => 'Ripristina';
 
   @override

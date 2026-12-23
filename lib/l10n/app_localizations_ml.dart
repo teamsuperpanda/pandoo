@@ -352,6 +352,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get archiveEmpty => 'ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല';
 
   @override
+  String get allArchivedTitle => 'എല്ലാ ഇനങ്ങളും ആർക്കൈവ് ചെയ്തു';
+
+  @override
   String get restore => 'പുനഃസ്ഥാപിക്കുക';
 
   @override

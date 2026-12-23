@@ -356,6 +356,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get archiveEmpty => 'Nenhum item arquivado';
 
   @override
+  String get allArchivedTitle => 'Todos os itens estão arquivados';
+
+  @override
   String get restore => 'Restaurar';
 
   @override
@@ -995,6 +998,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get archiveEmpty => 'Nenhum item arquivado';
 
   @override
+  String get allArchivedTitle => 'Todos os itens estão arquivados';
+
+  @override
   String get restore => 'Restaurar';
 
   @override
@@ -1631,6 +1637,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get archiveEmpty => 'Nenhum item arquivado';
+
+  @override
+  String get allArchivedTitle => 'Todos os itens estão arquivados';
 
   @override
   String get restore => 'Restaurar';

@@ -87,6 +87,7 @@
     "passphraseMismatch": "పాస్‌ఫ్రేజ్‌లు సరిపోలలేదు.",
     "archive": "ఆర్కైవ్",
     "archiveEmpty": "ఆర్కైవ్ చేసిన అంశాలు లేవు",
+    "allArchivedTitle": "అన్ని అంశాలు ఆర్కైవ్ చేయబడ్డాయి",
     "restore": "పునరుద్ధరించు",
     "permanentDelete": "శాశ్వతంగా తొలగించు",
     "permanentDeleteConfirmation": "\"{listTitle}\"ని శాశ్వతంగా తొలగించాలా? దీన్ని తిరిగి పొందలేరు.",

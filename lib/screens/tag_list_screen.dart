@@ -8,6 +8,7 @@ import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
 /// Every tag in the library with the number of items carrying it.
@@ -27,15 +28,10 @@ class TagListScreen extends StatelessWidget {
         builder: (context, _, _) {
           final counts = tagCounts(StorageService().getAllLists());
           if (counts.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  context.l10n.noTagsYet,
-                  key: const Key('noTagsYet'),
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
+            return EmptyState(
+              key: const Key('noTagsYet'),
+              icon: Icons.sell_outlined,
+              title: context.l10n.noTagsYet,
             );
           }
           return ContentWidth(

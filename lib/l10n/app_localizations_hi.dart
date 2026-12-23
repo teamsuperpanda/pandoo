@@ -353,6 +353,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get archiveEmpty => 'कोई संग्रहीत आइटम नहीं';
 
   @override
+  String get allArchivedTitle => 'सभी आइटम संग्रहीत हैं';
+
+  @override
   String get restore => 'पुनर्स्थापित करें';
 
   @override

@@ -87,6 +87,7 @@
     "passphraseMismatch": "Pasahitzak ez datoz bat.",
     "archive": "Artxiboa",
     "archiveEmpty": "Ez dago elementu artxibaturik",
+    "allArchivedTitle": "Elementu guztiak artxibatu dira",
     "restore": "Berreskuratu",
     "permanentDelete": "Ezabatu betirako",
     "permanentDeleteConfirmation": "\"{listTitle}\" betirako ezabatu? Hau ezin da desegin.",

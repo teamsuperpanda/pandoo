@@ -87,6 +87,7 @@
     "passphraseMismatch": "पासफ्रेज जुळत नाहीत.",
     "archive": "संग्रह",
     "archiveEmpty": "संग्रहित आयटम नाहीत",
+    "allArchivedTitle": "सर्व आयटम संग्रहित आहेत",
     "restore": "पुनर्संचयित करा",
     "permanentDelete": "कायमचे हटवा",
     "permanentDeleteConfirmation": "\"{listTitle}\" कायमचे हटवायचे? हे पूर्ववत करता येणार नाही.",

@@ -7,6 +7,7 @@ import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/ics_export.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -154,6 +155,7 @@ void main() {
       await pumpAgenda(tester);
 
       expect(find.byKey(const Key('agendaEmptyToday')), findsOneWidget);
+      expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text('Nothing due today'), findsOneWidget);
       expect(find.byType(ListTile), findsNothing);
     });
@@ -204,6 +206,7 @@ void main() {
       await openUpcoming(tester);
 
       expect(find.byKey(const Key('agendaEmptyUpcoming')), findsOneWidget);
+      expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text('No upcoming items'), findsOneWidget);
     });
 

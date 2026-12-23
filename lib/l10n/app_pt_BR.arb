@@ -87,6 +87,7 @@
     "passphraseMismatch": "As frases-senha não coincidem.",
     "archive": "Arquivo",
     "archiveEmpty": "Nenhum item arquivado",
+    "allArchivedTitle": "Todos os itens estão arquivados",
     "restore": "Restaurar",
     "permanentDelete": "Excluir permanentemente",
     "permanentDeleteConfirmation": "Excluir \"{listTitle}\" permanentemente? Isso não pode ser desfeito.",

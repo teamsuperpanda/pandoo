@@ -87,6 +87,7 @@
     "passphraseMismatch": "Le passphrase non corrispondono.",
     "archive": "Archivio",
     "archiveEmpty": "Nessun elemento archiviato",
+    "allArchivedTitle": "Tutti gli elementi sono archiviati",
     "restore": "Ripristina",
     "permanentDelete": "Elimina definitivamente",
     "permanentDeleteConfirmation": "Eliminare definitivamente \"{listTitle}\"? L'operazione non può essere annullata.",
