@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "\"{name}\" नावाची यादी नाही",
     "deepLinkItemNotFound": "तो आयटम आता \"{name}\" मध्ये नाही",
     "deepLinkInvalid": "ही Pandoo लिंक नाही",
+    "backup": "बॅकअप",
+    "storageUsed": "वापरलेले स्टोरेज",
     "exportBackup": "बॅकअप निर्यात करा",
     "backupSavedTitle": "बॅकअप जतन केला",
     "backupSavedMessage": "{path} मध्ये जतन केले",

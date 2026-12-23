@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "Geen lijst met de naam \"{name}\"",
     "deepLinkItemNotFound": "Dat item staat niet meer in \"{name}\"",
     "deepLinkInvalid": "Dat is geen Pandoo-link",
+    "backup": "Back-up",
+    "storageUsed": "Gebruikte opslag",
     "exportBackup": "Back-up exporteren",
     "backupSavedTitle": "Back-up opgeslagen",
     "backupSavedMessage": "Opgeslagen in {path}",

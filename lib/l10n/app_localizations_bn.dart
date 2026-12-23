@@ -256,6 +256,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get deepLinkInvalid => 'এটি কোনো Pandoo লিঙ্ক নয়';
 
   @override
+  String get backup => 'ব্যাকআপ';
+
+  @override
+  String get storageUsed => 'ব্যবহৃত স্টোরেজ';
+
+  @override
   String get exportBackup => 'ব্যাকআপ রপ্তানি করুন';
 
   @override

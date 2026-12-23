@@ -256,6 +256,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deepLinkInvalid => 'Itu bukan pautan Pandoo';
 
   @override
+  String get backup => 'Sandaran';
+
+  @override
+  String get storageUsed => 'Storan digunakan';
+
+  @override
   String get exportBackup => 'Eksport sandaran';
 
   @override

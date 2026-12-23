@@ -257,6 +257,12 @@ class AppLocalizationsAf extends AppLocalizations {
   String get deepLinkInvalid => 'Dit is nie \'n Pandoo-skakel nie';
 
   @override
+  String get backup => 'Rugsteun';
+
+  @override
+  String get storageUsed => 'Gebruikte berging';
+
+  @override
   String get exportBackup => 'Voer rugsteun uit';
 
   @override

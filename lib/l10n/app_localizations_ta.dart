@@ -257,6 +257,12 @@ class AppLocalizationsTa extends AppLocalizations {
   String get deepLinkInvalid => 'இது Pandoo இணைப்பு அல்ல';
 
   @override
+  String get backup => 'காப்புப்பிரதி';
+
+  @override
+  String get storageUsed => 'பயன்படுத்தப்பட்ட சேமிப்பு';
+
+  @override
   String get exportBackup => 'காப்புப்பிரதியை ஏற்றுமதி செய்';
 
   @override

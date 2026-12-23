@@ -258,6 +258,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deepLinkInvalid => 'Tai ne Pandoo nuoroda';
 
   @override
+  String get backup => 'Atsarginė kopija';
+
+  @override
+  String get storageUsed => 'Naudojama saugykla';
+
+  @override
   String get exportBackup => 'Eksportuoti atsarginę kopiją';
 
   @override

@@ -253,6 +253,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deepLinkInvalid => 'Pandoo 링크가 아닙니다';
 
   @override
+  String get backup => '백업';
+
+  @override
+  String get storageUsed => '사용된 저장공간';
+
+  @override
   String get exportBackup => '백업 내보내기';
 
   @override

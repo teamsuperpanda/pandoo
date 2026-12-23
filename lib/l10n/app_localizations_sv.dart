@@ -254,6 +254,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get deepLinkInvalid => 'Det är inte en Pandoo-länk';
 
   @override
+  String get backup => 'Säkerhetskopia';
+
+  @override
+  String get storageUsed => 'Använt lagringsutrymme';
+
+  @override
   String get exportBackup => 'Exportera säkerhetskopia';
 
   @override

@@ -254,6 +254,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get deepLinkInvalid => 'นี่ไม่ใช่ลิงก์ Pandoo';
 
   @override
+  String get backup => 'สำรองข้อมูล';
+
+  @override
+  String get storageUsed => 'พื้นที่จัดเก็บที่ใช้';
+
+  @override
   String get exportBackup => 'ส่งออกข้อมูลสำรอง';
 
   @override

@@ -41,7 +41,7 @@ pandoo/
 │   │       ├── settings_section.dart        # Section heading and shared field padding
 │   │       ├── settings_theme_section.dart  # Accent picker
 │   │       ├── settings_language_section.dart # Language picker
-│   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
+│   │       ├── settings_backup_section.dart # Storage usage, encrypt toggle, export and import with inline status
 │   │       ├── settings_widget_section.dart # Home-screen widget source picker
 │   │       ├── settings_other_section.dart  # FAB animation and About
 │   │       ├── passphrase_dialog.dart       # Backup passphrase prompt
@@ -91,6 +91,7 @@ pandoo/
 │   │   │   ├── widget_service.dart  # Renders and pushes the widget snapshot
 │   │   │   └── widget_snapshot_sink.dart # Platform channel sink and file sink
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
+│   │   ├── storage_usage.dart       # On-disk box size and byte formatting for the backup section
 │   │   ├── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   ├── ics_export.dart          # Calendar export of task due dates
 │   │   ├── changelog_data.dart      # Generated in-app changelog from CHANGELOG.md
@@ -251,8 +252,9 @@ The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
 so an earlier backup is never overwritten. The settings sheet exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
-and shows the path in a snackbar (or an error snackbar if writing or sharing
-fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
+and shows the path inline in the Backup section (or an error icon and message
+if writing or sharing fails), alongside a storage-used row sized from the open
+box files. An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts

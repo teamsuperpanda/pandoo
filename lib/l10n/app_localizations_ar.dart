@@ -253,6 +253,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deepLinkInvalid => 'هذا ليس رابط Pandoo';
 
   @override
+  String get backup => 'نسخة احتياطية';
+
+  @override
+  String get storageUsed => 'التخزين المستخدم';
+
+  @override
   String get exportBackup => 'تصدير النسخة الاحتياطية';
 
   @override

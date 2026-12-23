@@ -186,6 +186,8 @@
     "deepLinkListNotFound": "Listaa nimeltä \"{name}\" ei ole",
     "deepLinkItemNotFound": "Kohde ei ole enää listassa \"{name}\"",
     "deepLinkInvalid": "Tämä ei ole Pandoo-linkki",
+    "backup": "Varmuuskopio",
+    "storageUsed": "Käytetty tallennustila",
     "exportBackup": "Vie varmuuskopio",
     "backupSavedTitle": "Varmuuskopio tallennettu",
     "backupSavedMessage": "Tallennettu: {path}",
