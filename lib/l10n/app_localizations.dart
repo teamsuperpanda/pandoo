@@ -308,7 +308,7 @@ abstract class AppLocalizations {
   /// No description provided for @theme.
   ///
   /// In en, this message translates to:
-  /// **'Theme'**
+  /// **'Theme color'**
   String get theme;
 
   /// No description provided for @system.
