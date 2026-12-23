@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/core/theme/theme_controller.dart';
+import 'package:pandoo/dialog/settings.dart';
 import 'package:pandoo/dialog/whats_new_dialog.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/locale_adapter.dart';
@@ -167,6 +168,18 @@ void main() {
 
         expect(find.byType(WhatsNewDialog), findsOneWidget);
         expect(find.text("What's new"), findsOneWidget);
+      });
+
+      testWidgets('opens settings as a full-screen page', (tester) async {
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byIcon(Icons.settings));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SettingsScreen), findsOneWidget);
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(find.text('Backup'), findsOneWidget);
       });
 
       testWidgets('moves quick add into the overflow on a narrow screen', (

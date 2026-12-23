@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/services/storage_usage.dart';
@@ -42,13 +43,30 @@ class SettingsBackupSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final busy = exporting || importing;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsSection(
+      title: context.l10n.backup,
       children: [
-        SettingsSectionHeader(context.l10n.backup),
-        const SizedBox(height: 8),
-        ..._rows(context, busy),
+        _StorageTile(bytes: storageBytes),
+        settingsDivider(context),
+        _EncryptTile(
+          value: encryptExport,
+          busy: busy,
+          onChanged: onEncryptExportChanged,
+        ),
+        settingsDivider(context),
+        _ActionTile(
+          icon: Icons.archive_outlined,
+          label: context.l10n.exportBackup,
+          busy: exporting,
+          onTap: onExportBackup,
+        ),
+        settingsDivider(context),
+        _ActionTile(
+          icon: Icons.unarchive_outlined,
+          label: context.l10n.importBackup,
+          busy: importing,
+          onTap: onImportBackup,
+        ),
         _BusyProgress(busy: busy),
         _BackupStatus(
           title: statusTitle,
@@ -58,27 +76,6 @@ class SettingsBackupSection extends StatelessWidget {
       ],
     );
   }
-
-  Iterable<Widget> _rows(BuildContext context, bool busy) => [
-    _StorageTile(bytes: storageBytes),
-    _EncryptTile(
-      value: encryptExport,
-      busy: busy,
-      onChanged: onEncryptExportChanged,
-    ),
-    _ActionTile(
-      icon: Icons.archive_outlined,
-      label: context.l10n.exportBackup,
-      busy: exporting,
-      onTap: onExportBackup,
-    ),
-    _ActionTile(
-      icon: Icons.unarchive_outlined,
-      label: context.l10n.importBackup,
-      busy: importing,
-      onTap: onImportBackup,
-    ),
-  ];
 }
 
 class _BusyProgress extends StatelessWidget {
@@ -90,7 +87,10 @@ class _BusyProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!busy) return const SizedBox.shrink();
     return const Padding(
-      padding: EdgeInsets.only(top: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.gapMd,
+        vertical: AppSpacing.gapSm,
+      ),
       child: LinearProgressIndicator(),
     );
   }
@@ -106,7 +106,7 @@ class _StorageTile extends StatelessWidget {
     final l10n = context.l10n;
     final bytes = this.bytes;
     return ListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gapMd),
       leading: Icon(
         Icons.storage_outlined,
         color: Theme.of(context).colorScheme.primary,
@@ -132,7 +132,7 @@ class _EncryptTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gapMd),
       secondary: Icon(
         Icons.lock_outline,
         color: Theme.of(context).colorScheme.primary,
@@ -161,7 +161,7 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gapMd),
       leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(label),
       trailing: busy ? const _TileSpinner() : const Icon(Icons.chevron_right),
@@ -186,7 +186,12 @@ class _BackupStatus extends StatelessWidget {
     if (title == null && message == null) return const SizedBox.shrink();
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.gapMd,
+        AppSpacing.gapSm,
+        AppSpacing.gapMd,
+        AppSpacing.gapMd,
+      ),
       child: Semantics(
         liveRegion: true,
         child: Row(
