@@ -708,7 +708,7 @@ void main() {
       expect(find.text('Delete List'), findsOneWidget);
       expect(deleted, isFalse);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(deleted, isTrue);

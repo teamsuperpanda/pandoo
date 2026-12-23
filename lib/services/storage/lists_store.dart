@@ -8,6 +8,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/core/list_order.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/schema_migration.dart';
+import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage/storage_result.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -560,7 +561,10 @@ class ListsStore {
       final reached = await runSchemaMigrations(
         fromVersion: stored,
         targetVersion: currentSchemaVersion,
-        migrations: buildSchemaMigrations(listsBox: () => listsBox),
+        migrations: buildSchemaMigrations(
+          listsBox: () => listsBox,
+          settingsBox: SettingsService.openBox,
+        ),
         persistVersion: (version) => _metaBox.put('schema_version', version),
       );
       // Key shape is re-checked on every open, not only when the version
