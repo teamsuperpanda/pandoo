@@ -22,6 +22,7 @@ import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/first_run_view.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
+import 'package:pandoo/widgets/shared/popup_menu_label.dart';
 
 enum _OverflowAction { quickAdd, whatsNew, settings }
 
@@ -369,17 +370,26 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               PopupMenuItem(
                 key: const Key('homeOverflowQuickAdd'),
                 value: _OverflowAction.quickAdd,
-                child: Text(context.l10n.quickAddTitle),
+                child: PopupMenuLabel(
+                  icon: Icons.add_task,
+                  label: context.l10n.quickAddTitle,
+                ),
               ),
               PopupMenuItem(
                 key: const Key('homeOverflowWhatsNew'),
                 value: _OverflowAction.whatsNew,
-                child: Text(context.l10n.whatsNew),
+                child: PopupMenuLabel(
+                  icon: Icons.new_releases_outlined,
+                  label: context.l10n.whatsNew,
+                ),
               ),
               PopupMenuItem(
                 key: const Key('homeOverflowSettings'),
                 value: _OverflowAction.settings,
-                child: Text(context.l10n.settings),
+                child: PopupMenuLabel(
+                  icon: Icons.settings,
+                  label: context.l10n.settings,
+                ),
               ),
             ],
           )

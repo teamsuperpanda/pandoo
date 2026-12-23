@@ -1151,6 +1151,37 @@ void main() {
       expect(find.text('Bread'), findsOneWidget);
       expect(_hasFadingRow(tester), isFalse);
     });
+
+    testWidgets('overflow menu entries have leading icons', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      Finder menuIcon(String label, IconData icon) => find.descendant(
+        of: find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((widget) => widget is PopupMenuItem),
+        ),
+        matching: find.byIcon(icon),
+      );
+
+      expect(
+        menuIcon('Sort by due date', Icons.event_outlined),
+        findsOneWidget,
+      );
+      expect(menuIcon('Sort by priority', Icons.flag_outlined), findsOneWidget);
+      expect(
+        menuIcon('Export CSV', Icons.file_download_outlined),
+        findsOneWidget,
+      );
+      expect(menuIcon('Tags', Icons.sell_outlined), findsOneWidget);
+      expect(menuIcon('Archive', Icons.archive_outlined), findsOneWidget);
+    });
   });
 
   group('DetailScreen due dates', () {

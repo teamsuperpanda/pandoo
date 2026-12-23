@@ -170,6 +170,43 @@ void main() {
         expect(find.text("What's new"), findsOneWidget);
       });
 
+      testWidgets('overflow menu entries have leading icons', (tester) async {
+        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('homeOverflowQuickAdd')),
+            matching: find.byIcon(Icons.add_task),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('homeOverflowWhatsNew')),
+            matching: find.byIcon(Icons.new_releases_outlined),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('homeOverflowSettings')),
+            matching: find.byIcon(Icons.settings),
+          ),
+          findsOneWidget,
+        );
+      });
+
       testWidgets('opens settings as a full-screen page', (tester) async {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
