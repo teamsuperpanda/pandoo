@@ -164,7 +164,7 @@ void main() {
       _app(themeMode: ThemeMode.light, home: const HomeScreen()),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('0 / 3').first);
+    await tester.tap(find.text('0 of 3 completed').first);
     await tester.pumpAndSettle();
 
     await expectLater(
