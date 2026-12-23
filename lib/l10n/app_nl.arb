@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Voltooide Items Opschonen",
-    "cleanConfirmation": "Alle voltooide items uit deze lijst verwijderen?",
+    "cleanCompleted": "Voltooide Items Archiveren",
+    "cleanConfirmation": "Alle voltooide items uit deze lijst archiveren?",
     "settings": "Instellingen",
     "theme": "Thema",
     "system": "Systeem",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "De wijziging is teruggedraaid. Probeer het opnieuw.",
     "undo": "Ongedaan maken",
     "itemDeleted": "Item verwijderd",
-    "completedItemsArchived": "Voltooide items verwijderd",
+    "completedItemsArchived": "Voltooide items gearchiveerd",
     "listDeleted": "Lijst verwijderd",
     "storageErrorTitle": "Opslaan mislukt",
     "storageErrorMessage": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw.",

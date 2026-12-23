@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Puhasta Lõpetatud Üksused",
-    "cleanConfirmation": "Kas eemaldada kõik lõpetatud üksused sellest loendist?",
+    "cleanCompleted": "Arhiveeri Lõpetatud Üksused",
+    "cleanConfirmation": "Kas arhiveerida kõik lõpetatud üksused sellest loendist?",
     "settings": "Seaded",
     "theme": "Teema",
     "system": "Süsteem",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Muudatus võeti tagasi. Proovi uuesti.",
     "undo": "Võta tagasi",
     "itemDeleted": "Üksus kustutatud",
-    "completedItemsArchived": "Lõpetatud üksused eemaldatud",
+    "completedItemsArchived": "Lõpetatud üksused arhiveeritud",
     "listDeleted": "Loend kustutatud",
     "storageErrorTitle": "Salvestamine ebaõnnestus",
     "storageErrorMessage": "Muudatust ei õnnestunud salvestada. Proovi uuesti.",

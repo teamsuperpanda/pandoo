@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "נקה פריטים שהושלמו",
-    "cleanConfirmation": "להסיר את כל הפריטים שהושלמו מרשימה זו?",
+    "cleanCompleted": "העבר פריטים שהושלמו לארכיון",
+    "cleanConfirmation": "להעביר את כל הפריטים שהושלמו מרשימה זו לארכיון?",
     "settings": "הגדרות",
     "theme": "ערכת נושא",
     "system": "מערכת",
@@ -162,7 +162,7 @@
     "settingsErrorMessage": "השינוי בוטל. נסה שוב.",
     "undo": "בטל",
     "itemDeleted": "הפריט נמחק",
-    "completedItemsArchived": "הפריטים שהושלמו הוסרו",
+    "completedItemsArchived": "הפריטים שהושלמו הועברו לארכיון",
     "listDeleted": "הרשימה נמחקה",
     "storageErrorTitle": "לא ניתן היה לשמור",
     "storageErrorMessage": "לא ניתן היה לשמור את השינוי. נסה שוב.",

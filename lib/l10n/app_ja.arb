@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "完了したアイテムを削除",
-    "cleanConfirmation": "このリストから完了したアイテムをすべて削除しますか？",
+    "cleanCompleted": "完了したアイテムをアーカイブ",
+    "cleanConfirmation": "このリストから完了したアイテムをすべてアーカイブしますか？",
     "settings": "設定",
     "theme": "テーマ",
     "system": "システム",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "変更は元に戻されました。もう一度お試しください。",
     "undo": "元に戻す",
     "itemDeleted": "アイテムを削除しました",
-    "completedItemsArchived": "完了したアイテムを削除しました",
+    "completedItemsArchived": "完了したアイテムをアーカイブしました",
     "listDeleted": "リストを削除しました",
     "storageErrorTitle": "保存できませんでした",
     "storageErrorMessage": "変更を保存できませんでした。もう一度お試しください。",

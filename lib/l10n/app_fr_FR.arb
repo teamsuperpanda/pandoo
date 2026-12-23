@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Nettoyer les Éléments Terminés",
-    "cleanConfirmation": "Supprimer tous les éléments terminés de cette liste?",
+    "cleanCompleted": "Archiver les Éléments Terminés",
+    "cleanConfirmation": "Archiver tous les éléments terminés de cette liste?",
     "settings": "Paramètres",
     "theme": "Thème",
     "system": "Système",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "La modification a été annulée. Réessayez.",
     "undo": "Annuler",
     "itemDeleted": "Élément supprimé",
-    "completedItemsArchived": "Éléments terminés supprimés",
+    "completedItemsArchived": "Éléments terminés archivés",
     "listDeleted": "Liste supprimée",
     "storageErrorTitle": "Impossible d'enregistrer",
     "storageErrorMessage": "La modification n'a pas pu être enregistrée. Réessayez.",

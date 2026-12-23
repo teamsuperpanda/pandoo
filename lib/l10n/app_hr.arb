@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Očisti Završene Stavke",
-    "cleanConfirmation": "Ukloniti sve završene stavke s ove liste?",
+    "cleanCompleted": "Arhiviraj Završene Stavke",
+    "cleanConfirmation": "Arhivirati sve završene stavke s ove liste?",
     "settings": "Postavke",
     "theme": "Tema",
     "system": "Sustav",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Promjena je vraćena. Pokušaj ponovno.",
     "undo": "Poništi",
     "itemDeleted": "Stavka izbrisana",
-    "completedItemsArchived": "Završene stavke uklonjene",
+    "completedItemsArchived": "Završene stavke arhivirane",
     "listDeleted": "Popis izbrisan",
     "storageErrorTitle": "Nije bilo moguće spremiti",
     "storageErrorMessage": "Promjenu nije bilo moguće spremiti. Pokušaj ponovno.",

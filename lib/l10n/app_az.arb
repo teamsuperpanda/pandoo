@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Tamamlanmış Elementləri Təmizlə",
-    "cleanConfirmation": "Bu siyahıdan bütün tamamlanmış elementlər silinsin?",
+    "cleanCompleted": "Tamamlanmış Elementləri Arxivləşdir",
+    "cleanConfirmation": "Bu siyahıdan bütün tamamlanmış elementlər arxivləşdirilsin?",
     "settings": "Parametrlər",
     "theme": "Mövzu",
     "system": "Sistem",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Dəyişiklik geri qaytarıldı. Yenidən cəhd edin.",
     "undo": "Geri al",
     "itemDeleted": "Element silindi",
-    "completedItemsArchived": "Tamamlanmış elementlər silindi",
+    "completedItemsArchived": "Tamamlanmış elementlər arxivləndi",
     "listDeleted": "Siyahı silindi",
     "storageErrorTitle": "Yadda saxlamaq alınmadı",
     "storageErrorMessage": "Dəyişikliyi yadda saxlamaq alınmadı. Yenidən cəhd edin.",

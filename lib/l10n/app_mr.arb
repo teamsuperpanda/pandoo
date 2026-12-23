@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "पूर्ण झालेल्या आयटम्स साफ करा",
-    "cleanConfirmation": "या यादीतून सर्व पूर्ण झालेले आयटम्स काढून टाकायचे?",
+    "cleanCompleted": "पूर्ण झालेले आयटम संग्रहित करा",
+    "cleanConfirmation": "या यादीतून सर्व पूर्ण झालेले आयटम संग्रहित करायचे?",
     "settings": "सेटिंग्ज",
     "theme": "थीम",
     "system": "सिस्टम",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "बदल परत केला गेला. पुन्हा प्रयत्न करा.",
     "undo": "पूर्ववत करा",
     "itemDeleted": "आयटम हटवला",
-    "completedItemsArchived": "पूर्ण झालेले आयटम हटवले",
+    "completedItemsArchived": "पूर्ण झालेले आयटम संग्रहित केले",
     "listDeleted": "यादी हटवली",
     "storageErrorTitle": "जतन करता आले नाही",
     "storageErrorMessage": "बदल जतन करता आला नाही. पुन्हा प्रयत्न करा.",

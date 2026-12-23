@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Tyhjennä Valmiit Kohteet",
-    "cleanConfirmation": "Poistetaanko kaikki valmiit kohteet tästä listasta?",
+    "cleanCompleted": "Arkistoi Valmiit Kohteet",
+    "cleanConfirmation": "Arkistoidaanko kaikki valmiit kohteet tästä listasta?",
     "settings": "Asetukset",
     "theme": "Teema",
     "system": "Järjestelmä",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Muutos peruttiin. Yritä uudelleen.",
     "undo": "Kumoa",
     "itemDeleted": "Kohde poistettu",
-    "completedItemsArchived": "Valmiit kohteet poistettu",
+    "completedItemsArchived": "Valmiit kohteet arkistoitu",
     "listDeleted": "Lista poistettu",
     "storageErrorTitle": "Tallentaminen epäonnistui",
     "storageErrorMessage": "Muutosta ei voitu tallentaa. Yritä uudelleen.",

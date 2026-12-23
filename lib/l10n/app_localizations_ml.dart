@@ -35,11 +35,11 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'പൂർത്തിയായ ഇനങ്ങൾ മായ്ക്കുക';
+  String get cleanCompleted => 'പൂർത്തിയായ ഇനങ്ങൾ ആർക്കൈവ് ചെയ്യുക';
 
   @override
   String get cleanConfirmation =>
-      'ഈ ലിസ്റ്റിൽ നിന്ന് എല്ലാ പൂർത്തിയായ ഇനങ്ങളും നീക്കം ചെയ്യണോ?';
+      'ഈ ലിസ്റ്റിൽ നിന്ന് എല്ലാ പൂർത്തിയായ ഇനങ്ങളും ആർക്കൈവ് ചെയ്യണോ?';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get itemDeleted => 'ഇനം ഇല്ലാതാക്കി';
 
   @override
-  String get completedItemsArchived => 'പൂർത്തിയായ ഇനങ്ങൾ നീക്കി';
+  String get completedItemsArchived => 'പൂർത്തിയായ ഇനങ്ങൾ ആർക്കൈവ് ചെയ്തു';
 
   @override
   String get listDeleted => 'ലിസ്റ്റ് ഇല്ലാതാക്കി';

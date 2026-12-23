@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "დასრულებული ელემენტების გასუფთავება",
-    "cleanConfirmation": "წავშალოთ ყველა დასრულებული ელემენტი ამ სიიდან?",
+    "cleanCompleted": "დასრულებული ელემენტების დაარქივება",
+    "cleanConfirmation": "დავარქივოთ ყველა დასრულებული ელემენტი ამ სიიდან?",
     "settings": "პარამეტრები",
     "theme": "თემა",
     "system": "სისტემა",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "ცვლილება გაუქმდა. სცადეთ ხელახლა.",
     "undo": "გაუქმება",
     "itemDeleted": "ელემენტი წაიშალა",
-    "completedItemsArchived": "დასრულებული ელემენტები წაიშალა",
+    "completedItemsArchived": "დასრულებული ელემენტები დაარქივებულია",
     "listDeleted": "სია წაიშალა",
     "storageErrorTitle": "შენახვა ვერ მოხერხდა",
     "storageErrorMessage": "ცვლილების შენახვა ვერ მოხერხდა. სცადეთ ხელახლა.",

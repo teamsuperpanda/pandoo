@@ -35,11 +35,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Nettoyer les éléments terminés';
+  String get cleanCompleted => 'Archiver les éléments terminés';
 
   @override
   String get cleanConfirmation =>
-      'Supprimer tous les éléments terminés de cette liste ?';
+      'Archiver tous les éléments terminés de cette liste ?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemDeleted => 'Élément supprimé';
 
   @override
-  String get completedItemsArchived => 'Éléments terminés supprimés';
+  String get completedItemsArchived => 'Éléments terminés archivés';
 
   @override
   String get listDeleted => 'Liste supprimée';
@@ -679,11 +679,11 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   }
 
   @override
-  String get cleanCompleted => 'Nettoyer les Éléments Terminés';
+  String get cleanCompleted => 'Archiver les Éléments Terminés';
 
   @override
   String get cleanConfirmation =>
-      'Supprimer tous les éléments terminés de cette liste?';
+      'Archiver tous les éléments terminés de cette liste?';
 
   @override
   String itemsCount(int count) {
@@ -814,7 +814,7 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get itemDeleted => 'Élément supprimé';
 
   @override
-  String get completedItemsArchived => 'Éléments terminés supprimés';
+  String get completedItemsArchived => 'Éléments terminés archivés';
 
   @override
   String get listDeleted => 'Liste supprimée';
@@ -1323,11 +1323,11 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   }
 
   @override
-  String get cleanCompleted => 'Nettoyer les Éléments Terminés';
+  String get cleanCompleted => 'Archiver les Éléments Terminés';
 
   @override
   String get cleanConfirmation =>
-      'Supprimer tous les éléments terminés de cette liste?';
+      'Archiver tous les éléments terminés de cette liste?';
 
   @override
   String itemsCount(int count) {
@@ -1458,7 +1458,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get itemDeleted => 'Élément supprimé';
 
   @override
-  String get completedItemsArchived => 'Éléments terminés supprimés';
+  String get completedItemsArchived => 'Éléments terminés archivés';
 
   @override
   String get listDeleted => 'Liste supprimée';

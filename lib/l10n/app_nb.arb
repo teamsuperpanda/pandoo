@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Fjern Fullførte Elementer",
-    "cleanConfirmation": "Fjerne alle fullførte elementer fra denne listen?",
+    "cleanCompleted": "Arkiver Fullførte Elementer",
+    "cleanConfirmation": "Arkivere alle fullførte elementer fra denne listen?",
     "settings": "Innstillinger",
     "theme": "Tema",
     "system": "System",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Endringen ble tilbakestilt. Prøv igjen.",
     "undo": "Angre",
     "itemDeleted": "Element slettet",
-    "completedItemsArchived": "Fullførte elementer fjernet",
+    "completedItemsArchived": "Fullførte elementer arkivert",
     "listDeleted": "Liste slettet",
     "storageErrorTitle": "Kunne ikke lagre",
     "storageErrorMessage": "Endringen kunne ikke lagres. Prøv igjen.",

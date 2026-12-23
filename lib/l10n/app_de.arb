@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Erledigte Einträge Entfernen",
-    "cleanConfirmation": "Alle erledigten Einträge aus dieser Liste entfernen?",
+    "cleanCompleted": "Erledigte Einträge Archivieren",
+    "cleanConfirmation": "Alle erledigten Einträge aus dieser Liste archivieren?",
     "settings": "Einstellungen",
     "theme": "Design",
     "system": "System",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Die Änderung wurde zurückgesetzt. Versuche es erneut.",
     "undo": "Rückgängig",
     "itemDeleted": "Eintrag gelöscht",
-    "completedItemsArchived": "Erledigte Einträge entfernt",
+    "completedItemsArchived": "Erledigte Einträge archiviert",
     "listDeleted": "Liste gelöscht",
     "storageErrorTitle": "Konnte nicht gespeichert werden",
     "storageErrorMessage": "Die Änderung konnte nicht gespeichert werden. Versuche es erneut.",

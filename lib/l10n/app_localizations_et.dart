@@ -35,11 +35,11 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Puhasta Lõpetatud Üksused';
+  String get cleanCompleted => 'Arhiveeri Lõpetatud Üksused';
 
   @override
   String get cleanConfirmation =>
-      'Kas eemaldada kõik lõpetatud üksused sellest loendist?';
+      'Kas arhiveerida kõik lõpetatud üksused sellest loendist?';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get itemDeleted => 'Üksus kustutatud';
 
   @override
-  String get completedItemsArchived => 'Lõpetatud üksused eemaldatud';
+  String get completedItemsArchived => 'Lõpetatud üksused arhiveeritud';
 
   @override
   String get listDeleted => 'Loend kustutatud';

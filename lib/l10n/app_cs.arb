@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Vyčistit Dokončené Položky",
-    "cleanConfirmation": "Odstranit všechny dokončené položky z tohoto seznamu?",
+    "cleanCompleted": "Archivovat Dokončené Položky",
+    "cleanConfirmation": "Archivovat všechny dokončené položky z tohoto seznamu?",
     "settings": "Nastavení",
     "theme": "Motiv",
     "system": "Systém",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Změna byla vrácena zpět. Zkuste to znovu.",
     "undo": "Vrátit zpět",
     "itemDeleted": "Položka smazána",
-    "completedItemsArchived": "Dokončené položky odstraněny",
+    "completedItemsArchived": "Dokončené položky archivovány",
     "listDeleted": "Seznam smazán",
     "storageErrorTitle": "Nepodařilo se uložit",
     "storageErrorMessage": "Změnu se nepodařilo uložit. Zkuste to znovu.",

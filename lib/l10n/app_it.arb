@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Pulisci Elementi Completati",
-    "cleanConfirmation": "Rimuovere tutti gli elementi completati da questa lista?",
+    "cleanCompleted": "Archivia Elementi Completati",
+    "cleanConfirmation": "Archiviare tutti gli elementi completati da questa lista?",
     "settings": "Impostazioni",
     "theme": "Tema",
     "system": "Sistema",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "La modifica è stata annullata. Riprova.",
     "undo": "Annulla",
     "itemDeleted": "Elemento eliminato",
-    "completedItemsArchived": "Elementi completati rimossi",
+    "completedItemsArchived": "Elementi completati archiviati",
     "listDeleted": "Lista eliminata",
     "storageErrorTitle": "Impossibile salvare",
     "storageErrorMessage": "Impossibile salvare la modifica. Riprova.",

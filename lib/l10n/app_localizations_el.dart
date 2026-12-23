@@ -35,11 +35,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Εκκαθάριση Ολοκληρωμένων Στοιχείων';
+  String get cleanCompleted => 'Αρχειοθέτηση Ολοκληρωμένων Στοιχείων';
 
   @override
   String get cleanConfirmation =>
-      'Αφαίρεση όλων των ολοκληρωμένων στοιχείων από αυτή τη λίστα;';
+      'Αρχειοθέτηση όλων των ολοκληρωμένων στοιχείων από αυτή τη λίστα;';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get itemDeleted => 'Το στοιχείο διαγράφηκε';
 
   @override
-  String get completedItemsArchived => 'Τα ολοκληρωμένα στοιχεία αφαιρέθηκαν';
+  String get completedItemsArchived =>
+      'Τα ολοκληρωμένα στοιχεία αρχειοθετήθηκαν';
 
   @override
   String get listDeleted => 'Η λίστα διαγράφηκε';

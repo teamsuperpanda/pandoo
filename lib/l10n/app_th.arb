@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "ล้างรายการที่เสร็จสิ้น",
-    "cleanConfirmation": "ลบรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?",
+    "cleanCompleted": "เก็บถาวรรายการที่เสร็จสิ้น",
+    "cleanConfirmation": "เก็บถาวรรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?",
     "settings": "การตั้งค่า",
     "theme": "ธีม",
     "system": "ระบบ",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "การเปลี่ยนแปลงถูกย้อนกลับ ลองอีกครั้ง",
     "undo": "เลิกทำ",
     "itemDeleted": "ลบรายการย่อยแล้ว",
-    "completedItemsArchived": "ลบรายการย่อยที่เสร็จสิ้นแล้ว",
+    "completedItemsArchived": "เก็บถาวรรายการที่เสร็จสิ้นแล้ว",
     "listDeleted": "ลบรายการแล้ว",
     "storageErrorTitle": "บันทึกไม่สำเร็จ",
     "storageErrorMessage": "ไม่สามารถบันทึกการเปลี่ยนแปลงได้ ลองอีกครั้ง",

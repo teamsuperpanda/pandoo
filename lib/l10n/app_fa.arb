@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "پاک کردن موارد تکمیل شده",
-    "cleanConfirmation": "همه موارد تکمیل شده از این لیست حذف شوند؟",
+    "cleanCompleted": "بایگانی کردن موارد تکمیل شده",
+    "cleanConfirmation": "همه موارد تکمیل شده از این لیست بایگانی شوند؟",
     "settings": "تنظیمات",
     "theme": "تم",
     "system": "سیستم",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "تغییر برگردانده شد. دوباره تلاش کنید.",
     "undo": "واگرد",
     "itemDeleted": "مورد حذف شد",
-    "completedItemsArchived": "موارد تکمیل‌شده حذف شدند",
+    "completedItemsArchived": "موارد تکمیل‌شده بایگانی شدند",
     "listDeleted": "فهرست حذف شد",
     "storageErrorTitle": "ذخیره نشد",
     "storageErrorMessage": "تغییر ذخیره نشد. دوباره تلاش کنید.",

@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Notīrīt Pabeigtos Vienumus",
-    "cleanConfirmation": "Noņemt visus pabeigtos vienumus no šī saraksta?",
+    "cleanCompleted": "Arhivēt Pabeigtos Vienumus",
+    "cleanConfirmation": "Arhivēt visas pabeigtās vienības no šī saraksta?",
     "settings": "Iestatījumi",
     "theme": "Tēma",
     "system": "Sistēma",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Izmaiņa tika atsaukta. Mēģiniet vēlreiz.",
     "undo": "Atsaukt",
     "itemDeleted": "Vienums izdzēsts",
-    "completedItemsArchived": "Pabeigtie vienumi noņemti",
+    "completedItemsArchived": "Pabeigtās vienības arhivētas",
     "listDeleted": "Saraksts izdzēsts",
     "storageErrorTitle": "Neizdevās saglabāt",
     "storageErrorMessage": "Izmaiņu neizdevās saglabāt. Mēģiniet vēlreiz.",

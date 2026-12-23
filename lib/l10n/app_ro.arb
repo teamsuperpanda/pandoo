@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Curăță Elementele Completate",
-    "cleanConfirmation": "Eliminați toate elementele completate din această listă?",
+    "cleanCompleted": "Arhivează Elementele Completate",
+    "cleanConfirmation": "Arhivați toate elementele completate din această listă?",
     "settings": "Setări",
     "theme": "Temă",
     "system": "Sistem",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Modificarea a fost anulată. Încearcă din nou.",
     "undo": "Anulează",
     "itemDeleted": "Element șters",
-    "completedItemsArchived": "Elementele completate au fost eliminate",
+    "completedItemsArchived": "Elementele completate au fost arhivate",
     "listDeleted": "Listă ștearsă",
     "storageErrorTitle": "Nu s-a putut salva",
     "storageErrorMessage": "Modificarea nu a putut fi salvată. Încearcă din nou.",

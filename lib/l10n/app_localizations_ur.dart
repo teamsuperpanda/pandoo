@@ -35,10 +35,10 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'مکمل شدہ آئٹمز صاف کریں';
+  String get cleanCompleted => 'مکمل شدہ آئٹمز محفوظ کریں';
 
   @override
-  String get cleanConfirmation => 'اس فہرست سے تمام مکمل شدہ آئٹمز کو ہٹا دیں؟';
+  String get cleanConfirmation => 'اس فہرست سے تمام مکمل شدہ آئٹمز محفوظ کریں؟';
 
   @override
   String itemsCount(int count) {
@@ -168,7 +168,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get itemDeleted => 'آئٹم حذف ہو گیا';
 
   @override
-  String get completedItemsArchived => 'مکمل شدہ آئٹمز ہٹا دیے گئے';
+  String get completedItemsArchived => 'مکمل شدہ آئٹمز محفوظ کر دیے گئے';
 
   @override
   String get listDeleted => 'فہرست حذف ہو گئی';

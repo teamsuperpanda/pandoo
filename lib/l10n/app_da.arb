@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Ryd Færdige Elementer",
-    "cleanConfirmation": "Fjern alle færdige elementer fra denne liste?",
+    "cleanCompleted": "Arkiver Færdige Elementer",
+    "cleanConfirmation": "Arkiver alle færdige elementer fra denne liste?",
     "settings": "Indstillinger",
     "theme": "Tema",
     "system": "System",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Ændringen blev rullet tilbage. Prøv igen.",
     "undo": "Fortryd",
     "itemDeleted": "Element slettet",
-    "completedItemsArchived": "Færdige elementer fjernet",
+    "completedItemsArchived": "Færdige elementer arkiveret",
     "listDeleted": "Liste slettet",
     "storageErrorTitle": "Kunne ikke gemme",
     "storageErrorMessage": "Ændringen kunne ikke gemmes. Prøv igen.",

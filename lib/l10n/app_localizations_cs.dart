@@ -35,11 +35,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Vyčistit Dokončené Položky';
+  String get cleanCompleted => 'Archivovat Dokončené Položky';
 
   @override
   String get cleanConfirmation =>
-      'Odstranit všechny dokončené položky z tohoto seznamu?';
+      'Archivovat všechny dokončené položky z tohoto seznamu?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get itemDeleted => 'Položka smazána';
 
   @override
-  String get completedItemsArchived => 'Dokončené položky odstraněny';
+  String get completedItemsArchived => 'Dokončené položky archivovány';
 
   @override
   String get listDeleted => 'Seznam smazán';

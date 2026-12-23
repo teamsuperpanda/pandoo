@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Очисти Завршене Ставке",
-    "cleanConfirmation": "Уклонити све завршене ставке са ове листе?",
+    "cleanCompleted": "Архивирај Завршене Ставке",
+    "cleanConfirmation": "Архивирати све завршене ставке са ове листе?",
     "settings": "Подешавања",
     "theme": "Тема",
     "system": "Систем",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Промена је враћена. Покушајте поново.",
     "undo": "Опозови",
     "itemDeleted": "Ставка је избрисана",
-    "completedItemsArchived": "Завршене ставке су уклоњене",
+    "completedItemsArchived": "Завршене ставке су архивиране",
     "listDeleted": "Листа је избрисана",
     "storageErrorTitle": "Није могуће сачувати",
     "storageErrorMessage": "Промену није било могуће сачувати. Покушајте поново.",

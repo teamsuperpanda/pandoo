@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Befejezett Elemek Törlése",
-    "cleanConfirmation": "Törli az összes befejezett elemet ebből a listából?",
+    "cleanCompleted": "Befejezett Elemek Archiválása",
+    "cleanConfirmation": "Archiválja az összes befejezett elemet ebből a listából?",
     "settings": "Beállítások",
     "theme": "Téma",
     "system": "Rendszer",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "A módosítás visszavonásra került. Próbáld újra.",
     "undo": "Visszavonás",
     "itemDeleted": "Elem törölve",
-    "completedItemsArchived": "A befejezett elemek eltávolítva",
+    "completedItemsArchived": "A befejezett elemek archiválva",
     "listDeleted": "Lista törölve",
     "storageErrorTitle": "Nem sikerült menteni",
     "storageErrorMessage": "A módosítást nem sikerült menteni. Próbáld újra.",

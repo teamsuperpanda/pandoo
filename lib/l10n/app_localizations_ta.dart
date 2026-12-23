@@ -35,11 +35,11 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'முடிந்த உருப்படிகளை அழி';
+  String get cleanCompleted => 'முடிந்த உருப்படிகளைக் காப்பகப்படுத்து';
 
   @override
   String get cleanConfirmation =>
-      'இந்த பட்டியலில் உள்ள அனைத்து முடிந்த உருப்படிகளையும் நீக்கவா?';
+      'இந்த பட்டியலில் உள்ள அனைத்து முடிந்த உருப்படிகளையும் காப்பகப்படுத்தவா?';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get itemDeleted => 'உருப்படி நீக்கப்பட்டது';
 
   @override
-  String get completedItemsArchived => 'முடிந்த உருப்படிகள் நீக்கப்பட்டன';
+  String get completedItemsArchived =>
+      'முடிந்த உருப்படிகள் காப்பகப்படுத்தப்பட்டன';
 
   @override
   String get listDeleted => 'பட்டியல் நீக்கப்பட்டது';

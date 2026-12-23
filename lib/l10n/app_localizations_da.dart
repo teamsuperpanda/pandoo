@@ -35,11 +35,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Ryd Færdige Elementer';
+  String get cleanCompleted => 'Arkiver Færdige Elementer';
 
   @override
   String get cleanConfirmation =>
-      'Fjern alle færdige elementer fra denne liste?';
+      'Arkiver alle færdige elementer fra denne liste?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get itemDeleted => 'Element slettet';
 
   @override
-  String get completedItemsArchived => 'Færdige elementer fjernet';
+  String get completedItemsArchived => 'Færdige elementer arkiveret';
 
   @override
   String get listDeleted => 'Liste slettet';

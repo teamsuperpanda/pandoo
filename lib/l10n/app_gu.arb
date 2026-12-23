@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "પૂર્ણ થયેલી વસ્તુઓ સાફ કરો",
-    "cleanConfirmation": "આ યાદીમાંથી બધી પૂર્ણ થયેલી વસ્તુઓ દૂર કરવી છે?",
+    "cleanCompleted": "પૂર્ણ થયેલી આઇટમ્સ આર્કાઇવ કરો",
+    "cleanConfirmation": "આ યાદીમાંથી બધી પૂર્ણ થયેલી આઇટમ્સ આર્કાઇવ કરવી છે?",
     "settings": "સેટિંગ્સ",
     "theme": "થીમ",
     "system": "સિસ્ટમ",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "બદલાવ પાછો ખેંચાયો. ફરી પ્રયાસ કરો.",
     "undo": "પૂર્વવત્ કરો",
     "itemDeleted": "આઇટમ કાઢી નાખી",
-    "completedItemsArchived": "પૂર્ણ થયેલી આઇટમ્સ દૂર કરી",
+    "completedItemsArchived": "પૂર્ણ થયેલી આઇટમ્સ આર્કાઇવ કરવામાં આવી",
     "listDeleted": "યાદી કાઢી નાખી",
     "storageErrorTitle": "સાચવી શકાયું નહીં",
     "storageErrorMessage": "બદલાવ સાચવી શકાયો નહીં. ફરી પ્રયાસ કરો.",

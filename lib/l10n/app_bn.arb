@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "সম্পন্ন আইটেমগুলি পরিষ্কার করুন",
-    "cleanConfirmation": "এই তালিকা থেকে সমস্ত সম্পন্ন আইটেম সরাবেন?",
+    "cleanCompleted": "সম্পন্ন আইটেমগুলি আর্কাইভ করুন",
+    "cleanConfirmation": "এই তালিকা থেকে সমস্ত সম্পন্ন আইটেম আর্কাইভ করবেন?",
     "settings": "সেটিংস",
     "theme": "থিম",
     "system": "সিস্টেম",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "পরিবর্তনটি ফিরিয়ে দেওয়া হয়েছে। আবার চেষ্টা করুন।",
     "undo": "পূর্বাবস্থায় ফেরান",
     "itemDeleted": "আইটেম মুছে ফেলা হয়েছে",
-    "completedItemsArchived": "সম্পন্ন আইটেমগুলি সরানো হয়েছে",
+    "completedItemsArchived": "সম্পন্ন আইটেমগুলি আর্কাইভ করা হয়েছে",
     "listDeleted": "তালিকা মুছে ফেলা হয়েছে",
     "storageErrorTitle": "সংরক্ষণ করা যায়নি",
     "storageErrorMessage": "পরিবর্তনটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",

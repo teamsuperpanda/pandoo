@@ -35,11 +35,11 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Išvalyti Baigtus Elementus';
+  String get cleanCompleted => 'Archyvuoti Baigtus Elementus';
 
   @override
   String get cleanConfirmation =>
-      'Pašalinti visus baigtus elementus iš šio sąrašo?';
+      'Archyvuoti visus baigtus elementus iš šio sąrašo?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get itemDeleted => 'Elementas ištrintas';
 
   @override
-  String get completedItemsArchived => 'Baigti elementai pašalinti';
+  String get completedItemsArchived => 'Baigti elementai archyvuoti';
 
   @override
   String get listDeleted => 'Sąrašas ištrintas';

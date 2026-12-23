@@ -35,10 +35,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'ล้างรายการที่เสร็จสิ้น';
+  String get cleanCompleted => 'เก็บถาวรรายการที่เสร็จสิ้น';
 
   @override
-  String get cleanConfirmation => 'ลบรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?';
+  String get cleanConfirmation =>
+      'เก็บถาวรรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?';
 
   @override
   String itemsCount(int count) {
@@ -168,7 +169,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get itemDeleted => 'ลบรายการย่อยแล้ว';
 
   @override
-  String get completedItemsArchived => 'ลบรายการย่อยที่เสร็จสิ้นแล้ว';
+  String get completedItemsArchived => 'เก็บถาวรรายการที่เสร็จสิ้นแล้ว';
 
   @override
   String get listDeleted => 'ลบรายการแล้ว';

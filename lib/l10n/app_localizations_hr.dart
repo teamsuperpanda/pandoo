@@ -35,10 +35,10 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Očisti Završene Stavke';
+  String get cleanCompleted => 'Arhiviraj Završene Stavke';
 
   @override
-  String get cleanConfirmation => 'Ukloniti sve završene stavke s ove liste?';
+  String get cleanConfirmation => 'Arhivirati sve završene stavke s ove liste?';
 
   @override
   String itemsCount(int count) {
@@ -168,7 +168,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get itemDeleted => 'Stavka izbrisana';
 
   @override
-  String get completedItemsArchived => 'Završene stavke uklonjene';
+  String get completedItemsArchived => 'Završene stavke arhivirane';
 
   @override
   String get listDeleted => 'Popis izbrisan';

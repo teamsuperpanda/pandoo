@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Дууссан Зүйлсийг Цэвэрлэх",
-    "cleanConfirmation": "Энэ жагсаалтаас бүх дууссан зүйлсийг хасах уу?",
+    "cleanCompleted": "Дууссан Зүйлсийг Архивлах",
+    "cleanConfirmation": "Энэ жагсаалтаас бүх дууссан зүйлсийг архивлах уу?",
     "settings": "Тохиргоо",
     "theme": "Загвар",
     "system": "Систем",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Өөрчлөлтийг буцаасан. Дахин оролдоно уу.",
     "undo": "Буцаах",
     "itemDeleted": "Зүйл устгагдлаа",
-    "completedItemsArchived": "Дууссан зүйлсийг хассан",
+    "completedItemsArchived": "Дууссан зүйлсийг архивласан",
     "listDeleted": "Жагсаалт устгагдлаа",
     "storageErrorTitle": "Хадгалж чадсангүй",
     "storageErrorMessage": "Өөрчлөлтийг хадгалж чадсангүй. Дахин оролдоно уу.",

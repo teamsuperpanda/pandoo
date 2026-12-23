@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Очистити Завершені Елементи",
-    "cleanConfirmation": "Видалити всі завершені елементи з цього списку?",
+    "cleanCompleted": "Архівувати Завершені Елементи",
+    "cleanConfirmation": "Архівувати всі завершені елементи з цього списку?",
     "settings": "Налаштування",
     "theme": "Тема",
     "system": "Система",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Зміну скасовано. Спробуйте ще раз.",
     "undo": "Відмінити",
     "itemDeleted": "Елемент видалено",
-    "completedItemsArchived": "Завершені елементи видалено",
+    "completedItemsArchived": "Завершені елементи архівовано",
     "listDeleted": "Список видалено",
     "storageErrorTitle": "Не вдалося зберегти",
     "storageErrorMessage": "Не вдалося зберегти зміну. Спробуйте ще раз.",

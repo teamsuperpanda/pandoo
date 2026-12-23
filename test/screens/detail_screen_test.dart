@@ -524,12 +524,70 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Archive'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Show archived'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text('Show archived'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.byType(ArchiveScreen), findsOneWidget);
       expect(find.text('Done one'), findsOneWidget);
       expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('the archived snackbar fits at 320dp and a 2x text scale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Done one', isCompleted: true),
+            TodoItem(text: 'Keep'),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(2)),
+              child: const Material(child: DetailScreen(listTitle: 'Shopping')),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.widgetWithText(FilledButton, 'Archiv'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Erledigte Einträge archiviert'), findsOneWidget);
+      expect(find.text('Archivierte anzeigen'), findsOneWidget);
+      expect(find.text('Rückgängig'), findsOneWidget);
+
+      await tester.tap(find.text('Archivierte anzeigen'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArchiveScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets(

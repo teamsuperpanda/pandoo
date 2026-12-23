@@ -35,10 +35,11 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'נקה פריטים שהושלמו';
+  String get cleanCompleted => 'העבר פריטים שהושלמו לארכיון';
 
   @override
-  String get cleanConfirmation => 'להסיר את כל הפריטים שהושלמו מרשימה זו?';
+  String get cleanConfirmation =>
+      'להעביר את כל הפריטים שהושלמו מרשימה זו לארכיון?';
 
   @override
   String itemsCount(int count) {
@@ -168,7 +169,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get itemDeleted => 'הפריט נמחק';
 
   @override
-  String get completedItemsArchived => 'הפריטים שהושלמו הוסרו';
+  String get completedItemsArchived => 'הפריטים שהושלמו הועברו לארכיון';
 
   @override
   String get listDeleted => 'הרשימה נמחקה';

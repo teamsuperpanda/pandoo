@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Netejar Elements Completats",
-    "cleanConfirmation": "Eliminar tots els elements completats d'aquesta llista?",
+    "cleanCompleted": "Arxivar Elements Completats",
+    "cleanConfirmation": "Arxivar tots els elements completats d'aquesta llista?",
     "settings": "Configuració",
     "theme": "Tema",
     "system": "Sistema",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "El canvi s'ha revertit. Torna-ho a provar.",
     "undo": "Desfés",
     "itemDeleted": "Element eliminat",
-    "completedItemsArchived": "Elements completats eliminats",
+    "completedItemsArchived": "Elements completats arxivats",
     "listDeleted": "Llista eliminada",
     "storageErrorTitle": "No s'ha pogut desar",
     "storageErrorMessage": "No s'ha pogut desar el canvi. Torna-ho a provar.",

@@ -35,11 +35,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Befejezett Elemek Törlése';
+  String get cleanCompleted => 'Befejezett Elemek Archiválása';
 
   @override
   String get cleanConfirmation =>
-      'Törli az összes befejezett elemet ebből a listából?';
+      'Archiválja az összes befejezett elemet ebből a listából?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get itemDeleted => 'Elem törölve';
 
   @override
-  String get completedItemsArchived => 'A befejezett elemek eltávolítva';
+  String get completedItemsArchived => 'A befejezett elemek archiválva';
 
   @override
   String get listDeleted => 'Lista törölve';

@@ -35,11 +35,11 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'დასრულებული ელემენტების გასუფთავება';
+  String get cleanCompleted => 'დასრულებული ელემენტების დაარქივება';
 
   @override
   String get cleanConfirmation =>
-      'წავშალოთ ყველა დასრულებული ელემენტი ამ სიიდან?';
+      'დავარქივოთ ყველა დასრულებული ელემენტი ამ სიიდან?';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get itemDeleted => 'ელემენტი წაიშალა';
 
   @override
-  String get completedItemsArchived => 'დასრულებული ელემენტები წაიშალა';
+  String get completedItemsArchived => 'დასრულებული ელემენტები დაარქივებულია';
 
   @override
   String get listDeleted => 'სია წაიშალა';

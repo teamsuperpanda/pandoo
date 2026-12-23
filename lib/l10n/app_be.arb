@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Ачысціць Выкананыя Элементы",
-    "cleanConfirmation": "Выдаліць усе выкананыя элементы з гэтага спіса?",
+    "cleanCompleted": "Архіваваць Выкананыя Элементы",
+    "cleanConfirmation": "Архіваваць усе выкананыя элементы з гэтага спіса?",
     "settings": "Налады",
     "theme": "Тэма",
     "system": "Сістэма",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Змена была адменена. Паспрабуйце яшчэ раз.",
     "undo": "Адмяніць",
     "itemDeleted": "Элемент выдалены",
-    "completedItemsArchived": "Выкананыя элементы выдалены",
+    "completedItemsArchived": "Выкананыя элементы архіваваны",
     "listDeleted": "Спіс выдалены",
     "storageErrorTitle": "Не ўдалося захаваць",
     "storageErrorMessage": "Змену не ўдалося захаваць. Паспрабуйце яшчэ раз.",

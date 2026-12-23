@@ -35,11 +35,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Limpiar elementos completados';
+  String get cleanCompleted => 'Archivar elementos completados';
 
   @override
   String get cleanConfirmation =>
-      '¿Eliminar todos los elementos completados de esta lista?';
+      '¿Archivar todos los elementos completados de esta lista?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemDeleted => 'Elemento eliminado';
 
   @override
-  String get completedItemsArchived => 'Elementos completados eliminados';
+  String get completedItemsArchived => 'Elementos completados archivados';
 
   @override
   String get listDeleted => 'Lista eliminada';
@@ -679,11 +679,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   }
 
   @override
-  String get cleanCompleted => 'Limpiar Elementos Completados';
+  String get cleanCompleted => 'Archivar Elementos Completados';
 
   @override
   String get cleanConfirmation =>
-      '¿Eliminar todos los elementos completados de esta lista?';
+      '¿Archivar todos los elementos completados de esta lista?';
 
   @override
   String itemsCount(int count) {
@@ -814,7 +814,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get itemDeleted => 'Elemento eliminado';
 
   @override
-  String get completedItemsArchived => 'Elementos completados eliminados';
+  String get completedItemsArchived => 'Elementos completados archivados';
 
   @override
   String get listDeleted => 'Lista eliminada';

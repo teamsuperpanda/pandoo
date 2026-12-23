@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "清除已完成项目",
-    "cleanConfirmation": "从此列表中删除所有已完成的项目？",
+    "cleanCompleted": "归档已完成项目",
+    "cleanConfirmation": "从此列表中归档所有已完成的项目？",
     "settings": "设置",
     "theme": "主题",
     "system": "系统",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "更改已还原。请重试。",
     "undo": "撤销",
     "itemDeleted": "项目已删除",
-    "completedItemsArchived": "已移除已完成项目",
+    "completedItemsArchived": "已完成项目已归档",
     "listDeleted": "列表已删除",
     "storageErrorTitle": "无法保存",
     "storageErrorMessage": "无法保存更改。请重试。",

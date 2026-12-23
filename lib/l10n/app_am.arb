@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "የተጠናቀቁ ንጥሎችን አጽዳ",
-    "cleanConfirmation": "ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን ማስወገድ?",
+    "cleanCompleted": "የተጠናቀቁ ንጥሎችን አስቀምጥ",
+    "cleanConfirmation": "ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን አስቀምጥ?",
     "settings": "ቅንብሮች",
     "theme": "ገጽታ",
     "system": "ሲስተም",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "ለውጡ ተቀልብሷል። እንደገና ይሞክሩ።",
     "undo": "ቀልብስ",
     "itemDeleted": "ንጥሉ ተሰርዟል",
-    "completedItemsArchived": "የተጠናቀቁ ንጥሎች ተወግደዋል",
+    "completedItemsArchived": "የተጠናቀቁ ንጥሎች ተቀምጠዋል",
     "listDeleted": "ዝርዝሩ ተሰርዟል",
     "storageErrorTitle": "ማስቀመጥ አልተቻለም",
     "storageErrorMessage": "ለውጡን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",

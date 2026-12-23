@@ -35,11 +35,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Очистити Завершені Елементи';
+  String get cleanCompleted => 'Архівувати Завершені Елементи';
 
   @override
   String get cleanConfirmation =>
-      'Видалити всі завершені елементи з цього списку?';
+      'Архівувати всі завершені елементи з цього списку?';
 
   @override
   String itemsCount(int count) {
@@ -169,7 +169,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get itemDeleted => 'Елемент видалено';
 
   @override
-  String get completedItemsArchived => 'Завершені елементи видалено';
+  String get completedItemsArchived => 'Завершені елементи архівовано';
 
   @override
   String get listDeleted => 'Список видалено';

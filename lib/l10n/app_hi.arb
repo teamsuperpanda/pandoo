@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "पूर्ण आइटम साफ़ करें",
-    "cleanConfirmation": "इस सूची से सभी पूर्ण आइटम हटाएं?",
+    "cleanCompleted": "पूर्ण आइटम संग्रहीत करें",
+    "cleanConfirmation": "इस सूची से सभी पूर्ण आइटम संग्रहीत करें?",
     "settings": "सेटिंग्स",
     "theme": "थीम",
     "system": "सिस्टम",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "बदलाव वापस कर दिया गया। फिर से प्रयास करें।",
     "undo": "पूर्ववत करें",
     "itemDeleted": "आइटम हटाया गया",
-    "completedItemsArchived": "पूर्ण आइटम हटा दिए गए",
+    "completedItemsArchived": "पूर्ण आइटम संग्रहीत किए गए",
     "listDeleted": "सूची हटाई गई",
     "storageErrorTitle": "सहेजा नहीं जा सका",
     "storageErrorMessage": "बदलाव सहेजा नहीं जा सका। फिर से प्रयास करें।",

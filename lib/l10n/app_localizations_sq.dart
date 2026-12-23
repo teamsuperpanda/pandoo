@@ -35,11 +35,11 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Pastro Artikujt e Përfunduar';
+  String get cleanCompleted => 'Arkivo Artikujt e Përfunduar';
 
   @override
   String get cleanConfirmation =>
-      'Të hiqen të gjithë artikujt e përfunduar nga kjo listë?';
+      'Të arkivohen të gjithë artikujt e përfunduar nga kjo listë?';
 
   @override
   String itemsCount(int count) {
@@ -170,7 +170,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get itemDeleted => 'Artikulli u fshi';
 
   @override
-  String get completedItemsArchived => 'Artikujt e përfunduar u hoqën';
+  String get completedItemsArchived => 'Artikujt e përfunduar u arkivuan';
 
   @override
   String get listDeleted => 'Lista u fshi';

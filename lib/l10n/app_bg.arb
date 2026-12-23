@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Изчисти Завършените Елементи",
-    "cleanConfirmation": "Премахване на всички завършени елементи от този списък?",
+    "cleanCompleted": "Архивирай Завършените Елементи",
+    "cleanConfirmation": "Архивиране на всички завършени елементи от този списък?",
     "settings": "Настройки",
     "theme": "Тема",
     "system": "Система",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Промяната беше отменена. Опитайте отново.",
     "undo": "Отмени",
     "itemDeleted": "Елементът е изтрит",
-    "completedItemsArchived": "Завършените елементи са премахнати",
+    "completedItemsArchived": "Завършените елементи са архивирани",
     "listDeleted": "Списъкът е изтрит",
     "storageErrorTitle": "Не можа да се запази",
     "storageErrorMessage": "Промяната не можа да бъде запазена. Опитайте отново.",

@@ -12,8 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Išvalyti Baigtus Elementus",
-    "cleanConfirmation": "Pašalinti visus baigtus elementus iš šio sąrašo?",
+    "cleanCompleted": "Archyvuoti Baigtus Elementus",
+    "cleanConfirmation": "Archyvuoti visus baigtus elementus iš šio sąrašo?",
     "settings": "Nustatymai",
     "theme": "Tema",
     "system": "Sistema",
@@ -163,7 +163,7 @@
     "settingsErrorMessage": "Pakeitimas atšauktas. Bandykite dar kartą.",
     "undo": "Anuliuoti",
     "itemDeleted": "Elementas ištrintas",
-    "completedItemsArchived": "Baigti elementai pašalinti",
+    "completedItemsArchived": "Baigti elementai archyvuoti",
     "listDeleted": "Sąrašas ištrintas",
     "storageErrorTitle": "Nepavyko išsaugoti",
     "storageErrorMessage": "Pakeitimo išsaugoti nepavyko. Bandykite dar kartą.",
