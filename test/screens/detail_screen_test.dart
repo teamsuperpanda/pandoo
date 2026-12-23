@@ -332,6 +332,35 @@ void main() {
       expect(field.focusNode?.hasFocus, isTrue);
     });
 
+    testWidgets('shows the all-archived state and opens the archive', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(text: 'Milk', isArchived: true),
+            TodoItem(text: 'Bread', isCompleted: true, isArchived: true),
+          ],
+        ),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AllArchivedState), findsOneWidget);
+      expect(find.byType(EmptyListState), findsNothing);
+      expect(find.text('All items archived'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Show archived'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArchiveScreen), findsOneWidget);
+    });
+
     testWidgets('shows the no-results state with the query and clears it', (
       tester,
     ) async {
@@ -358,7 +387,7 @@ void main() {
       expect(find.byType(NoResultsState), findsOneWidget);
       expect(find.text('No items match "zzz"'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(TextButton, 'Clear search'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Clear search'));
       await tester.pumpAndSettle();
 
       expect(find.byType(NoResultsState), findsNothing);

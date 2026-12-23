@@ -255,6 +255,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get deepLinkInvalid => 'Acesta nu este un link Pandoo';
 
   @override
+  String get backup => 'Copie de rezervă';
+
+  @override
+  String get storageUsed => 'Spațiu de stocare folosit';
+
+  @override
   String get exportBackup => 'Exportă copia de siguranță';
 
   @override
@@ -351,6 +357,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Niciun element arhivat';
+
+  @override
+  String get allArchivedTitle => 'Toate elementele sunt arhivate';
 
   @override
   String get restore => 'Restabilește';

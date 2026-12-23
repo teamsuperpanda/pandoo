@@ -253,6 +253,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deepLinkInvalid => 'Tämä ei ole Pandoo-linkki';
 
   @override
+  String get backup => 'Varmuuskopio';
+
+  @override
+  String get storageUsed => 'Käytetty tallennustila';
+
+  @override
   String get exportBackup => 'Vie varmuuskopio';
 
   @override
@@ -349,6 +355,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Ei arkistoituja kohteita';
+
+  @override
+  String get allArchivedTitle => 'Kaikki kohteet on arkistoitu';
 
   @override
   String get restore => 'Palauta';

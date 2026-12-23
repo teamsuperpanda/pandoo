@@ -253,6 +253,12 @@ class AppLocalizationsMn extends AppLocalizations {
   String get deepLinkInvalid => 'Энэ Pandoo холбоос биш';
 
   @override
+  String get backup => 'Нөөц хуулбар';
+
+  @override
+  String get storageUsed => 'Ашигласан хадгалах зай';
+
+  @override
   String get exportBackup => 'Нөөц хуулбарыг экспортлох';
 
   @override
@@ -348,6 +354,9 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Архивласан зүйл байхгүй';
+
+  @override
+  String get allArchivedTitle => 'Бүх зүйл архивласан байна';
 
   @override
   String get restore => 'Сэргээх';

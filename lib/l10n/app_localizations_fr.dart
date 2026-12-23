@@ -255,6 +255,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
+  String get storageUsed => 'Stockage utilisé';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -351,6 +357,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
 
   @override
   String get restore => 'Restaurer';
@@ -890,6 +899,12 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
+  String get storageUsed => 'Stockage utilisé';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -986,6 +1001,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
 
   @override
   String get restore => 'Restaurer';
@@ -1525,6 +1543,12 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get deepLinkInvalid => 'Ce n\'est pas un lien Pandoo';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
+  String get storageUsed => 'Stockage utilisé';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -1621,6 +1645,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
 
   @override
   String get restore => 'Restaurer';

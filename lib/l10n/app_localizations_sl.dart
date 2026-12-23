@@ -255,6 +255,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get deepLinkInvalid => 'To ni povezava Pandoo';
 
   @override
+  String get backup => 'Varnostna kopija';
+
+  @override
+  String get storageUsed => 'Porabljen prostor';
+
+  @override
   String get exportBackup => 'Izvozi varnostno kopijo';
 
   @override
@@ -351,6 +357,9 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Ni arhiviranih elementov';
+
+  @override
+  String get allArchivedTitle => 'Vsi elementi so arhivirani';
 
   @override
   String get restore => 'Obnovi';

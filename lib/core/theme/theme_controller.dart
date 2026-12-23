@@ -3,12 +3,12 @@
 
 import 'package:flutter/material.dart';
 
-/// Owns the session-only light/dark override and follows the system brightness
-/// otherwise.
+/// Owns the effective light/dark mode: the session override, the saved pre-3.0
+/// light/dark choice adopted at launch, or the system brightness.
 ///
-/// The app follows the system at launch and while open. Tapping the theme
-/// control sets an override for this session only; nothing is persisted, so the
-/// next launch follows the system again.
+/// The saved choice holds across launches until the user taps the theme
+/// control, which sets a session override and clears the saved value; from the
+/// next launch the app follows the system again.
 class ThemeController extends ChangeNotifier with WidgetsBindingObserver {
   factory ThemeController() => _instance;
 
@@ -37,8 +37,23 @@ class ThemeController extends ChangeNotifier with WidgetsBindingObserver {
       ? Icons.dark_mode
       : Icons.light_mode;
 
-  /// Flip to the other mode for this session only. The override is not
-  /// persisted, so the next launch follows the system again.
+  /// Adopt the light or dark choice saved by a pre-3.0 build as the initial
+  /// session override. Null or system leaves the app following the system.
+  void adoptLegacyTheme(ThemeMode? legacy) {
+    final brightness = switch (legacy) {
+      ThemeMode.dark => Brightness.dark,
+      ThemeMode.light => Brightness.light,
+      _ => null,
+    };
+    if (brightness == null || _override == brightness) return;
+    _override = brightness;
+    _lastEffective = effectiveBrightness;
+    notifyListeners();
+  }
+
+  /// Flip to the other mode for this session. The override is not persisted,
+  /// so the next launch follows the system again unless a saved pre-3.0 choice
+  /// is still in place.
   void toggleTheme() {
     _override = effectiveBrightness == Brightness.dark
         ? Brightness.light

@@ -253,6 +253,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deepLinkInvalid => 'ఇది Pandoo లింక్ కాదు';
 
   @override
+  String get backup => 'బ్యాకప్';
+
+  @override
+  String get storageUsed => 'ఉపయోగించిన నిల్వ';
+
+  @override
   String get exportBackup => 'బ్యాకప్ ఎగుమతి చేయి';
 
   @override
@@ -348,6 +354,9 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'ఆర్కైవ్ చేసిన అంశాలు లేవు';
+
+  @override
+  String get allArchivedTitle => 'అన్ని అంశాలు ఆర్కైవ్ చేయబడ్డాయి';
 
   @override
   String get restore => 'పునరుద్ధరించు';

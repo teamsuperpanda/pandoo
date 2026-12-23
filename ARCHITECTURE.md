@@ -27,7 +27,7 @@ pandoo/
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
-│   │       ├── theme_controller.dart # Session-only light/dark override, follows the system
+│   │       ├── theme_controller.dart # Light/dark mode: legacy choice, session override, system fallback
 │   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
@@ -36,14 +36,15 @@ pandoo/
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
 │   │   ├── notification_permission_dialog.dart # Due reminder permission explanation
-│   │   ├── settings.dart            # Settings bottom sheet: state, persistence, sections
-│   │   └── settings/                # Settings bottom sheet pieces
-│   │       ├── settings_section.dart        # Section heading and shared field padding
-│   │       ├── settings_theme_section.dart  # Accent picker
-│   │       ├── settings_language_section.dart # Language picker
-│   │       ├── settings_backup_section.dart # Encrypt toggle, export and import
+│   │   ├── settings.dart            # Settings screen: state, persistence, sections
+│   │   └── settings/                # Settings screen pieces
+│   │       ├── settings_section.dart        # Titled card group and row divider
+│   │       ├── settings_theme_section.dart  # Accent swatch grid
+│   │       ├── settings_language_section.dart # Language row and picker dialog
+│   │       ├── language_picker_dialog.dart  # Searchable language picker
+│   │       ├── settings_backup_section.dart # Storage usage, encrypt toggle, export and import with inline status
 │   │       ├── settings_widget_section.dart # Home-screen widget source picker
-│   │       ├── settings_other_section.dart  # FAB animation and About
+│   │       ├── settings_other_section.dart  # FAB animation, What's new and About
 │   │       ├── passphrase_dialog.dart       # Backup passphrase prompt
 │   │       └── import_preview_dialog.dart   # Import preview and mode choice
 │   ├── l10n/               # 75 ARB files, the committed generated
@@ -91,6 +92,7 @@ pandoo/
 │   │   │   ├── widget_service.dart  # Renders and pushes the widget snapshot
 │   │   │   └── widget_snapshot_sink.dart # Platform channel sink and file sink
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
+│   │   ├── storage_usage.dart       # On-disk box size and byte formatting for the backup section
 │   │   ├── csv_export.dart          # RFC 4180 CSV export of a single list
 │   │   ├── ics_export.dart          # Calendar export of task due dates
 │   │   ├── changelog_data.dart      # Generated in-app changelog from CHANGELOG.md
@@ -231,11 +233,11 @@ the row handle rewrites the whole list's order to 0..n-1 in one write through
 the handle is hidden while a due-date or priority sort or a search is active,
 because neither has a single insertion point. New items take one past the
 highest order, and the undo path renumbers on restore.
-- `Settings` - `locale`, `fabAnimation`, `onboardingDismissed`,
+- `Settings` - `locale`, `legacyTheme` (the pre-3.0 light/dark choice,
+  honored at launch until the user changes the theme, then cleared back to the
+  `ThemeMode.system` placeholder), `fabAnimation`, `onboardingDismissed`,
   `accent` (the `AppAccent` name, defaulting to `green`) and `widgetListName`
-  (the list the home-screen widget mirrors, or null for Today). Field 1 is
-  the retired `theme`; reads ignore it and writes keep a `ThemeMode.system`
-  placeholder so an older build can still decode the record.
+  (the list the home-screen widget mirrors, or null for Today).
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
@@ -249,10 +251,11 @@ The document carries no list id, because a backup must restore onto another
 device: the import assigns every list a fresh id.
 The file is written as `pandoo-backup-YYYY-MM-DD.json` to the documents
 directory; a second export on the same day gets `-2`, then `-3`, and so on,
-so an earlier backup is never overwritten. The settings sheet exposes it as
+so an earlier backup is never overwritten. The settings screen exposes it as
 "Export backup", hands the file to the OS share sheet through `share_plus`,
-and shows the path in a snackbar (or an error snackbar if writing or sharing
-fails). An "Encrypt export" switch wraps the document in an AES-256-GCM
+and shows the path inline in the Backup section (or an error icon and message
+if writing or sharing fails), alongside a storage-used row sized from the open
+box files. An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
@@ -291,11 +294,14 @@ palette and sets `fontFamily: 'Inter'`. Inter is bundled under `assets/fonts/`
 and registered in `pubspec.yaml`; the app never fetches fonts at runtime.
 
 `ThemeController` owns the effective light/dark mode. The app follows the
-system brightness at launch and live while open (it is a `WidgetsBindingObserver`
-and `MaterialApp` listens to it). The home app bar has a one-tap toggle; a tap
-sets a session-only override to the opposite of the effective mode and nothing
-is persisted, so the next launch follows the system again. The icon and tooltip
-always show the effective light or dark mode, never an auto/system option.
+system brightness live while open (it is a `WidgetsBindingObserver` and
+`MaterialApp` listens to it). At launch it adopts a light or dark choice saved
+by a pre-3.0 build and keeps it while the system changes. The saved choice is
+cleared when the user taps the home app bar toggle, so the toggle sets a
+session-only override to the opposite of the effective mode and the next launch
+follows the system again. The icon and tooltip always show the effective light
+or dark mode, never an auto/system option. The Settings "Theme color" section
+only picks the accent seed.
 
 `AppAccent` offers green, blue, purple and orange seeds. Every accent other
 than green derives its `primary`/`onPrimary` pair with `ColorScheme.fromSeed`;
@@ -312,11 +318,12 @@ id, and the flight is skipped when the platform asks for reduced motion. A
 list with a custom icon or colour also shows a round badge on its card and in
 the detail app bar, flown between them by a second Hero tagged `<id>-icon`; an
 unstyled list renders no badge, so the default look is unchanged. The card menu
-and the create flow open `ListStyleDialog` to pick an icon, an emoji or one of
+opens `ListStyleDialog` to pick an icon, an emoji or one of
 the app accent colours, and the foreground of the badge is chosen from the
 colour's luminance so it stays readable in both themes.
-Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
-dialog, so a searchable language list fits.
+Settings open as a full-screen page pushed with `MaterialPageRoute`. The page
+groups its controls into rounded, titled section cards; the accent picker is a
+swatch grid and the language row opens a separate searchable picker dialog.
 
 The app runs in every orientation. From `twoPaneBreakpoint` (840 logical
 pixels, `core/layout/app_layout.dart`) upward the home screen stops pushing the
@@ -325,7 +332,7 @@ instead: `ShowLists` calls back in place of `Navigator.push`, and the opened
 list is addressed by its stable id so a rename keeps the pane open.
 `DetailScreen` renders without a `Scaffold` or back button when `embedded` is
 set. On a single-pane screen a wide layout still caps a column of content at
-`maxContentWidth` (600) through `ContentWidth`, and the settings sheet keeps
+`maxContentWidth` (600) through `ContentWidth`, and the settings page keeps
 its safe area. Both layouts resize with the on-screen keyboard.
 
 The home screen app bar opens the agenda: a Today tab listing every open item
@@ -440,7 +447,7 @@ builds the document and writes it through an injectable `WidgetSnapshotSink`:
 stores list data; it only formats the document and forwards taps.
 
 The widget shows the list named by `Settings.widgetListName`, or Today when
-that is null. The settings sheet's widget section sets it; a renamed or deleted
+that is null. The settings screen's widget section sets it; a renamed or deleted
 list falls back to Today and clears the stored name after the fallback write,
 so a failure to clear the setting never loses the snapshot. The document is
 rewritten on start, on any list or settings change, and when the app resumes,
@@ -590,7 +597,7 @@ reminder is armed in the same pass.
 - `screens/` - full screens, compose widgets and may use services.
 - `widgets/` - reusable components; no direct service access except the shared
   list actions that the screen wires in. Never import a screen.
-- `dialog/` - modal dialogs; may read and write settings.
+- `dialog/` - modal dialogs and the settings screen; may read and write settings.
 - `services/` - singleton Hive access, exposing `ValueListenable`.
 - `models/` - Hive models and adapters, no app-layer dependencies.
 - `core/` - cross-cutting theme and spacing tokens, list ordering, deep link
@@ -631,8 +638,9 @@ decodes as null (top level) when absent, so it has nothing to rewrite. Version
 11 added `Settings.widgetListName`, which decodes as null (Today) when absent,
 so it has nothing to rewrite either. Version 12 added the repeat rule fields,
 which decode as no repeat when absent, so it has nothing to rewrite. Version 13
-retired `Settings.theme`: the adapter ignores legacy field 1 on read and keeps
-writing a compat placeholder, so it has nothing to rewrite.
+retired `Settings.theme`: the adapter still reads legacy field 1 so the saved
+light/dark choice is honored at launch until the user changes it, and writes
+keep a `ThemeMode.system` placeholder, so it has nothing to rewrite.
 
 Rules for changing a model:
 
@@ -761,7 +769,7 @@ row here when that feature lands.
 Named routes are tracked as v3 work rather than implemented here. Lists already
 carry stable ids and schema migrations are in place (see 5.2).
 
-Backup export ships from the settings sheet (see 3.2). Import and the in-app
+Backup export ships from the settings screen (see 3.2). Import and the in-app
 restore flow are future work.
 
 ## 11. Project Identification

@@ -251,6 +251,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get deepLinkInvalid => 'זה לא קישור של Pandoo';
 
   @override
+  String get backup => 'גיבוי';
+
+  @override
+  String get storageUsed => 'אחסון בשימוש';
+
+  @override
   String get exportBackup => 'ייצוא גיבוי';
 
   @override
@@ -344,6 +350,9 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'אין פריטים בארכיון';
+
+  @override
+  String get allArchivedTitle => 'כל הפריטים בארכיון';
 
   @override
   String get restore => 'שחזר';

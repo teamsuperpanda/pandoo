@@ -253,6 +253,12 @@ class AppLocalizationsSq extends AppLocalizations {
   String get deepLinkInvalid => 'Kjo nuk është një lidhje Pandoo';
 
   @override
+  String get backup => 'Kopje rezervë';
+
+  @override
+  String get storageUsed => 'Hapësira e përdorur';
+
+  @override
   String get exportBackup => 'Eksporto kopjen rezervë';
 
   @override
@@ -348,6 +354,9 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Nuk ka artikuj të arkivuar';
+
+  @override
+  String get allArchivedTitle => 'Të gjithë artikujt janë arkivuar';
 
   @override
   String get restore => 'Rikthe';

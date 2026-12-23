@@ -254,6 +254,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deepLinkInvalid => 'Toto není odkaz Pandoo';
 
   @override
+  String get backup => 'Záloha';
+
+  @override
+  String get storageUsed => 'Využité úložiště';
+
+  @override
   String get exportBackup => 'Exportovat zálohu';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Žádné archivované položky';
+
+  @override
+  String get allArchivedTitle => 'Všechny položky jsou archivované';
 
   @override
   String get restore => 'Obnovit';

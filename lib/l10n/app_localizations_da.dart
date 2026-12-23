@@ -252,6 +252,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get deepLinkInvalid => 'Det er ikke et Pandoo-link';
 
   @override
+  String get backup => 'Sikkerhedskopi';
+
+  @override
+  String get storageUsed => 'Anvendt lagerplads';
+
+  @override
   String get exportBackup => 'Eksportér sikkerhedskopi';
 
   @override
@@ -346,6 +352,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Ingen arkiverede elementer';
+
+  @override
+  String get allArchivedTitle => 'Alle elementer er arkiverede';
 
   @override
   String get restore => 'Gendan';

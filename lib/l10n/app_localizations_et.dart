@@ -254,6 +254,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deepLinkInvalid => 'See pole Pandoo link';
 
   @override
+  String get backup => 'Varukoopia';
+
+  @override
+  String get storageUsed => 'Kasutatud salvestusruum';
+
+  @override
   String get exportBackup => 'Ekspordi varukoopia';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Arhiveeritud üksusi pole';
+
+  @override
+  String get allArchivedTitle => 'Kõik üksused on arhiveeritud';
 
   @override
   String get restore => 'Taasta';

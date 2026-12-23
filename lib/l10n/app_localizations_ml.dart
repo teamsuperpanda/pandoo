@@ -253,6 +253,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get deepLinkInvalid => 'ഇത് Pandoo ലിങ്ക് അല്ല';
 
   @override
+  String get backup => 'ബാക്കപ്പ്';
+
+  @override
+  String get storageUsed => 'ഉപയോഗിച്ച സംഭരണം';
+
+  @override
   String get exportBackup => 'ബാക്കപ്പ് കയറ്റുമതി ചെയ്യുക';
 
   @override
@@ -347,6 +353,9 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'ആർക്കൈവ് ചെയ്ത ഇനങ്ങളൊന്നുമില്ല';
+
+  @override
+  String get allArchivedTitle => 'എല്ലാ ഇനങ്ങളും ആർക്കൈവ് ചെയ്തു';
 
   @override
   String get restore => 'പുനഃസ്ഥാപിക്കുക';

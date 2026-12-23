@@ -251,6 +251,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deepLinkInvalid => 'Đó không phải liên kết Pandoo';
 
   @override
+  String get backup => 'Sao lưu';
+
+  @override
+  String get storageUsed => 'Dung lượng đã dùng';
+
+  @override
   String get exportBackup => 'Xuất bản sao lưu';
 
   @override
@@ -344,6 +350,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Không có mục nào được lưu trữ';
+
+  @override
+  String get allArchivedTitle => 'Tất cả mục đã được lưu trữ';
 
   @override
   String get restore => 'Khôi phục';

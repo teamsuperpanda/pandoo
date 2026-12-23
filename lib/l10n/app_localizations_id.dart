@@ -253,6 +253,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get deepLinkInvalid => 'Itu bukan tautan Pandoo';
 
   @override
+  String get backup => 'Cadangan';
+
+  @override
+  String get storageUsed => 'Penyimpanan terpakai';
+
+  @override
   String get exportBackup => 'Ekspor cadangan';
 
   @override
@@ -346,6 +352,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Tidak ada item yang diarsipkan';
+
+  @override
+  String get allArchivedTitle => 'Semua item diarsipkan';
 
   @override
   String get restore => 'Pulihkan';

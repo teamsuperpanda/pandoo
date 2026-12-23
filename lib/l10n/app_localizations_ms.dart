@@ -253,6 +253,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get deepLinkInvalid => 'Itu bukan pautan Pandoo';
 
   @override
+  String get backup => 'Sandaran';
+
+  @override
+  String get storageUsed => 'Storan digunakan';
+
+  @override
   String get exportBackup => 'Eksport sandaran';
 
   @override
@@ -346,6 +352,9 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Tiada item diarkibkan';
+
+  @override
+  String get allArchivedTitle => 'Semua item diarkibkan';
 
   @override
   String get restore => 'Pulihkan';

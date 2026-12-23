@@ -254,6 +254,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get deepLinkInvalid => 'Това не е връзка към Pandoo';
 
   @override
+  String get backup => 'Резервно копие';
+
+  @override
+  String get storageUsed => 'Използвано хранилище';
+
+  @override
   String get exportBackup => 'Експортирай резервно копие';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Няма архивирани елементи';
+
+  @override
+  String get allArchivedTitle => 'Всички елементи са архивирани';
 
   @override
   String get restore => 'Възстанови';

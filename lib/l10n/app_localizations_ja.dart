@@ -250,6 +250,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deepLinkInvalid => 'これは Pandoo のリンクではありません';
 
   @override
+  String get backup => 'バックアップ';
+
+  @override
+  String get storageUsed => '使用済みストレージ';
+
+  @override
   String get exportBackup => 'バックアップをエクスポート';
 
   @override
@@ -342,6 +348,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'アーカイブされた項目はありません';
+
+  @override
+  String get allArchivedTitle => 'すべての項目がアーカイブされています';
 
   @override
   String get restore => '復元';

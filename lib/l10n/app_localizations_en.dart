@@ -56,7 +56,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -250,6 +250,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -345,6 +351,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -685,7 +694,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -879,6 +888,12 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -974,6 +989,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -1314,7 +1332,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -1508,6 +1526,12 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -1603,6 +1627,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -1943,7 +1970,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -2137,6 +2164,12 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -2232,6 +2265,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -2572,7 +2608,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -2766,6 +2802,12 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -2861,6 +2903,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -3201,7 +3246,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -3395,6 +3440,12 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -3490,6 +3541,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -3830,7 +3884,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get settings => 'Settings';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Theme color';
 
   @override
   String get system => 'System';
@@ -4024,6 +4078,12 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get deepLinkInvalid => 'That is not a Pandoo link';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -4119,6 +4179,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';

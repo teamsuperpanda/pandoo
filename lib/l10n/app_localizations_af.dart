@@ -254,6 +254,12 @@ class AppLocalizationsAf extends AppLocalizations {
   String get deepLinkInvalid => 'Dit is nie \'n Pandoo-skakel nie';
 
   @override
+  String get backup => 'Rugsteun';
+
+  @override
+  String get storageUsed => 'Gebruikte berging';
+
+  @override
   String get exportBackup => 'Voer rugsteun uit';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Geen geargiveerde items nie';
+
+  @override
+  String get allArchivedTitle => 'Alle items geargiveer';
 
   @override
   String get restore => 'Herstel';

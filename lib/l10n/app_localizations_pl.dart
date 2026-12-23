@@ -254,6 +254,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get deepLinkInvalid => 'To nie jest link Pandoo';
 
   @override
+  String get backup => 'Kopia zapasowa';
+
+  @override
+  String get storageUsed => 'Użyte miejsce';
+
+  @override
   String get exportBackup => 'Eksportuj kopię zapasową';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Brak zarchiwizowanych elementów';
+
+  @override
+  String get allArchivedTitle => 'Wszystkie elementy są zarchiwizowane';
 
   @override
   String get restore => 'Przywróć';

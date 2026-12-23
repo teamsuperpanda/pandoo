@@ -374,6 +374,7 @@ class _DetailScreenState extends State<DetailScreen> {
                   onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
                   onClearView: _clearView,
+                  onViewArchive: _openArchive,
                 ),
               ),
             ),
@@ -616,6 +617,7 @@ class _TodoListView extends StatefulWidget {
     required this.onAddItem,
     required this.onClearSearch,
     required this.onClearView,
+    required this.onViewArchive,
     this.focusItemId,
   });
 
@@ -633,6 +635,7 @@ class _TodoListView extends StatefulWidget {
   final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
   final VoidCallback onClearView;
+  final VoidCallback onViewArchive;
 
   @override
   State<_TodoListView> createState() => _TodoListViewState();
@@ -1115,6 +1118,12 @@ class _TodoListViewState extends State<_TodoListView> {
     final query = widget.searchQuery.trim();
     if (query.isNotEmpty) {
       return NoResultsState(query: query, onClearSearch: widget.onClearSearch);
+    }
+    final list = widget.storage.getList(widget.listTitle);
+    if (list != null &&
+        list.items.isNotEmpty &&
+        list.items.every((item) => item.isArchived)) {
+      return AllArchivedState(onViewArchive: widget.onViewArchive);
     }
     return EmptyListState(onAddItem: widget.onAddItem);
   }

@@ -28,8 +28,10 @@ typedef SchemaMigration = Future<void> Function();
 /// when absent, so it has nothing to rewrite. Version 12 added
 /// `TodoItem.recurrenceIndex` and `TodoItem.recurrenceInterval`, which decode
 /// as none and 1 (no repeat) when absent, so it has nothing to rewrite either.
-/// Version 13 retired `Settings.theme`: the adapter ignores legacy field 1 on
-/// read and keeps writing a compat placeholder, so it has nothing to rewrite.
+/// Version 13 retired `Settings.theme`: the adapter still reads legacy field 1
+/// so an upgraded launch honors the saved light/dark choice until the user
+/// changes it, and writes keep a `ThemeMode.system` placeholder, so it has
+/// nothing to rewrite.
 ///
 /// The box must already be open: versions 3 and 7 need decoded records, and the
 /// quarantine probe has to run before anything touches the raw file.

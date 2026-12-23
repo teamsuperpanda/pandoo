@@ -249,6 +249,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deepLinkInvalid => '这不是 Pandoo 链接';
 
   @override
+  String get backup => '备份';
+
+  @override
+  String get storageUsed => '已用存储空间';
+
+  @override
   String get exportBackup => '导出备份';
 
   @override
@@ -339,6 +345,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get archiveEmpty => '没有已归档的项目';
+
+  @override
+  String get allArchivedTitle => '所有项目已归档';
 
   @override
   String get restore => '恢复';
@@ -870,6 +879,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get deepLinkInvalid => '这不是 Pandoo 链接';
 
   @override
+  String get backup => '备份';
+
+  @override
+  String get storageUsed => '已用存储空间';
+
+  @override
   String get exportBackup => '导出备份';
 
   @override
@@ -960,6 +975,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get archiveEmpty => '没有已归档的项目';
+
+  @override
+  String get allArchivedTitle => '所有项目已归档';
 
   @override
   String get restore => '恢复';
@@ -1491,6 +1509,12 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get deepLinkInvalid => '這不是 Pandoo 連結';
 
   @override
+  String get backup => '備份';
+
+  @override
+  String get storageUsed => '已用儲存空間';
+
+  @override
   String get exportBackup => '匯出備份';
 
   @override
@@ -1581,6 +1605,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get archiveEmpty => '沒有已封存的項目';
+
+  @override
+  String get allArchivedTitle => '所有項目已封存';
 
   @override
   String get restore => '還原';
@@ -2112,6 +2139,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get deepLinkInvalid => '這不是 Pandoo 連結';
 
   @override
+  String get backup => '備份';
+
+  @override
+  String get storageUsed => '已用儲存空間';
+
+  @override
   String get exportBackup => '匯出備份';
 
   @override
@@ -2202,6 +2235,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get archiveEmpty => '沒有已封存的項目';
+
+  @override
+  String get allArchivedTitle => '所有項目已封存';
 
   @override
   String get restore => '還原';
