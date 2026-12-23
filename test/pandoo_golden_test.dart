@@ -49,6 +49,9 @@ Widget _buildHomeScreen({required ThemeMode themeMode}) {
   );
 }
 
+/// Fixed storage figure so the golden does not follow the seed box size.
+int _fixedStorageUsage() => 1536;
+
 Widget _buildSettingsScreen({required ThemeMode themeMode}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -57,7 +60,7 @@ Widget _buildSettingsScreen({required ThemeMode themeMode}) {
     themeMode: themeMode,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: const SettingsScreen(),
+    home: const SettingsScreen(storageUsage: _fixedStorageUsage),
   );
 }
 

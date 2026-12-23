@@ -260,6 +260,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backup => 'Kopia zapasowa';
 
   @override
+  String get storageUsed => 'Użyte miejsce';
+
+  @override
   String get exportBackup => 'Eksportuj kopię zapasową';
 
   @override

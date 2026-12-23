@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "To elemento nebėra sąraše \"{name}\"",
     "deepLinkInvalid": "Tai ne Pandoo nuoroda",
     "backup": "Atsarginė kopija",
+    "storageUsed": "Naudojama saugykla",
     "exportBackup": "Eksportuoti atsarginę kopiją",
     "backupSavedTitle": "Atsarginė kopija išsaugota",
     "backupSavedMessage": "Išsaugota: {path}",

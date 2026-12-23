@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Tega elementa ni več na seznamu \"{name}\"",
     "deepLinkInvalid": "To ni povezava Pandoo",
     "backup": "Varnostna kopija",
+    "storageUsed": "Porabljen prostor",
     "exportBackup": "Izvozi varnostno kopijo",
     "backupSavedTitle": "Varnostna kopija shranjena",
     "backupSavedMessage": "Shranjeno v {path}",

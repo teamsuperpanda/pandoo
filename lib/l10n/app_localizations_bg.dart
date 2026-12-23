@@ -260,6 +260,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get backup => 'Резервно копие';
 
   @override
+  String get storageUsed => 'Използвано хранилище';
+
+  @override
   String get exportBackup => 'Експортирай резервно копие';
 
   @override

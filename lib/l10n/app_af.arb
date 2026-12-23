@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Daardie item is nie meer in \"{name}\" nie",
     "deepLinkInvalid": "Dit is nie 'n Pandoo-skakel nie",
     "backup": "Rugsteun",
+    "storageUsed": "Gebruikte berging",
     "exportBackup": "Voer rugsteun uit",
     "backupSavedTitle": "Rugsteun gestoor",
     "backupSavedMessage": "Gestoor in {path}",

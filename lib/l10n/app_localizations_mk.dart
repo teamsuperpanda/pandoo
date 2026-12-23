@@ -261,6 +261,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get backup => 'Резервна копија';
 
   @override
+  String get storageUsed => 'Искористено складиште';
+
+  @override
   String get exportBackup => 'Извези резервна копија';
 
   @override

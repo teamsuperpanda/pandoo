@@ -186,6 +186,7 @@
     "deepLinkItemNotFound": "הפריט הזה כבר לא נמצא ב-\"{name}\"",
     "deepLinkInvalid": "זה לא קישור של Pandoo",
     "backup": "גיבוי",
+    "storageUsed": "אחסון בשימוש",
     "exportBackup": "ייצוא גיבוי",
     "backupSavedTitle": "הגיבוי נשמר",
     "backupSavedMessage": "נשמר אל {path}",

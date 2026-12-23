@@ -259,6 +259,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backup => 'Sandaran';
 
   @override
+  String get storageUsed => 'Storan digunakan';
+
+  @override
   String get exportBackup => 'Eksport sandaran';
 
   @override

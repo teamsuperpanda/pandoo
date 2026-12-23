@@ -261,6 +261,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get backup => 'Varnostna kopija';
 
   @override
+  String get storageUsed => 'Porabljen prostor';
+
+  @override
   String get exportBackup => 'Izvozi varnostno kopijo';
 
   @override

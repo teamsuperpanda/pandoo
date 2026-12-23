@@ -260,6 +260,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get backup => 'Ehtiyat nüsxə';
 
   @override
+  String get storageUsed => 'İstifadə olunan yaddaş';
+
+  @override
   String get exportBackup => 'Ehtiyat nüsxəni ixrac et';
 
   @override

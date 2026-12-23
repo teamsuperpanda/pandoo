@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Цього елемента більше немає в \"{name}\"",
     "deepLinkInvalid": "Це не посилання Pandoo",
     "backup": "Резервна копія",
+    "storageUsed": "Використане сховище",
     "exportBackup": "Експортувати резервну копію",
     "backupSavedTitle": "Резервну копію збережено",
     "backupSavedMessage": "Збережено в {path}",

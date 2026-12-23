@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Оваа ставка веќе не е во \"{name}\"",
     "deepLinkInvalid": "Ова не е врска на Pandoo",
     "backup": "Резервна копија",
+    "storageUsed": "Искористено складиште",
     "exportBackup": "Извези резервна копија",
     "backupSavedTitle": "Резервната копија е зачувана",
     "backupSavedMessage": "Зачувано во {path}",

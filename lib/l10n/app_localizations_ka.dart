@@ -259,6 +259,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get backup => 'სარეზერვო ასლი';
 
   @override
+  String get storageUsed => 'გამოყენებული საცავი';
+
+  @override
   String get exportBackup => 'სარეზერვო ასლის ექსპორტი';
 
   @override

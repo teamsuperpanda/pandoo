@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "해당 항목은 더 이상 \"{name}\"에 없습니다",
     "deepLinkInvalid": "Pandoo 링크가 아닙니다",
     "backup": "백업",
+    "storageUsed": "사용된 저장공간",
     "exportBackup": "백업 내보내기",
     "backupSavedTitle": "백업 저장됨",
     "backupSavedMessage": "{path}에 저장했습니다",

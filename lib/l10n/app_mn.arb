@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Энэ зүйл \"{name}\" жагсаалтад байхаа больсон",
     "deepLinkInvalid": "Энэ Pandoo холбоос биш",
     "backup": "Нөөц хуулбар",
+    "storageUsed": "Ашигласан хадгалах зай",
     "exportBackup": "Нөөц хуулбарыг экспортлох",
     "backupSavedTitle": "Нөөц хуулбар хадгалагдлаа",
     "backupSavedMessage": "{path} дээр хадгалагдлаа",

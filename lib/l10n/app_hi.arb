@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "वह आइटम अब \"{name}\" में नहीं है",
     "deepLinkInvalid": "यह Pandoo लिंक नहीं है",
     "backup": "बैकअप",
+    "storageUsed": "उपयोग किया गया स्टोरेज",
     "exportBackup": "बैकअप निर्यात करें",
     "backupSavedTitle": "बैकअप सहेजा गया",
     "backupSavedMessage": "{path} में सहेजा गया",

@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Ta stavka više nije u \"{name}\"",
     "deepLinkInvalid": "Ovo nije Pandoo poveznica",
     "backup": "Sigurnosna kopija",
+    "storageUsed": "Iskorišteno spremište",
     "exportBackup": "Izvezi sigurnosnu kopiju",
     "backupSavedTitle": "Sigurnosna kopija spremljena",
     "backupSavedMessage": "Spremljeno u {path}",

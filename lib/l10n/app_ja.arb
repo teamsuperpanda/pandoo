@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "そのアイテムは「{name}」にありません",
     "deepLinkInvalid": "これは Pandoo のリンクではありません",
     "backup": "バックアップ",
+    "storageUsed": "使用済みストレージ",
     "exportBackup": "バックアップをエクスポート",
     "backupSavedTitle": "バックアップを保存しました",
     "backupSavedMessage": "{path} に保存しました",

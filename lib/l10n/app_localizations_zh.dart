@@ -255,6 +255,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backup => '备份';
 
   @override
+  String get storageUsed => '已用存储空间';
+
+  @override
   String get exportBackup => '导出备份';
 
   @override
@@ -883,6 +886,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get backup => '备份';
+
+  @override
+  String get storageUsed => '已用存储空间';
 
   @override
   String get exportBackup => '导出备份';
@@ -1515,6 +1521,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get backup => '備份';
 
   @override
+  String get storageUsed => '已用儲存空間';
+
+  @override
   String get exportBackup => '匯出備份';
 
   @override
@@ -2143,6 +2152,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backup => '備份';
+
+  @override
+  String get storageUsed => '已用儲存空間';
 
   @override
   String get exportBackup => '匯出備份';

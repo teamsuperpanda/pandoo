@@ -256,6 +256,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get backup => 'ምትኬ';
 
   @override
+  String get storageUsed => 'የተጠቀመ ማከማቻ';
+
+  @override
   String get exportBackup => 'ምትኬ ላክ';
 
   @override

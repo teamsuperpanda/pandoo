@@ -261,6 +261,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backup => 'Sauvegarde';
 
   @override
+  String get storageUsed => 'Stockage utilisé';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -905,6 +908,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get backup => 'Sauvegarde';
 
   @override
+  String get storageUsed => 'Stockage utilisé';
+
+  @override
   String get exportBackup => 'Exporter la sauvegarde';
 
   @override
@@ -1547,6 +1553,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get backup => 'Sauvegarde';
+
+  @override
+  String get storageUsed => 'Stockage utilisé';
 
   @override
   String get exportBackup => 'Exporter la sauvegarde';

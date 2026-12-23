@@ -259,6 +259,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get backup => 'Сақтық көшірме';
 
   @override
+  String get storageUsed => 'Қолданылған сақтау орны';
+
+  @override
   String get exportBackup => 'Сақтық көшірмені экспорттау';
 
   @override

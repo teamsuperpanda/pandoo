@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Mục đó không còn trong \"{name}\"",
     "deepLinkInvalid": "Đó không phải liên kết Pandoo",
     "backup": "Sao lưu",
+    "storageUsed": "Dung lượng đã dùng",
     "exportBackup": "Xuất bản sao lưu",
     "backupSavedTitle": "Đã lưu bản sao lưu",
     "backupSavedMessage": "Đã lưu vào {path}",

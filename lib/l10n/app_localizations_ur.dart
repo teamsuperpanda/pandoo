@@ -258,6 +258,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backup => 'بیک اپ';
 
   @override
+  String get storageUsed => 'استعمال شدہ اسٹوریج';
+
+  @override
   String get exportBackup => 'بیک اپ برآمد کریں';
 
   @override

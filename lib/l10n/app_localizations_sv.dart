@@ -257,6 +257,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get backup => 'Säkerhetskopia';
 
   @override
+  String get storageUsed => 'Använt lagringsutrymme';
+
+  @override
   String get exportBackup => 'Exportera säkerhetskopia';
 
   @override

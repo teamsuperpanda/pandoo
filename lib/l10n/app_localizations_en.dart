@@ -256,6 +256,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backup => 'Backup';
 
   @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -892,6 +895,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
 
   @override
   String get exportBackup => 'Export backup';
@@ -1532,6 +1538,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get backup => 'Backup';
 
   @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -2168,6 +2177,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
 
   @override
   String get exportBackup => 'Export backup';
@@ -2808,6 +2820,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get backup => 'Backup';
 
   @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -3446,6 +3461,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get backup => 'Backup';
 
   @override
+  String get storageUsed => 'Storage used';
+
+  @override
   String get exportBackup => 'Export backup';
 
   @override
@@ -4082,6 +4100,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get backup => 'Backup';
+
+  @override
+  String get storageUsed => 'Storage used';
 
   @override
   String get exportBackup => 'Export backup';

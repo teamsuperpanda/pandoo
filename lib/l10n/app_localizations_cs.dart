@@ -260,6 +260,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get backup => 'Záloha';
 
   @override
+  String get storageUsed => 'Využité úložiště';
+
+  @override
   String get exportBackup => 'Exportovat zálohu';
 
   @override

@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "این مورد دیگر در \"{name}\" نیست",
     "deepLinkInvalid": "این پیوند Pandoo نیست",
     "backup": "پشتیبان‌گیری",
+    "storageUsed": "فضای ذخیره‌سازی استفاده‌شده",
     "exportBackup": "خروجی نسخه پشتیبان",
     "backupSavedTitle": "نسخه پشتیبان ذخیره شد",
     "backupSavedMessage": "در {path} ذخیره شد",

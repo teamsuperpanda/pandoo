@@ -647,6 +647,12 @@ abstract class AppLocalizations {
   /// **'Backup'**
   String get backup;
 
+  /// No description provided for @storageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage used'**
+  String get storageUsed;
+
   /// No description provided for @exportBackup.
   ///
   /// In en, this message translates to:

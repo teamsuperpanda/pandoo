@@ -260,6 +260,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get backup => 'Պահուստային պատճեն';
 
   @override
+  String get storageUsed => 'Օգտագործված պահոց';
+
+  @override
   String get exportBackup => 'Արտահանել պահուստային պատճենը';
 
   @override

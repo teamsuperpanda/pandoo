@@ -260,6 +260,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get backup => 'Рэзервовая копія';
 
   @override
+  String get storageUsed => 'Выкарыстанае сховішча';
+
+  @override
   String get exportBackup => 'Экспартаваць рэзервовую копію';
 
   @override

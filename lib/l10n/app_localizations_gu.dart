@@ -258,6 +258,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get backup => 'બેકઅપ';
 
   @override
+  String get storageUsed => 'વપરાયેલ સંગ્રહ';
+
+  @override
   String get exportBackup => 'બેકઅપ નિકાસ કરો';
 
   @override

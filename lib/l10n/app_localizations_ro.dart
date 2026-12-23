@@ -260,6 +260,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get backup => 'Copie de rezervă';
 
   @override
+  String get storageUsed => 'Spațiu de stocare folosit';
+
+  @override
   String get exportBackup => 'Exportă copia de siguranță';
 
   @override

@@ -259,6 +259,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get backup => 'Rezerves kopija';
 
   @override
+  String get storageUsed => 'Izmantotā krātuve';
+
+  @override
   String get exportBackup => 'Eksportēt dublējumu';
 
   @override

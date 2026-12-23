@@ -261,6 +261,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get backup => 'အရန်သိမ်းဆည်းမှု';
 
   @override
+  String get storageUsed => 'အသုံးပြုထားသော သိုလှောင်မှု';
+
+  @override
   String get exportBackup => 'အရန်ကူးချက် တင်ပို့ရန်';
 
   @override

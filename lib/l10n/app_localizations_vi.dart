@@ -257,6 +257,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backup => 'Sao lưu';
 
   @override
+  String get storageUsed => 'Dung lượng đã dùng';
+
+  @override
   String get exportBackup => 'Xuất bản sao lưu';
 
   @override

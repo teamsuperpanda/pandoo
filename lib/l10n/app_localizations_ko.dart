@@ -256,6 +256,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backup => '백업';
 
   @override
+  String get storageUsed => '사용된 저장공간';
+
+  @override
   String get exportBackup => '백업 내보내기';
 
   @override

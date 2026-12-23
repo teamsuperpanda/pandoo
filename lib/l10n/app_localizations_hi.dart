@@ -259,6 +259,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backup => 'बैकअप';
 
   @override
+  String get storageUsed => 'उपयोग किया गया स्टोरेज';
+
+  @override
   String get exportBackup => 'बैकअप निर्यात करें';
 
   @override

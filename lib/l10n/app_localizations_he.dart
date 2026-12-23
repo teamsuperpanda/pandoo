@@ -257,6 +257,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get backup => 'גיבוי';
 
   @override
+  String get storageUsed => 'אחסון בשימוש';
+
+  @override
   String get exportBackup => 'ייצוא גיבוי';
 
   @override

@@ -259,6 +259,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get backup => 'Varmuuskopio';
 
   @override
+  String get storageUsed => 'Käytetty tallennustila';
+
+  @override
   String get exportBackup => 'Vie varmuuskopio';
 
   @override

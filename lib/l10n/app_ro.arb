@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Acest element nu mai este în \"{name}\"",
     "deepLinkInvalid": "Acesta nu este un link Pandoo",
     "backup": "Copie de rezervă",
+    "storageUsed": "Spațiu de stocare folosit",
     "exportBackup": "Exportă copia de siguranță",
     "backupSavedTitle": "Copie de siguranță salvată",
     "backupSavedMessage": "Salvat în {path}",

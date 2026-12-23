@@ -259,6 +259,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get backup => 'బ్యాకప్';
 
   @override
+  String get storageUsed => 'ఉపయోగించిన నిల్వ';
+
+  @override
   String get exportBackup => 'బ్యాకప్ ఎగుమతి చేయి';
 
   @override

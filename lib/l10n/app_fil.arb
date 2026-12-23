@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Wala na ang item na iyon sa \"{name}\"",
     "deepLinkInvalid": "Hindi iyon link ng Pandoo",
     "backup": "Kopya ng backup",
+    "storageUsed": "Ginamit na storage",
     "exportBackup": "I-export ang backup",
     "backupSavedTitle": "Na-save ang backup",
     "backupSavedMessage": "Na-save sa {path}",

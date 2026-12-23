@@ -260,6 +260,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get backup => 'Rugsteun';
 
   @override
+  String get storageUsed => 'Gebruikte berging';
+
+  @override
   String get exportBackup => 'Voer rugsteun uit';
 
   @override

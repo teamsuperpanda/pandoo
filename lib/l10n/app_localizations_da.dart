@@ -258,6 +258,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get backup => 'Sikkerhedskopi';
 
   @override
+  String get storageUsed => 'Anvendt lagerplads';
+
+  @override
   String get exportBackup => 'Eksportér sikkerhedskopi';
 
   @override

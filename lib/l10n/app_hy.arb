@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Այդ տարրն այլևս չկա \"{name}\"-ում",
     "deepLinkInvalid": "Սա Pandoo-ի հղում չէ",
     "backup": "Պահուստային պատճեն",
+    "storageUsed": "Օգտագործված պահոց",
     "exportBackup": "Արտահանել պահուստային պատճենը",
     "backupSavedTitle": "Պահուստային պատճենը պահվեց",
     "backupSavedMessage": "Պահվեց {path}-ում",

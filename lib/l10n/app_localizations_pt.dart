@@ -261,6 +261,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backup => 'Cópia de segurança';
 
   @override
+  String get storageUsed => 'Armazenamento usado';
+
+  @override
   String get exportBackup => 'Exportar cópia de segurança';
 
   @override
@@ -906,6 +909,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get backup => 'Cópia de segurança';
 
   @override
+  String get storageUsed => 'Armazenamento usado';
+
+  @override
   String get exportBackup => 'Exportar backup';
 
   @override
@@ -1548,6 +1554,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get backup => 'Cópia de segurança';
+
+  @override
+  String get storageUsed => 'Armazenamento usado';
 
   @override
   String get exportBackup => 'Exportar cópia de segurança';

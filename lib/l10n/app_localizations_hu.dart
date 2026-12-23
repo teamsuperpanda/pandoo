@@ -260,6 +260,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get backup => 'Biztonsági mentés';
 
   @override
+  String get storageUsed => 'Használt tárhely';
+
+  @override
   String get exportBackup => 'Biztonsági másolat exportálása';
 
   @override

@@ -259,6 +259,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get backup => 'Kopje rezervë';
 
   @override
+  String get storageUsed => 'Hapësira e përdorur';
+
+  @override
   String get exportBackup => 'Eksporto kopjen rezervë';
 
   @override

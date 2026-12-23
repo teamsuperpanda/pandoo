@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Ai artikull nuk ndodhet më në \"{name}\"",
     "deepLinkInvalid": "Kjo nuk është një lidhje Pandoo",
     "backup": "Kopje rezervë",
+    "storageUsed": "Hapësira e përdorur",
     "exportBackup": "Eksporto kopjen rezervë",
     "backupSavedTitle": "Kopja rezervë u ruajt",
     "backupSavedMessage": "U ruajt në {path}",

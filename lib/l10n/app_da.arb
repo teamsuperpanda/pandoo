@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Det element findes ikke længere i \"{name}\"",
     "deepLinkInvalid": "Det er ikke et Pandoo-link",
     "backup": "Sikkerhedskopi",
+    "storageUsed": "Anvendt lagerplads",
     "exportBackup": "Eksportér sikkerhedskopi",
     "backupSavedTitle": "Sikkerhedskopi gemt",
     "backupSavedMessage": "Gemt i {path}",

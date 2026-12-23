@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Dieser Eintrag ist nicht mehr in \"{name}\"",
     "deepLinkInvalid": "Das ist kein Pandoo-Link",
     "backup": "Sicherung",
+    "storageUsed": "Belegter Speicher",
     "exportBackup": "Sicherung exportieren",
     "backupSavedTitle": "Sicherung gespeichert",
     "backupSavedMessage": "Gespeichert in {path}",

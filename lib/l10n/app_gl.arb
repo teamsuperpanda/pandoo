@@ -187,6 +187,7 @@
     "deepLinkItemNotFound": "Ese elemento xa non está en \"{name}\"",
     "deepLinkInvalid": "Esa non é unha ligazón de Pandoo",
     "backup": "Copia de seguridade",
+    "storageUsed": "Almacenamento usado",
     "exportBackup": "Exportar a copia de seguridade",
     "backupSavedTitle": "Copia de seguridade gardada",
     "backupSavedMessage": "Gardado en {path}",

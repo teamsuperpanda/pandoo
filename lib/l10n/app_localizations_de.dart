@@ -263,6 +263,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get backup => 'Sicherung';
 
   @override
+  String get storageUsed => 'Belegter Speicher';
+
+  @override
   String get exportBackup => 'Sicherung exportieren';
 
   @override

@@ -259,6 +259,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get backup => 'ബാക്കപ്പ്';
 
   @override
+  String get storageUsed => 'ഉപയോഗിച്ച സംഭരണം';
+
+  @override
   String get exportBackup => 'ബാക്കപ്പ് കയറ്റുമതി ചെയ്യുക';
 
   @override

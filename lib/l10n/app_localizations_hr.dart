@@ -259,6 +259,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get backup => 'Sigurnosna kopija';
 
   @override
+  String get storageUsed => 'Iskorišteno spremište';
+
+  @override
   String get exportBackup => 'Izvezi sigurnosnu kopiju';
 
   @override
