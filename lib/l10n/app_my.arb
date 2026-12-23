@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{အပတ်တိုင်း} other{{count} ပတ်တိုင်း}}",
     "repeatEveryMonths": "{count, plural, =1{လတိုင်း} other{{count} လတိုင်း}}",
     "repeatEveryYears": "{count, plural, =1{နှစ်တိုင်း} other{{count} နှစ်တိုင်း}}",
-    "whatsNew": "အသစ်များ"
+    "whatsNew": "အသစ်များ",
+    "copyLink": "လင့်ခ်ကို ကူးယူရန်",
+    "linkCopied": "လင့်ခ်ကို ကူးယူပြီးပါပြီ",
+    "linkCopyFailed": "လင့်ခ်ကို ကူးယူ၍ မရပါ",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

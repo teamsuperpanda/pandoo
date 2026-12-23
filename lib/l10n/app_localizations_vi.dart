@@ -642,4 +642,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get whatsNew => 'Có gì mới';
+
+  @override
+  String get copyLink => 'Sao chép liên kết';
+
+  @override
+  String get linkCopied => 'Đã sao chép liên kết';
+
+  @override
+  String get linkCopyFailed => 'Không thể sao chép liên kết';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -643,4 +643,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get whatsNew => 'શું નવું છે';
+
+  @override
+  String get copyLink => 'લિંક કૉપી કરો';
+
+  @override
+  String get linkCopied => 'લિંક કૉપી થયું';
+
+  @override
+  String get linkCopyFailed => 'લિંક કૉપી કરી શકાઈ નહીં';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

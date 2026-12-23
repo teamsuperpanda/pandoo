@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Elke week} other{Elke {count} weke}}",
     "repeatEveryMonths": "{count, plural, =1{Elke maand} other{Elke {count} maande}}",
     "repeatEveryYears": "{count, plural, =1{Elke jaar} other{Elke {count} jare}}",
-    "whatsNew": "Wat's nuut"
+    "whatsNew": "Wat's nuut",
+    "copyLink": "Kopieer skakel",
+    "linkCopied": "Skakel gekopieer",
+    "linkCopyFailed": "Kon nie die skakel kopieer nie",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

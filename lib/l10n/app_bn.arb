@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{প্রতি সপ্তাহে} other{প্রতি {count} সপ্তাহে}}",
     "repeatEveryMonths": "{count, plural, =1{প্রতি মাসে} other{প্রতি {count} মাসে}}",
     "repeatEveryYears": "{count, plural, =1{প্রতি বছরে} other{প্রতি {count} বছরে}}",
-    "whatsNew": "নতুন কী"
+    "whatsNew": "নতুন কী",
+    "copyLink": "লিঙ্ক কপি করুন",
+    "linkCopied": "লিঙ্ক কপি করা হয়েছে",
+    "linkCopyFailed": "লিঙ্ক কপি করা যায়নি",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -647,4 +647,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get whatsNew => 'Újdonságok';
+
+  @override
+  String get copyLink => 'Hivatkozás másolása';
+
+  @override
+  String get linkCopied => 'Hivatkozás másolva';
+
+  @override
+  String get linkCopyFailed => 'Nem sikerült másolni a hivatkozást';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

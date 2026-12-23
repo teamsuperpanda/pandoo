@@ -646,4 +646,19 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get whatsNew => 'కొత్తగా ఏమి ఉంది';
+
+  @override
+  String get copyLink => 'లింక్ కాపీ చేయి';
+
+  @override
+  String get linkCopied => 'లింక్ కాపీ అయింది';
+
+  @override
+  String get linkCopyFailed => 'లింక్ కాపీ చేయలేకపోయింది';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

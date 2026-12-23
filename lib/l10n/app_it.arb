@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Ogni settimana} other{Ogni {count} settimane}}",
     "repeatEveryMonths": "{count, plural, =1{Ogni mese} other{Ogni {count} mesi}}",
     "repeatEveryYears": "{count, plural, =1{Ogni anno} other{Ogni {count} anni}}",
-    "whatsNew": "Novità"
+    "whatsNew": "Novità",
+    "copyLink": "Copia link",
+    "linkCopied": "Link copiato",
+    "linkCopyFailed": "Impossibile copiare il link",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -649,4 +649,19 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get whatsNew => 'Што е ново';
+
+  @override
+  String get copyLink => 'Копирај врска';
+
+  @override
+  String get linkCopied => 'Врската е копирана';
+
+  @override
+  String get linkCopyFailed => 'Врската не можеше да се копира';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -647,4 +647,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get whatsNew => 'Uutta';
+
+  @override
+  String get copyLink => 'Kopioi linkki';
+
+  @override
+  String get linkCopied => 'Linkki kopioitu';
+
+  @override
+  String get linkCopyFailed => 'Linkkiä ei voitu kopioida';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

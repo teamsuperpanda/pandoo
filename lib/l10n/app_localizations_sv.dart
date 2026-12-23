@@ -644,4 +644,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get whatsNew => 'Nyheter';
+
+  @override
+  String get copyLink => 'Kopiera länk';
+
+  @override
+  String get linkCopied => 'Länk kopierad';
+
+  @override
+  String get linkCopyFailed => 'Kunde inte kopiera länken';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

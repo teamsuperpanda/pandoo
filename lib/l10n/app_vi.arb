@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Hàng tuần} other{Mỗi {count} tuần}}",
     "repeatEveryMonths": "{count, plural, =1{Hàng tháng} other{Mỗi {count} tháng}}",
     "repeatEveryYears": "{count, plural, =1{Hàng năm} other{Mỗi {count} năm}}",
-    "whatsNew": "Có gì mới"
+    "whatsNew": "Có gì mới",
+    "copyLink": "Sao chép liên kết",
+    "linkCopied": "Đã sao chép liên kết",
+    "linkCopyFailed": "Không thể sao chép liên kết",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

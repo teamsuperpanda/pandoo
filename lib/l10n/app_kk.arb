@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Апта сайын} other{Әр {count} аптада}}",
     "repeatEveryMonths": "{count, plural, =1{Ай сайын} other{Әр {count} айда}}",
     "repeatEveryYears": "{count, plural, =1{Жыл сайын} other{Әр {count} жылда}}",
-    "whatsNew": "Жаңалықтар"
+    "whatsNew": "Жаңалықтар",
+    "copyLink": "Сілтемені көшіру",
+    "linkCopied": "Сілтеме көшірілді",
+    "linkCopyFailed": "Сілтемені көшіру мүмкін болмады",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

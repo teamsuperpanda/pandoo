@@ -212,5 +212,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Сваке недеље} other{Сваких {count} недеља}}",
     "repeatEveryMonths": "{count, plural, =1{Сваког месеца} other{Сваких {count} месеци}}",
     "repeatEveryYears": "{count, plural, =1{Сваке године} other{Сваких {count} година}}",
-    "whatsNew": "Шта је ново"
+    "whatsNew": "Шта је ново",
+    "copyLink": "Копирај везу",
+    "linkCopied": "Веза је копирана",
+    "linkCopyFailed": "Није могуће копирати везу",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

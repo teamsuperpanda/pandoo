@@ -648,4 +648,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get whatsNew => 'Co je nového';
+
+  @override
+  String get copyLink => 'Zkopírovat odkaz';
+
+  @override
+  String get linkCopied => 'Odkaz zkopírován';
+
+  @override
+  String get linkCopyFailed => 'Odkaz se nepodařilo zkopírovat';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

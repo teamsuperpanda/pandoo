@@ -640,4 +640,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get whatsNew => 'ምን አዲስ ነው';
+
+  @override
+  String get copyLink => 'አገናኝ ቅዳ';
+
+  @override
+  String get linkCopied => 'አገናኙ ተቀድቷል';
+
+  @override
+  String get linkCopyFailed => 'አገናኙን መቅዳት አልተቻለም';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
