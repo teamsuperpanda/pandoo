@@ -256,6 +256,12 @@ class AppLocalizationsKk extends AppLocalizations {
   String get deepLinkInvalid => 'Бұл Pandoo сілтемесі емес';
 
   @override
+  String get backup => 'Сақтық көшірме';
+
+  @override
+  String get storageUsed => 'Қолданылған сақтау орны';
+
+  @override
   String get exportBackup => 'Сақтық көшірмені экспорттау';
 
   @override
@@ -352,6 +358,9 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'Мұрағатталған элементтер жоқ';
+
+  @override
+  String get allArchivedTitle => 'Барлық элементтер мұрағатталған';
 
   @override
   String get restore => 'Қалпына келтіру';

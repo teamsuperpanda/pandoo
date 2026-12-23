@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/notification_permission_dialog.dart';
 import 'package:pandoo/dialog/settings/import_preview_dialog.dart';
 import 'package:pandoo/dialog/settings/passphrase_dialog.dart';
@@ -21,16 +22,20 @@ import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/services/storage_usage.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
+import 'package:pandoo/widgets/shared/content_width.dart';
 
-class SettingsSheet extends StatefulWidget {
-  const SettingsSheet({
+/// Full-screen settings page: state, persistence and section wiring.
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({
     super.key,
     this.backupDirectory,
     this.shareBackup,
     this.exportBackup,
     this.pickBackup,
     this.importBackup,
+    this.storageUsage,
   });
 
   /// Destination for the backup file. Defaults to the documents directory.
@@ -57,11 +62,15 @@ class SettingsSheet extends StatefulWidget {
   )?
   importBackup;
 
+  /// Reads the on-disk data size. Defaults to [readStorageUsage]; tests can
+  /// inject a fixed figure so no Hive files are read.
+  final int Function()? storageUsage;
+
   @override
-  State<SettingsSheet> createState() => _SettingsSheetState();
+  State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsSheetState extends State<SettingsSheet> {
+class _SettingsScreenState extends State<SettingsScreen> {
   final List<LanguageOption> _languageOptions = languageOptionsFor(
     AppLocalizations.supportedLocales,
   );
@@ -72,6 +81,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
   bool _exporting = false;
   bool _importing = false;
   bool _encryptExport = false;
+  int? _storageBytes;
+  String? _backupStatusTitle;
+  String? _backupStatusMessage;
+  bool _backupStatusIsError = false;
 
   final GlobalKey<ScaffoldMessengerState> _messengerKey =
       GlobalKey<ScaffoldMessengerState>();
@@ -84,6 +97,19 @@ class _SettingsSheetState extends State<SettingsSheet> {
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
     _widgetListName = service.getWidgetListName();
+    _storageBytes = (widget.storageUsage ?? readStorageUsage)();
+  }
+
+  void _setBackupStatus({
+    String? title,
+    String? message,
+    bool isError = false,
+  }) {
+    setState(() {
+      _backupStatusTitle = title;
+      _backupStatusMessage = message;
+      _backupStatusIsError = isError;
+    });
   }
 
   void _showSnackBar({
@@ -115,7 +141,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
     try {
       await write();
     } on Object catch (error) {
-      debugPrint('SettingsSheet failed to save: $error');
+      debugPrint('SettingsScreen failed to save: $error');
       if (!mounted) return;
       revert();
       _showSnackBar(
@@ -197,19 +223,23 @@ class _SettingsSheetState extends State<SettingsSheet> {
       );
       if (passphrase == null || !mounted) return;
     }
-    setState(() => _exporting = true);
+    setState(() {
+      _exporting = true;
+      _backupStatusTitle = null;
+      _backupStatusMessage = null;
+    });
     try {
       final file = await (widget.exportBackup ?? _runExport)(passphrase);
       await (widget.shareBackup ?? shareBackupFile)(file);
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         title: l10n.backupSavedTitle,
         message: l10n.backupSavedMessage(file.path),
       );
     } on Object catch (error) {
-      debugPrint('SettingsSheet failed to export backup: $error');
+      debugPrint('SettingsScreen failed to export backup: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.settingsErrorTitle,
         message: l10n.backupFailedMessage,
@@ -240,7 +270,11 @@ class _SettingsSheetState extends State<SettingsSheet> {
   Future<void> _importBackup() async {
     if (_importing) return;
     final l10n = context.l10n;
-    setState(() => _importing = true);
+    setState(() {
+      _importing = true;
+      _backupStatusTitle = null;
+      _backupStatusMessage = null;
+    });
     try {
       final picked = await (widget.pickBackup ?? pickBackupFile)();
       if (picked == null) return;
@@ -282,32 +316,39 @@ class _SettingsSheetState extends State<SettingsSheet> {
         } on Object catch (error) {
           // The import already succeeded; the path is in the message either
           // way, so a failed share is not an import failure.
-          debugPrint('SettingsSheet failed to share pre-import backup: $error');
+          debugPrint(
+            'SettingsScreen failed to share pre-import backup: $error',
+          );
         }
         if (!mounted) return;
       }
-      _showSnackBar(title: l10n.importCompleteTitle, message: message);
+      setState(() {
+        _backupStatusTitle = l10n.importCompleteTitle;
+        _backupStatusMessage = message;
+        _backupStatusIsError = false;
+        _storageBytes = (widget.storageUsage ?? readStorageUsage)();
+      });
       // Imported items may carry a due time, so give them their reminders now.
       unawaited(NotificationService().syncWindow());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: l10n.importRestoreFailedMessage,
       );
     } on BackupImportException catch (error) {
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: error.message,
       );
     } on Object catch (error) {
-      debugPrint('SettingsSheet failed to import backup: $error');
+      debugPrint('SettingsScreen failed to import backup: $error');
       if (!mounted) return;
-      _showSnackBar(
+      _setBackupStatus(
         isError: true,
         title: l10n.importFailedTitle,
         message: l10n.importFailedMessage,
@@ -344,103 +385,68 @@ class _SettingsSheetState extends State<SettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // The scaffold sets resizeToAvoidBottomInset to false, so it will not
-    // shrink its body for the keyboard: the body pads itself by this inset.
-    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    // Sizing above the scaffold keeps the route at 92 percent of the viewport,
-    // so the modal barrier above the sheet stays tappable.
-    return FractionallySizedBox(
-      heightFactor: 0.92,
-      alignment: Alignment.bottomCenter,
-      // The sheet is a route of its own, so it hosts its own messenger: a
-      // snackbar from the page beneath would paint behind the sheet.
-      child: ScaffoldMessenger(
-        key: _messengerKey,
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          resizeToAvoidBottomInset: false,
-          body: AnimatedPadding(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeOut,
-            padding: EdgeInsets.only(bottom: keyboardInset),
-            child: SafeArea(
-              top: false,
+    return ScaffoldMessenger(
+      key: _messengerKey,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Semantics(header: true, child: Text(l10n.settings)),
+        ),
+        body: SafeArea(
+          top: false,
+          child: ContentWidth(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gapMd,
+                AppSpacing.gapMd,
+                AppSpacing.gapMd,
+                AppSpacing.gapXl,
+              ),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 12, 0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Semantics(
-                            header: true,
-                            child: Text(
-                              l10n.settings,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: Text(l10n.close),
-                        ),
-                      ],
-                    ),
+                  SettingsThemeSection(
+                    accent: _accent,
+                    onAccentChanged: _onAccentChanged,
                   ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SettingsThemeSection(
-                            accent: _accent,
-                            onAccentChanged: _onAccentChanged,
-                          ),
-                          const SizedBox(height: 24),
-                          SettingsLanguageSection(
-                            options: [
-                              LanguageOption(
-                                tag: 'system',
-                                locale: null,
-                                displayName: l10n.system,
-                              ),
-                              ..._languageOptions,
-                            ],
-                            value: _languageTag,
-                            onChanged: _onLanguageChanged,
-                          ),
-                          const SizedBox(height: 24),
-                          SettingsWidgetSection(
-                            listNames: [
-                              for (final list in StorageService().getAllLists())
-                                list.name,
-                            ],
-                            value: _widgetListName,
-                            onChanged: _onWidgetListChanged,
-                          ),
-                          const SizedBox(height: 24),
-                          SettingsBackupSection(
-                            encryptExport: _encryptExport,
-                            onEncryptExportChanged: (value) =>
-                                setState(() => _encryptExport = value),
-                            exporting: _exporting,
-                            importing: _importing,
-                            onExportBackup: () => unawaited(_exportBackup()),
-                            onImportBackup: () => unawaited(_importBackup()),
-                          ),
-                          const SizedBox(height: 24),
-                          SettingsOtherSection(
-                            fabAnimation: _fabAnimation,
-                            onFabAnimationChanged: _onFabAnimationChanged,
-                            onOpenNotifications: () =>
-                                unawaited(_openNotifications()),
-                            onOpenWhatsNew: _openWhatsNew,
-                            onOpenAbout: _openAbout,
-                          ),
-                        ],
+                  SettingsLanguageSection(
+                    options: [
+                      LanguageOption(
+                        tag: 'system',
+                        locale: null,
+                        displayName: l10n.system,
                       ),
-                    ),
+                      ..._languageOptions,
+                    ],
+                    value: _languageTag,
+                    onChanged: _onLanguageChanged,
+                  ),
+                  SettingsWidgetSection(
+                    listNames: [
+                      for (final list in StorageService().getAllLists())
+                        list.name,
+                    ],
+                    value: _widgetListName,
+                    onChanged: _onWidgetListChanged,
+                  ),
+                  SettingsBackupSection(
+                    encryptExport: _encryptExport,
+                    onEncryptExportChanged: (value) =>
+                        setState(() => _encryptExport = value),
+                    exporting: _exporting,
+                    importing: _importing,
+                    onExportBackup: () => unawaited(_exportBackup()),
+                    onImportBackup: () => unawaited(_importBackup()),
+                    storageBytes: _storageBytes,
+                    statusTitle: _backupStatusTitle,
+                    statusMessage: _backupStatusMessage,
+                    statusIsError: _backupStatusIsError,
+                  ),
+                  SettingsOtherSection(
+                    fabAnimation: _fabAnimation,
+                    onFabAnimationChanged: _onFabAnimationChanged,
+                    onOpenNotifications: () => unawaited(_openNotifications()),
+                    onOpenWhatsNew: _openWhatsNew,
+                    onOpenAbout: _openAbout,
                   ),
                 ],
               ),

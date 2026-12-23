@@ -158,6 +158,57 @@ void main() {
       expect(controller.icon, Icons.light_mode);
     });
 
+    testWidgets('adopts a saved dark choice over a light system', (
+      tester,
+    ) async {
+      setSystemBrightness(tester, Brightness.light);
+      final controller = ThemeController();
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      controller.adoptLegacyTheme(ThemeMode.dark);
+
+      expect(controller.effectiveBrightness, Brightness.dark);
+      expect(controller.themeMode, ThemeMode.dark);
+      expect(controller.icon, Icons.dark_mode);
+      expect(notifications, 1);
+
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      expect(controller.themeMode, ThemeMode.dark);
+    });
+
+    testWidgets('adopts a saved light choice over a dark system', (
+      tester,
+    ) async {
+      setSystemBrightness(tester, Brightness.dark);
+      final controller = ThemeController();
+
+      controller.adoptLegacyTheme(ThemeMode.light);
+
+      expect(controller.effectiveBrightness, Brightness.light);
+      expect(controller.themeMode, ThemeMode.light);
+      expect(controller.icon, Icons.light_mode);
+    });
+
+    testWidgets('null or system saved choice keeps following the system', (
+      tester,
+    ) async {
+      setSystemBrightness(tester, Brightness.light);
+      final controller = ThemeController();
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      controller.adoptLegacyTheme(null);
+      controller.adoptLegacyTheme(ThemeMode.system);
+
+      expect(controller.themeMode, ThemeMode.light);
+      expect(notifications, 0);
+
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      expect(controller.themeMode, ThemeMode.dark);
+      expect(notifications, 1);
+    });
+
     testWidgets('a MaterialApp wired to the controller follows live and tap', (
       tester,
     ) async {

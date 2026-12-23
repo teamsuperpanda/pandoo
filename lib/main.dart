@@ -56,6 +56,7 @@ Future<void> _startApp() async {
   }
   unawaited(NotificationService().syncWindow());
   _widgetService.start();
+  ThemeController().adoptLegacyTheme(SettingsService().getLegacyTheme());
   runApp(const MyApp());
 }
 

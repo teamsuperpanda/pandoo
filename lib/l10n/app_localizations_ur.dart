@@ -255,6 +255,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deepLinkInvalid => 'یہ Pandoo لنک نہیں ہے';
 
   @override
+  String get backup => 'بیک اپ';
+
+  @override
+  String get storageUsed => 'استعمال شدہ اسٹوریج';
+
+  @override
   String get exportBackup => 'بیک اپ برآمد کریں';
 
   @override
@@ -350,6 +356,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'کوئی محفوظ شدہ آئٹم نہیں';
+
+  @override
+  String get allArchivedTitle => 'تمام آئٹمز محفوظ ہیں';
 
   @override
   String get restore => 'بحال کریں';
