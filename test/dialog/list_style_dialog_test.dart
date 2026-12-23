@@ -43,7 +43,7 @@ void main() {
     await tester.tap(find.byKey(const Key('listStyleColor-blue')));
     await tester.tap(find.byKey(const Key('listStyleIcon-star')));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.widgetWithText(TextButton, 'Save'));
     await tester.pumpAndSettle();
 
     expect(selection?.icon, 'star');
@@ -55,7 +55,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('listStyleIcon-🍎')));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.widgetWithText(TextButton, 'Save'));
     await tester.pumpAndSettle();
 
     expect(selection?.icon, '🍎');
@@ -71,7 +71,7 @@ void main() {
     await tester.tap(find.byKey(const Key('listStyleIconDefault')));
     await tester.tap(find.byKey(const Key('listStyleColorDefault')));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.widgetWithText(TextButton, 'Save'));
     await tester.pumpAndSettle();
 
     expect(selection?.icon, isNull);

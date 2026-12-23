@@ -122,7 +122,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Delete').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Permanently Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Permanently Delete'));
       await tester.pumpAndSettle();
       await tester.pumpAndSettle();
 

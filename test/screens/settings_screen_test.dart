@@ -667,7 +667,7 @@ void main() {
 
       await tester.enterText(_passphraseFields().at(0), 'secret phrase');
       await tester.enterText(_passphraseFields().at(1), 'secret phrase');
-      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.tap(find.widgetWithText(TextButton, 'Export backup'));
       await tester.pumpAndSettle();
 
       expect(used, 'secret phrase');
@@ -703,7 +703,7 @@ void main() {
 
       await tester.enterText(_passphraseFields().at(0), 'secret phrase');
       await tester.enterText(_passphraseFields().at(1), 'secret phras');
-      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.tap(find.widgetWithText(TextButton, 'Export backup'));
       await tester.pump();
 
       expect(exported, isFalse);
@@ -715,7 +715,7 @@ void main() {
       );
 
       await tester.enterText(_passphraseFields().at(1), 'secret phrase');
-      await tester.tap(find.widgetWithText(FilledButton, 'Export backup'));
+      await tester.tap(find.widgetWithText(TextButton, 'Export backup'));
       await tester.pumpAndSettle();
 
       expect(exported, isTrue);
@@ -759,7 +759,7 @@ void main() {
       expect(find.textContaining('no way to recover'), findsNWidgets(2));
 
       await tester.enterText(_passphraseFields(), 'any passphrase');
-      await tester.tap(find.widgetWithText(FilledButton, 'Import backup'));
+      await tester.tap(find.widgetWithText(TextButton, 'Import backup'));
       await tester.pump();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));

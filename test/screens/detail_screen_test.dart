@@ -476,7 +476,7 @@ void main() {
         find.text('Remove all completed items from this list?'),
         findsOneWidget,
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
+      await tester.tap(find.widgetWithText(TextButton, 'Clean'));
       await tester.pumpAndSettle();
 
       expect(find.text('Completed items removed'), findsOneWidget);
@@ -2438,7 +2438,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2 subtasks will also be deleted.'), findsOneWidget);
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Chores')!.items.map((i) => i.text), [
@@ -2466,7 +2466,7 @@ void main() {
 
       await tester.drag(find.text('Clean the flat'), const Offset(-500, 0));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Chores')!.items.map((i) => i.id), [

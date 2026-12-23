@@ -21,6 +21,24 @@ void main() {
       expect(find.text('Delete'), findsOneWidget);
     });
 
+    testWidgets('uses text actions with error colour for delete', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DeleteListDialog(listTitle: 'Test List')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.byType(TextButton), findsNWidgets(2));
+      final context = tester.element(find.byType(DeleteListDialog));
+      final errorColor = Theme.of(context).colorScheme.error;
+      final deleteText = tester.widget<Text>(find.text('Delete'));
+      expect(deleteText.style?.color, errorColor);
+      final cancelText = tester.widget<Text>(find.text('Cancel'));
+      expect(cancelText.style?.color, isNot(errorColor));
+    });
+
     testWidgets('returns true when delete is pressed', (tester) async {
       bool? result;
       await tester.pumpWidget(

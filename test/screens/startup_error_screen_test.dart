@@ -73,7 +73,12 @@ void main() {
 
     await tester.tap(find.text('Reset local data'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Reset local data'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(TextButton, 'Reset local data'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(resets, 1);

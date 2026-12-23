@@ -70,7 +70,7 @@ class _PassphraseDialogState extends State<PassphraseDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        FilledButton(
+        TextButton(
           onPressed: _submit,
           child: Text(
             widget.encrypting ? l10n.exportBackup : l10n.importBackup,

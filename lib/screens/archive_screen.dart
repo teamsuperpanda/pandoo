@@ -43,13 +43,12 @@ class ArchiveScreen extends StatelessWidget {
                 onPressed: () => Navigator.pop(context, false),
                 child: Text(l10n.cancel),
               ),
-              FilledButton(
+              TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                style: FilledButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
+                child: Text(
+                  l10n.permanentDelete,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-                child: Text(l10n.permanentDelete),
               ),
             ],
           ),

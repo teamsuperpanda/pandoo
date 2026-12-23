@@ -1219,7 +1219,7 @@ class _TodoListViewState extends State<_TodoListView> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(l10n.completeOnlyItem),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(l10n.completeSubtasksAll),
           ),
@@ -1364,13 +1364,12 @@ class _TodoListViewState extends State<_TodoListView> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(l10n.cancel),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
+            child: Text(
+              l10n.delete,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -1887,13 +1886,12 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 onPressed: () => Navigator.pop(context, false),
                 child: Text(context.l10n.cancel),
               ),
-              FilledButton(
+              TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                style: FilledButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
+                child: Text(
+                  context.l10n.delete,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-                child: Text(context.l10n.delete),
               ),
             ],
           ),
