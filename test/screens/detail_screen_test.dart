@@ -659,9 +659,12 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('tapping a row toggles completion', (tester) async {
+    testWidgets('tapping a row opens the editor without completing', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk');
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+        MockBox.createMockList('Shopping', 0, items: [item]),
       );
 
       await tester.pumpWidget(
@@ -672,9 +675,10 @@ void main() {
       await tester.tap(find.byType(ListTile));
       await tester.pumpAndSettle();
 
+      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
       expect(
         StorageService().getList('Shopping')!.items.single.isCompleted,
-        isTrue,
+        isFalse,
       );
     });
 
@@ -904,9 +908,7 @@ void main() {
       );
     });
 
-    testWidgets('completion checks and strikes the row before it moves', (
-      tester,
-    ) async {
+    testWidgets('checking a row writes completion immediately', (tester) async {
       await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
@@ -931,10 +933,14 @@ void main() {
       );
       await tester.tap(checkbox);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
 
-      // The row draws its check and strike-through in place, unstored so far.
-      expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+      expect(
+        StorageService().getList('Shopping')!.items.first.isCompleted,
+        isTrue,
+      );
+
+      await tester.pumpAndSettle();
+
       final title = tester
           .widgetList<AnimatedDefaultTextStyle>(
             find.ancestor(
@@ -944,20 +950,28 @@ void main() {
           )
           .first;
       expect(title.style.decoration, TextDecoration.lineThrough);
-      expect(
-        StorageService().getList('Shopping')!.items.first.isCompleted,
-        isFalse,
-      );
-      expect(_tileTitles(tester), ['Milk', 'Bread', 'Done']);
+      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
+    });
 
-      await tester.pump(const Duration(milliseconds: 100));
+    testWidgets('rapid checkbox taps are not ignored', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
 
       expect(
-        StorageService().getList('Shopping')!.items.first.isCompleted,
-        isTrue,
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
       );
-      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
     });
 
     testWidgets('toggling the last row twice clears the check and strike', (
@@ -2304,7 +2318,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Complete subtasks?'), findsOneWidget);
@@ -2330,7 +2349,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Only this item'));
       await tester.pumpAndSettle();
@@ -2351,7 +2375,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -2379,7 +2408,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Complete subtasks?'), findsNothing);

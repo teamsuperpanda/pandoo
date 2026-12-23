@@ -58,7 +58,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(ListTile));
+      await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
 
       expect(haptics, [light]);

@@ -1574,8 +1574,7 @@ class _TodoItemTile extends StatefulWidget {
   State<_TodoItemTile> createState() => _TodoItemTileState();
 }
 
-class _TodoItemTileState extends State<_TodoItemTile>
-    with SingleTickerProviderStateMixin {
+class _TodoItemTileState extends State<_TodoItemTile> {
   static const _completionDuration = Duration(milliseconds: 250);
 
   bool _isEditing = false;
@@ -1587,7 +1586,6 @@ class _TodoItemTileState extends State<_TodoItemTile>
   /// chips remove them, and the whole set is written on save.
   List<String> _draftTags = const [];
   late final FocusNode _editFocusNode;
-  late final AnimationController _completion;
   Timer? _dayChangeTimer;
 
   @override
@@ -1597,19 +1595,12 @@ class _TodoItemTileState extends State<_TodoItemTile>
     _noteController = TextEditingController(text: widget.note);
     _tagsController = TextEditingController();
     _editFocusNode = FocusNode();
-    _completion = AnimationController(
-      vsync: this,
-      duration: _completionDuration,
-    );
     _scheduleDayChange();
   }
 
   @override
   void didUpdateWidget(covariant _TodoItemTile oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isCompleted != widget.isCompleted) {
-      _completion.value = widget.isCompleted ? 1 : 0;
-    }
     if (oldWidget.dueDate != widget.dueDate ||
         oldWidget.hasDueTime != widget.hasDueTime) {
       _scheduleDayChange();
@@ -1634,7 +1625,6 @@ class _TodoItemTileState extends State<_TodoItemTile>
   @override
   void dispose() {
     _dayChangeTimer?.cancel();
-    _completion.dispose();
     _controller.dispose();
     _noteController.dispose();
     _tagsController.dispose();
@@ -1642,27 +1632,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
     super.dispose();
   }
 
-  /// Checks and strikes the row through in place before the list moves it into
-  /// the completed section. Taps that un-complete, or a platform asking for
-  /// reduced motion, skip straight to the write.
-  Future<void> _toggle() async {
-    final reduceMotion =
-        MediaQuery.disableAnimationsOf(context) ||
-        MediaQuery.reduceMotionOf(context);
-    if (widget.isCompleted || reduceMotion) {
-      await widget.onToggle();
-      return;
-    }
-    if (_completion.isAnimating) return;
-    try {
-      await _completion.forward().orCancel;
-    } on TickerCanceled {
-      // Disposed mid-animation: the row is gone, so nothing left to write.
-      return;
-    }
-    final saved = await widget.onToggle();
-    if (!saved && mounted) _completion.value = 0;
-  }
+  Future<void> _toggle() => widget.onToggle();
 
   void _startEditing() {
     _controller.text = widget.title;
@@ -2147,9 +2117,13 @@ class _TodoItemTileState extends State<_TodoItemTile>
     if (_isEditing) return _buildEditor(context);
 
     final theme = Theme.of(context);
+    final completed = widget.isCompleted;
     final reduceMotion =
         MediaQuery.disableAnimationsOf(context) ||
         MediaQuery.reduceMotionOf(context);
+    final l10n = context.l10n;
+    final localizations = MaterialLocalizations.of(context);
+    final showNote = widget.isNoteExpanded;
     return Dismissible(
       key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
@@ -2162,124 +2136,108 @@ class _TodoItemTileState extends State<_TodoItemTile>
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
       confirmDismiss: (_) => widget.onDelete(),
-      child: AnimatedBuilder(
-        animation: _completion,
-        builder: (context, _) {
-          final completed = widget.isCompleted || _completion.value > 0;
-          final l10n = context.l10n;
-          final localizations = MaterialLocalizations.of(context);
-          final showNote = widget.isNoteExpanded;
-          final base = completed
-              ? l10n.completedItemLabel(widget.title)
-              : l10n.incompleteItemLabel(widget.title);
-          return Semantics(
-            // The row hides its children from the reader, so the subtitle has
-            // to be part of the label or a due date or priority goes
-            // unannounced. The note toggle is a child too, so it is exposed
-            // here as an action instead.
-            label: [
-              base,
-              if (widget.progressLabel != null) widget.progressLabel!,
-              if (widget.dueDate != null)
-                '${l10n.dueDate} ${_formatDueDate(context)}',
-              if (widget.recurrence != RecurrenceFrequency.none)
-                recurrenceLabel(
-                  l10n,
-                  widget.recurrence,
-                  widget.recurrenceInterval,
-                ),
-              if (widget.priority != ItemPriority.none)
-                '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
-              if (widget.tags.isNotEmpty)
-                '${l10n.tags} ${widget.tags.join(', ')}',
-              if (widget.note.isNotEmpty)
-                if (showNote) widget.note else l10n.note,
-            ].join(', '),
-            checked: completed,
-            onTap: () => unawaited(_toggle()),
-            onLongPress: _startEditing,
-            customSemanticsActions: {
-              if (widget.note.isNotEmpty)
-                CustomSemanticsAction(
-                  label:
-                      '${showNote ? localizations.expandedIconTapHint : localizations.collapsedIconTapHint} ${l10n.note}: ${widget.note}',
-                ): widget.onToggleNote,
-              CustomSemanticsAction(label: l10n.delete): () =>
-                  unawaited(_confirmDelete()),
-            },
-            excludeSemantics: true,
-            child: Material(
-              type: MaterialType.transparency,
-              child: Padding(
-                padding: widget.isSubtask
-                    ? const EdgeInsetsDirectional.only(start: 32)
-                    : EdgeInsets.zero,
-                child: ListTile(
-                  onTap: () => unawaited(_toggle()),
-                  onLongPress: _startEditing,
-                  leading: Checkbox(
-                    value: completed,
-                    onChanged: (_) => unawaited(_toggle()),
+      child: Semantics(
+        // The row hides its children from the reader, so the subtitle has to
+        // be part of the label or a due date or priority goes unannounced.
+        // The note toggle is a child too, so it is exposed here as an action
+        // instead.
+        label: [
+          if (completed)
+            l10n.completedItemLabel(widget.title)
+          else
+            l10n.incompleteItemLabel(widget.title),
+          if (widget.progressLabel != null) widget.progressLabel!,
+          if (widget.dueDate != null)
+            '${l10n.dueDate} ${_formatDueDate(context)}',
+          if (widget.recurrence != RecurrenceFrequency.none)
+            recurrenceLabel(l10n, widget.recurrence, widget.recurrenceInterval),
+          if (widget.priority != ItemPriority.none)
+            '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
+          if (widget.tags.isNotEmpty) '${l10n.tags} ${widget.tags.join(', ')}',
+          if (widget.note.isNotEmpty)
+            if (showNote) widget.note else l10n.note,
+        ].join(', '),
+        checked: completed,
+        onTap: () => unawaited(_toggle()),
+        onLongPress: _startEditing,
+        customSemanticsActions: {
+          if (widget.note.isNotEmpty)
+            CustomSemanticsAction(
+              label:
+                  '${showNote ? localizations.expandedIconTapHint : localizations.collapsedIconTapHint} ${l10n.note}: ${widget.note}',
+            ): widget.onToggleNote,
+          CustomSemanticsAction(label: l10n.delete): () =>
+              unawaited(_confirmDelete()),
+        },
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: widget.isSubtask
+                ? const EdgeInsetsDirectional.only(start: 32)
+                : EdgeInsets.zero,
+            child: ListTile(
+              onTap: _startEditing,
+              onLongPress: _startEditing,
+              leading: Checkbox(
+                value: completed,
+                onChanged: (_) => unawaited(_toggle()),
+              ),
+              title: Builder(
+                builder: (titleContext) => AnimatedDefaultTextStyle(
+                  duration: reduceMotion ? Duration.zero : _completionDuration,
+                  style: DefaultTextStyle.of(titleContext).style.copyWith(
+                    decoration: completed
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
                   ),
-                  title: Builder(
-                    builder: (titleContext) => AnimatedDefaultTextStyle(
-                      duration: reduceMotion
-                          ? Duration.zero
-                          : _completionDuration,
-                      style: DefaultTextStyle.of(titleContext).style.copyWith(
-                        decoration: completed
-                            ? TextDecoration.lineThrough
-                            : TextDecoration.none,
-                      ),
-                      child: Text(widget.title),
-                    ),
-                  ),
-                  subtitle: _buildSubtitle(context, completed, theme),
-                  trailing:
-                      widget.dragHandle == null &&
-                          widget.note.isEmpty &&
-                          widget.priority == ItemPriority.none &&
-                          widget.onAddSubtask == null
-                      ? null
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ?widget.dragHandle,
-                            if (widget.note.isNotEmpty)
-                              IconButton(
-                                key: Key('noteToggle-${widget.itemId}'),
-                                icon: Icon(
-                                  showNote ? Icons.expand_less : Icons.notes,
-                                ),
-                                tooltip: l10n.note,
-                                onPressed: widget.onToggleNote,
-                              ),
-                            if (widget.priority != ItemPriority.none)
-                              Icon(
-                                _priorityIcon,
-                                key: Key('priorityMarker-${widget.itemId}'),
-                                size: 20,
-                                color: _priorityColor(
-                                  theme.colorScheme,
-                                ).withValues(alpha: completed ? 0.5 : 1),
-                              ),
-                            if (widget.onAddSubtask != null)
-                              IconButton(
-                                key: Key('itemMenu-${widget.itemId}'),
-                                icon: const Icon(
-                                  Icons.subdirectory_arrow_right,
-                                  size: 20,
-                                ),
-                                tooltip: l10n.addSubtask,
-                                onPressed: widget.onAddSubtask,
-                              ),
-                          ],
-                        ),
+                  child: Text(widget.title),
                 ),
               ),
+              subtitle: _buildSubtitle(context, completed, theme),
+              trailing:
+                  widget.dragHandle == null &&
+                      widget.note.isEmpty &&
+                      widget.priority == ItemPriority.none &&
+                      widget.onAddSubtask == null
+                  ? null
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ?widget.dragHandle,
+                        if (widget.note.isNotEmpty)
+                          IconButton(
+                            key: Key('noteToggle-${widget.itemId}'),
+                            icon: Icon(
+                              showNote ? Icons.expand_less : Icons.notes,
+                            ),
+                            tooltip: l10n.note,
+                            onPressed: widget.onToggleNote,
+                          ),
+                        if (widget.priority != ItemPriority.none)
+                          Icon(
+                            _priorityIcon,
+                            key: Key('priorityMarker-${widget.itemId}'),
+                            size: 20,
+                            color: _priorityColor(
+                              theme.colorScheme,
+                            ).withValues(alpha: completed ? 0.5 : 1),
+                          ),
+                        if (widget.onAddSubtask != null)
+                          IconButton(
+                            key: Key('itemMenu-${widget.itemId}'),
+                            icon: const Icon(
+                              Icons.subdirectory_arrow_right,
+                              size: 20,
+                            ),
+                            tooltip: l10n.addSubtask,
+                            onPressed: widget.onAddSubtask,
+                          ),
+                      ],
+                    ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
