@@ -117,7 +117,7 @@ void main() {
       await tester.tap(find.byKey(const Key('settingsButton')));
       await tester.pumpAndSettle();
 
-      expect(find.byType(SettingsSheet), findsOneWidget);
+      expect(find.byType(SettingsScreen), findsOneWidget);
     });
 
     testWidgets('home empty', (tester) async {

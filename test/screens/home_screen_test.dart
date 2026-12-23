@@ -222,7 +222,7 @@ void main() {
         await tester.tap(find.byKey(const Key('settingsButton')));
         await tester.pumpAndSettle();
 
-        expect(find.byType(SettingsSheet), findsOneWidget);
+        expect(find.byType(SettingsScreen), findsOneWidget);
       });
 
       testWidgets('moves agenda into the overflow on a narrow phone', (
@@ -235,8 +235,10 @@ void main() {
 
         await tester.tap(find.byKey(const Key('homeOverflowButton')));
         await tester.pumpAndSettle();
+        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowAgenda')), findsOneWidget);
-        expect(find.byKey(const Key('homeOverflowSettings')), findsNothing);
+        expect(find.byKey(const Key('homeOverflowQuickAdd')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('homeOverflowAgenda')));
         await tester.pumpAndSettle();
