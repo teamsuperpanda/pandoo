@@ -87,6 +87,7 @@
     "passphraseMismatch": "De wachtwoordzinnen komen niet overeen.",
     "archive": "Archief",
     "archiveEmpty": "Geen gearchiveerde items",
+    "allArchivedTitle": "Alle items zijn gearchiveerd",
     "restore": "Herstellen",
     "permanentDelete": "Permanent verwijderen",
     "permanentDeleteConfirmation": "\"{listTitle}\" permanent verwijderen? Dit kan niet ongedaan worden gemaakt.",

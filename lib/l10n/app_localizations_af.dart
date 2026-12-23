@@ -358,6 +358,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get archiveEmpty => 'Geen geargiveerde items nie';
 
   @override
+  String get allArchivedTitle => 'Alle items geargiveer';
+
+  @override
   String get restore => 'Herstel';
 
   @override

@@ -359,6 +359,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get archiveEmpty => 'Aucun élément archivé';
 
   @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
+
+  @override
   String get restore => 'Restaurer';
 
   @override
@@ -1000,6 +1003,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get archiveEmpty => 'Aucun élément archivé';
 
   @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
+
+  @override
   String get restore => 'Restaurer';
 
   @override
@@ -1639,6 +1645,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get archiveEmpty => 'Aucun élément archivé';
+
+  @override
+  String get allArchivedTitle => 'Tous les éléments sont archivés';
 
   @override
   String get restore => 'Restaurer';

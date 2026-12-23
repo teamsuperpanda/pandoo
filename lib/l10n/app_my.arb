@@ -87,6 +87,7 @@
     "passphraseMismatch": "စကားဝှက်များ မကိုက်ညီပါ။",
     "archive": "မော်ကွန်း",
     "archiveEmpty": "မော်ကွန်းတင်ထားသော အရာများ မရှိပါ",
+    "allArchivedTitle": "အရာများအားလုံး မော်ကွန်းတင်ထားပါသည်",
     "restore": "ပြန်လည်ရယူရန်",
     "permanentDelete": "အပြီးအပိုင် ဖျက်ပါ",
     "permanentDeleteConfirmation": "\"{listTitle}\" ကို အပြီးအပိုင် ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်လည်မရနိုင်ပါ။",

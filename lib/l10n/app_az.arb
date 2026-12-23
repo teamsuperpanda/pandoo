@@ -87,6 +87,7 @@
     "passphraseMismatch": "Parol ifadələri uyğun gəlmir.",
     "archive": "Arxiv",
     "archiveEmpty": "Arxivlənmiş element yoxdur",
+    "allArchivedTitle": "Bütün elementlər arxivlənib",
     "restore": "Bərpa et",
     "permanentDelete": "Birdəfəlik sil",
     "permanentDeleteConfirmation": "\"{listTitle}\" birdəfəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",

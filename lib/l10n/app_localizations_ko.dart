@@ -349,6 +349,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get archiveEmpty => '보관된 항목이 없습니다';
 
   @override
+  String get allArchivedTitle => '모든 항목이 보관되었습니다';
+
+  @override
   String get restore => '복원';
 
   @override

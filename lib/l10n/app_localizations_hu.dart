@@ -356,6 +356,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get archiveEmpty => 'Nincsenek archivált elemek';
 
   @override
+  String get allArchivedTitle => 'Minden elem archiválva van';
+
+  @override
   String get restore => 'Visszaállítás';
 
   @override

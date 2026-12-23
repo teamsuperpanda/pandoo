@@ -352,6 +352,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get archiveEmpty => 'Arşivlenmiş öğe yok';
 
   @override
+  String get allArchivedTitle => 'Tüm öğeler arşivlendi';
+
+  @override
   String get restore => 'Geri yükle';
 
   @override

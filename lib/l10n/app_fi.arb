@@ -87,6 +87,7 @@
     "passphraseMismatch": "Salasanat eivät täsmää.",
     "archive": "Arkisto",
     "archiveEmpty": "Ei arkistoituja kohteita",
+    "allArchivedTitle": "Kaikki kohteet on arkistoitu",
     "restore": "Palauta",
     "permanentDelete": "Poista pysyvästi",
     "permanentDeleteConfirmation": "Poistetaanko \"{listTitle}\" pysyvästi? Tätä ei voi kumota.",

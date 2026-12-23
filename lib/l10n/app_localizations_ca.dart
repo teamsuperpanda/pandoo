@@ -359,6 +359,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get archiveEmpty => 'No hi ha elements arxivats';
 
   @override
+  String get allArchivedTitle => 'Tots els elements estan arxivats';
+
+  @override
   String get restore => 'Restaura';
 
   @override

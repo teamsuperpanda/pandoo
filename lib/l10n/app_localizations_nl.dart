@@ -359,6 +359,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get archiveEmpty => 'Geen gearchiveerde items';
 
   @override
+  String get allArchivedTitle => 'Alle items zijn gearchiveerd';
+
+  @override
   String get restore => 'Herstellen';
 
   @override

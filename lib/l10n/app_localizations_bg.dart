@@ -358,6 +358,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get archiveEmpty => 'Няма архивирани елементи';
 
   @override
+  String get allArchivedTitle => 'Всички елементи са архивирани';
+
+  @override
   String get restore => 'Възстанови';
 
   @override

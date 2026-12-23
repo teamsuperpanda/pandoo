@@ -87,6 +87,7 @@
     "passphraseMismatch": "Lösenordsfraserna stämmer inte överens.",
     "archive": "Arkiv",
     "archiveEmpty": "Inga arkiverade objekt",
+    "allArchivedTitle": "Alla objekt är arkiverade",
     "restore": "Återställ",
     "permanentDelete": "Ta bort permanent",
     "permanentDeleteConfirmation": "Ta bort \"{listTitle}\" permanent? Detta kan inte ångras.",

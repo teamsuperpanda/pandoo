@@ -87,6 +87,7 @@
     "passphraseMismatch": "পাসফ্রেজ দুটি মিলছে না।",
     "archive": "আর্কাইভ",
     "archiveEmpty": "কোনো আর্কাইভ করা আইটেম নেই",
+    "allArchivedTitle": "সব আইটেম আর্কাইভ করা হয়েছে",
     "restore": "পুনরুদ্ধার করুন",
     "permanentDelete": "স্থায়ীভাবে মুছুন",
     "permanentDeleteConfirmation": "\"{listTitle}\" স্থায়ীভাবে মুছবেন? এটি ফিরিয়ে আনা যাবে না।",

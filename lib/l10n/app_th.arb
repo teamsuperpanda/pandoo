@@ -87,6 +87,7 @@
     "passphraseMismatch": "วลีรหัสผ่านไม่ตรงกัน",
     "archive": "คลังเก็บ",
     "archiveEmpty": "ไม่มีรายการที่เก็บถาวร",
+    "allArchivedTitle": "รายการทั้งหมดถูกเก็บถาวรแล้ว",
     "restore": "กู้คืน",
     "permanentDelete": "ลบถาวร",
     "permanentDeleteConfirmation": "ลบ \"{listTitle}\" อย่างถาวรหรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้",

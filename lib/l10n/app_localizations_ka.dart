@@ -356,6 +356,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get archiveEmpty => 'არქივში ელემენტები არ არის';
 
   @override
+  String get allArchivedTitle => 'ყველა ელემენტი დაარქივებულია';
+
+  @override
   String get restore => 'აღდგენა';
 
   @override

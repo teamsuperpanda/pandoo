@@ -361,6 +361,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get archiveEmpty => 'Δεν υπάρχουν αρχειοθετημένα στοιχεία';
 
   @override
+  String get allArchivedTitle => 'Όλα τα στοιχεία είναι αρχειοθετημένα';
+
+  @override
   String get restore => 'Επαναφορά';
 
   @override

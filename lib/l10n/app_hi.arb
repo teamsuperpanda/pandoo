@@ -87,6 +87,7 @@
     "passphraseMismatch": "पासफ़्रेज़ मेल नहीं खाते।",
     "archive": "संग्रह",
     "archiveEmpty": "कोई संग्रहीत आइटम नहीं",
+    "allArchivedTitle": "सभी आइटम संग्रहीत हैं",
     "restore": "पुनर्स्थापित करें",
     "permanentDelete": "स्थायी रूप से हटाएं",
     "permanentDeleteConfirmation": "\"{listTitle}\" को स्थायी रूप से हटाएं? इसे पूर्ववत नहीं किया जा सकता।",

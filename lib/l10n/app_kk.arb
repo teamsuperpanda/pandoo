@@ -87,6 +87,7 @@
     "passphraseMismatch": "Құпия сөз тіркестері сәйкес келмейді.",
     "archive": "Мұрағат",
     "archiveEmpty": "Мұрағатталған элементтер жоқ",
+    "allArchivedTitle": "Барлық элементтер мұрағатталған",
     "restore": "Қалпына келтіру",
     "permanentDelete": "Біржола жою",
     "permanentDeleteConfirmation": "\"{listTitle}\" біржола жойылсын ба? Бұны қайтару мүмкін емес.",

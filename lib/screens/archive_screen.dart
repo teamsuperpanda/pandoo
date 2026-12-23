@@ -6,6 +6,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
@@ -85,7 +86,10 @@ class ArchiveScreen extends StatelessWidget {
                   list?.items.where((item) => item.isArchived).toList() ??
                   const <TodoItem>[];
               if (archived.isEmpty) {
-                return Center(child: Text(context.l10n.archiveEmpty));
+                return EmptyState(
+                  icon: Icons.archive_outlined,
+                  title: context.l10n.archiveEmpty,
+                );
               }
               return ListView.builder(
                 itemCount: archived.length,

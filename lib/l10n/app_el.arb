@@ -87,6 +87,7 @@
     "passphraseMismatch": "Οι φράσεις πρόσβασης δεν ταιριάζουν.",
     "archive": "Αρχείο",
     "archiveEmpty": "Δεν υπάρχουν αρχειοθετημένα στοιχεία",
+    "allArchivedTitle": "Όλα τα στοιχεία είναι αρχειοθετημένα",
     "restore": "Επαναφορά",
     "permanentDelete": "Οριστική διαγραφή",
     "permanentDeleteConfirmation": "Να διαγραφεί οριστικά το \"{listTitle}\"; Αυτό δεν μπορεί να αναιρεθεί.",

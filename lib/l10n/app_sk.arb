@@ -87,6 +87,7 @@
     "passphraseMismatch": "Prístupové frázy sa nezhodujú.",
     "archive": "Archív",
     "archiveEmpty": "Žiadne archivované položky",
+    "allArchivedTitle": "Všetky položky sú archivované",
     "restore": "Obnoviť",
     "permanentDelete": "Trvalo odstrániť",
     "permanentDeleteConfirmation": "Odstrániť \"{listTitle}\" natrvalo? Túto akciu nie je možné vrátiť.",

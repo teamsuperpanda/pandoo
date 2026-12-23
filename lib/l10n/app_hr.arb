@@ -87,6 +87,7 @@
     "passphraseMismatch": "Pristupne fraze se ne podudaraju.",
     "archive": "Arhiva",
     "archiveEmpty": "Nema arhiviranih stavki",
+    "allArchivedTitle": "Sve stavke su arhivirane",
     "restore": "Vrati",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? To se ne može poništiti.",

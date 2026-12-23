@@ -87,6 +87,7 @@
     "passphraseMismatch": "Adgangsfraserne er ikke ens.",
     "archive": "Arkiv",
     "archiveEmpty": "Ingen arkiverede elementer",
+    "allArchivedTitle": "Alle elementer er arkiverede",
     "restore": "Gendan",
     "permanentDelete": "Slet permanent",
     "permanentDeleteConfirmation": "Vil du slette \"{listTitle}\" permanent? Dette kan ikke fortrydes.",

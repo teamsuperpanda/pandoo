@@ -357,6 +357,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get archiveEmpty => 'Nema arhiviranih stavki';
 
   @override
+  String get allArchivedTitle => 'Sve stavke su arhivirane';
+
+  @override
   String get restore => 'Vrati';
 
   @override

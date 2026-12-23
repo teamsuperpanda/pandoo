@@ -356,6 +356,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get archiveEmpty => 'Արխիվացված տարրեր չկան';
 
   @override
+  String get allArchivedTitle => 'Բոլոր տարրերը արխիվացված են';
+
+  @override
   String get restore => 'Վերականգնել';
 
   @override

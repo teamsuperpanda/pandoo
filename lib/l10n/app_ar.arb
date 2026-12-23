@@ -87,6 +87,7 @@
     "passphraseMismatch": "عبارتا المرور غير متطابقتين.",
     "archive": "أرشيف",
     "archiveEmpty": "لا توجد عناصر مؤرشفة",
+    "allArchivedTitle": "كل العناصر مؤرشفة",
     "restore": "استعادة",
     "permanentDelete": "حذف نهائي",
     "permanentDeleteConfirmation": "هل تريد حذف \"{listTitle}\" نهائيًا؟ لا يمكن التراجع عن ذلك.",

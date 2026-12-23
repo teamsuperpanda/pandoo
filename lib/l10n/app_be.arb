@@ -87,6 +87,7 @@
     "passphraseMismatch": "Парольныя фразы не супадаюць.",
     "archive": "Архіў",
     "archiveEmpty": "Няма архіўных элементаў",
+    "allArchivedTitle": "Усе элементы ў архіве",
     "restore": "Аднавіць",
     "permanentDelete": "Выдаліць назаўсёды",
     "permanentDeleteConfirmation": "Выдаліць \"{listTitle}\" назаўсёды? Гэта нельга адмяніць.",

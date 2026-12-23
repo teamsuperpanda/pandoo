@@ -87,6 +87,7 @@
     "passphraseMismatch": "پاس فریز میل نہیں کھاتے۔",
     "archive": "محفوظ شدہ",
     "archiveEmpty": "کوئی محفوظ شدہ آئٹم نہیں",
+    "allArchivedTitle": "تمام آئٹمز محفوظ ہیں",
     "restore": "بحال کریں",
     "permanentDelete": "مستقل طور پر حذف کریں",
     "permanentDeleteConfirmation": "\"{listTitle}\" کو مستقل طور پر حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",

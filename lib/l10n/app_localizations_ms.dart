@@ -354,6 +354,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get archiveEmpty => 'Tiada item diarkibkan';
 
   @override
+  String get allArchivedTitle => 'Semua item diarkibkan';
+
+  @override
   String get restore => 'Pulihkan';
 
   @override

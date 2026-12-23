@@ -87,6 +87,7 @@
     "passphraseMismatch": "Paroles frāzes nesakrīt.",
     "archive": "Arhīvs",
     "archiveEmpty": "Nav arhivētu vienumu",
+    "allArchivedTitle": "Visas vienības ir arhivētas",
     "restore": "Atjaunot",
     "permanentDelete": "Dzēst neatgriezeniski",
     "permanentDeleteConfirmation": "Dzēst \"{listTitle}\" neatgriezeniski? To nevar atsaukt.",

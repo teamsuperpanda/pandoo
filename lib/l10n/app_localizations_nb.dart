@@ -353,6 +353,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get archiveEmpty => 'Ingen arkiverte elementer';
 
   @override
+  String get allArchivedTitle => 'Alle elementer er arkiverte';
+
+  @override
   String get restore => 'Gjenopprett';
 
   @override

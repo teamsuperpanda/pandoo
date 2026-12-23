@@ -87,6 +87,7 @@
     "passphraseMismatch": "Frasa laluan tidak sepadan.",
     "archive": "Arkib",
     "archiveEmpty": "Tiada item diarkibkan",
+    "allArchivedTitle": "Semua item diarkibkan",
     "restore": "Pulihkan",
     "permanentDelete": "Padam secara kekal",
     "permanentDeleteConfirmation": "Padam \"{listTitle}\" secara kekal? Tindakan ini tidak boleh dibatalkan.",

@@ -352,6 +352,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get archiveEmpty => 'Không có mục nào được lưu trữ';
 
   @override
+  String get allArchivedTitle => 'Tất cả mục đã được lưu trữ';
+
+  @override
   String get restore => 'Khôi phục';
 
   @override

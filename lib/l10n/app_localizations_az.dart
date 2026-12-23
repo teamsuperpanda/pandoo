@@ -357,6 +357,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get archiveEmpty => 'Arxivlənmiş element yoxdur';
 
   @override
+  String get allArchivedTitle => 'Bütün elementlər arxivlənib';
+
+  @override
   String get restore => 'Bərpa et';
 
   @override

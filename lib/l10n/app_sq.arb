@@ -87,6 +87,7 @@
     "passphraseMismatch": "Frazat nuk përputhen.",
     "archive": "Arkivi",
     "archiveEmpty": "Nuk ka artikuj të arkivuar",
+    "allArchivedTitle": "Të gjithë artikujt janë arkivuar",
     "restore": "Rikthe",
     "permanentDelete": "Fshi përgjithmonë",
     "permanentDeleteConfirmation": "Të fshihet \"{listTitle}\" përgjithmonë? Kjo nuk mund të zhbëhet.",

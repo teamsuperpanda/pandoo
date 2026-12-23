@@ -354,6 +354,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get archiveEmpty => 'Walang naka-archive na item';
 
   @override
+  String get allArchivedTitle => 'Naka-archive ang lahat ng item';
+
+  @override
   String get restore => 'Ibalik';
 
   @override

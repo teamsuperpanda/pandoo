@@ -347,6 +347,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveEmpty => '没有已归档的项目';
 
   @override
+  String get allArchivedTitle => '所有项目已归档';
+
+  @override
   String get restore => '恢复';
 
   @override
@@ -972,6 +975,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get archiveEmpty => '没有已归档的项目';
+
+  @override
+  String get allArchivedTitle => '所有项目已归档';
 
   @override
   String get restore => '恢复';
@@ -1601,6 +1607,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get archiveEmpty => '沒有已封存的項目';
 
   @override
+  String get allArchivedTitle => '所有項目已封存';
+
+  @override
   String get restore => '還原';
 
   @override
@@ -2226,6 +2235,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get archiveEmpty => '沒有已封存的項目';
+
+  @override
+  String get allArchivedTitle => '所有項目已封存';
 
   @override
   String get restore => '還原';

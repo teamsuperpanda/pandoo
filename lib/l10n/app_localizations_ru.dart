@@ -357,6 +357,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get archiveEmpty => 'Нет архивных элементов';
 
   @override
+  String get allArchivedTitle => 'Все элементы в архиве';
+
+  @override
   String get restore => 'Восстановить';
 
   @override

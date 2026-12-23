@@ -357,6 +357,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get archiveEmpty => 'Žiadne archivované položky';
 
   @override
+  String get allArchivedTitle => 'Všetky položky sú archivované';
+
+  @override
   String get restore => 'Obnoviť';
 
   @override

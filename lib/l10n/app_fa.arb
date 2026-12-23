@@ -87,6 +87,7 @@
     "passphraseMismatch": "عبارت‌های عبور یکسان نیستند.",
     "archive": "بایگانی",
     "archiveEmpty": "هیچ مورد بایگانی‌شده‌ای وجود ندارد",
+    "allArchivedTitle": "همه موارد بایگانیشدهاند",
     "restore": "بازیابی",
     "permanentDelete": "حذف دائمی",
     "permanentDeleteConfirmation": "\"{listTitle}\" برای همیشه حذف شود؟ این کار قابل بازگشت نیست.",

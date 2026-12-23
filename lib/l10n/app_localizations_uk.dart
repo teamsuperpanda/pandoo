@@ -356,6 +356,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get archiveEmpty => 'Немає архівованих елементів';
 
   @override
+  String get allArchivedTitle => 'Усі елементи в архіві';
+
+  @override
   String get restore => 'Відновити';
 
   @override

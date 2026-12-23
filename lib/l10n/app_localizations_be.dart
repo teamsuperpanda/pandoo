@@ -358,6 +358,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get archiveEmpty => 'Няма архіўных элементаў';
 
   @override
+  String get allArchivedTitle => 'Усе элементы ў архіве';
+
+  @override
   String get restore => 'Аднавіць';
 
   @override

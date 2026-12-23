@@ -350,6 +350,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveEmpty => 'アーカイブされた項目はありません';
 
   @override
+  String get allArchivedTitle => 'すべての項目がアーカイブされています';
+
+  @override
   String get restore => '復元';
 
   @override

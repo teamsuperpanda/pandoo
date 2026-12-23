@@ -357,6 +357,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String get archiveEmpty => 'Non hai elementos arquivados';
 
   @override
+  String get allArchivedTitle => 'Todos os elementos están arquivados';
+
+  @override
   String get restore => 'Restaurar';
 
   @override

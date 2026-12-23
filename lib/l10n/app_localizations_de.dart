@@ -361,6 +361,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get archiveEmpty => 'Keine archivierten Einträge';
 
   @override
+  String get allArchivedTitle => 'Alle Einträge sind archiviert';
+
+  @override
   String get restore => 'Wiederherstellen';
 
   @override

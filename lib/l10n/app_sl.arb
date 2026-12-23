@@ -87,6 +87,7 @@
     "passphraseMismatch": "Gesli se ne ujemata.",
     "archive": "Arhiv",
     "archiveEmpty": "Ni arhiviranih elementov",
+    "allArchivedTitle": "Vsi elementi so arhivirani",
     "restore": "Obnovi",
     "permanentDelete": "Trajno izbriši",
     "permanentDeleteConfirmation": "Trajno izbrisati \"{listTitle}\"? Tega ni mogoče razveljaviti.",

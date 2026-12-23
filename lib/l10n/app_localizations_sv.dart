@@ -353,6 +353,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get archiveEmpty => 'Inga arkiverade objekt';
 
   @override
+  String get allArchivedTitle => 'Alla objekt är arkiverade';
+
+  @override
   String get restore => 'Återställ';
 
   @override

@@ -87,6 +87,7 @@
     "passphraseMismatch": "Les contrasenyes no coincideixen.",
     "archive": "Arxiu",
     "archiveEmpty": "No hi ha elements arxivats",
+    "allArchivedTitle": "Tots els elements estan arxivats",
     "restore": "Restaura",
     "permanentDelete": "Suprimeix permanentment",
     "permanentDeleteConfirmation": "Vols suprimir \"{listTitle}\" permanentment? Això no es pot desfer.",

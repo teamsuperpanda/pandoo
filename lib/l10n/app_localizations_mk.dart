@@ -359,6 +359,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get archiveEmpty => 'Нема архивирани ставки';
 
   @override
+  String get allArchivedTitle => 'Сите ставки се архивирани';
+
+  @override
   String get restore => 'Врати';
 
   @override

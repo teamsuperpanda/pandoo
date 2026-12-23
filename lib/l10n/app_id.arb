@@ -87,6 +87,7 @@
     "passphraseMismatch": "Frasa sandi tidak cocok.",
     "archive": "Arsip",
     "archiveEmpty": "Tidak ada item yang diarsipkan",
+    "allArchivedTitle": "Semua item diarsipkan",
     "restore": "Pulihkan",
     "permanentDelete": "Hapus permanen",
     "permanentDeleteConfirmation": "Hapus \"{listTitle}\" secara permanen? Tindakan ini tidak dapat dibatalkan.",

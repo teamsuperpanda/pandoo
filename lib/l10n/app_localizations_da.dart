@@ -354,6 +354,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get archiveEmpty => 'Ingen arkiverede elementer';
 
   @override
+  String get allArchivedTitle => 'Alle elementer er arkiverede';
+
+  @override
   String get restore => 'Gendan';
 
   @override

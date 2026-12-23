@@ -352,6 +352,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get archiveEmpty => 'אין פריטים בארכיון';
 
   @override
+  String get allArchivedTitle => 'כל הפריטים בארכיון';
+
+  @override
   String get restore => 'שחזר';
 
   @override

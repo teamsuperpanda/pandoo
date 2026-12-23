@@ -356,6 +356,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get archiveEmpty => 'ఆర్కైవ్ చేసిన అంశాలు లేవు';
 
   @override
+  String get allArchivedTitle => 'అన్ని అంశాలు ఆర్కైవ్ చేయబడ్డాయి';
+
+  @override
   String get restore => 'పునరుద్ధరించు';
 
   @override

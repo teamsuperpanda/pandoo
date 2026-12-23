@@ -358,6 +358,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get archiveEmpty => 'Niciun element arhivat';
 
   @override
+  String get allArchivedTitle => 'Toate elementele sunt arhivate';
+
+  @override
   String get restore => 'Restabilește';
 
   @override

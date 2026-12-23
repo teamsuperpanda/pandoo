@@ -351,6 +351,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get archiveEmpty => 'ምንም የተመዘገቡ ንጥሎች የሉም';
 
   @override
+  String get allArchivedTitle => 'ሁሉም ንጥሎች ተመዝግበዋል';
+
+  @override
   String get restore => 'ወደነበረበት መልስ';
 
   @override

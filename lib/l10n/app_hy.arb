@@ -87,6 +87,7 @@
     "passphraseMismatch": "Գաղտնաբառերը չեն համընկնում։",
     "archive": "Արխիվ",
     "archiveEmpty": "Արխիվացված տարրեր չկան",
+    "allArchivedTitle": "Բոլոր տարրերը արխիվացված են",
     "restore": "Վերականգնել",
     "permanentDelete": "Ընդմիշտ ջնջել",
     "permanentDeleteConfirmation": "Ջնջե՞լ \"{listTitle}\" ընդմիշտ։ Սա հնարավոր չէ վերականգնել։",

@@ -32,10 +32,28 @@ void main() {
         wrapWithMaterialApp(EmptyListState(onAddItem: () => added++)),
       );
 
+      expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text('Nothing here yet'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Add an item'));
       expect(added, 1);
+    });
+  });
+
+  group('AllArchivedState', () {
+    testWidgets('shows the archived message and opens the archive', (
+      tester,
+    ) async {
+      var opened = 0;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(AllArchivedState(onViewArchive: () => opened++)),
+      );
+
+      expect(find.text('All items archived'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Show archived'));
+      expect(opened, 1);
     });
   });
 
@@ -54,7 +72,7 @@ void main() {
       expect(find.text('No results'), findsOneWidget);
       expect(find.text('No items match "milk"'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(TextButton, 'Clear search'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Clear search'));
       expect(cleared, 1);
     });
   });
