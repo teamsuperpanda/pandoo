@@ -527,6 +527,7 @@ class _DetailScreenState extends State<DetailScreen> {
               Expanded(child: Text(l10n.completedItemsArchived)),
               TextButton(
                 onPressed: () {
+                  if (!mounted) return;
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   unawaited(_openArchive());
                 },

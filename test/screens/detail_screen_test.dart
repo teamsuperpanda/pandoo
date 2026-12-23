@@ -503,6 +503,56 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
+    testWidgets(
+      'the archived snackbar action is ignored after the screen is popped',
+      (tester) async {
+        await mockBox.putList(
+          MockBox.createMockList(
+            'Shopping',
+            0,
+            items: [TodoItem(text: 'Done one', isCompleted: true)],
+          ),
+        );
+
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) =>
+                          const DetailScreen(listTitle: 'Shopping'),
+                    ),
+                  ),
+                  child: const Text('Open'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Archive'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.arrow_back));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Show archived'), findsOneWidget);
+        await tester.tap(find.text('Show archived'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(ArchiveScreen), findsNothing);
+      },
+    );
+
     testWidgets('archived items are hidden from the list and search', (
       tester,
     ) async {

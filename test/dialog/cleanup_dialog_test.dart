@@ -19,7 +19,7 @@ void main() {
       expect(find.text('Archive'), findsOneWidget);
     });
 
-    testWidgets('returns true when clean is pressed', (tester) async {
+    testWidgets('returns true when archive is pressed', (tester) async {
       bool? result;
       await tester.pumpWidget(
         wrapWithMaterialApp(
