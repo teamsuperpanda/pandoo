@@ -354,6 +354,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get archiveEmpty => 'Мұрағатталған элементтер жоқ';
 
   @override
+  String get allArchivedTitle => 'Барлық элементтер мұрағатталған';
+
+  @override
   String get restore => 'Қалпына келтіру';
 
   @override

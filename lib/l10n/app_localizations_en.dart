@@ -350,6 +350,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveEmpty => 'No archived items';
 
   @override
+  String get allArchivedTitle => 'All items archived';
+
+  @override
   String get restore => 'Restore';
 
   @override
@@ -980,6 +983,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -1614,6 +1620,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get archiveEmpty => 'No archived items';
 
   @override
+  String get allArchivedTitle => 'All items archived';
+
+  @override
   String get restore => 'Restore';
 
   @override
@@ -2244,6 +2253,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';
@@ -2878,6 +2890,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get archiveEmpty => 'No archived items';
 
   @override
+  String get allArchivedTitle => 'All items archived';
+
+  @override
   String get restore => 'Restore';
 
   @override
@@ -3510,6 +3525,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get archiveEmpty => 'No archived items';
 
   @override
+  String get allArchivedTitle => 'All items archived';
+
+  @override
   String get restore => 'Restore';
 
   @override
@@ -4140,6 +4158,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get archiveEmpty => 'No archived items';
+
+  @override
+  String get allArchivedTitle => 'All items archived';
 
   @override
   String get restore => 'Restore';

@@ -354,6 +354,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get archiveEmpty => 'Ez dago elementu artxibaturik';
 
   @override
+  String get allArchivedTitle => 'Elementu guztiak artxibatu dira';
+
+  @override
   String get restore => 'Berreskuratu';
 
   @override

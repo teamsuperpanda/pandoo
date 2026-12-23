@@ -355,6 +355,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get archiveEmpty => 'Žádné archivované položky';
 
   @override
+  String get allArchivedTitle => 'Všechny položky jsou archivované';
+
+  @override
   String get restore => 'Obnovit';
 
   @override

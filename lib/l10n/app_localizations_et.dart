@@ -355,6 +355,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get archiveEmpty => 'Arhiveeritud üksusi pole';
 
   @override
+  String get allArchivedTitle => 'Kõik üksused on arhiveeritud';
+
+  @override
   String get restore => 'Taasta';
 
   @override

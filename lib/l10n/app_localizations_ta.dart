@@ -354,6 +354,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get archiveEmpty => 'காப்பகப்படுத்தப்பட்ட உருப்படிகள் இல்லை';
 
   @override
+  String get allArchivedTitle =>
+      'அனைத்து உருப்படிகளும் காப்பகப்படுத்தப்பட்டுள்ளன';
+
+  @override
   String get restore => 'மீட்டமை';
 
   @override

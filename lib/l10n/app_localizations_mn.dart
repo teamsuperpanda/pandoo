@@ -353,6 +353,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get archiveEmpty => 'Архивласан зүйл байхгүй';
 
   @override
+  String get allArchivedTitle => 'Бүх зүйл архивласан байна';
+
+  @override
   String get restore => 'Сэргээх';
 
   @override

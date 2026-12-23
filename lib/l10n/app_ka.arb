@@ -87,6 +87,7 @@
     "passphraseMismatch": "პაროლის ფრაზები არ ემთხვევა.",
     "archive": "არქივი",
     "archiveEmpty": "არქივში ელემენტები არ არის",
+    "allArchivedTitle": "ყველა ელემენტი დაარქივებულია",
     "restore": "აღდგენა",
     "permanentDelete": "სამუდამოდ წაშლა",
     "permanentDeleteConfirmation": "წაიშალოს \"{listTitle}\" სამუდამოდ? ამის გაუქმება შეუძლებელია.",

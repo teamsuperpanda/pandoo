@@ -354,6 +354,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get archiveEmpty => 'Ei arkistoituja kohteita';
 
   @override
+  String get allArchivedTitle => 'Kaikki kohteet on arkistoitu';
+
+  @override
   String get restore => 'Palauta';
 
   @override

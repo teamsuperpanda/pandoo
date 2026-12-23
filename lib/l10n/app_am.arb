@@ -87,6 +87,7 @@
     "passphraseMismatch": "የይለፍ ሐረጎቹ አይመሳሰሉም።",
     "archive": "መዝገብ",
     "archiveEmpty": "ምንም የተመዘገቡ ንጥሎች የሉም",
+    "allArchivedTitle": "ሁሉም ንጥሎች ተመዝግበዋል",
     "restore": "ወደነበረበት መልስ",
     "permanentDelete": "እስከመጨረሻ ሰርዝ",
     "permanentDeleteConfirmation": "\"{listTitle}\"ን እስከመጨረሻ መሰረዝ ይፈልጋሉ? ይህ መመለስ አይቻልም።",

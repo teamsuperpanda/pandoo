@@ -87,6 +87,7 @@
     "passphraseMismatch": "מילות הסיסמה אינן תואמות.",
     "archive": "ארכיון",
     "archiveEmpty": "אין פריטים בארכיון",
+    "allArchivedTitle": "כל הפריטים בארכיון",
     "restore": "שחזר",
     "permanentDelete": "מחיקה לצמיתות",
     "permanentDeleteConfirmation": "למחוק את \"{listTitle}\" לצמיתות? לא ניתן לבטל פעולה זו.",

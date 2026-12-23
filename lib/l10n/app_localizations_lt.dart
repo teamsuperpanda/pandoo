@@ -355,6 +355,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get archiveEmpty => 'Archyvuotų elementų nėra';
 
   @override
+  String get allArchivedTitle => 'Visi elementai archyvuoti';
+
+  @override
   String get restore => 'Atkurti';
 
   @override

@@ -352,6 +352,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get archiveEmpty => 'کوئی محفوظ شدہ آئٹم نہیں';
 
   @override
+  String get allArchivedTitle => 'تمام آئٹمز محفوظ ہیں';
+
+  @override
   String get restore => 'بحال کریں';
 
   @override

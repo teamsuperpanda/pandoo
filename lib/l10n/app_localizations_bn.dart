@@ -352,6 +352,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get archiveEmpty => 'কোনো আর্কাইভ করা আইটেম নেই';
 
   @override
+  String get allArchivedTitle => 'সব আইটেম আর্কাইভ করা হয়েছে';
+
+  @override
   String get restore => 'পুনরুদ্ধার করুন';
 
   @override

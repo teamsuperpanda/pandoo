@@ -353,6 +353,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get archiveEmpty => 'မော်ကွန်းတင်ထားသော အရာများ မရှိပါ';
 
   @override
+  String get allArchivedTitle => 'အရာများအားလုံး မော်ကွန်းတင်ထားပါသည်';
+
+  @override
   String get restore => 'ပြန်လည်ရယူရန်';
 
   @override

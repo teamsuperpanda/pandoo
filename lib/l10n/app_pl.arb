@@ -87,6 +87,7 @@
     "passphraseMismatch": "Frazy hasła nie są zgodne.",
     "archive": "Archiwum",
     "archiveEmpty": "Brak zarchiwizowanych elementów",
+    "allArchivedTitle": "Wszystkie elementy są zarchiwizowane",
     "restore": "Przywróć",
     "permanentDelete": "Usuń trwale",
     "permanentDeleteConfirmation": "Trwale usunąć \"{listTitle}\"? Tej operacji nie można cofnąć.",

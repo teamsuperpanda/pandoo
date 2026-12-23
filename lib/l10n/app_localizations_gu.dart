@@ -350,6 +350,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get archiveEmpty => 'કોઈ આર્કાઇવ કરેલ આઇટમ નથી';
 
   @override
+  String get allArchivedTitle => 'બધી આઇટમ્સ આર્કાઇવ કરેલી છે';
+
+  @override
   String get restore => 'પુનઃસ્થાપિત કરો';
 
   @override

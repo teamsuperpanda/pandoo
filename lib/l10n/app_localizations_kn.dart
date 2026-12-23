@@ -354,6 +354,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get archiveEmpty => 'ಆರ್ಕೈವ್ ಮಾಡಿದ ಐಟಂಗಳಿಲ್ಲ';
 
   @override
+  String get allArchivedTitle => 'ಎಲ್ಲಾ ಐಟಂಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ';
+
+  @override
   String get restore => 'ಮರುಸ್ಥಾಪಿಸಿ';
 
   @override

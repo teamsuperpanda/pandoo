@@ -351,6 +351,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get archiveEmpty => 'هیچ مورد بایگانی‌شده‌ای وجود ندارد';
 
   @override
+  String get allArchivedTitle => 'همه موارد بایگانیشدهاند';
+
+  @override
   String get restore => 'بازیابی';
 
   @override

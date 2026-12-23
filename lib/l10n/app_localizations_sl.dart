@@ -356,6 +356,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get archiveEmpty => 'Ni arhiviranih elementov';
 
   @override
+  String get allArchivedTitle => 'Vsi elementi so arhivirani';
+
+  @override
   String get restore => 'Obnovi';
 
   @override

@@ -804,6 +804,12 @@ abstract class AppLocalizations {
   /// **'No archived items'**
   String get archiveEmpty;
 
+  /// No description provided for @allArchivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All items archived'**
+  String get allArchivedTitle;
+
   /// No description provided for @restore.
   ///
   /// In en, this message translates to:

@@ -87,6 +87,7 @@
     "passphraseMismatch": "Parola ifadeleri eşleşmiyor.",
     "archive": "Arşiv",
     "archiveEmpty": "Arşivlenmiş öğe yok",
+    "allArchivedTitle": "Tüm öğeler arşivlendi",
     "restore": "Geri yükle",
     "permanentDelete": "Kalıcı olarak sil",
     "permanentDeleteConfirmation": "\"{listTitle}\" kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
