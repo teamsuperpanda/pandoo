@@ -641,6 +641,18 @@ abstract class AppLocalizations {
   /// **'That is not a Pandoo link'**
   String get deepLinkInvalid;
 
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @storageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage used'**
+  String get storageUsed;
+
   /// No description provided for @exportBackup.
   ///
   /// In en, this message translates to:
@@ -803,6 +815,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No archived items'**
   String get archiveEmpty;
+
+  /// No description provided for @allArchivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All items archived'**
+  String get allArchivedTitle;
 
   /// No description provided for @restore.
   ///

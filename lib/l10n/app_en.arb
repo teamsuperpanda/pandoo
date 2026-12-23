@@ -126,6 +126,8 @@
         }
     },
     "deepLinkInvalid": "That is not a Pandoo link",
+    "backup": "Backup",
+    "storageUsed": "Storage used",
     "exportBackup": "Export backup",
     "backupSavedTitle": "Backup saved",
     "backupSavedMessage": "Saved to {path}",
@@ -173,6 +175,7 @@
     "passphraseMismatch": "Passphrases do not match.",
     "archive": "Archive",
     "archiveEmpty": "No archived items",
+    "allArchivedTitle": "All items archived",
     "restore": "Restore",
     "permanentDelete": "Permanently Delete",
     "permanentDeleteConfirmation": "Permanently delete \"{listTitle}\"? This cannot be undone.",

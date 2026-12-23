@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/list_style.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -18,31 +20,29 @@ class SettingsThemeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsSection(
+      title: l10n.theme,
       children: [
-        SettingsSectionHeader(l10n.theme),
-        const SizedBox(height: 8),
-        Semantics(
-          child: DropdownButtonFormField<AppAccent>(
-            key: ValueKey('accent-${accent.name}'),
-            initialValue: accent,
-            isExpanded: true,
-            decoration: settingsFieldDecoration,
-            items: [
-              for (final option in AppAccent.values)
-                DropdownMenuItem(
-                  value: option,
-                  child: _AccentItem(
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.gapLg,
+            vertical: AppSpacing.gapMd,
+          ),
+          child: Center(
+            child: Wrap(
+              spacing: AppSpacing.gapXs,
+              runSpacing: AppSpacing.gapXs,
+              children: [
+                for (final option in AppAccent.values)
+                  _AccentSwatch(
+                    key: ValueKey('accent-${option.name}'),
                     accent: option,
                     label: _labelFor(l10n, option),
+                    selected: option == accent,
+                    onTap: () => onAccentChanged(option),
                   ),
-                ),
-            ],
-            onChanged: (selected) {
-              if (selected != null) onAccentChanged(selected);
-            },
+              ],
+            ),
           ),
         ),
       ],
@@ -59,24 +59,67 @@ String _labelFor(AppLocalizations l10n, AppAccent accent) {
   };
 }
 
-class _AccentItem extends StatelessWidget {
-  const _AccentItem({required this.accent, required this.label});
+class _AccentSwatch extends StatelessWidget {
+  const _AccentSwatch({
+    required this.accent,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    super.key,
+  });
 
   final AppAccent accent;
   final String label;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 16,
-          height: 16,
-          decoration: BoxDecoration(color: accent.seed, shape: BoxShape.circle),
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: 48,
+          child: Center(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: selected ? 42 : 36,
+              height: selected ? 42 : 36,
+              decoration: BoxDecoration(
+                color: accent.seed,
+                shape: BoxShape.circle,
+                boxShadow: selected
+                    ? [
+                        BoxShadow(
+                          color: accent.seed.withValues(alpha: 0.4),
+                          blurRadius: 8,
+                          spreadRadius: 2,
+                        ),
+                      ]
+                    : null,
+                border: selected
+                    ? Border.all(color: theme.colorScheme.onSurface, width: 2.5)
+                    : null,
+              ),
+              child: selected
+                  ? Icon(
+                      Icons.check,
+                      size: 20,
+                      color: listBadgeForeground(
+                        context,
+                        accent.seed.toARGB32(),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
         ),
-        const SizedBox(width: 8),
-        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
-      ],
+      ),
     );
   }
 }

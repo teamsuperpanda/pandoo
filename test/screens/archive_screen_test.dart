@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -26,6 +27,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text('No archived items'), findsOneWidget);
     });
 

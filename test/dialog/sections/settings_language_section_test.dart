@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/dialog/settings/language_picker_dialog.dart';
 import 'package:pandoo/dialog/settings/settings_language_section.dart';
 import 'package:pandoo/l10n/language_options.dart';
 
@@ -31,19 +32,19 @@ void main() {
     return tester.pumpWidget(
       wrapWithMaterialApp(
         Scaffold(
-          body: SingleChildScrollView(
-            child: SettingsLanguageSection(
-              options: options,
-              value: value,
-              onChanged: onChanged ?? (_) {},
-            ),
+          body: SettingsLanguageSection(
+            options: options,
+            value: value,
+            onChanged: onChanged ?? (_) {},
           ),
         ),
       ),
     );
   }
 
-  testWidgets('lists the options and reports the chosen tag', (tester) async {
+  testWidgets('shows the current language and opens the picker dialog', (
+    tester,
+  ) async {
     String? selected;
 
     await pumpSection(
@@ -53,12 +54,22 @@ void main() {
     );
 
     expect(find.text('Language'), findsOneWidget);
-    expect(find.byType(RadioListTile<String>), findsNWidgets(options.length));
+    expect(
+      tester.widget<Text>(find.byKey(const Key('currentLanguageName'))).data,
+      'System',
+    );
+    expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+
+    await tester.tap(find.byKey(const Key('currentLanguageName')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagePickerDialog), findsOneWidget);
 
     await tester.tap(find.text('Deutsch'));
     await tester.pumpAndSettle();
 
     expect(selected, 'de');
+    expect(find.byType(LanguagePickerDialog), findsNothing);
   });
 
   testWidgets('renders a regional tag as its own name', (tester) async {
@@ -70,40 +81,24 @@ void main() {
     );
   });
 
-  testWidgets('search narrows the list and reports an empty result', (
+  testWidgets('dismissing the picker leaves the language unchanged', (
     tester,
   ) async {
-    await pumpSection(tester, value: 'system');
+    var changed = false;
 
-    await tester.enterText(find.byKey(const Key('languageSearch')), 'deu');
-    await tester.pump();
-
-    expect(find.byType(RadioListTile<String>), findsOneWidget);
-    expect(find.text('Deutsch'), findsOneWidget);
-
-    await tester.enterText(find.byKey(const Key('languageSearch')), 'zzz');
-    await tester.pump();
-
-    expect(find.byType(RadioListTile<String>), findsNothing);
-    expect(find.text('No results'), findsOneWidget);
-  });
-
-  testWidgets('matches the English name and ignores accents', (tester) async {
-    await pumpSection(tester, value: 'system');
-
-    await tester.enterText(find.byKey(const Key('languageSearch')), 'German');
-    await tester.pump();
-
-    expect(find.text('Deutsch'), findsOneWidget);
-    expect(find.byType(RadioListTile<String>), findsOneWidget);
-
-    await tester.enterText(
-      find.byKey(const Key('languageSearch')),
-      'portugues',
+    await pumpSection(
+      tester,
+      value: 'system',
+      onChanged: (_) => changed = true,
     );
-    await tester.pump();
 
-    expect(find.text('Português (Brasil)'), findsOneWidget);
-    expect(find.byType(RadioListTile<String>), findsOneWidget);
+    await tester.tap(find.byKey(const Key('currentLanguageName')));
+    await tester.pumpAndSettle();
+
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagePickerDialog), findsNothing);
+    expect(changed, isFalse);
   });
 }

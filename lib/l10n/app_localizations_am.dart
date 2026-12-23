@@ -253,6 +253,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get deepLinkInvalid => 'ይህ የPandoo አገናኝ አይደለም';
 
   @override
+  String get backup => 'ምትኬ';
+
+  @override
+  String get storageUsed => 'የተጠቀመ ማከማቻ';
+
+  @override
   String get exportBackup => 'ምትኬ ላክ';
 
   @override
@@ -346,6 +352,9 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get archiveEmpty => 'ምንም የተመዘገቡ ንጥሎች የሉም';
+
+  @override
+  String get allArchivedTitle => 'ሁሉም ንጥሎች ተመዝግበዋል';
 
   @override
   String get restore => 'ወደነበረበት መልስ';

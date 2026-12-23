@@ -13,6 +13,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/ics_export.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 
@@ -135,10 +136,10 @@ class _TodayTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (entries.isEmpty) {
-      return _AgendaEmpty(
+      return EmptyState(
+        key: const Key('agendaEmptyToday'),
         icon: Icons.event_available,
-        message: context.l10n.nothingDueToday,
-        stateKey: const Key('agendaEmptyToday'),
+        title: context.l10n.nothingDueToday,
       );
     }
     return ContentWidth(
@@ -157,10 +158,10 @@ class _UpcomingTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (days.isEmpty) {
-      return _AgendaEmpty(
+      return EmptyState(
+        key: const Key('agendaEmptyUpcoming'),
         icon: Icons.event_note,
-        message: context.l10n.noUpcomingItems,
-        stateKey: const Key('agendaEmptyUpcoming'),
+        title: context.l10n.noUpcomingItems,
       );
     }
     final locale = Localizations.localeOf(context).toString();
@@ -228,41 +229,6 @@ class _AgendaTile extends StatelessWidget {
           builder: (context) =>
               DetailScreen(listTitle: entry.list.name, focusItemId: item.id),
           settings: RouteSettings(name: '/detail/${entry.list.name}'),
-        ),
-      ),
-    );
-  }
-}
-
-class _AgendaEmpty extends StatelessWidget {
-  const _AgendaEmpty({
-    required this.icon,
-    required this.message,
-    required this.stateKey,
-  });
-
-  final IconData icon;
-  final String message;
-  final Key stateKey;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      key: stateKey,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 48, color: theme.colorScheme.primary),
-            const SizedBox(height: 12),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge,
-            ),
-          ],
         ),
       ),
     );

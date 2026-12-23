@@ -4,6 +4,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/tag_list_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
+import 'package:pandoo/widgets/empty/empty_states.dart';
 
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
@@ -61,6 +62,8 @@ void main() {
       await pumpTags(tester);
 
       expect(find.byKey(const Key('noTagsYet')), findsOneWidget);
+      expect(find.byType(EmptyState), findsOneWidget);
+      expect(find.text('No tags yet'), findsOneWidget);
       expect(find.byType(ListTile), findsNothing);
     });
 
