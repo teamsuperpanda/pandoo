@@ -312,7 +312,7 @@ id, and the flight is skipped when the platform asks for reduced motion. A
 list with a custom icon or colour also shows a round badge on its card and in
 the detail app bar, flown between them by a second Hero tagged `<id>-icon`; an
 unstyled list renders no badge, so the default look is unchanged. The card menu
-and the create flow open `ListStyleDialog` to pick an icon, an emoji or one of
+opens `ListStyleDialog` to pick an icon, an emoji or one of
 the app accent colours, and the foreground of the badge is chosen from the
 colour's luminance so it stays readable in both themes.
 Settings open as a modal bottom sheet via `showModalBottomSheet`, not a
