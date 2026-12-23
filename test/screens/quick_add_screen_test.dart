@@ -39,6 +39,8 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('quickAddPreviewDue'))).data,
       allOf(contains('Dec 11'), contains('5:00')),
     );
+    expect(find.byIcon(Icons.calendar_today_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.event_outlined), findsNothing);
   });
 
   testWidgets('keeps the raw text and no date when nothing parses', (

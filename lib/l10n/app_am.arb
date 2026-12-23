@@ -16,7 +16,8 @@
     "cleanConfirmation": "ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን ማስወገድ?",
     "clean": "አጽዳ",
     "settings": "ቅንብሮች",
-    "theme": "ገጽታ",
+    "theme": "ገጽታ",    "toggleTheme": "ገጽታን ቀይር",
+
     "system": "ሲስተም",
     "light": "ብርሃን",
     "dark": "ጨለማ",

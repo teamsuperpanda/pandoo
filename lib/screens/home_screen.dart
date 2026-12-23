@@ -338,16 +338,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             listenable: ThemeController(),
             builder: (context, _) {
               final controller = ThemeController();
-              final label = controller.effectiveBrightness == Brightness.dark
-                  ? context.l10n.dark
-                  : context.l10n.light;
               return IconButton(
                 key: const Key('themeToggleButton'),
                 icon: Icon(
                   controller.icon,
                   color: theme.appBarTheme.foregroundColor,
                 ),
-                tooltip: label,
+                tooltip: context.l10n.toggleTheme,
                 onPressed: _toggleTheme,
               );
             },

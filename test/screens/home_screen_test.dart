@@ -240,16 +240,16 @@ void main() {
 
         final button = find.byKey(const Key('themeToggleButton'));
         expect(button, findsOneWidget);
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.light);
 
         await tester.tap(button);
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
-        expect(find.byIcon(Icons.light_mode), findsNothing);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsNothing);
         expect(appBrightness(tester), Brightness.dark);
       });
 
@@ -258,15 +258,15 @@ void main() {
         await tester.pumpWidget(buildApp());
         await tester.pump();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
 
         await tester.tap(find.byKey(const Key('themeToggleButton')));
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.light);
       });
 
@@ -277,14 +277,14 @@ void main() {
         await tester.pumpWidget(buildApp());
         await tester.pump();
 
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
 
         tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
       });
 
