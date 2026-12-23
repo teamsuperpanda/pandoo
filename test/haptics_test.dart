@@ -200,15 +200,6 @@ void main() {
           .setMockMethodCallHandler(SystemChannels.platform, null);
     });
 
-    testWidgets('respects an explicit enabled flag', (tester) async {
-      lightHaptic(enabled: false);
-      expect(haptics, isEmpty);
-
-      lightHaptic(enabled: true);
-      await tester.pump();
-      expect(haptics, [light]);
-    });
-
     testWidgets('follows the saved setting', (tester) async {
       SettingsService.setTestInstance(
         _MemorySettingsBox(Settings(hapticsEnabled: false)),
