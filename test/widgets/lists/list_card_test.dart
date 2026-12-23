@@ -36,10 +36,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Shopping'), findsOneWidget);
-      expect(find.text('0 / 1'), findsOneWidget);
+      expect(find.text('0 of 1 completed'), findsOneWidget);
     });
 
-    testWidgets('shows completed / total and the progress fraction', (
+    testWidgets('shows completed of total and the progress fraction', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -61,7 +61,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('3 / 7'), findsOneWidget);
+      expect(find.text('3 of 7 completed'), findsOneWidget);
       final bar = tester.widget<LinearProgressIndicator>(
         find.byType(LinearProgressIndicator),
       );
@@ -508,12 +508,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pinned'), findsOneWidget);
-      expect(find.text('0 / 1'), findsOneWidget);
+      expect(find.text('0 of 1 completed'), findsOneWidget);
     });
 
-    testWidgets('a zero-item list shows 0 / 0 with an empty bar', (
+    testWidgets('an empty list shows No items with an empty bar', (
       tester,
     ) async {
+      final handle = tester.ensureSemantics();
       await tester.pumpWidget(
         wrapWithMaterialApp(
           ListCard(
@@ -529,12 +530,57 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('0 / 0'), findsOneWidget);
+      expect(find.text('No items'), findsOneWidget);
+      expect(find.bySemanticsLabel('Empty. No items'), findsOneWidget);
 
       final bar = tester.widget<LinearProgressIndicator>(
         find.byType(LinearProgressIndicator),
       );
       expect(bar.value, 0);
+      handle.dispose();
+    });
+
+    testWidgets('an all-archived list shows its item count', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Column(
+            children: [
+              ListCard(
+                title: 'One',
+                itemCount: 0,
+                archivedCount: 1,
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 0,
+                pinned: false,
+              ),
+              ListCard(
+                title: 'Three',
+                itemCount: 0,
+                archivedCount: 3,
+                onTap: () {},
+                onDelete: () {},
+                onRename: (_) {},
+                index: 1,
+                pinned: false,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 item'), findsOneWidget);
+      expect(find.text('3 items'), findsOneWidget);
+      expect(find.bySemanticsLabel('One. 1 item'), findsOneWidget);
+      expect(find.bySemanticsLabel('Three. 3 items'), findsOneWidget);
+      final bars = tester.widgetList<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bars.every((bar) => bar.value == 0), isTrue);
+      handle.dispose();
     });
 
     testWidgets('swipe right pins the list', (tester) async {
