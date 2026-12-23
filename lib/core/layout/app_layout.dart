@@ -8,9 +8,9 @@ const double twoPaneBreakpoint = 840;
 const double listPaneWidth = 360;
 
 /// Width below which, or text scale above which, the home app bar moves the
-/// quick-add and settings actions into an overflow menu so the title keeps its
-/// room.
-const double compactAppBarWidth = 400;
+/// quick-add, What's new and settings actions into an overflow menu so the
+/// title keeps its room.
+const double compactAppBarWidth = 480;
 const double compactAppBarTextScale = 1.1;
 
 bool useCompactAppBar(BuildContext context) =>

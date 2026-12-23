@@ -159,6 +159,8 @@ void main() {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
 
+        expect(find.byKey(const Key('whatsNewButton')), findsNothing);
+
         await tester.tap(find.byKey(const Key('homeOverflowButton')));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
@@ -166,7 +168,20 @@ void main() {
         await tester.tap(find.byKey(const Key('homeOverflowWhatsNew')));
         await tester.pumpAndSettle();
 
-        expect(find.byType(WhatsNewDialog), findsOneWidget);
+        expect(find.byType(WhatsNewPage), findsOneWidget);
+        expect(find.text("What's new"), findsOneWidget);
+      });
+
+      testWidgets("exposes What's new in the wide app bar", (tester) async {
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.byKey(const Key('whatsNewButton')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('whatsNewButton')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(WhatsNewPage), findsOneWidget);
         expect(find.text("What's new"), findsOneWidget);
       });
 

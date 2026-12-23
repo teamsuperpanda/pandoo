@@ -108,12 +108,12 @@ void main() {
       await _tapSetting(tester, "What's new");
       await tester.pumpAndSettle();
 
-      expect(find.byType(WhatsNewDialog), findsOneWidget);
+      expect(find.byType(WhatsNewPage), findsOneWidget);
       expect(find.text('Version 3.0.0'), findsOneWidget);
 
-      await tester.tap(find.text('Close').last);
+      await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.byType(WhatsNewDialog), findsNothing);
+      expect(find.byType(WhatsNewPage), findsNothing);
     });
 
     testWidgets('tapping Export backup shares the file and shows success', (
