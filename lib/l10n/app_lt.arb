@@ -16,7 +16,8 @@
     "cleanConfirmation": "Pašalinti visus baigtus elementus iš šio sąrašo?",
     "clean": "Išvalyti",
     "settings": "Nustatymai",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Pakeisti temą",
+
     "system": "Sistema",
     "light": "Šviesus",
     "dark": "Tamsus",

@@ -63,6 +63,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get theme => 'Mövzu';
 
   @override
+  String get toggleTheme => 'Temayı dəyiş';
+
+  @override
   String get system => 'Sistem';
 
   @override

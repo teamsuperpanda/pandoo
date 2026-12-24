@@ -58,7 +58,7 @@ void main() {
 
       expect(controller.effectiveBrightness, Brightness.light);
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
     });
 
     testWidgets('follows system brightness at launch in dark', (tester) async {
@@ -67,7 +67,7 @@ void main() {
 
       expect(controller.effectiveBrightness, Brightness.dark);
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
     });
 
     testWidgets('follows system brightness live and notifies listeners', (
@@ -82,14 +82,14 @@ void main() {
 
       expect(controller.effectiveBrightness, Brightness.dark);
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
       expect(notifications, 1);
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
 
       expect(controller.effectiveBrightness, Brightness.light);
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
       expect(notifications, 2);
     });
 
@@ -104,14 +104,14 @@ void main() {
       controller.toggleTheme();
 
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
       expect(controller.themeMode, isNot(ThemeMode.system));
       expect(notifications, 1);
 
       controller.toggleTheme();
 
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
       expect(notifications, 2);
     });
 
@@ -123,7 +123,7 @@ void main() {
       controller.toggleTheme();
 
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
     });
 
     testWidgets('a session override holds while the system changes', (
@@ -136,11 +136,11 @@ void main() {
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
     });
 
     testWidgets('override is session-only and a new launch follows system', (
@@ -155,7 +155,7 @@ void main() {
       controller.resetForTest();
 
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
     });
 
     testWidgets('adopts a saved dark choice over a light system', (
@@ -170,7 +170,7 @@ void main() {
 
       expect(controller.effectiveBrightness, Brightness.dark);
       expect(controller.themeMode, ThemeMode.dark);
-      expect(controller.icon, Icons.dark_mode);
+      expect(controller.icon, Icons.nightlight_round);
       expect(notifications, 1);
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
@@ -187,7 +187,7 @@ void main() {
 
       expect(controller.effectiveBrightness, Brightness.light);
       expect(controller.themeMode, ThemeMode.light);
-      expect(controller.icon, Icons.light_mode);
+      expect(controller.icon, Icons.wb_sunny_outlined);
     });
 
     testWidgets('null or system saved choice keeps following the system', (

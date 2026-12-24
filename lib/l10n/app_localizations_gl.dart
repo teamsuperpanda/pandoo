@@ -63,6 +63,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Cambiar o tema';
+
+  @override
   String get system => 'Sistema';
 
   @override
