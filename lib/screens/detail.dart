@@ -32,6 +32,7 @@ import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 import 'package:pandoo/widgets/shared/list_icon_badge.dart';
+import 'package:pandoo/widgets/shared/popup_menu_label.dart';
 
 /// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
 /// label rather than per row per frame.
@@ -294,24 +295,39 @@ class _DetailScreenState extends State<DetailScreen> {
             CheckedPopupMenuItem<void>(
               checked: _sortByDueDate,
               onTap: _toggleSortByDueDate,
-              child: Text(context.l10n.sortByDueDate),
+              child: PopupMenuLabel(
+                icon: Icons.event_outlined,
+                label: context.l10n.sortByDueDate,
+              ),
             ),
             CheckedPopupMenuItem<void>(
               checked: _sortByPriority,
               onTap: _toggleSortByPriority,
-              child: Text(context.l10n.sortByPriority),
+              child: PopupMenuLabel(
+                icon: Icons.flag_outlined,
+                label: context.l10n.sortByPriority,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_exportCsv()),
-              child: Text(context.l10n.exportCsv),
+              child: PopupMenuLabel(
+                icon: Icons.file_download_outlined,
+                label: context.l10n.exportCsv,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_openTags()),
-              child: Text(context.l10n.tags),
+              child: PopupMenuLabel(
+                icon: Icons.sell_outlined,
+                label: context.l10n.tags,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_openArchive()),
-              child: Text(context.l10n.archive),
+              child: PopupMenuLabel(
+                icon: Icons.archive_outlined,
+                label: context.l10n.archive,
+              ),
             ),
           ],
         ),
