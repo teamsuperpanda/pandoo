@@ -8,6 +8,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
+import 'package:pandoo/core/action_icons.dart';
 import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/priority.dart';
@@ -1219,7 +1220,7 @@ class _TodoListViewState extends State<_TodoListView> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(l10n.completeOnlyItem),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(l10n.completeSubtasksAll),
           ),
@@ -1364,11 +1365,10 @@ class _TodoListViewState extends State<_TodoListView> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(l10n.cancel),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
             ),
             child: Text(l10n.delete),
           ),
@@ -1887,11 +1887,10 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 onPressed: () => Navigator.pop(context, false),
                 child: Text(context.l10n.cancel),
               ),
-              FilledButton(
+              TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                style: FilledButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
                 ),
                 child: Text(context.l10n.delete),
               ),
@@ -1982,7 +1981,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 ListenableBuilder(
                   listenable: _controller,
                   builder: (context, _) => IconButton(
-                    icon: const Icon(Icons.check),
+                    icon: const Icon(ActionIcons.save),
                     tooltip: localizations.saveButtonLabel,
                     onPressed: _isValid(_controller.text.trim())
                         ? () => unawaited(_save())
@@ -1997,7 +1996,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
                   child: TextButton.icon(
                     key: Key('dueDateButton-${widget.itemId}'),
                     onPressed: () => unawaited(_pickDueDate()),
-                    icon: const Icon(Icons.event),
+                    icon: const Icon(ActionIcons.date),
                     label: Text(
                       widget.dueDate == null
                           ? l10n.dueDate
@@ -2018,7 +2017,7 @@ class _TodoItemTileState extends State<_TodoItemTile>
                 if (widget.dueDate != null) ...[
                   IconButton(
                     key: Key('dueTimeButton-${widget.itemId}'),
-                    icon: const Icon(Icons.schedule),
+                    icon: const Icon(ActionIcons.time),
                     tooltip: l10n.dueTime,
                     onPressed: () => unawaited(_pickDueTime()),
                   ),

@@ -16,7 +16,8 @@
     "cleanConfirmation": "Usunąć wszystkie ukończone elementy z tej listy?",
     "clean": "Wyczyść",
     "settings": "Ustawienia",
-    "theme": "Motyw",
+    "theme": "Motyw",    "toggleTheme": "Zmień motyw",
+
     "system": "System",
     "light": "Jasny",
     "dark": "Ciemny",

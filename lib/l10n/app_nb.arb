@@ -16,7 +16,8 @@
     "cleanConfirmation": "Fjerne alle fullførte elementer fra denne listen?",
     "clean": "Fjern",
     "settings": "Innstillinger",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Bytt tema",
+
     "system": "System",
     "light": "Lys",
     "dark": "Mørk",

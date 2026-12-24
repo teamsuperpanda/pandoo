@@ -16,7 +16,8 @@
     "cleanConfirmation": "Rimuovere tutti gli elementi completati da questa lista?",
     "clean": "Pulisci",
     "settings": "Impostazioni",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Cambia tema",
+
     "system": "Sistema",
     "light": "Chiaro",
     "dark": "Scuro",

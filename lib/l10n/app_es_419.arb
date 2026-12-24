@@ -16,7 +16,8 @@
     "cleanConfirmation": "¿Eliminar todos los elementos completados de esta lista?",
     "clean": "Limpiar",
     "settings": "Configuración",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Cambiar tema",
+
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro",

@@ -16,7 +16,8 @@
     "cleanConfirmation": "Eliminați toate elementele completate din această listă?",
     "clean": "Curăță",
     "settings": "Setări",
-    "theme": "Temă",
+    "theme": "Temă",    "toggleTheme": "Schimbă tema",
+
     "system": "Sistem",
     "light": "Luminos",
     "dark": "Întunecat",

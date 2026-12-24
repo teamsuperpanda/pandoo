@@ -63,6 +63,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get theme => 'အပြင်အဆင်';
 
   @override
+  String get toggleTheme => 'အပြင်အဆင် ပြောင်းရန်';
+
+  @override
   String get system => 'စနစ်';
 
   @override

@@ -16,7 +16,8 @@
     "cleanConfirmation": "Törli az összes befejezett elemet ebből a listából?",
     "clean": "Törlés",
     "settings": "Beállítások",
-    "theme": "Téma",
+    "theme": "Téma",    "toggleTheme": "Téma váltása",
+
     "system": "Rendszer",
     "light": "Világos",
     "dark": "Sötét",

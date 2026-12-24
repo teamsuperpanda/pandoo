@@ -311,6 +311,12 @@ abstract class AppLocalizations {
   /// **'Theme color'**
   String get theme;
 
+  /// No description provided for @toggleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle theme'**
+  String get toggleTheme;
+
   /// No description provided for @system.
   ///
   /// In en, this message translates to:

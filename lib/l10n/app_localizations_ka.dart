@@ -63,6 +63,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get theme => 'თემა';
 
   @override
+  String get toggleTheme => 'თემის შეცვლა';
+
+  @override
   String get system => 'სისტემა';
 
   @override

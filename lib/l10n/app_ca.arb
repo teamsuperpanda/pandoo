@@ -16,7 +16,8 @@
     "cleanConfirmation": "Eliminar tots els elements completats d'aquesta llista?",
     "clean": "Netejar",
     "settings": "Configuració",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Canvia el tema",
+
     "system": "Sistema",
     "light": "Clar",
     "dark": "Fosc",

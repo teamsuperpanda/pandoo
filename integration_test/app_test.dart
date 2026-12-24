@@ -133,7 +133,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(AlertDialog),
-        matching: find.byType(FilledButton),
+        matching: find.widgetWithText(TextButton, 'Add new list...'),
       ),
     );
     await pumpUntilVisible(
@@ -265,7 +265,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(AlertDialog),
-        matching: find.byType(FilledButton),
+        matching: find.widgetWithText(TextButton, 'Delete'),
       ),
     );
     await pumpUntilGone(

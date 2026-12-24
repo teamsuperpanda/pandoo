@@ -16,7 +16,8 @@
     "cleanConfirmation": "Alisin lahat ng nakumpletong item mula sa listahang ito?",
     "clean": "Linisin",
     "settings": "Mga Setting",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Ilipat ang tema",
+
     "system": "System",
     "light": "Maliwanag",
     "dark": "Madilim",

@@ -16,7 +16,8 @@
     "cleanConfirmation": "Bu listeden tüm tamamlanan öğeleri kaldır?",
     "clean": "Temizle",
     "settings": "Ayarlar",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Temayı değiştir",
+
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu",

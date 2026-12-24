@@ -63,6 +63,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get theme => 'Téma';
 
   @override
+  String get toggleTheme => 'Prepnúť motív';
+
+  @override
   String get system => 'Systém';
 
   @override
