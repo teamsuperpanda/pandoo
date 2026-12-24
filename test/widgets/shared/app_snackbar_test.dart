@@ -97,4 +97,32 @@ void main() {
 
     expect(undone, isTrue);
   });
+
+  testWidgets('renders custom content with the shared duration', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _trigger(
+        (context) => showAppSnackBar(
+          context,
+          content: const Row(
+            children: [
+              Expanded(child: Text('Completed items archived')),
+              TextButton(onPressed: null, child: Text('Show archived')),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('show'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Completed items archived'), findsOneWidget);
+    expect(find.text('Show archived'), findsOneWidget);
+    expect(
+      tester.widget<SnackBar>(find.byType(SnackBar)).duration,
+      const Duration(seconds: 5),
+    );
+  });
 }

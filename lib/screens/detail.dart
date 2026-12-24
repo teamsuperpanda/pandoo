@@ -523,55 +523,49 @@ class _DetailScreenState extends State<DetailScreen> {
     if (!context.mounted || archived.isEmpty) return;
 
     final l10n = context.l10n;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 5),
-          content: Row(
-            children: [
-              Expanded(child: Text(l10n.completedItemsArchived)),
-              Flexible(
-                child: TextButton(
-                  onPressed: () {
-                    if (!mounted) return;
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                    unawaited(_openArchive());
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: Theme.of(
-                      context,
-                    ).colorScheme.inversePrimary,
-                  ),
-                  child: Text(l10n.showArchived, textAlign: TextAlign.end),
-                ),
+    showAppSnackBar(
+      context,
+      content: Row(
+        children: [
+          Expanded(child: Text(l10n.completedItemsArchived)),
+          Flexible(
+            child: TextButton(
+              onPressed: () {
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                unawaited(_openArchive());
+              },
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.inversePrimary,
               ),
-            ],
+              child: Text(l10n.showArchived, textAlign: TextAlign.end),
+            ),
           ),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () async {
-              for (final item in archived) {
-                final result = await storage.setItemArchived(
-                  _currentListTitle,
-                  item.id,
-                  archived: false,
+        ],
+      ),
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          for (final item in archived) {
+            final result = await storage.setItemArchived(
+              _currentListTitle,
+              item.id,
+              archived: false,
+            );
+            if (result is StorageFailure) {
+              if (context.mounted) {
+                showErrorSnackBar(
+                  context,
+                  message: context.l10n.storageErrorMessage,
                 );
-                if (result is StorageFailure) {
-                  if (context.mounted) {
-                    showErrorSnackBar(
-                      context,
-                      message: context.l10n.storageErrorMessage,
-                    );
-                  }
-                  return;
-                }
               }
-              if (mounted) setState(() {});
-            },
-          ),
-        ),
-      );
+              return;
+            }
+          }
+          if (mounted) setState(() {});
+        },
+      ),
+    );
   }
 
   Future<void> _showRenameDialog(BuildContext context) async {
