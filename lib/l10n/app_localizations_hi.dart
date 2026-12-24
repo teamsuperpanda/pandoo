@@ -62,6 +62,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get theme => 'थीम';
 
   @override
+  String get toggleTheme => 'थीम बदलें';
+
+  @override
   String get system => 'सिस्टम';
 
   @override

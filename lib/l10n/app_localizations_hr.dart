@@ -62,6 +62,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Promijeni temu';
+
+  @override
   String get system => 'Sustav';
 
   @override
