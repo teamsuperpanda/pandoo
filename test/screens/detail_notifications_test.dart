@@ -84,7 +84,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -108,7 +108,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -132,7 +132,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -158,7 +158,7 @@ void main() {
       await pumpDetail(tester);
 
       Future<void> giveTime(TodoItem target) async {
-        await tester.longPress(find.text(target.text));
+        await tester.tap(find.text(target.text));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(Key('dueTimeButton-${target.id}')));
         await tester.pumpAndSettle();
