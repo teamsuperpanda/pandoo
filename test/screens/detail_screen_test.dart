@@ -707,6 +707,10 @@ void main() {
       );
       expect(rows.hasFlag(SemanticsFlag.hasCheckedState), isFalse);
       expect(rows.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      expect(
+        rows.getSemanticsData().hasAction(SemanticsAction.longPress),
+        isTrue,
+      );
       handle.dispose();
     });
 
@@ -757,6 +761,29 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(ListTile));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+    });
+
+    testWidgets('long-pressing a row opens the editor without completing', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.byType(ListTile));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
@@ -2977,6 +3004,35 @@ void main() {
         findsOneWidget,
       );
       handle.dispose();
+    });
+
+    testWidgets('a queued tap does not reopen a completed repeating item', (
+      tester,
+    ) async {
+      final item = TodoItem(
+        id: 'water',
+        text: 'Water the plants',
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Water the plants'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items, hasLength(2));
+      expect(items.where((entry) => !entry.isCompleted), hasLength(1));
+      expect(
+        items.firstWhere((entry) => entry.id == 'water').isCompleted,
+        isTrue,
+      );
     });
 
     testWidgets('a completed item hides the repeat control', (tester) async {

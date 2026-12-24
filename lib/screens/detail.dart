@@ -1250,7 +1250,10 @@ class _TodoListViewState extends State<_TodoListView> {
       completed: true,
       includeChildren: includeChildren,
     );
-    return (saved: saved, replayQueued: saved && openChildren.isEmpty);
+    return (
+      saved: saved,
+      replayQueued: saved && openChildren.isEmpty && !item.isRecurring,
+    );
   }
 
   /// Asks how far a completion reaches. Null means the user cancelled.
@@ -2215,6 +2218,7 @@ class _TodoItemTileState extends State<_TodoItemTile> {
             if (showNote) widget.note else l10n.note,
         ].join(', '),
         onTap: _startEditing,
+        onLongPress: _startEditing,
         customSemanticsActions: {
           if (widget.note.isNotEmpty)
             CustomSemanticsAction(
@@ -2232,6 +2236,7 @@ class _TodoItemTileState extends State<_TodoItemTile> {
                 : EdgeInsets.zero,
             child: ListTile(
               onTap: _startEditing,
+              onLongPress: _startEditing,
               leading: Checkbox(
                 value: completed,
                 semanticLabel: completed
