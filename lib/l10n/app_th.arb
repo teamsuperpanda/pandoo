@@ -16,7 +16,8 @@
     "cleanConfirmation": "ลบรายการที่เสร็จสิ้นทั้งหมดจากรายการนี้?",
     "clean": "ล้าง",
     "settings": "การตั้งค่า",
-    "theme": "ธีม",
+    "theme": "ธีม",    "toggleTheme": "สลับธีม",
+
     "system": "ระบบ",
     "light": "สว่าง",
     "dark": "มืด",
