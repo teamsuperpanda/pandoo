@@ -116,7 +116,10 @@ void main() {
       StorageService().getList('Alpha')!.items.single.text,
       hasLength(TodoItem.maxTextLength),
     );
-    expect(find.text('Could not save'), findsNothing);
+    expect(
+      find.text('The change could not be saved. Try again.'),
+      findsNothing,
+    );
   });
 
   testWidgets('cannot save more than the item limit', (tester) async {
@@ -146,7 +149,10 @@ void main() {
     await tester.tap(find.byKey(const Key('quickAddSave')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Could not save'), findsOneWidget);
+    expect(
+      find.text('The change could not be saved. Try again.'),
+      findsOneWidget,
+    );
     expect(find.byType(QuickAddScreen), findsOneWidget);
   });
 

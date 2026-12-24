@@ -52,14 +52,11 @@ class DeepLinkService {
 
     switch (parseDeepLink(uri)) {
       case null:
-        _showMessage(l10n.deepLinkNotFoundTitle, l10n.deepLinkInvalid);
+        _showMessage(l10n.deepLinkInvalid);
       case OpenListLink(:final listName):
         final list = findListByName(lists, listName);
         if (list == null) {
-          _showMessage(
-            l10n.deepLinkNotFoundTitle,
-            l10n.deepLinkListNotFound(listName),
-          );
+          _showMessage(l10n.deepLinkListNotFound(listName));
           return;
         }
         _openList(navigator, list.name);
@@ -80,22 +77,19 @@ class DeepLinkService {
           completed: true,
         );
         if (result is StorageFailure) {
-          _showMessage(l10n.storageErrorTitle, l10n.storageErrorMessage);
+          _showMessage(l10n.storageErrorMessage);
           return;
         }
         _openList(navigator, list.name);
       case AddItemLink(:final listName, :final text):
         final list = findListByName(lists, listName);
         if (list == null) {
-          _showMessage(
-            l10n.deepLinkNotFoundTitle,
-            l10n.deepLinkListNotFound(listName),
-          );
+          _showMessage(l10n.deepLinkListNotFound(listName));
           return;
         }
         final result = await storage.addItemToList(list.name, text);
         if (result is StorageFailure) {
-          _showMessage(l10n.storageErrorTitle, l10n.storageErrorMessage);
+          _showMessage(l10n.storageErrorMessage);
           return;
         }
         _openList(navigator, list.name);
@@ -129,10 +123,7 @@ class DeepLinkService {
     if (list != null && list.items.any((item) => item.id == itemId)) {
       return true;
     }
-    _showMessage(
-      l10n.deepLinkNotFoundTitle,
-      l10n.deepLinkItemNotFound(requestedName),
-    );
+    _showMessage(l10n.deepLinkItemNotFound(requestedName));
     return false;
   }
 
@@ -146,9 +137,9 @@ class DeepLinkService {
       );
   }
 
-  void _showMessage(String title, String message) {
+  void _showMessage(String message) {
     final context = navigatorKey.currentContext;
     if (context == null) return;
-    showErrorSnackBar(context, title: title, message: message);
+    showErrorSnackBar(context, message: message);
   }
 }

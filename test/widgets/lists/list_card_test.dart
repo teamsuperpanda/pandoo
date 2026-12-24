@@ -710,7 +710,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(dismissed, isFalse);
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('swipe left asks for confirmation before deleting', (

@@ -114,16 +114,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
-  void _showSnackBar({
-    required String title,
-    required String message,
-    bool isError = false,
-  }) {
+  void _showSnackBar({required String message, bool isError = false}) {
     _messengerKey.currentState
       ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        appSnackBar(context, title: title, message: message, isError: isError),
-      );
+      ..showSnackBar(appSnackBar(context, message: message, isError: isError));
   }
 
   /// Maps the stored locale to a tag the picker offers. A locale this build no
@@ -146,11 +140,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       debugPrint('SettingsScreen failed to save: $error');
       if (!mounted) return;
       revert();
-      _showSnackBar(
-        isError: true,
-        title: context.l10n.settingsErrorTitle,
-        message: context.l10n.settingsErrorMessage,
-      );
+      _showSnackBar(isError: true, message: context.l10n.settingsErrorMessage);
     }
   }
 
@@ -323,7 +313,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       final backup = result.preImportBackup;
       if (backup != null) {
-        message = '$message\n${l10n.backupSavedMessage(backup.path)}';
+        message = '$message ${l10n.backupSavedMessage(backup.path)}';
         try {
           await (widget.shareBackup ?? shareBackupFile)(backup);
         } on Object catch (error) {

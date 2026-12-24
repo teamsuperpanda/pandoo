@@ -267,7 +267,7 @@ void main() {
       expect(shared, [file]);
       expect(file.readAsStringSync(), contains('UID:milk@pandoo'));
       expect(file.readAsStringSync(), contains('UID:eggs@pandoo'));
-      expect(find.text('Export calendar'), findsOneWidget);
+      expect(find.text('Saved to ${file.path}'), findsOneWidget);
     });
 
     testWidgets('a failed export reports it instead of sharing', (

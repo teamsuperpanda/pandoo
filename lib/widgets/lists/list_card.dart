@@ -199,7 +199,6 @@ class ListCard extends StatelessWidget {
           if (context.mounted) {
             showErrorSnackBar(
               context,
-              title: context.l10n.storageErrorTitle,
               message: context.l10n.storageErrorMessage,
             );
           }
@@ -338,7 +337,6 @@ class ListCard extends StatelessWidget {
                           if (context.mounted) {
                             showErrorSnackBar(
                               context,
-                              title: context.l10n.storageErrorTitle,
                               message: context.l10n.storageErrorMessage,
                             );
                           }

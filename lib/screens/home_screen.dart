@@ -168,17 +168,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     if (!mounted) return;
     switch (result) {
       case StorageFailure():
-        showErrorSnackBar(
-          context,
-          title: l10n.storageErrorTitle,
-          message: l10n.storageErrorMessage,
-        );
+        showErrorSnackBar(context, message: l10n.storageErrorMessage);
       case StorageRejected():
-        showErrorSnackBar(
-          context,
-          title: l10n.listExists,
-          message: l10n.listExistsMessage(name),
-        );
+        showErrorSnackBar(context, message: l10n.listExistsMessage(name));
       case StorageSuccess():
         await _dismissOnboarding();
         lightHaptic();
@@ -197,16 +189,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       if (!mounted) return;
       switch (result) {
         case StorageFailure():
-          showErrorSnackBar(
-            context,
-            title: l10n.storageErrorTitle,
-            message: l10n.storageErrorMessage,
-          );
+          showErrorSnackBar(context, message: l10n.storageErrorMessage);
           return;
         case StorageRejected():
           showErrorSnackBar(
             context,
-            title: l10n.listExists,
             message: l10n.listExistsMessage(l10n.sampleListName),
           );
           return;
@@ -603,9 +590,7 @@ class _UnreadableRecordsBannerState extends State<_UnreadableRecordsBanner> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppSnackBar(context, message: message);
   }
 
   @override
