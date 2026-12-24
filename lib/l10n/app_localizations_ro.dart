@@ -659,4 +659,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get whatsNew => 'Ce este nou';
+
+  @override
+  String get copyLink => 'Copiază linkul';
+
+  @override
+  String get linkCopied => 'Link copiat';
+
+  @override
+  String get linkCopyFailed => 'Linkul nu a putut fi copiat';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

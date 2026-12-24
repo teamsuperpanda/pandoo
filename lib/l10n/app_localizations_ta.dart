@@ -656,4 +656,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get whatsNew => 'புதிதாக என்ன';
+
+  @override
+  String get copyLink => 'இணைப்பை நகலெடு';
+
+  @override
+  String get linkCopied => 'இணைப்பு நகலெடுக்கப்பட்டது';
+
+  @override
+  String get linkCopyFailed => 'இணைப்பை நகலெடுக்க முடியவில்லை';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -652,4 +652,19 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get whatsNew => 'Шта је ново';
+
+  @override
+  String get copyLink => 'Копирај везу';
+
+  @override
+  String get linkCopied => 'Веза је копирана';
+
+  @override
+  String get linkCopyFailed => 'Није могуће копирати везу';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

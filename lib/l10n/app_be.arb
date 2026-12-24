@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Кожны тыдзень} other{Кожныя {count} тыдняў}}",
     "repeatEveryMonths": "{count, plural, =1{Кожны месяц} other{Кожныя {count} месяцаў}}",
     "repeatEveryYears": "{count, plural, =1{Кожны год} other{Кожныя {count} гадоў}}",
-    "whatsNew": "Што новага"
+    "whatsNew": "Што новага",
+    "copyLink": "Скапіраваць спасылку",
+    "linkCopied": "Спасылка скапіравана",
+    "linkCopyFailed": "Не ўдалося скапіраваць спасылку",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

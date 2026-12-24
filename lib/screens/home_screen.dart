@@ -121,12 +121,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   void _openWhatsNew() {
-    unawaited(
-      showDialog<void>(
-        context: context,
-        builder: (context) => const WhatsNewDialog(),
-      ),
-    );
+    unawaited(showWhatsNew(context));
   }
 
   void _openQuickAdd() {
@@ -335,6 +330,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             onPressed: _openSearch,
           ),
         ),
+        if (!isCompactAppBar)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: IconButton(
+              key: const Key('whatsNewButton'),
+              icon: Icon(
+                Icons.campaign_outlined,
+                color: theme.appBarTheme.foregroundColor,
+              ),
+              tooltip: context.l10n.whatsNew,
+              onPressed: _openWhatsNew,
+            ),
+          ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
           child: ListenableBuilder(

@@ -650,4 +650,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get whatsNew => 'Hva er nytt';
+
+  @override
+  String get copyLink => 'Kopier lenke';
+
+  @override
+  String get linkCopied => 'Lenke kopiert';
+
+  @override
+  String get linkCopyFailed => 'Kunne ikke kopiere lenken';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

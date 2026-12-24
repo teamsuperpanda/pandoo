@@ -8,12 +8,14 @@ const double twoPaneBreakpoint = 840;
 const double listPaneWidth = 360;
 
 /// Width below which, or text scale above which, the home app bar moves the
-/// quick-add and agenda actions into an overflow menu so the title and the
-/// pinned settings action keep their room.
-const double compactAppBarWidth = 400;
+/// quick-add, agenda and What's new actions into an overflow menu so the
+/// title and the pinned settings action keep their room. The two-pane home
+/// app bar is [listPaneWidth] wide, so it is always compact.
+const double compactAppBarWidth = 480;
 const double compactAppBarTextScale = 1.1;
 
 bool useCompactAppBar(BuildContext context) =>
+    isTwoPane(context) ||
     MediaQuery.sizeOf(context).width < compactAppBarWidth ||
     MediaQuery.textScalerOf(context).scale(1) > compactAppBarTextScale;
 

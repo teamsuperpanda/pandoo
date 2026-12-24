@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{매주} other{{count}주마다}}",
     "repeatEveryMonths": "{count, plural, =1{매월} other{{count}개월마다}}",
     "repeatEveryYears": "{count, plural, =1{매년} other{{count}년마다}}",
-    "whatsNew": "새로운 기능"
+    "whatsNew": "새로운 기능",
+    "copyLink": "링크 복사",
+    "linkCopied": "링크가 복사됨",
+    "linkCopyFailed": "링크를 복사할 수 없음",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

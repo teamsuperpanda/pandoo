@@ -650,4 +650,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get whatsNew => 'Apa yang baharu';
+
+  @override
+  String get copyLink => 'Salin pautan';
+
+  @override
+  String get linkCopied => 'Pautan disalin';
+
+  @override
+  String get linkCopyFailed => 'Tidak dapat menyalin pautan';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

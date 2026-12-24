@@ -311,5 +311,10 @@
             }
         }
     },
-    "whatsNew": "What's new"
+    "whatsNew": "What's new",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkCopyFailed": "Could not copy the link",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

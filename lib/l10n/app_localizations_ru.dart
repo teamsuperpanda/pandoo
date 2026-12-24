@@ -661,4 +661,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whatsNew => 'Что нового';
+
+  @override
+  String get copyLink => 'Копировать ссылку';
+
+  @override
+  String get linkCopied => 'Ссылка скопирована';
+
+  @override
+  String get linkCopyFailed => 'Не удалось скопировать ссылку';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -377,12 +377,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       promptForNotificationPermission(context, offerExact: true);
 
   void _openWhatsNew() {
-    unawaited(
-      showDialog<void>(
-        context: context,
-        builder: (context) => const WhatsNewDialog(),
-      ),
-    );
+    unawaited(showWhatsNew(context));
   }
 
   void _openAbout() {

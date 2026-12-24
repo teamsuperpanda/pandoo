@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Ամեն շաբաթ} other{Ամեն {count} շաբաթը}}",
     "repeatEveryMonths": "{count, plural, =1{Ամեն ամիս} other{Ամեն {count} ամիսը}}",
     "repeatEveryYears": "{count, plural, =1{Ամեն տարի} other{Ամեն {count} տարին}}",
-    "whatsNew": "Ինչ նոր կա"
+    "whatsNew": "Ինչ նոր կա",
+    "copyLink": "Պատճենել հղումը",
+    "linkCopied": "Հղումը պատճենվեց",
+    "linkCopyFailed": "Չհաջողվեց պատճենել հղումը",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

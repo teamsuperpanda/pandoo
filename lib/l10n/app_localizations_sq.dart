@@ -652,4 +652,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get whatsNew => 'Çfarë ka të re';
+
+  @override
+  String get copyLink => 'Kopjo lidhjen';
+
+  @override
+  String get linkCopied => 'Lidhja u kopjua';
+
+  @override
+  String get linkCopyFailed => 'Lidhja nuk u kopjua';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

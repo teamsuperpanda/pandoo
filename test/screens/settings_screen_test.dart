@@ -111,7 +111,7 @@ void main() {
       expect(find.byType(WhatsNewDialog), findsOneWidget);
       expect(find.text('Version 3.0.0'), findsOneWidget);
 
-      await tester.tap(find.text('Close').last);
+      await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
       expect(find.byType(WhatsNewDialog), findsNothing);
     });
