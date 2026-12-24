@@ -120,7 +120,7 @@ class _RecurrenceDialogState extends State<RecurrenceDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        FilledButton(onPressed: _submit, child: Text(l10n.save)),
+        TextButton(onPressed: _submit, child: Text(l10n.save)),
       ],
       actionsPadding: const EdgeInsets.all(16),
     );

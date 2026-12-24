@@ -640,7 +640,12 @@ so it has nothing to rewrite either. Version 12 added the repeat rule fields,
 which decode as no repeat when absent, so it has nothing to rewrite. Version 13
 retired `Settings.theme`: the adapter still reads legacy field 1 so the saved
 light/dark choice is honored at launch until the user changes it, and writes
-keep a `ThemeMode.system` placeholder, so it has nothing to rewrite.
+keep a `ThemeMode.system` placeholder, so it has nothing to rewrite. Version 14
+sets `Settings.onboardingDismissed` for an existing install (one whose settings
+box already holds a record) so an upgraded user with no lists skips the
+first-run screen, while a fresh install keeps the default false. It opens the
+settings box through `SettingsService.openBox`, which registers the settings
+adapters before `SettingsService.init` runs.
 
 Rules for changing a model:
 

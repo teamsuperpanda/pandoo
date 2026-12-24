@@ -165,7 +165,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), 'Mine');
-      await tester.tap(find.widgetWithText(FilledButton, 'Add new list...'));
+      await tester.tap(find.widgetWithText(TextButton, 'Add new list...'));
       await settle(tester);
 
       expect(find.text('Customize list'), findsNothing);
