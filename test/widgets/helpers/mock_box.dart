@@ -16,6 +16,10 @@ class MockBox extends Fake implements Box<ListModel> {
   late final _MockValueListenable _listenable;
   Error? putError;
   Error? deleteError;
+
+  /// Holds every [put] until completed, to exercise writes still in flight.
+  Completer<void>? putGate;
+
   dynamic putErrorKey;
   dynamic deleteErrorKey;
 
@@ -26,6 +30,8 @@ class MockBox extends Fake implements Box<ListModel> {
 
   @override
   Future<void> put(dynamic key, ListModel value) async {
+    final gate = putGate;
+    if (gate != null) await gate.future;
     _throwIfPutFails(key);
     _store[key] = value;
     _listenable.notifyListeners();
