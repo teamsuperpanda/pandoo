@@ -16,7 +16,8 @@
     "cleanConfirmation": "Supprimer tous les éléments terminés de cette liste?",
     "clean": "Nettoyer",
     "settings": "Paramètres",
-    "theme": "Thème",
+    "theme": "Thème",    "toggleTheme": "Changer le thème",
+
     "system": "Système",
     "light": "Clair",
     "dark": "Sombre",

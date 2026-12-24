@@ -63,6 +63,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get theme => 'தீம்';
 
   @override
+  String get toggleTheme => 'தீம் மாற்று';
+
+  @override
   String get system => 'சிஸ்டம்';
 
   @override

@@ -16,7 +16,8 @@
     "cleanConfirmation": "Remove all completed items from this list?",
     "clean": "Clean",
     "settings": "Settings",
-    "theme": "Theme color",
+    "theme": "Theme color",    "toggleTheme": "Toggle theme",
+
     "system": "System",
     "light": "Light",
     "dark": "Dark",
