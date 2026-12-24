@@ -381,17 +381,40 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo में आपका स्वागत है';
+  String get onboardingTitle1 => 'Pandoo में आपका स्वागत है';
 
   @override
-  String get firstRunBody =>
-      'आपकी सूचियाँ इसी डिवाइस पर रहती हैं। नीचे एक बनाएं, फिर उसके मेनू से पिन करें, नाम बदलें या हटाएं।';
+  String get onboardingBody1 =>
+      'कार्यों की सूचियों के लिए मुफ़्त और निजी ऐप। कोई खाता नहीं और कोई क्लाउड नहीं।';
 
   @override
-  String get firstRunCreateList => 'अपनी पहली सूची बनाएं';
+  String get onboardingTitle2 => 'आपकी सूचियाँ इसी डिवाइस पर रहती हैं';
 
   @override
-  String get firstRunSample => 'नमूना सूची से शुरू करें';
+  String get onboardingBody2 =>
+      'सब कुछ स्थानीय रूप से संग्रहीत होता है। जब चाहें बैकअप निर्यात करें।';
+
+  @override
+  String get onboardingTitle3 => 'चीज़ें जल्दी खोजें';
+
+  @override
+  String get onboardingBody3 =>
+      'सूचियों और टैग से व्यवस्थित करें। सूची को ऊपर रखने के लिए पिन करें।';
+
+  @override
+  String get onboardingNext => 'आगे';
+
+  @override
+  String get onboardingStart => 'शुरू करें';
+
+  @override
+  String get onboardingSample => 'नमूना सूची से शुरू करें';
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingSwipeHint => 'और देखने के लिए स्वाइप करें';
 
   @override
   String get sampleListName => 'किराना';
@@ -406,7 +429,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sampleItemBread => 'ब्रेड';
 
   @override
-  String get firstRunSkip => 'छोड़ें';
+  String get sampleListAdded => 'नमूना सूची जोड़ी गई';
 
   @override
   String get emptyHomeTitle => 'अभी कोई सूची नहीं';

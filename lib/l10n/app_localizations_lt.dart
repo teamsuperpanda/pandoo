@@ -383,17 +383,40 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Sveiki atvykę į Pandoo';
+  String get onboardingTitle1 => 'Sveiki atvykę į Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Jūsų sąrašai lieka šiame įrenginyje. Sukurkite sąrašą žemiau, tada prisekite, pervadinkite arba ištrinkite jį iš jo meniu.';
+  String get onboardingBody1 =>
+      'Nemokama ir privati užduočių sąrašų programėlė. Be paskyros ir be debesies.';
 
   @override
-  String get firstRunCreateList => 'Sukurti pirmąjį sąrašą';
+  String get onboardingTitle2 => 'Jūsų sąrašai lieka šiame įrenginyje';
 
   @override
-  String get firstRunSample => 'Pradėti nuo pavyzdinio sąrašo';
+  String get onboardingBody2 =>
+      'Viskas saugoma vietoje. Eksportuokite atsarginę kopiją kada norite.';
+
+  @override
+  String get onboardingTitle3 => 'Raskite dalykus greitai';
+
+  @override
+  String get onboardingBody3 =>
+      'Tvarkykite naudodami sąrašus ir žymas. Prisekite sąrašą, kad jis liktų viršuje.';
+
+  @override
+  String get onboardingNext => 'Toliau';
+
+  @override
+  String get onboardingStart => 'Pradėti';
+
+  @override
+  String get onboardingSample => 'Pradėti nuo pavyzdinio sąrašo';
+
+  @override
+  String get onboardingSkip => 'Praleisti';
+
+  @override
+  String get onboardingSwipeHint => 'Perbraukite, kad pamatytumėte daugiau';
 
   @override
   String get sampleListName => 'Maisto produktai';
@@ -408,7 +431,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get sampleItemBread => 'Duona';
 
   @override
-  String get firstRunSkip => 'Praleisti';
+  String get sampleListAdded => 'Pridėtas pavyzdinis sąrašas';
 
   @override
   String get emptyHomeTitle => 'Sąrašų dar nėra';

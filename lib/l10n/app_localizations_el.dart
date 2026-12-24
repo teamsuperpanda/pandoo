@@ -387,17 +387,40 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Καλώς ήρθατε στο Pandoo';
+  String get onboardingTitle1 => 'Καλώς ήρθατε στο Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Οι λίστες σας παραμένουν σε αυτή τη συσκευή. Δημιουργήστε μία παρακάτω και, στη συνέχεια, καρφιτσώστε, μετονομάστε ή διαγράψτε την από το μενού της.';
+  String get onboardingBody1 =>
+      'Μια δωρεάν, ιδιωτική εφαρμογή λιστών εργασιών. Χωρίς λογαριασμό και χωρίς σύννεφο.';
 
   @override
-  String get firstRunCreateList => 'Δημιουργήστε την πρώτη σας λίστα';
+  String get onboardingTitle2 => 'Οι λίστες σας παραμένουν σε αυτή τη συσκευή';
 
   @override
-  String get firstRunSample => 'Ξεκινήστε με μια λίστα δείγμα';
+  String get onboardingBody2 =>
+      'Τα πάντα αποθηκεύονται τοπικά. Εξάγετε αντίγραφο ασφαλείας όποτε θέλετε.';
+
+  @override
+  String get onboardingTitle3 => 'Βρείτε τα πάντα γρήγορα';
+
+  @override
+  String get onboardingBody3 =>
+      'Οργανώστε με λίστες και ετικέτες. Καρφιτσώστε μια λίστα για να μένει στην κορυφή.';
+
+  @override
+  String get onboardingNext => 'Επόμενο';
+
+  @override
+  String get onboardingStart => 'Ξεκινήστε';
+
+  @override
+  String get onboardingSample => 'Ξεκινήστε με μια λίστα δείγμα';
+
+  @override
+  String get onboardingSkip => 'Παράλειψη';
+
+  @override
+  String get onboardingSwipeHint => 'Σύρετε για να δείτε περισσότερα';
 
   @override
   String get sampleListName => 'Παντοπωλείο';
@@ -412,7 +435,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get sampleItemBread => 'Ψωμί';
 
   @override
-  String get firstRunSkip => 'Παράλειψη';
+  String get sampleListAdded => 'Προστέθηκε λίστα δείγμα';
 
   @override
   String get emptyHomeTitle => 'Δεν υπάρχουν λίστες ακόμη';

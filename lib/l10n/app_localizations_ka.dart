@@ -381,17 +381,40 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'კეთილი იყოს თქვენი მობრძანება Pandoo-ში';
+  String get onboardingTitle1 => 'კეთილი იყოს თქვენი მობრძანება Pandoo-ში';
 
   @override
-  String get firstRunBody =>
-      'თქვენი სიები ამ მოწყობილობაზე რჩება. შექმენით ერთი ქვემოთ, შემდეგ დაამაგრეთ, დაარქვით ახალი სახელი ან წაშალეთ მისი მენიუდან.';
+  String get onboardingBody1 =>
+      'უფასო და პირადი დავალებების სიის აპლიკაცია. ანგარიშისა და ღრუბლის გარეშე.';
 
   @override
-  String get firstRunCreateList => 'პირველი სიის შექმნა';
+  String get onboardingTitle2 => 'თქვენი სიები ამ მოწყობილობაზე რჩება';
 
   @override
-  String get firstRunSample => 'სანიმუშო სიით დაწყება';
+  String get onboardingBody2 =>
+      'ყველაფერი ადგილობრივად ინახება. მოახდინეთ სარეზერვო ასლის ექსპორტი, როცა გინდათ.';
+
+  @override
+  String get onboardingTitle3 => 'სწრაფად იპოვეთ ნივთები';
+
+  @override
+  String get onboardingBody3 =>
+      'მოაწყვეთ სიებითა და ტეგებით. დაამაგრეთ სია, რომ ზემოთ დარჩეს.';
+
+  @override
+  String get onboardingNext => 'შემდეგი';
+
+  @override
+  String get onboardingStart => 'დაწყება';
+
+  @override
+  String get onboardingSample => 'სანიმუშო სიით დაწყება';
+
+  @override
+  String get onboardingSkip => 'გამოტოვება';
+
+  @override
+  String get onboardingSwipeHint => 'გადაფურცლეთ მეტის სანახავად';
 
   @override
   String get sampleListName => 'სასურსათო';
@@ -406,7 +429,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get sampleItemBread => 'პური';
 
   @override
-  String get firstRunSkip => 'გამოტოვება';
+  String get sampleListAdded => 'ნიმუშის სია დაემატა';
 
   @override
   String get emptyHomeTitle => 'სიები ჯერ არ არის';

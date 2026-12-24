@@ -383,17 +383,40 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Witamy w Pandoo';
+  String get onboardingTitle1 => 'Witamy w Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Twoje listy pozostają na tym urządzeniu. Utwórz listę poniżej, a następnie przypnij, zmień nazwę lub usuń ją z jej menu.';
+  String get onboardingBody1 =>
+      'Darmowa i prywatna aplikacja do list zadań. Bez konta i bez chmury.';
 
   @override
-  String get firstRunCreateList => 'Utwórz pierwszą listę';
+  String get onboardingTitle2 => 'Twoje listy pozostają na tym urządzeniu';
 
   @override
-  String get firstRunSample => 'Zacznij od listy przykładowej';
+  String get onboardingBody2 =>
+      'Wszystko jest przechowywane lokalnie. Wyeksportuj kopię zapasową, kiedy chcesz.';
+
+  @override
+  String get onboardingTitle3 => 'Szybko znajduj rzeczy';
+
+  @override
+  String get onboardingBody3 =>
+      'Organizuj za pomocą list i tagów. Przypnij listę, aby została na górze.';
+
+  @override
+  String get onboardingNext => 'Dalej';
+
+  @override
+  String get onboardingStart => 'Rozpocznij';
+
+  @override
+  String get onboardingSample => 'Zacznij od listy przykładowej';
+
+  @override
+  String get onboardingSkip => 'Pomiń';
+
+  @override
+  String get onboardingSwipeHint => 'Przesuń, aby zobaczyć więcej';
 
   @override
   String get sampleListName => 'Zakupy';
@@ -408,7 +431,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sampleItemBread => 'Chleb';
 
   @override
-  String get firstRunSkip => 'Pomiń';
+  String get sampleListAdded => 'Dodano listę przykładową';
 
   @override
   String get emptyHomeTitle => 'Jeszcze brak list';

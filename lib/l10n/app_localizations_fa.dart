@@ -380,17 +380,40 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'به Pandoo خوش آمدید';
+  String get onboardingTitle1 => 'به Pandoo خوش آمدید';
 
   @override
-  String get firstRunBody =>
-      'فهرست‌های شما روی همین دستگاه می‌مانند. یکی را در پایین بسازید، سپس از منوی آن سنجاق کنید، تغییر نام دهید یا حذف کنید.';
+  String get onboardingBody1 =>
+      'یک برنامه رایگان و خصوصی برای فهرست کارها. بدون حساب و بدون ابر.';
 
   @override
-  String get firstRunCreateList => 'اولین فهرست خود را بسازید';
+  String get onboardingTitle2 => 'فهرست‌های شما روی همین دستگاه می‌مانند';
 
   @override
-  String get firstRunSample => 'با یک فهرست نمونه شروع کنید';
+  String get onboardingBody2 =>
+      'همه چیز به صورت محلی ذخیره می‌شود. هر زمان که خواستید نسخه پشتیبان صادر کنید.';
+
+  @override
+  String get onboardingTitle3 => 'چیزها را سریع پیدا کنید';
+
+  @override
+  String get onboardingBody3 =>
+      'با فهرست‌ها و برچسب‌ها سازماندهی کنید. یک فهرست را سنجاق کنید تا بالا بماند.';
+
+  @override
+  String get onboardingNext => 'بعدی';
+
+  @override
+  String get onboardingStart => 'شروع کنید';
+
+  @override
+  String get onboardingSample => 'با یک فهرست نمونه شروع کنید';
+
+  @override
+  String get onboardingSkip => 'رد کردن';
+
+  @override
+  String get onboardingSwipeHint => 'برای دیدن موارد بیشتر بکشید';
 
   @override
   String get sampleListName => 'خرید';
@@ -405,7 +428,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get sampleItemBread => 'نان';
 
   @override
-  String get firstRunSkip => 'رد کردن';
+  String get sampleListAdded => 'فهرست نمونه اضافه شد';
 
   @override
   String get emptyHomeTitle => 'هنوز فهرستی وجود ندارد';

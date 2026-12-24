@@ -383,17 +383,40 @@ class AppLocalizationsAf extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Welkom by Pandoo';
+  String get onboardingTitle1 => 'Welkom by Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Jou lyste bly op hierdie toestel. Skep een hieronder en pen, hernoem of verwyder dit dan uit die kieslys.';
+  String get onboardingBody1 =>
+      '\'n Gratis, privaat taaklystoepassing. Geen rekening en geen wolk nie.';
 
   @override
-  String get firstRunCreateList => 'Skep jou eerste lys';
+  String get onboardingTitle2 => 'Jou lyste bly op hierdie toestel';
 
   @override
-  String get firstRunSample => 'Begin met \'n voorbeeldlys';
+  String get onboardingBody2 =>
+      'Alles word plaaslik gestoor. Voer \'n rugsteun uit wanneer jy wil.';
+
+  @override
+  String get onboardingTitle3 => 'Vind dinge vinnig';
+
+  @override
+  String get onboardingBody3 =>
+      'Organiseer met lyste en etikette. Vaspen \'n lys om dit bo te hou.';
+
+  @override
+  String get onboardingNext => 'Volgende';
+
+  @override
+  String get onboardingStart => 'Kom aan die gang';
+
+  @override
+  String get onboardingSample => 'Begin met \'n voorbeeldlys';
+
+  @override
+  String get onboardingSkip => 'Slaan oor';
+
+  @override
+  String get onboardingSwipeHint => 'Swiep om meer te sien';
 
   @override
   String get sampleListName => 'Kruideniersware';
@@ -408,7 +431,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get sampleItemBread => 'Brood';
 
   @override
-  String get firstRunSkip => 'Slaan oor';
+  String get sampleListAdded => 'Voorbeeldlys bygevoeg';
 
   @override
   String get emptyHomeTitle => 'Nog geen lyste nie';

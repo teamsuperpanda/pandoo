@@ -381,17 +381,40 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Բարի գալուստ Pandoo';
+  String get onboardingTitle1 => 'Բարի գալուստ Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Ձեր ցանկերը մնում են այս սարքում: Ստեղծեք մեկը ներքևում, ապա ամրացրեք, վերանվանեք կամ ջնջեք այն իր ընտրացանկից:';
+  String get onboardingBody1 =>
+      'Անվճար և գաղտնի առաջադրանքների ցուցակների հավելված։ Առանց հաշիվ և առանց ամպի։';
 
   @override
-  String get firstRunCreateList => 'Ստեղծել առաջին ցանկը';
+  String get onboardingTitle2 => 'Ձեր ցանկերը մնում են այս սարքում';
 
   @override
-  String get firstRunSample => 'Սկսել նմուշային ցանկով';
+  String get onboardingBody2 =>
+      'Ամեն ինչ պահվում է տեղում։ Արտահանեք պահուստային պատճենը, երբ ցանկանաք։';
+
+  @override
+  String get onboardingTitle3 => 'Արագ գտեք իրերը';
+
+  @override
+  String get onboardingBody3 =>
+      'Կազմակերպեք ցուցակներով և պիտակներով։ Ամրացրեք ցուցակը, որպեսզի այն մնա վերևում։';
+
+  @override
+  String get onboardingNext => 'Հաջորդ';
+
+  @override
+  String get onboardingStart => 'Սկսել';
+
+  @override
+  String get onboardingSample => 'Սկսել նմուշային ցանկով';
+
+  @override
+  String get onboardingSkip => 'Բաց թողնել';
+
+  @override
+  String get onboardingSwipeHint => 'Սահեցրեք՝ ավելին տեսնելու համար';
 
   @override
   String get sampleListName => 'Մթերք';
@@ -406,7 +429,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get sampleItemBread => 'Հաց';
 
   @override
-  String get firstRunSkip => 'Բաց թողնել';
+  String get sampleListAdded => 'Ավելացվել է նմուշային ցուցակ';
 
   @override
   String get emptyHomeTitle => 'Դեռ ցուցակներ չկան';

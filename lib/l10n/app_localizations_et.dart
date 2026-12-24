@@ -383,17 +383,40 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Tere tulemast Pandoosse';
+  String get onboardingTitle1 => 'Tere tulemast Pandoosse';
 
   @override
-  String get firstRunBody =>
-      'Sinu loendid jäävad sellesse seadmesse. Looge allpool loend ja seejärel kinnitage, nimetage ümber või kustutage see menüüst.';
+  String get onboardingBody1 =>
+      'Tasuta ja privaatne ülesannete loendite rakendus. Ilma kontota ja pilveta.';
 
   @override
-  String get firstRunCreateList => 'Looge oma esimene nimekiri';
+  String get onboardingTitle2 => 'Sinu loendid jäävad sellesse seadmesse';
 
   @override
-  String get firstRunSample => 'Alustage näidisnimekirjaga';
+  String get onboardingBody2 =>
+      'Kõik salvestatakse kohalikult. Ekspordi varukoopia igal ajal.';
+
+  @override
+  String get onboardingTitle3 => 'Leia asjad kiiresti';
+
+  @override
+  String get onboardingBody3 =>
+      'Korralda loendite ja siltidega. Kinnita loend, et see jääks üles.';
+
+  @override
+  String get onboardingNext => 'Edasi';
+
+  @override
+  String get onboardingStart => 'Alusta';
+
+  @override
+  String get onboardingSample => 'Alustage näidisnimekirjaga';
+
+  @override
+  String get onboardingSkip => 'Jäta vahele';
+
+  @override
+  String get onboardingSwipeHint => 'Liba rohkem nägemiseks';
 
   @override
   String get sampleListName => 'Toidukaubad';
@@ -408,7 +431,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sampleItemBread => 'Leib';
 
   @override
-  String get firstRunSkip => 'Jäta vahele';
+  String get sampleListAdded => 'Näidisloend lisatud';
 
   @override
   String get emptyHomeTitle => 'Loendeid veel pole';

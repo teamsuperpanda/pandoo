@@ -4,7 +4,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/main.dart' as app;
 import 'package:pandoo/services/storage_service.dart';
-import 'package:pandoo/widgets/onboarding/first_run_view.dart';
+import 'package:pandoo/widgets/onboarding/onboarding_welcome.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 
 void main() {
@@ -103,21 +103,19 @@ void main() {
     );
 
     // A first run opens on onboarding; a repeat run on the same device does
-    // not, so it is dismissed only when it is actually there. The skip button
-    // is the last of the two text buttons, so no label is matched here.
-    if (find.byType(FirstRunView).evaluate().isNotEmpty) {
+    // not, so it is dismissed only when it is actually there.
+    await pumpFrames(tester, count: 5);
+    if (find.byType(OnboardingWelcome).evaluate().isNotEmpty) {
       await tester.tap(
-        find
-            .descendant(
-              of: find.byType(FirstRunView),
-              matching: find.byType(TextButton),
-            )
-            .last,
+        find.descendant(
+          of: find.byType(OnboardingWelcome),
+          matching: find.byKey(const Key('onboardingSkip')),
+        ),
       );
       await pumpUntilGone(
         tester,
-        find.byType(FirstRunView),
-        reason: 'the onboarding screen',
+        find.byType(OnboardingWelcome),
+        reason: 'the onboarding dialog',
       );
     }
 

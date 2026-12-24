@@ -378,17 +378,40 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'ยินดีต้อนรับสู่ Pandoo';
+  String get onboardingTitle1 => 'ยินดีต้อนรับสู่ Pandoo';
 
   @override
-  String get firstRunBody =>
-      'รายการของคุณจะอยู่ในอุปกรณ์นี้ สร้างรายการด้านล่าง แล้วปักหมุด เปลี่ยนชื่อ หรือลบได้จากเมนู';
+  String get onboardingBody1 =>
+      'แอปรายการสิ่งที่ต้องทำฟรีและเป็นส่วนตัว ไม่มีบัญชีและไม่มีคลาวด์';
 
   @override
-  String get firstRunCreateList => 'สร้างรายการแรกของคุณ';
+  String get onboardingTitle2 => 'รายการของคุณจะอยู่ในอุปกรณ์นี้';
 
   @override
-  String get firstRunSample => 'เริ่มด้วยรายการตัวอย่าง';
+  String get onboardingBody2 =>
+      'ทุกอย่างเก็บไว้ในอุปกรณ์ ส่งออกข้อมูลสำรองได้ทุกเมื่อที่ต้องการ';
+
+  @override
+  String get onboardingTitle3 => 'ค้นหาสิ่งต่าง ๆ ได้รวดเร็ว';
+
+  @override
+  String get onboardingBody3 =>
+      'จัดระเบียบด้วยรายการและแท็ก ปักหมุดรายการเพื่อให้อยู่ด้านบนสุด';
+
+  @override
+  String get onboardingNext => 'ถัดไป';
+
+  @override
+  String get onboardingStart => 'เริ่มต้น';
+
+  @override
+  String get onboardingSample => 'เริ่มด้วยรายการตัวอย่าง';
+
+  @override
+  String get onboardingSkip => 'ข้าม';
+
+  @override
+  String get onboardingSwipeHint => 'ปัดเพื่อดูเพิ่มเติม';
 
   @override
   String get sampleListName => 'ของชำ';
@@ -403,7 +426,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sampleItemBread => 'ขนมปัง';
 
   @override
-  String get firstRunSkip => 'ข้าม';
+  String get sampleListAdded => 'เพิ่มรายการตัวอย่างแล้ว';
 
   @override
   String get emptyHomeTitle => 'ยังไม่มีรายการ';

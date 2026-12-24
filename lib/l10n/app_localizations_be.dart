@@ -383,17 +383,40 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Вітаем у Pandoo';
+  String get onboardingTitle1 => 'Вітаем у Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Вашы спісы застаюцца на гэтай прыладзе. Стварыце адзін ніжэй, затым замацуйце, перайменуйце або выдаліце яго з меню.';
+  String get onboardingBody1 =>
+      'Бясплатная прыватная праграма спісаў задач. Без уліковага запісу і без хмары.';
 
   @override
-  String get firstRunCreateList => 'Стварыць першы спіс';
+  String get onboardingTitle2 => 'Вашы спісы застаюцца на гэтай прыладзе';
 
   @override
-  String get firstRunSample => 'Пачаць з прыкладу спіса';
+  String get onboardingBody2 =>
+      'Усё захоўваецца лакальна. Экспартуйце рэзервовую копію ў любы час.';
+
+  @override
+  String get onboardingTitle3 => 'Знаходзьце ўсё хутка';
+
+  @override
+  String get onboardingBody3 =>
+      'Арганізоўвайце з дапамогай спісаў і тэгаў. Замацуйце спіс, каб ён заставаўся ўверсе.';
+
+  @override
+  String get onboardingNext => 'Далей';
+
+  @override
+  String get onboardingStart => 'Пачаць';
+
+  @override
+  String get onboardingSample => 'Пачаць з прыкладу спіса';
+
+  @override
+  String get onboardingSkip => 'Прапусціць';
+
+  @override
+  String get onboardingSwipeHint => 'Правядзіце, каб убачыць больш';
 
   @override
   String get sampleListName => 'Прадукты';
@@ -408,7 +431,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get sampleItemBread => 'Хлеб';
 
   @override
-  String get firstRunSkip => 'Прапусціць';
+  String get sampleListAdded => 'Прыкладны спіс дададзены';
 
   @override
   String get emptyHomeTitle => 'Спісаў пакуль няма';

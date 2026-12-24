@@ -378,17 +378,40 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Välkommen till Pandoo';
+  String get onboardingTitle1 => 'Välkommen till Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Dina listor stannar på den här enheten. Skapa en nedan och fäst, byt namn på eller ta bort den sedan från dess meny.';
+  String get onboardingBody1 =>
+      'En gratis och privat app för uppgiftslistor. Inget konto och ingen molntjänst.';
 
   @override
-  String get firstRunCreateList => 'Skapa din första lista';
+  String get onboardingTitle2 => 'Dina listor stannar på den här enheten';
 
   @override
-  String get firstRunSample => 'Börja med en exempellista';
+  String get onboardingBody2 =>
+      'Allt sparas lokalt. Exportera en säkerhetskopia när du vill.';
+
+  @override
+  String get onboardingTitle3 => 'Hitta saker snabbt';
+
+  @override
+  String get onboardingBody3 =>
+      'Organisera med listor och taggar. Fäst en lista så att den stannar överst.';
+
+  @override
+  String get onboardingNext => 'Nästa';
+
+  @override
+  String get onboardingStart => 'Kom igång';
+
+  @override
+  String get onboardingSample => 'Börja med en exempellista';
+
+  @override
+  String get onboardingSkip => 'Hoppa över';
+
+  @override
+  String get onboardingSwipeHint => 'Svep för att se mer';
 
   @override
   String get sampleListName => 'Livsmedel';
@@ -403,7 +426,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sampleItemBread => 'Bröd';
 
   @override
-  String get firstRunSkip => 'Hoppa över';
+  String get sampleListAdded => 'Exempellista tillagd';
 
   @override
   String get emptyHomeTitle => 'Inga listor ännu';

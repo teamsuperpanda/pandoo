@@ -383,17 +383,40 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Добре дошли в Pandoo';
+  String get onboardingTitle1 => 'Добре дошли в Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Списъците ви остават на това устройство. Създайте списък по-долу, след което го закачете, преименувайте или изтрийте от менюто му.';
+  String get onboardingBody1 =>
+      'Безплатно приложение за списъци със задачи. Без профил и без облак.';
 
   @override
-  String get firstRunCreateList => 'Създайте първия си списък';
+  String get onboardingTitle2 => 'Списъците ви остават на това устройство';
 
   @override
-  String get firstRunSample => 'Започнете с примерен списък';
+  String get onboardingBody2 =>
+      'Всичко се пази локално. Експортирай резервно копие по всяко време.';
+
+  @override
+  String get onboardingTitle3 => 'Намирайте нещата бързо';
+
+  @override
+  String get onboardingBody3 =>
+      'Организирайте със списъци и етикети. Закачете списък, за да остане отгоре.';
+
+  @override
+  String get onboardingNext => 'Напред';
+
+  @override
+  String get onboardingStart => 'Започни';
+
+  @override
+  String get onboardingSample => 'Започнете с примерен списък';
+
+  @override
+  String get onboardingSkip => 'Пропусни';
+
+  @override
+  String get onboardingSwipeHint => 'Плъзнете, за да видите повече';
 
   @override
   String get sampleListName => 'Хранителни стоки';
@@ -408,7 +431,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get sampleItemBread => 'Хляб';
 
   @override
-  String get firstRunSkip => 'Пропусни';
+  String get sampleListAdded => 'Добавен е примерен списък';
 
   @override
   String get emptyHomeTitle => 'Още няма списъци';

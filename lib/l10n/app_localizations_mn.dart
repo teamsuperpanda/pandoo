@@ -381,17 +381,40 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo-д тавтай морил';
+  String get onboardingTitle1 => 'Pandoo-д тавтай морил';
 
   @override
-  String get firstRunBody =>
-      'Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ. Доор нэгийг үүсгээд, дараа нь цэснээс нь бэхлэх, нэр солих эсвэл устгах боломжтой.';
+  String get onboardingBody1 =>
+      'Даалгаврын жагсаалтын үнэгүй, хувийн апп. Бүртгэлгүй, үүлгүй.';
 
   @override
-  String get firstRunCreateList => 'Эхний жагсаалт үүсгэх';
+  String get onboardingTitle2 => 'Таны жагсаалтууд энэ төхөөрөмж дээр үлдэнэ';
 
   @override
-  String get firstRunSample => 'Жишээ жагсаалтаар эхлэх';
+  String get onboardingBody2 =>
+      'Бүх зүйл локал байдлаар хадгалагдана. Хүссэн үедээ нөөц хуулбар экспортлоорой.';
+
+  @override
+  String get onboardingTitle3 => 'Зүйлсийг хурдан олоорой';
+
+  @override
+  String get onboardingBody3 =>
+      'Жагсаалт болон шошгоор зохион байгуулаарай. Жагсаалтыг дээр үлдээхийн тулд бэхлээрэй.';
+
+  @override
+  String get onboardingNext => 'Дараах';
+
+  @override
+  String get onboardingStart => 'Эхлэх';
+
+  @override
+  String get onboardingSample => 'Жишээ жагсаалтаар эхлэх';
+
+  @override
+  String get onboardingSkip => 'Алгасах';
+
+  @override
+  String get onboardingSwipeHint => 'Илүү ихийг үзэхийн тулд шудраарай';
 
   @override
   String get sampleListName => 'Хүнсний бүтээгдэхүүн';
@@ -406,7 +429,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get sampleItemBread => 'Талх';
 
   @override
-  String get firstRunSkip => 'Алгасах';
+  String get sampleListAdded => 'Жишээ жагсаалт нэмэгдлээ';
 
   @override
   String get emptyHomeTitle => 'Одоогоор жагсаалт байхгүй';

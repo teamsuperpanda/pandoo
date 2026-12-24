@@ -377,17 +377,40 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Chào mừng đến với Pandoo';
+  String get onboardingTitle1 => 'Chào mừng đến với Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Danh sách của bạn ở lại trên thiết bị này. Tạo một danh sách bên dưới, sau đó ghim, đổi tên hoặc xóa từ menu của nó.';
+  String get onboardingBody1 =>
+      'Ứng dụng danh sách việc cần làm miễn phí và riêng tư. Không cần tài khoản, không cần đám mây.';
 
   @override
-  String get firstRunCreateList => 'Tạo danh sách đầu tiên của bạn';
+  String get onboardingTitle2 => 'Danh sách của bạn ở lại trên thiết bị này';
 
   @override
-  String get firstRunSample => 'Bắt đầu với danh sách mẫu';
+  String get onboardingBody2 =>
+      'Mọi thứ được lưu trên thiết bị. Xuất bản sao lưu bất cứ khi nào bạn muốn.';
+
+  @override
+  String get onboardingTitle3 => 'Tìm mọi thứ thật nhanh';
+
+  @override
+  String get onboardingBody3 =>
+      'Sắp xếp bằng danh sách và thẻ. Ghim một danh sách để giữ nó ở trên cùng.';
+
+  @override
+  String get onboardingNext => 'Tiếp theo';
+
+  @override
+  String get onboardingStart => 'Bắt đầu';
+
+  @override
+  String get onboardingSample => 'Bắt đầu với danh sách mẫu';
+
+  @override
+  String get onboardingSkip => 'Bỏ qua';
+
+  @override
+  String get onboardingSwipeHint => 'Vuốt để xem thêm';
 
   @override
   String get sampleListName => 'Tạp hóa';
@@ -402,7 +425,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sampleItemBread => 'Bánh mì';
 
   @override
-  String get firstRunSkip => 'Bỏ qua';
+  String get sampleListAdded => 'Đã thêm danh sách mẫu';
 
   @override
   String get emptyHomeTitle => 'Chưa có danh sách nào';

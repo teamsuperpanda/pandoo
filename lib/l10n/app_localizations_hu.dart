@@ -381,17 +381,40 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Üdvözöljük a Pandoo-ban';
+  String get onboardingTitle1 => 'Üdvözöljük a Pandoo-ban';
 
   @override
-  String get firstRunBody =>
-      'A listái ezen az eszközön maradnak. Hozzon létre egyet lent, majd rögzítse, nevezze át vagy törölje a menüjéből.';
+  String get onboardingBody1 =>
+      'Ingyenes és privát feladatlistás alkalmazás. Fiók és felhő nélkül.';
 
   @override
-  String get firstRunCreateList => 'Első lista létrehozása';
+  String get onboardingTitle2 => 'A listái ezen az eszközön maradnak';
 
   @override
-  String get firstRunSample => 'Kezdés mintalistával';
+  String get onboardingBody2 =>
+      'Minden helyben tárolódik. Exportálj biztonsági mentést, amikor csak szeretnél.';
+
+  @override
+  String get onboardingTitle3 => 'Találd meg gyorsan a dolgokat';
+
+  @override
+  String get onboardingBody3 =>
+      'Szervezd listákkal és címkékkel. Rögzíts egy listát, hogy felül maradjon.';
+
+  @override
+  String get onboardingNext => 'Következő';
+
+  @override
+  String get onboardingStart => 'Kezdés';
+
+  @override
+  String get onboardingSample => 'Kezdés mintalistával';
+
+  @override
+  String get onboardingSkip => 'Kihagyás';
+
+  @override
+  String get onboardingSwipeHint => 'Csúsztass a továbbiakhoz';
 
   @override
   String get sampleListName => 'Élelmiszer';
@@ -406,7 +429,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sampleItemBread => 'Kenyér';
 
   @override
-  String get firstRunSkip => 'Kihagyás';
+  String get sampleListAdded => 'Mintalista hozzáadva';
 
   @override
   String get emptyHomeTitle => 'Még nincsenek listák';

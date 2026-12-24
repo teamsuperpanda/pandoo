@@ -471,11 +471,22 @@ void main() {
           await setViewport(tester);
 
           _usePlatformBrightness(tester, ThemeMode.light);
-          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.light));
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: const Key('firstRunGolden'),
+              child: _buildHomeScreen(themeMode: ThemeMode.light),
+            ),
+          );
+          await tester.runAsync(
+            () => precacheImage(
+              const AssetImage('assets/images/icon/icon.png'),
+              tester.element(find.byType(Scaffold)),
+            ),
+          );
           await tester.pumpAndSettle();
 
           await expectLater(
-            find.byType(Scaffold),
+            find.byKey(const Key('firstRunGolden')),
             matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run.png'),
           );
         });
@@ -484,11 +495,22 @@ void main() {
           await setViewport(tester);
 
           _usePlatformBrightness(tester, ThemeMode.dark);
-          await tester.pumpWidget(_buildHomeScreen(themeMode: ThemeMode.dark));
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: const Key('firstRunGolden'),
+              child: _buildHomeScreen(themeMode: ThemeMode.dark),
+            ),
+          );
+          await tester.runAsync(
+            () => precacheImage(
+              const AssetImage('assets/images/icon/icon.png'),
+              tester.element(find.byType(Scaffold)),
+            ),
+          );
           await tester.pumpAndSettle();
 
           await expectLater(
-            find.byType(Scaffold),
+            find.byKey(const Key('firstRunGolden')),
             matchesGoldenFile('$_goldenDir/$deviceName/raw/first_run_dark.png'),
           );
         });
