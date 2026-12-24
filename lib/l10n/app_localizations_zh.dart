@@ -62,6 +62,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme => '主题';
 
   @override
+  String get toggleTheme => '切换主题';
+
+  @override
   String get system => '系统';
 
   @override
@@ -696,6 +699,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get theme => '主题';
+
+  @override
+  String get toggleTheme => '切换主题';
 
   @override
   String get system => '系统';
@@ -1334,6 +1340,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get theme => '主題';
 
   @override
+  String get toggleTheme => '切換主題';
+
+  @override
   String get system => '系統';
 
   @override
@@ -1968,6 +1977,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get theme => '主題';
+
+  @override
+  String get toggleTheme => '切換主題';
 
   @override
   String get system => '系統';

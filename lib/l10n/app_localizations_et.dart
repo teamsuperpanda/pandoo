@@ -63,6 +63,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get theme => 'Teema';
 
   @override
+  String get toggleTheme => 'Vaheta teemat';
+
+  @override
   String get system => 'Süsteem';
 
   @override

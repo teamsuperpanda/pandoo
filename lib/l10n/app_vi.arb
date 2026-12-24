@@ -16,7 +16,8 @@
     "cleanConfirmation": "Xóa tất cả các mục đã hoàn thành khỏi danh sách này?",
     "clean": "Xóa",
     "settings": "Cài Đặt",
-    "theme": "Giao Diện",
+    "theme": "Giao Diện",    "toggleTheme": "Đổi giao diện",
+
     "system": "Hệ Thống",
     "light": "Sáng",
     "dark": "Tối",

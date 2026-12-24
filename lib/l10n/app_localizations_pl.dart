@@ -63,6 +63,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get theme => 'Motyw';
 
   @override
+  String get toggleTheme => 'Zmień motyw';
+
+  @override
   String get system => 'System';
 
   @override

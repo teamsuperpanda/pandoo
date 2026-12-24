@@ -16,7 +16,8 @@
     "cleanConfirmation": "Noņemt visus pabeigtos vienumus no šī saraksta?",
     "clean": "Notīrīt",
     "settings": "Iestatījumi",
-    "theme": "Tēma",
+    "theme": "Tēma",    "toggleTheme": "Mainīt motīvu",
+
     "system": "Sistēma",
     "light": "Gaišs",
     "dark": "Tumšs",

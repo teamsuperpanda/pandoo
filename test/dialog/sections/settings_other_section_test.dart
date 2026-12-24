@@ -140,5 +140,7 @@ void main() {
     await tester.pump();
 
     expect(opened, 1);
+    expect(find.byIcon(Icons.notifications_active_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_outlined), findsNothing);
   });
 }

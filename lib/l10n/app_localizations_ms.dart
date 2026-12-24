@@ -63,6 +63,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Tukar Tema';
+
+  @override
   String get system => 'Sistem';
 
   @override

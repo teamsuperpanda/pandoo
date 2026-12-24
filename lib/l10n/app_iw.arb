@@ -16,7 +16,8 @@
     "cleanConfirmation": "להסיר את כל הפריטים שהושלמו מרשימה זו?",
     "clean": "נקה",
     "settings": "הגדרות",
-    "theme": "ערכת נושא",
+    "theme": "ערכת נושא",    "toggleTheme": "החלף ערכת נושא",
+
     "system": "מערכת",
     "light": "בהיר",
     "dark": "כהה",

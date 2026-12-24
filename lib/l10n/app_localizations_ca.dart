@@ -63,6 +63,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Canvia el tema';
+
+  @override
   String get system => 'Sistema';
 
   @override

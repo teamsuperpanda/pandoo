@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/action_icons.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/settings/settings_section.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -79,7 +80,7 @@ class SettingsOtherSection extends StatelessWidget {
       title: l10n.appTitle,
       children: [
         _SectionLinkTile(
-          icon: Icons.notifications_outlined,
+          icon: ActionIcons.notifications,
           label: l10n.notificationPermissionTitle,
           onTap: onOpenNotifications,
         ),

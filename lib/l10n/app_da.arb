@@ -16,7 +16,8 @@
     "cleanConfirmation": "Fjern alle færdige elementer fra denne liste?",
     "clean": "Ryd",
     "settings": "Indstillinger",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Skift tema",
+
     "system": "System",
     "light": "Lys",
     "dark": "Mørk",

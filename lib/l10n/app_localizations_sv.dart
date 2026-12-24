@@ -63,6 +63,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Växla tema';
+
+  @override
   String get system => 'System';
 
   @override

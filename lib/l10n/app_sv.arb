@@ -16,7 +16,8 @@
     "cleanConfirmation": "Ta bort alla färdiga objekt från denna lista?",
     "clean": "Rensa",
     "settings": "Inställningar",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Växla tema",
+
     "system": "System",
     "light": "Ljust",
     "dark": "Mörkt",

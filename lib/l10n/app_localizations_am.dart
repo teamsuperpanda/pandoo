@@ -62,6 +62,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get theme => 'ገጽታ';
 
   @override
+  String get toggleTheme => 'ገጽታን ቀይር';
+
+  @override
   String get system => 'ሲስተም';
 
   @override

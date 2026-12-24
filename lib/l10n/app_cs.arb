@@ -16,7 +16,8 @@
     "cleanConfirmation": "Odstranit všechny dokončené položky z tohoto seznamu?",
     "clean": "Vyčistit",
     "settings": "Nastavení",
-    "theme": "Motiv",
+    "theme": "Motiv",    "toggleTheme": "Přepnout motiv",
+
     "system": "Systém",
     "light": "Světlý",
     "dark": "Tmavý",
