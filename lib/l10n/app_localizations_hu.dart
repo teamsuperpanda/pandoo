@@ -104,6 +104,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get animateAddButton => 'Animáció';
 
   @override
+  String get hapticFeedback => 'Haptikus visszajelzés';
+
+  @override
   String get searchItems => 'Elemek keresése...';
 
   @override

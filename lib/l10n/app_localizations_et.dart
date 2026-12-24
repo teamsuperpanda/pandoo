@@ -104,6 +104,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get animateAddButton => 'Animatsioon';
 
   @override
+  String get hapticFeedback => 'Haptiline tagasiside';
+
+  @override
   String get searchItems => 'Otsi üksusi...';
 
   @override

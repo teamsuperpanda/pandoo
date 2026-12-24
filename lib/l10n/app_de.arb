@@ -32,6 +32,7 @@
     "addNewItem": "Neuen Eintrag hinzufügen...",
     "language": "Sprache",
     "animateAddButton": "Animation",
+    "hapticFeedback": "Haptisches Feedback",
     "nameCannotBeEmpty": "Der Name darf nicht leer sein",
     "pin": "Anheften",
     "unpin": "Anheftung aufheben",

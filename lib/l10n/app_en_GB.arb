@@ -32,6 +32,7 @@
     "addNewItem": "Add new item...",
     "language": "Language",
     "animateAddButton": "Animation",
+    "hapticFeedback": "Haptic feedback",
     "nameCannotBeEmpty": "Name cannot be empty",
     "pin": "Pin",
     "unpin": "Unpin",

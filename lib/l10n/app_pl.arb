@@ -32,6 +32,7 @@
     "addNewItem": "Dodaj nowy element...",
     "language": "Język",
     "animateAddButton": "Animacja",
+    "hapticFeedback": "Dotykowe sprzężenie zwrotne",
     "nameCannotBeEmpty": "Nazwa nie może być pusta",
     "pin": "Przypnij",
     "unpin": "Odepnij",

@@ -9,7 +9,7 @@ import 'package:pandoo/services/settings_service.dart';
 /// Bump this whenever `ListModel`, `TodoItem` or `Settings` changes in a way
 /// that needs code to run before the first read. Add the matching entry to
 /// [buildSchemaMigrations] and a test that walks the previous version forward.
-const int currentSchemaVersion = 14;
+const int currentSchemaVersion = 15;
 
 typedef SchemaMigration = Future<void> Function();
 
@@ -36,7 +36,8 @@ typedef SchemaMigration = Future<void> Function();
 /// nothing to rewrite. Version 14 sets `Settings.onboardingDismissed` for an
 /// existing install so an upgraded user with no lists does not see the
 /// first-run screen; a fresh install has no settings record yet and keeps the
-/// default false.
+/// default false. Version 15 added `Settings.hapticsEnabled`, which decodes as
+/// enabled when absent, so it has nothing to rewrite either.
 ///
 /// The lists box must already be open: versions 3 and 7 need decoded records,
 /// and the quarantine probe has to run before anything touches the raw file.
@@ -61,6 +62,7 @@ Map<int, SchemaMigration> buildSchemaMigrations({
     14: () async {
       await _dismissOnboardingForExistingInstall(await settingsBox());
     },
+    15: Future<void>.value,
   };
 }
 

@@ -32,6 +32,7 @@
     "addNewItem": "Nieuw item toevoegen...",
     "language": "Taal",
     "animateAddButton": "Animatie",
+    "hapticFeedback": "Haptische feedback",
     "nameCannotBeEmpty": "Naam mag niet leeg zijn",
     "pin": "Vastzetten",
     "unpin": "Losmaken",

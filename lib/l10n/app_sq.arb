@@ -32,6 +32,7 @@
     "addNewItem": "Shto artikull të ri...",
     "language": "Gjuha",
     "animateAddButton": "Animacion",
+    "hapticFeedback": "Reagim haptik",
     "nameCannotBeEmpty": "Emri nuk mund të jetë bosh",
     "pin": "Fikso",
     "unpin": "Hiq fiksimin",

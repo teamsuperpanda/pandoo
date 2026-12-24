@@ -32,6 +32,7 @@
     "addNewItem": "Pridėti naują elementą...",
     "language": "Kalba",
     "animateAddButton": "Animacija",
+    "hapticFeedback": "Haptinis atsakas",
     "nameCannotBeEmpty": "Pavadinimas negali būti tuščias",
     "pin": "Prisegti",
     "unpin": "Atsegti",

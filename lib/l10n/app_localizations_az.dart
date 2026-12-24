@@ -104,6 +104,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get animateAddButton => 'Animasiya';
 
   @override
+  String get hapticFeedback => 'Haptik əks əlaqə';
+
+  @override
   String get searchItems => 'Elementləri axtar...';
 
   @override

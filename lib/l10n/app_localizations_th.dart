@@ -104,6 +104,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get animateAddButton => 'แอนิเมชัน';
 
   @override
+  String get hapticFeedback => 'ผลตอบรับแบบสั่น';
+
+  @override
   String get searchItems => 'ค้นหารายการ...';
 
   @override

@@ -104,6 +104,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get animateAddButton => 'Анимација';
 
   @override
+  String get hapticFeedback => 'Хаптична повратна информација';
+
+  @override
   String get searchItems => 'Пребарај ставки...';
 
   @override

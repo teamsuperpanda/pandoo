@@ -32,6 +32,7 @@
     "addNewItem": "Adaugă element nou...",
     "language": "Limbă",
     "animateAddButton": "Animație",
+    "hapticFeedback": "Feedback haptic",
     "nameCannotBeEmpty": "Numele nu poate fi gol",
     "pin": "Fixează",
     "unpin": "Anulează fixarea",

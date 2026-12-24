@@ -104,6 +104,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get animateAddButton => 'Анимация';
 
   @override
+  String get hapticFeedback => 'Тактилна обратна връзка';
+
+  @override
   String get searchItems => 'Търсене на елементи...';
 
   @override

@@ -32,6 +32,7 @@
     "addNewItem": "አዲስ ንጥል ጨምር...",
     "language": "ቋንቋ",
     "animateAddButton": "አኒሜሽን",
+    "hapticFeedback": "የንክኪ ምላሽ",
     "nameCannotBeEmpty": "ስም ባዶ መሆን አይችልም",
     "pin": "ስክ",
     "unpin": "ንቀል",

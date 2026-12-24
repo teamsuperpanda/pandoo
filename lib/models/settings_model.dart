@@ -12,6 +12,7 @@ class Settings {
     this.onboardingDismissed = false,
     this.accent = 'green',
     this.widgetListName,
+    this.hapticsEnabled = true,
   });
   @HiveField(0)
   final Locale? locale;
@@ -36,6 +37,9 @@ class Settings {
   @HiveField(5)
   final String? widgetListName;
 
+  @HiveField(6)
+  final bool hapticsEnabled;
+
   Settings copyWith({
     Locale? locale,
     bool clearLocale = false,
@@ -46,6 +50,7 @@ class Settings {
     String? accent,
     String? widgetListName,
     bool clearWidgetListName = false,
+    bool? hapticsEnabled,
   }) {
     return Settings(
       locale: clearLocale ? null : locale ?? this.locale,
@@ -56,6 +61,7 @@ class Settings {
       widgetListName: clearWidgetListName
           ? null
           : widgetListName ?? this.widgetListName,
+      hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
     );
   }
 }

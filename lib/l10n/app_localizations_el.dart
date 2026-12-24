@@ -104,6 +104,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get animateAddButton => 'Κίνηση';
 
   @override
+  String get hapticFeedback => 'Απτική απόκριση';
+
+  @override
   String get searchItems => 'Αναζήτηση στοιχείων...';
 
   @override

@@ -104,6 +104,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get animateAddButton => 'ანიმაცია';
 
   @override
+  String get hapticFeedback => 'ჰაპტური გამოხმაურება';
+
+  @override
   String get searchItems => 'ელემენტების ძიება...';
 
   @override

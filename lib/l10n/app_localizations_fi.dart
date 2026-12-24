@@ -104,6 +104,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get animateAddButton => 'Animaatio';
 
   @override
+  String get hapticFeedback => 'Haptinen palaute';
+
+  @override
   String get searchItems => 'Hae kohteita...';
 
   @override

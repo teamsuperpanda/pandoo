@@ -32,6 +32,7 @@
     "addNewItem": "הוסף פריט חדש...",
     "language": "שפה",
     "animateAddButton": "אנימציה",
+    "hapticFeedback": "משוב מגע",
     "nameCannotBeEmpty": "השם לא יכול להיות ריק",
     "pin": "הצמד",
     "unpin": "הסר הצמדה",

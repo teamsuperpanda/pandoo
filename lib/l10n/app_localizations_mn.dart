@@ -104,6 +104,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get animateAddButton => 'Анимаци';
 
   @override
+  String get hapticFeedback => 'Хүрэх мэдрэмжийн хариу';
+
+  @override
   String get searchItems => 'Зүйлс хайх...';
 
   @override
