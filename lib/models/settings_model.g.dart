@@ -29,13 +29,14 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       onboardingDismissed: fields[3] as bool? ?? false,
       accent: fields[4] as String? ?? 'green',
       widgetListName: fields[5] as String?,
+      hapticsEnabled: fields[6] as bool? ?? true,
     );
   }
 
   @override
   void write(BinaryWriter writer, Settings obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.locale)
       // Field 1 is still written as a ThemeMode so an older build can decode
@@ -49,7 +50,9 @@ class SettingsAdapter extends TypeAdapter<Settings> {
       ..writeByte(4)
       ..write(obj.accent)
       ..writeByte(5)
-      ..write(obj.widgetListName);
+      ..write(obj.widgetListName)
+      ..writeByte(6)
+      ..write(obj.hapticsEnabled);
   }
 
   @override

@@ -107,6 +107,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get animateAddButton => 'Animasie';
 
   @override
+  String get hapticFeedback => 'Haptiese terugvoer';
+
+  @override
   String get searchItems => 'Soek items...';
 
   @override

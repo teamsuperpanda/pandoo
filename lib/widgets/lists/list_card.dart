@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:pandoo/dialog/delete_list_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
@@ -204,7 +204,7 @@ class ListCard extends StatelessWidget {
           }
           return false;
         }
-        unawaited(HapticFeedback.lightImpact());
+        lightHaptic();
         return false;
       },
       onDismissed: (_) => onDelete(),
@@ -336,7 +336,7 @@ class ListCard extends StatelessWidget {
                           }
                           return;
                         }
-                        unawaited(HapticFeedback.lightImpact());
+                        lightHaptic();
                       }
                     },
                   ),

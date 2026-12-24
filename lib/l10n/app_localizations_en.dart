@@ -106,6 +106,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Haptic feedback';
+
+  @override
   String get searchItems => 'Search items...';
 
   @override
@@ -763,6 +766,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get animateAddButton => 'Animation';
+
+  @override
+  String get hapticFeedback => 'Haptic feedback';
 
   @override
   String get searchItems => 'Search items...';
@@ -1424,6 +1430,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Haptic feedback';
+
+  @override
   String get searchItems => 'Search items...';
 
   @override
@@ -2081,6 +2090,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get animateAddButton => 'Animation';
+
+  @override
+  String get hapticFeedback => 'Haptic feedback';
 
   @override
   String get searchItems => 'Search items...';
@@ -2742,6 +2754,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Haptic feedback';
+
+  @override
   String get searchItems => 'Search items...';
 
   @override
@@ -3401,6 +3416,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Haptic feedback';
+
+  @override
   String get searchItems => 'Search items...';
 
   @override
@@ -4058,6 +4076,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get animateAddButton => 'Animation';
+
+  @override
+  String get hapticFeedback => 'Haptic feedback';
 
   @override
   String get searchItems => 'Search items...';

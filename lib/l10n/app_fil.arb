@@ -33,6 +33,7 @@
     "addNewItem": "Magdagdag ng bagong item...",
     "language": "Wika",
     "animateAddButton": "Animasyon",
+    "hapticFeedback": "Haptic na feedback",
     "nameCannotBeEmpty": "Hindi maaaring maging walang laman ang pangalan",
     "pin": "I-pin",
     "unpin": "I-unpin",

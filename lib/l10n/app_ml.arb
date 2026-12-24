@@ -33,6 +33,7 @@
     "addNewItem": "പുതിയ ഇനം ചേർക്കുക...",
     "language": "ഭാഷ",
     "animateAddButton": "ആനിമേഷൻ",
+    "hapticFeedback": "ഹാപ്റ്റിക് ഫീഡ്ബാക്ക്",
     "nameCannotBeEmpty": "പേര് ശൂന്യമാകാൻ പാടില്ല",
     "pin": "പിൻ ചെയ്യുക",
     "unpin": "അൺപിൻ ചെയ്യുക",

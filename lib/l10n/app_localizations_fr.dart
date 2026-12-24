@@ -107,6 +107,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Retour haptique';
+
+  @override
   String get searchItems => 'Rechercher des éléments...';
 
   @override
@@ -772,6 +775,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get animateAddButton => 'Animation';
 
   @override
+  String get hapticFeedback => 'Retour haptique';
+
+  @override
   String get searchItems => 'Rechercher des éléments...';
 
   @override
@@ -1435,6 +1441,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get animateAddButton => 'Animation';
+
+  @override
+  String get hapticFeedback => 'Retour haptique';
 
   @override
   String get searchItems => 'Rechercher des éléments...';

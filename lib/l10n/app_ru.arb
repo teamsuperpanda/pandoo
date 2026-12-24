@@ -33,6 +33,7 @@
     "addNewItem": "Добавить новый элемент...",
     "language": "Язык",
     "animateAddButton": "Анимация",
+    "hapticFeedback": "Тактильная отдача",
     "nameCannotBeEmpty": "Название не может быть пустым",
     "pin": "Закрепить",
     "unpin": "Открепить",

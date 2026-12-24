@@ -107,6 +107,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get animateAddButton => 'Animazioa';
 
   @override
+  String get hapticFeedback => 'Erantzun haptikoa';
+
+  @override
   String get searchItems => 'Bilatu elementuak...';
 
   @override

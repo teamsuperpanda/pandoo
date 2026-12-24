@@ -33,6 +33,7 @@
     "addNewItem": "Додај нову ставку...",
     "language": "Језик",
     "animateAddButton": "Анимација",
+    "hapticFeedback": "Хаптична повратна информација",
     "nameCannotBeEmpty": "Назив не може бити празан",
     "pin": "Закачи",
     "unpin": "Откачи",

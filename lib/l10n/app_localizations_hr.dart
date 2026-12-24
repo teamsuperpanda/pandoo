@@ -106,6 +106,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get animateAddButton => 'Animacija';
 
   @override
+  String get hapticFeedback => 'Haptska povratna informacija';
+
+  @override
   String get searchItems => 'Pretraži stavke...';
 
   @override

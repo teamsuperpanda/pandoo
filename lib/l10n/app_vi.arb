@@ -33,6 +33,7 @@
     "addNewItem": "Thêm mục mới...",
     "language": "Ngôn ngữ",
     "animateAddButton": "Hoạt ảnh",
+    "hapticFeedback": "Phản hồi xúc giác",
     "nameCannotBeEmpty": "Tên không được để trống",
     "pin": "Ghim",
     "unpin": "Bỏ ghim",

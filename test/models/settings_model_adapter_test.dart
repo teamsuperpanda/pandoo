@@ -46,6 +46,15 @@ void main() {
     expect(settings.fabAnimation, isTrue);
   });
 
+  test('SettingsAdapter defaults missing haptics to enabled', () {
+    final reader = _MockBinaryReader();
+    when(reader.readByte()).thenReturn(0);
+
+    final settings = SettingsAdapter().read(reader);
+
+    expect(settings.hapticsEnabled, isTrue);
+  });
+
   test('SettingsAdapter preserves a legacy stored theme', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([2, 0, 1]);
@@ -94,6 +103,15 @@ void main() {
     final settings = SettingsAdapter().read(_ReplayReader(writer.calls));
 
     expect(settings.legacyTheme, ThemeMode.dark);
+  });
+
+  test('SettingsAdapter round-trips the haptics toggle', () {
+    final writer = _RecordingWriter();
+    SettingsAdapter().write(writer, Settings(hapticsEnabled: false));
+
+    final settings = SettingsAdapter().read(_ReplayReader(writer.calls));
+
+    expect(settings.hapticsEnabled, isFalse);
   });
 
   test('SettingsAdapter writes a compat placeholder for a cleared theme', () {

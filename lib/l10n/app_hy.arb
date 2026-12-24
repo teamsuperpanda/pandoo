@@ -33,6 +33,7 @@
     "addNewItem": "Ավելացնել նոր տարր...",
     "language": "Լեզու",
     "animateAddButton": "Անիմացիա",
+    "hapticFeedback": "Հապտիկ հետադարձ կապ",
     "nameCannotBeEmpty": "Անունը չի կարող դատարկ լինել",
     "pin": "Ամրացնել",
     "unpin": "Ամրացումը հանել",

@@ -107,6 +107,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get animateAddButton => 'Animación';
 
   @override
+  String get hapticFeedback => 'Respuesta háptica';
+
+  @override
   String get searchItems => 'Buscar elementos...';
 
   @override
@@ -770,6 +773,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get animateAddButton => 'Animación';
+
+  @override
+  String get hapticFeedback => 'Respuesta háptica';
 
   @override
   String get searchItems => 'Buscar elementos...';

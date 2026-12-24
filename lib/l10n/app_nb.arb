@@ -33,6 +33,7 @@
     "addNewItem": "Legg til nytt element...",
     "language": "Språk",
     "animateAddButton": "Animasjon",
+    "hapticFeedback": "Haptisk tilbakemelding",
     "nameCannotBeEmpty": "Navnet kan ikke være tomt",
     "pin": "Fest",
     "unpin": "Løsne",

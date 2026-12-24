@@ -106,6 +106,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get animateAddButton => 'الحركة';
 
   @override
+  String get hapticFeedback => 'استجابة لمسية';
+
+  @override
   String get searchItems => 'ابحث في العناصر...';
 
   @override
