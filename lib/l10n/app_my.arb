@@ -33,6 +33,7 @@
     "addNewItem": "အရာအသစ်ထည့်ရန်...",
     "language": "ဘာသာစကား",
     "animateAddButton": "အန်နီမေးရှင်း",
+    "hapticFeedback": "ထိတွေ့မှု တုံ့ပြန်ချက်",
     "nameCannotBeEmpty": "အမည် ဗလာမဖြစ်ရပါ",
     "pin": "ပင်ထိုးရန်",
     "unpin": "ပင်ဖြုတ်ရန်",

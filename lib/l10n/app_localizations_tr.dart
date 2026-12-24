@@ -106,6 +106,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get animateAddButton => 'Animasyon';
 
   @override
+  String get hapticFeedback => 'Dokunsal geri bildirim';
+
+  @override
   String get searchItems => 'Öğeleri ara...';
 
   @override

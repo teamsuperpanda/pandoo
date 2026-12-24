@@ -77,6 +77,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late AppAccent _accent;
   late String _languageTag;
   late bool _fabAnimation;
+  late bool _hapticsEnabled;
   late String? _widgetListName;
   bool _exporting = false;
   bool _importing = false;
@@ -96,6 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _accent = service.getAccent();
     _languageTag = _tagFor(service.getLocale());
     _fabAnimation = service.getFabAnimation();
+    _hapticsEnabled = service.getHapticsEnabled();
     _widgetListName = service.getWidgetListName();
     _storageBytes = (widget.storageUsage ?? readStorageUsage)();
   }
@@ -182,6 +184,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _persist(
         write: () => SettingsService().setFabAnimation(value),
         revert: () => setState(() => _fabAnimation = previous),
+      ),
+    );
+  }
+
+  void _onHapticsChanged(bool value) {
+    final previous = _hapticsEnabled;
+    setState(() => _hapticsEnabled = value);
+    unawaited(
+      _persist(
+        write: () => SettingsService().setHapticsEnabled(value),
+        revert: () => setState(() => _hapticsEnabled = previous),
       ),
     );
   }
@@ -444,6 +457,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SettingsOtherSection(
                     fabAnimation: _fabAnimation,
                     onFabAnimationChanged: _onFabAnimationChanged,
+                    hapticsEnabled: _hapticsEnabled,
+                    onHapticsChanged: _onHapticsChanged,
                     onOpenNotifications: () => unawaited(_openNotifications()),
                     onOpenWhatsNew: _openWhatsNew,
                     onOpenAbout: _openAbout,

@@ -106,6 +106,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get animateAddButton => 'אנימציה';
 
   @override
+  String get hapticFeedback => 'משוב מגע';
+
+  @override
   String get searchItems => 'חיפוש פריטים...';
 
   @override

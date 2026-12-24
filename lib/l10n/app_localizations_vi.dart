@@ -107,6 +107,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get animateAddButton => 'Hoạt ảnh';
 
   @override
+  String get hapticFeedback => 'Phản hồi xúc giác';
+
+  @override
   String get searchItems => 'Tìm mục...';
 
   @override

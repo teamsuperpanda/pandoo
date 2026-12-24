@@ -33,6 +33,7 @@
     "addNewItem": "Шинэ зүйл нэмэх...",
     "language": "Хэл",
     "animateAddButton": "Анимаци",
+    "hapticFeedback": "Хүрэх мэдрэмжийн хариу",
     "nameCannotBeEmpty": "Нэр хоосон байж болохгүй",
     "pin": "Бэхлэх",
     "unpin": "Бэхлэлтийг авах",

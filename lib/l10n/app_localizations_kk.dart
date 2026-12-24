@@ -107,6 +107,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get animateAddButton => 'Анимация';
 
   @override
+  String get hapticFeedback => 'Хаптикалық кері байланыс';
+
+  @override
   String get searchItems => 'Элементтерді іздеу...';
 
   @override

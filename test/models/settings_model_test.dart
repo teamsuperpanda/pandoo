@@ -9,13 +9,19 @@ void main() {
 
       expect(settings.locale, isNull);
       expect(settings.accent, equals('green'));
+      expect(settings.hapticsEnabled, isTrue);
     });
 
     test('settings can be created with custom values', () {
-      final settings = Settings(locale: const Locale('fr'), accent: 'blue');
+      final settings = Settings(
+        locale: const Locale('fr'),
+        accent: 'blue',
+        hapticsEnabled: false,
+      );
 
       expect(settings.locale, equals(const Locale('fr')));
       expect(settings.accent, equals('blue'));
+      expect(settings.hapticsEnabled, isFalse);
     });
   });
 }
