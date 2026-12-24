@@ -202,7 +202,6 @@
     "backupFailedMessage": "Die rugsteun kon nie geskryf word nie. Probeer weer.",
     "emptyHomeTitle": "Nog geen lyste nie",
     "emptyHomeBody": "Skep 'n lys om te begin.",
-    "emptyHomeCta": "Skep 'n lys",
     "emptyListTitle": "Nog niks hier nie",
     "emptyListCta": "Voeg 'n item by",
     "noResultsMessage": "Geen items stem ooreen met \"{query}\" nie",

@@ -202,7 +202,6 @@
     "backupFailedMessage": "బ్యాకప్ రాయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
     "emptyHomeTitle": "ఇంకా జాబితాలు లేవు",
     "emptyHomeBody": "ప్రారంభించడానికి ఒక జాబితా సృష్టించండి.",
-    "emptyHomeCta": "జాబితా సృష్టించు",
     "emptyListTitle": "ఇక్కడ ఇంకా ఏమీ లేదు",
     "emptyListCta": "అంశం జోడించు",
     "noResultsMessage": "\"{query}\"తో సరిపోలే అంశాలు లేవు",

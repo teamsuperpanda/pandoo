@@ -202,7 +202,6 @@
     "backupFailedMessage": "Ezin izan da babeskopia idatzi. Saiatu berriro.",
     "emptyHomeTitle": "Oraindik ez dago zerrendarik",
     "emptyHomeBody": "Sortu zerrenda bat hasteko.",
-    "emptyHomeCta": "Sortu zerrenda",
     "emptyListTitle": "Oraindik ez dago ezer hemen",
     "emptyListCta": "Gehitu elementu bat",
     "noResultsMessage": "Ez dago \"{query}\" bilaketarekin bat egiten duen elementurik",

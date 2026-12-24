@@ -202,7 +202,6 @@
     "backupFailedMessage": "Sigurnosnu kopiju nije bilo moguće zapisati. Pokušaj ponovno.",
     "emptyHomeTitle": "Još nema popisa",
     "emptyHomeBody": "Izradite popis da biste počeli.",
-    "emptyHomeCta": "Izradi popis",
     "emptyListTitle": "Ovdje još nema ničega",
     "emptyListCta": "Dodaj stavku",
     "noResultsMessage": "Nijedna stavka ne odgovara \"{query}\"",

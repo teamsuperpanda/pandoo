@@ -202,7 +202,6 @@
     "backupFailedMessage": "No s'ha pogut escriure la còpia de seguretat. Torna-ho a provar.",
     "emptyHomeTitle": "Encara no hi ha llistes",
     "emptyHomeBody": "Crea una llista per començar.",
-    "emptyHomeCta": "Crea una llista",
     "emptyListTitle": "Encara no hi ha res",
     "emptyListCta": "Afegeix un element",
     "noResultsMessage": "Cap element coincideix amb \"{query}\"",

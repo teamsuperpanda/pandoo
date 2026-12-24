@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -433,9 +434,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';
@@ -1117,9 +1115,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -1797,9 +1792,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';
@@ -2481,9 +2473,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -3161,9 +3150,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';
@@ -3845,9 +3831,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -4525,9 +4508,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';

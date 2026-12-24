@@ -202,7 +202,6 @@
     "backupFailedMessage": "სარეზერვო ასლის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.",
     "emptyHomeTitle": "სიები ჯერ არ არის",
     "emptyHomeBody": "დასაწყებად შექმენით სია.",
-    "emptyHomeCta": "სიის შექმნა",
     "emptyListTitle": "აქ ჯერ არაფერია",
     "emptyListCta": "ელემენტის დამატება",
     "noResultsMessage": "\"{query}\"-ს არცერთი ელემენტი არ შეესაბამება",

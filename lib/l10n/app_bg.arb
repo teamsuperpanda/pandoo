@@ -202,7 +202,6 @@
     "backupFailedMessage": "Резервното копие не можа да бъде записано. Опитайте отново.",
     "emptyHomeTitle": "Още няма списъци",
     "emptyHomeBody": "Създайте списък, за да започнете.",
-    "emptyHomeCta": "Създай списък",
     "emptyListTitle": "Тук все още няма нищо",
     "emptyListCta": "Добави елемент",
     "noResultsMessage": "Няма елементи, отговарящи на \"{query}\"",

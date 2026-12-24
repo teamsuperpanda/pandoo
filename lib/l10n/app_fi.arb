@@ -202,7 +202,6 @@
     "backupFailedMessage": "Varmuuskopiota ei voitu kirjoittaa. Yritä uudelleen.",
     "emptyHomeTitle": "Ei vielä listoja",
     "emptyHomeBody": "Aloita luomalla lista.",
-    "emptyHomeCta": "Luo lista",
     "emptyListTitle": "Täällä ei ole vielä mitään",
     "emptyListCta": "Lisää kohde",
     "noResultsMessage": "Yksikään kohde ei vastaa hakua \"{query}\"",

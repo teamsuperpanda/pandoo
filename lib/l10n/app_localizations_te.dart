@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -436,9 +437,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'ప్రారంభించడానికి ఒక జాబితా సృష్టించండి.';
-
-  @override
-  String get emptyHomeCta => 'జాబితా సృష్టించు';
 
   @override
   String get emptyListTitle => 'ఇక్కడ ఇంకా ఏమీ లేదు';

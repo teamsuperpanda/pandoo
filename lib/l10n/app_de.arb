@@ -202,7 +202,6 @@
     "backupFailedMessage": "Die Sicherung konnte nicht geschrieben werden. Versuche es erneut.",
     "emptyHomeTitle": "Noch keine Listen",
     "emptyHomeBody": "Erstelle eine Liste, um loszulegen.",
-    "emptyHomeCta": "Liste erstellen",
     "emptyListTitle": "Hier ist noch nichts",
     "emptyListCta": "Eintrag hinzufügen",
     "noResultsMessage": "Keine Einträge passen zu \"{query}\"",

@@ -7,12 +7,18 @@ const double twoPaneBreakpoint = 840;
 /// Width of the list pane while the detail pane is beside it.
 const double listPaneWidth = 360;
 
-/// Width below which, or text scale above which, the home app bar moves the
-/// quick-add, agenda and What's new actions into an overflow menu so the
-/// title and the pinned settings action keep their room. The two-pane home
-/// app bar is [listPaneWidth] wide, so it is always compact.
+/// Width below which, or text scale above which, the home app bar pins only
+/// Search and Theme beside an overflow menu. Above it the full action row
+/// renders as icons: a 56 dp leading control, a centred title and six 48 dp
+/// actions fit comfortably from 480 dp. The two-pane home app bar is
+/// [listPaneWidth] wide, so it is always compact.
 const double compactAppBarWidth = 480;
 const double compactAppBarTextScale = 1.1;
+
+/// Width at or below which the home app bar hides its centred title, so the
+/// logo and the pinned Search, Theme and overflow actions stay clear on a
+/// 360 dp phone. Wider phones show the title, matching Fox's 368 dp cutoff.
+const double homeTitleBreakWidth = 368;
 
 bool useCompactAppBar(BuildContext context) =>
     isTwoPane(context) ||

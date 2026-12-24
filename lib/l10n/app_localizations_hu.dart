@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -436,9 +437,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'Kezdéshez hozz létre egy listát.';
-
-  @override
-  String get emptyHomeCta => 'Lista létrehozása';
 
   @override
   String get emptyListTitle => 'Itt még nincs semmi';

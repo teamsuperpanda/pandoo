@@ -202,7 +202,6 @@
     "backupFailedMessage": "Zálohu sa nepodarilo zapísať. Skúste to znova.",
     "emptyHomeTitle": "Zatiaľ žiadne zoznamy",
     "emptyHomeBody": "Začnite vytvorením zoznamu.",
-    "emptyHomeCta": "Vytvoriť zoznam",
     "emptyListTitle": "Zatiaľ tu nič nie je",
     "emptyListCta": "Pridať položku",
     "noResultsMessage": "Žiadne položky nevyhovujú \"{query}\"",

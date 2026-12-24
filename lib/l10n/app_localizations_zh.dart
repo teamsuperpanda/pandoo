@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -424,9 +425,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get emptyHomeBody => '创建一个列表即可开始。';
-
-  @override
-  String get emptyHomeCta => '创建列表';
 
   @override
   String get emptyListTitle => '这里还没有内容';
@@ -1098,9 +1096,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get emptyHomeBody => '创建一个列表即可开始。';
 
   @override
-  String get emptyHomeCta => '创建列表';
-
-  @override
   String get emptyListTitle => '这里还没有内容';
 
   @override
@@ -1770,9 +1765,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get emptyHomeBody => '建立清單即可開始。';
 
   @override
-  String get emptyHomeCta => '建立清單';
-
-  @override
   String get emptyListTitle => '這裡還沒有內容';
 
   @override
@@ -2440,9 +2432,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get emptyHomeBody => '建立清單即可開始。';
-
-  @override
-  String get emptyHomeCta => '建立清單';
 
   @override
   String get emptyListTitle => '這裡還沒有內容';

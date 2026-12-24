@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -426,9 +427,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get emptyHomeBody => '목록을 만들어 시작하세요.';
-
-  @override
-  String get emptyHomeCta => '목록 만들기';
 
   @override
   String get emptyListTitle => '아직 아무것도 없습니다';

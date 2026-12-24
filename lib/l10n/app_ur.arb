@@ -202,7 +202,6 @@
     "backupFailedMessage": "بیک اپ نہیں لکھا جا سکا۔ دوبارہ کوشش کریں۔",
     "emptyHomeTitle": "ابھی کوئی فہرست نہیں",
     "emptyHomeBody": "شروع کرنے کے لیے ایک فہرست بنائیں۔",
-    "emptyHomeCta": "فہرست بنائیں",
     "emptyListTitle": "ابھی یہاں کچھ نہیں",
     "emptyListCta": "آئٹم شامل کریں",
     "noResultsMessage": "\"{query}\" سے کوئی آئٹم مطابقت نہیں رکھتا",

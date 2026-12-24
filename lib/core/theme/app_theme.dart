@@ -56,8 +56,6 @@ class AppTheme {
       return _build(
         colorScheme: colorScheme,
         scaffoldBackground: _pandaWhite,
-        appBarBackground: _pandaBlack,
-        appBarForeground: _pandaWhite,
         iconColor: colorScheme.onSurface,
       );
     });
@@ -69,20 +67,17 @@ class AppTheme {
       return _build(
         colorScheme: colorScheme,
         scaffoldBackground: _pandaDarkGrey,
-        appBarBackground: _pandaDarkGrey,
-        appBarForeground: colorScheme.onSurface,
         iconColor: colorScheme.onSurface,
       );
     });
   }
 
-  /// One builder for both themes. Only the [ColorScheme] and the scaffold/app
-  /// bar colors differ between light and dark; every component rule is shared.
+  /// One builder for both themes. Only the [ColorScheme] and the scaffold
+  /// color differ between light and dark; every component rule is shared. The
+  /// app bar follows the page background like Fox's global app bar theme.
   static ThemeData _build({
     required ColorScheme colorScheme,
     required Color scaffoldBackground,
-    required Color appBarBackground,
-    required Color appBarForeground,
     required Color iconColor,
   }) {
     final textTheme = const TextTheme().apply(
@@ -99,12 +94,12 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 1,
-        backgroundColor: appBarBackground,
-        foregroundColor: appBarForeground,
+        backgroundColor: scaffoldBackground,
+        foregroundColor: colorScheme.onSurface,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
         titleTextStyle: textTheme.titleMedium?.copyWith(
-          color: appBarForeground,
+          color: colorScheme.onSurface,
           fontWeight: FontWeight.w600,
         ),
       ),

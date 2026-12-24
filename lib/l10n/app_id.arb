@@ -202,7 +202,6 @@
     "backupFailedMessage": "Cadangan tidak dapat ditulis. Coba lagi.",
     "emptyHomeTitle": "Belum ada daftar",
     "emptyHomeBody": "Buat daftar untuk memulai.",
-    "emptyHomeCta": "Buat daftar",
     "emptyListTitle": "Belum ada apa pun di sini",
     "emptyListCta": "Tambah item",
     "noResultsMessage": "Tidak ada item yang cocok dengan \"{query}\"",

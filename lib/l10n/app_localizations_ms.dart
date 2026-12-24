@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -434,9 +435,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'Cipta senarai untuk bermula.';
-
-  @override
-  String get emptyHomeCta => 'Cipta senarai';
 
   @override
   String get emptyListTitle => 'Belum ada apa-apa di sini';

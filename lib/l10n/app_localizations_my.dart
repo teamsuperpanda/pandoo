@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -437,9 +438,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။';
-
-  @override
-  String get emptyHomeCta => 'စာရင်းဖန်တီးရန်';
 
   @override
   String get emptyListTitle => 'ဤနေရာတွင် ဘာမှမရှိသေးပါ';

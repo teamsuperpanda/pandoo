@@ -202,7 +202,6 @@
     "backupFailedMessage": "La sauvegarde n'a pas pu être écrite. Réessayez.",
     "emptyHomeTitle": "Aucune liste pour le moment",
     "emptyHomeBody": "Créez une liste pour commencer.",
-    "emptyHomeCta": "Créer une liste",
     "emptyListTitle": "Rien ici pour le moment",
     "emptyListCta": "Ajouter un élément",
     "noResultsMessage": "Aucun élément ne correspond à \"{query}\"",

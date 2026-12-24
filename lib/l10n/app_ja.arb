@@ -202,7 +202,6 @@
     "backupFailedMessage": "バックアップを書き込めませんでした。もう一度お試しください。",
     "emptyHomeTitle": "リストはまだありません",
     "emptyHomeBody": "リストを作成して始めましょう。",
-    "emptyHomeCta": "リストを作成",
     "emptyListTitle": "まだ何もありません",
     "emptyListCta": "アイテムを追加",
     "noResultsMessage": "「{query}」に一致するアイテムはありません",

@@ -149,13 +149,14 @@ void main() {
       expect(find.text('No lists yet'), findsOneWidget);
     });
 
-    testWidgets('the home empty CTA opens the new list dialog', (tester) async {
+    testWidgets('the home FAB opens the new list dialog', (tester) async {
       useSettings(Settings(fabAnimation: false, onboardingDismissed: true));
 
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
+      expect(find.text('Create a list'), findsNothing);
+      await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
 
       expect(find.byType(TextFormField), findsOneWidget);
@@ -241,7 +242,7 @@ void main() {
       await tester.tap(find.text('Skip'));
       await settle(tester);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
+      await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), 'Mine');
       await tester.tap(find.widgetWithText(TextButton, 'Add new list...'));

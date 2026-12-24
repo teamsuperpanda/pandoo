@@ -202,7 +202,6 @@
     "backupFailedMessage": "အရန်ကူးချက်ကို ရေး၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။",
     "emptyHomeTitle": "စာရင်း မရှိသေးပါ",
     "emptyHomeBody": "စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။",
-    "emptyHomeCta": "စာရင်းဖန်တီးရန်",
     "emptyListTitle": "ဤနေရာတွင် ဘာမှမရှိသေးပါ",
     "emptyListCta": "အရာထည့်ရန်",
     "noResultsMessage": "\"{query}\" နှင့် ကိုက်ညီသော အရာ မရှိပါ",

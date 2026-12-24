@@ -202,7 +202,6 @@
     "backupFailedMessage": "Nem sikerült írni a biztonsági másolatot. Próbáld újra.",
     "emptyHomeTitle": "Még nincsenek listák",
     "emptyHomeBody": "Kezdéshez hozz létre egy listát.",
-    "emptyHomeCta": "Lista létrehozása",
     "emptyListTitle": "Itt még nincs semmi",
     "emptyListCta": "Elem hozzáadása",
     "noResultsMessage": "Egyetlen elem sem felel meg a(z) \"{query}\" keresésnek",

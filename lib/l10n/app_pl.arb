@@ -202,7 +202,6 @@
     "backupFailedMessage": "Nie udało się zapisać kopii zapasowej. Spróbuj ponownie.",
     "emptyHomeTitle": "Jeszcze brak list",
     "emptyHomeBody": "Utwórz listę, aby zacząć.",
-    "emptyHomeCta": "Utwórz listę",
     "emptyListTitle": "Jeszcze nic tu nie ma",
     "emptyListCta": "Dodaj element",
     "noResultsMessage": "Brak elementów pasujących do \"{query}\"",

@@ -202,7 +202,6 @@
     "backupFailedMessage": "Yedek yazılamadı. Tekrar deneyin.",
     "emptyHomeTitle": "Henüz liste yok",
     "emptyHomeBody": "Başlamak için bir liste oluşturun.",
-    "emptyHomeCta": "Liste oluştur",
     "emptyListTitle": "Burada henüz bir şey yok",
     "emptyListCta": "Öğe ekle",
     "noResultsMessage": "\"{query}\" ile eşleşen öğe yok",

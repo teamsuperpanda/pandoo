@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -432,9 +433,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get emptyHomeBody => 'Tạo một danh sách để bắt đầu.';
-
-  @override
-  String get emptyHomeCta => 'Tạo danh sách';
 
   @override
   String get emptyListTitle => 'Chưa có gì ở đây';
