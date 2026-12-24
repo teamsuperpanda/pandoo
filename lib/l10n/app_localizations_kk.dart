@@ -63,6 +63,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get theme => 'Тақырып';
 
   @override
+  String get toggleTheme => 'Тақырыпты ауыстыру';
+
+  @override
   String get system => 'Жүйе';
 
   @override

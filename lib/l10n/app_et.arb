@@ -16,7 +16,8 @@
     "cleanConfirmation": "Kas eemaldada kõik lõpetatud üksused sellest loendist?",
     "clean": "Puhasta",
     "settings": "Seaded",
-    "theme": "Teema",
+    "theme": "Teema",    "toggleTheme": "Vaheta teemat",
+
     "system": "Süsteem",
     "light": "Hele",
     "dark": "Tume",

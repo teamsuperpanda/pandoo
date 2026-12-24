@@ -16,7 +16,8 @@
     "cleanConfirmation": "從此清單中移除所有已完成的項目？",
     "clean": "清除",
     "settings": "設定",
-    "theme": "主題",
+    "theme": "主題",    "toggleTheme": "切換主題",
+
     "system": "系統",
     "light": "淺色",
     "dark": "深色",

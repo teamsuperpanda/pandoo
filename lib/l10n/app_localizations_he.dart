@@ -62,6 +62,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get theme => 'ערכת נושא';
 
   @override
+  String get toggleTheme => 'החלף ערכת נושא';
+
+  @override
   String get system => 'מערכת';
 
   @override

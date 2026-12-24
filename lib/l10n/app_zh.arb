@@ -16,7 +16,8 @@
     "cleanConfirmation": "是否删除此列表中的所有已完成项目？",
     "clean": "清除",
     "settings": "设置",
-    "theme": "主题",
+    "theme": "主题",    "toggleTheme": "切换主题",
+
     "system": "系统",
     "light": "浅色",
     "dark": "深色",

@@ -16,7 +16,8 @@
     "cleanConfirmation": "همه موارد تکمیل شده از این لیست حذف شوند؟",
     "clean": "پاک کردن",
     "settings": "تنظیمات",
-    "theme": "تم",
+    "theme": "تم",    "toggleTheme": "تغییر تم",
+
     "system": "سیستم",
     "light": "روشن",
     "dark": "تاریک",

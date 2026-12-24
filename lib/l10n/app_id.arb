@@ -16,7 +16,8 @@
     "cleanConfirmation": "Hapus semua item yang telah selesai dari daftar ini?",
     "clean": "Bersihkan",
     "settings": "Pengaturan",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Ganti tema",
+
     "system": "Sistem",
     "light": "Terang",
     "dark": "Gelap",

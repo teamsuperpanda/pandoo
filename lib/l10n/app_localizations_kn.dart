@@ -63,6 +63,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get theme => 'ಥೀಮ್';
 
   @override
+  String get toggleTheme => 'ಥೀಮ್ ಬದಲಾಯಿಸಿ';
+
+  @override
   String get system => 'ಸಿಸ್ಟಮ್';
 
   @override

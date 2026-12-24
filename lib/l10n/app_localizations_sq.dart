@@ -63,6 +63,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Ndrysho temën';
+
+  @override
   String get system => 'Sistemi';
 
   @override

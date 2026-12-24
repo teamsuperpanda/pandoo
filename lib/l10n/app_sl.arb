@@ -16,7 +16,8 @@
     "cleanConfirmation": "Odstrani vse končane elemente s tega seznama?",
     "clean": "Počisti",
     "settings": "Nastavitve",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Preklopi temo",
+
     "system": "Sistem",
     "light": "Svetla",
     "dark": "Temna",

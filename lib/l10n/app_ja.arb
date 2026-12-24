@@ -16,7 +16,8 @@
     "cleanConfirmation": "このリストから完了したアイテムをすべて削除しますか？",
     "clean": "削除",
     "settings": "設定",
-    "theme": "テーマ",
+    "theme": "テーマ",    "toggleTheme": "テーマを切り替え",
+
     "system": "システム",
     "light": "ライト",
     "dark": "ダーク",

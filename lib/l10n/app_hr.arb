@@ -16,7 +16,8 @@
     "cleanConfirmation": "Ukloniti sve završene stavke s ove liste?",
     "clean": "Očisti",
     "settings": "Postavke",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Promijeni temu",
+
     "system": "Sustav",
     "light": "Svijetla",
     "dark": "Tamna",

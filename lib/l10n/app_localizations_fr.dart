@@ -63,6 +63,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get theme => 'Thème';
 
   @override
+  String get toggleTheme => 'Changer le thème';
+
+  @override
   String get system => 'Système';
 
   @override
@@ -730,6 +733,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get theme => 'Thème';
 
   @override
+  String get toggleTheme => 'Changer le thème';
+
+  @override
   String get system => 'Système';
 
   @override
@@ -1395,6 +1401,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get theme => 'Thème';
+
+  @override
+  String get toggleTheme => 'Changer le thème';
 
   @override
   String get system => 'Système';

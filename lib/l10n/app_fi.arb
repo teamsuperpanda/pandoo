@@ -16,7 +16,8 @@
     "cleanConfirmation": "Poistetaanko kaikki valmiit kohteet tästä listasta?",
     "clean": "Tyhjennä",
     "settings": "Asetukset",
-    "theme": "Teema",
+    "theme": "Teema",    "toggleTheme": "Vaihda teemaa",
+
     "system": "Järjestelmä",
     "light": "Vaalea",
     "dark": "Tumma",

@@ -16,7 +16,8 @@
     "cleanConfirmation": "इस सूची से सभी पूर्ण आइटम हटाएं?",
     "clean": "साफ़ करें",
     "settings": "सेटिंग्स",
-    "theme": "थीम",
+    "theme": "थीम",    "toggleTheme": "थीम बदलें",
+
     "system": "सिस्टम",
     "light": "हल्का",
     "dark": "गहरा",

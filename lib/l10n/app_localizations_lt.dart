@@ -63,6 +63,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Pakeisti temą';
+
+  @override
   String get system => 'Sistema';
 
   @override

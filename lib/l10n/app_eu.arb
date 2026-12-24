@@ -16,7 +16,8 @@
     "cleanConfirmation": "Zerrenda honetatik osatutako elementu guztiak kendu?",
     "clean": "Garbitu",
     "settings": "Ezarpenak",
-    "theme": "Gaia",
+    "theme": "Gaia",    "toggleTheme": "Aldatu gaia",
+
     "system": "Sistema",
     "light": "Argia",
     "dark": "Iluna",

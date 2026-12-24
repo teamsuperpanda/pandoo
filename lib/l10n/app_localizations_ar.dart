@@ -62,6 +62,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get theme => 'المظهر';
 
   @override
+  String get toggleTheme => 'تبديل المظهر';
+
+  @override
   String get system => 'النظام';
 
   @override

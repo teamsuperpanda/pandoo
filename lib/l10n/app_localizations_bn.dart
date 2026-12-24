@@ -62,6 +62,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get theme => 'থিম';
 
   @override
+  String get toggleTheme => 'থিম পরিবর্তন';
+
+  @override
   String get system => 'সিস্টেম';
 
   @override
