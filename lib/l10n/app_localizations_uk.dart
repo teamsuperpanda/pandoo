@@ -107,6 +107,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get animateAddButton => 'Анімація';
 
   @override
+  String get hapticFeedback => 'Тактильний відгук';
+
+  @override
   String get searchItems => 'Пошук елементів...';
 
   @override

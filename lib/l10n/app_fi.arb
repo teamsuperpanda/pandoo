@@ -33,6 +33,7 @@
     "addNewItem": "Lisää uusi kohde...",
     "language": "Kieli",
     "animateAddButton": "Animaatio",
+    "hapticFeedback": "Haptinen palaute",
     "nameCannotBeEmpty": "Nimi ei voi olla tyhjä",
     "pin": "Kiinnitä",
     "unpin": "Poista kiinnitys",

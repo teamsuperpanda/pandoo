@@ -107,6 +107,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get animateAddButton => 'အန်နီမေးရှင်း';
 
   @override
+  String get hapticFeedback => 'ထိတွေ့မှု တုံ့ပြန်ချက်';
+
+  @override
   String get searchItems => 'အရာများရှာဖွေရန်...';
 
   @override

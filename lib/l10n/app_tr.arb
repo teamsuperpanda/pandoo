@@ -33,6 +33,7 @@
     "addNewItem": "Yeni öğe ekle...",
     "language": "Dil",
     "animateAddButton": "Animasyon",
+    "hapticFeedback": "Dokunsal geri bildirim",
     "nameCannotBeEmpty": "Ad boş olamaz",
     "pin": "Sabitle",
     "unpin": "Sabitlemeyi kaldır",

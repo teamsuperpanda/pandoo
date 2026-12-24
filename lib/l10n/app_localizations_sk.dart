@@ -107,6 +107,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get animateAddButton => 'Animácia';
 
   @override
+  String get hapticFeedback => 'Haptická odozva';
+
+  @override
   String get searchItems => 'Hľadať položky...';
 
   @override

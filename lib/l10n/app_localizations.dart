@@ -395,6 +395,12 @@ abstract class AppLocalizations {
   /// **'Animation'**
   String get animateAddButton;
 
+  /// No description provided for @hapticFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback'**
+  String get hapticFeedback;
+
   /// No description provided for @searchItems.
   ///
   /// In en, this message translates to:

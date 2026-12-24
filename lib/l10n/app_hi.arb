@@ -33,6 +33,7 @@
     "addNewItem": "नया आइटम जोड़ें...",
     "language": "भाषा",
     "animateAddButton": "एनिमेशन",
+    "hapticFeedback": "हैप्टिक प्रतिक्रिया",
     "nameCannotBeEmpty": "नाम खाली नहीं हो सकता",
     "pin": "पिन करें",
     "unpin": "पिन हटाएं",

@@ -33,6 +33,7 @@
     "addNewItem": "Pievienot jaunu vienumu...",
     "language": "Valoda",
     "animateAddButton": "Animācija",
+    "hapticFeedback": "Haptiska atsauksme",
     "nameCannotBeEmpty": "Nosaukums nevar būt tukšs",
     "pin": "Piespraust",
     "unpin": "Atspraust",

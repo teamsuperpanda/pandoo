@@ -33,6 +33,7 @@
     "addNewItem": "Tilføj nyt element...",
     "language": "Sprog",
     "animateAddButton": "Animation",
+    "hapticFeedback": "Haptisk feedback",
     "nameCannotBeEmpty": "Navnet må ikke være tomt",
     "pin": "Fastgør",
     "unpin": "Løsn",

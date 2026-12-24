@@ -33,6 +33,7 @@
     "addNewItem": "Elementu berria gehitu...",
     "language": "Hizkuntza",
     "animateAddButton": "Animazioa",
+    "hapticFeedback": "Erantzun haptikoa",
     "nameCannotBeEmpty": "Izena ezin da hutsik egon",
     "pin": "Finkatu",
     "unpin": "Kendu finkapena",

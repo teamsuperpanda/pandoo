@@ -106,6 +106,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get animateAddButton => 'አኒሜሽን';
 
   @override
+  String get hapticFeedback => 'የንክኪ ምላሽ';
+
+  @override
   String get searchItems => 'ንጥሎችን ፈልግ...';
 
   @override

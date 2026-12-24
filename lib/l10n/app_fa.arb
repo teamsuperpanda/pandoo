@@ -33,6 +33,7 @@
     "addNewItem": "افزودن مورد جدید...",
     "language": "زبان",
     "animateAddButton": "انیمیشن",
+    "hapticFeedback": "بازخورد لمسی",
     "nameCannotBeEmpty": "نام نمی‌تواند خالی باشد",
     "pin": "سنجاق کردن",
     "unpin": "برداشتن سنجاق",

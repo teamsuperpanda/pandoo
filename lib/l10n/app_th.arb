@@ -33,6 +33,7 @@
     "addNewItem": "เพิ่มรายการใหม่...",
     "language": "ภาษา",
     "animateAddButton": "แอนิเมชัน",
+    "hapticFeedback": "ผลตอบรับแบบสั่น",
     "nameCannotBeEmpty": "ชื่อต้องไม่ว่างเปล่า",
     "pin": "ปักหมุด",
     "unpin": "เลิกปักหมุด",

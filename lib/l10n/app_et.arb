@@ -33,6 +33,7 @@
     "addNewItem": "Lisa uus üksus...",
     "language": "Keel",
     "animateAddButton": "Animatsioon",
+    "hapticFeedback": "Haptiline tagasiside",
     "nameCannotBeEmpty": "Nimi ei saa olla tühi",
     "pin": "Kinnita",
     "unpin": "Eemalda kinnitus",

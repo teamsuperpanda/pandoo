@@ -106,6 +106,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get animateAddButton => 'اینیمیشن';
 
   @override
+  String get hapticFeedback => 'ہیپٹک رائے';
+
+  @override
   String get searchItems => 'آئٹمز تلاش کریں...';
 
   @override

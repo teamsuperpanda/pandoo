@@ -33,6 +33,7 @@
     "addNewItem": "Tambah item baru...",
     "language": "Bahasa",
     "animateAddButton": "Animasi",
+    "hapticFeedback": "Umpan balik haptik",
     "nameCannotBeEmpty": "Nama tidak boleh kosong",
     "pin": "Sematkan",
     "unpin": "Lepas sematan",

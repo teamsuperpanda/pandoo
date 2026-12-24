@@ -33,6 +33,7 @@
     "addNewItem": "إضافة عنصر جديد...",
     "language": "اللغة",
     "animateAddButton": "الحركة",
+    "hapticFeedback": "استجابة لمسية",
     "nameCannotBeEmpty": "لا يمكن أن يكون الاسم فارغًا",
     "pin": "تثبيت",
     "unpin": "إلغاء التثبيت",
