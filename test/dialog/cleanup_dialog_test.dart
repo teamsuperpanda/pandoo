@@ -19,6 +19,26 @@ void main() {
       expect(find.text('Archive'), findsOneWidget);
     });
 
+    testWidgets('uses text actions with error colour for archive', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        ),
+        findsNothing,
+      );
+      expect(find.byType(TextButton), findsNWidgets(2));
+      final context = tester.element(find.byType(CleanDialog));
+      final errorColor = Theme.of(context).colorScheme.error;
+      expect(dialogActionForegroundColor(tester, 'Archive'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
+    });
+
     testWidgets('returns true when archive is pressed', (tester) async {
       bool? result;
       await tester.pumpWidget(

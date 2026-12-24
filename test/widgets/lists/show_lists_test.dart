@@ -415,7 +415,7 @@ void main() {
       await tester.tap(find.byKey(const Key('listStyleColor-purple')));
       await tester.tap(find.byKey(const Key('listStyleIcon-book')));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.tap(find.widgetWithText(TextButton, 'Save'));
       await tester.pumpAndSettle();
 
       final list = StorageService().getList('Shopping')!;

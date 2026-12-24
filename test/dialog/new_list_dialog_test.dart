@@ -17,8 +17,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(TextFormField), findsOneWidget);
-      expect(find.byType(TextButton), findsOneWidget);
-      expect(find.byType(FilledButton), findsOneWidget);
+      expect(find.byType(TextButton), findsNWidgets(2));
+      expect(find.byType(FilledButton), findsNothing);
     });
 
     testWidgets('returns list name when submitted', (tester) async {
@@ -49,7 +49,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextFormField), 'My List');
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.widgetWithText(TextButton, 'Add new list...'));
       await tester.pumpAndSettle();
 
       expect(result, equals('My List'));
@@ -82,7 +82,7 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(TextButton));
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
       await tester.pumpAndSettle();
 
       expect(result, isNull);
@@ -115,7 +115,7 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FilledButton));
+      await tester.tap(find.widgetWithText(TextButton, 'Add new list...'));
       await tester.pumpAndSettle();
 
       expect(find.text('Name cannot be empty'), findsOneWidget);
