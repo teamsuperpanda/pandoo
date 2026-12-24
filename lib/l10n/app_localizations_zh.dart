@@ -659,6 +659,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whatsNew => '有什么新内容';
+
+  @override
+  String get copyLink => '复制链接';
+
+  @override
+  String get linkCopied => '已复制链接';
+
+  @override
+  String get linkCopyFailed => '无法复制链接';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1316,6 +1331,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get whatsNew => '有什么新内容';
+
+  @override
+  String get copyLink => '复制链接';
+
+  @override
+  String get linkCopied => '已复制链接';
+
+  @override
+  String get linkCopyFailed => '无法复制链接';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -1973,6 +2003,21 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get whatsNew => '有什麼新內容';
+
+  @override
+  String get copyLink => '複製連結';
+
+  @override
+  String get linkCopied => '已複製連結';
+
+  @override
+  String get linkCopyFailed => '無法複製連結';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2630,4 +2675,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get whatsNew => '有什麼新內容';
+
+  @override
+  String get copyLink => '複製連結';
+
+  @override
+  String get linkCopied => '已複製連結';
+
+  @override
+  String get linkCopyFailed => '無法複製連結';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

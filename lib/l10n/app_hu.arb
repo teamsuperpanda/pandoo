@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Minden héten} other{Minden {count} hét}}",
     "repeatEveryMonths": "{count, plural, =1{Minden hónapban} other{Minden {count} hónap}}",
     "repeatEveryYears": "{count, plural, =1{Minden évben} other{Minden {count} év}}",
-    "whatsNew": "Újdonságok"
+    "whatsNew": "Újdonságok",
+    "copyLink": "Hivatkozás másolása",
+    "linkCopied": "Hivatkozás másolva",
+    "linkCopyFailed": "Nem sikerült másolni a hivatkozást",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

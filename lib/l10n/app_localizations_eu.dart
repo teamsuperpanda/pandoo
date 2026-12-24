@@ -674,4 +674,19 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get whatsNew => 'Berrikuntzak';
+
+  @override
+  String get copyLink => 'Kopiatu esteka';
+
+  @override
+  String get linkCopied => 'Esteka kopiatu da';
+
+  @override
+  String get linkCopyFailed => 'Ezin izan da esteka kopiatu';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

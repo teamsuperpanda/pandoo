@@ -673,4 +673,19 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get whatsNew => 'Ինչ նոր կա';
+
+  @override
+  String get copyLink => 'Պատճենել հղումը';
+
+  @override
+  String get linkCopied => 'Հղումը պատճենվեց';
+
+  @override
+  String get linkCopyFailed => 'Չհաջողվեց պատճենել հղումը';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

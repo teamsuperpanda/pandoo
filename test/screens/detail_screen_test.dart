@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -653,7 +654,7 @@ void main() {
       );
     });
 
-    testWidgets('exposes completion as a checked control, not a button', (
+    testWidgets('exposes completion on the checkbox, not a button', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -673,24 +674,85 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final incomplete = tester.getSemantics(
-        find.bySemanticsLabel('Incomplete: Milk'),
+      SemanticsNode checkbox(String title) => tester.getSemantics(
+        find.descendant(
+          of: find.widgetWithText(ListTile, title),
+          matching: find.byType(Checkbox),
+        ),
       );
+
+      final incomplete = checkbox('Milk');
       expect(incomplete.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
       expect(incomplete.hasFlag(SemanticsFlag.isChecked), isFalse);
       expect(incomplete.hasFlag(SemanticsFlag.isButton), isFalse);
-
-      final completed = tester.getSemantics(
-        find.bySemanticsLabel('Completed: Bread'),
+      expect(
+        incomplete.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
       );
+      expect(incomplete.getSemanticsData().label, 'Incomplete: Milk');
+
+      final completed = checkbox('Bread');
       expect(completed.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
       expect(completed.hasFlag(SemanticsFlag.isChecked), isTrue);
+      expect(completed.getSemanticsData().label, 'Completed: Bread');
+
+      final rows = tester.getSemantics(
+        find.ancestor(
+          of: find.descendant(
+            of: find.widgetWithText(ListTile, 'Milk'),
+            matching: find.byType(Checkbox),
+          ),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        ),
+      );
+      expect(rows.hasFlag(SemanticsFlag.hasCheckedState), isFalse);
+      expect(rows.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      expect(
+        rows.getSemanticsData().hasAction(SemanticsAction.longPress),
+        isFalse,
+      );
       handle.dispose();
     });
 
-    testWidgets('tapping a row toggles completion', (tester) async {
+    testWidgets('a screen-reader tap opens the editor without completing', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final item = TodoItem(text: 'Milk');
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+        MockBox.createMockList('Shopping', 0, items: [item]),
+      );
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final row = tester.getSemantics(
+        find.ancestor(
+          of: find.byType(Checkbox),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        ),
+      );
+      tester.binding.pipelineOwner.semanticsOwner!.performAction(
+        row.id,
+        SemanticsAction.tap,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('tapping a row opens the editor without completing', (
+      tester,
+    ) async {
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [item]),
       );
 
       await tester.pumpWidget(
@@ -701,9 +763,10 @@ void main() {
       await tester.tap(find.byType(ListTile));
       await tester.pumpAndSettle();
 
+      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
       expect(
         StorageService().getList('Shopping')!.items.single.isCompleted,
-        isTrue,
+        isFalse,
       );
     });
 
@@ -728,43 +791,47 @@ void main() {
       );
     });
 
-    testWidgets('long press starts an inline edit and cancel keeps the item', (
-      tester,
-    ) async {
-      final item = TodoItem(text: 'Milc');
-      await mockBox.putList(
-        MockBox.createMockList(
-          'Shopping',
-          0,
-          items: [
-            item,
-            TodoItem(text: 'Bread'),
-          ],
-        ),
-      );
+    testWidgets(
+      'tapping a row starts an inline edit and cancel keeps the item',
+      (tester) async {
+        final item = TodoItem(text: 'Milc');
+        await mockBox.putList(
+          MockBox.createMockList(
+            'Shopping',
+            0,
+            items: [
+              item,
+              TodoItem(text: 'Bread'),
+            ],
+          ),
+        );
 
-      await tester.pumpWidget(
-        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Milc'));
+        await tester.pumpAndSettle();
 
-      final editField = find.byKey(Key('editItemField-${item.id}'));
-      expect(editField, findsOneWidget);
+        final editField = find.byKey(Key('editItemField-${item.id}'));
+        expect(editField, findsOneWidget);
 
-      await tester.enterText(editField, 'Milk');
-      await tester.tap(find.byTooltip('Cancel'));
-      await tester.pumpAndSettle();
+        await tester.enterText(editField, 'Milk');
+        await tester.tap(find.byTooltip('Cancel'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Milc'), findsOneWidget);
-      expect(
-        find.descendant(of: find.byType(ListTile), matching: find.text('Milk')),
-        findsNothing,
-      );
-      expect(StorageService().getList('Shopping')!.items.first.text, 'Milc');
-    });
+        expect(find.text('Milc'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(ListTile),
+            matching: find.text('Milk'),
+          ),
+          findsNothing,
+        );
+        expect(StorageService().getList('Shopping')!.items.first.text, 'Milc');
+      },
+    );
 
     testWidgets('editing an item saves the text and keeps completion', (
       tester,
@@ -783,7 +850,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
+      await tester.tap(find.text('Milc'));
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.save), findsOneWidget);
@@ -821,7 +888,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milc'));
+      await tester.tap(find.text('Milc'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editItemField-${item.id}')),
@@ -937,9 +1004,7 @@ void main() {
       );
     });
 
-    testWidgets('completion checks and strikes the row before it moves', (
-      tester,
-    ) async {
+    testWidgets('checking a row writes completion immediately', (tester) async {
       await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
@@ -964,10 +1029,14 @@ void main() {
       );
       await tester.tap(checkbox);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
 
-      // The row draws its check and strike-through in place, unstored so far.
-      expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+      expect(
+        StorageService().getList('Shopping')!.items.first.isCompleted,
+        isTrue,
+      );
+
+      await tester.pumpAndSettle();
+
       final title = tester
           .widgetList<AnimatedDefaultTextStyle>(
             find.ancestor(
@@ -977,20 +1046,91 @@ void main() {
           )
           .first;
       expect(title.style.decoration, TextDecoration.lineThrough);
-      expect(
-        StorageService().getList('Shopping')!.items.first.isCompleted,
-        isFalse,
-      );
-      expect(_tileTitles(tester), ['Milk', 'Bread', 'Done']);
+      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
+    });
 
-      await tester.pump(const Duration(milliseconds: 100));
+    testWidgets('two checkbox taps before a rebuild toggle back', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
 
       expect(
-        StorageService().getList('Shopping')!.items.first.isCompleted,
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+    });
+
+    testWidgets('a second tap during a slow completion write toggles back', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      final gate = Completer<void>();
+      mockBox.putGate = gate;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      gate.complete();
+      mockBox.putGate = null;
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
+        isFalse,
+      );
+    });
+
+    testWidgets('three taps during a slow completion write keep tap parity', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      final gate = Completer<void>();
+      mockBox.putGate = gate;
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      gate.complete();
+      mockBox.putGate = null;
+      await tester.pumpAndSettle();
+
+      expect(
+        StorageService().getList('Shopping')!.items.single.isCompleted,
         isTrue,
       );
-      expect(_tileTitles(tester), ['Bread', 'Milk', 'Done']);
     });
 
     testWidgets('toggling the last row twice clears the check and strike', (
@@ -1182,7 +1322,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1215,7 +1355,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1240,7 +1380,7 @@ void main() {
 
       expect(find.byKey(Key('dueDateLabel-${item.id}')), findsOneWidget);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1294,7 +1434,7 @@ void main() {
       await pumpDetail(tester);
       mockBox.putError = StateError('disk full');
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('clearDueDateButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1346,7 +1486,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -1372,7 +1512,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('priorityButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -1642,7 +1782,10 @@ void main() {
       );
       await pumpDetail(tester);
 
-      final row = find.bySemanticsLabel(RegExp('^Incomplete: Milk'));
+      final row = find.ancestor(
+        of: find.byType(Checkbox),
+        matching: find.bySemanticsLabel(RegExp('^Incomplete: Milk')),
+      );
       List<String?> actionLabels() => tester
           .getSemantics(row)
           .getSemanticsData()
@@ -1696,7 +1839,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editNoteField-${item.id}')),
@@ -1722,7 +1865,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editNoteField-${item.id}')),
@@ -1752,7 +1895,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       expect(find.byKey(Key('editNoteField-${item.id}')), findsOneWidget);
       await tester.enterText(find.byKey(Key('editNoteField-${item.id}')), '');
@@ -1950,6 +2093,25 @@ void main() {
       expect(titles(tester), ['Bread', 'Milk', 'Done']);
     });
 
+    testWidgets('tapping the drag handle does not open the editor', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(id: 'milk', text: 'Milk')],
+        ),
+      );
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('dragHandle-milk')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('editItemField-milk')), findsNothing);
+      expect(find.text('Milk'), findsOneWidget);
+    });
+
     testWidgets('the drag handle disappears while a sort is active', (
       tester,
     ) async {
@@ -2013,7 +2175,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editTagsField-${item.id}')),
@@ -2044,7 +2206,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -2151,7 +2313,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(Key('editTagsField-${item.id}')),
@@ -2176,7 +2338,7 @@ void main() {
 
       final tooLong = 'x' * (maxTagLength + 1);
       final field = find.byKey(Key('editTagsField-${item.id}'));
-      await tester.longPress(find.text('Milk'));
+      await tester.tap(find.text('Milk'));
       await tester.pumpAndSettle();
       await tester.enterText(field, tooLong);
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -2337,7 +2499,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Complete subtasks?'), findsOneWidget);
@@ -2363,7 +2530,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Only this item'));
       await tester.pumpAndSettle();
@@ -2384,7 +2556,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -2393,6 +2570,65 @@ void main() {
       expect(items.map((item) => item.isCompleted), [false, false]);
       final checkbox = tester.widget<Checkbox>(find.byType(Checkbox).first);
       expect(checkbox.value, isFalse);
+    });
+
+    testWidgets('a queued tap does not undo completing only the parent', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Clean the flat'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsOneWidget);
+      await tester.tap(find.text('Only this item'));
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.first.isCompleted, isTrue);
+      expect(items.last.isCompleted, isFalse);
+      expect(find.text('Complete subtasks?'), findsNothing);
+    });
+
+    testWidgets('a queued tap does not reopen the prompt after cancel', (
+      tester,
+    ) async {
+      await seed(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat'),
+          TodoItem(id: 'child', text: 'Kitchen', parentId: 'parent', order: 1),
+        ],
+      );
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Clean the flat'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Complete subtasks?'), findsNothing);
+      final items = StorageService().getList('Chores')!.items;
+      expect(items.map((item) => item.isCompleted), [false, false]);
     });
 
     testWidgets('un-completing a parent leaves the children alone', (
@@ -2412,7 +2648,12 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Clean the flat'));
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Clean the flat'),
+          matching: find.byType(Checkbox),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Complete subtasks?'), findsNothing);
@@ -2502,7 +2743,10 @@ void main() {
         await seed(items: [TodoItem(text: 'Milk')]);
         await pumpDetail(tester);
 
-        final row = find.bySemanticsLabel('Incomplete: Milk');
+        final row = find.ancestor(
+          of: find.byType(Checkbox),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        );
         final node = tester.getSemantics(row);
         final deleteId = node
             .getSemanticsData()
@@ -2694,7 +2938,7 @@ void main() {
       await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Water the plants'));
+      await tester.tap(find.text('Water the plants'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('repeatButton-${item.id}')));
       await tester.pumpAndSettle();
@@ -2739,12 +2983,41 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('a queued tap does not reopen a completed repeating item', (
+      tester,
+    ) async {
+      final item = TodoItem(
+        id: 'water',
+        text: 'Water the plants',
+        recurrenceIndex: RecurrenceFrequency.daily.index,
+      );
+      await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
+      await pumpDetail(tester);
+
+      final checkbox = find.descendant(
+        of: find.widgetWithText(ListTile, 'Water the plants'),
+        matching: find.byType(Checkbox),
+      );
+      final onChanged = tester.widget<Checkbox>(checkbox).onChanged!;
+      onChanged(false);
+      onChanged(false);
+      await tester.pumpAndSettle();
+
+      final items = StorageService().getList('Chores')!.items;
+      expect(items, hasLength(2));
+      expect(items.where((entry) => !entry.isCompleted), hasLength(1));
+      expect(
+        items.firstWhere((entry) => entry.id == 'water').isCompleted,
+        isTrue,
+      );
+    });
+
     testWidgets('a completed item hides the repeat control', (tester) async {
       final item = TodoItem(text: 'Water the plants', isCompleted: true);
       await mockBox.putList(MockBox.createMockList('Chores', 0, items: [item]));
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Water the plants'));
+      await tester.tap(find.text('Water the plants'));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('repeatButton-${item.id}')), findsNothing);
@@ -2758,7 +3031,7 @@ void main() {
       );
       await pumpDetail(tester);
 
-      await tester.longPress(find.text('Kitchen'));
+      await tester.tap(find.text('Kitchen'));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('repeatButton-${child.id}')), findsNothing);

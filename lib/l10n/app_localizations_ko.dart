@@ -661,4 +661,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whatsNew => '새로운 기능';
+
+  @override
+  String get copyLink => '링크 복사';
+
+  @override
+  String get linkCopied => '링크가 복사됨';
+
+  @override
+  String get linkCopyFailed => '링크를 복사할 수 없음';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

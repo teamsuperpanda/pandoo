@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Çdo javë} other{Çdo {count} javë}}",
     "repeatEveryMonths": "{count, plural, =1{Çdo muaj} other{Çdo {count} muaj}}",
     "repeatEveryYears": "{count, plural, =1{Çdo vit} other{Çdo {count} vjet}}",
-    "whatsNew": "Çfarë ka të re"
+    "whatsNew": "Çfarë ka të re",
+    "copyLink": "Kopjo lidhjen",
+    "linkCopied": "Lidhja u kopjua",
+    "linkCopyFailed": "Lidhja nuk u kopjua",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

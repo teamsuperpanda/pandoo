@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{ყოველ კვირას} other{ყოველ {count} კვირაში}}",
     "repeatEveryMonths": "{count, plural, =1{ყოველ თვეს} other{ყოველ {count} თვეში}}",
     "repeatEveryYears": "{count, plural, =1{ყოველ წელს} other{ყოველ {count} წელში}}",
-    "whatsNew": "რა არის ახალი"
+    "whatsNew": "რა არის ახალი",
+    "copyLink": "ბმულის კოპირება",
+    "linkCopied": "ბმული დაკოპირდა",
+    "linkCopyFailed": "ბმულის კოპირება ვერ მოხერხდა",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

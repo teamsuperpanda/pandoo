@@ -675,6 +675,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get whatsNew => 'Novedades';
+
+  @override
+  String get copyLink => 'Copiar enlace';
+
+  @override
+  String get linkCopied => 'Enlace copiado';
+
+  @override
+  String get linkCopyFailed => 'No se pudo copiar el enlace';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -1348,4 +1363,19 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get whatsNew => 'Novedades';
+
+  @override
+  String get copyLink => 'Copiar enlace';
+
+  @override
+  String get linkCopied => 'Enlace copiado';
+
+  @override
+  String get linkCopyFailed => 'No se pudo copiar el enlace';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

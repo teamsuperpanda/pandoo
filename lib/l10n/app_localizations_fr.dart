@@ -675,6 +675,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whatsNew => 'Nouveautés';
+
+  @override
+  String get copyLink => 'Copier le lien';
+
+  @override
+  String get linkCopied => 'Lien copié';
+
+  @override
+  String get linkCopyFailed => 'Impossible de copier le lien';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for French, as used in Canada (`fr_CA`).
@@ -1348,6 +1363,21 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get whatsNew => 'Nouveautés';
+
+  @override
+  String get copyLink => 'Copier le lien';
+
+  @override
+  String get linkCopied => 'Lien copié';
+
+  @override
+  String get linkCopyFailed => 'Impossible de copier le lien';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for French, as used in France (`fr_FR`).
@@ -2021,4 +2051,19 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get whatsNew => 'Nouveautés';
+
+  @override
+  String get copyLink => 'Copier le lien';
+
+  @override
+  String get linkCopied => 'Lien copié';
+
+  @override
+  String get linkCopyFailed => 'Impossible de copier le lien';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

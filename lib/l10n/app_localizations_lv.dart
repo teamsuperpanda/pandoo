@@ -672,4 +672,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get whatsNew => 'Kas jauns';
+
+  @override
+  String get copyLink => 'Kopēt saiti';
+
+  @override
+  String get linkCopied => 'Saite nokopēta';
+
+  @override
+  String get linkCopyFailed => 'Neizdevās nokopēt saiti';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

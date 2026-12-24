@@ -672,4 +672,19 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get whatsNew => 'Шинэ зүйл';
+
+  @override
+  String get copyLink => 'Холбоос хуулах';
+
+  @override
+  String get linkCopied => 'Холбоос хуулагдсан';
+
+  @override
+  String get linkCopyFailed => 'Холбоосыг хуулж чадсангүй';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -668,4 +668,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get whatsNew => 'มีอะไรใหม่';
+
+  @override
+  String get copyLink => 'คัดลอกลิงก์';
+
+  @override
+  String get linkCopied => 'คัดลอกลิงก์แล้ว';
+
+  @override
+  String get linkCopyFailed => 'ไม่สามารถคัดลอกลิงก์ได้';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

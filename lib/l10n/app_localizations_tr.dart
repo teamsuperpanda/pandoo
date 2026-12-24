@@ -668,4 +668,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whatsNew => 'Yenilikler';
+
+  @override
+  String get copyLink => 'Bağlantıyı kopyala';
+
+  @override
+  String get linkCopied => 'Bağlantı kopyalandı';
+
+  @override
+  String get linkCopyFailed => 'Bağlantı kopyalanamadı';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Kas savaitę} other{Kas {count} savaites}}",
     "repeatEveryMonths": "{count, plural, =1{Kas mėnesį} other{Kas {count} mėnesius}}",
     "repeatEveryYears": "{count, plural, =1{Kas metus} other{Kas {count} metus}}",
-    "whatsNew": "Kas naujo"
+    "whatsNew": "Kas naujo",
+    "copyLink": "Kopijuoti nuorodą",
+    "linkCopied": "Nuoroda nukopijuota",
+    "linkCopyFailed": "Nepavyko nukopijuoti nuorodos",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Varje vecka} other{Var {count} veckor}}",
     "repeatEveryMonths": "{count, plural, =1{Varje månad} other{Var {count} månader}}",
     "repeatEveryYears": "{count, plural, =1{Varje år} other{Var {count} år}}",
-    "whatsNew": "Nyheter"
+    "whatsNew": "Nyheter",
+    "copyLink": "Kopiera länk",
+    "linkCopied": "Länk kopierad",
+    "linkCopyFailed": "Kunde inte kopiera länken",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

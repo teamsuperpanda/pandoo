@@ -662,4 +662,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whatsNew => '新着情報';
+
+  @override
+  String get copyLink => 'リンクをコピー';
+
+  @override
+  String get linkCopied => 'リンクをコピーしました';
+
+  @override
+  String get linkCopyFailed => 'リンクをコピーできませんでした';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -674,4 +674,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get whatsNew => 'Kas naujo';
+
+  @override
+  String get copyLink => 'Kopijuoti nuorodą';
+
+  @override
+  String get linkCopied => 'Nuoroda nukopijuota';
+
+  @override
+  String get linkCopyFailed => 'Nepavyko nukopijuoti nuorodos';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

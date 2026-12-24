@@ -15,6 +15,8 @@ import 'dart:io';
 // Values that legitimately match English in the listed locales; '*' means any.
 const _allowedEnglish = <String, Set<String>>{
   'appTitle': {'*'},
+  'appStore': {'*'},
+  'googlePlay': {'*'},
   'animateAddButton': {'da', 'de', 'fr', 'fr_CA', 'fr_FR', 'sv'},
   'pin': {'ms'},
   'accentOrange': {'da', 'de', 'fr', 'fr_CA', 'fr_FR', 'sv'},

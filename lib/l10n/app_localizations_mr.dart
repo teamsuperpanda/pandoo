@@ -673,4 +673,19 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get whatsNew => 'नवीन काय आहे';
+
+  @override
+  String get copyLink => 'लिंक कॉपी करा';
+
+  @override
+  String get linkCopied => 'लिंक कॉपी केली';
+
+  @override
+  String get linkCopyFailed => 'लिंक कॉपी करता आली नाही';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

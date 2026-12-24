@@ -676,6 +676,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get whatsNew => 'Novidades';
+
+  @override
+  String get copyLink => 'Copiar ligação';
+
+  @override
+  String get linkCopied => 'Ligação copiada';
+
+  @override
+  String get linkCopyFailed => 'Não foi possível copiar a ligação';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1349,6 +1364,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get whatsNew => 'Novidades';
+
+  @override
+  String get copyLink => 'Copiar link';
+
+  @override
+  String get linkCopied => 'Link copiado';
+
+  @override
+  String get linkCopyFailed => 'Não foi possível copiar o link';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -2023,4 +2053,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get whatsNew => 'Novidades';
+
+  @override
+  String get copyLink => 'Copiar ligação';
+
+  @override
+  String get linkCopied => 'Ligação copiada';
+
+  @override
+  String get linkCopyFailed => 'Não foi possível copiar a ligação';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

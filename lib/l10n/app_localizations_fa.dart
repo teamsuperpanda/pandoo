@@ -670,4 +670,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get whatsNew => 'تازه‌ها';
+
+  @override
+  String get copyLink => 'کپی پیوند';
+
+  @override
+  String get linkCopied => 'پیوند کپی شد';
+
+  @override
+  String get linkCopyFailed => 'پیوند کپی نشد';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -680,4 +680,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get whatsNew => 'Що нового';
+
+  @override
+  String get copyLink => 'Копіювати посилання';
+
+  @override
+  String get linkCopied => 'Посилання скопійовано';
+
+  @override
+  String get linkCopyFailed => 'Не вдалося скопіювати посилання';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

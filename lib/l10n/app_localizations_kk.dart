@@ -673,4 +673,19 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get whatsNew => 'Жаңалықтар';
+
+  @override
+  String get copyLink => 'Сілтемені көшіру';
+
+  @override
+  String get linkCopied => 'Сілтеме көшірілді';
+
+  @override
+  String get linkCopyFailed => 'Сілтемені көшіру мүмкін болмады';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

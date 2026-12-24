@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, one{Щотижня} few{Кожні {count} тижні} many{Кожні {count} тижнів} other{Кожні {count} тижня}}",
     "repeatEveryMonths": "{count, plural, one{Щомісяця} few{Кожні {count} місяці} many{Кожні {count} місяців} other{Кожні {count} місяця}}",
     "repeatEveryYears": "{count, plural, one{Щороку} few{Кожні {count} роки} many{Кожні {count} років} other{Кожні {count} року}}",
-    "whatsNew": "Що нового"
+    "whatsNew": "Що нового",
+    "copyLink": "Копіювати посилання",
+    "linkCopied": "Посилання скопійовано",
+    "linkCopyFailed": "Не вдалося скопіювати посилання",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

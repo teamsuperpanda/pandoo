@@ -668,4 +668,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsNew => 'ما الجديد';
+
+  @override
+  String get copyLink => 'نسخ الرابط';
+
+  @override
+  String get linkCopied => 'تم نسخ الرابط';
+
+  @override
+  String get linkCopyFailed => 'تعذّر نسخ الرابط';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

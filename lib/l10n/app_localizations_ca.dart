@@ -677,4 +677,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get whatsNew => 'Novetats';
+
+  @override
+  String get copyLink => 'Copia l\'enllaç';
+
+  @override
+  String get linkCopied => 'Enllaç copiat';
+
+  @override
+  String get linkCopyFailed => 'No s\'ha pogut copiar l\'enllaç';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

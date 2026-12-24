@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{每週} other{每 {count} 週}}",
     "repeatEveryMonths": "{count, plural, =1{每月} other{每 {count} 個月}}",
     "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}",
-    "whatsNew": "有什麼新內容"
+    "whatsNew": "有什麼新內容",
+    "copyLink": "複製連結",
+    "linkCopied": "已複製連結",
+    "linkCopyFailed": "無法複製連結",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

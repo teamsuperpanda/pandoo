@@ -155,7 +155,7 @@ void main() {
       ]);
 
       await _pumpPhone(tester, const DetailScreen(listTitle: 'Work'));
-      await tester.longPress(find.text('Call back'));
+      await tester.tap(find.text('Call back'));
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.close), findsOneWidget);

@@ -220,5 +220,10 @@
     "repeatEveryWeeks": "{count, plural, =1{毎週} other{{count} 週間ごと}}",
     "repeatEveryMonths": "{count, plural, =1{毎月} other{{count} か月ごと}}",
     "repeatEveryYears": "{count, plural, =1{毎年} other{{count} 年ごと}}",
-    "whatsNew": "新着情報"
+    "whatsNew": "新着情報",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "リンクをコピーしました",
+    "linkCopyFailed": "リンクをコピーできませんでした",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }
