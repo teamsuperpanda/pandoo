@@ -107,6 +107,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get animateAddButton => 'એનિમેશન';
 
   @override
+  String get hapticFeedback => 'હેપ્ટિક પ્રતિસાદ';
+
+  @override
   String get searchItems => 'આઇટમ્સ શોધો...';
 
   @override

@@ -108,6 +108,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get animateAddButton => 'Animasyon';
 
   @override
+  String get hapticFeedback => 'Haptic na feedback';
+
+  @override
   String get searchItems => 'Maghanap ng mga item...';
 
   @override

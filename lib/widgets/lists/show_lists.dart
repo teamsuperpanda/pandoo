@@ -1,12 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
@@ -131,7 +129,7 @@ class ShowListsState extends State<ShowLists> {
                     await notifications.cancelItem(item.id);
                   }
                 }
-                unawaited(HapticFeedback.mediumImpact());
+                lightHaptic();
                 if (!mounted || removed == null) return;
                 setState(() {});
                 final l10n = this.context.l10n;

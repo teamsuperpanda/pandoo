@@ -5,7 +5,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:pandoo/core/action_icons.dart';
@@ -24,6 +23,7 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/archive_screen.dart';
 import 'package:pandoo/screens/tag_list_screen.dart';
 import 'package:pandoo/services/csv_export.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
@@ -424,7 +424,7 @@ class _DetailScreenState extends State<DetailScreen> {
       _showStorageError();
       return false;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
     return result is StorageSuccess;
   }
 
@@ -502,7 +502,7 @@ class _DetailScreenState extends State<DetailScreen> {
       showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
       return;
     }
-    unawaited(HapticFeedback.mediumImpact());
+    lightHaptic();
     if (mounted) setState(() {});
     if (!context.mounted || archived.isEmpty) return;
 
@@ -1012,7 +1012,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return;
     }
-    unawaited(HapticFeedback.mediumImpact());
+    lightHaptic();
   }
 
   Future<bool> _setPriority(TodoItem item, ItemPriority priority) async {
@@ -1222,7 +1222,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
     await _syncNotification();
     return true;
   }
@@ -1244,7 +1244,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
   }
 
   Future<bool> _deleteItem(TodoItem item) async {
@@ -1275,7 +1275,7 @@ class _TodoListViewState extends State<_TodoListView> {
     for (final child in children) {
       await NotificationService().cancelItem(child.id);
     }
-    unawaited(HapticFeedback.mediumImpact());
+    lightHaptic();
     if (!mounted) return false;
     final l10n = context.l10n;
     showAppSnackBar(
@@ -1363,7 +1363,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
     if (!mounted) return false;
     setState(() {});
     final l10n = context.l10n;
@@ -1401,7 +1401,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
     if (!mounted) return false;
     setState(() {});
     final l10n = context.l10n;
@@ -1439,7 +1439,7 @@ class _TodoListViewState extends State<_TodoListView> {
       _showStorageError();
       return false;
     }
-    unawaited(HapticFeedback.lightImpact());
+    lightHaptic();
     if (!mounted) return false;
     setState(() {});
     final l10n = context.l10n;

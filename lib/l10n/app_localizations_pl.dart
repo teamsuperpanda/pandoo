@@ -107,6 +107,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get animateAddButton => 'Animacja';
 
   @override
+  String get hapticFeedback => 'Dotykowe sprzężenie zwrotne';
+
+  @override
   String get searchItems => 'Szukaj elementów...';
 
   @override

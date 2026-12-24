@@ -107,6 +107,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get animateAddButton => 'యానిమేషన్';
 
   @override
+  String get hapticFeedback => 'హాప్టిక్ ఫీడ్బ్యాక్';
+
+  @override
   String get searchItems => 'అంశాలను వెతుకు...';
 
   @override

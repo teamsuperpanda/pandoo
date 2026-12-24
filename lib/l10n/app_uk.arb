@@ -33,6 +33,7 @@
     "addNewItem": "Додати новий елемент...",
     "language": "Мова",
     "animateAddButton": "Анімація",
+    "hapticFeedback": "Тактильний відгук",
     "nameCannotBeEmpty": "Назва не може бути порожньою",
     "pin": "Закріпити",
     "unpin": "Відкріпити",

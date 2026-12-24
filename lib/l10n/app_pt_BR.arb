@@ -33,6 +33,7 @@
     "addNewItem": "Adicionar novo item...",
     "language": "Idioma",
     "animateAddButton": "Animação",
+    "hapticFeedback": "Retorno háptico",
     "nameCannotBeEmpty": "O nome não pode estar vazio",
     "pin": "Fixar",
     "unpin": "Desfixar",

@@ -106,6 +106,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get animateAddButton => '动画';
 
   @override
+  String get hapticFeedback => '触感反馈';
+
+  @override
   String get searchItems => '搜索项目...';
 
   @override
@@ -740,6 +743,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get animateAddButton => '动画';
+
+  @override
+  String get hapticFeedback => '触感反馈';
 
   @override
   String get searchItems => '搜索项目...';
@@ -1378,6 +1384,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get animateAddButton => '動畫';
 
   @override
+  String get hapticFeedback => '觸感回饋';
+
+  @override
   String get searchItems => '搜尋項目...';
 
   @override
@@ -2012,6 +2021,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get animateAddButton => '動畫';
+
+  @override
+  String get hapticFeedback => '觸感回饋';
 
   @override
   String get searchItems => '搜尋項目...';

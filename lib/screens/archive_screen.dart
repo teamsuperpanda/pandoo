@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -60,7 +60,7 @@ class ArchiveScreen extends StatelessWidget {
       if (context.mounted) _showStorageError(context);
       return;
     }
-    unawaited(HapticFeedback.mediumImpact());
+    lightHaptic();
   }
 
   void _showStorageError(BuildContext context) {

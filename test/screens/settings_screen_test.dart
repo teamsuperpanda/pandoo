@@ -380,6 +380,26 @@ void main() {
       expect(viewport.contains(swatchRect.bottomRight), isTrue);
     });
 
+    testWidgets('toggling haptic feedback saves the setting', (tester) async {
+      SettingsService.setTestInstance(_MemorySettingsBox(Settings()));
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: SettingsScreen())),
+      );
+      await tester.pumpAndSettle();
+
+      final toggle = find.widgetWithText(SwitchListTile, 'Haptic feedback');
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+
+      await tester.tap(toggle);
+      await tester.pump();
+      await tester.pump();
+
+      expect(SettingsService().getHapticsEnabled(), isFalse);
+      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    });
+
     // Note: widget tests for swatch/switch persistence are not feasible in
     // testWidgets because Hive's I/O is incompatible with the fakeAsync zone.
     // Those persistence paths are covered in test/services/settings_service_test.dart.
