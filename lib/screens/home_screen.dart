@@ -329,7 +329,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             onPressed: _openSearch,
           ),
         ),
-        if (!useCompactAppBar(context))
+        if (!isCompactAppBar)
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: IconButton(

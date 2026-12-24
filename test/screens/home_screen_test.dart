@@ -194,6 +194,39 @@ void main() {
         expect(find.text("What's new"), findsOneWidget);
       });
 
+      testWidgets('treats the two-pane home app bar as compact', (
+        tester,
+      ) async {
+        usePhoneViewport(tester, size: const Size(1024, 1366));
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.byKey(const Key('whatsNewButton')), findsNothing);
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+        expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
+
+        final logo = find.descendant(
+          of: find.byType(RotationTransition),
+          matching: find.byType(IconButton),
+        );
+        final logoRect = tester.getRect(logo.first);
+        for (final key in const ['homeOverflowButton', 'settingsButton']) {
+          final action = tester.getRect(find.byKey(Key(key)));
+          expect(action.left, greaterThanOrEqualTo(logoRect.right));
+        }
+
+        await tester.tapAt(logoRect.centerRight - const Offset(4, 0));
+        await tester.pumpAndSettle();
+        expect(find.byType(WhatsNewDialog), findsNothing);
+        expect(find.byType(WhatsNewPage), findsNothing);
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
+      });
+
       testWidgets('opens settings as a full-screen page', (tester) async {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
