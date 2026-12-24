@@ -108,23 +108,28 @@ fall back to the debug key. Never commit a keystore or its passwords.
 
 Releases are driven by release-please: merge the release PR and it bumps the
 `pubspec.yaml` version and build number, creates the `vMAJOR.MINOR.PATCH` tag and
-the GitHub Release. `release-please-config.json` sets `skip-changelog`, so
+a draft GitHub Release. `release-please-config.json` sets `skip-changelog`, so
 `CHANGELOG.md` stays the curated, user-facing source of truth and is never
-replaced by release-please's commit list. Add a fine-grained PAT with contents
-and pull requests write access as the `RELEASE_PLEASE_TOKEN` repository secret:
-tags created with the default `GITHUB_TOKEN` do not trigger the tag workflow.
+replaced by release-please's commit list. The Release Please workflow runs with
+the repository `GITHUB_TOKEN` and calls `.github/workflows/release.yml` in the
+same run.
 
-The tag runs `.github/workflows/release.yml`. It validates that the tag is
-`vMAJOR.MINOR.PATCH` and matches `pubspec.yaml`, checks that `CHANGELOG.md` has
-an entry for the version and that the bundled `lib/services/changelog_data.dart`
-is current, and checks every store locale's release notes and listing metadata.
-A second job re-runs the CI checks on the tagged commit. Only then does it call
-the reusable `.github/workflows/play.yml` and `.github/workflows/apple.yml`
-workflows with `upload: true`, publishing to the Google Play production track
-and the App Store destination. Google Play submissions go to review
+The release workflow validates that the tag is `vMAJOR.MINOR.PATCH` and matches
+`pubspec.yaml`, checks that `CHANGELOG.md` has an entry for the version and that
+the bundled `lib/services/changelog_data.dart` is current, and checks every store
+locale's release notes and listing metadata. A second job re-runs the CI checks
+on the tagged commit. Only then does it call the reusable
+`.github/workflows/play.yml` and `.github/workflows/apple.yml` workflows with
+`upload: true`, publishing to the Google Play production track and the App Store
+destination. The GitHub Release stays a draft until both store uploads succeed,
+then the release workflow publishes it. Google Play submissions go to review
 automatically when the upload finishes; Apple uploads the build and localized
 metadata, creates any missing App Store localizations, submits the version for
-review and releases it automatically after approval.
+review and releases it automatically after approval. The release workflow also
+runs when a `v*` tag is pushed or when it is dispatched from the Actions tab
+with a tag input. No PAT secret is required. Because release-please uses
+`GITHUB_TOKEN`, GitHub holds the release PR's CI run for owner approval; approve
+it in the Actions tab and wait for green before merging the release PR.
 
 Both store workflows can also be run on their own from the Actions tab with
 "Run workflow", against any branch or tag:
@@ -158,8 +163,6 @@ from a tag. Secret names:
   `ASC_KEY_CONTENT` (the App Store Connect API key `.p8`, raw or base64). The
   iOS lane uses Xcode automatic signing with the API key; no `match` repo is
   needed.
-- Release Please: `RELEASE_PLEASE_TOKEN` (repository secret, not the Release
-  environment).
 
 
 ### Store metadata and release notes
@@ -246,14 +249,15 @@ Before merging a release PR:
    so `git status` is clean.
 4. Push any changelog or release-note edits to `main` and let Release Please
    refresh its PR, then merge the release PR once CI is green. Release Please
-   bumps `pubspec.yaml`, tags `vX.Y.Z` and creates the GitHub Release.
-5. Merging the release PR triggers the tag workflow, which builds and uploads
+   bumps `pubspec.yaml`, tags `vX.Y.Z` and creates a draft GitHub Release.
+5. Merging the release PR starts the release workflow, which builds and uploads
    automatically: Google Play gets the production release with localized
    listing copy and notes (Play review then publishes it) and the App Store
    gets the build with localized metadata and release notes, a review
-   submission, and automatic release after Apple approves.
+   submission, and automatic release after Apple approves. The GitHub Release is
+   published only after both store uploads succeed.
 6. Before a release, dry-run the Play and Apple workflows with
-   `upload: false` to check both builds and their signing; the tag workflow
+   `upload: false` to check both builds and their signing; the release workflow
    itself publishes to production on both stores with no internal/TestFlight
    promotion step.
 7. If `release-please-config.json` ever pins `release-as` for a one-off version,

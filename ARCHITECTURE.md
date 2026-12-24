@@ -686,14 +686,18 @@ plugin. All of them run locally.
   analyze`, `dart run tool/dcl_ratchet.dart`, `tool/asset_budget.sh`,
   `flutter test --coverage --concurrency=2`, `tool/coverage_gate.sh
   coverage/lcov.info` (55% floor on app code) and coverage uploads.
-- **Release:** `.github/workflows/release.yml` validates a `vX.Y.Z` tag against
-  `pubspec.yaml`, checks the bundled changelog and store release notes and
-  metadata, re-runs the CI gate on the tagged commit (formatting, analyze,
-  `dart_code_linter` ratchet and tests), then calls
-  `.github/workflows/play.yml` (Google Play production) and
-  `.github/workflows/apple.yml` (App Store) with upload enabled. Both callable
-  workflows can also be dispatched by hand and default to `upload: false`
-  (build and sign only). Store changelogs come from `release_notes.json` (keyed
+- **Release:** `.github/workflows/release_please.yml` runs with the repository
+  `GITHUB_TOKEN` and calls `.github/workflows/release.yml` with the new tag when
+  a release PR is merged. `release.yml` also runs on a pushed `v*` tag or a
+  manual dispatch, validates the tag against `pubspec.yaml`, checks the bundled
+  changelog and store release notes and metadata, re-runs the CI gate on the
+  tagged commit (formatting, analyze, `dart_code_linter` ratchet and tests),
+  then calls `.github/workflows/play.yml` (Google Play production) and
+  `.github/workflows/apple.yml` (App Store) with upload enabled. The GitHub
+  Release is created as a draft and published only after both store uploads
+  succeed. Both callable workflows can also be dispatched by hand and default
+  to `upload: false` (build and sign only). Store changelogs come from
+  `release_notes.json` (keyed
   by Play locale code, with App Store locales mapped including `en-US` ->
   `en-AU`) via `tool/release_notes.dart` across 32 store locales; the newest
   `CHANGELOG.md` section supplies the `en-US` copy, truncated to 500
@@ -708,7 +712,8 @@ plugin. All of them run locally.
 - **Code generation:** Hive adapters are committed and edited in place; the
   in-app changelog data file is generated from `CHANGELOG.md`.
 - **Distribution:** Google Play and App Store Connect; release-please creates
-  the GitHub Release.
+  the tag and draft GitHub Release, and the release workflow publishes it after
+  both stores succeed.
 - **Dependabot:** weekly pub and GitHub Actions updates.
 
 ## 8. Security Considerations
