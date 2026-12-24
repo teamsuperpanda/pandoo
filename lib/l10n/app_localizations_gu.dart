@@ -435,9 +435,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get emptyHomeBody => 'શરૂ કરવા માટે એક યાદી બનાવો.';
 
   @override
-  String get emptyHomeCta => 'યાદી બનાવો';
-
-  @override
   String get emptyListTitle => 'અહીં હજી કંઈ નથી';
 
   @override

@@ -202,7 +202,6 @@
     "backupFailedMessage": "Не удалось записать резервную копию. Попробуйте ещё раз.",
     "emptyHomeTitle": "Списков пока нет",
     "emptyHomeBody": "Создайте список, чтобы начать.",
-    "emptyHomeCta": "Создать список",
     "emptyListTitle": "Здесь пока пусто",
     "emptyListCta": "Добавить элемент",
     "noResultsMessage": "Нет элементов, соответствующих \"{query}\"",

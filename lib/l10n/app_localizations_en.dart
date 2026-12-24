@@ -435,9 +435,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -1115,9 +1112,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';
@@ -1799,9 +1793,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -2479,9 +2470,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';
@@ -3163,9 +3151,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -3845,9 +3830,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get emptyHomeBody => 'Create a list to get started.';
 
   @override
-  String get emptyHomeCta => 'Create a list';
-
-  @override
   String get emptyListTitle => 'Nothing here yet';
 
   @override
@@ -4525,9 +4507,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
-
-  @override
-  String get emptyHomeCta => 'Create a list';
 
   @override
   String get emptyListTitle => 'Nothing here yet';

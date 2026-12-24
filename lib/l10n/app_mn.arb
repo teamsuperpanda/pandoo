@@ -202,7 +202,6 @@
     "backupFailedMessage": "Нөөц хуулбарыг бичиж чадсангүй. Дахин оролдоно уу.",
     "emptyHomeTitle": "Одоогоор жагсаалт байхгүй",
     "emptyHomeBody": "Эхлэхийн тулд жагсаалт үүсгэнэ үү.",
-    "emptyHomeCta": "Жагсаалт үүсгэх",
     "emptyListTitle": "Энд одоогоор юу ч байхгүй",
     "emptyListCta": "Зүйл нэмэх",
     "noResultsMessage": "\"{query}\"-тай тохирох зүйл байхгүй",

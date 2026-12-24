@@ -202,7 +202,6 @@
     "backupFailedMessage": "Hindi maisulat ang backup. Subukan muli.",
     "emptyHomeTitle": "Wala pang listahan",
     "emptyHomeBody": "Gumawa ng listahan para makapagsimula.",
-    "emptyHomeCta": "Gumawa ng listahan",
     "emptyListTitle": "Wala pa rito",
     "emptyListCta": "Magdagdag ng item",
     "noResultsMessage": "Walang item na tumugma sa \"{query}\"",

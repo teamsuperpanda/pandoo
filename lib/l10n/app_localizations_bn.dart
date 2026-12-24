@@ -438,9 +438,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get emptyHomeBody => 'শুরু করতে একটি তালিকা তৈরি করুন।';
 
   @override
-  String get emptyHomeCta => 'তালিকা তৈরি করুন';
-
-  @override
   String get emptyListTitle => 'এখানে এখনও কিছু নেই';
 
   @override

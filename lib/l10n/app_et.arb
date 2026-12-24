@@ -202,7 +202,6 @@
     "backupFailedMessage": "Varukoopiat ei õnnestunud kirjutada. Proovi uuesti.",
     "emptyHomeTitle": "Loendeid veel pole",
     "emptyHomeBody": "Alustamiseks loo loend.",
-    "emptyHomeCta": "Loo loend",
     "emptyListTitle": "Siin pole veel midagi",
     "emptyListCta": "Lisa üksus",
     "noResultsMessage": "Ükski üksus ei vasta otsingule \"{query}\"",

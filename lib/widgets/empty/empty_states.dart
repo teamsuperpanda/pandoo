@@ -106,11 +106,10 @@ class _EmptyBody extends StatelessWidget {
   }
 }
 
-/// Shown on the home screen when the user has no lists left.
+/// Shown on the home screen when the user has no lists left. The FAB is the
+/// only create affordance, matching Fox's empty dashboard.
 class HomeEmptyState extends StatelessWidget {
-  const HomeEmptyState({required this.onCreateList, super.key});
-
-  final VoidCallback onCreateList;
+  const HomeEmptyState({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -118,10 +117,6 @@ class HomeEmptyState extends StatelessWidget {
       leading: Image.asset(_pandaAsset, height: _glyphSize),
       title: context.l10n.emptyHomeTitle,
       message: context.l10n.emptyHomeBody,
-      action: FilledButton.tonal(
-        onPressed: onCreateList,
-        child: Text(context.l10n.emptyHomeCta),
-      ),
     );
   }
 }

@@ -441,9 +441,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get emptyHomeBody => 'Maak een lijst om te beginnen.';
 
   @override
-  String get emptyHomeCta => 'Lijst maken';
-
-  @override
   String get emptyListTitle => 'Nog niets hier';
 
   @override

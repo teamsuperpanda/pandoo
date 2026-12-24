@@ -431,9 +431,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get emptyHomeBody => 'ለመጀመር አንድ ዝርዝር ይፍጠሩ።';
 
   @override
-  String get emptyHomeCta => 'ዝርዝር ፍጠር';
-
-  @override
   String get emptyListTitle => 'እስካሁን እዚህ ምንም ነገር የለም';
 
   @override

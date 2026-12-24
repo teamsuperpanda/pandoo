@@ -444,9 +444,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get emptyHomeBody => 'Δημιουργήστε μια λίστα για να ξεκινήσετε.';
 
   @override
-  String get emptyHomeCta => 'Δημιουργία λίστας';
-
-  @override
   String get emptyListTitle => 'Δεν υπάρχει τίποτα ακόμη';
 
   @override

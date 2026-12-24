@@ -202,7 +202,6 @@
     "backupFailedMessage": "ব্যাকআপ লেখা যায়নি। আবার চেষ্টা করুন।",
     "emptyHomeTitle": "এখনও কোনো তালিকা নেই",
     "emptyHomeBody": "শুরু করতে একটি তালিকা তৈরি করুন।",
-    "emptyHomeCta": "তালিকা তৈরি করুন",
     "emptyListTitle": "এখানে এখনও কিছু নেই",
     "emptyListCta": "আইটেম যোগ করুন",
     "noResultsMessage": "\"{query}\"-এর সাথে মেলে এমন কোনো আইটেম নেই",

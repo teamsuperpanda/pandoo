@@ -202,7 +202,6 @@
     "backupFailedMessage": "Չհաջողվեց գրել պահուստային պատճենը։ Փորձեք կրկին։",
     "emptyHomeTitle": "Դեռ ցուցակներ չկան",
     "emptyHomeBody": "Սկսելու համար ստեղծեք ցուցակ։",
-    "emptyHomeCta": "Ստեղծել ցուցակ",
     "emptyListTitle": "Այստեղ դեռ ոչինչ չկա",
     "emptyListCta": "Ավելացնել տարր",
     "noResultsMessage": "\"{query}\"-ին համապատասխանող տարրեր չկան",

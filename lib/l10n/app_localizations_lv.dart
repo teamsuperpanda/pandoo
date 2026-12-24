@@ -438,9 +438,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get emptyHomeBody => 'Sāciet, izveidojot sarakstu.';
 
   @override
-  String get emptyHomeCta => 'Izveidot sarakstu';
-
-  @override
   String get emptyListTitle => 'Šeit vēl nekas nav';
 
   @override

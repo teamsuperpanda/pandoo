@@ -435,9 +435,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get emptyHomeBody => 'สร้างรายการเพื่อเริ่มต้น';
 
   @override
-  String get emptyHomeCta => 'สร้างรายการ';
-
-  @override
   String get emptyListTitle => 'ยังไม่มีรายการย่อยที่นี่';
 
   @override

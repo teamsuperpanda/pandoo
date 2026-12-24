@@ -440,9 +440,6 @@ class AppLocalizationsAf extends AppLocalizations {
   String get emptyHomeBody => 'Skep \'n lys om te begin.';
 
   @override
-  String get emptyHomeCta => 'Skep \'n lys';
-
-  @override
   String get emptyListTitle => 'Nog niks hier nie';
 
   @override

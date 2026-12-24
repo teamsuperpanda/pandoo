@@ -202,7 +202,6 @@
     "backupFailedMessage": "Kopja rezervë nuk u shkrua. Provo përsëri.",
     "emptyHomeTitle": "Ende nuk ka lista",
     "emptyHomeBody": "Krijo një listë për të filluar.",
-    "emptyHomeCta": "Krijo një listë",
     "emptyListTitle": "Ende nuk ka asgjë këtu",
     "emptyListCta": "Shto një artikull",
     "noResultsMessage": "Asnjë artikull nuk përputhet me \"{query}\"",

@@ -202,7 +202,6 @@
     "backupFailedMessage": "Sikkerhetskopien kunne ikke skrives. Prøv igjen.",
     "emptyHomeTitle": "Ingen lister ennå",
     "emptyHomeBody": "Opprett en liste for å komme i gang.",
-    "emptyHomeCta": "Opprett en liste",
     "emptyListTitle": "Ingenting her ennå",
     "emptyListCta": "Legg til et element",
     "noResultsMessage": "Ingen elementer samsvarer med \"{query}\"",

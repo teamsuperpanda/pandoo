@@ -438,9 +438,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get emptyHomeBody => 'Kezdéshez hozz létre egy listát.';
 
   @override
-  String get emptyHomeCta => 'Lista létrehozása';
-
-  @override
   String get emptyListTitle => 'Itt még nincs semmi';
 
   @override

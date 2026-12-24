@@ -443,9 +443,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emptyHomeBody => 'Erstelle eine Liste, um loszulegen.';
 
   @override
-  String get emptyHomeCta => 'Liste erstellen';
-
-  @override
   String get emptyListTitle => 'Hier ist noch nichts';
 
   @override

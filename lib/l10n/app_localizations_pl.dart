@@ -440,9 +440,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get emptyHomeBody => 'Utwórz listę, aby zacząć.';
 
   @override
-  String get emptyHomeCta => 'Utwórz listę';
-
-  @override
   String get emptyListTitle => 'Jeszcze nic tu nie ma';
 
   @override

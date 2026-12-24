@@ -436,9 +436,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get emptyHomeBody => 'Buat daftar untuk memulai.';
 
   @override
-  String get emptyHomeCta => 'Buat daftar';
-
-  @override
   String get emptyListTitle => 'Belum ada apa pun di sini';
 
   @override

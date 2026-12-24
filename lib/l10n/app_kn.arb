@@ -202,7 +202,6 @@
     "backupFailedMessage": "ಬ್ಯಾಕಪ್ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "emptyHomeTitle": "ಇನ್ನೂ ಪಟ್ಟಿಗಳಿಲ್ಲ",
     "emptyHomeBody": "ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಪಟ್ಟಿ ರಚಿಸಿ.",
-    "emptyHomeCta": "ಪಟ್ಟಿ ರಚಿಸಿ",
     "emptyListTitle": "ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ",
     "emptyListCta": "ಐಟಂ ಸೇರಿಸಿ",
     "noResultsMessage": "\"{query}\" ಗೆ ಹೊಂದುವ ಐಟಂಗಳಿಲ್ಲ",

@@ -439,9 +439,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get emptyHomeBody => 'Başlamaq üçün bir siyahı yaradın.';
 
   @override
-  String get emptyHomeCta => 'Siyahı yarat';
-
-  @override
   String get emptyListTitle => 'Hələ burada heç nə yoxdur';
 
   @override

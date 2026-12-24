@@ -202,7 +202,6 @@
     "backupFailedMessage": "Резервну копију није могуће уписати. Покушајте поново.",
     "emptyHomeTitle": "Још нема листа",
     "emptyHomeBody": "Направите листу да бисте почели.",
-    "emptyHomeCta": "Направи листу",
     "emptyListTitle": "Овде још нема ничега",
     "emptyListCta": "Додај ставку",
     "noResultsMessage": "Ниједна ставка не одговара упиту \"{query}\"",

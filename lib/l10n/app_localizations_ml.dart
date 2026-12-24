@@ -438,9 +438,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get emptyHomeBody => 'ആരംഭിക്കാൻ ഒരു ലിസ്റ്റ് സൃഷ്ടിക്കുക.';
 
   @override
-  String get emptyHomeCta => 'ലിസ്റ്റ് സൃഷ്ടിക്കുക';
-
-  @override
   String get emptyListTitle => 'ഇവിടെ ഇതുവരെ ഒന്നുമില്ല';
 
   @override

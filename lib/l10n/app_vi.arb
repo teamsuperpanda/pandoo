@@ -202,7 +202,6 @@
     "backupFailedMessage": "Không thể ghi bản sao lưu. Thử lại.",
     "emptyHomeTitle": "Chưa có danh sách nào",
     "emptyHomeBody": "Tạo một danh sách để bắt đầu.",
-    "emptyHomeCta": "Tạo danh sách",
     "emptyListTitle": "Chưa có gì ở đây",
     "emptyListCta": "Thêm mục",
     "noResultsMessage": "Không có mục nào khớp với \"{query}\"",

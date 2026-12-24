@@ -435,9 +435,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get emptyHomeBody => 'Opprett en liste for å komme i gang.';
 
   @override
-  String get emptyHomeCta => 'Opprett en liste';
-
-  @override
   String get emptyListTitle => 'Ingenting her ennå';
 
   @override

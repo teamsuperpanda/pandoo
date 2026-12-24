@@ -439,9 +439,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get emptyHomeBody => 'Sortu zerrenda bat hasteko.';
 
   @override
-  String get emptyHomeCta => 'Sortu zerrenda';
-
-  @override
   String get emptyListTitle => 'Oraindik ez dago ezer hemen';
 
   @override

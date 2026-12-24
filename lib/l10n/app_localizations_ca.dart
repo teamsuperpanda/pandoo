@@ -442,9 +442,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get emptyHomeBody => 'Crea una llista per començar.';
 
   @override
-  String get emptyHomeCta => 'Crea una llista';
-
-  @override
   String get emptyListTitle => 'Encara no hi ha res';
 
   @override

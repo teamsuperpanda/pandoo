@@ -202,7 +202,6 @@
     "backupFailedMessage": "Сақтық көшірмені жазу мүмкін болмады. Қайталап көріңіз.",
     "emptyHomeTitle": "Әзірге тізімдер жоқ",
     "emptyHomeBody": "Бастау үшін тізім жасаңыз.",
-    "emptyHomeCta": "Тізім жасау",
     "emptyListTitle": "Мұнда әзірге ештеңе жоқ",
     "emptyListCta": "Элемент қосу",
     "noResultsMessage": "\"{query}\" сұранысына сәйкес элемент жоқ",

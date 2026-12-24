@@ -439,9 +439,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get emptyHomeBody => 'စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။';
 
   @override
-  String get emptyHomeCta => 'စာရင်းဖန်တီးရန်';
-
-  @override
   String get emptyListTitle => 'ဤနေရာတွင် ဘာမှမရှိသေးပါ';
 
   @override

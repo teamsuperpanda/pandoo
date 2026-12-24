@@ -435,9 +435,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emptyHomeBody => 'Başlamak için bir liste oluşturun.';
 
   @override
-  String get emptyHomeCta => 'Liste oluştur';
-
-  @override
   String get emptyListTitle => 'Burada henüz bir şey yok';
 
   @override

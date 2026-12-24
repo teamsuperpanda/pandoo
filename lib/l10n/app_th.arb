@@ -202,7 +202,6 @@
     "backupFailedMessage": "ไม่สามารถเขียนข้อมูลสำรองได้ ลองอีกครั้ง",
     "emptyHomeTitle": "ยังไม่มีรายการ",
     "emptyHomeBody": "สร้างรายการเพื่อเริ่มต้น",
-    "emptyHomeCta": "สร้างรายการ",
     "emptyListTitle": "ยังไม่มีรายการย่อยที่นี่",
     "emptyListCta": "เพิ่มรายการย่อย",
     "noResultsMessage": "ไม่พบรายการย่อยที่ตรงกับ \"{query}\"",

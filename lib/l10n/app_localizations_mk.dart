@@ -441,9 +441,6 @@ class AppLocalizationsMk extends AppLocalizations {
   String get emptyHomeBody => 'Создајте листа за да започнете.';
 
   @override
-  String get emptyHomeCta => 'Создај листа';
-
-  @override
   String get emptyListTitle => 'Овде сè уште нема ништо';
 
   @override

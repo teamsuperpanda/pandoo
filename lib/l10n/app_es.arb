@@ -202,7 +202,6 @@
     "backupFailedMessage": "No se pudo escribir la copia de seguridad. Inténtalo de nuevo.",
     "emptyHomeTitle": "Aún no hay listas",
     "emptyHomeBody": "Crea una lista para empezar.",
-    "emptyHomeCta": "Crear una lista",
     "emptyListTitle": "Aún no hay nada aquí",
     "emptyListCta": "Añadir un elemento",
     "noResultsMessage": "Ningún elemento coincide con \"{query}\"",

@@ -441,9 +441,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyHomeBody => 'Créez une liste pour commencer.';
 
   @override
-  String get emptyHomeCta => 'Créer une liste';
-
-  @override
   String get emptyListTitle => 'Rien ici pour l\'instant';
 
   @override
@@ -1129,9 +1126,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get emptyHomeBody => 'Créez une liste pour commencer.';
 
   @override
-  String get emptyHomeCta => 'Créer une liste';
-
-  @override
   String get emptyListTitle => 'Rien ici pour le moment';
 
   @override
@@ -1815,9 +1809,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get emptyHomeBody => 'Créez une liste pour commencer.';
-
-  @override
-  String get emptyHomeCta => 'Créer une liste';
 
   @override
   String get emptyListTitle => 'Rien ici pour l\'instant';

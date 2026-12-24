@@ -440,9 +440,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get emptyHomeBody => 'Създайте списък, за да започнете.';
 
   @override
-  String get emptyHomeCta => 'Създай списък';
-
-  @override
   String get emptyListTitle => 'Тук все още няма нищо';
 
   @override

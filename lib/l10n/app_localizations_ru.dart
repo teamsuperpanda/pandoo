@@ -439,9 +439,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get emptyHomeBody => 'Создайте список, чтобы начать.';
 
   @override
-  String get emptyHomeCta => 'Создать список';
-
-  @override
   String get emptyListTitle => 'Здесь пока пусто';
 
   @override

@@ -439,9 +439,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get emptyHomeBody => 'Začnite vytvorením zoznamu.';
 
   @override
-  String get emptyHomeCta => 'Vytvoriť zoznam';
-
-  @override
   String get emptyListTitle => 'Zatiaľ tu nič nie je';
 
   @override

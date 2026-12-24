@@ -202,7 +202,6 @@
     "backupFailedMessage": "Sandaran tidak dapat ditulis. Cuba lagi.",
     "emptyHomeTitle": "Belum ada senarai",
     "emptyHomeBody": "Cipta senarai untuk bermula.",
-    "emptyHomeCta": "Cipta senarai",
     "emptyListTitle": "Belum ada apa-apa di sini",
     "emptyListCta": "Tambah item",
     "noResultsMessage": "Tiada item sepadan dengan \"{query}\"",

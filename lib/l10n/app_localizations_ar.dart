@@ -434,9 +434,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyHomeBody => 'أنشئ قائمة للبدء.';
 
   @override
-  String get emptyHomeCta => 'أنشئ قائمة';
-
-  @override
   String get emptyListTitle => 'لا يوجد شيء هنا بعد';
 
   @override

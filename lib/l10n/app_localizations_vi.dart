@@ -434,9 +434,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get emptyHomeBody => 'Tạo một danh sách để bắt đầu.';
 
   @override
-  String get emptyHomeCta => 'Tạo danh sách';
-
-  @override
   String get emptyListTitle => 'Chưa có gì ở đây';
 
   @override

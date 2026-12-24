@@ -202,7 +202,6 @@
     "backupFailedMessage": "ምትኬው ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
     "emptyHomeTitle": "እስካሁን ምንም ዝርዝር የለም",
     "emptyHomeBody": "ለመጀመር አንድ ዝርዝር ይፍጠሩ።",
-    "emptyHomeCta": "ዝርዝር ፍጠር",
     "emptyListTitle": "እስካሁን እዚህ ምንም ነገር የለም",
     "emptyListCta": "ንጥል ጨምር",
     "noResultsMessage": "ከ\"{query}\" ጋር የሚመሳሰል ንጥል የለም",

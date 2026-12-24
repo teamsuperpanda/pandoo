@@ -439,9 +439,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get emptyHomeBody => 'Aloita luomalla lista.';
 
   @override
-  String get emptyHomeCta => 'Luo lista';
-
-  @override
   String get emptyListTitle => 'Täällä ei ole vielä mitään';
 
   @override

@@ -202,7 +202,6 @@
     "backupFailedMessage": "De back-up kon niet worden geschreven. Probeer het opnieuw.",
     "emptyHomeTitle": "Nog geen lijsten",
     "emptyHomeBody": "Maak een lijst om te beginnen.",
-    "emptyHomeCta": "Lijst maken",
     "emptyListTitle": "Nog niets hier",
     "emptyListCta": "Item toevoegen",
     "noResultsMessage": "Geen items komen overeen met \"{query}\"",

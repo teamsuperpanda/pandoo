@@ -440,9 +440,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get emptyHomeBody => 'Alustamiseks loo loend.';
 
   @override
-  String get emptyHomeCta => 'Loo loend';
-
-  @override
   String get emptyListTitle => 'Siin pole veel midagi';
 
   @override

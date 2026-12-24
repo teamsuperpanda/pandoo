@@ -118,6 +118,14 @@ void main() {
     }
   });
 
+  test('app bars follow the page background and onSurface foreground', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      expect(theme.appBarTheme.backgroundColor, theme.scaffoldBackgroundColor);
+      expect(theme.appBarTheme.foregroundColor, theme.colorScheme.onSurface);
+      expect(theme.appBarTheme.elevation, 0);
+    }
+  });
+
   test('light theme icons contrast with light surfaces', () {
     final theme = AppTheme.light();
     expect(theme.iconTheme.color, theme.colorScheme.onSurface);

@@ -202,7 +202,6 @@
     "backupFailedMessage": "Säkerhetskopian kunde inte skrivas. Försök igen.",
     "emptyHomeTitle": "Inga listor ännu",
     "emptyHomeBody": "Skapa en lista för att komma igång.",
-    "emptyHomeCta": "Skapa en lista",
     "emptyListTitle": "Inget här ännu",
     "emptyListCta": "Lägg till ett objekt",
     "noResultsMessage": "Inga objekt matchar \"{query}\"",

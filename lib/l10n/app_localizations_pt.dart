@@ -441,9 +441,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyHomeBody => 'Crie uma lista para começar.';
 
   @override
-  String get emptyHomeCta => 'Criar uma lista';
-
-  @override
   String get emptyListTitle => 'Ainda não há nada aqui';
 
   @override
@@ -1130,9 +1127,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get emptyHomeBody => 'Crie uma lista para começar.';
 
   @override
-  String get emptyHomeCta => 'Criar uma lista';
-
-  @override
   String get emptyListTitle => 'Nada por aqui ainda';
 
   @override
@@ -1816,9 +1810,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get emptyHomeBody => 'Crie uma lista para começar.';
-
-  @override
-  String get emptyHomeCta => 'Criar uma lista';
 
   @override
   String get emptyListTitle => 'Ainda não há nada aqui';

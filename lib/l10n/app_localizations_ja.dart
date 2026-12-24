@@ -429,9 +429,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get emptyHomeBody => 'リストを作成して始めましょう。';
 
   @override
-  String get emptyHomeCta => 'リストを作成';
-
-  @override
   String get emptyListTitle => 'まだ何もありません';
 
   @override

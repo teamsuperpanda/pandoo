@@ -202,7 +202,6 @@
     "backupFailedMessage": "Copia de siguranță nu a putut fi scrisă. Încearcă din nou.",
     "emptyHomeTitle": "Încă nu există liste",
     "emptyHomeBody": "Creează o listă pentru a începe.",
-    "emptyHomeCta": "Creează o listă",
     "emptyListTitle": "Încă nu e nimic aici",
     "emptyListCta": "Adaugă un element",
     "noResultsMessage": "Niciun element nu corespunde cu \"{query}\"",

@@ -438,9 +438,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get emptyHomeBody => 'Krijo një listë për të filluar.';
 
   @override
-  String get emptyHomeCta => 'Krijo një listë';
-
-  @override
   String get emptyListTitle => 'Ende nuk ka asgjë këtu';
 
   @override

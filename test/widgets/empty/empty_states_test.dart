@@ -6,21 +6,16 @@ import '../../helpers/widget_wrapper.dart';
 
 void main() {
   group('HomeEmptyState', () {
-    testWidgets('shows the panda asset, copy and a create action', (
+    testWidgets('shows the panda asset and copy without a create action', (
       tester,
     ) async {
-      var created = 0;
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(HomeEmptyState(onCreateList: () => created++)),
-      );
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeEmptyState()));
 
       expect(find.byType(Image), findsOneWidget);
       expect(find.text('No lists yet'), findsOneWidget);
       expect(find.text('Create a list to get started.'), findsOneWidget);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Create a list'));
-      expect(created, 1);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.text('Create a list'), findsNothing);
     });
   });
 

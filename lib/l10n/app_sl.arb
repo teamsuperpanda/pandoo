@@ -202,7 +202,6 @@
     "backupFailedMessage": "Varnostne kopije ni bilo mogoče zapisati. Poskusite znova.",
     "emptyHomeTitle": "Ni še seznamov",
     "emptyHomeBody": "Za začetek ustvarite seznam.",
-    "emptyHomeCta": "Ustvari seznam",
     "emptyListTitle": "Tu še ni ničesar",
     "emptyListCta": "Dodaj element",
     "noResultsMessage": "Noben element se ne ujema z \"{query}\"",

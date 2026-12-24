@@ -440,9 +440,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get emptyHomeBody => 'Pradėkite sukūrę sąrašą.';
 
   @override
-  String get emptyHomeCta => 'Sukurti sąrašą';
-
-  @override
   String get emptyListTitle => 'Čia dar nieko nėra';
 
   @override

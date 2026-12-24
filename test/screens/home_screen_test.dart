@@ -151,14 +151,71 @@ void main() {
         });
       }
 
-      testWidgets('keeps every action on a wide screen', (tester) async {
+      testWidgets('shows the title and the full icon row on a wide screen', (
+        tester,
+      ) async {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
 
+        expect(find.text('Pandoo'), findsOneWidget);
+        expect(find.byKey(const Key('searchButton')), findsOneWidget);
         expect(find.byKey(const Key('quickAddButton')), findsOneWidget);
         expect(find.byKey(const Key('agendaButton')), findsOneWidget);
+        expect(find.byKey(const Key('whatsNewButton')), findsOneWidget);
         expect(find.byKey(const Key('settingsButton')), findsOneWidget);
+        expect(find.byKey(const Key('themeToggleButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowButton')), findsNothing);
+
+        final centers = [
+          for (final key in const [
+            'searchButton',
+            'quickAddButton',
+            'agendaButton',
+            'whatsNewButton',
+            'settingsButton',
+            'themeToggleButton',
+          ])
+            tester.getCenter(find.byKey(Key(key))).dx,
+        ];
+        for (var i = 1; i < centers.length; i++) {
+          expect(centers[i], greaterThan(centers[i - 1]));
+        }
+      });
+
+      testWidgets('hides the title and pins three actions on a 360 dp phone', (
+        tester,
+      ) async {
+        usePhoneViewport(tester);
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.text('Pandoo'), findsNothing);
+        expect(find.byKey(const Key('searchButton')), findsOneWidget);
+        expect(find.byKey(const Key('themeToggleButton')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+        expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('whatsNewButton')), findsNothing);
+        expect(find.byKey(const Key('settingsButton')), findsNothing);
+      });
+
+      testWidgets('shows the title and three actions on a 412 dp phone', (
+        tester,
+      ) async {
+        usePhoneViewport(tester, size: const Size(412, 915));
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.text('Pandoo'), findsOneWidget);
+        expect(find.byKey(const Key('searchButton')), findsOneWidget);
+        expect(find.byKey(const Key('themeToggleButton')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
+        expect(find.byKey(const Key('settingsButton')), findsNothing);
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+        expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('whatsNewButton')), findsNothing);
       });
 
       testWidgets("opens What's new from the narrow overflow menu", (
@@ -196,12 +253,7 @@ void main() {
       });
 
       testWidgets('overflow menu entries have leading icons', (tester) async {
-        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
-        tester.view.devicePixelRatio = 3;
-        addTearDown(() {
-          tester.view.resetPhysicalSize();
-          tester.view.resetDevicePixelRatio();
-        });
+        usePhoneViewport(tester);
 
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
@@ -209,27 +261,20 @@ void main() {
         await tester.tap(find.byKey(const Key('homeOverflowButton')));
         await tester.pumpAndSettle();
 
-        expect(
-          find.descendant(
-            of: find.byKey(const Key('homeOverflowQuickAdd')),
-            matching: find.byIcon(Icons.add_task),
-          ),
-          findsOneWidget,
-        );
-        expect(
-          find.descendant(
-            of: find.byKey(const Key('homeOverflowAgenda')),
-            matching: find.byIcon(Icons.event_note),
-          ),
-          findsOneWidget,
-        );
-        expect(
-          find.descendant(
-            of: find.byKey(const Key('homeOverflowWhatsNew')),
-            matching: find.byIcon(Icons.new_releases_outlined),
-          ),
-          findsOneWidget,
-        );
+        for (final (key, icon) in const [
+          ('homeOverflowQuickAdd', Icons.add_task),
+          ('homeOverflowAgenda', Icons.event_note),
+          ('homeOverflowWhatsNew', Icons.campaign_outlined),
+          ('homeOverflowSettings', Icons.settings),
+        ]) {
+          expect(
+            find.descendant(
+              of: find.byKey(Key(key)),
+              matching: find.byIcon(icon),
+            ),
+            findsOneWidget,
+          );
+        }
       });
 
       testWidgets('treats the two-pane home app bar as compact', (
@@ -240,9 +285,11 @@ void main() {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
 
+        expect(find.text('Pandoo'), findsNothing);
         expect(find.byKey(const Key('whatsNewButton')), findsNothing);
         expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('settingsButton')), findsNothing);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
 
         final logo = find.descendant(
@@ -250,7 +297,11 @@ void main() {
           matching: find.byType(IconButton),
         );
         final logoRect = tester.getRect(logo.first);
-        for (final key in const ['homeOverflowButton', 'settingsButton']) {
+        for (final key in const [
+          'homeOverflowButton',
+          'themeToggleButton',
+          'searchButton',
+        ]) {
           final action = tester.getRect(find.byKey(Key(key)));
           expect(action.left, greaterThanOrEqualTo(logoRect.right));
         }
@@ -269,12 +320,28 @@ void main() {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
 
-        await tester.tap(find.byIcon(Icons.settings));
+        await tester.tap(find.byKey(const Key('settingsButton')));
         await tester.pumpAndSettle();
 
         expect(find.byType(SettingsScreen), findsOneWidget);
         expect(find.byType(BottomSheet), findsNothing);
         expect(find.text('Backup'), findsOneWidget);
+      });
+
+      testWidgets('keeps settings in the narrow overflow menu', (tester) async {
+        usePhoneViewport(tester);
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('homeOverflowSettings')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('homeOverflowSettings')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SettingsScreen), findsOneWidget);
       });
 
       testWidgets('moves quick add into the overflow on a narrow screen', (
@@ -295,22 +362,6 @@ void main() {
         expect(find.byType(QuickAddScreen), findsOneWidget);
       });
 
-      testWidgets('keeps settings pinned on a narrow phone', (tester) async {
-        usePhoneViewport(tester);
-
-        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
-        await tester.pump();
-
-        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
-        expect(find.byKey(const Key('agendaButton')), findsNothing);
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
-
-        await tester.tap(find.byKey(const Key('settingsButton')));
-        await tester.pumpAndSettle();
-
-        expect(find.byType(SettingsScreen), findsOneWidget);
-      });
-
       testWidgets('moves agenda into the overflow on a narrow phone', (
         tester,
       ) async {
@@ -321,10 +372,10 @@ void main() {
 
         await tester.tap(find.byKey(const Key('homeOverflowButton')));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowAgenda')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowQuickAdd')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowSettings')), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('homeOverflowAgenda')));
         await tester.pumpAndSettle();
@@ -332,7 +383,7 @@ void main() {
         expect(find.byType(AgendaScreen), findsOneWidget);
       });
 
-      testWidgets('keeps settings pinned at a larger text scale', (
+      testWidgets('moves actions into the overflow at a larger text scale', (
         tester,
       ) async {
         usePhoneViewport(tester, size: const Size(412, 915));
@@ -351,7 +402,8 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
+        expect(find.text('Pandoo'), findsOneWidget);
+        expect(find.byKey(const Key('settingsButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
         expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);

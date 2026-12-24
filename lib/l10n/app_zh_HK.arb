@@ -202,7 +202,6 @@
     "backupFailedMessage": "無法寫入備份。請再試一次。",
     "emptyHomeTitle": "還沒有清單",
     "emptyHomeBody": "建立清單即可開始。",
-    "emptyHomeCta": "建立清單",
     "emptyListTitle": "這裡還沒有內容",
     "emptyListCta": "新增項目",
     "noResultsMessage": "沒有符合「{query}」的項目",

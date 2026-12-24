@@ -438,9 +438,6 @@ class AppLocalizationsHy extends AppLocalizations {
   String get emptyHomeBody => 'Սկսելու համար ստեղծեք ցուցակ։';
 
   @override
-  String get emptyHomeCta => 'Ստեղծել ցուցակ';
-
-  @override
   String get emptyListTitle => 'Այստեղ դեռ ոչինչ չկա';
 
   @override

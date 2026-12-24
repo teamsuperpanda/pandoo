@@ -435,9 +435,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get emptyHomeBody => 'Skapa en lista för att komma igång.';
 
   @override
-  String get emptyHomeCta => 'Skapa en lista';
-
-  @override
   String get emptyListTitle => 'Inget här ännu';
 
   @override

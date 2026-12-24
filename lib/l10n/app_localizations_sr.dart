@@ -439,9 +439,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get emptyHomeBody => 'Направите листу да бисте почели.';
 
   @override
-  String get emptyHomeCta => 'Направи листу';
-
-  @override
   String get emptyListTitle => 'Овде још нема ничега';
 
   @override

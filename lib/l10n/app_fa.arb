@@ -202,7 +202,6 @@
     "backupFailedMessage": "نوشتن نسخه پشتیبان ممکن نشد. دوباره تلاش کنید.",
     "emptyHomeTitle": "هنوز فهرستی وجود ندارد",
     "emptyHomeBody": "برای شروع یک فهرست بسازید.",
-    "emptyHomeCta": "ساختن فهرست",
     "emptyListTitle": "هنوز چیزی اینجا نیست",
     "emptyListCta": "افزودن مورد",
     "noResultsMessage": "هیچ موردی با \"{query}\" مطابقت ندارد",

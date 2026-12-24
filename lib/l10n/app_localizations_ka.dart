@@ -438,9 +438,6 @@ class AppLocalizationsKa extends AppLocalizations {
   String get emptyHomeBody => 'დასაწყებად შექმენით სია.';
 
   @override
-  String get emptyHomeCta => 'სიის შექმნა';
-
-  @override
   String get emptyListTitle => 'აქ ჯერ არაფერია';
 
   @override

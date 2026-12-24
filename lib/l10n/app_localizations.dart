@@ -960,12 +960,6 @@ abstract class AppLocalizations {
   /// **'Create a list to get started.'**
   String get emptyHomeBody;
 
-  /// No description provided for @emptyHomeCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a list'**
-  String get emptyHomeCta;
-
   /// No description provided for @emptyListTitle.
   ///
   /// In en, this message translates to:

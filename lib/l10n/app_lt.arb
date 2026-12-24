@@ -202,7 +202,6 @@
     "backupFailedMessage": "Nepavyko įrašyti atsarginės kopijos. Bandykite dar kartą.",
     "emptyHomeTitle": "Sąrašų dar nėra",
     "emptyHomeBody": "Pradėkite sukūrę sąrašą.",
-    "emptyHomeCta": "Sukurti sąrašą",
     "emptyListTitle": "Čia dar nieko nėra",
     "emptyListCta": "Pridėti elementą",
     "noResultsMessage": "Nė vienas elementas neatitinka paieškos \"{query}\"",

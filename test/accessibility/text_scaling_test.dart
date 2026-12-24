@@ -111,10 +111,12 @@ void main() {
       _expectNoOverflow(tester, 'home with lists');
     });
 
-    testWidgets('home keeps settings one tap away', (tester) async {
+    testWidgets('home keeps settings in the overflow menu', (tester) async {
       await _pumpPhone(tester, const HomeScreen());
 
-      await tester.tap(find.byKey(const Key('settingsButton')));
+      await tester.tap(find.byKey(const Key('homeOverflowButton')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('homeOverflowSettings')));
       await tester.pumpAndSettle();
 
       expect(find.byType(SettingsScreen), findsOneWidget);
@@ -244,25 +246,15 @@ void main() {
         await _pumpPhone(tester, const HomeScreen(), locale: locale);
 
         expect(_direction(tester), TextDirection.rtl);
-        final settings = tester.getCenter(
-          find.byKey(const Key('settingsButton')),
+        final search = tester.getCenter(find.byKey(const Key('searchButton')));
+        final theme = tester.getCenter(
+          find.byKey(const Key('themeToggleButton')),
         );
         final overflow = tester.getCenter(
           find.byKey(const Key('homeOverflowButton')),
         );
-        expect(settings.dx, greaterThan(overflow.dx));
-        final actionPadding = tester.widget<Padding>(
-          find
-              .ancestor(
-                of: find.byKey(const Key('settingsButton')),
-                matching: find.byType(Padding),
-              )
-              .first,
-        );
-        expect(
-          actionPadding.padding.resolve(TextDirection.rtl),
-          const EdgeInsets.only(left: 8),
-        );
+        expect(search.dx, greaterThan(theme.dx));
+        expect(theme.dx, greaterThan(overflow.dx));
         final card = tester.widget<Dismissible>(find.byType(Dismissible).first);
         expect(
           (card.background! as Container).alignment?.resolve(TextDirection.rtl),

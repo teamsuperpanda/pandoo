@@ -428,9 +428,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get emptyHomeBody => '목록을 만들어 시작하세요.';
 
   @override
-  String get emptyHomeCta => '목록 만들기';
-
-  @override
   String get emptyListTitle => '아직 아무것도 없습니다';
 
   @override

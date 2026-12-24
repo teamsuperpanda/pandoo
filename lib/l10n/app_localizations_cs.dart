@@ -440,9 +440,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get emptyHomeBody => 'Vytvořte seznam, abyste mohli začít.';
 
   @override
-  String get emptyHomeCta => 'Vytvořit seznam';
-
-  @override
   String get emptyListTitle => 'Zatím tu nic není';
 
   @override

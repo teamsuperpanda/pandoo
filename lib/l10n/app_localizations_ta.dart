@@ -442,9 +442,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get emptyHomeBody => 'தொடங்க ஒரு பட்டியலை உருவாக்கு.';
 
   @override
-  String get emptyHomeCta => 'பட்டியலை உருவாக்கு';
-
-  @override
   String get emptyListTitle => 'இங்கே இன்னும் எதுவும் இல்லை';
 
   @override

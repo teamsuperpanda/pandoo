@@ -22,9 +22,7 @@ import 'package:pandoo/widgets/lists/show_lists.dart';
 import 'package:pandoo/widgets/onboarding/onboarding_welcome.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
-import 'package:pandoo/widgets/shared/popup_menu_label.dart';
-
-enum _OverflowAction { quickAdd, agenda, whatsNew }
+import 'package:pandoo/widgets/shared/home_app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.exportRawData, this.shareRawData});
@@ -125,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
-  void _openSettings(BuildContext context) {
+  void _openSettings() {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -133,6 +131,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         settings: const RouteSettings(name: '/settings'),
       ),
     );
+  }
+
+  void _toggleLogoRotation() {
+    if (_reduceMotion) return;
+    if (_isRotatingForward) {
+      _animationController.forward(from: 0);
+    } else {
+      _animationController.reverse(from: 1);
+    }
+    _isRotatingForward = !_isRotatingForward;
   }
 
   void _openWhatsNew() {
@@ -221,158 +229,49 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
+  List<HomeMenuItem> _homeMenuItems(BuildContext context) {
+    final l10n = context.l10n;
+    return [
+      HomeMenuItem(
+        buttonKey: const Key('quickAddButton'),
+        menuKey: const Key('homeOverflowQuickAdd'),
+        icon: Icons.add_task,
+        label: l10n.quickAddTitle,
+        onSelected: _openQuickAdd,
+      ),
+      HomeMenuItem(
+        buttonKey: const Key('agendaButton'),
+        menuKey: const Key('homeOverflowAgenda'),
+        icon: Icons.event_note,
+        label: l10n.agendaTitle,
+        onSelected: _openAgenda,
+      ),
+      HomeMenuItem(
+        buttonKey: const Key('whatsNewButton'),
+        menuKey: const Key('homeOverflowWhatsNew'),
+        icon: Icons.campaign_outlined,
+        label: l10n.whatsNew,
+        onSelected: _openWhatsNew,
+      ),
+      HomeMenuItem(
+        buttonKey: const Key('settingsButton'),
+        menuKey: const Key('homeOverflowSettings'),
+        icon: Icons.settings,
+        label: l10n.settings,
+        onSelected: _openSettings,
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isCompactAppBar = useCompactAppBar(context);
-
-    final appBar = AppBar(
-      backgroundColor: theme.appBarTheme.backgroundColor,
-      foregroundColor: theme.appBarTheme.foregroundColor,
-      elevation: theme.appBarTheme.elevation,
-      centerTitle: theme.appBarTheme.centerTitle,
-      title: Semantics(
-        header: true,
-        child: Text(
-          context.l10n.appTitle,
-          style: theme.appBarTheme.titleTextStyle,
-        ),
-      ),
-      leading: ExcludeSemantics(
-        child: RotationTransition(
-          turns: _animation,
-          child: IconButton(
-            icon: Image.asset('assets/images/icon/icon.png', height: 36),
-            onPressed: () {
-              if (_reduceMotion) return;
-              if (_isRotatingForward) {
-                _animationController.forward(from: 0);
-              } else {
-                _animationController.reverse(from: 1);
-              }
-              _isRotatingForward = !_isRotatingForward;
-            },
-          ),
-        ),
-      ),
-      actions: [
-        if (!isCompactAppBar)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: IconButton(
-              key: const Key('quickAddButton'),
-              icon: Icon(
-                Icons.add_task,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.quickAddTitle,
-              onPressed: _openQuickAdd,
-            ),
-          ),
-        if (!isCompactAppBar)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: IconButton(
-              key: const Key('agendaButton'),
-              icon: Icon(
-                Icons.event_note,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.agendaTitle,
-              onPressed: _openAgenda,
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: IconButton(
-            icon: Icon(Icons.search, color: theme.appBarTheme.foregroundColor),
-            tooltip: context.l10n.searchItems,
-            onPressed: _openSearch,
-          ),
-        ),
-        if (!isCompactAppBar)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: IconButton(
-              key: const Key('whatsNewButton'),
-              icon: Icon(
-                Icons.campaign_outlined,
-                color: theme.appBarTheme.foregroundColor,
-              ),
-              tooltip: context.l10n.whatsNew,
-              onPressed: _openWhatsNew,
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: ListenableBuilder(
-            listenable: ThemeController(),
-            builder: (context, _) {
-              final controller = ThemeController();
-              return IconButton(
-                key: const Key('themeToggleButton'),
-                icon: Icon(
-                  controller.icon,
-                  color: theme.appBarTheme.foregroundColor,
-                ),
-                tooltip: context.l10n.toggleTheme,
-                onPressed: _toggleTheme,
-              );
-            },
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: IconButton(
-            key: const Key('settingsButton'),
-            icon: Icon(
-              Icons.settings,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            tooltip: context.l10n.settings,
-            onPressed: () => _openSettings(context),
-          ),
-        ),
-        if (isCompactAppBar)
-          PopupMenuButton<_OverflowAction>(
-            key: const Key('homeOverflowButton'),
-            icon: Icon(
-              Icons.more_vert,
-              color: theme.appBarTheme.foregroundColor,
-            ),
-            onSelected: (action) => switch (action) {
-              _OverflowAction.quickAdd => _openQuickAdd(),
-              _OverflowAction.agenda => _openAgenda(),
-              _OverflowAction.whatsNew => _openWhatsNew(),
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                key: const Key('homeOverflowQuickAdd'),
-                value: _OverflowAction.quickAdd,
-                child: PopupMenuLabel(
-                  icon: Icons.add_task,
-                  label: context.l10n.quickAddTitle,
-                ),
-              ),
-              PopupMenuItem(
-                key: const Key('homeOverflowAgenda'),
-                value: _OverflowAction.agenda,
-                child: PopupMenuLabel(
-                  icon: Icons.event_note,
-                  label: context.l10n.agendaTitle,
-                ),
-              ),
-              PopupMenuItem(
-                key: const Key('homeOverflowWhatsNew'),
-                value: _OverflowAction.whatsNew,
-                child: PopupMenuLabel(
-                  icon: Icons.new_releases_outlined,
-                  label: context.l10n.whatsNew,
-                ),
-              ),
-            ],
-          ),
-      ],
+    final appBar = HomeAppBar(
+      title: context.l10n.appTitle,
+      logoAnimation: _animation,
+      onLogoTap: _toggleLogoRotation,
+      onSearch: _openSearch,
+      onToggleTheme: _toggleTheme,
+      menuItems: _homeMenuItems(context),
     );
 
     final onOpenListInPane = isTwoPane(context) ? _selectList : null;
@@ -395,7 +294,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     if (!isEmpty) {
                       return ShowLists(onOpenList: onOpenListInPane);
                     }
-                    return HomeEmptyState(onCreateList: _createList);
+                    return const HomeEmptyState();
                   },
                 ),
               ),

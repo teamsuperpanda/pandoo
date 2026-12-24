@@ -201,7 +201,6 @@
     "csvShareFailedMessage": "The file could not be shared. Try again.",
     "emptyHomeTitle": "No lists yet",
     "emptyHomeBody": "Create a list to get started.",
-    "emptyHomeCta": "Create a list",
     "emptyListTitle": "Nothing here yet",
     "emptyListCta": "Add an item",
     "noResultsTitle": "No results",

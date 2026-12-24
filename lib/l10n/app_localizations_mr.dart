@@ -438,9 +438,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get emptyHomeBody => 'सुरुवात करण्यासाठी एक यादी तयार करा.';
 
   @override
-  String get emptyHomeCta => 'यादी तयार करा';
-
-  @override
   String get emptyListTitle => 'अजून येथे काहीही नाही';
 
   @override

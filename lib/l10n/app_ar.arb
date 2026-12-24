@@ -202,7 +202,6 @@
     "backupFailedMessage": "تعذّرت كتابة النسخة الاحتياطية. حاول مرة أخرى.",
     "emptyHomeTitle": "لا توجد قوائم بعد",
     "emptyHomeBody": "أنشئ قائمة للبدء.",
-    "emptyHomeCta": "أنشئ قائمة",
     "emptyListTitle": "لا يوجد شيء هنا بعد",
     "emptyListCta": "أضف عنصرًا",
     "noResultsMessage": "لا توجد عناصر تطابق \"{query}\"",

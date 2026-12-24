@@ -438,9 +438,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get emptyHomeBody => 'ప్రారంభించడానికి ఒక జాబితా సృష్టించండి.';
 
   @override
-  String get emptyHomeCta => 'జాబితా సృష్టించు';
-
-  @override
   String get emptyListTitle => 'ఇక్కడ ఇంకా ఏమీ లేదు';
 
   @override

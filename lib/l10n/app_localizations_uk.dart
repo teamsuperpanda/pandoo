@@ -438,9 +438,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get emptyHomeBody => 'Створіть список, щоб почати.';
 
   @override
-  String get emptyHomeCta => 'Створити список';
-
-  @override
   String get emptyListTitle => 'Тут ще нічого немає';
 
   @override

@@ -440,9 +440,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get emptyHomeBody => 'Creează o listă pentru a începe.';
 
   @override
-  String get emptyHomeCta => 'Creează o listă';
-
-  @override
   String get emptyListTitle => 'Încă nu e nimic aici';
 
   @override

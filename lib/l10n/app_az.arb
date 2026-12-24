@@ -202,7 +202,6 @@
     "backupFailedMessage": "Ehtiyat nüsxə yazıla bilmədi. Yenidən cəhd edin.",
     "emptyHomeTitle": "Hələ siyahı yoxdur",
     "emptyHomeBody": "Başlamaq üçün bir siyahı yaradın.",
-    "emptyHomeCta": "Siyahı yarat",
     "emptyListTitle": "Hələ burada heç nə yoxdur",
     "emptyListCta": "Element əlavə et",
     "noResultsMessage": "\"{query}\" ilə uyğun element yoxdur",

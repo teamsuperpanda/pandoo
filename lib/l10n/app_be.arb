@@ -202,7 +202,6 @@
     "backupFailedMessage": "Не ўдалося запісаць рэзервовую копію. Паспрабуйце яшчэ раз.",
     "emptyHomeTitle": "Спісаў пакуль няма",
     "emptyHomeBody": "Стварыце спіс, каб пачаць.",
-    "emptyHomeCta": "Стварыць спіс",
     "emptyListTitle": "Тут пакуль нічога няма",
     "emptyListCta": "Дадаць элемент",
     "noResultsMessage": "Няма элементаў, якія адпавядаюць \"{query}\"",

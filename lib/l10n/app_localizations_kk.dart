@@ -439,9 +439,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get emptyHomeBody => 'Бастау үшін тізім жасаңыз.';
 
   @override
-  String get emptyHomeCta => 'Тізім жасау';
-
-  @override
   String get emptyListTitle => 'Мұнда әзірге ештеңе жоқ';
 
   @override

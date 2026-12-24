@@ -438,9 +438,6 @@ class AppLocalizationsMn extends AppLocalizations {
   String get emptyHomeBody => 'Эхлэхийн тулд жагсаалт үүсгэнэ үү.';
 
   @override
-  String get emptyHomeCta => 'Жагсаалт үүсгэх';
-
-  @override
   String get emptyListTitle => 'Энд одоогоор юу ч байхгүй';
 
   @override

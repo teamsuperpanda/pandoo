@@ -439,9 +439,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get emptyHomeBody => 'ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಪಟ್ಟಿ ರಚಿಸಿ.';
 
   @override
-  String get emptyHomeCta => 'ಪಟ್ಟಿ ರಚಿಸಿ';
-
-  @override
   String get emptyListTitle => 'ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ';
 
   @override
