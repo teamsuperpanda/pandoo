@@ -60,6 +60,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Skift tema';
+
+  @override
   String get system => 'System';
 
   @override

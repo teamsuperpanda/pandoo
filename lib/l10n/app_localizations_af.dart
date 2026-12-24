@@ -60,6 +60,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Wissel tema';
+
+  @override
   String get system => 'Stelsel';
 
   @override

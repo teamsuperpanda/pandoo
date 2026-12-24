@@ -15,7 +15,8 @@
     "cleanCompleted": "Archiwizuj Ukończone Elementy",
     "cleanConfirmation": "Zarchiwizować wszystkie ukończone elementy z tej listy?",
     "settings": "Ustawienia",
-    "theme": "Motyw",
+    "theme": "Motyw",    "toggleTheme": "Zmień motyw",
+
     "system": "System",
     "light": "Jasny",
     "dark": "Ciemny",

@@ -15,7 +15,8 @@
     "cleanCompleted": "पूर्ण आइटम संग्रहीत करें",
     "cleanConfirmation": "इस सूची से सभी पूर्ण आइटम संग्रहीत करें?",
     "settings": "सेटिंग्स",
-    "theme": "थीम",
+    "theme": "थीम",    "toggleTheme": "थीम बदलें",
+
     "system": "सिस्टम",
     "light": "हल्का",
     "dark": "गहरा",

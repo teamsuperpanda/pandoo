@@ -15,7 +15,8 @@
     "cleanCompleted": "Arkistoi Valmiit Kohteet",
     "cleanConfirmation": "Arkistoidaanko kaikki valmiit kohteet tästä listasta?",
     "settings": "Asetukset",
-    "theme": "Teema",
+    "theme": "Teema",    "toggleTheme": "Vaihda teemaa",
+
     "system": "Järjestelmä",
     "light": "Vaalea",
     "dark": "Tumma",

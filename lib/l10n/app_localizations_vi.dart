@@ -60,6 +60,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get theme => 'Giao Diện';
 
   @override
+  String get toggleTheme => 'Đổi giao diện';
+
+  @override
   String get system => 'Hệ Thống';
 
   @override

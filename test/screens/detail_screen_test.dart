@@ -924,6 +924,10 @@ void main() {
       await tester.longPress(find.text('Milc'));
       await tester.pumpAndSettle();
 
+      expect(find.byIcon(Icons.save), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsNothing);
+      expect(find.byIcon(Icons.calendar_today_outlined), findsOneWidget);
+
       await tester.enterText(
         find.byKey(Key('editItemField-${item.id}')),
         '  Milk  ',
@@ -1836,7 +1840,7 @@ void main() {
         find.byKey(Key('editNoteField-${item.id}')),
         'ask about\nMonday',
       );
-      await tester.tap(find.byIcon(Icons.check));
+      await tester.tap(find.byIcon(Icons.save));
       await tester.pumpAndSettle();
 
       expect(
@@ -1862,7 +1866,7 @@ void main() {
         find.byKey(Key('editNoteField-${item.id}')),
         'new note',
       );
-      await tester.tap(find.byIcon(Icons.check));
+      await tester.tap(find.byIcon(Icons.save));
       await tester.pumpAndSettle();
 
       expect(
@@ -1890,7 +1894,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(Key('editNoteField-${item.id}')), findsOneWidget);
       await tester.enterText(find.byKey(Key('editNoteField-${item.id}')), '');
-      await tester.tap(find.byIcon(Icons.check));
+      await tester.tap(find.byIcon(Icons.save));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Shopping')!.items.single.note, isEmpty);
@@ -2159,7 +2163,7 @@ void main() {
       expect(find.byKey(Key('editTagChip-${item.id}-work')), findsOneWidget);
       expect(find.byKey(Key('editTagChip-${item.id}-home')), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.check));
+      await tester.tap(find.byIcon(Icons.save));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Shopping')!.items.single.tags, [
@@ -2187,7 +2191,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.check));
+      await tester.tap(find.byIcon(Icons.save));
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Shopping')!.items.single.tags, ['home']);

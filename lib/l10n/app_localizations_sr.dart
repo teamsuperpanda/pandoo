@@ -60,6 +60,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get theme => 'Тема';
 
   @override
+  String get toggleTheme => 'Промени тему';
+
+  @override
   String get system => 'Систем';
 
   @override

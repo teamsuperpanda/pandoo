@@ -15,7 +15,8 @@
     "cleanCompleted": "Artxibatu Osatutako Elementuak",
     "cleanConfirmation": "Zerrenda honetatik osatutako elementu guztiak artxibatu?",
     "settings": "Ezarpenak",
-    "theme": "Gaia",
+    "theme": "Gaia",    "toggleTheme": "Aldatu gaia",
+
     "system": "Sistema",
     "light": "Argia",
     "dark": "Iluna",

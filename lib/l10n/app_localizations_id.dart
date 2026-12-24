@@ -60,6 +60,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Ganti tema';
+
+  @override
   String get system => 'Sistem';
 
   @override

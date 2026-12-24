@@ -15,7 +15,8 @@
     "cleanCompleted": "Arhivēt Pabeigtos Vienumus",
     "cleanConfirmation": "Arhivēt visas pabeigtās vienības no šī saraksta?",
     "settings": "Iestatījumi",
-    "theme": "Tēma",
+    "theme": "Tēma",    "toggleTheme": "Mainīt motīvu",
+
     "system": "Sistēma",
     "light": "Gaišs",
     "dark": "Tumšs",

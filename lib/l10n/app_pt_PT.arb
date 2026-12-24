@@ -15,7 +15,8 @@
     "cleanCompleted": "Arquivar Itens Concluídos",
     "cleanConfirmation": "Arquivar todos os itens concluídos desta lista?",
     "settings": "Definições",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Alternar tema",
+
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro",

@@ -60,6 +60,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get theme => 'തീം';
 
   @override
+  String get toggleTheme => 'തീം മാറ്റുക';
+
+  @override
   String get system => 'സിസ്റ്റം';
 
   @override

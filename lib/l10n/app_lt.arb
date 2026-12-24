@@ -15,7 +15,8 @@
     "cleanCompleted": "Archyvuoti Baigtus Elementus",
     "cleanConfirmation": "Archyvuoti visus baigtus elementus iš šio sąrašo?",
     "settings": "Nustatymai",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Pakeisti temą",
+
     "system": "Sistema",
     "light": "Šviesus",
     "dark": "Tamsus",

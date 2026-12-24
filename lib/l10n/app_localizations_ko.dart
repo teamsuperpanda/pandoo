@@ -59,6 +59,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get theme => '테마';
 
   @override
+  String get toggleTheme => '테마 전환';
+
+  @override
   String get system => '시스템';
 
   @override

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import 'package:flutter/material.dart';
+import 'package:pandoo/core/action_icons.dart';
 
 /// Owns the effective light/dark mode: the session override, the saved pre-3.0
 /// light/dark choice adopted at launch, or the system brightness.
@@ -34,8 +35,8 @@ class ThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Icon for the effective mode: a moon in dark mode, a sun in light mode.
   IconData get icon => effectiveBrightness == Brightness.dark
-      ? Icons.dark_mode
-      : Icons.light_mode;
+      ? ActionIcons.themeDark
+      : ActionIcons.themeLight;
 
   /// Adopt the light or dark choice saved by a pre-3.0 build as the initial
   /// session override. Null or system leaves the app following the system.

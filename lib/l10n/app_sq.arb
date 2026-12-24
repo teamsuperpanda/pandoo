@@ -15,7 +15,8 @@
     "cleanCompleted": "Arkivo Artikujt e Përfunduar",
     "cleanConfirmation": "Të arkivohen të gjithë artikujt e përfunduar nga kjo listë?",
     "settings": "Cilësimet",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Ndrysho temën",
+
     "system": "Sistemi",
     "light": "E Lehtë",
     "dark": "E Errët",

@@ -60,6 +60,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get theme => 'થીમ';
 
   @override
+  String get toggleTheme => 'થીમ બદલો';
+
+  @override
   String get system => 'સિસ્ટમ';
 
   @override

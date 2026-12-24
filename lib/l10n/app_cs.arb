@@ -15,7 +15,8 @@
     "cleanCompleted": "Archivovat Dokončené Položky",
     "cleanConfirmation": "Archivovat všechny dokončené položky z tohoto seznamu?",
     "settings": "Nastavení",
-    "theme": "Motiv",
+    "theme": "Motiv",    "toggleTheme": "Přepnout motiv",
+
     "system": "Systém",
     "light": "Světlý",
     "dark": "Tmavý",

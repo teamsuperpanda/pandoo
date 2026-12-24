@@ -15,7 +15,8 @@
     "cleanCompleted": "完了したアイテムをアーカイブ",
     "cleanConfirmation": "このリストから完了したアイテムをすべてアーカイブしますか？",
     "settings": "設定",
-    "theme": "テーマ",
+    "theme": "テーマ",    "toggleTheme": "テーマを切り替え",
+
     "system": "システム",
     "light": "ライト",
     "dark": "ダーク",

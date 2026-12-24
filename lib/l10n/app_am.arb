@@ -15,7 +15,8 @@
     "cleanCompleted": "የተጠናቀቁ ንጥሎችን አስቀምጥ",
     "cleanConfirmation": "ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን አስቀምጥ?",
     "settings": "ቅንብሮች",
-    "theme": "ገጽታ",
+    "theme": "ገጽታ",    "toggleTheme": "ገጽታን ቀይር",
+
     "system": "ሲስተም",
     "light": "ብርሃን",
     "dark": "ጨለማ",

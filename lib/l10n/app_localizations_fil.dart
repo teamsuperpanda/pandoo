@@ -60,6 +60,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
+  String get toggleTheme => 'Ilipat ang tema';
+
+  @override
   String get system => 'System';
 
   @override

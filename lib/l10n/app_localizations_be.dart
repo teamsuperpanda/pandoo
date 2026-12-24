@@ -60,6 +60,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get theme => 'Тэма';
 
   @override
+  String get toggleTheme => 'Пераключыць тэму';
+
+  @override
   String get system => 'Сістэма';
 
   @override

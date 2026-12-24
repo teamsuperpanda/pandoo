@@ -15,7 +15,8 @@
     "cleanCompleted": "归档已完成项目",
     "cleanConfirmation": "归档此列表中的所有已完成项目？",
     "settings": "设置",
-    "theme": "主题",
+    "theme": "主题",    "toggleTheme": "切换主题",
+
     "system": "系统",
     "light": "浅色",
     "dark": "深色",

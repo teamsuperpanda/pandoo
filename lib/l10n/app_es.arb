@@ -15,7 +15,8 @@
     "cleanCompleted": "Archivar elementos completados",
     "cleanConfirmation": "¿Archivar todos los elementos completados de esta lista?",
     "settings": "Ajustes",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Cambiar tema",
+
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro",

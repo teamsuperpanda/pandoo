@@ -60,6 +60,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get theme => 'Teema';
 
   @override
+  String get toggleTheme => 'Vaihda teemaa';
+
+  @override
   String get system => 'Järjestelmä';
 
   @override

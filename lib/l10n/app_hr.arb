@@ -15,7 +15,8 @@
     "cleanCompleted": "Arhiviraj Završene Stavke",
     "cleanConfirmation": "Arhivirati sve završene stavke s ove liste?",
     "settings": "Postavke",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Promijeni temu",
+
     "system": "Sustav",
     "light": "Svijetla",
     "dark": "Tamna",

@@ -15,7 +15,8 @@
     "cleanCompleted": "I-archive ang mga Nakumpletong Item",
     "cleanConfirmation": "I-archive lahat ng nakumpletong item mula sa listahang ito?",
     "settings": "Mga Setting",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Ilipat ang tema",
+
     "system": "System",
     "light": "Maliwanag",
     "dark": "Madilim",

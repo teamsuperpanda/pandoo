@@ -15,7 +15,8 @@
     "cleanCompleted": "Voltooide Items Archiveren",
     "cleanConfirmation": "Alle voltooide items uit deze lijst archiveren?",
     "settings": "Instellingen",
-    "theme": "Thema",
+    "theme": "Thema",    "toggleTheme": "Thema wisselen",
+
     "system": "Systeem",
     "light": "Licht",
     "dark": "Donker",

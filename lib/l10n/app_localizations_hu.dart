@@ -60,6 +60,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get theme => 'Téma';
 
   @override
+  String get toggleTheme => 'Téma váltása';
+
+  @override
   String get system => 'Rendszer';
 
   @override

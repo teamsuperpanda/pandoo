@@ -60,6 +60,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get theme => 'Тема';
 
   @override
+  String get toggleTheme => 'Змінити тему';
+
+  @override
   String get system => 'Система';
 
   @override

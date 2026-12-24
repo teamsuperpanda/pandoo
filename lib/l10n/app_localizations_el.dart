@@ -60,6 +60,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get theme => 'Θέμα';
 
   @override
+  String get toggleTheme => 'Εναλλαγή Θέματος';
+
+  @override
   String get system => 'Σύστημα';
 
   @override

@@ -60,6 +60,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get theme => 'Temă';
 
   @override
+  String get toggleTheme => 'Schimbă tema';
+
+  @override
   String get system => 'Sistem';
 
   @override

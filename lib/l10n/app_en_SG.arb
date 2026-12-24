@@ -15,7 +15,8 @@
     "cleanCompleted": "Archive Completed Items",
     "cleanConfirmation": "Archive all completed items from this list?",
     "settings": "Settings",
-    "theme": "Theme color",
+    "theme": "Theme color",    "toggleTheme": "Toggle theme",
+
     "system": "System",
     "light": "Light",
     "dark": "Dark",

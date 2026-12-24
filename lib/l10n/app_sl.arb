@@ -15,7 +15,8 @@
     "cleanCompleted": "Arhiviraj Končane Elemente",
     "cleanConfirmation": "Arhivirati vse končane elemente s tega seznama?",
     "settings": "Nastavitve",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Preklopi temo",
+
     "system": "Sistem",
     "light": "Svetla",
     "dark": "Temna",

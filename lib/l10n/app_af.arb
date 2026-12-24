@@ -15,7 +15,8 @@
     "cleanCompleted": "Argiveer Voltooide Items",
     "cleanConfirmation": "Argiveer alle voltooide items van hierdie lys?",
     "settings": "Instellings",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Wissel tema",
+
     "system": "Stelsel",
     "light": "Lig",
     "dark": "Donker",

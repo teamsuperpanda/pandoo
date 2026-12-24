@@ -59,6 +59,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get theme => 'テーマ';
 
   @override
+  String get toggleTheme => 'テーマを切り替え';
+
+  @override
   String get system => 'システム';
 
   @override

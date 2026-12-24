@@ -60,6 +60,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get theme => 'Gaia';
 
   @override
+  String get toggleTheme => 'Aldatu gaia';
+
+  @override
   String get system => 'Sistema';
 
   @override

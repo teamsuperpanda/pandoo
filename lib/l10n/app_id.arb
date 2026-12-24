@@ -15,7 +15,8 @@
     "cleanCompleted": "Arsipkan Item Selesai",
     "cleanConfirmation": "Arsipkan semua item yang telah selesai dari daftar ini?",
     "settings": "Pengaturan",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Ganti tema",
+
     "system": "Sistem",
     "light": "Terang",
     "dark": "Gelap",

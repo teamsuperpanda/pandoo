@@ -60,6 +60,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get theme => 'Thema';
 
   @override
+  String get toggleTheme => 'Thema wisselen';
+
+  @override
   String get system => 'Systeem';
 
   @override

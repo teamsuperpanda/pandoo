@@ -15,7 +15,8 @@
     "cleanCompleted": "Befejezett Elemek Archiválása",
     "cleanConfirmation": "Archiválja az összes befejezett elemet ebből a listából?",
     "settings": "Beállítások",
-    "theme": "Téma",
+    "theme": "Téma",    "toggleTheme": "Téma váltása",
+
     "system": "Rendszer",
     "light": "Világos",
     "dark": "Sötét",

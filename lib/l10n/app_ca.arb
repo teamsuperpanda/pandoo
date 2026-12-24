@@ -15,7 +15,8 @@
     "cleanCompleted": "Arxivar Elements Completats",
     "cleanConfirmation": "Arxivar tots els elements completats d'aquesta llista?",
     "settings": "Configuració",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Canvia el tema",
+
     "system": "Sistema",
     "light": "Clar",
     "dark": "Fosc",

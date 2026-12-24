@@ -60,6 +60,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get theme => 'Motiv';
 
   @override
+  String get toggleTheme => 'Přepnout motiv';
+
+  @override
   String get system => 'Systém';
 
   @override

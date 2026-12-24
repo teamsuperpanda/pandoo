@@ -60,6 +60,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get theme => 'Թեմա';
 
   @override
+  String get toggleTheme => 'Փոխել թեման';
+
+  @override
   String get system => 'Համակարգ';
 
   @override

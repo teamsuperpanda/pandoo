@@ -60,6 +60,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get theme => 'تم';
 
   @override
+  String get toggleTheme => 'تغییر تم';
+
+  @override
   String get system => 'سیستم';
 
   @override

@@ -15,7 +15,8 @@
     "cleanCompleted": "Erledigte Einträge Archivieren",
     "cleanConfirmation": "Alle erledigten Einträge aus dieser Liste archivieren?",
     "settings": "Einstellungen",
-    "theme": "Design",
+    "theme": "Design",    "toggleTheme": "Design wechseln",
+
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel",

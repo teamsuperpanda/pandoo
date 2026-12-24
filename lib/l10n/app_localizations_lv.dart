@@ -60,6 +60,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get theme => 'Tēma';
 
   @override
+  String get toggleTheme => 'Mainīt motīvu';
+
+  @override
   String get system => 'Sistēma';
 
   @override

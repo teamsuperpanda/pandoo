@@ -15,7 +15,8 @@
     "cleanCompleted": "Arhiveeri Lõpetatud Üksused",
     "cleanConfirmation": "Kas arhiveerida kõik lõpetatud üksused sellest loendist?",
     "settings": "Seaded",
-    "theme": "Teema",
+    "theme": "Teema",    "toggleTheme": "Vaheta teemat",
+
     "system": "Süsteem",
     "light": "Hele",
     "dark": "Tume",

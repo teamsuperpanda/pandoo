@@ -15,7 +15,8 @@
     "cleanCompleted": "Arhivează Elementele Completate",
     "cleanConfirmation": "Arhivați toate elementele completate din această listă?",
     "settings": "Setări",
-    "theme": "Temă",
+    "theme": "Temă",    "toggleTheme": "Schimbă tema",
+
     "system": "Sistem",
     "light": "Luminos",
     "dark": "Întunecat",

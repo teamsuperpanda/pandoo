@@ -15,7 +15,8 @@
     "cleanCompleted": "Arkibkan Item Selesai",
     "cleanConfirmation": "Arkibkan semua item yang telah selesai dari senarai ini?",
     "settings": "Tetapan",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Tukar Tema",
+
     "system": "Sistem",
     "light": "Cerah",
     "dark": "Gelap",

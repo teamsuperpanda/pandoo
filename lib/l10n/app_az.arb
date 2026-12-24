@@ -15,7 +15,8 @@
     "cleanCompleted": "Tamamlanmış Elementləri Arxivləşdir",
     "cleanConfirmation": "Bu siyahıdan bütün tamamlanmış elementlər arxivləşdirilsin?",
     "settings": "Parametrlər",
-    "theme": "Mövzu",
+    "theme": "Mövzu",    "toggleTheme": "Temayı dəyiş",
+
     "system": "Sistem",
     "light": "İşıqlı",
     "dark": "Qaranlıq",

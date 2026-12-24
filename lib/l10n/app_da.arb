@@ -15,7 +15,8 @@
     "cleanCompleted": "Arkiver Færdige Elementer",
     "cleanConfirmation": "Arkiver alle færdige elementer fra denne liste?",
     "settings": "Indstillinger",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Skift tema",
+
     "system": "System",
     "light": "Lys",
     "dark": "Mørk",

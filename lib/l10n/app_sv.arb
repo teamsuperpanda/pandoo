@@ -15,7 +15,8 @@
     "cleanCompleted": "Arkivera Färdiga Objekt",
     "cleanConfirmation": "Arkivera alla färdiga objekt från denna lista?",
     "settings": "Inställningar",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Växla tema",
+
     "system": "System",
     "light": "Ljust",
     "dark": "Mörkt",

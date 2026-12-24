@@ -60,6 +60,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get theme => 'Загвар';
 
   @override
+  String get toggleTheme => 'Загварыг солих';
+
+  @override
   String get system => 'Систем';
 
   @override

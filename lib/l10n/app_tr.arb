@@ -15,7 +15,8 @@
     "cleanCompleted": "Tamamlananları Arşivle",
     "cleanConfirmation": "Bu listeden tüm tamamlanan öğeler arşivlensin?",
     "settings": "Ayarlar",
-    "theme": "Tema",
+    "theme": "Tema",    "toggleTheme": "Temayı değiştir",
+
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu",
