@@ -2218,7 +2218,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
             if (showNote) widget.note else l10n.note,
         ].join(', '),
         onTap: _startEditing,
-        onLongPress: _startEditing,
         customSemanticsActions: {
           if (widget.note.isNotEmpty)
             CustomSemanticsAction(
@@ -2236,7 +2235,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
                 : EdgeInsets.zero,
             child: ListTile(
               onTap: _startEditing,
-              onLongPress: _startEditing,
               leading: Checkbox(
                 value: completed,
                 semanticLabel: completed

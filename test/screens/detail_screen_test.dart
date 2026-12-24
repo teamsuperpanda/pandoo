@@ -709,7 +709,7 @@ void main() {
       expect(rows.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
       expect(
         rows.getSemanticsData().hasAction(SemanticsAction.longPress),
-        isTrue,
+        isFalse,
       );
       handle.dispose();
     });
@@ -761,29 +761,6 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(ListTile));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
-      expect(
-        StorageService().getList('Shopping')!.items.single.isCompleted,
-        isFalse,
-      );
-    });
-
-    testWidgets('long-pressing a row opens the editor without completing', (
-      tester,
-    ) async {
-      final item = TodoItem(text: 'Milk');
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
-      );
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.longPress(find.byType(ListTile));
       await tester.pumpAndSettle();
 
       expect(find.byKey(Key('editItemField-${item.id}')), findsOneWidget);
