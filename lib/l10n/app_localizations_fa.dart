@@ -35,13 +35,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'پاک کردن موارد تکمیل شده';
+  String get cleanCompleted => 'بایگانی کردن موارد تکمیل شده';
 
   @override
-  String get cleanConfirmation => 'همه موارد تکمیل شده از این لیست حذف شوند؟';
-
-  @override
-  String get clean => 'پاک کردن';
+  String get cleanConfirmation =>
+      'همه موارد تکمیل شده از این لیست بایگانی شوند؟';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +175,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get itemDeleted => 'مورد حذف شد';
 
   @override
-  String get completedItemsRemoved => 'موارد تکمیل‌شده حذف شدند';
+  String get completedItemsArchived => 'موارد تکمیل‌شده بایگانی شدند';
 
   @override
   String get listDeleted => 'فهرست حذف شد';

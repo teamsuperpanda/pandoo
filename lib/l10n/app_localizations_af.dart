@@ -35,14 +35,11 @@ class AppLocalizationsAf extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Verwyder Voltooide Items';
+  String get cleanCompleted => 'Argiveer Voltooide Items';
 
   @override
   String get cleanConfirmation =>
-      'Verwyder alle voltooide items van hierdie lys?';
-
-  @override
-  String get clean => 'Verwyder';
+      'Argiveer alle voltooide items van hierdie lys?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get itemDeleted => 'Item uitgevee';
 
   @override
-  String get completedItemsRemoved => 'Voltooide items verwyder';
+  String get completedItemsArchived => 'Voltooide items geargiveer';
 
   @override
   String get listDeleted => 'Lys uitgevee';

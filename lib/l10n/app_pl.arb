@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Wyczyść Ukończone Elementy",
-    "cleanConfirmation": "Usunąć wszystkie ukończone elementy z tej listy?",
-    "clean": "Wyczyść",
+    "cleanCompleted": "Archiwizuj Ukończone Elementy",
+    "cleanConfirmation": "Zarchiwizować wszystkie ukończone elementy z tej listy?",
     "settings": "Ustawienia",
     "theme": "Motyw",    "toggleTheme": "Zmień motyw",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Zmiana została cofnięta. Spróbuj ponownie.",
     "undo": "Cofnij",
     "itemDeleted": "Element usunięty",
-    "completedItemsRemoved": "Ukończone elementy usunięte",
+    "completedItemsArchived": "Ukończone elementy zarchiwizowane",
     "listDeleted": "Lista usunięta",
     "storageErrorTitle": "Nie udało się zapisać",
     "storageErrorMessage": "Nie udało się zapisać zmiany. Spróbuj ponownie.",

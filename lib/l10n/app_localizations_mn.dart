@@ -35,14 +35,11 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Дууссан Зүйлсийг Цэвэрлэх';
+  String get cleanCompleted => 'Дууссан Зүйлсийг Архивлах';
 
   @override
   String get cleanConfirmation =>
-      'Энэ жагсаалтаас бүх дууссан зүйлсийг хасах уу?';
-
-  @override
-  String get clean => 'Цэвэрлэх';
+      'Энэ жагсаалтаас бүх дууссан зүйлсийг архивлах уу?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get itemDeleted => 'Зүйл устгагдлаа';
 
   @override
-  String get completedItemsRemoved => 'Дууссан зүйлсийг хассан';
+  String get completedItemsArchived => 'Дууссан зүйлсийг архивласан';
 
   @override
   String get listDeleted => 'Жагсаалт устгагдлаа';

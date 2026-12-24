@@ -35,14 +35,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Curăță Elementele Completate';
+  String get cleanCompleted => 'Arhivează Elementele Completate';
 
   @override
   String get cleanConfirmation =>
-      'Eliminați toate elementele completate din această listă?';
-
-  @override
-  String get clean => 'Curăță';
+      'Arhivați toate elementele completate din această listă?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get itemDeleted => 'Element șters';
 
   @override
-  String get completedItemsRemoved => 'Elementele completate au fost eliminate';
+  String get completedItemsArchived => 'Elementele completate au fost arhivate';
 
   @override
   String get listDeleted => 'Listă ștearsă';

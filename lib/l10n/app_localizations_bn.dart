@@ -35,13 +35,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'সম্পন্ন আইটেমগুলি পরিষ্কার করুন';
+  String get cleanCompleted => 'সম্পন্ন আইটেমগুলি আর্কাইভ করুন';
 
   @override
-  String get cleanConfirmation => 'এই তালিকা থেকে সমস্ত সম্পন্ন আইটেম সরাবেন?';
-
-  @override
-  String get clean => 'পরিষ্কার';
+  String get cleanConfirmation =>
+      'এই তালিকা থেকে সমস্ত সম্পন্ন আইটেম আর্কাইভ করবেন?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +176,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get itemDeleted => 'আইটেম মুছে ফেলা হয়েছে';
 
   @override
-  String get completedItemsRemoved => 'সম্পন্ন আইটেমগুলি সরানো হয়েছে';
+  String get completedItemsArchived => 'সম্পন্ন আইটেমগুলি আর্কাইভ করা হয়েছে';
 
   @override
   String get listDeleted => 'তালিকা মুছে ফেলা হয়েছে';

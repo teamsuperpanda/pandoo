@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Bersihkan Item Selesai",
-    "cleanConfirmation": "Buang semua item yang telah selesai dari senarai ini?",
-    "clean": "Bersihkan",
+    "cleanCompleted": "Arkibkan Item Selesai",
+    "cleanConfirmation": "Arkibkan semua item yang telah selesai dari senarai ini?",
     "settings": "Tetapan",
     "theme": "Tema",    "toggleTheme": "Tukar Tema",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Perubahan telah dikembalikan. Cuba lagi.",
     "undo": "Buat asal",
     "itemDeleted": "Item dipadam",
-    "completedItemsRemoved": "Item selesai dibuang",
+    "completedItemsArchived": "Item selesai diarkibkan",
     "listDeleted": "Senarai dipadam",
     "storageErrorTitle": "Tidak dapat menyimpan",
     "storageErrorMessage": "Perubahan tidak dapat disimpan. Cuba lagi.",

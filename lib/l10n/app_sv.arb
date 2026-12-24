@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Rensa Färdiga Objekt",
-    "cleanConfirmation": "Ta bort alla färdiga objekt från denna lista?",
-    "clean": "Rensa",
+    "cleanCompleted": "Arkivera Färdiga Objekt",
+    "cleanConfirmation": "Arkivera alla färdiga objekt från denna lista?",
     "settings": "Inställningar",
     "theme": "Tema",    "toggleTheme": "Växla tema",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Ändringen återställdes. Försök igen.",
     "undo": "Ångra",
     "itemDeleted": "Objekt borttaget",
-    "completedItemsRemoved": "Färdiga objekt borttagna",
+    "completedItemsArchived": "Färdiga objekt arkiverade",
     "listDeleted": "Lista borttagen",
     "storageErrorTitle": "Kunde inte spara",
     "storageErrorMessage": "Ändringen kunde inte sparas. Försök igen.",

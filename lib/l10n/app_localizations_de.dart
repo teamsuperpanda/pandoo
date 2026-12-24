@@ -35,14 +35,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Erledigte Einträge Entfernen';
+  String get cleanCompleted => 'Erledigte Einträge Archivieren';
 
   @override
   String get cleanConfirmation =>
-      'Alle erledigten Einträge aus dieser Liste entfernen?';
-
-  @override
-  String get clean => 'Entfernen';
+      'Alle erledigten Einträge aus dieser Liste archivieren?';
 
   @override
   String itemsCount(int count) {
@@ -180,7 +177,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemDeleted => 'Eintrag gelöscht';
 
   @override
-  String get completedItemsRemoved => 'Erledigte Einträge entfernt';
+  String get completedItemsArchived => 'Erledigte Einträge archiviert';
 
   @override
   String get listDeleted => 'Liste gelöscht';

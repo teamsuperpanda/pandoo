@@ -10,16 +10,16 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Clean Completed Items'), findsOneWidget);
+      expect(find.text('Archive Completed Items'), findsOneWidget);
       expect(
-        find.text('Remove all completed items from this list?'),
+        find.text('Archive all completed items from this list?'),
         findsOneWidget,
       );
       expect(find.text('Cancel'), findsOneWidget);
-      expect(find.text('Clean'), findsOneWidget);
+      expect(find.text('Archive'), findsOneWidget);
     });
 
-    testWidgets('uses text actions with error colour for clean', (
+    testWidgets('uses text actions with error colour for archive', (
       tester,
     ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
@@ -35,11 +35,11 @@ void main() {
       expect(find.byType(TextButton), findsNWidgets(2));
       final context = tester.element(find.byType(CleanDialog));
       final errorColor = Theme.of(context).colorScheme.error;
-      expect(dialogActionForegroundColor(tester, 'Clean'), errorColor);
+      expect(dialogActionForegroundColor(tester, 'Archive'), errorColor);
       expect(dialogActionForegroundColor(tester, 'Cancel'), isNull);
     });
 
-    testWidgets('returns true when clean is pressed', (tester) async {
+    testWidgets('returns true when archive is pressed', (tester) async {
       bool? result;
       await tester.pumpWidget(
         wrapWithMaterialApp(
@@ -61,7 +61,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Clean'));
+      await tester.tap(find.text('Archive'));
       await tester.pumpAndSettle();
 
       expect(result, isTrue);

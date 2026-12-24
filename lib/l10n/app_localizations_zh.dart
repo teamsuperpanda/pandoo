@@ -35,13 +35,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '清除已完成项目';
+  String get cleanCompleted => '归档已完成项目';
 
   @override
-  String get cleanConfirmation => '是否删除此列表中的所有已完成项目？';
-
-  @override
-  String get clean => '清除';
+  String get cleanConfirmation => '归档此列表中的所有已完成项目？';
 
   @override
   String itemsCount(int count) {
@@ -176,7 +173,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get itemDeleted => '项目已删除';
 
   @override
-  String get completedItemsRemoved => '已移除已完成项目';
+  String get completedItemsArchived => '已完成项目已归档';
 
   @override
   String get listDeleted => '列表已删除';
@@ -710,13 +707,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '清除已完成项目';
+  String get cleanCompleted => '归档已完成项目';
 
   @override
-  String get cleanConfirmation => '从此列表中删除所有已完成的项目？';
-
-  @override
-  String get clean => '清除';
+  String get cleanConfirmation => '从此列表中归档所有已完成的项目？';
 
   @override
   String itemsCount(int count) {
@@ -851,7 +845,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get itemDeleted => '项目已删除';
 
   @override
-  String get completedItemsRemoved => '已移除已完成项目';
+  String get completedItemsArchived => '已完成项目已归档';
 
   @override
   String get listDeleted => '列表已删除';
@@ -1385,13 +1379,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '清除已完成項目';
+  String get cleanCompleted => '封存已完成項目';
 
   @override
-  String get cleanConfirmation => '從此清單中移除所有已完成的項目？';
-
-  @override
-  String get clean => '清除';
+  String get cleanConfirmation => '從此清單中封存所有已完成的項目？';
 
   @override
   String itemsCount(int count) {
@@ -1526,7 +1517,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get itemDeleted => '項目已刪除';
 
   @override
-  String get completedItemsRemoved => '已移除已完成項目';
+  String get completedItemsArchived => '已完成項目已封存';
 
   @override
   String get listDeleted => '清單已刪除';
@@ -2060,13 +2051,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '清除已完成項目';
+  String get cleanCompleted => '封存已完成項目';
 
   @override
-  String get cleanConfirmation => '從此清單中移除所有已完成的項目？';
-
-  @override
-  String get clean => '清除';
+  String get cleanConfirmation => '從此清單中封存所有已完成的項目？';
 
   @override
   String itemsCount(int count) {
@@ -2201,7 +2189,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get itemDeleted => '項目已刪除';
 
   @override
-  String get completedItemsRemoved => '已移除已完成項目';
+  String get completedItemsArchived => '已完成項目已封存';
 
   @override
   String get listDeleted => '清單已刪除';

@@ -35,13 +35,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +174,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -720,13 +717,10 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -862,7 +856,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -1405,13 +1399,10 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -1547,7 +1538,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -2090,13 +2081,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -2232,7 +2220,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -2775,13 +2763,10 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -2917,7 +2902,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -3460,13 +3445,10 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -3602,7 +3584,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';
@@ -4145,13 +4127,10 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   }
 
   @override
-  String get cleanCompleted => 'Clean Completed Items';
+  String get cleanCompleted => 'Archive Completed Items';
 
   @override
-  String get cleanConfirmation => 'Remove all completed items from this list?';
-
-  @override
-  String get clean => 'Clean';
+  String get cleanConfirmation => 'Archive all completed items from this list?';
 
   @override
   String itemsCount(int count) {
@@ -4287,7 +4266,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get itemDeleted => 'Item deleted';
 
   @override
-  String get completedItemsRemoved => 'Completed items removed';
+  String get completedItemsArchived => 'Completed items archived';
 
   @override
   String get listDeleted => 'List deleted';

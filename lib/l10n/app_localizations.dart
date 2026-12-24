@@ -278,20 +278,14 @@ abstract class AppLocalizations {
   /// No description provided for @cleanCompleted.
   ///
   /// In en, this message translates to:
-  /// **'Clean Completed Items'**
+  /// **'Archive Completed Items'**
   String get cleanCompleted;
 
   /// No description provided for @cleanConfirmation.
   ///
   /// In en, this message translates to:
-  /// **'Remove all completed items from this list?'**
+  /// **'Archive all completed items from this list?'**
   String get cleanConfirmation;
-
-  /// No description provided for @clean.
-  ///
-  /// In en, this message translates to:
-  /// **'Clean'**
-  String get clean;
 
   /// No description provided for @itemsCount.
   ///
@@ -521,11 +515,11 @@ abstract class AppLocalizations {
   /// **'Item deleted'**
   String get itemDeleted;
 
-  /// No description provided for @completedItemsRemoved.
+  /// No description provided for @completedItemsArchived.
   ///
   /// In en, this message translates to:
-  /// **'Completed items removed'**
-  String get completedItemsRemoved;
+  /// **'Completed items archived'**
+  String get completedItemsArchived;
 
   /// No description provided for @listDeleted.
   ///

@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Clean Completed Items",
-    "cleanConfirmation": "Remove all completed items from this list?",
-    "clean": "Clean",
+    "cleanCompleted": "Archive Completed Items",
+    "cleanConfirmation": "Archive all completed items from this list?",
     "settings": "Settings",
     "theme": "Theme color",    "toggleTheme": "Toggle theme",
 
@@ -169,7 +168,7 @@
     "settingsErrorMessage": "The change was reverted. Try again.",
     "undo": "Undo",
     "itemDeleted": "Item deleted",
-    "completedItemsRemoved": "Completed items removed",
+    "completedItemsArchived": "Completed items archived",
     "listDeleted": "List deleted",
     "storageErrorTitle": "Could not save",
     "storageErrorMessage": "The change could not be saved. Try again.",

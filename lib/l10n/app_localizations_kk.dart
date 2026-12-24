@@ -35,14 +35,11 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Аяқталған Элементтерді Тазалау';
+  String get cleanCompleted => 'Аяқталған Элементтерді Мұрағаттау';
 
   @override
   String get cleanConfirmation =>
-      'Осы тізімнен барлық аяқталған элементтерді жою керек пе?';
-
-  @override
-  String get clean => 'Тазалау';
+      'Осы тізімнен барлық аяқталған элементтерді мұрағаттау керек пе?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get itemDeleted => 'Элемент жойылды';
 
   @override
-  String get completedItemsRemoved => 'Аяқталған элементтер жойылды';
+  String get completedItemsArchived => 'Аяқталған элементтер мұрағатталды';
 
   @override
   String get listDeleted => 'Тізім жойылды';

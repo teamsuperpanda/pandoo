@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Limpiar elementos completados",
-    "cleanConfirmation": "¿Eliminar todos los elementos completados de esta lista?",
-    "clean": "Limpiar",
+    "cleanCompleted": "Archivar elementos completados",
+    "cleanConfirmation": "¿Archivar todos los elementos completados de esta lista?",
     "settings": "Ajustes",
     "theme": "Tema",    "toggleTheme": "Cambiar tema",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "El cambio se revirtió. Inténtalo de nuevo.",
     "undo": "Deshacer",
     "itemDeleted": "Elemento eliminado",
-    "completedItemsRemoved": "Elementos completados eliminados",
+    "completedItemsArchived": "Elementos completados archivados",
     "listDeleted": "Lista eliminada",
     "storageErrorTitle": "No se pudo guardar",
     "storageErrorMessage": "No se pudo guardar el cambio. Inténtalo de nuevo.",

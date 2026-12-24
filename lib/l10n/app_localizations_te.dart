@@ -35,14 +35,11 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'పూర్తయిన అంశాలను తొలగించు';
+  String get cleanCompleted => 'పూర్తయిన అంశాలను ఆర్కైవ్ చేయండి';
 
   @override
   String get cleanConfirmation =>
-      'ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను తొలగించాలా?';
-
-  @override
-  String get clean => 'శుభ్రం చేయి';
+      'ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను ఆర్కైవ్ చేయాలా?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get itemDeleted => 'అంశం తొలగించబడింది';
 
   @override
-  String get completedItemsRemoved => 'పూర్తయిన అంశాలు తొలగించబడ్డాయి';
+  String get completedItemsArchived => 'పూర్తయిన అంశాలు ఆర్కైవ్ చేయబడ్డాయి';
 
   @override
   String get listDeleted => 'జాబితా తొలగించబడింది';

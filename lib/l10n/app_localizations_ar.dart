@@ -35,13 +35,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'تنظيف العناصر المكتملة';
+  String get cleanCompleted => 'أرشفة العناصر المكتملة';
 
   @override
-  String get cleanConfirmation => 'إزالة جميع العناصر المكتملة من هذه القائمة؟';
-
-  @override
-  String get clean => 'تنظيف';
+  String get cleanConfirmation => 'أرشفة جميع العناصر المكتملة من هذه القائمة؟';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +174,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemDeleted => 'تم حذف العنصر';
 
   @override
-  String get completedItemsRemoved => 'تمت إزالة العناصر المكتملة';
+  String get completedItemsArchived => 'تمت أرشفة العناصر المكتملة';
 
   @override
   String get listDeleted => 'تم حذف القائمة';

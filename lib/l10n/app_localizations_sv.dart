@@ -35,14 +35,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Rensa Färdiga Objekt';
+  String get cleanCompleted => 'Arkivera Färdiga Objekt';
 
   @override
   String get cleanConfirmation =>
-      'Ta bort alla färdiga objekt från denna lista?';
-
-  @override
-  String get clean => 'Rensa';
+      'Arkivera alla färdiga objekt från denna lista?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get itemDeleted => 'Objekt borttaget';
 
   @override
-  String get completedItemsRemoved => 'Färdiga objekt borttagna';
+  String get completedItemsArchived => 'Färdiga objekt arkiverade';
 
   @override
   String get listDeleted => 'Lista borttagen';

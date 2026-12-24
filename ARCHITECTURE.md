@@ -32,7 +32,7 @@ pandoo/
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
 │   │   ├── recurrence_dialog.dart  # Repeat rule picker and its row label
-│   │   ├── clean_dialog.dart        # "Clean completed items" confirmation
+│   │   ├── clean_dialog.dart        # "Archive completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
 │   │   ├── notification_permission_dialog.dart # Due reminder permission explanation

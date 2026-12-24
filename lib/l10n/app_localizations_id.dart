@@ -35,14 +35,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Bersihkan Item Selesai';
+  String get cleanCompleted => 'Arsipkan Item Selesai';
 
   @override
   String get cleanConfirmation =>
-      'Hapus semua item yang telah selesai dari daftar ini?';
-
-  @override
-  String get clean => 'Bersihkan';
+      'Arsipkan semua item yang telah selesai dari daftar ini?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get itemDeleted => 'Item dihapus';
 
   @override
-  String get completedItemsRemoved => 'Item selesai dihapus';
+  String get completedItemsArchived => 'Item selesai diarsipkan';
 
   @override
   String get listDeleted => 'Daftar dihapus';

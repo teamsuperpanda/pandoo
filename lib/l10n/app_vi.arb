@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Xóa Mục Đã Hoàn Thành",
-    "cleanConfirmation": "Xóa tất cả các mục đã hoàn thành khỏi danh sách này?",
-    "clean": "Xóa",
+    "cleanCompleted": "Lưu trữ Mục Đã Hoàn Thành",
+    "cleanConfirmation": "Lưu trữ tất cả các mục đã hoàn thành khỏi danh sách này?",
     "settings": "Cài Đặt",
     "theme": "Giao Diện",    "toggleTheme": "Đổi giao diện",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Thay đổi đã được hoàn tác. Thử lại.",
     "undo": "Hoàn tác",
     "itemDeleted": "Đã xóa mục",
-    "completedItemsRemoved": "Đã xóa các mục đã hoàn thành",
+    "completedItemsArchived": "Đã lưu trữ các mục đã hoàn thành",
     "listDeleted": "Đã xóa danh sách",
     "storageErrorTitle": "Không thể lưu",
     "storageErrorMessage": "Không thể lưu thay đổi. Thử lại.",

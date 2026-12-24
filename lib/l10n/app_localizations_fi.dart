@@ -35,14 +35,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Tyhjennä Valmiit Kohteet';
+  String get cleanCompleted => 'Arkistoi Valmiit Kohteet';
 
   @override
   String get cleanConfirmation =>
-      'Poistetaanko kaikki valmiit kohteet tästä listasta?';
-
-  @override
-  String get clean => 'Tyhjennä';
+      'Arkistoidaanko kaikki valmiit kohteet tästä listasta?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get itemDeleted => 'Kohde poistettu';
 
   @override
-  String get completedItemsRemoved => 'Valmiit kohteet poistettu';
+  String get completedItemsArchived => 'Valmiit kohteet arkistoitu';
 
   @override
   String get listDeleted => 'Lista poistettu';

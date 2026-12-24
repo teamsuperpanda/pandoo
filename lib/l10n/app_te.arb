@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "పూర్తయిన అంశాలను తొలగించు",
-    "cleanConfirmation": "ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను తొలగించాలా?",
-    "clean": "శుభ్రం చేయి",
+    "cleanCompleted": "పూర్తయిన అంశాలను ఆర్కైవ్ చేయండి",
+    "cleanConfirmation": "ఈ జాబితా నుండి పూర్తయిన అన్ని అంశాలను ఆర్కైవ్ చేయాలా?",
     "settings": "సెట్టింగ్‌లు",
     "theme": "థీమ్",    "toggleTheme": "థీమ్ మార్చండి",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "మార్పు వెనక్కి తీసుకోబడింది. మళ్లీ ప్రయత్నించండి.",
     "undo": "రద్దు చేయి",
     "itemDeleted": "అంశం తొలగించబడింది",
-    "completedItemsRemoved": "పూర్తయిన అంశాలు తొలగించబడ్డాయి",
+    "completedItemsArchived": "పూర్తయిన అంశాలు ఆర్కైవ్ చేయబడ్డాయి",
     "listDeleted": "జాబితా తొలగించబడింది",
     "storageErrorTitle": "సేవ్ కాలేదు",
     "storageErrorMessage": "మార్పు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",

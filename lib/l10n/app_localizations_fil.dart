@@ -35,14 +35,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Linisin ang mga Nakumpletong Item';
+  String get cleanCompleted => 'I-archive ang mga Nakumpletong Item';
 
   @override
   String get cleanConfirmation =>
-      'Alisin lahat ng nakumpletong item mula sa listahang ito?';
-
-  @override
-  String get clean => 'Linisin';
+      'I-archive lahat ng nakumpletong item mula sa listahang ito?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get itemDeleted => 'Tinanggal ang item';
 
   @override
-  String get completedItemsRemoved => 'Tinanggal ang mga nakumpletong item';
+  String get completedItemsArchived => 'Naka-archive ang mga nakumpletong item';
 
   @override
   String get listDeleted => 'Tinanggal ang listahan';

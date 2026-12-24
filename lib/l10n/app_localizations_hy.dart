@@ -35,14 +35,11 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Մաքրել Ավարտված Տարրերը';
+  String get cleanCompleted => 'Արխիվացնել Ավարտված Տարրերը';
 
   @override
   String get cleanConfirmation =>
-      'Հեռացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:';
-
-  @override
-  String get clean => 'Մաքրել';
+      'Արխիվացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get itemDeleted => 'Տարրը ջնջվեց';
 
   @override
-  String get completedItemsRemoved => 'Ավարտված տարրերը հեռացվեցին';
+  String get completedItemsArchived => 'Ավարտված տարրերը արխիվացված են';
 
   @override
   String get listDeleted => 'Ցուցակը ջնջվեց';

@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Počisti Končane Elemente",
-    "cleanConfirmation": "Odstrani vse končane elemente s tega seznama?",
-    "clean": "Počisti",
+    "cleanCompleted": "Arhiviraj Končane Elemente",
+    "cleanConfirmation": "Arhivirati vse končane elemente s tega seznama?",
     "settings": "Nastavitve",
     "theme": "Tema",    "toggleTheme": "Preklopi temo",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Sprememba je bila razveljavljena. Poskusite znova.",
     "undo": "Razveljavi",
     "itemDeleted": "Element izbrisan",
-    "completedItemsRemoved": "Končani elementi odstranjeni",
+    "completedItemsArchived": "Končani elementi arhivirani",
     "listDeleted": "Seznam izbrisan",
     "storageErrorTitle": "Ni bilo mogoče shraniti",
     "storageErrorMessage": "Spremembe ni bilo mogoče shraniti. Poskusite znova.",

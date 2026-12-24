@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Verwyder Voltooide Items",
-    "cleanConfirmation": "Verwyder alle voltooide items van hierdie lys?",
-    "clean": "Verwyder",
+    "cleanCompleted": "Argiveer Voltooide Items",
+    "cleanConfirmation": "Argiveer alle voltooide items van hierdie lys?",
     "settings": "Instellings",
     "theme": "Tema",    "toggleTheme": "Wissel tema",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Die verandering is teruggedraai. Probeer weer.",
     "undo": "Maak ongedaan",
     "itemDeleted": "Item uitgevee",
-    "completedItemsRemoved": "Voltooide items verwyder",
+    "completedItemsArchived": "Voltooide items geargiveer",
     "listDeleted": "Lys uitgevee",
     "storageErrorTitle": "Kon nie stoor nie",
     "storageErrorMessage": "Die verandering kon nie gestoor word nie. Probeer weer.",

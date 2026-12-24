@@ -35,14 +35,11 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Netejar Elements Completats';
+  String get cleanCompleted => 'Arxivar Elements Completats';
 
   @override
   String get cleanConfirmation =>
-      'Eliminar tots els elements completats d\'aquesta llista?';
-
-  @override
-  String get clean => 'Netejar';
+      'Arxivar tots els elements completats d\'aquesta llista?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get itemDeleted => 'Element eliminat';
 
   @override
-  String get completedItemsRemoved => 'Elements completats eliminats';
+  String get completedItemsArchived => 'Elements completats arxivats';
 
   @override
   String get listDeleted => 'Llista eliminada';

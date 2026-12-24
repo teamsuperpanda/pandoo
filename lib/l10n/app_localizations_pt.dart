@@ -35,14 +35,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Limpar itens concluídos';
+  String get cleanCompleted => 'Arquivar Itens Concluídos';
 
   @override
   String get cleanConfirmation =>
-      'Remover todos os itens concluídos desta lista?';
-
-  @override
-  String get clean => 'Limpar';
+      'Arquivar todos os itens concluídos desta lista?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get itemDeleted => 'Item excluído';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos arquivados';
 
   @override
   String get listDeleted => 'Lista excluída';
@@ -727,14 +724,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get cleanCompleted => 'Limpar Itens Concluídos';
+  String get cleanCompleted => 'Arquivar Itens Concluídos';
 
   @override
   String get cleanConfirmation =>
-      'Remover todos os itens concluídos desta lista?';
-
-  @override
-  String get clean => 'Limpar';
+      'Arquivar todos os itens concluídos desta lista?';
 
   @override
   String itemsCount(int count) {
@@ -871,7 +865,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get itemDeleted => 'Item excluído';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos arquivados';
 
   @override
   String get listDeleted => 'Lista excluída';
@@ -1418,14 +1412,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get cleanCompleted => 'Limpar Itens Concluídos';
+  String get cleanCompleted => 'Arquivar Itens Concluídos';
 
   @override
   String get cleanConfirmation =>
-      'Remover todos os itens concluídos desta lista?';
-
-  @override
-  String get clean => 'Limpar';
+      'Arquivar todos os itens concluídos desta lista?';
 
   @override
   String itemsCount(int count) {
@@ -1562,7 +1553,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get itemDeleted => 'Item eliminado';
 
   @override
-  String get completedItemsRemoved => 'Itens concluídos removidos';
+  String get completedItemsArchived => 'Itens concluídos arquivados';
 
   @override
   String get listDeleted => 'Lista eliminada';

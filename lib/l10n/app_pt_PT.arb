@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Limpar Itens Concluídos",
-    "cleanConfirmation": "Remover todos os itens concluídos desta lista?",
-    "clean": "Limpar",
+    "cleanCompleted": "Arquivar Itens Concluídos",
+    "cleanConfirmation": "Arquivar todos os itens concluídos desta lista?",
     "settings": "Definições",
     "theme": "Tema",    "toggleTheme": "Alternar tema",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "A alteração foi revertida. Tente novamente.",
     "undo": "Anular",
     "itemDeleted": "Item eliminado",
-    "completedItemsRemoved": "Itens concluídos removidos",
+    "completedItemsArchived": "Itens concluídos arquivados",
     "listDeleted": "Lista eliminada",
     "storageErrorTitle": "Não foi possível guardar",
     "storageErrorMessage": "Não foi possível guardar a alteração. Tente novamente.",

@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Исчисти Завршени Ставки",
-    "cleanConfirmation": "Отстрани ги сите завршени ставки од оваа листа?",
-    "clean": "Исчисти",
+    "cleanCompleted": "Архивирај Завршени Ставки",
+    "cleanConfirmation": "Архивирај ги сите завршени ставки од оваа листа?",
     "settings": "Поставки",
     "theme": "Тема",    "toggleTheme": "Смени тема",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Промената е вратена. Обидете се повторно.",
     "undo": "Врати",
     "itemDeleted": "Ставката е избришана",
-    "completedItemsRemoved": "Завршените ставки се отстранети",
+    "completedItemsArchived": "Завршените ставки се архивирани",
     "listDeleted": "Листата е избришана",
     "storageErrorTitle": "Не можеше да се зачува",
     "storageErrorMessage": "Промената не можеше да се зачува. Обидете се повторно.",

@@ -35,13 +35,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '完了したアイテムを削除';
+  String get cleanCompleted => '完了したアイテムをアーカイブ';
 
   @override
-  String get cleanConfirmation => 'このリストから完了したアイテムをすべて削除しますか？';
-
-  @override
-  String get clean => '削除';
+  String get cleanConfirmation => 'このリストから完了したアイテムをすべてアーカイブしますか？';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +174,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get itemDeleted => 'アイテムを削除しました';
 
   @override
-  String get completedItemsRemoved => '完了したアイテムを削除しました';
+  String get completedItemsArchived => '完了したアイテムをアーカイブしました';
 
   @override
   String get listDeleted => 'リストを削除しました';

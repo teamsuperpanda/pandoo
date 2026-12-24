@@ -35,14 +35,11 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'ပြီးဆုံးသွားသောအရာများကို ရှင်းလင်းရန်';
+  String get cleanCompleted => 'ပြီးဆုံးသွားသောအရာများကို မော်ကွန်းတင်ရန်';
 
   @override
   String get cleanConfirmation =>
-      'ဤစာရင်းမှ ပြီးဆုံးသွားသောအရာအားလုံးကို ဖယ်ရှားမလား?';
-
-  @override
-  String get clean => 'ရှင်းလင်းရန်';
+      'ဤစာရင်းမှ ပြီးဆုံးသွားသောအရာအားလုံးကို မော်ကွန်းတင်မလား?';
 
   @override
   String itemsCount(int count) {
@@ -179,8 +176,8 @@ class AppLocalizationsMy extends AppLocalizations {
   String get itemDeleted => 'အရာကို ဖျက်ပြီးပါပြီ';
 
   @override
-  String get completedItemsRemoved =>
-      'ပြီးဆုံးသွားသော အရာများကို ဖယ်ရှားပြီးပါပြီ';
+  String get completedItemsArchived =>
+      'ပြီးဆုံးသွားသော အရာများကို မော်ကွန်းတင်ပြီးပါပြီ';
 
   @override
   String get listDeleted => 'စာရင်းကို ဖျက်ပြီးပါပြီ';

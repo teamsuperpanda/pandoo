@@ -35,14 +35,11 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ';
+  String get cleanCompleted => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ';
 
   @override
   String get cleanConfirmation =>
-      'ಈ ಪಟ್ಟಿಯಿಂದ ಎಲ್ಲಾ ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?';
-
-  @override
-  String get clean => 'ತೆರವುಗೊಳಿಸಿ';
+      'ಈ ಪಟ್ಟಿಯಿಂದ ಎಲ್ಲಾ ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡುವುದೇ?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get itemDeleted => 'ಐಟಂ ಅಳಿಸಲಾಗಿದೆ';
 
   @override
-  String get completedItemsRemoved => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ';
+  String get completedItemsArchived => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ';
 
   @override
   String get listDeleted => 'ಪಟ್ಟಿ ಅಳಿಸಲಾಗಿದೆ';

@@ -35,13 +35,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Tamamlananları Temizle';
+  String get cleanCompleted => 'Tamamlananları Arşivle';
 
   @override
-  String get cleanConfirmation => 'Bu listeden tüm tamamlanan öğeleri kaldır?';
-
-  @override
-  String get clean => 'Temizle';
+  String get cleanConfirmation =>
+      'Bu listeden tüm tamamlanan öğeler arşivlensin?';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +175,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get itemDeleted => 'Öğe silindi';
 
   @override
-  String get completedItemsRemoved => 'Tamamlanan öğeler kaldırıldı';
+  String get completedItemsArchived => 'Tamamlanan öğeler arşivlendi';
 
   @override
   String get listDeleted => 'Liste silindi';

@@ -35,13 +35,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'የተጠናቀቁ ንጥሎችን አጽዳ';
+  String get cleanCompleted => 'የተጠናቀቁ ንጥሎችን አስቀምጥ';
 
   @override
-  String get cleanConfirmation => 'ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን ማስወገድ?';
-
-  @override
-  String get clean => 'አጽዳ';
+  String get cleanConfirmation => 'ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን አስቀምጥ?';
 
   @override
   String itemsCount(int count) {
@@ -177,7 +174,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get itemDeleted => 'ንጥሉ ተሰርዟል';
 
   @override
-  String get completedItemsRemoved => 'የተጠናቀቁ ንጥሎች ተወግደዋል';
+  String get completedItemsArchived => 'የተጠናቀቁ ንጥሎች ተቀምጠዋል';
 
   @override
   String get listDeleted => 'ዝርዝሩ ተሰርዟል';

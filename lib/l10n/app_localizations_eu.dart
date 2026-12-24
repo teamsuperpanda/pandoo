@@ -35,14 +35,11 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Osatutako Elementuak Garbitu';
+  String get cleanCompleted => 'Artxibatu Osatutako Elementuak';
 
   @override
   String get cleanConfirmation =>
-      'Zerrenda honetatik osatutako elementu guztiak kendu?';
-
-  @override
-  String get clean => 'Garbitu';
+      'Zerrenda honetatik osatutako elementu guztiak artxibatu?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get itemDeleted => 'Elementua ezabatu da';
 
   @override
-  String get completedItemsRemoved => 'Osatutako elementuak kendu dira';
+  String get completedItemsArchived => 'Osatutako elementuak artxibatu dira';
 
   @override
   String get listDeleted => 'Zerrenda ezabatu da';

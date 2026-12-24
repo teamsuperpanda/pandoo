@@ -35,14 +35,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Xóa Mục Đã Hoàn Thành';
+  String get cleanCompleted => 'Lưu trữ Mục Đã Hoàn Thành';
 
   @override
   String get cleanConfirmation =>
-      'Xóa tất cả các mục đã hoàn thành khỏi danh sách này?';
-
-  @override
-  String get clean => 'Xóa';
+      'Lưu trữ tất cả các mục đã hoàn thành khỏi danh sách này?';
 
   @override
   String itemsCount(int count) {
@@ -178,7 +175,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get itemDeleted => 'Đã xóa mục';
 
   @override
-  String get completedItemsRemoved => 'Đã xóa các mục đã hoàn thành';
+  String get completedItemsArchived => 'Đã lưu trữ các mục đã hoàn thành';
 
   @override
   String get listDeleted => 'Đã xóa danh sách';

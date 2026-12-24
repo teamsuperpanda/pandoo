@@ -35,14 +35,11 @@ class AppLocalizationsMk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Исчисти Завршени Ставки';
+  String get cleanCompleted => 'Архивирај Завршени Ставки';
 
   @override
   String get cleanConfirmation =>
-      'Отстрани ги сите завршени ставки од оваа листа?';
-
-  @override
-  String get clean => 'Исчисти';
+      'Архивирај ги сите завршени ставки од оваа листа?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get itemDeleted => 'Ставката е избришана';
 
   @override
-  String get completedItemsRemoved => 'Завршените ставки се отстранети';
+  String get completedItemsArchived => 'Завршените ставки се архивирани';
 
   @override
   String get listDeleted => 'Листата е избришана';

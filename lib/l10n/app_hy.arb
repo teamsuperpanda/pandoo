@@ -12,9 +12,8 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Մաքրել Ավարտված Տարրերը",
-    "cleanConfirmation": "Հեռացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:",
-    "clean": "Մաքրել",
+    "cleanCompleted": "Արխիվացնել Ավարտված Տարրերը",
+    "cleanConfirmation": "Արխիվացնե՞լ բոլոր ավարտված տարրերը այս ցուցակից:",
     "settings": "Կարգավորումներ",
     "theme": "Թեմա",    "toggleTheme": "Փոխել թեման",
 
@@ -173,7 +172,7 @@
     "settingsErrorMessage": "Փոփոխությունը հետ է շրջվել։ Փորձեք կրկին։",
     "undo": "Հետարկել",
     "itemDeleted": "Տարրը ջնջվեց",
-    "completedItemsRemoved": "Ավարտված տարրերը հեռացվեցին",
+    "completedItemsArchived": "Ավարտված տարրերը արխիվացված են",
     "listDeleted": "Ցուցակը ջնջվեց",
     "storageErrorTitle": "Չհաջողվեց պահել",
     "storageErrorMessage": "Չհաջողվեց պահել փոփոխությունը։ Փորձեք կրկին։",

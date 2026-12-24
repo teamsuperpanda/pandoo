@@ -35,14 +35,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Wyczyść Ukończone Elementy';
+  String get cleanCompleted => 'Archiwizuj Ukończone Elementy';
 
   @override
   String get cleanConfirmation =>
-      'Usunąć wszystkie ukończone elementy z tej listy?';
-
-  @override
-  String get clean => 'Wyczyść';
+      'Zarchiwizować wszystkie ukończone elementy z tej listy?';
 
   @override
   String itemsCount(int count) {
@@ -179,7 +176,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get itemDeleted => 'Element usunięty';
 
   @override
-  String get completedItemsRemoved => 'Ukończone elementy usunięte';
+  String get completedItemsArchived => 'Ukończone elementy zarchiwizowane';
 
   @override
   String get listDeleted => 'Lista usunięta';
