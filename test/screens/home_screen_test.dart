@@ -43,6 +43,7 @@ void main() {
       }
       await Hive.deleteBoxFromDisk('settings_db');
       final box = await Hive.openBox<Settings>('settings_db');
+      await box.put('app_settings', Settings(onboardingDismissed: true));
       SettingsService.setTestInstance(box);
     });
 
@@ -442,7 +443,11 @@ void main() {
       testWidgets('tapping clears the saved legacy theme', (tester) async {
         useSystemBrightness(tester, Brightness.light);
         final box = _LegacyThemeSettingsBox(
-          Settings(legacyTheme: ThemeMode.dark, fabAnimation: false),
+          Settings(
+            legacyTheme: ThemeMode.dark,
+            fabAnimation: false,
+            onboardingDismissed: true,
+          ),
         );
         SettingsService.setTestInstance(box);
         ThemeController().adoptLegacyTheme(ThemeMode.dark);

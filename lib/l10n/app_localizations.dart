@@ -858,29 +858,71 @@ abstract class AppLocalizations {
   /// **'{completed} of {total} completed'**
   String listProgress(int completed, int total);
 
-  /// No description provided for @firstRunHeadline.
+  /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
   /// **'Welcome to Pandoo'**
-  String get firstRunHeadline;
+  String get onboardingTitle1;
 
-  /// No description provided for @firstRunBody.
+  /// No description provided for @onboardingBody1.
   ///
   /// In en, this message translates to:
-  /// **'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.'**
-  String get firstRunBody;
+  /// **'A free, private to-do list app. No account and no cloud.'**
+  String get onboardingBody1;
 
-  /// No description provided for @firstRunCreateList.
+  /// No description provided for @onboardingTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Create your first list'**
-  String get firstRunCreateList;
+  /// **'Your lists stay on this device'**
+  String get onboardingTitle2;
 
-  /// No description provided for @firstRunSample.
+  /// No description provided for @onboardingBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stored locally. Export a backup whenever you want.'**
+  String get onboardingBody2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Find things fast'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise with lists and tags. Pin a list to keep it at the top.'**
+  String get onboardingBody3;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingSample.
   ///
   /// In en, this message translates to:
   /// **'Start with a sample list'**
-  String get firstRunSample;
+  String get onboardingSample;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to see more'**
+  String get onboardingSwipeHint;
 
   /// No description provided for @sampleListName.
   ///
@@ -906,11 +948,11 @@ abstract class AppLocalizations {
   /// **'Bread'**
   String get sampleItemBread;
 
-  /// No description provided for @firstRunSkip.
+  /// No description provided for @sampleListAdded.
   ///
   /// In en, this message translates to:
-  /// **'Skip'**
-  String get firstRunSkip;
+  /// **'Sample list added'**
+  String get sampleListAdded;
 
   /// No description provided for @emptyHomeTitle.
   ///

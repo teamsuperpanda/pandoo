@@ -384,17 +384,40 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Laipni lūdzam Pandoo';
+  String get onboardingTitle1 => 'Laipni lūdzam Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Jūsu saraksti paliek šajā ierīcē. Izveidojiet sarakstu zemāk, pēc tam piespraudiet, pārdēvējiet vai izdzēsiet to no tā izvēlnes.';
+  String get onboardingBody1 =>
+      'Bezmaksas un privāta uzdevumu sarakstu lietotne. Bez konta un bez mākoņa.';
 
   @override
-  String get firstRunCreateList => 'Izveidot pirmo sarakstu';
+  String get onboardingTitle2 => 'Jūsu saraksti paliek šajā ierīcē';
 
   @override
-  String get firstRunSample => 'Sākt ar parauga sarakstu';
+  String get onboardingBody2 =>
+      'Viss tiek saglabāts lokāli. Eksportējiet rezerves kopiju, kad vēlaties.';
+
+  @override
+  String get onboardingTitle3 => 'Atrodiet lietas ātri';
+
+  @override
+  String get onboardingBody3 =>
+      'Kārtojiet ar sarakstiem un tagiem. Piespraudiet sarakstu, lai tas paliktu augšā.';
+
+  @override
+  String get onboardingNext => 'Tālāk';
+
+  @override
+  String get onboardingStart => 'Sākt';
+
+  @override
+  String get onboardingSample => 'Sākt ar parauga sarakstu';
+
+  @override
+  String get onboardingSkip => 'Izlaist';
+
+  @override
+  String get onboardingSwipeHint => 'Pārvelciet, lai redzētu vairāk';
 
   @override
   String get sampleListName => 'Pārtika';
@@ -409,7 +432,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get sampleItemBread => 'Maize';
 
   @override
-  String get firstRunSkip => 'Izlaist';
+  String get sampleListAdded => 'Pievienots parauga saraksts';
 
   @override
   String get emptyHomeTitle => 'Sarakstu vēl nav';

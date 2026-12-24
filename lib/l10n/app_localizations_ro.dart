@@ -386,17 +386,40 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Bine ați venit în Pandoo';
+  String get onboardingTitle1 => 'Bine ați venit în Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Listele tale rămân pe acest dispozitiv. Creați una mai jos, apoi fixați-o, redenumiți-o sau ștergeți-o din meniul acesteia.';
+  String get onboardingBody1 =>
+      'O aplicație gratuită și privată pentru liste de sarcini. Fără cont și fără cloud.';
 
   @override
-  String get firstRunCreateList => 'Creați prima listă';
+  String get onboardingTitle2 => 'Listele tale rămân pe acest dispozitiv';
 
   @override
-  String get firstRunSample => 'Începeți cu o listă exemplu';
+  String get onboardingBody2 =>
+      'Totul este stocat local. Exportă o copie de rezervă când vrei.';
+
+  @override
+  String get onboardingTitle3 => 'Găsește lucrurile repede';
+
+  @override
+  String get onboardingBody3 =>
+      'Organizează cu liste și etichete. Fixează o listă ca să rămână sus.';
+
+  @override
+  String get onboardingNext => 'Următorul';
+
+  @override
+  String get onboardingStart => 'Începe';
+
+  @override
+  String get onboardingSample => 'Începeți cu o listă exemplu';
+
+  @override
+  String get onboardingSkip => 'Omite';
+
+  @override
+  String get onboardingSwipeHint => 'Glisează pentru a vedea mai mult';
 
   @override
   String get sampleListName => 'Cumpărături';
@@ -411,7 +434,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sampleItemBread => 'Pâine';
 
   @override
-  String get firstRunSkip => 'Omite';
+  String get sampleListAdded => 'Lista exemplu a fost adăugată';
 
   @override
   String get emptyHomeTitle => 'Încă nu există liste';

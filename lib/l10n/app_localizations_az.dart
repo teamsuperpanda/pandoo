@@ -385,17 +385,40 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo-ya xoş gəlmisiniz';
+  String get onboardingTitle1 => 'Pandoo-ya xoş gəlmisiniz';
 
   @override
-  String get firstRunBody =>
-      'Siyahılarınız bu cihazda qalır. Aşağıda birini yaradın, sonra menyusundan bərkidin, adını dəyişin və ya silin.';
+  String get onboardingBody1 =>
+      'Pulsuz, gizli siyahı tətbiqi. Hesab yoxdur, bulud yoxdur.';
 
   @override
-  String get firstRunCreateList => 'İlk siyahınızı yaradın';
+  String get onboardingTitle2 => 'Siyahılarınız bu cihazda qalır';
 
   @override
-  String get firstRunSample => 'Nümunə siyahı ilə başlayın';
+  String get onboardingBody2 =>
+      'Hər şey yerli olaraq saxlanılır. İstədiyiniz vaxt ehtiyat nüsxə ixrac edin.';
+
+  @override
+  String get onboardingTitle3 => 'Hər şeyi tez tapın';
+
+  @override
+  String get onboardingBody3 =>
+      'Siyahılar və teqlərlə təşkil edin. Siyahını yuxarıda saxlamaq üçün bərkidin.';
+
+  @override
+  String get onboardingNext => 'Növbəti';
+
+  @override
+  String get onboardingStart => 'Başlayın';
+
+  @override
+  String get onboardingSample => 'Nümunə siyahı ilə başlayın';
+
+  @override
+  String get onboardingSkip => 'Keç';
+
+  @override
+  String get onboardingSwipeHint => 'Daha çox görmək üçün sürüşdürün';
 
   @override
   String get sampleListName => 'Ərzaq';
@@ -410,7 +433,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sampleItemBread => 'Çörək';
 
   @override
-  String get firstRunSkip => 'Keç';
+  String get sampleListAdded => 'Nümunə siyahı əlavə olundu';
 
   @override
   String get emptyHomeTitle => 'Hələ siyahı yoxdur';

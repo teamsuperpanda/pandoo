@@ -381,17 +381,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -406,7 +429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -1043,17 +1066,40 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -1068,7 +1114,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -1705,17 +1751,40 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -1730,7 +1799,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -2367,17 +2436,40 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -2392,7 +2484,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -3029,17 +3121,40 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -3054,7 +3169,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -3691,17 +3806,40 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -3716,7 +3854,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';
@@ -4353,17 +4491,40 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   }
 
   @override
-  String get firstRunHeadline => 'Welcome to Pandoo';
+  String get onboardingTitle1 => 'Welcome to Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Your lists stay on this device. Create one below, then pin, rename or delete it from its menu.';
+  String get onboardingBody1 =>
+      'A free, private to-do list app. No account and no cloud.';
 
   @override
-  String get firstRunCreateList => 'Create your first list';
+  String get onboardingTitle2 => 'Your lists stay on this device';
 
   @override
-  String get firstRunSample => 'Start with a sample list';
+  String get onboardingBody2 =>
+      'Everything is stored locally. Export a backup whenever you want.';
+
+  @override
+  String get onboardingTitle3 => 'Find things fast';
+
+  @override
+  String get onboardingBody3 =>
+      'Organise with lists and tags. Pin a list to keep it at the top.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSample => 'Start with a sample list';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -4378,7 +4539,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get sampleItemBread => 'Bread';
 
   @override
-  String get firstRunSkip => 'Skip';
+  String get sampleListAdded => 'Sample list added';
 
   @override
   String get emptyHomeTitle => 'No lists yet';

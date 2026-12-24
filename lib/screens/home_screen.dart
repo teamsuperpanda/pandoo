@@ -19,7 +19,7 @@ import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/lists/show_lists.dart';
-import 'package:pandoo/widgets/onboarding/first_run_view.dart';
+import 'package:pandoo/widgets/onboarding/onboarding_welcome.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 import 'package:pandoo/widgets/shared/popup_menu_label.dart';
@@ -48,7 +48,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late Animation<double> _fabAnimation;
   bool _isRotatingForward = true;
   bool _reduceMotion = false;
-  bool _creatingSample = false;
   String? _selectedListId;
 
   bool get _shouldAnimateFab =>
@@ -72,6 +71,22 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     ).animate(CurvedAnimation(parent: _fabController, curve: Curves.easeInOut));
     SettingsService().notifier.addListener(_onSettingsChanged);
     unawaited(_dismissIfLibraryNotEmpty());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (SettingsService().getOnboardingDismissed()) return;
+      if (StorageService().getAllLists().isNotEmpty) return;
+      unawaited(_showWelcome());
+    });
+  }
+
+  Future<void> _showWelcome() async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const OnboardingWelcome(),
+    );
+    if (SettingsService().getOnboardingDismissed()) return;
+    await _dismissOnboarding();
   }
 
   @override
@@ -177,53 +192,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
-  Future<void> _startSampleList() async {
-    if (_creatingSample) return;
-    _creatingSample = true;
-    final l10n = context.l10n;
-    try {
-      final result = await StorageService().addList(
-        l10n.sampleListName,
-        items: [l10n.sampleItemMilk, l10n.sampleItemEggs, l10n.sampleItemBread],
-      );
-      if (!mounted) return;
-      switch (result) {
-        case StorageFailure():
-          showErrorSnackBar(context, message: l10n.storageErrorMessage);
-          return;
-        case StorageRejected():
-          showErrorSnackBar(
-            context,
-            message: l10n.listExistsMessage(l10n.sampleListName),
-          );
-          return;
-        case StorageSuccess():
-          break;
-      }
-      await _dismissOnboarding();
-      if (!mounted) return;
-      lightHaptic();
-      await Navigator.push(
-        context,
-        MaterialPageRoute<DetailScreen>(
-          builder: (context) => DetailScreen(listTitle: l10n.sampleListName),
-          settings: RouteSettings(name: '/detail/${l10n.sampleListName}'),
-        ),
-      );
-    } finally {
-      _creatingSample = false;
-    }
-  }
-
   /// Upgrading users already have lists, so they should never see the first-run
-  /// screen later, even if they delete every list.
+  /// welcome later, even if they delete every list.
   Future<void> _dismissIfLibraryNotEmpty() async {
     if (SettingsService().getOnboardingDismissed()) return;
     if (StorageService().getAllLists().isEmpty) return;
-    await _dismissOnboarding();
-  }
-
-  Future<void> _skipOnboarding() async {
     await _dismissOnboarding();
   }
 
@@ -421,13 +394,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     final isEmpty = StorageService().getAllLists().isEmpty;
                     if (!isEmpty) {
                       return ShowLists(onOpenList: onOpenListInPane);
-                    }
-                    if (!SettingsService().getOnboardingDismissed()) {
-                      return FirstRunView(
-                        onCreateList: _createList,
-                        onStartSample: _startSampleList,
-                        onSkip: _skipOnboarding,
-                      );
                     }
                     return HomeEmptyState(onCreateList: _createList);
                   },

@@ -378,17 +378,37 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Pandoo へようこそ';
+  String get onboardingTitle1 => 'Pandoo へようこそ';
 
   @override
-  String get firstRunBody =>
-      'リストはこの端末に保存されます。下でリストを作成し、メニューからピン留め、名前の変更、削除ができます。';
+  String get onboardingBody1 => '無料でプライベートなタスクリストアプリ。アカウントもクラウドも不要です。';
 
   @override
-  String get firstRunCreateList => '最初のリストを作成';
+  String get onboardingTitle2 => 'リストはこの端末に保存されます';
 
   @override
-  String get firstRunSample => 'サンプルリストで始める';
+  String get onboardingBody2 => 'すべて端末内に保存されます。いつでもバックアップをエクスポートできます。';
+
+  @override
+  String get onboardingTitle3 => '必要なものをすぐ見つける';
+
+  @override
+  String get onboardingBody3 => 'リストとタグで整理しましょう。リストをピン留めすると常に上に表示されます。';
+
+  @override
+  String get onboardingNext => '次へ';
+
+  @override
+  String get onboardingStart => 'はじめる';
+
+  @override
+  String get onboardingSample => 'サンプルリストで始める';
+
+  @override
+  String get onboardingSkip => 'スキップ';
+
+  @override
+  String get onboardingSwipeHint => 'スワイプして続きを表示';
 
   @override
   String get sampleListName => '食料品';
@@ -403,7 +423,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sampleItemBread => 'パン';
 
   @override
-  String get firstRunSkip => 'スキップ';
+  String get sampleListAdded => 'サンプルリストを追加しました';
 
   @override
   String get emptyHomeTitle => 'リストはまだありません';

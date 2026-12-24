@@ -385,17 +385,40 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Ongi etorri Pandoo-ra';
+  String get onboardingTitle1 => 'Ongi etorri Pandoo-ra';
 
   @override
-  String get firstRunBody =>
-      'Zure zerrendak gailu honetan geratzen dira. Sortu bat behean, eta gero itsatsi, aldatu izena edo ezabatu bere menutik.';
+  String get onboardingBody1 =>
+      'Doako eta pribatuko zeregin-zerrenden aplikazioa. Konturik eta hodeirik gabe.';
 
   @override
-  String get firstRunCreateList => 'Sortu zure lehen zerrenda';
+  String get onboardingTitle2 => 'Zure zerrendak gailu honetan geratzen dira';
 
   @override
-  String get firstRunSample => 'Hasi adibide-zerrenda batekin';
+  String get onboardingBody2 =>
+      'Dena bertan gordetzen da. Esportatu segurtasun-kopia nahi duzunean.';
+
+  @override
+  String get onboardingTitle3 => 'Aurkitu gauzak azkar';
+
+  @override
+  String get onboardingBody3 =>
+      'Antolatu zerrenda eta etiketekin. Finkatu zerrenda bat goian geratzeko.';
+
+  @override
+  String get onboardingNext => 'Hurrengoa';
+
+  @override
+  String get onboardingStart => 'Hasi';
+
+  @override
+  String get onboardingSample => 'Hasi adibide-zerrenda batekin';
+
+  @override
+  String get onboardingSkip => 'Saltatu';
+
+  @override
+  String get onboardingSwipeHint => 'Irristatu gehiago ikusteko';
 
   @override
   String get sampleListName => 'Elikagaiak';
@@ -410,7 +433,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get sampleItemBread => 'Ogia';
 
   @override
-  String get firstRunSkip => 'Saltatu';
+  String get sampleListAdded => 'Adibide-zerrenda gehituta';
 
   @override
   String get emptyHomeTitle => 'Oraindik ez dago zerrendarik';

@@ -382,17 +382,40 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => 'Selamat datang di Pandoo';
+  String get onboardingTitle1 => 'Selamat datang di Pandoo';
 
   @override
-  String get firstRunBody =>
-      'Daftar Anda tetap di perangkat ini. Buat satu di bawah, lalu sematkan, ganti nama, atau hapus dari menunya.';
+  String get onboardingBody1 =>
+      'Aplikasi daftar tugas gratis dan pribadi. Tanpa akun dan tanpa cloud.';
 
   @override
-  String get firstRunCreateList => 'Buat daftar pertama Anda';
+  String get onboardingTitle2 => 'Daftar Anda tetap di perangkat ini';
 
   @override
-  String get firstRunSample => 'Mulai dengan daftar contoh';
+  String get onboardingBody2 =>
+      'Semuanya disimpan secara lokal. Ekspor cadangan kapan pun Anda mau.';
+
+  @override
+  String get onboardingTitle3 => 'Temukan barang dengan cepat';
+
+  @override
+  String get onboardingBody3 =>
+      'Atur dengan daftar dan tag. Sematkan daftar agar tetap di atas.';
+
+  @override
+  String get onboardingNext => 'Berikutnya';
+
+  @override
+  String get onboardingStart => 'Mulai';
+
+  @override
+  String get onboardingSample => 'Mulai dengan daftar contoh';
+
+  @override
+  String get onboardingSkip => 'Lewati';
+
+  @override
+  String get onboardingSwipeHint => 'Geser untuk melihat lainnya';
 
   @override
   String get sampleListName => 'Belanja';
@@ -407,7 +430,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get sampleItemBread => 'Roti';
 
   @override
-  String get firstRunSkip => 'Lewati';
+  String get sampleListAdded => 'Daftar contoh ditambahkan';
 
   @override
   String get emptyHomeTitle => 'Belum ada daftar';

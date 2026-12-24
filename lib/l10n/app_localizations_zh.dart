@@ -375,16 +375,37 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstRunHeadline => '欢迎使用 Pandoo';
+  String get onboardingTitle1 => '欢迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
+  String get onboardingBody1 => '一款免费、私密的任务清单应用。无需账户，也无需云端。';
 
   @override
-  String get firstRunCreateList => '创建你的第一个列表';
+  String get onboardingTitle2 => '你的列表保存在此设备上';
 
   @override
-  String get firstRunSample => '从示例列表开始';
+  String get onboardingBody2 => '所有内容都存储在本地。可随时导出备份。';
+
+  @override
+  String get onboardingTitle3 => '快速找到内容';
+
+  @override
+  String get onboardingBody3 => '用列表和标签来整理。置顶列表即可让它保持在顶部。';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '开始使用';
+
+  @override
+  String get onboardingSample => '从示例列表开始';
+
+  @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingSwipeHint => '滑动查看更多';
 
   @override
   String get sampleListName => '杂货';
@@ -399,7 +420,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sampleItemBread => '面包';
 
   @override
-  String get firstRunSkip => '跳过';
+  String get sampleListAdded => '已添加示例列表';
 
   @override
   String get emptyHomeTitle => '还没有列表';
@@ -1029,16 +1050,37 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get firstRunHeadline => '欢迎使用 Pandoo';
+  String get onboardingTitle1 => '欢迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '你的列表保存在此设备上。在下方创建列表，然后可从其菜单中置顶、重命名或删除。';
+  String get onboardingBody1 => '一款免费、私密的任务清单应用。无需账户，也无需云端。';
 
   @override
-  String get firstRunCreateList => '创建你的第一个列表';
+  String get onboardingTitle2 => '你的列表保存在此设备上';
 
   @override
-  String get firstRunSample => '从示例列表开始';
+  String get onboardingBody2 => '所有内容都存储在本地。可随时导出备份。';
+
+  @override
+  String get onboardingTitle3 => '快速找到内容';
+
+  @override
+  String get onboardingBody3 => '用列表和标签来整理。置顶列表即可让它保持在顶部。';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '开始使用';
+
+  @override
+  String get onboardingSample => '从示例列表开始';
+
+  @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingSwipeHint => '滑动查看更多';
 
   @override
   String get sampleListName => '杂货';
@@ -1053,7 +1095,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get sampleItemBread => '面包';
 
   @override
-  String get firstRunSkip => '跳过';
+  String get sampleListAdded => '已添加示例列表';
 
   @override
   String get emptyHomeTitle => '还没有列表';
@@ -1683,16 +1725,37 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get firstRunHeadline => '歡迎使用 Pandoo';
+  String get onboardingTitle1 => '歡迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
+  String get onboardingBody1 => '一款免費且私密的待辦清單應用程式。無需帳戶，也無需雲端。';
 
   @override
-  String get firstRunCreateList => '建立你的第一個清單';
+  String get onboardingTitle2 => '你的清單保存在此裝置上';
 
   @override
-  String get firstRunSample => '從範例清單開始';
+  String get onboardingBody2 => '所有內容都儲存在裝置上。可隨時匯出備份。';
+
+  @override
+  String get onboardingTitle3 => '快速找到內容';
+
+  @override
+  String get onboardingBody3 => '使用清單和標籤整理。將清單置頂即可保持在最上方。';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '開始使用';
+
+  @override
+  String get onboardingSample => '從範例清單開始';
+
+  @override
+  String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingSwipeHint => '滑動查看更多';
 
   @override
   String get sampleListName => '雜貨';
@@ -1707,7 +1770,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get sampleItemBread => '麵包';
 
   @override
-  String get firstRunSkip => '略過';
+  String get sampleListAdded => '已新增範例清單';
 
   @override
   String get emptyHomeTitle => '還沒有清單';
@@ -2337,16 +2400,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get firstRunHeadline => '歡迎使用 Pandoo';
+  String get onboardingTitle1 => '歡迎使用 Pandoo';
 
   @override
-  String get firstRunBody => '你的清單保存在此裝置上。在下方建立清單，然後可從其選單中置頂、重新命名或刪除。';
+  String get onboardingBody1 => '一款免費且私密的待辦清單應用程式。無需帳戶，也無需雲端。';
 
   @override
-  String get firstRunCreateList => '建立你的第一個清單';
+  String get onboardingTitle2 => '你的清單保存在此裝置上';
 
   @override
-  String get firstRunSample => '從範例清單開始';
+  String get onboardingBody2 => '所有內容都儲存在裝置上。可隨時匯出備份。';
+
+  @override
+  String get onboardingTitle3 => '快速找到內容';
+
+  @override
+  String get onboardingBody3 => '使用清單和標籤整理。將清單置頂即可保持在最上方。';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '開始使用';
+
+  @override
+  String get onboardingSample => '從範例清單開始';
+
+  @override
+  String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingSwipeHint => '滑動查看更多';
 
   @override
   String get sampleListName => '雜貨';
@@ -2361,7 +2445,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get sampleItemBread => '麵包';
 
   @override
-  String get firstRunSkip => '略過';
+  String get sampleListAdded => '已新增範例清單';
 
   @override
   String get emptyHomeTitle => '還沒有清單';
