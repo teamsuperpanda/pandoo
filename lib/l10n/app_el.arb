@@ -33,6 +33,7 @@
     "addNewItem": "Προσθήκη νέου στοιχείου...",
     "language": "Γλώσσα",
     "animateAddButton": "Κίνηση",
+    "hapticFeedback": "Απτική απόκριση",
     "nameCannotBeEmpty": "Το όνομα δεν μπορεί να είναι κενό",
     "pin": "Καρφίτσωμα",
     "unpin": "Ξεκαρφίτσωμα",

@@ -32,19 +32,20 @@ class SettingsService {
     return Hive.openBox<Settings>(boxName);
   }
 
-  late Box<Settings> _box;
+  Box<Settings>? _box;
   Settings? _cached;
   Future<void>? _mutationQueue;
   final ValueNotifier<Settings> notifier = ValueNotifier<Settings>(Settings());
 
   Future<void> init() async {
     try {
-      _box = await openBox();
+      final box = await openBox();
+      _box = box;
 
-      if (_box.isEmpty) {
-        await _box.put(settingsKey, Settings());
+      if (box.isEmpty) {
+        await box.put(settingsKey, Settings());
       }
-      _cached = _box.get(settingsKey) ?? Settings();
+      _cached = box.get(settingsKey) ?? Settings();
       notifier.value = _cached!;
     } on Object catch (e) {
       debugPrint('SettingsService init error: $e');
@@ -52,7 +53,7 @@ class SettingsService {
     }
   }
 
-  Settings get _settings => _cached ??= _box.get(settingsKey) ?? Settings();
+  Settings get _settings => _cached ??= _box?.get(settingsKey) ?? Settings();
 
   AppAccent getAccent() {
     return AppAccent.fromName(_settings.accent);
@@ -90,6 +91,17 @@ class SettingsService {
 
   bool getOnboardingDismissed() {
     return _settings.onboardingDismissed;
+  }
+
+  bool getHapticsEnabled() {
+    return _settings.hapticsEnabled;
+  }
+
+  Future<void> setHapticsEnabled(bool value) async {
+    await _mutateSettings(
+      'setHapticsEnabled',
+      (settings) => settings.copyWith(hapticsEnabled: value),
+    );
   }
 
   Future<void> setOnboardingDismissed(bool value) async {
@@ -134,8 +146,12 @@ class SettingsService {
   ) {
     final operation = (_mutationQueue ?? Future<void>.value()).then((_) async {
       try {
+        final box = _box;
+        if (box == null) {
+          throw StateError('SettingsService is not initialized');
+        }
         final newSettings = update(_settings);
-        await _box.put(settingsKey, newSettings);
+        await box.put(settingsKey, newSettings);
         _cached = newSettings;
         notifier.value = newSettings;
       } on Object catch (error) {

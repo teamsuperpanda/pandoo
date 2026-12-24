@@ -45,6 +45,7 @@
     "pin": "Pin",
     "unpin": "Unpin",
     "animateAddButton": "Animation",
+    "hapticFeedback": "Haptic feedback",
     "searchItems": "Search items...",
     "@searchItems": {},
     "completedItemLabel": "Completed: {title}",

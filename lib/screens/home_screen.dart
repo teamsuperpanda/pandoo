@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pandoo/core/layout/app_layout.dart';
 import 'package:pandoo/core/theme/theme_controller.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
@@ -15,6 +14,7 @@ import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
 import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/backup_service.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
@@ -186,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         );
       case StorageSuccess():
         await _dismissOnboarding();
-        unawaited(HapticFeedback.lightImpact());
+        lightHaptic();
     }
   }
 
@@ -220,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       }
       await _dismissOnboarding();
       if (!mounted) return;
-      unawaited(HapticFeedback.lightImpact());
+      lightHaptic();
       await Navigator.push(
         context,
         MaterialPageRoute<DetailScreen>(

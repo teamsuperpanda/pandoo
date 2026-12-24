@@ -107,6 +107,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get animateAddButton => 'Animasi';
 
   @override
+  String get hapticFeedback => 'Umpan balik haptik';
+
+  @override
   String get searchItems => 'Cari item...';
 
   @override

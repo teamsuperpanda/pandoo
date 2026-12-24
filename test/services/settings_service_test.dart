@@ -40,6 +40,15 @@ void main() {
       expect(settingsService.getLocale(), isNull);
       expect(settingsService.getFabAnimation(), isTrue);
       expect(settingsService.getAccent(), AppAccent.green);
+      expect(settingsService.getHapticsEnabled(), isTrue);
+    });
+
+    test('can set and get haptics', () async {
+      await settingsService.setHapticsEnabled(false);
+      expect(settingsService.getHapticsEnabled(), isFalse);
+
+      await settingsService.setHapticsEnabled(true);
+      expect(settingsService.getHapticsEnabled(), isTrue);
     });
 
     test('can set and get the accent', () async {
@@ -77,6 +86,16 @@ void main() {
       await restartedService.init();
 
       expect(restartedService.getFabAnimation(), isFalse);
+    });
+
+    test('persists haptics across a Hive restart', () async {
+      await settingsService.setHapticsEnabled(false);
+      await Hive.box<Settings>('settings_db').close();
+
+      final restartedService = SettingsService();
+      await restartedService.init();
+
+      expect(restartedService.getHapticsEnabled(), isFalse);
     });
 
     test('concurrent setters preserve every setting', () async {

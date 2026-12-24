@@ -107,6 +107,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get animateAddButton => 'Анимация';
 
   @override
+  String get hapticFeedback => 'Тактильная отдача';
+
+  @override
   String get searchItems => 'Поиск элементов...';
 
   @override
