@@ -55,8 +55,11 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(context.l10n.cancel),
           ),
-          FilledButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: Text(context.l10n.resetLocalData),
           ),
         ],

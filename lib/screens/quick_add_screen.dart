@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:pandoo/core/action_icons.dart';
 import 'package:pandoo/core/quick_add_parser.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -133,7 +134,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
               const SizedBox(height: 16),
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.event_outlined),
+                  leading: const Icon(ActionIcons.date),
                   title: Text(
                     result.title.trim().isEmpty ? '-' : result.title,
                     key: const Key('quickAddPreviewTitle'),

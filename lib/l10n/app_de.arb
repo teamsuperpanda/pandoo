@@ -16,7 +16,8 @@
     "cleanConfirmation": "Alle erledigten Einträge aus dieser Liste entfernen?",
     "clean": "Entfernen",
     "settings": "Einstellungen",
-    "theme": "Design",
+    "theme": "Design",    "toggleTheme": "Design wechseln",
+
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel",

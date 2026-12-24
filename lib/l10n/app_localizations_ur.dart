@@ -62,6 +62,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get theme => 'تھیم';
 
   @override
+  String get toggleTheme => 'تھیم تبدیل کریں';
+
+  @override
   String get system => 'سسٹم';
 
   @override

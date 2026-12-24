@@ -138,23 +138,32 @@ void main() {
     });
 
     group('app bar', () {
-      testWidgets('keeps the quick add icon on a wide screen', (tester) async {
+      void usePhoneViewport(
+        WidgetTester tester, {
+        Size size = const Size(360, 800),
+      }) {
+        tester.view.physicalSize = size * 3;
+        tester.view.devicePixelRatio = 3;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+      }
+
+      testWidgets('keeps every action on a wide screen', (tester) async {
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
 
         expect(find.byKey(const Key('quickAddButton')), findsOneWidget);
+        expect(find.byKey(const Key('agendaButton')), findsOneWidget);
+        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowButton')), findsNothing);
       });
 
       testWidgets("opens What's new from the narrow overflow menu", (
         tester,
       ) async {
-        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
-        tester.view.devicePixelRatio = 3;
-        addTearDown(() {
-          tester.view.resetPhysicalSize();
-          tester.view.resetDevicePixelRatio();
-        });
+        usePhoneViewport(tester);
 
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
@@ -185,12 +194,7 @@ void main() {
       testWidgets('moves quick add into the overflow on a narrow screen', (
         tester,
       ) async {
-        tester.view.physicalSize = const Size(360 * 3, 800 * 3);
-        tester.view.devicePixelRatio = 3;
-        addTearDown(() {
-          tester.view.resetPhysicalSize();
-          tester.view.resetDevicePixelRatio();
-        });
+        usePhoneViewport(tester);
 
         await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
         await tester.pump();
@@ -203,6 +207,68 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(QuickAddScreen), findsOneWidget);
+      });
+
+      testWidgets('keeps settings pinned on a narrow phone', (tester) async {
+        usePhoneViewport(tester);
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
+        expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('settingsButton')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SettingsScreen), findsOneWidget);
+      });
+
+      testWidgets('moves agenda into the overflow on a narrow phone', (
+        tester,
+      ) async {
+        usePhoneViewport(tester);
+
+        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+        await tester.pump();
+
+        await tester.tap(find.byKey(const Key('homeOverflowButton')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowAgenda')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowQuickAdd')), findsOneWidget);
+        expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('homeOverflowAgenda')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AgendaScreen), findsOneWidget);
+      });
+
+      testWidgets('keeps settings pinned at a larger text scale', (
+        tester,
+      ) async {
+        usePhoneViewport(tester, size: const Size(412, 915));
+
+        await tester.pumpWidget(
+          wrapWithMaterialApp(
+            Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: const TextScaler.linear(1.5)),
+                child: const HomeScreen(),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(find.byKey(const Key('settingsButton')), findsOneWidget);
+        expect(find.byKey(const Key('agendaButton')), findsNothing);
+        expect(find.byKey(const Key('quickAddButton')), findsNothing);
+        expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
       });
     });
 
@@ -240,16 +306,16 @@ void main() {
 
         final button = find.byKey(const Key('themeToggleButton'));
         expect(button, findsOneWidget);
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.light);
 
         await tester.tap(button);
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
-        expect(find.byIcon(Icons.light_mode), findsNothing);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsNothing);
         expect(appBrightness(tester), Brightness.dark);
       });
 
@@ -258,15 +324,15 @@ void main() {
         await tester.pumpWidget(buildApp());
         await tester.pump();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
 
         await tester.tap(find.byKey(const Key('themeToggleButton')));
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.light);
       });
 
@@ -277,14 +343,14 @@ void main() {
         await tester.pumpWidget(buildApp());
         await tester.pump();
 
-        expect(find.byIcon(Icons.light_mode), findsOneWidget);
-        expect(find.byTooltip('Light'), findsOneWidget);
+        expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
 
         tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
         await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.dark_mode), findsOneWidget);
-        expect(find.byTooltip('Dark'), findsOneWidget);
+        expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+        expect(find.byTooltip('Toggle theme'), findsOneWidget);
         expect(appBrightness(tester), Brightness.dark);
       });
 
