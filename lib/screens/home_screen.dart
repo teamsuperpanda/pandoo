@@ -74,14 +74,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       if (!mounted) return;
       if (SettingsService().getOnboardingDismissed()) return;
       if (StorageService().getAllLists().isNotEmpty) return;
-      unawaited(
-        showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder: (_) => const OnboardingWelcome(),
-        ),
-      );
+      unawaited(_showWelcome());
     });
+  }
+
+  Future<void> _showWelcome() async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const OnboardingWelcome(),
+    );
+    if (SettingsService().getOnboardingDismissed()) return;
+    await _dismissOnboarding();
   }
 
   @override

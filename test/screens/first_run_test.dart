@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
@@ -37,6 +38,9 @@ void main() {
   group('First run', () {
     late MockBox listsBox;
     late _MockSettingsBox settingsBox;
+    final haptics = <String>[];
+
+    const light = 'HapticFeedbackType.lightImpact';
 
     void useSettings(Settings settings) {
       settingsBox = _MockSettingsBox(settings);
@@ -59,6 +63,19 @@ void main() {
       listsBox = MockBox();
       StorageService.setTestInstance(listsBox);
       useSettings(Settings(fabAnimation: false));
+      haptics.clear();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'HapticFeedback.vibrate') {
+              haptics.add(call.arguments as String);
+            }
+            return null;
+          });
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
     });
 
     testWidgets('shows as a dialog when there are no lists and it was not '
@@ -72,6 +89,20 @@ void main() {
       expect(find.text('Skip'), findsOneWidget);
       expect(find.byType(HomeEmptyState), findsOneWidget);
       expect(find.byType(ShowLists), findsNothing);
+    });
+
+    testWidgets('programmatic pop persists the flag', (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(OnboardingWelcome), findsOneWidget);
+      Navigator.of(
+        tester.element(find.byType(HomeScreen)),
+      ).popUntil((route) => route.isFirst);
+      await settle(tester);
+
+      expect(find.byType(OnboardingWelcome), findsNothing);
+      expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
 
     testWidgets('swipes through the three cards to the last action', (
@@ -152,6 +183,45 @@ void main() {
 
       expect(StorageService().getList('Groceries'), isNull);
       expect(find.byType(HomeEmptyState), findsOneWidget);
+    });
+
+    testWidgets('the sample action and undo fire a light haptic', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openLastCard(tester);
+
+      await tester.tap(find.text('Start with a sample list'));
+      await settle(tester);
+      expect(haptics, [light]);
+
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+      expect(haptics, [light, light]);
+    });
+
+    testWidgets('a failed flag write after the sample still offers undo and '
+        'reports the flag failure', (tester) async {
+      settingsBox.putError = StateError('disk full');
+
+      await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
+      await tester.pumpAndSettle();
+      await openLastCard(tester);
+
+      await tester.tap(find.text('Start with a sample list'));
+      await settle(tester);
+
+      expect(StorageService().getList('Groceries'), isNotNull);
+      expect(find.text('Sample list added'), findsOneWidget);
+      expect(find.text('Undo'), findsOneWidget);
+      expect(find.text('Could not save'), findsNothing);
+
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+
+      expect(StorageService().getList('Groceries'), isNull);
+      expect(find.text('Could not save'), findsOneWidget);
     });
 
     testWidgets('creating a list does not open the style picker', (

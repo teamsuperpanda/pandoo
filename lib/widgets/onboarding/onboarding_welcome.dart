@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/l10n/l10n.dart';
+import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -83,12 +84,20 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
     final sampleBar = _sampleBar(context, l10n);
     final added = await _writeSampleList(l10n);
     if (!mounted) return;
+    if (added) lightHaptic();
     // The flag is persisted before the dialog closes, so a failed write cannot
     // re-open the welcome on top of the sample it just added.
     final saved = await _saveOnboardingFlag();
     if (!mounted) return;
     Navigator.of(context).pop();
-    _showBar(messenger, added && saved ? sampleBar : errorBar);
+    if (!added) {
+      _showBar(messenger, errorBar);
+      return;
+    }
+    _showBar(messenger, sampleBar);
+    // The list exists, so the flag failure is reported after the sample bar
+    // rather than replacing its Undo action.
+    if (!saved) _queueBar(messenger, errorBar);
   }
 
   SnackBar _errorBar(BuildContext context, AppLocalizations l10n) =>
@@ -137,7 +146,9 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
           'OnboardingWelcome: failed to remove the sample list: '
           '${result.error}',
         );
+        return;
       }
+      lightHaptic();
     } on Object catch (error) {
       debugPrint('OnboardingWelcome: failed to remove the sample list: $error');
     }
@@ -148,6 +159,11 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(bar);
+  }
+
+  void _queueBar(ScaffoldMessengerState? messenger, SnackBar bar) {
+    if (messenger == null || !messenger.mounted) return;
+    messenger.showSnackBar(bar);
   }
 
   void _next() {
