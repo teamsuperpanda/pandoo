@@ -23,6 +23,7 @@ class PopupMenuLabel extends StatelessWidget {
         Flexible(
           child: Text(
             label,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: color == null ? null : TextStyle(color: color),
           ),

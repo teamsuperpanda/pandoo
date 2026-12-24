@@ -389,7 +389,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               PopupMenuItem(
                 key: const Key('homeOverflowAgenda'),
                 value: _OverflowAction.agenda,
-                child: Text(context.l10n.agendaTitle),
+                child: PopupMenuLabel(
+                  icon: Icons.event_note,
+                  label: context.l10n.agendaTitle,
+                ),
               ),
               PopupMenuItem(
                 key: const Key('homeOverflowWhatsNew'),

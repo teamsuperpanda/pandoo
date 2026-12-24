@@ -202,6 +202,13 @@ void main() {
         );
         expect(
           find.descendant(
+            of: find.byKey(const Key('homeOverflowAgenda')),
+            matching: find.byIcon(Icons.event_note),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
             of: find.byKey(const Key('homeOverflowWhatsNew')),
             matching: find.byIcon(Icons.new_releases_outlined),
           ),

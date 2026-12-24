@@ -366,6 +366,39 @@ void main() {
       expect(menuIcon('Delete', Icons.delete_outline), findsOneWidget);
     });
 
+    testWidgets('pinned card popup menu shows unpin', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Test List',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              onCustomize: () {},
+              index: 0,
+              pinned: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      Finder menuIcon(String label, IconData icon) => find.descendant(
+        of: find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((widget) => widget is PopupMenuItem),
+        ),
+        matching: find.byIcon(icon),
+      );
+
+      expect(menuIcon('Unpin', Icons.push_pin_outlined), findsOneWidget);
+    });
+
     testWidgets('renders the chosen icon and colour as a badge', (
       tester,
     ) async {
