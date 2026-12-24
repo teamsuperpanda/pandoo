@@ -10,6 +10,7 @@ import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 import 'package:pandoo/widgets/shared/list_icon_badge.dart';
+import 'package:pandoo/widgets/shared/popup_menu_label.dart';
 
 /// Space the progress bar keeps beside the completed count on a card.
 const double _minBarWidth = 56;
@@ -198,7 +199,6 @@ class ListCard extends StatelessWidget {
           if (context.mounted) {
             showErrorSnackBar(
               context,
-              title: context.l10n.storageErrorTitle,
               message: context.l10n.storageErrorMessage,
             );
           }
@@ -301,19 +301,26 @@ class ListCard extends StatelessWidget {
                       if (onCustomize != null)
                         PopupMenuItem(
                           value: 'customize',
-                          child: Text(context.l10n.customizeList),
+                          child: PopupMenuLabel(
+                            icon: Icons.palette_outlined,
+                            label: context.l10n.customizeList,
+                          ),
                         ),
                       PopupMenuItem(
                         value: 'pin',
-                        child: Text(
-                          pinned ? context.l10n.unpin : context.l10n.pin,
+                        child: PopupMenuLabel(
+                          icon: pinned
+                              ? Icons.push_pin_outlined
+                              : Icons.push_pin,
+                          label: pinned ? context.l10n.unpin : context.l10n.pin,
                         ),
                       ),
                       PopupMenuItem(
                         value: 'delete',
-                        child: Text(
-                          context.l10n.delete,
-                          style: TextStyle(color: theme.colorScheme.error),
+                        child: PopupMenuLabel(
+                          icon: Icons.delete_outline,
+                          label: context.l10n.delete,
+                          color: theme.colorScheme.error,
                         ),
                       ),
                     ],
@@ -330,7 +337,6 @@ class ListCard extends StatelessWidget {
                           if (context.mounted) {
                             showErrorSnackBar(
                               context,
-                              title: context.l10n.storageErrorTitle,
                               message: context.l10n.storageErrorMessage,
                             );
                           }

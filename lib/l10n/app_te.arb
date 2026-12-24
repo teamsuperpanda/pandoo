@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{ప్రతి వారం} other{ప్రతి {count} వారాలకు}}",
     "repeatEveryMonths": "{count, plural, =1{ప్రతి నెల} other{ప్రతి {count} నెలలకు}}",
     "repeatEveryYears": "{count, plural, =1{ప్రతి సంవత్సరం} other{ప్రతి {count} సంవత్సరాలకు}}",
-    "whatsNew": "కొత్తగా ఏమి ఉంది"
+    "whatsNew": "కొత్తగా ఏమి ఉంది",
+    "copyLink": "లింక్ కాపీ చేయి",
+    "linkCopied": "లింక్ కాపీ అయింది",
+    "linkCopyFailed": "లింక్ కాపీ చేయలేకపోయింది",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

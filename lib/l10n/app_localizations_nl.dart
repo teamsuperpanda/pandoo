@@ -653,4 +653,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get whatsNew => 'Wat is er nieuw';
+
+  @override
+  String get copyLink => 'Link kopiëren';
+
+  @override
+  String get linkCopied => 'Link gekopieerd';
+
+  @override
+  String get linkCopyFailed => 'Kon link niet kopiëren';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{በየሳምንቱ} other{በየ {count} ሳምንታት}}",
     "repeatEveryMonths": "{count, plural, =1{በየወሩ} other{በየ {count} ወራት}}",
     "repeatEveryYears": "{count, plural, =1{በየዓመቱ} other{በየ {count} ዓመታት}}",
-    "whatsNew": "ምን አዲስ ነው"
+    "whatsNew": "ምን አዲስ ነው",
+    "copyLink": "አገናኝ ቅዳ",
+    "linkCopied": "አገናኙ ተቀድቷል",
+    "linkCopyFailed": "አገናኙን መቅዳት አልተቻለም",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -656,4 +656,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get whatsNew => 'Τι νέο υπάρχει';
+
+  @override
+  String get copyLink => 'Αντιγραφή συνδέσμου';
+
+  @override
+  String get linkCopied => 'Ο σύνδεσμος αντιγράφηκε';
+
+  @override
+  String get linkCopyFailed => 'Δεν ήταν δυνατή η αντιγραφή του συνδέσμου';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

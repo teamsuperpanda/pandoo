@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{كل أسبوع} other{كل {count} أسابيع}}",
     "repeatEveryMonths": "{count, plural, =1{كل شهر} other{كل {count} أشهر}}",
     "repeatEveryYears": "{count, plural, =1{كل سنة} other{كل {count} سنوات}}",
-    "whatsNew": "ما الجديد"
+    "whatsNew": "ما الجديد",
+    "copyLink": "نسخ الرابط",
+    "linkCopied": "تم نسخ الرابط",
+    "linkCopyFailed": "تعذّر نسخ الرابط",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

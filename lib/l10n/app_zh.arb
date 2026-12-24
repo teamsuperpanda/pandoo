@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{每周} other{每 {count} 周}}",
     "repeatEveryMonths": "{count, plural, =1{每月} other{每 {count} 个月}}",
     "repeatEveryYears": "{count, plural, =1{每年} other{每 {count} 年}}",
-    "whatsNew": "有什么新内容"
+    "whatsNew": "有什么新内容",
+    "copyLink": "复制链接",
+    "linkCopied": "已复制链接",
+    "linkCopyFailed": "无法复制链接",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

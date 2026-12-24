@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Hər həftə} other{Hər {count} həftə}}",
     "repeatEveryMonths": "{count, plural, =1{Hər ay} other{Hər {count} ay}}",
     "repeatEveryYears": "{count, plural, =1{Hər il} other{Hər {count} il}}",
-    "whatsNew": "Yeniliklər"
+    "whatsNew": "Yeniliklər",
+    "copyLink": "Linki kopyala",
+    "linkCopied": "Link kopyalandı",
+    "linkCopyFailed": "Linki kopyalamaq mümkün olmadı",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

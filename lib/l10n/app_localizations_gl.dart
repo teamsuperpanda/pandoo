@@ -651,4 +651,19 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get whatsNew => 'Novidades';
+
+  @override
+  String get copyLink => 'Copiar a ligazón';
+
+  @override
+  String get linkCopied => 'Ligazón copiada';
+
+  @override
+  String get linkCopyFailed => 'Non se puido copiar a ligazón';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

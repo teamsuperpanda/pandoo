@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{În fiecare săptămână} few{La fiecare {count} săptămâni} other{La fiecare {count} de săptămâni}}",
     "repeatEveryMonths": "{count, plural, =1{În fiecare lună} few{La fiecare {count} luni} other{La fiecare {count} de luni}}",
     "repeatEveryYears": "{count, plural, =1{În fiecare an} few{La fiecare {count} ani} other{La fiecare {count} de ani}}",
-    "whatsNew": "Ce este nou"
+    "whatsNew": "Ce este nou",
+    "copyLink": "Copiază linkul",
+    "linkCopied": "Link copiat",
+    "linkCopyFailed": "Linkul nu a putut fi copiat",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

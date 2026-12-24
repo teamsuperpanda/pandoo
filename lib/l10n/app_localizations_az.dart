@@ -650,4 +650,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get whatsNew => 'Yeniliklər';
+
+  @override
+  String get copyLink => 'Linki kopyala';
+
+  @override
+  String get linkCopied => 'Link kopyalandı';
+
+  @override
+  String get linkCopyFailed => 'Linki kopyalamaq mümkün olmadı';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

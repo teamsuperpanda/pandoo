@@ -651,4 +651,19 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get whatsNew => 'Што новага';
+
+  @override
+  String get copyLink => 'Скапіраваць спасылку';
+
+  @override
+  String get linkCopied => 'Спасылка скапіравана';
+
+  @override
+  String get linkCopyFailed => 'Не ўдалося скапіраваць спасылку';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

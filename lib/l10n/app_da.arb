@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Hver uge} other{Hver {count} uger}}",
     "repeatEveryMonths": "{count, plural, =1{Hver måned} other{Hver {count} måneder}}",
     "repeatEveryYears": "{count, plural, =1{Hvert år} other{Hvert {count} år}}",
-    "whatsNew": "Hvad er nyt"
+    "whatsNew": "Hvad er nyt",
+    "copyLink": "Kopiér link",
+    "linkCopied": "Link kopieret",
+    "linkCopyFailed": "Kunne ikke kopiere linket",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

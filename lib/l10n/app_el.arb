@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Κάθε εβδομάδα} other{Κάθε {count} εβδομάδες}}",
     "repeatEveryMonths": "{count, plural, =1{Κάθε μήνα} other{Κάθε {count} μήνες}}",
     "repeatEveryYears": "{count, plural, =1{Κάθε χρόνο} other{Κάθε {count} χρόνια}}",
-    "whatsNew": "Τι νέο υπάρχει"
+    "whatsNew": "Τι νέο υπάρχει",
+    "copyLink": "Αντιγραφή συνδέσμου",
+    "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+    "linkCopyFailed": "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

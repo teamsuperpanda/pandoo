@@ -654,4 +654,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get whatsNew => 'Čo je nové';
+
+  @override
+  String get copyLink => 'Kopírovať odkaz';
+
+  @override
+  String get linkCopied => 'Odkaz skopírovaný';
+
+  @override
+  String get linkCopyFailed => 'Odkaz sa nepodarilo skopírovať';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

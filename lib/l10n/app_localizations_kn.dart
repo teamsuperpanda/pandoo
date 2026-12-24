@@ -651,4 +651,19 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get whatsNew => 'ಹೊಸದೇನು';
+
+  @override
+  String get copyLink => 'ಲಿಂಕ್ ನಕಲಿಸಿ';
+
+  @override
+  String get linkCopied => 'ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ';
+
+  @override
+  String get linkCopyFailed => 'ಲಿಂಕ್ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

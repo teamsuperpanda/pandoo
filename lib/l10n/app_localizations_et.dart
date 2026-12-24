@@ -652,4 +652,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get whatsNew => 'Mis on uus';
+
+  @override
+  String get copyLink => 'Kopeeri link';
+
+  @override
+  String get linkCopied => 'Link kopeeritud';
+
+  @override
+  String get linkCopyFailed => 'Lingi kopeerimine ebaõnnestus';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

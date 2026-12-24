@@ -648,4 +648,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get whatsNew => 'Ano ang bago';
+
+  @override
+  String get copyLink => 'Kopyahin ang link';
+
+  @override
+  String get linkCopied => 'Nakopya ang link';
+
+  @override
+  String get linkCopyFailed => 'Hindi makopya ang link';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

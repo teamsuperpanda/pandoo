@@ -649,4 +649,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get whatsNew => 'പുതിയത്';
+
+  @override
+  String get copyLink => 'ലിങ്ക് പകർത്തുക';
+
+  @override
+  String get linkCopied => 'ലിങ്ക് പകർത്തി';
+
+  @override
+  String get linkCopyFailed => 'ലിങ്ക് പകർത്താനായില്ല';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

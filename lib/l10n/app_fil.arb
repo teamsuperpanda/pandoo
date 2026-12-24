@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Bawat linggo} other{Bawat {count} linggo}}",
     "repeatEveryMonths": "{count, plural, =1{Bawat buwan} other{Bawat {count} buwan}}",
     "repeatEveryYears": "{count, plural, =1{Bawat taon} other{Bawat {count} taon}}",
-    "whatsNew": "Ano ang bago"
+    "whatsNew": "Ano ang bago",
+    "copyLink": "Kopyahin ang link",
+    "linkCopied": "Nakopya ang link",
+    "linkCopyFailed": "Hindi makopya ang link",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{ทุกสัปดาห์} other{ทุก {count} สัปดาห์}}",
     "repeatEveryMonths": "{count, plural, =1{ทุกเดือน} other{ทุก {count} เดือน}}",
     "repeatEveryYears": "{count, plural, =1{ทุกปี} other{ทุก {count} ปี}}",
-    "whatsNew": "มีอะไรใหม่"
+    "whatsNew": "มีอะไรใหม่",
+    "copyLink": "คัดลอกลิงก์",
+    "linkCopied": "คัดลอกลิงก์แล้ว",
+    "linkCopyFailed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Долоо хоног бүр} other{{count} долоо хоног тутам}}",
     "repeatEveryMonths": "{count, plural, =1{Сар бүр} other{{count} сар тутам}}",
     "repeatEveryYears": "{count, plural, =1{Жил бүр} other{{count} жил тутам}}",
-    "whatsNew": "Шинэ зүйл"
+    "whatsNew": "Шинэ зүйл",
+    "copyLink": "Холбоос хуулах",
+    "linkCopied": "Холбоос хуулагдсан",
+    "linkCopyFailed": "Холбоосыг хуулж чадсангүй",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

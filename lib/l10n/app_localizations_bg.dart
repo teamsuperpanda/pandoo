@@ -652,4 +652,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get whatsNew => 'Какво ново';
+
+  @override
+  String get copyLink => 'Копирай връзката';
+
+  @override
+  String get linkCopied => 'Връзката е копирана';
+
+  @override
+  String get linkCopyFailed => 'Връзката не можа да се копира';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

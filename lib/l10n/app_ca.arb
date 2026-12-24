@@ -213,5 +213,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Cada setmana} other{Cada {count} setmanes}}",
     "repeatEveryMonths": "{count, plural, =1{Cada mes} other{Cada {count} mesos}}",
     "repeatEveryYears": "{count, plural, =1{Cada any} other{Cada {count} anys}}",
-    "whatsNew": "Novetats"
+    "whatsNew": "Novetats",
+    "copyLink": "Copia l'enllaç",
+    "linkCopied": "Enllaç copiat",
+    "linkCopyFailed": "No s'ha pogut copiar l'enllaç",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }
