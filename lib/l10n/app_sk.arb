@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{Každý týždeň} few{Každé {count} týždne} other{Každých {count} týždňov}}",
     "repeatEveryMonths": "{count, plural, =1{Každý mesiac} few{Každé {count} mesiace} other{Každých {count} mesiacov}}",
     "repeatEveryYears": "{count, plural, =1{Každý rok} few{Každé {count} roky} other{Každých {count} rokov}}",
-    "whatsNew": "Čo je nové"
+    "whatsNew": "Čo je nové",
+    "copyLink": "Kopírovať odkaz",
+    "linkCopied": "Odkaz skopírovaný",
+    "linkCopyFailed": "Odkaz sa nepodarilo skopírovať",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

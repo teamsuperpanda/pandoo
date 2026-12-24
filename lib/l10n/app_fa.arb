@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{هر هفته} other{هر {count} هفته}}",
     "repeatEveryMonths": "{count, plural, =1{هر ماه} other{هر {count} ماه}}",
     "repeatEveryYears": "{count, plural, =1{هر سال} other{هر {count} سال}}",
-    "whatsNew": "تازه‌ها"
+    "whatsNew": "تازه‌ها",
+    "copyLink": "کپی پیوند",
+    "linkCopied": "پیوند کپی شد",
+    "linkCopyFailed": "پیوند کپی نشد",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

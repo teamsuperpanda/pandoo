@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{എല്ലാ ആഴ്ചയും} other{ഓരോ {count} ആഴ്ചയും}}",
     "repeatEveryMonths": "{count, plural, =1{എല്ലാ മാസവും} other{ഓരോ {count} മാസവും}}",
     "repeatEveryYears": "{count, plural, =1{എല്ലാ വർഷവും} other{ഓരോ {count} വർഷവും}}",
-    "whatsNew": "പുതിയത്"
+    "whatsNew": "പുതിയത്",
+    "copyLink": "ലിങ്ക് പകർത്തുക",
+    "linkCopied": "ലിങ്ക് പകർത്തി",
+    "linkCopyFailed": "ലിങ്ക് പകർത്താനായില്ല",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }

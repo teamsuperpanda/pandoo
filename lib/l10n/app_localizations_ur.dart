@@ -651,4 +651,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get whatsNew => 'کیا نیا ہے';
+
+  @override
+  String get copyLink => 'لنک کاپی کریں';
+
+  @override
+  String get linkCopied => 'لنک کاپی ہو گیا';
+
+  @override
+  String get linkCopyFailed => 'لنک کاپی نہیں ہو سکا';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

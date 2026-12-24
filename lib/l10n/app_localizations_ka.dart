@@ -652,4 +652,19 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get whatsNew => 'რა არის ახალი';
+
+  @override
+  String get copyLink => 'ბმულის კოპირება';
+
+  @override
+  String get linkCopied => 'ბმული დაკოპირდა';
+
+  @override
+  String get linkCopyFailed => 'ბმულის კოპირება ვერ მოხერხდა';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

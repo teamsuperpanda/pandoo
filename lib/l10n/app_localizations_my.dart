@@ -653,4 +653,19 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get whatsNew => 'အသစ်များ';
+
+  @override
+  String get copyLink => 'လင့်ခ်ကို ကူးယူရန်';
+
+  @override
+  String get linkCopied => 'လင့်ခ်ကို ကူးယူပြီးပါပြီ';
+
+  @override
+  String get linkCopyFailed => 'လင့်ခ်ကို ကူးယူ၍ မရပါ';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }
