@@ -2735,7 +2735,10 @@ void main() {
         await seed(items: [TodoItem(text: 'Milk')]);
         await pumpDetail(tester);
 
-        final row = find.bySemanticsLabel('Incomplete: Milk');
+        final row = find.ancestor(
+          of: find.byType(Checkbox),
+          matching: find.bySemanticsLabel('Incomplete: Milk'),
+        );
         final node = tester.getSemantics(row);
         final deleteId = node
             .getSemanticsData()
