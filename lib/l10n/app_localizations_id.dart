@@ -650,4 +650,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get whatsNew => 'Apa yang baru';
+
+  @override
+  String get copyLink => 'Salin tautan';
+
+  @override
+  String get linkCopied => 'Tautan disalin';
+
+  @override
+  String get linkCopyFailed => 'Tidak dapat menyalin tautan';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

@@ -3,7 +3,27 @@ import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/changelog_entry.dart';
 import 'package:pandoo/services/changelog_data.dart';
 
-/// Shows the bundled release highlights, newest version first.
+/// Opens the changelog as a dialog on tablets and a full-screen page on phones.
+Future<void> showWhatsNew(
+  BuildContext context, {
+  List<ChangelogEntry> entries = changelogEntries,
+}) {
+  final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+  if (isTablet) {
+    return showDialog<void>(
+      context: context,
+      builder: (_) => WhatsNewDialog(entries: entries),
+    );
+  }
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => WhatsNewPage(entries: entries),
+      settings: const RouteSettings(name: '/whats-new'),
+    ),
+  );
+}
+
+/// Tablet dialog wrapper around the changelog entries.
 class WhatsNewDialog extends StatelessWidget {
   const WhatsNewDialog({super.key, this.entries = changelogEntries});
 
@@ -15,7 +35,10 @@ class WhatsNewDialog extends StatelessWidget {
     final l10n = context.l10n;
     return AlertDialog(
       title: Semantics(header: true, child: Text(l10n.whatsNew)),
-      content: SingleChildScrollView(child: _ChangelogList(entries: entries)),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: _WhatsNewEntriesView(entries: entries, shrinkWrap: true),
+      ),
       actions: [
         Semantics(
           button: true,
@@ -31,52 +54,72 @@ class WhatsNewDialog extends StatelessWidget {
   }
 }
 
-class _ChangelogList extends StatelessWidget {
-  const _ChangelogList({required this.entries});
+/// Full-screen changelog page used on phones.
+class WhatsNewPage extends StatelessWidget {
+  const WhatsNewPage({super.key, this.entries = changelogEntries});
 
+  /// Test hook: overrides the bundled [changelogEntries].
   final List<ChangelogEntry> entries;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (index, entry) in entries.indexed) ...[
-          if (index > 0) const SizedBox(height: 16),
-          _ChangelogEntryView(entry: entry),
-        ],
-      ],
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: AppBar(
+        title: Semantics(header: true, child: Text(l10n.whatsNew)),
+      ),
+      body: SafeArea(child: _WhatsNewEntriesView(entries: entries)),
     );
   }
 }
 
-class _ChangelogEntryView extends StatelessWidget {
-  const _ChangelogEntryView({required this.entry});
+/// Scrollable version list. The newest entry starts expanded; older versions
+/// stay collapsed under their version heading.
+class _WhatsNewEntriesView extends StatelessWidget {
+  const _WhatsNewEntriesView({required this.entries, this.shrinkWrap = false});
+
+  final List<ChangelogEntry> entries;
+  final bool shrinkWrap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      shrinkWrap: shrinkWrap,
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      itemCount: entries.length,
+      itemBuilder: (context, index) =>
+          _EntryTile(entry: entries[index], initiallyExpanded: index == 0),
+    );
+  }
+}
+
+class _EntryTile extends StatelessWidget {
+  const _EntryTile({required this.entry, required this.initiallyExpanded});
 
   final ChangelogEntry entry;
+  final bool initiallyExpanded;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            context.l10n.versionLabel(entry.version),
-            style: theme.textTheme.titleMedium,
-          ),
+    return ExpansionTile(
+      initiallyExpanded: initiallyExpanded,
+      title: Semantics(
+        header: true,
+        child: Text(
+          context.l10n.versionLabel(entry.version),
+          style: theme.textTheme.titleMedium,
         ),
-        for (final group in entry.groups) _ChangelogGroupView(group: group),
-      ],
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      children: [for (final group in entry.groups) _GroupBlock(group: group)],
     );
   }
 }
 
-class _ChangelogGroupView extends StatelessWidget {
-  const _ChangelogGroupView({required this.group});
+class _GroupBlock extends StatelessWidget {
+  const _GroupBlock({required this.group});
 
   final ChangelogGroup group;
 

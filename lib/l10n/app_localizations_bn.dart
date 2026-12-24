@@ -651,4 +651,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get whatsNew => 'নতুন কী';
+
+  @override
+  String get copyLink => 'লিঙ্ক কপি করুন';
+
+  @override
+  String get linkCopied => 'লিঙ্ক কপি করা হয়েছে';
+
+  @override
+  String get linkCopyFailed => 'লিঙ্ক কপি করা যায়নি';
+
+  @override
+  String get googlePlay => 'Google Play';
+
+  @override
+  String get appStore => 'App Store';
 }

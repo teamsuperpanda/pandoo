@@ -214,5 +214,10 @@
     "repeatEveryWeeks": "{count, plural, =1{כל שבוע} other{כל {count} שבועות}}",
     "repeatEveryMonths": "{count, plural, =1{כל חודש} other{כל {count} חודשים}}",
     "repeatEveryYears": "{count, plural, =1{כל שנה} other{כל {count} שנים}}",
-    "whatsNew": "מה חדש"
+    "whatsNew": "מה חדש",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק",
+    "linkCopyFailed": "לא ניתן להעתיק את הקישור",
+    "googlePlay": "Google Play",
+    "appStore": "App Store"
 }
