@@ -91,7 +91,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsNothing);
-      expect(find.text('Could not open link'), findsOneWidget);
+      expect(find.byType(SnackBar), findsOneWidget);
       expect(find.text('No list named "Missing"'), findsOneWidget);
     });
 
@@ -217,7 +217,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(find.byType(DetailScreen), findsNothing);
     });
 
@@ -229,7 +232,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(AgendaScreen), findsOneWidget);
-      expect(find.text('Could not open link'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('opens Today when no list is named Today', (tester) async {
@@ -239,7 +242,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(AgendaScreen), findsOneWidget);
-      expect(find.text('Could not open link'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('opens Today from the widget snapshot link', (tester) async {
@@ -255,7 +258,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(AgendaScreen), findsOneWidget);
-      expect(find.text('Could not open link'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('shows a message for a link it cannot parse', (tester) async {

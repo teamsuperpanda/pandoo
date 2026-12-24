@@ -71,7 +71,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsNothing);
-      expect(find.text('Could not open link'), findsOneWidget);
+      expect(find.text('No list named "Missing"'), findsOneWidget);
     });
 
     testWidgets('the notification that launched a cold start opens its list', (

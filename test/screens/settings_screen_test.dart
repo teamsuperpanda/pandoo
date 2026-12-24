@@ -158,7 +158,7 @@ void main() {
       await tester.pump();
 
       expect(shared?.path, file.path);
-      expect(find.text('Backup saved'), findsOneWidget);
+      expect(find.text('Saved to ${file.path}'), findsOneWidget);
       expect(find.textContaining('Saved to'), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
 
@@ -418,7 +418,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(find.text('Could not save setting'), findsOneWidget);
+      expect(find.text('The change was reverted. Try again.'), findsOneWidget);
       expect(SettingsService().getAccent(), AppAccent.green);
     });
 
@@ -478,7 +478,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(applied, BackupImportMode.merge);
-      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.text('Imported 1 lists and 2 items.'), findsOneWidget);
       expect(find.textContaining('1 lists and 2 items'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
@@ -573,7 +573,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(shared?.path, backup.path);
-      expect(find.text('Import complete'), findsOneWidget);
+      expect(
+        find.textContaining('Imported 1 lists and 0 items'),
+        findsOneWidget,
+      );
       expect(find.textContaining(backup.path), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
@@ -701,7 +704,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(used, 'secret phrase');
-      expect(find.text('Backup saved'), findsOneWidget);
+      expect(find.textContaining('Saved to'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
     });
@@ -749,7 +752,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(exported, isTrue);
-      expect(find.text('Backup saved'), findsOneWidget);
+      expect(find.textContaining('Saved to'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 5));
     });

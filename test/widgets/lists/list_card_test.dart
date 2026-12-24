@@ -328,6 +328,77 @@ void main() {
       expect(find.text('Delete'), findsOneWidget);
     });
 
+    testWidgets('popup menu entries have leading icons', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Test List',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              onCustomize: () {},
+              index: 0,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      Finder menuIcon(String label, IconData icon) => find.descendant(
+        of: find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((widget) => widget is PopupMenuItem),
+        ),
+        matching: find.byIcon(icon),
+      );
+
+      expect(
+        menuIcon('Customize list', Icons.palette_outlined),
+        findsOneWidget,
+      );
+      expect(menuIcon('Pin', Icons.push_pin), findsOneWidget);
+      expect(menuIcon('Delete', Icons.delete_outline), findsOneWidget);
+    });
+
+    testWidgets('pinned card popup menu shows unpin', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Test List',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              onCustomize: () {},
+              index: 0,
+              pinned: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      Finder menuIcon(String label, IconData icon) => find.descendant(
+        of: find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate((widget) => widget is PopupMenuItem),
+        ),
+        matching: find.byIcon(icon),
+      );
+
+      expect(menuIcon('Unpin', Icons.push_pin_outlined), findsOneWidget);
+    });
+
     testWidgets('renders the chosen icon and colour as a badge', (
       tester,
     ) async {
@@ -639,7 +710,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(dismissed, isFalse);
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('swipe left asks for confirmation before deleting', (

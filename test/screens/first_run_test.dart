@@ -215,13 +215,19 @@ void main() {
       expect(StorageService().getList('Groceries'), isNotNull);
       expect(find.text('Sample list added'), findsOneWidget);
       expect(find.text('Undo'), findsOneWidget);
-      expect(find.text('Could not save'), findsNothing);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsNothing,
+      );
 
       await tester.tap(find.text('Undo'));
       await settle(tester);
 
       expect(StorageService().getList('Groceries'), isNull);
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('creating a list does not open the style picker', (
@@ -318,7 +324,10 @@ void main() {
 
       expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(HomeEmptyState), findsOneWidget);
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(SettingsService().getOnboardingDismissed(), isFalse);
     });
 
@@ -336,7 +345,10 @@ void main() {
 
       expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(HomeEmptyState), findsOneWidget);
-      expect(find.text('Could not save'), findsOneWidget);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
       expect(StorageService().getList('Groceries'), isNull);
       expect(SettingsService().getOnboardingDismissed(), isTrue);
     });

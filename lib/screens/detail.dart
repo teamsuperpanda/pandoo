@@ -32,6 +32,7 @@ import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
 import 'package:pandoo/widgets/shared/list_icon_badge.dart';
+import 'package:pandoo/widgets/shared/popup_menu_label.dart';
 
 /// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
 /// label rather than per row per frame.
@@ -294,24 +295,39 @@ class _DetailScreenState extends State<DetailScreen> {
             CheckedPopupMenuItem<void>(
               checked: _sortByDueDate,
               onTap: _toggleSortByDueDate,
-              child: Text(context.l10n.sortByDueDate),
+              child: PopupMenuLabel(
+                icon: Icons.event_outlined,
+                label: context.l10n.sortByDueDate,
+              ),
             ),
             CheckedPopupMenuItem<void>(
               checked: _sortByPriority,
               onTap: _toggleSortByPriority,
-              child: Text(context.l10n.sortByPriority),
+              child: PopupMenuLabel(
+                icon: Icons.flag_outlined,
+                label: context.l10n.sortByPriority,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_exportCsv()),
-              child: Text(context.l10n.exportCsv),
+              child: PopupMenuLabel(
+                icon: Icons.file_download_outlined,
+                label: context.l10n.exportCsv,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_openTags()),
-              child: Text(context.l10n.tags),
+              child: PopupMenuLabel(
+                icon: Icons.sell_outlined,
+                label: context.l10n.tags,
+              ),
             ),
             PopupMenuItem<void>(
               onTap: () => unawaited(_openArchive()),
-              child: Text(context.l10n.archive),
+              child: PopupMenuLabel(
+                icon: Icons.archive_outlined,
+                label: context.l10n.archive,
+              ),
             ),
           ],
         ),
@@ -445,11 +461,7 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   void _showStorageError() {
-    showErrorSnackBar(
-      context,
-      title: context.l10n.storageErrorTitle,
-      message: context.l10n.storageErrorMessage,
-    );
+    showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
   }
 
   Future<void> _exportCsv() async {
@@ -463,26 +475,22 @@ class _DetailScreenState extends State<DetailScreen> {
               (ListModel list) => exportListCsv(list: list))(list);
     } on Object catch (error) {
       debugPrint('DetailScreen failed to export CSV: $error');
-      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvFailedMessage);
+      if (mounted) _showCsvError(l10n.csvFailedMessage);
       return;
     }
     try {
       await (widget.shareCsv ?? shareCsvFile)(file);
     } on Object catch (error) {
       debugPrint('DetailScreen failed to share CSV: $error');
-      if (mounted) _showCsvError(l10n.exportCsv, l10n.csvShareFailedMessage);
+      if (mounted) _showCsvError(l10n.csvShareFailedMessage);
       return;
     }
     if (!mounted) return;
-    showAppSnackBar(
-      context,
-      title: l10n.exportCsv,
-      message: l10n.backupSavedMessage(file.path),
-    );
+    showAppSnackBar(context, message: l10n.backupSavedMessage(file.path));
   }
 
-  void _showCsvError(String title, String message) {
-    showErrorSnackBar(context, title: title, message: message);
+  void _showCsvError(String message) {
+    showErrorSnackBar(context, message: message);
   }
 
   Future<void> _showCleanDialog(
@@ -507,11 +515,7 @@ class _DetailScreenState extends State<DetailScreen> {
     final cleanResult = await storage.archiveCompletedItems(_currentListTitle);
     if (cleanResult is StorageFailure) {
       if (!context.mounted) return;
-      showErrorSnackBar(
-        context,
-        title: context.l10n.storageErrorTitle,
-        message: context.l10n.storageErrorMessage,
-      );
+      showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
       return;
     }
     lightHaptic();
@@ -519,37 +523,32 @@ class _DetailScreenState extends State<DetailScreen> {
     if (!context.mounted || archived.isEmpty) return;
 
     final l10n = context.l10n;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 5),
-          content: Text(l10n.completedItemsRemoved),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () async {
-              for (final item in archived) {
-                final result = await storage.setItemArchived(
-                  _currentListTitle,
-                  item.id,
-                  archived: false,
+    showAppSnackBar(
+      context,
+      message: l10n.completedItemsRemoved,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          for (final item in archived) {
+            final result = await storage.setItemArchived(
+              _currentListTitle,
+              item.id,
+              archived: false,
+            );
+            if (result is StorageFailure) {
+              if (context.mounted) {
+                showErrorSnackBar(
+                  context,
+                  message: context.l10n.storageErrorMessage,
                 );
-                if (result is StorageFailure) {
-                  if (context.mounted) {
-                    showErrorSnackBar(
-                      context,
-                      title: context.l10n.storageErrorTitle,
-                      message: context.l10n.storageErrorMessage,
-                    );
-                  }
-                  return;
-                }
               }
-              if (mounted) setState(() {});
-            },
-          ),
-        ),
-      );
+              return;
+            }
+          }
+          if (mounted) setState(() {});
+        },
+      ),
+    );
   }
 
   Future<void> _showRenameDialog(BuildContext context) async {
@@ -567,15 +566,10 @@ class _DetailScreenState extends State<DetailScreen> {
       if (!context.mounted) return;
       switch (result) {
         case StorageFailure():
-          showErrorSnackBar(
-            context,
-            title: context.l10n.storageErrorTitle,
-            message: context.l10n.storageErrorMessage,
-          );
+          showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
         case StorageRejected():
           showErrorSnackBar(
             context,
-            title: context.l10n.listExists,
             message: context.l10n.listExistsMessage(newName),
           );
         case StorageSuccess():
@@ -1341,11 +1335,7 @@ class _TodoListViewState extends State<_TodoListView> {
     );
     if (result is StorageFailure) {
       if (mounted) {
-        showErrorSnackBar(
-          context,
-          title: context.l10n.storageErrorTitle,
-          message: context.l10n.storageErrorMessage,
-        );
+        showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
       }
       return false;
     }
@@ -1356,43 +1346,37 @@ class _TodoListViewState extends State<_TodoListView> {
     lightHaptic();
     if (!mounted) return false;
     final l10n = context.l10n;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 5),
-          content: Text(l10n.itemDeleted),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () async {
-              // Restoring in reverse puts the parent and its children back in
-              // their original slots.
-              for (final deleted in [item, ...children].reversed) {
-                final index = originalIndex < 0
-                    ? widget.storage.getList(widget.listTitle)?.items.length ??
-                          0
-                    : originalIndex;
-                final result = await widget.storage.restoreItem(
-                  widget.listTitle,
-                  deleted,
-                  index,
+    showAppSnackBar(
+      context,
+      message: l10n.itemDeleted,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          // Restoring in reverse puts the parent and its children back in
+          // their original slots.
+          for (final deleted in [item, ...children].reversed) {
+            final index = originalIndex < 0
+                ? widget.storage.getList(widget.listTitle)?.items.length ?? 0
+                : originalIndex;
+            final result = await widget.storage.restoreItem(
+              widget.listTitle,
+              deleted,
+              index,
+            );
+            if (result is StorageFailure) {
+              if (mounted) {
+                showErrorSnackBar(
+                  context,
+                  message: context.l10n.storageErrorMessage,
                 );
-                if (result is StorageFailure) {
-                  if (mounted) {
-                    showErrorSnackBar(
-                      context,
-                      title: context.l10n.storageErrorTitle,
-                      message: context.l10n.storageErrorMessage,
-                    );
-                  }
-                  return;
-                }
               }
-              await _syncNotification();
-            },
-          ),
-        ),
-      );
+              return;
+            }
+          }
+          await _syncNotification();
+        },
+      ),
+    );
     return true;
   }
 
@@ -1432,11 +1416,7 @@ class _TodoListViewState extends State<_TodoListView> {
 
   void _showStorageError() {
     if (!mounted) return;
-    showErrorSnackBar(
-      context,
-      title: context.l10n.storageErrorTitle,
-      message: context.l10n.storageErrorMessage,
-    );
+    showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
   }
 
   /// Saves an inline edit and offers an undo that restores the previous text.
@@ -1457,8 +1437,7 @@ class _TodoListViewState extends State<_TodoListView> {
     final l10n = context.l10n;
     showAppSnackBar(
       context,
-      title: l10n.rename,
-      message: newText,
+      message: '${l10n.rename}: $newText',
       action: SnackBarAction(
         label: l10n.undo,
         onPressed: () async {
@@ -1496,8 +1475,7 @@ class _TodoListViewState extends State<_TodoListView> {
     final l10n = context.l10n;
     showAppSnackBar(
       context,
-      title: l10n.tags,
-      message: tags.join(', '),
+      message: '${l10n.tags}: ${tags.join(', ')}',
       action: SnackBarAction(
         label: l10n.undo,
         onPressed: () async {
@@ -1535,8 +1513,7 @@ class _TodoListViewState extends State<_TodoListView> {
     final l10n = context.l10n;
     showAppSnackBar(
       context,
-      title: l10n.note,
-      message: note,
+      message: '${l10n.note}: $note',
       action: SnackBarAction(
         label: l10n.undo,
         onPressed: () async {

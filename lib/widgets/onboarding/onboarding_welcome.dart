@@ -101,18 +101,12 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
   }
 
   SnackBar _errorBar(BuildContext context, AppLocalizations l10n) =>
-      appSnackBar(
-        context,
-        title: l10n.storageErrorTitle,
-        message: l10n.storageErrorMessage,
-        isError: true,
-      );
+      appSnackBar(context, message: l10n.storageErrorMessage, isError: true);
 
   SnackBar _sampleBar(BuildContext context, AppLocalizations l10n) =>
       appSnackBar(
         context,
-        title: l10n.sampleListAdded,
-        message: l10n.sampleListName,
+        message: l10n.sampleListAdded,
         action: SnackBarAction(
           label: l10n.undo,
           onPressed: () => unawaited(_removeSampleList(l10n)),
