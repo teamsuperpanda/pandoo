@@ -413,6 +413,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingSkip => 'تخطٍّ';
 
   @override
+  String get onboardingSwipeHint => 'اسحب لرؤية المزيد';
+
+  @override
   String get sampleListName => 'البقالة';
 
   @override

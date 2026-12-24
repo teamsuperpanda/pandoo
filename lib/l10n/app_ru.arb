@@ -104,6 +104,7 @@
     "onboardingStart": "Начать",
     "onboardingSample": "Начать с примера списка",
     "onboardingSkip": "Пропустить",
+    "onboardingSwipeHint": "Смахните, чтобы увидеть больше",
     "sampleListName": "Продукты",
     "sampleItemMilk": "Молоко",
     "sampleItemEggs": "Яйца",

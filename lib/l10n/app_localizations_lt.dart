@@ -419,6 +419,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onboardingSkip => 'Praleisti';
 
   @override
+  String get onboardingSwipeHint => 'Perbraukite, kad pamatytumėte daugiau';
+
+  @override
   String get sampleListName => 'Maisto produktai';
 
   @override

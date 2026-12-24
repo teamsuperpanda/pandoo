@@ -112,13 +112,16 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Welcome to Pandoo'), findsOneWidget);
+      expect(find.text('Swipe to see more'), findsNothing);
       await tester.drag(find.byType(PageView), const Offset(-500, 0));
       await tester.pumpAndSettle();
       expect(find.text('Your lists stay on this device'), findsOneWidget);
+      expect(find.text('Swipe to see more'), findsOneWidget);
       await tester.drag(find.byType(PageView), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
       expect(find.text('Find things fast'), findsOneWidget);
+      expect(find.text('Swipe to see more'), findsNothing);
       expect(find.text('Get started'), findsOneWidget);
       expect(find.text('Start with a sample list'), findsOneWidget);
       expect(find.text('Next'), findsNothing);
@@ -353,7 +356,9 @@ void main() {
       expect(SettingsService().getOnboardingDismissed(), isTrue);
     });
 
-    testWidgets('a failed sample removal is caught', (tester) async {
+    testWidgets('a failed sample removal is caught and reports the failure', (
+      tester,
+    ) async {
       await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
       await tester.pumpAndSettle();
       await openLastCard(tester);
@@ -367,6 +372,11 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(StorageService().getList('Groceries'), isNotNull);
+      expect(find.text('Sample list added'), findsNothing);
+      expect(
+        find.text('The change could not be saved. Try again.'),
+        findsOneWidget,
+      );
     });
   });
 }

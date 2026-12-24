@@ -419,6 +419,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onboardingSkip => 'Omite';
 
   @override
+  String get onboardingSwipeHint => 'Glisează pentru a vedea mai mult';
+
+  @override
   String get sampleListName => 'Cumpărături';
 
   @override

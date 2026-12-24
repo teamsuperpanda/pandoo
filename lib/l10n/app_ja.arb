@@ -104,6 +104,7 @@
     "onboardingStart": "はじめる",
     "onboardingSample": "サンプルリストで始める",
     "onboardingSkip": "スキップ",
+    "onboardingSwipeHint": "スワイプして続きを表示",
     "sampleListName": "食料品",
     "sampleItemMilk": "牛乳",
     "sampleItemEggs": "卵",

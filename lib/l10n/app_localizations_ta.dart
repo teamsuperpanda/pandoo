@@ -420,6 +420,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get onboardingSkip => 'தவிர்';
 
   @override
+  String get onboardingSwipeHint => 'மேலும் பார்க்க ஸ்வைப் செய்யுங்கள்';
+
+  @override
   String get sampleListName => 'மளிகை';
 
   @override

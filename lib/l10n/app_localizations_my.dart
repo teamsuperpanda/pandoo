@@ -418,6 +418,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingSkip => 'ကျော်မည်';
 
   @override
+  String get onboardingSwipeHint => 'ပိုမိုကြည့်ရှုရန် ပွတ်ဆွဲပါ';
+
+  @override
   String get sampleListName => 'ကုန်ခြောက်';
 
   @override

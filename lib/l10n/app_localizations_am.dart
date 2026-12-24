@@ -410,6 +410,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get onboardingSkip => 'ዝለል';
 
   @override
+  String get onboardingSwipeHint => 'ተጨማሪ ለማየት ያንሸራትቱ';
+
+  @override
   String get sampleListName => 'የግዢ ዝርዝር';
 
   @override

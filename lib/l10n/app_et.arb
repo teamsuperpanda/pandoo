@@ -104,6 +104,7 @@
     "onboardingStart": "Alusta",
     "onboardingSample": "Alustage näidisnimekirjaga",
     "onboardingSkip": "Jäta vahele",
+    "onboardingSwipeHint": "Liba rohkem nägemiseks",
     "sampleListName": "Toidukaubad",
     "sampleItemMilk": "Piim",
     "sampleItemEggs": "Munad",

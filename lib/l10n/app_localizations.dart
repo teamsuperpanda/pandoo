@@ -918,6 +918,12 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get onboardingSkip;
 
+  /// No description provided for @onboardingSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to see more'**
+  String get onboardingSwipeHint;
+
   /// No description provided for @sampleListName.
   ///
   /// In en, this message translates to:

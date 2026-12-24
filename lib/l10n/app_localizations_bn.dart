@@ -416,6 +416,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onboardingSkip => 'এড়িয়ে যান';
 
   @override
+  String get onboardingSwipeHint => 'আরও দেখতে সোয়াইপ করুন';
+
+  @override
   String get sampleListName => 'মুদি';
 
   @override

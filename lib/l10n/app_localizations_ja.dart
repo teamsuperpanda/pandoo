@@ -408,6 +408,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingSkip => 'スキップ';
 
   @override
+  String get onboardingSwipeHint => 'スワイプして続きを表示';
+
+  @override
   String get sampleListName => '食料品';
 
   @override

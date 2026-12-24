@@ -417,6 +417,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get onboardingSkip => 'Kalo';
 
   @override
+  String get onboardingSwipeHint => 'Rrëshqitni për të parë më shumë';
+
+  @override
   String get sampleListName => 'Ushqimore';
 
   @override

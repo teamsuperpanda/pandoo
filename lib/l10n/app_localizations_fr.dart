@@ -420,6 +420,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingSkip => 'Ignorer';
 
   @override
+  String get onboardingSwipeHint => 'Balayez pour en voir plus';
+
+  @override
   String get sampleListName => 'Courses';
 
   @override
@@ -1108,6 +1111,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get onboardingSkip => 'Ignorer';
 
   @override
+  String get onboardingSwipeHint => 'Balayez pour en voir plus';
+
+  @override
   String get sampleListName => 'Courses';
 
   @override
@@ -1794,6 +1800,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get onboardingSkip => 'Ignorer';
+
+  @override
+  String get onboardingSwipeHint => 'Balayez pour en voir plus';
 
   @override
   String get sampleListName => 'Courses';

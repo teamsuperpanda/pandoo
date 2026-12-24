@@ -417,6 +417,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get onboardingSkip => 'Прескочи';
 
   @override
+  String get onboardingSwipeHint => 'Повуците за више';
+
+  @override
   String get sampleListName => 'Намирнице';
 
   @override

@@ -417,6 +417,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onboardingSkip => 'దాటవేయి';
 
   @override
+  String get onboardingSwipeHint => 'మరిన్ని చూడటానికి స్వైప్ చేయండి';
+
+  @override
   String get sampleListName => 'కిరాణా';
 
   @override

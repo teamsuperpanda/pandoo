@@ -419,6 +419,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingSkip => 'Omitir';
 
   @override
+  String get onboardingSwipeHint => 'Desliza para ver más';
+
+  @override
   String get sampleListName => 'Compras';
 
   @override
@@ -1105,6 +1108,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get onboardingSkip => 'Omitir';
+
+  @override
+  String get onboardingSwipeHint => 'Desliza para ver más';
 
   @override
   String get sampleListName => 'Compras';

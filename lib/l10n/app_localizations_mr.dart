@@ -417,6 +417,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get onboardingSkip => 'वगळा';
 
   @override
+  String get onboardingSwipeHint => 'अधिक पाहण्यासाठी स्वाइप करा';
+
+  @override
   String get sampleListName => 'किराणा';
 
   @override

@@ -419,6 +419,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get onboardingSkip => 'Пропусни';
 
   @override
+  String get onboardingSwipeHint => 'Плъзнете, за да видите повече';
+
+  @override
   String get sampleListName => 'Хранителни стоки';
 
   @override

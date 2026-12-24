@@ -418,6 +418,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get onboardingSkip => 'Saltatu';
 
   @override
+  String get onboardingSwipeHint => 'Irristatu gehiago ikusteko';
+
+  @override
   String get sampleListName => 'Elikagaiak';
 
   @override

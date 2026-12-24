@@ -419,6 +419,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onboardingSkip => 'Jäta vahele';
 
   @override
+  String get onboardingSwipeHint => 'Liba rohkem nägemiseks';
+
+  @override
   String get sampleListName => 'Toidukaubad';
 
   @override

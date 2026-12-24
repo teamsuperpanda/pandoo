@@ -415,6 +415,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get onboardingSkip => 'Langkau';
 
   @override
+  String get onboardingSwipeHint => 'Leret untuk melihat lagi';
+
+  @override
   String get sampleListName => 'Barang dapur';
 
   @override

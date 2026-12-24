@@ -419,6 +419,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onboardingSkip => 'Pomiń';
 
   @override
+  String get onboardingSwipeHint => 'Przesuń, aby zobaczyć więcej';
+
+  @override
   String get sampleListName => 'Zakupy';
 
   @override

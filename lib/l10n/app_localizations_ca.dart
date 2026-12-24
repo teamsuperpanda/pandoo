@@ -421,6 +421,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onboardingSkip => 'Omet';
 
   @override
+  String get onboardingSwipeHint => 'Llisca per veure\'n més';
+
+  @override
   String get sampleListName => 'Queviures';
 
   @override

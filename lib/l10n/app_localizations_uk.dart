@@ -417,6 +417,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onboardingSkip => 'Пропустити';
 
   @override
+  String get onboardingSwipeHint => 'Проведіть, щоб побачити більше';
+
+  @override
   String get sampleListName => 'Продукти';
 
   @override

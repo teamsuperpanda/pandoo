@@ -418,6 +418,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onboardingSkip => 'ಬಿಟ್ಟುಬಿಡಿ';
 
   @override
+  String get onboardingSwipeHint => 'ಇನ್ನಷ್ಟು ನೋಡಲು ಸ್ವೈಪ್ ಮಾಡಿ';
+
+  @override
   String get sampleListName => 'ದಿನಸಿ';
 
   @override

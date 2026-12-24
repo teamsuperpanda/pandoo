@@ -416,6 +416,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get onboardingSkip => 'Laktawan';
 
   @override
+  String get onboardingSwipeHint => 'Mag-swipe upang makita ang iba pa';
+
+  @override
   String get sampleListName => 'Groseri';
 
   @override

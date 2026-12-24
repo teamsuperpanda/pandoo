@@ -417,6 +417,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get onboardingSkip => 'გამოტოვება';
 
   @override
+  String get onboardingSwipeHint => 'გადაფურცლეთ მეტის სანახავად';
+
+  @override
   String get sampleListName => 'სასურსათო';
 
   @override

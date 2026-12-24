@@ -414,6 +414,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingSkip => 'Skip';
 
   @override
+  String get onboardingSwipeHint => 'Swipe to see more';
+
+  @override
   String get sampleListName => 'Groceries';
 
   @override
@@ -1094,6 +1097,9 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -1778,6 +1784,9 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get onboardingSkip => 'Skip';
 
   @override
+  String get onboardingSwipeHint => 'Swipe to see more';
+
+  @override
   String get sampleListName => 'Groceries';
 
   @override
@@ -2458,6 +2467,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';
@@ -3142,6 +3154,9 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get onboardingSkip => 'Skip';
 
   @override
+  String get onboardingSwipeHint => 'Swipe to see more';
+
+  @override
   String get sampleListName => 'Groceries';
 
   @override
@@ -3824,6 +3839,9 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get onboardingSkip => 'Skip';
 
   @override
+  String get onboardingSwipeHint => 'Swipe to see more';
+
+  @override
   String get sampleListName => 'Groceries';
 
   @override
@@ -4504,6 +4522,9 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingSwipeHint => 'Swipe to see more';
 
   @override
   String get sampleListName => 'Groceries';

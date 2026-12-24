@@ -418,6 +418,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingSkip => 'Ohita';
 
   @override
+  String get onboardingSwipeHint => 'Pyyhkäise nähdäksesi lisää';
+
+  @override
   String get sampleListName => 'Ruokaostokset';
 
   @override

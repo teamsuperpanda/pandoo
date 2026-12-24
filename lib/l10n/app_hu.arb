@@ -104,6 +104,7 @@
     "onboardingStart": "Kezdés",
     "onboardingSample": "Kezdés mintalistával",
     "onboardingSkip": "Kihagyás",
+    "onboardingSwipeHint": "Csúsztass a továbbiakhoz",
     "sampleListName": "Élelmiszer",
     "sampleItemMilk": "Tej",
     "sampleItemEggs": "Tojás",

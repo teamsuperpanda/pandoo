@@ -418,6 +418,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get onboardingSkip => 'Preskoči';
 
   @override
+  String get onboardingSwipeHint => 'Povucite za više';
+
+  @override
   String get sampleListName => 'Namirnice';
 
   @override

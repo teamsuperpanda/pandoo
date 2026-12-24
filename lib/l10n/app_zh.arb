@@ -104,6 +104,7 @@
     "onboardingStart": "开始使用",
     "onboardingSample": "从示例列表开始",
     "onboardingSkip": "跳过",
+    "onboardingSwipeHint": "滑动查看更多",
     "sampleListName": "杂货",
     "sampleItemMilk": "牛奶",
     "sampleItemEggs": "鸡蛋",

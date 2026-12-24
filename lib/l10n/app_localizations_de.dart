@@ -422,6 +422,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingSkip => 'Überspringen';
 
   @override
+  String get onboardingSwipeHint => 'Wischen für mehr';
+
+  @override
   String get sampleListName => 'Lebensmittel';
 
   @override

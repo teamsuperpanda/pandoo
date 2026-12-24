@@ -414,6 +414,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get onboardingSkip => 'Hopp over';
 
   @override
+  String get onboardingSwipeHint => 'Sveip for å se mer';
+
+  @override
   String get sampleListName => 'Dagligvarer';
 
   @override

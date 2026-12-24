@@ -418,6 +418,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingSkip => 'Пропустить';
 
   @override
+  String get onboardingSwipeHint => 'Смахните, чтобы увидеть больше';
+
+  @override
   String get sampleListName => 'Продукты';
 
   @override

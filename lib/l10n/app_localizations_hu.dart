@@ -417,6 +417,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingSkip => 'Kihagyás';
 
   @override
+  String get onboardingSwipeHint => 'Csúsztass a továbbiakhoz';
+
+  @override
   String get sampleListName => 'Élelmiszer';
 
   @override

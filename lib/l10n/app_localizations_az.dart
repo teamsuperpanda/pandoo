@@ -418,6 +418,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get onboardingSkip => 'Keç';
 
   @override
+  String get onboardingSwipeHint => 'Daha çox görmək üçün sürüşdürün';
+
+  @override
   String get sampleListName => 'Ərzaq';
 
   @override

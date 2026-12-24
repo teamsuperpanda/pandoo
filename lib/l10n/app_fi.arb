@@ -104,6 +104,7 @@
     "onboardingStart": "Aloita",
     "onboardingSample": "Aloita esimerkkilistalla",
     "onboardingSkip": "Ohita",
+    "onboardingSwipeHint": "Pyyhkäise nähdäksesi lisää",
     "sampleListName": "Ruokaostokset",
     "sampleItemMilk": "Maito",
     "sampleItemEggs": "Munat",

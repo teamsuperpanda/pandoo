@@ -104,6 +104,7 @@
     "onboardingStart": "Loslegen",
     "onboardingSample": "Mit einer Beispielliste beginnen",
     "onboardingSkip": "Überspringen",
+    "onboardingSwipeHint": "Wischen für mehr",
     "sampleListName": "Lebensmittel",
     "sampleItemMilk": "Milch",
     "sampleItemEggs": "Eier",

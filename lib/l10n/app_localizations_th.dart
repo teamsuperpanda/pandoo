@@ -413,6 +413,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onboardingSkip => 'ข้าม';
 
   @override
+  String get onboardingSwipeHint => 'ปัดเพื่อดูเพิ่มเติม';
+
+  @override
   String get sampleListName => 'ของชำ';
 
   @override

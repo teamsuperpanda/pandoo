@@ -418,6 +418,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get onboardingSkip => 'Өткізіп жіберу';
 
   @override
+  String get onboardingSwipeHint => 'Көбірек көру үшін сырғытыңыз';
+
+  @override
   String get sampleListName => 'Азық-түлік';
 
   @override

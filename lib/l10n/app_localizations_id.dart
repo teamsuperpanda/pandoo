@@ -415,6 +415,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingSkip => 'Lewati';
 
   @override
+  String get onboardingSwipeHint => 'Geser untuk melihat lainnya';
+
+  @override
   String get sampleListName => 'Belanja';
 
   @override

@@ -420,6 +420,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get onboardingSkip => 'Прескокни';
 
   @override
+  String get onboardingSwipeHint => 'Повлечете за да видите повеќе';
+
+  @override
   String get sampleListName => 'Намирници';
 
   @override

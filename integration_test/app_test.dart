@@ -109,7 +109,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(OnboardingWelcome),
-          matching: find.text('Skip'),
+          matching: find.byKey(const Key('onboardingSkip')),
         ),
       );
       await pumpUntilGone(

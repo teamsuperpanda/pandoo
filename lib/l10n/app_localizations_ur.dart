@@ -416,6 +416,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onboardingSkip => 'چھوڑیں';
 
   @override
+  String get onboardingSwipeHint => 'مزید دیکھنے کے لیے سوائپ کریں';
+
+  @override
   String get sampleListName => 'گروسری';
 
   @override

@@ -412,6 +412,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onboardingSkip => 'דלג';
 
   @override
+  String get onboardingSwipeHint => 'החלק כדי לראות עוד';
+
+  @override
   String get sampleListName => 'קניות';
 
   @override

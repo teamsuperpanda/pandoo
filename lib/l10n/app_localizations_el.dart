@@ -422,6 +422,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get onboardingSkip => 'Παράλειψη';
 
   @override
+  String get onboardingSwipeHint => 'Σύρετε για να δείτε περισσότερα';
+
+  @override
   String get sampleListName => 'Παντοπωλείο';
 
   @override

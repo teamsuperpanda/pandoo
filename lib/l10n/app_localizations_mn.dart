@@ -417,6 +417,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get onboardingSkip => 'Алгасах';
 
   @override
+  String get onboardingSwipeHint => 'Илүү ихийг үзэхийн тулд шудраарай';
+
+  @override
   String get sampleListName => 'Хүнсний бүтээгдэхүүн';
 
   @override

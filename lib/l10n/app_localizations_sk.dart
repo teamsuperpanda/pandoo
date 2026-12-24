@@ -418,6 +418,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onboardingSkip => 'Preskočiť';
 
   @override
+  String get onboardingSwipeHint => 'Potiahnutím zobrazíte viac';
+
+  @override
   String get sampleListName => 'Potraviny';
 
   @override

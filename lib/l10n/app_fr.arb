@@ -104,6 +104,7 @@
     "onboardingStart": "Commencer",
     "onboardingSample": "Commencer avec une liste d'exemple",
     "onboardingSkip": "Ignorer",
+    "onboardingSwipeHint": "Balayez pour en voir plus",
     "sampleListName": "Courses",
     "sampleItemMilk": "Lait",
     "sampleItemEggs": "Œufs",

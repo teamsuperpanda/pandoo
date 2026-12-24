@@ -415,6 +415,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingSkip => 'رد کردن';
 
   @override
+  String get onboardingSwipeHint => 'برای دیدن موارد بیشتر بکشید';
+
+  @override
   String get sampleListName => 'خرید';
 
   @override

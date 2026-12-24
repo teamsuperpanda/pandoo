@@ -420,6 +420,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingSkip => 'Ignorar';
 
   @override
+  String get onboardingSwipeHint => 'Deslize para ver mais';
+
+  @override
   String get sampleListName => 'Compras';
 
   @override
@@ -1109,6 +1112,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get onboardingSkip => 'Pular';
 
   @override
+  String get onboardingSwipeHint => 'Deslize para ver mais';
+
+  @override
   String get sampleListName => 'Compras';
 
   @override
@@ -1795,6 +1801,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get onboardingSkip => 'Ignorar';
+
+  @override
+  String get onboardingSwipeHint => 'Deslize para ver mais';
 
   @override
   String get sampleListName => 'Compras';

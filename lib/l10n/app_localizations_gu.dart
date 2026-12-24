@@ -414,6 +414,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get onboardingSkip => 'છોડી દો';
 
   @override
+  String get onboardingSwipeHint => 'વધુ જોવા માટે સ્વાઇપ કરો';
+
+  @override
   String get sampleListName => 'કરિયાણું';
 
   @override

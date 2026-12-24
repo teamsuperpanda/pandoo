@@ -413,6 +413,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingSkip => 'Bỏ qua';
 
   @override
+  String get onboardingSwipeHint => 'Vuốt để xem thêm';
+
+  @override
   String get sampleListName => 'Tạp hóa';
 
   @override

@@ -415,6 +415,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get onboardingSkip => 'Spring over';
 
   @override
+  String get onboardingSwipeHint => 'Stryg for at se mere';
+
+  @override
   String get sampleListName => 'Dagligvarer';
 
   @override

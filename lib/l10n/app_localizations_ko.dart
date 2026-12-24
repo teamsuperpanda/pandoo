@@ -407,6 +407,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingSkip => '건너뛰기';
 
   @override
+  String get onboardingSwipeHint => '더 보려면 밀어 넘기세요';
+
+  @override
   String get sampleListName => '식료품';
 
   @override

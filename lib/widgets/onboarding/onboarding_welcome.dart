@@ -103,15 +103,19 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
   SnackBar _errorBar(BuildContext context, AppLocalizations l10n) =>
       appSnackBar(context, message: l10n.storageErrorMessage, isError: true);
 
-  SnackBar _sampleBar(BuildContext context, AppLocalizations l10n) =>
-      appSnackBar(
-        context,
-        message: l10n.sampleListAdded,
-        action: SnackBarAction(
-          label: l10n.undo,
-          onPressed: () => unawaited(_removeSampleList(l10n)),
-        ),
-      );
+  SnackBar _sampleBar(BuildContext context, AppLocalizations l10n) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final errorBar = _errorBar(context, l10n);
+    return appSnackBar(
+      context,
+      message: l10n.sampleListAdded,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () =>
+            unawaited(_removeSampleList(l10n, messenger, errorBar)),
+      ),
+    );
+  }
 
   Future<bool> _writeSampleList(AppLocalizations l10n) async {
     final result = await StorageService().addList(
@@ -130,9 +134,14 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
     }
   }
 
-  /// Never rethrows: a failed delete is logged, so the snackbar action cannot
-  /// surface as an uncaught async error.
-  Future<void> _removeSampleList(AppLocalizations l10n) async {
+  /// Never rethrows: a failed delete is logged and shown in the error bar, so
+  /// the snackbar action cannot surface as an uncaught async error.
+  Future<void> _removeSampleList(
+    AppLocalizations l10n,
+    ScaffoldMessengerState? messenger,
+    SnackBar errorBar,
+  ) async {
+    var failed = false;
     try {
       final result = await StorageService().deleteList(l10n.sampleListName);
       if (result is StorageFailure) {
@@ -140,11 +149,16 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
           'OnboardingWelcome: failed to remove the sample list: '
           '${result.error}',
         );
-        return;
+        failed = true;
       }
-      lightHaptic();
     } on Object catch (error) {
       debugPrint('OnboardingWelcome: failed to remove the sample list: $error');
+      failed = true;
+    }
+    if (failed) {
+      _showBar(messenger, errorBar);
+    } else {
+      lightHaptic();
     }
   }
 
@@ -195,6 +209,7 @@ class _OnboardingWelcomeState extends State<OnboardingWelcome> {
             cardBuilder: (index) => _Card(card: _card(l10n, index)),
           ),
           _PageDots(page: _page, count: _cardCount),
+          if (_page == 1) _SwipeHint(label: l10n.onboardingSwipeHint),
           const SizedBox(height: AppSpacing.gapMd),
           _WelcomeActions(
             l10n: l10n,
@@ -244,7 +259,11 @@ class _SkipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerEnd,
-    child: TextButton(onPressed: onPressed, child: Text(label)),
+    child: TextButton(
+      key: const Key('onboardingSkip'),
+      onPressed: onPressed,
+      child: Text(label),
+    ),
   );
 }
 
@@ -351,6 +370,24 @@ class _Card extends StatelessWidget {
       ],
     );
   }
+}
+
+class _SwipeHint extends StatelessWidget {
+  const _SwipeHint({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.gapXs),
+    child: Text(
+      label,
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+    ),
+  );
 }
 
 class _PageDots extends StatelessWidget {

@@ -100,6 +100,7 @@
     "onboardingStart": "Get started",
     "onboardingSample": "Start with a sample list",
     "onboardingSkip": "Skip",
+    "onboardingSwipeHint": "Swipe to see more",
     "sampleListName": "Groceries",
     "sampleItemMilk": "Milk",
     "sampleItemEggs": "Eggs",

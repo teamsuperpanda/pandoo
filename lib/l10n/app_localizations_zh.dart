@@ -405,6 +405,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingSkip => '跳过';
 
   @override
+  String get onboardingSwipeHint => '滑动查看更多';
+
+  @override
   String get sampleListName => '杂货';
 
   @override
@@ -1075,6 +1078,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingSwipeHint => '滑动查看更多';
 
   @override
   String get sampleListName => '杂货';
@@ -1749,6 +1755,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get onboardingSkip => '略過';
 
   @override
+  String get onboardingSwipeHint => '滑動查看更多';
+
+  @override
   String get sampleListName => '雜貨';
 
   @override
@@ -2419,6 +2428,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingSwipeHint => '滑動查看更多';
 
   @override
   String get sampleListName => '雜貨';

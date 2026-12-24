@@ -420,6 +420,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onboardingSkip => 'Overslaan';
 
   @override
+  String get onboardingSwipeHint => 'Veeg voor meer';
+
+  @override
   String get sampleListName => 'Boodschappen';
 
   @override

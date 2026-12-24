@@ -419,6 +419,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onboardingSkip => 'Přeskočit';
 
   @override
+  String get onboardingSwipeHint => 'Přejeďte prstem pro zobrazení dalších';
+
+  @override
   String get sampleListName => 'Potraviny';
 
   @override

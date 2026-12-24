@@ -418,6 +418,9 @@ class AppLocalizationsGl extends AppLocalizations {
   String get onboardingSkip => 'Omitir';
 
   @override
+  String get onboardingSwipeHint => 'Desliza para ver máis';
+
+  @override
   String get sampleListName => 'Compra';
 
   @override

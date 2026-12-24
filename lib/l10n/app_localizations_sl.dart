@@ -420,6 +420,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get onboardingSkip => 'Preskoči';
 
   @override
+  String get onboardingSwipeHint => 'Povlecite za več';
+
+  @override
   String get sampleListName => 'Živila';
 
   @override

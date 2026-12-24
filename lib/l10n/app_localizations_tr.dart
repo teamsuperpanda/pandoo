@@ -413,6 +413,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingSkip => 'Atla';
 
   @override
+  String get onboardingSwipeHint => 'Daha fazlasını görmek için kaydırın';
+
+  @override
   String get sampleListName => 'Market';
 
   @override

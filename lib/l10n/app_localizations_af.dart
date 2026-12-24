@@ -419,6 +419,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get onboardingSkip => 'Slaan oor';
 
   @override
+  String get onboardingSwipeHint => 'Swiep om meer te sien';
+
+  @override
   String get sampleListName => 'Kruideniersware';
 
   @override

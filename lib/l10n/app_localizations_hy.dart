@@ -417,6 +417,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get onboardingSkip => 'Բաց թողնել';
 
   @override
+  String get onboardingSwipeHint => 'Սահեցրեք՝ ավելին տեսնելու համար';
+
+  @override
   String get sampleListName => 'Մթերք';
 
   @override

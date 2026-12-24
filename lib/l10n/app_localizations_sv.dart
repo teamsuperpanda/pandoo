@@ -414,6 +414,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onboardingSkip => 'Hoppa över';
 
   @override
+  String get onboardingSwipeHint => 'Svep för att se mer';
+
+  @override
   String get sampleListName => 'Livsmedel';
 
   @override

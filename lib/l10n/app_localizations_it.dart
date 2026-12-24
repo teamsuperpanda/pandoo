@@ -415,6 +415,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingSkip => 'Salta';
 
   @override
+  String get onboardingSwipeHint => 'Scorri per vedere di più';
+
+  @override
   String get sampleListName => 'Spesa';
 
   @override

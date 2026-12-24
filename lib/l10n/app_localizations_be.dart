@@ -419,6 +419,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingSkip => 'Прапусціць';
 
   @override
+  String get onboardingSwipeHint => 'Правядзіце, каб убачыць больш';
+
+  @override
   String get sampleListName => 'Прадукты';
 
   @override
