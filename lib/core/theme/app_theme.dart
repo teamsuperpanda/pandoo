@@ -232,10 +232,16 @@ class AppTheme {
       pageTransitionsTheme: PageTransitionsTheme(
         builders: {
           // Native builders keep the iOS edge swipe and Android predictive
-          // back gestures.
-          TargetPlatform.iOS: const CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: const CupertinoPageTransitionsBuilder(),
-          TargetPlatform.android: const PredictiveBackPageTransitionsBuilder(),
+          // back gestures, wrapped so reduced motion skips the transition.
+          TargetPlatform.iOS: const _ReducedMotionPageTransitionsBuilder(
+            CupertinoPageTransitionsBuilder(),
+          ),
+          TargetPlatform.macOS: const _ReducedMotionPageTransitionsBuilder(
+            CupertinoPageTransitionsBuilder(),
+          ),
+          TargetPlatform.android: const _ReducedMotionPageTransitionsBuilder(
+            PredictiveBackPageTransitionsBuilder(),
+          ),
           for (final platform in const [
             TargetPlatform.windows,
             TargetPlatform.linux,
@@ -253,6 +259,42 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: colorScheme.onSurface),
       ),
+    );
+  }
+}
+
+bool _reduceMotion(BuildContext context) {
+  return (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ||
+      (MediaQuery.maybeReduceMotionOf(context) ?? false);
+}
+
+class _ReducedMotionPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _ReducedMotionPageTransitionsBuilder(this._delegate);
+
+  final PageTransitionsBuilder _delegate;
+
+  @override
+  Duration get transitionDuration => _delegate.transitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      _delegate.delegatedTransition;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (_reduceMotion(context)) return child;
+    return _delegate.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
     );
   }
 }
@@ -281,10 +323,7 @@ class _FadeThroughPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final reduceMotion =
-        (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ||
-        (MediaQuery.maybeReduceMotionOf(context) ?? false);
-    if (reduceMotion) return child;
+    if (_reduceMotion(context)) return child;
     return FadeTransition(
       opacity: _outgoingOpacity.animate(secondaryAnimation),
       child: FadeTransition(

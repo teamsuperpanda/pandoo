@@ -25,6 +25,13 @@ Widget _pageTransitionApp() {
   );
 }
 
+class _UnmountedPageRoute extends MaterialPageRoute<void> {
+  _UnmountedPageRoute() : super(builder: (_) => const SizedBox());
+
+  @override
+  bool get popGestureInProgress => false;
+}
+
 double _luminance(Color color) {
   double channel(double value) {
     return value <= 0.03928
@@ -189,35 +196,100 @@ void main() {
     }
   });
 
-  test(
-    'mobile keeps native back gestures and other platforms fade through',
-    () {
-      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
-        final builders = theme.pageTransitionsTheme.builders;
-        expect(builders.keys, containsAll(TargetPlatform.values));
-        expect(
-          builders[TargetPlatform.iOS],
-          isA<CupertinoPageTransitionsBuilder>(),
+  test('mobile wraps native back gestures for reduced motion and other '
+      'platforms fade through', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final builders = theme.pageTransitionsTheme.builders;
+      expect(builders.keys, containsAll(TargetPlatform.values));
+      final ios = builders[TargetPlatform.iOS]!;
+      final macOs = builders[TargetPlatform.macOS]!;
+      final android = builders[TargetPlatform.android]!;
+      expect(ios.runtimeType, macOs.runtimeType);
+      expect(ios, isNot(isA<CupertinoPageTransitionsBuilder>()));
+      expect(macOs, isNot(isA<CupertinoPageTransitionsBuilder>()));
+      expect(android, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+      expect(
+        ios.transitionDuration,
+        const CupertinoPageTransitionsBuilder().transitionDuration,
+      );
+      expect(
+        macOs.transitionDuration,
+        const CupertinoPageTransitionsBuilder().transitionDuration,
+      );
+      expect(
+        android.transitionDuration,
+        const PredictiveBackPageTransitionsBuilder().transitionDuration,
+      );
+      final fadeThrough = builders[TargetPlatform.linux]!;
+      for (final platform in [
+        TargetPlatform.windows,
+        TargetPlatform.linux,
+        TargetPlatform.fuchsia,
+      ]) {
+        final builder = builders[platform]!;
+        expect(builder.runtimeType, fadeThrough.runtimeType);
+        expect(builder, isNot(isA<CupertinoPageTransitionsBuilder>()));
+        expect(builder, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+      }
+    }
+  });
+
+  testWidgets(
+    'reduced motion drops native transitions and animations delegate to them',
+    (tester) async {
+      const child = SizedBox(key: ValueKey('child'));
+      Future<Widget> build(
+        MediaQueryData data,
+        PageTransitionsBuilder which,
+      ) async {
+        late Widget result;
+        await tester.pumpWidget(
+          MediaQuery(
+            data: data,
+            child: Builder(
+              builder: (context) {
+                result = which.buildTransitions(
+                  _UnmountedPageRoute(),
+                  context,
+                  const AlwaysStoppedAnimation<double>(1),
+                  const AlwaysStoppedAnimation<double>(0),
+                  child,
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
         );
-        expect(
-          builders[TargetPlatform.macOS],
-          isA<CupertinoPageTransitionsBuilder>(),
-        );
-        expect(
-          builders[TargetPlatform.android],
-          isA<PredictiveBackPageTransitionsBuilder>(),
-        );
-        final fadeThrough = builders[TargetPlatform.linux]!;
-        for (final platform in [
-          TargetPlatform.windows,
-          TargetPlatform.linux,
-          TargetPlatform.fuchsia,
+        return result;
+      }
+
+      for (final platform in const [
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+        TargetPlatform.android,
+      ]) {
+        final builder =
+            AppTheme.light().pageTransitionsTheme.builders[platform]!;
+        final native = platform == TargetPlatform.android
+            ? const PredictiveBackPageTransitionsBuilder()
+            : const CupertinoPageTransitionsBuilder();
+        expect(builder.delegatedTransition, native.delegatedTransition);
+
+        for (final data in const [
+          MediaQueryData(disableAnimations: true),
+          MediaQueryData(reduceMotion: true),
         ]) {
-          final builder = builders[platform]!;
-          expect(builder.runtimeType, fadeThrough.runtimeType);
-          expect(builder, isNot(isA<CupertinoPageTransitionsBuilder>()));
-          expect(builder, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+          expect(
+            await build(data, builder),
+            same(child),
+            reason: '$platform drops the transition under reduced motion',
+          );
         }
+
+        final delegated = await build(const MediaQueryData(), builder);
+        final expected = await build(const MediaQueryData(), native);
+        expect(delegated, isNot(same(child)));
+        expect(delegated.runtimeType, expected.runtimeType);
       }
     },
   );
