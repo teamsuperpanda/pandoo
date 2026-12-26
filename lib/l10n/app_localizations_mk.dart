@@ -21,6 +21,9 @@ class AppLocalizationsMk extends AppLocalizations {
   String get cancel => 'Откажи';
 
   @override
+  String get edit => 'Уреди';
+
+  @override
   String get rename => 'Преименувај';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsMk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Архивирај Завршени Ставки';
+  String get cleanCompleted => 'Исчисти Ставки';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsMk extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Незавршено: $title';
   }
-
-  @override
-  String get reorderList => 'Промени редослед на листата';
 
   @override
   String get pinnedList => 'Закачена листа';
@@ -329,9 +329,6 @@ class AppLocalizationsMk extends AppLocalizations {
       'Увозот не успеа и претходните списоци не можеа да се вратат. Увезете ја резервната копија што Pandoo ја зачува пред овој увоз.';
 
   @override
-  String get exportCalendar => 'Извези календар';
-
-  @override
   String get exportCsv => 'Извези CSV';
 
   @override
@@ -458,13 +455,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get dueDate => 'Рок';
 
   @override
-  String get dueTime => 'Време на рокот';
-
-  @override
   String get clearDueDate => 'Исчисти рок';
-
-  @override
-  String get sortByDueDate => 'Подреди по рок';
 
   @override
   String get showArchived => 'Прикажи архивирани';
@@ -519,13 +510,13 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo може да ве потсети кога доаѓа времето на ставка со време. Потсетниците остануваат на овој уред.';
+      'Pandoo може да ве потсети кога доаѓа времето на листа со време. Потсетниците остануваат на овој уред.';
 
   @override
   String get notificationPermissionAction => 'Вклучи известувања';
 
   @override
-  String get agendaTitle => 'Денес и претстојни';
+  String get agendaTitle => 'Дневен ред';
 
   @override
   String get todayTab => 'Денес';
@@ -546,13 +537,25 @@ class AppLocalizationsMk extends AppLocalizations {
   String get customizeList => 'Приспособи ја листата';
 
   @override
-  String get listIcon => 'Икона';
-
-  @override
   String get listColor => 'Боја';
 
   @override
   String get listDefault => 'Стандардно';
+
+  @override
+  String get listColorRed => 'Црвена';
+
+  @override
+  String get listColorTeal => 'Синозелена';
+
+  @override
+  String get listColorAmber => 'Килибарна';
+
+  @override
+  String get listColorPink => 'Розова';
+
+  @override
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Зачувај';
@@ -589,68 +592,6 @@ class AppLocalizationsMk extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Виџетот се ажурира кога ќе се отвори Pandoo или кога ќе се променат вашите листи.';
-
-  @override
-  String get repeat => 'Повтори';
-
-  @override
-  String get repeatEvery => 'На секои';
-
-  @override
-  String get repeatDaily => 'Дневно';
-
-  @override
-  String get repeatWeekly => 'Неделно';
-
-  @override
-  String get repeatMonthly => 'Месечно';
-
-  @override
-  String get repeatYearly => 'Годишно';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'На секои $count дена',
-      one: 'Секој ден',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'На секои $count недели',
-      one: 'Секоја недела',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'На секои $count месеци',
-      one: 'Секој месец',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'На секои $count години',
-      one: 'Секоја година',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Што е ново';

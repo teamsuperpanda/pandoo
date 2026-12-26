@@ -21,6 +21,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cancel => 'Atcelt';
 
   @override
+  String get edit => 'Rediģēt';
+
+  @override
   String get rename => 'Pārdēvēt';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhivēt Pabeigtos Vienumus';
+  String get cleanCompleted => 'Notīrīt Vienumus';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nav pabeigts: $title';
   }
-
-  @override
-  String get reorderList => 'Pārkārtot sarakstu';
 
   @override
   String get pinnedList => 'Piesprausts saraksts';
@@ -327,9 +327,6 @@ class AppLocalizationsLv extends AppLocalizations {
       'Imports neizdevās, un iepriekšējos sarakstus nevarēja atjaunot. Importējiet dublējumu, ko Pandoo saglabāja pirms šī importa.';
 
   @override
-  String get exportCalendar => 'Eksportēt kalendāru';
-
-  @override
   String get exportCsv => 'Eksportēt CSV';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get dueDate => 'Termiņš';
 
   @override
-  String get dueTime => 'Termiņa laiks';
-
-  @override
   String get clearDueDate => 'Notīrīt termiņu';
-
-  @override
-  String get sortByDueDate => 'Kārtot pēc termiņa';
 
   @override
   String get showArchived => 'Rādīt arhivētos';
@@ -516,13 +507,13 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo var atgādināt, kad pienācis laiks vienumam ar laiku. Atgādinājumi paliek šajā ierīcē.';
+      'Pandoo var atgādināt, kad pienācis laiks sarakstam ar laiku. Atgādinājumi paliek šajā ierīcē.';
 
   @override
   String get notificationPermissionAction => 'Ieslēgt paziņojumus';
 
   @override
-  String get agendaTitle => 'Šodien un gaidāmie';
+  String get agendaTitle => 'Darba kārtība';
 
   @override
   String get todayTab => 'Šodien';
@@ -543,13 +534,25 @@ class AppLocalizationsLv extends AppLocalizations {
   String get customizeList => 'Pielāgot sarakstu';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Krāsa';
 
   @override
   String get listDefault => 'Noklusējums';
+
+  @override
+  String get listColorRed => 'Sarkana';
+
+  @override
+  String get listColorTeal => 'Zilganzaļa';
+
+  @override
+  String get listColorAmber => 'Dzintara';
+
+  @override
+  String get listColorPink => 'Rozā';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Saglabāt';
@@ -586,68 +589,6 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Logrīks atjauninās, kad tiek atvērts Pandoo vai mainās jūsu saraksti.';
-
-  @override
-  String get repeat => 'Atkārtot';
-
-  @override
-  String get repeatEvery => 'Ik pēc';
-
-  @override
-  String get repeatDaily => 'Katru dienu';
-
-  @override
-  String get repeatWeekly => 'Katru nedēļu';
-
-  @override
-  String get repeatMonthly => 'Katru mēnesi';
-
-  @override
-  String get repeatYearly => 'Katru gadu';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ik pēc $count dienām',
-      one: 'Katru dienu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ik pēc $count nedēļām',
-      one: 'Katru nedēļu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ik pēc $count mēnešiem',
-      one: 'Katru mēnesi',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ik pēc $count gadiem',
-      one: 'Katru gadu',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Kas jauns';

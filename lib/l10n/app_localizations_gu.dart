@@ -21,6 +21,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get cancel => 'રદ કરો';
 
   @override
+  String get edit => 'સંપાદિત કરો';
+
+  @override
   String get rename => 'નામ બદલો';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsGu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'પૂર્ણ થયેલી આઇટમ્સ આર્કાઇવ કરો';
+  String get cleanCompleted => 'આઇટમ્સ સાફ કરો';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'અપૂર્ણ: $title';
   }
-
-  @override
-  String get reorderList => 'યાદીનો ક્રમ બદલો';
 
   @override
   String get pinnedList => 'પિન કરેલી યાદી';
@@ -325,9 +325,6 @@ class AppLocalizationsGu extends AppLocalizations {
       'આયાત નિષ્ફળ ગઈ અને તમારી અગાઉની સૂચિઓ પુનઃસ્થાપિત કરી શકાઈ નહીં. આ આયાત પહેલાં Pandoo એ સાચવેલો બેકઅપ આયાત કરો.';
 
   @override
-  String get exportCalendar => 'કેલેન્ડર નિકાસ કરો';
-
-  @override
   String get exportCsv => 'CSV નિકાસ કરો';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get dueDate => 'સમયમર્યાદા';
 
   @override
-  String get dueTime => 'સમયમર્યાદાનો સમય';
-
-  @override
   String get clearDueDate => 'સમયમર્યાદા સાફ કરો';
-
-  @override
-  String get sortByDueDate => 'સમયમર્યાદા પ્રમાણે ગોઠવો';
 
   @override
   String get showArchived => 'આર્કાઇવ કરેલા બતાવો';
@@ -513,13 +504,13 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'સમય સાથેની કોઈ આઇટમનો સમય આવે ત્યારે Pandoo તમને યાદ કરાવી શકે છે. યાદો આ ઉપકરણ પર જ રહે છે.';
+      'સમય સાથેની કોઈ યાદીનો સમય આવે ત્યારે Pandoo તમને યાદ કરાવી શકે છે. યાદો આ ઉપકરણ પર જ રહે છે.';
 
   @override
   String get notificationPermissionAction => 'સૂચનાઓ ચાલુ કરો';
 
   @override
-  String get agendaTitle => 'આજે અને આગામી';
+  String get agendaTitle => 'એજન્ડા';
 
   @override
   String get todayTab => 'આજે';
@@ -540,13 +531,25 @@ class AppLocalizationsGu extends AppLocalizations {
   String get customizeList => 'સૂચિ કસ્ટમાઇઝ કરો';
 
   @override
-  String get listIcon => 'આઇકન';
-
-  @override
   String get listColor => 'રંગ';
 
   @override
   String get listDefault => 'ડિફોલ્ટ';
+
+  @override
+  String get listColorRed => 'લાલ';
+
+  @override
+  String get listColorTeal => 'વાદળી-લીલો';
+
+  @override
+  String get listColorAmber => 'એમ્બર';
+
+  @override
+  String get listColorPink => 'ગુલાબી';
+
+  @override
+  String get listColorIndigo => 'ઇન્ડિગો';
 
   @override
   String get save => 'સાચવો';
@@ -583,68 +586,6 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo ખૂલે ત્યારે અથવા તમારી યાદીઓ બદલાય ત્યારે વિજેટ અપડેટ થાય છે.';
-
-  @override
-  String get repeat => 'પુનરાવર્તન';
-
-  @override
-  String get repeatEvery => 'દર';
-
-  @override
-  String get repeatDaily => 'દૈનિક';
-
-  @override
-  String get repeatWeekly => 'સાપ્તાહિક';
-
-  @override
-  String get repeatMonthly => 'માસિક';
-
-  @override
-  String get repeatYearly => 'વાર્ષિક';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'દર $count દિવસે',
-      one: 'દરરોજ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'દર $count અઠવાડિયે',
-      one: 'દર અઠવાડિયે',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'દર $count મહિને',
-      one: 'દર મહિને',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'દર $count વર્ષે',
-      one: 'દર વર્ષે',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'શું નવું છે';

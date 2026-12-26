@@ -21,6 +21,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cancel => 'ביטול';
 
   @override
+  String get edit => 'עריכה';
+
+  @override
   String get rename => 'שנה שם';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'העבר פריטים שהושלמו לארכיון';
+  String get cleanCompleted => 'נקה פריטים';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'לא הושלם: $title';
   }
-
-  @override
-  String get reorderList => 'סדר מחדש את הרשימה';
 
   @override
   String get pinnedList => 'רשימה מוצמדת';
@@ -325,9 +325,6 @@ class AppLocalizationsHe extends AppLocalizations {
       'הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.';
 
   @override
-  String get exportCalendar => 'ייצוא יומן';
-
-  @override
   String get exportCsv => 'ייצוא CSV';
 
   @override
@@ -451,13 +448,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dueDate => 'תאריך יעד';
 
   @override
-  String get dueTime => 'שעת יעד';
-
-  @override
   String get clearDueDate => 'נקה תאריך יעד';
-
-  @override
-  String get sortByDueDate => 'מיון לפי תאריך יעד';
 
   @override
   String get showArchived => 'הצג פריטים בארכיון';
@@ -512,13 +503,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo יכול להזכיר לך כשמגיע הזמן של פריט עם שעה. התזכורות נשארות במכשיר הזה.';
+      'Pandoo יכול להזכיר לך כשמגיע הזמן של רשימה עם שעה. התזכורות נשארות במכשיר הזה.';
 
   @override
   String get notificationPermissionAction => 'הפעל התראות';
 
   @override
-  String get agendaTitle => 'היום ובהמשך';
+  String get agendaTitle => 'סדר יום';
 
   @override
   String get todayTab => 'היום';
@@ -539,13 +530,25 @@ class AppLocalizationsHe extends AppLocalizations {
   String get customizeList => 'התאמת רשימה';
 
   @override
-  String get listIcon => 'סמל';
-
-  @override
   String get listColor => 'צבע';
 
   @override
   String get listDefault => 'ברירת מחדל';
+
+  @override
+  String get listColorRed => 'אדום';
+
+  @override
+  String get listColorTeal => 'ירוק-כחול';
+
+  @override
+  String get listColorAmber => 'ענבר';
+
+  @override
+  String get listColorPink => 'ורוד';
+
+  @override
+  String get listColorIndigo => 'אינדיגו';
 
   @override
   String get save => 'שמור';
@@ -582,68 +585,6 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'הווידג\'ט מתעדכן כשפותחים את Pandoo או כשהרשימות משתנות.';
-
-  @override
-  String get repeat => 'חזרה';
-
-  @override
-  String get repeatEvery => 'כל';
-
-  @override
-  String get repeatDaily => 'יומי';
-
-  @override
-  String get repeatWeekly => 'שבועי';
-
-  @override
-  String get repeatMonthly => 'חודשי';
-
-  @override
-  String get repeatYearly => 'שנתי';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count ימים',
-      one: 'כל יום',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count שבועות',
-      one: 'כל שבוע',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count חודשים',
-      one: 'כל חודש',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count שנים',
-      one: 'כל שנה',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'מה חדש';

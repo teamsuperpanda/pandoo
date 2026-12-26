@@ -21,6 +21,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cancel => 'ሰርዝ';
 
   @override
+  String get edit => 'አርትዕ';
+
+  @override
   String get rename => 'እንደገና ሰይም';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'የተጠናቀቁ ንጥሎችን አስቀምጥ';
+  String get cleanCompleted => 'ንጥሎችን አጽዳ';
 
   @override
   String get cleanConfirmation => 'ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን አስቀምጥ?';
@@ -117,9 +120,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'አልተጠናቀቀም: $title';
   }
-
-  @override
-  String get reorderList => 'ዝርዝሩን እንደገና አስተካክል';
 
   @override
   String get pinnedList => 'የተሰካ ዝርዝር';
@@ -323,9 +323,6 @@ class AppLocalizationsAm extends AppLocalizations {
       'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
 
   @override
-  String get exportCalendar => 'የቀን መቁጠሪያ ላክ';
-
-  @override
   String get exportCsv => 'CSV ላክ';
 
   @override
@@ -448,13 +445,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dueDate => 'የመጨረሻ ቀን';
 
   @override
-  String get dueTime => 'የመጨረሻ ሰዓት';
-
-  @override
   String get clearDueDate => 'የመጨረሻ ቀን አጽዳ';
-
-  @override
-  String get sortByDueDate => 'በመጨረሻ ቀን ደርድር';
 
   @override
   String get showArchived => 'የተቀመጡ አሳይ';
@@ -509,13 +500,13 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo የመጨረሻ ሰዓት ያለው ንጥል ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።';
+      'Pandoo የመጨረሻ ሰዓት ያለው ዝርዝር ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።';
 
   @override
   String get notificationPermissionAction => 'ማሳወቂያዎችን አብራ';
 
   @override
-  String get agendaTitle => 'ዛሬ እና መጪ';
+  String get agendaTitle => 'አጀንዳ';
 
   @override
   String get todayTab => 'ዛሬ';
@@ -536,13 +527,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get customizeList => 'ዝርዝሩን አብጅ';
 
   @override
-  String get listIcon => 'አዶ';
-
-  @override
   String get listColor => 'ቀለም';
 
   @override
   String get listDefault => 'ነባሪ';
+
+  @override
+  String get listColorRed => 'ቀይ';
+
+  @override
+  String get listColorTeal => 'ሰማያዊ አረንጓዴ';
+
+  @override
+  String get listColorAmber => 'አምበር';
+
+  @override
+  String get listColorPink => 'ሮዝ';
+
+  @override
+  String get listColorIndigo => 'ኢንዲጎ';
 
   @override
   String get save => 'አስቀምጥ';
@@ -578,68 +581,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get widgetSourceHint => 'ዊጄቱ Pandoo ሲከፈት ወይም ዝርዝሮችዎ ሲቀየሩ ይዘምናል።';
-
-  @override
-  String get repeat => 'ድገም';
-
-  @override
-  String get repeatEvery => 'በየ';
-
-  @override
-  String get repeatDaily => 'ዕለታዊ';
-
-  @override
-  String get repeatWeekly => 'ሳምንታዊ';
-
-  @override
-  String get repeatMonthly => 'ወርሃዊ';
-
-  @override
-  String get repeatYearly => 'ዓመታዊ';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ቀናት',
-      one: 'በየቀኑ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ሳምንታት',
-      one: 'በየሳምንቱ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ወራት',
-      one: 'በየወሩ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ዓመታት',
-      one: 'በየዓመቱ',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'ምን አዲስ ነው';

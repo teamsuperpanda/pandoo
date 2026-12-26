@@ -6,22 +6,22 @@ import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/core/os_intent.dart';
 import 'package:pandoo/models/list_model.dart';
 
-TodoItem _item(
-  String text, {
-  DateTime? dueDate,
-  bool isCompleted = false,
-  bool hasDueTime = false,
-  int order = 0,
-}) => TodoItem(
-  text: text,
-  dueDate: dueDate,
-  isCompleted: isCompleted,
-  hasDueTime: hasDueTime,
-  order: order,
-);
+TodoItem _item(String text, {bool isCompleted = false, int order = 0}) =>
+    TodoItem(text: text, isCompleted: isCompleted, order: order);
 
-ListModel _list(String name, List<TodoItem> items, {int order = 0}) =>
-    ListModel(name: name, order: order, items: items);
+ListModel _list(
+  String name,
+  List<TodoItem> items, {
+  int order = 0,
+  DateTime? dueDate,
+  bool hasDueTime = false,
+}) => ListModel(
+  name: name,
+  order: order,
+  items: items,
+  dueDate: dueDate,
+  hasDueTime: hasDueTime,
+);
 
 void main() {
   group('intent links', () {
@@ -86,15 +86,15 @@ void main() {
 
     test('lists the open items due today with their list name', () {
       final lists = [
-        _list('Work', [
-          _item('Send the report', dueDate: today, hasDueTime: true),
-          _item('Plan the week', dueDate: tomorrow),
-          _item('Done already', dueDate: today, isCompleted: true),
-        ]),
-        _list('Shopping List', [
-          _item('Milk', dueDate: today),
-          _item('No date'),
-        ]),
+        _list(
+          'Work',
+          [_item('Send the report'), _item('Done already', isCompleted: true)],
+          dueDate: DateTime(2026, 12, 11, 9),
+          hasDueTime: true,
+        ),
+        _list('Shopping List', [_item('Milk')], dueDate: today),
+        _list('Undated', [_item('No date')]),
+        _list('Tomorrow', [_item('Plan the week')], dueDate: tomorrow),
       ];
 
       expect(
@@ -105,7 +105,7 @@ void main() {
 
     test('is empty when nothing is due today', () {
       final lists = [
-        _list('Work', [_item('Plan the week', dueDate: tomorrow)]),
+        _list('Work', [_item('Plan the week')], dueDate: tomorrow),
       ];
 
       expect(todaySummary(lists, now), isEmpty);
@@ -115,7 +115,7 @@ void main() {
   group('buildTodaySnapshot', () {
     test('stamps the local date before the item lines', () {
       final lists = [
-        _list('Shopping', [_item('Milk', dueDate: DateTime(2026, 12, 11))]),
+        _list('Shopping', [_item('Milk')], dueDate: DateTime(2026, 12, 11)),
       ];
 
       expect(

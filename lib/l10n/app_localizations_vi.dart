@@ -21,6 +21,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cancel => 'Hủy';
 
   @override
+  String get edit => 'Chỉnh sửa';
+
+  @override
   String get rename => 'Đổi Tên';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Lưu trữ Mục Đã Hoàn Thành';
+  String get cleanCompleted => 'Làm sạch Mục';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Chưa hoàn thành: $title';
   }
-
-  @override
-  String get reorderList => 'Sắp xếp lại danh sách';
 
   @override
   String get pinnedList => 'Danh sách đã ghim';
@@ -324,9 +324,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
 
   @override
-  String get exportCalendar => 'Xuất lịch';
-
-  @override
   String get exportCsv => 'Xuất CSV';
 
   @override
@@ -451,13 +448,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dueDate => 'Ngày đến hạn';
 
   @override
-  String get dueTime => 'Giờ đến hạn';
-
-  @override
   String get clearDueDate => 'Xóa ngày đến hạn';
-
-  @override
-  String get sortByDueDate => 'Sắp xếp theo ngày đến hạn';
 
   @override
   String get showArchived => 'Hiển thị mục đã lưu trữ';
@@ -512,13 +503,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo có thể nhắc bạn khi đến giờ của một mục có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.';
+      'Pandoo có thể nhắc bạn khi đến giờ của một danh sách có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.';
 
   @override
   String get notificationPermissionAction => 'Bật thông báo';
 
   @override
-  String get agendaTitle => 'Hôm nay và sắp tới';
+  String get agendaTitle => 'Lịch';
 
   @override
   String get todayTab => 'Hôm nay';
@@ -539,13 +530,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get customizeList => 'Tùy chỉnh danh sách';
 
   @override
-  String get listIcon => 'Biểu tượng';
-
-  @override
   String get listColor => 'Màu';
 
   @override
   String get listDefault => 'Mặc định';
+
+  @override
+  String get listColorRed => 'Đỏ';
+
+  @override
+  String get listColorTeal => 'Xanh lam lục';
+
+  @override
+  String get listColorAmber => 'Hổ phách';
+
+  @override
+  String get listColorPink => 'Hồng';
+
+  @override
+  String get listColorIndigo => 'Chàm';
 
   @override
   String get save => 'Lưu';
@@ -582,68 +585,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Tiện ích cập nhật khi Pandoo mở hoặc danh sách của bạn thay đổi.';
-
-  @override
-  String get repeat => 'Lặp lại';
-
-  @override
-  String get repeatEvery => 'Mỗi';
-
-  @override
-  String get repeatDaily => 'Hàng ngày';
-
-  @override
-  String get repeatWeekly => 'Hàng tuần';
-
-  @override
-  String get repeatMonthly => 'Hàng tháng';
-
-  @override
-  String get repeatYearly => 'Hàng năm';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count ngày',
-      one: 'Hàng ngày',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count tuần',
-      one: 'Hàng tuần',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count tháng',
-      one: 'Hàng tháng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count năm',
-      one: 'Hàng năm',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Có gì mới';

@@ -6,7 +6,6 @@ import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pandoo/core/due_date.dart';
-import 'package:pandoo/core/recurrence.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/l10n/language_options.dart';
@@ -19,8 +18,9 @@ import 'package:share_plus/share_plus.dart';
 /// Version of the backup document format, not of the Hive schema.
 ///
 /// Bump this when a backup field is added, renamed or removed, and keep
-/// [parseBackup] able to read the previous version.
-const int backupSchemaVersion = 11;
+/// [parseBackup] able to read the previous version. Version 13 removed the
+/// list `icon` field; a legacy `icon` key is ignored on import.
+const int backupSchemaVersion = 13;
 
 /// Marks the JSON wrapper of a password-protected backup.
 const String encryptedBackupFormat = 'pandoo-encrypted-backup';
@@ -73,8 +73,9 @@ Map<String, Object?> buildBackupDocument({
           'name': list.name,
           'order': list.order,
           'pinned': list.pinned,
-          'icon': list.icon,
           'color': list.color,
+          'dueDate': serializeDueDate(list.dueDate, hasTime: list.hasDueTime),
+          'hasDueTime': list.hasDueTime,
           'items': [
             for (final item in list.items)
               <String, Object?>{
@@ -83,18 +84,11 @@ Map<String, Object?> buildBackupDocument({
                 'isCompleted': item.isCompleted,
                 'isArchived': item.isArchived,
                 'completedAt': item.completedAt?.toUtc().toIso8601String(),
-                'dueDate': serializeDueDate(
-                  item.dueDate,
-                  hasTime: item.hasDueTime,
-                ),
-                'hasDueTime': item.hasDueTime,
                 'priority': item.priority.name,
                 'note': item.note,
                 'order': item.order,
                 'tags': item.tags,
                 'parentId': item.parentId,
-                'repeat': item.recurrence.name,
-                'repeatInterval': item.recurrenceInterval,
               },
           ],
         },
@@ -465,12 +459,16 @@ ListModel _listFromJson(Map<String, Object?> json) {
   if (itemsRaw is! List) {
     throw const FormatException('Backup list items must be a list');
   }
+  final dueDate = _optionalDate(json['dueDate'], 'Backup list dueDate');
   return ListModel(
     name: name,
     order: order,
     pinned: pinned,
-    icon: _optionalIcon(json['icon']),
     color: _optionalColor(json['color']),
+    dueDate: dueDate,
+    hasDueTime:
+        dueDate != null &&
+        _optionalBool(json['hasDueTime'], 'Backup list hasDueTime'),
     items: [
       // A backup written before items carried an order keeps its sequence.
       for (final (index, entry) in itemsRaw.indexed)
@@ -500,17 +498,12 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     );
   }
   final completedAtRaw = json['completedAt'];
-  final recurrence = isCompleted
-      ? RecurrenceFrequency.none
-      : _optionalRecurrence(json['repeat'], 'Backup item repeat');
   return TodoItem(
     id: _asString(json['id'], 'item id'),
     text: text,
     isCompleted: isCompleted,
     isArchived: _optionalBool(json['isArchived'], 'Backup item isArchived'),
     completedAt: _optionalDate(completedAtRaw, 'Backup item completedAt'),
-    dueDate: _optionalDate(json['dueDate'], 'Backup item dueDate'),
-    hasDueTime: _optionalBool(json['hasDueTime'], 'Backup item hasDueTime'),
     priorityIndex: _optionalPriority(
       json['priority'],
       'Backup item priority',
@@ -519,11 +512,6 @@ TodoItem _itemFromJson(Map<String, Object?> json, {int fallbackOrder = 0}) {
     order: _optionalInt(json['order'], 'Backup item order') ?? fallbackOrder,
     tags: normalizeTags(_optionalStrings(json['tags'], 'Backup item tags')),
     parentId: _optionalParentId(json['parentId']),
-    recurrenceIndex: recurrence.index,
-    recurrenceInterval:
-        (_optionalInt(json['repeatInterval'], 'Backup item repeatInterval') ??
-                1)
-            .clamp(1, maxRecurrenceInterval),
   );
 }
 
@@ -579,36 +567,8 @@ ItemPriority _optionalPriority(Object? value, String field) {
       (throw FormatException('$field is not a known priority: $value'));
 }
 
-/// A record written before repeats existed has no field, which reads as
-/// [RecurrenceFrequency.none].
-RecurrenceFrequency _optionalRecurrence(Object? value, String field) {
-  if (value == null) return RecurrenceFrequency.none;
-  if (value is! String) throw FormatException('$field must be text');
-  return RecurrenceFrequency.values.asNameMap()[value] ??
-      (throw FormatException('$field is not a known repeat: $value'));
-}
-
-/// A backup written before lists carried an icon has no field, which reads as
-/// the default look. Anything longer than an icon key or a few emoji is
-/// refused rather than stored.
-String? _optionalIcon(Object? value) {
-  if (value == null) return null;
-  if (value is! String) {
-    throw const FormatException('Backup list icon must be text');
-  }
-  final trimmed = value.trim();
-  if (trimmed.isEmpty) return null;
-  if (trimmed.length > ListModel.maxIconLength) {
-    throw const FormatException(
-      'Backup list icon is longer than '
-      '${ListModel.maxIconLength} characters',
-    );
-  }
-  return trimmed;
-}
-
 /// A backup written before lists carried a colour has no field, which reads as
-/// the theme primary.
+/// the default card. A legacy `icon` key is ignored like other retired keys.
 int? _optionalColor(Object? value) {
   if (value == null) return null;
   if (value is! int) {

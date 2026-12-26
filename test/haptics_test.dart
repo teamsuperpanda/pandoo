@@ -110,11 +110,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.tap(find.byKey(const Key('detailOverflowButton')));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
-      );
+      await tester.tap(find.widgetWithText(PopupMenuItem<void>, 'Clean Items'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'Archive'));
       await tester.pumpAndSettle();
@@ -130,7 +128,6 @@ void main() {
             body: ListCard(
               title: 'Shopping',
               itemCount: 0,
-              index: 0,
               pinned: false,
               onTap: () {},
               onDelete: () {},

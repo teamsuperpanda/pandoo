@@ -21,6 +21,9 @@ class AppLocalizationsMn extends AppLocalizations {
   String get cancel => 'Цуцлах';
 
   @override
+  String get edit => 'Засах';
+
+  @override
   String get rename => 'Нэр Өөрчлөх';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Дууссан Зүйлсийг Архивлах';
+  String get cleanCompleted => 'Зүйлсийг Цэвэрлэх';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsMn extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Дуусаагүй: $title';
   }
-
-  @override
-  String get reorderList => 'Жагсаалтын дарааллыг өөрчлөх';
 
   @override
   String get pinnedList => 'Бэхэлсэн жагсаалт';
@@ -327,9 +327,6 @@ class AppLocalizationsMn extends AppLocalizations {
       'Импорт амжилтгүй болж, өмнөх жагсаалтуудыг сэргээж чадсангүй. Pandoo энэ импортын өмнө хадгалсан нөөц хуулбарыг импортлоно уу.';
 
   @override
-  String get exportCalendar => 'Календарь экспортлох';
-
-  @override
   String get exportCsv => 'CSV экспортлох';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get dueDate => 'Хугацаа';
 
   @override
-  String get dueTime => 'Хугацааны цаг';
-
-  @override
   String get clearDueDate => 'Хугацааг арилгах';
-
-  @override
-  String get sortByDueDate => 'Хугацаагаар эрэмбэлэх';
 
   @override
   String get showArchived => 'Архивласануудыг харуулах';
@@ -516,13 +507,13 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Цагтай зүйлийн цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.';
+      'Цагтай жагсаалтын цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.';
 
   @override
   String get notificationPermissionAction => 'Мэдэгдэл асаах';
 
   @override
-  String get agendaTitle => 'Өнөөдөр ба дараагийн';
+  String get agendaTitle => 'Хөтөлбөр';
 
   @override
   String get todayTab => 'Өнөөдөр';
@@ -543,13 +534,25 @@ class AppLocalizationsMn extends AppLocalizations {
   String get customizeList => 'Жагсаалтыг тохируулах';
 
   @override
-  String get listIcon => 'Дүрс';
-
-  @override
   String get listColor => 'Өнгө';
 
   @override
   String get listDefault => 'Өгөгдмөл';
+
+  @override
+  String get listColorRed => 'Улаан';
+
+  @override
+  String get listColorTeal => 'Хөх-ногоон';
+
+  @override
+  String get listColorAmber => 'Хув';
+
+  @override
+  String get listColorPink => 'Ягаан';
+
+  @override
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Хадгалах';
@@ -586,68 +589,6 @@ class AppLocalizationsMn extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo нээгдэх эсвэл таны жагсаалт өөрчлөгдөх үед виджет шинэчлэгдэнэ.';
-
-  @override
-  String get repeat => 'Давтах';
-
-  @override
-  String get repeatEvery => 'Тутам';
-
-  @override
-  String get repeatDaily => 'Өдөр бүр';
-
-  @override
-  String get repeatWeekly => 'Долоо хоног бүр';
-
-  @override
-  String get repeatMonthly => 'Сар бүр';
-
-  @override
-  String get repeatYearly => 'Жил бүр';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count өдөр тутам',
-      one: 'Өдөр бүр',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count долоо хоног тутам',
-      one: 'Долоо хоног бүр',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count сар тутам',
-      one: 'Сар бүр',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count жил тутам',
-      one: 'Жил бүр',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Шинэ зүйл';

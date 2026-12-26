@@ -21,6 +21,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cancel => 'Zrušit';
 
   @override
+  String get edit => 'Upravit';
+
+  @override
   String get rename => 'Přejmenovat';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archivovat Dokončené Položky';
+  String get cleanCompleted => 'Vyčistit Položky';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nedokončeno: $title';
   }
-
-  @override
-  String get reorderList => 'Změnit pořadí seznamu';
 
   @override
   String get pinnedList => 'Připnutý seznam';
@@ -328,9 +328,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Import se nezdařil a předchozí seznamy nešlo obnovit. Importujte zálohu, kterou Pandoo uložil před tímto importem.';
 
   @override
-  String get exportCalendar => 'Exportovat kalendář';
-
-  @override
   String get exportCsv => 'Exportovat CSV';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dueDate => 'Termín';
 
   @override
-  String get dueTime => 'Čas termínu';
-
-  @override
   String get clearDueDate => 'Vymazat termín';
-
-  @override
-  String get sortByDueDate => 'Seřadit podle termínu';
 
   @override
   String get showArchived => 'Zobrazit archivované';
@@ -518,13 +509,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo vám může připomenout, až nastane čas položky s termínem. Připomínky zůstávají v tomto zařízení.';
+      'Pandoo vám může připomenout, až nastane čas seznamu s termínem. Připomínky zůstávají v tomto zařízení.';
 
   @override
   String get notificationPermissionAction => 'Zapnout oznámení';
 
   @override
-  String get agendaTitle => 'Dnes a nadcházející';
+  String get agendaTitle => 'Plán';
 
   @override
   String get todayTab => 'Dnes';
@@ -545,13 +536,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get customizeList => 'Přizpůsobit seznam';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Barva';
 
   @override
   String get listDefault => 'Výchozí';
+
+  @override
+  String get listColorRed => 'Červená';
+
+  @override
+  String get listColorTeal => 'Modrozelená';
+
+  @override
+  String get listColorAmber => 'Jantarová';
+
+  @override
+  String get listColorPink => 'Růžová';
+
+  @override
+  String get listColorIndigo => 'Indigová';
 
   @override
   String get save => 'Uložit';
@@ -588,68 +591,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widget se aktualizuje, když se Pandoo otevře nebo když se změní vaše seznamy.';
-
-  @override
-  String get repeat => 'Opakování';
-
-  @override
-  String get repeatEvery => 'Každý';
-
-  @override
-  String get repeatDaily => 'Denně';
-
-  @override
-  String get repeatWeekly => 'Týdně';
-
-  @override
-  String get repeatMonthly => 'Měsíčně';
-
-  @override
-  String get repeatYearly => 'Ročně';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count dní',
-      one: 'Každý den',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count týdnů',
-      one: 'Každý týden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count měsíců',
-      one: 'Každý měsíc',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count let',
-      one: 'Každý rok',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Co je nového';

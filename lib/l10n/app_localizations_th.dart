@@ -21,6 +21,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cancel => 'ยกเลิก';
 
   @override
+  String get edit => 'แก้ไข';
+
+  @override
   String get rename => 'เปลี่ยนชื่อ';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'เก็บถาวรรายการที่เสร็จสิ้น';
+  String get cleanCompleted => 'ทำความสะอาดรายการ';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'ยังไม่เสร็จ: $title';
   }
-
-  @override
-  String get reorderList => 'จัดลำดับรายการใหม่';
 
   @override
   String get pinnedList => 'รายการที่ปักหมุด';
@@ -325,9 +325,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'การนำเข้าล้มเหลวและไม่สามารถกู้คืนรายการก่อนหน้าได้ นำเข้าข้อมูลสำรองที่ Pandoo บันทึกไว้ก่อนการนำเข้านี้';
 
   @override
-  String get exportCalendar => 'ส่งออกปฏิทิน';
-
-  @override
   String get exportCsv => 'ส่งออก CSV';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dueDate => 'กำหนดส่ง';
 
   @override
-  String get dueTime => 'เวลากำหนดส่ง';
-
-  @override
   String get clearDueDate => 'ล้างกำหนดส่ง';
-
-  @override
-  String get sortByDueDate => 'เรียงตามกำหนดส่ง';
 
   @override
   String get showArchived => 'แสดงรายการที่เก็บถาวร';
@@ -513,13 +504,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo สามารถเตือนคุณเมื่อถึงเวลาของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
+      'Pandoo สามารถเตือนคุณเมื่อถึงเวลาครบกำหนดของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
 
   @override
   String get notificationPermissionAction => 'เปิดการแจ้งเตือน';
 
   @override
-  String get agendaTitle => 'วันนี้และกำลังจะมาถึง';
+  String get agendaTitle => 'กำหนดการ';
 
   @override
   String get todayTab => 'วันนี้';
@@ -540,13 +531,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String get customizeList => 'ปรับแต่งรายการ';
 
   @override
-  String get listIcon => 'ไอคอน';
-
-  @override
   String get listColor => 'สี';
 
   @override
   String get listDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get listColorRed => 'แดง';
+
+  @override
+  String get listColorTeal => 'เขียวน้ำเงิน';
+
+  @override
+  String get listColorAmber => 'อำพัน';
+
+  @override
+  String get listColorPink => 'ชมพู';
+
+  @override
+  String get listColorIndigo => 'คราม';
 
   @override
   String get save => 'บันทึก';
@@ -583,68 +586,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'วิดเจ็ตจะอัปเดตเมื่อเปิด Pandoo หรือรายการของคุณเปลี่ยนแปลง';
-
-  @override
-  String get repeat => 'ทำซ้ำ';
-
-  @override
-  String get repeatEvery => 'ทุก';
-
-  @override
-  String get repeatDaily => 'รายวัน';
-
-  @override
-  String get repeatWeekly => 'รายสัปดาห์';
-
-  @override
-  String get repeatMonthly => 'รายเดือน';
-
-  @override
-  String get repeatYearly => 'รายปี';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ทุก $count วัน',
-      one: 'ทุกวัน',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ทุก $count สัปดาห์',
-      one: 'ทุกสัปดาห์',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ทุก $count เดือน',
-      one: 'ทุกเดือน',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ทุก $count ปี',
-      one: 'ทุกปี',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'มีอะไรใหม่';

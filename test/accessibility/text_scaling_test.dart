@@ -48,11 +48,11 @@ ListModel _groceries() {
   return MockBox.createMockList(
     _listName,
     0,
+    dueDate: today,
+    hasDueTime: true,
     items: [
       TodoItem(
         text: _milk,
-        dueDate: today,
-        hasDueTime: true,
         priorityIndex: ItemPriority.high.index,
         tags: const ['dairy', 'weekly shop'],
         note: 'Two litres, the carton with the blue lid',
@@ -157,7 +157,19 @@ void main() {
       ]);
 
       await _pumpPhone(tester, const DetailScreen(listTitle: 'Work'));
-      await tester.tap(find.text('Call back'));
+      final tile = find
+          .ancestor(of: find.text('Call back'), matching: find.byType(ListTile))
+          .first;
+      await tester.tap(
+        find.descendant(
+          of: tile,
+          matching: find.byWidgetPredicate(
+            (widget) => widget is PopupMenuButton<String>,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PopupMenuItem<String>, 'Edit'));
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.close), findsOneWidget);

@@ -21,6 +21,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cancel => 'Annuleren';
 
   @override
+  String get edit => 'Bewerken';
+
+  @override
   String get rename => 'Hernoemen';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Voltooide Items Archiveren';
+  String get cleanCompleted => 'Items Opruimen';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Niet voltooid: $title';
   }
-
-  @override
-  String get reorderList => 'Lijst herordenen';
 
   @override
   String get pinnedList => 'Vastgezette lijst';
@@ -329,9 +329,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'De import is mislukt en je eerdere lijsten konden niet worden hersteld. Importeer de back-up die Pandoo vóór deze import heeft opgeslagen.';
 
   @override
-  String get exportCalendar => 'Agenda exporteren';
-
-  @override
   String get exportCsv => 'CSV exporteren';
 
   @override
@@ -458,13 +455,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dueDate => 'Vervaldatum';
 
   @override
-  String get dueTime => 'Vervaltijd';
-
-  @override
   String get clearDueDate => 'Vervaldatum wissen';
-
-  @override
-  String get sortByDueDate => 'Sorteren op vervaldatum';
 
   @override
   String get showArchived => 'Gearchiveerde tonen';
@@ -520,13 +511,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan je eraan herinneren wanneer een item met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.';
+      'Pandoo kan je eraan herinneren wanneer een lijst met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.';
 
   @override
   String get notificationPermissionAction => 'Meldingen inschakelen';
 
   @override
-  String get agendaTitle => 'Vandaag en binnenkort';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Vandaag';
@@ -547,13 +538,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get customizeList => 'Lijst aanpassen';
 
   @override
-  String get listIcon => 'Pictogram';
-
-  @override
   String get listColor => 'Kleur';
 
   @override
   String get listDefault => 'Standaard';
+
+  @override
+  String get listColorRed => 'Rood';
+
+  @override
+  String get listColorTeal => 'Blauwgroen';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Roze';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Opslaan';
@@ -590,68 +593,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'De widget wordt bijgewerkt wanneer Pandoo wordt geopend of je lijsten veranderen.';
-
-  @override
-  String get repeat => 'Herhalen';
-
-  @override
-  String get repeatEvery => 'Elke';
-
-  @override
-  String get repeatDaily => 'Dagelijks';
-
-  @override
-  String get repeatWeekly => 'Wekelijks';
-
-  @override
-  String get repeatMonthly => 'Maandelijks';
-
-  @override
-  String get repeatYearly => 'Jaarlijks';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count dagen',
-      one: 'Elke dag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count weken',
-      one: 'Elke week',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count maanden',
-      one: 'Elke maand',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count jaar',
-      one: 'Elk jaar',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Wat is er nieuw';

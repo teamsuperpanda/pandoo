@@ -21,6 +21,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cancel => 'キャンセル';
 
   @override
+  String get edit => '編集';
+
+  @override
   String get rename => '名前を変更';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '完了したアイテムをアーカイブ';
+  String get cleanCompleted => 'アイテムを整理';
 
   @override
   String get cleanConfirmation => 'このリストから完了したアイテムをすべてアーカイブしますか？';
@@ -117,9 +120,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return '未完了：$title';
   }
-
-  @override
-  String get reorderList => 'リストを並べ替え';
 
   @override
   String get pinnedList => 'ピン留めしたリスト';
@@ -322,9 +322,6 @@ class AppLocalizationsJa extends AppLocalizations {
       '読み込みに失敗し、以前のリストを復元できませんでした。この読み込みの前に Pandoo が保存したバックアップを読み込んでください。';
 
   @override
-  String get exportCalendar => 'カレンダーをエクスポート';
-
-  @override
   String get exportCsv => 'CSV をエクスポート';
 
   @override
@@ -446,13 +443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dueDate => '期日';
 
   @override
-  String get dueTime => '期日の時刻';
-
-  @override
   String get clearDueDate => '期日をクリア';
-
-  @override
-  String get sortByDueDate => '期日で並べ替え';
 
   @override
   String get showArchived => 'アーカイブ済みを表示';
@@ -507,13 +498,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      '時刻付きの項目の時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。';
+      '時刻付きのリストの時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。';
 
   @override
   String get notificationPermissionAction => '通知をオンにする';
 
   @override
-  String get agendaTitle => '今日と今後';
+  String get agendaTitle => '予定表';
 
   @override
   String get todayTab => '今日';
@@ -534,13 +525,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get customizeList => 'リストをカスタマイズ';
 
   @override
-  String get listIcon => 'アイコン';
-
-  @override
   String get listColor => '色';
 
   @override
   String get listDefault => 'デフォルト';
+
+  @override
+  String get listColorRed => '赤';
+
+  @override
+  String get listColorTeal => '青緑';
+
+  @override
+  String get listColorAmber => '琥珀色';
+
+  @override
+  String get listColorPink => 'ピンク';
+
+  @override
+  String get listColorIndigo => '藍色';
 
   @override
   String get save => '保存';
@@ -576,68 +579,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get widgetSourceHint => 'ウィジェットは Pandoo を開いたとき、またはリストが変更されたときに更新されます。';
-
-  @override
-  String get repeat => '繰り返し';
-
-  @override
-  String get repeatEvery => '間隔';
-
-  @override
-  String get repeatDaily => '毎日';
-
-  @override
-  String get repeatWeekly => '毎週';
-
-  @override
-  String get repeatMonthly => '毎月';
-
-  @override
-  String get repeatYearly => '毎年';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 日ごと',
-      one: '毎日',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 週間ごと',
-      one: '毎週',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count か月ごと',
-      one: '毎月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 年ごと',
-      one: '毎年',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => '新着情報';

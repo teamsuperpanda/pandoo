@@ -21,6 +21,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get cancel => 'Annuller';
 
   @override
+  String get edit => 'Rediger';
+
+  @override
   String get rename => 'Omdøb';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arkiver Færdige Elementer';
+  String get cleanCompleted => 'Ryd Elementer';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Ikke fuldført: $title';
   }
-
-  @override
-  String get reorderList => 'Omarrangér liste';
 
   @override
   String get pinnedList => 'Fastgjort liste';
@@ -326,9 +326,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Importen mislykkedes, og dine tidligere lister kunne ikke gendannes. Importér den sikkerhedskopi, som Pandoo gemte før denne import.';
 
   @override
-  String get exportCalendar => 'Eksportér kalender';
-
-  @override
   String get exportCsv => 'Eksporter CSV';
 
   @override
@@ -453,13 +450,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get dueDate => 'Forfaldsdato';
 
   @override
-  String get dueTime => 'Forfaldstid';
-
-  @override
   String get clearDueDate => 'Ryd forfaldsdato';
-
-  @override
-  String get sortByDueDate => 'Sortér efter forfaldsdato';
 
   @override
   String get showArchived => 'Vis arkiverede';
@@ -515,13 +506,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan minde dig om, når tiden for et element med et klokkeslæt kommer. Påmindelser bliver på denne enhed.';
+      'Pandoo kan minde dig om, når tiden for en liste med et klokkeslæt kommer. Påmindelser bliver på denne enhed.';
 
   @override
   String get notificationPermissionAction => 'Slå notifikationer til';
 
   @override
-  String get agendaTitle => 'I dag og kommende';
+  String get agendaTitle => 'Dagsorden';
 
   @override
   String get todayTab => 'I dag';
@@ -542,13 +533,25 @@ class AppLocalizationsDa extends AppLocalizations {
   String get customizeList => 'Tilpas liste';
 
   @override
-  String get listIcon => 'Ikon';
-
-  @override
   String get listColor => 'Farve';
 
   @override
   String get listDefault => 'Standard';
+
+  @override
+  String get listColorRed => 'Rød';
+
+  @override
+  String get listColorTeal => 'Blågrøn';
+
+  @override
+  String get listColorAmber => 'Ravgul';
+
+  @override
+  String get listColorPink => 'Lyserød';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Gem';
@@ -585,68 +588,6 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widgetten opdateres, når Pandoo åbnes, eller dine lister ændres.';
-
-  @override
-  String get repeat => 'Gentag';
-
-  @override
-  String get repeatEvery => 'Hver';
-
-  @override
-  String get repeatDaily => 'Dagligt';
-
-  @override
-  String get repeatWeekly => 'Ugentligt';
-
-  @override
-  String get repeatMonthly => 'Månedligt';
-
-  @override
-  String get repeatYearly => 'Årligt';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hver $count dage',
-      one: 'Hver dag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hver $count uger',
-      one: 'Hver uge',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hver $count måneder',
-      one: 'Hver måned',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hvert $count år',
-      one: 'Hvert år',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Hvad er nyt';

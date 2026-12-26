@@ -21,6 +21,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get cancel => 'Бас Тарту';
 
   @override
+  String get edit => 'Өңдеу';
+
+  @override
   String get rename => 'Атын Өзгерту';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Аяқталған Элементтерді Мұрағаттау';
+  String get cleanCompleted => 'Элементтерді Тазалау';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Аяқталмады: $title';
   }
-
-  @override
-  String get reorderList => 'Тізімнің ретін өзгерту';
 
   @override
   String get pinnedList => 'Бекітілген тізім';
@@ -327,9 +327,6 @@ class AppLocalizationsKk extends AppLocalizations {
       'Импорт сәтсіз аяқталды және алдыңғы тізімдеріңізді қалпына келтіру мүмкін болмады. Pandoo осы импорттан бұрын сақтаған сақтық көшірмені импорттаңыз.';
 
   @override
-  String get exportCalendar => 'Күнтізбені экспорттау';
-
-  @override
   String get exportCsv => 'CSV экспорты';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dueDate => 'Мерзімі';
 
   @override
-  String get dueTime => 'Мерзім уақыты';
-
-  @override
   String get clearDueDate => 'Мерзімді тазалау';
-
-  @override
-  String get sortByDueDate => 'Мерзімі бойынша сұрыптау';
 
   @override
   String get showArchived => 'Мұрағатталғандарды көрсету';
@@ -517,13 +508,13 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo уақыты бар элементтің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.';
+      'Pandoo уақыты бар тізімнің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.';
 
   @override
   String get notificationPermissionAction => 'Хабарламаларды қосу';
 
   @override
-  String get agendaTitle => 'Бүгін және алдағы';
+  String get agendaTitle => 'Күн тәртібі';
 
   @override
   String get todayTab => 'Бүгін';
@@ -544,13 +535,25 @@ class AppLocalizationsKk extends AppLocalizations {
   String get customizeList => 'Тізімді теңшеу';
 
   @override
-  String get listIcon => 'Белгіше';
-
-  @override
   String get listColor => 'Түс';
 
   @override
   String get listDefault => 'Әдепкі';
+
+  @override
+  String get listColorRed => 'Қызыл';
+
+  @override
+  String get listColorTeal => 'Көкшіл-жасыл';
+
+  @override
+  String get listColorAmber => 'Кәріптас';
+
+  @override
+  String get listColorPink => 'Қызғылт';
+
+  @override
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Сақтау';
@@ -587,68 +590,6 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Виджет Pandoo ашылғанда немесе тізімдеріңіз өзгергенде жаңарады.';
-
-  @override
-  String get repeat => 'Қайталау';
-
-  @override
-  String get repeatEvery => 'Әр';
-
-  @override
-  String get repeatDaily => 'Күн сайын';
-
-  @override
-  String get repeatWeekly => 'Апта сайын';
-
-  @override
-  String get repeatMonthly => 'Ай сайын';
-
-  @override
-  String get repeatYearly => 'Жыл сайын';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Әр $count күнде',
-      one: 'Күн сайын',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Әр $count аптада',
-      one: 'Апта сайын',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Әр $count айда',
-      one: 'Ай сайын',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Әр $count жылда',
-      one: 'Жыл сайын',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Жаңалықтар';

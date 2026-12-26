@@ -21,6 +21,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cancel => '취소';
 
   @override
+  String get edit => '편집';
+
+  @override
   String get rename => '이름 바꾸기';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '완료된 항목 보관';
+  String get cleanCompleted => '항목 정리';
 
   @override
   String get cleanConfirmation => '이 목록에서 모든 완료된 항목을 보관하시겠습니까?';
@@ -117,9 +120,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return '미완료: $title';
   }
-
-  @override
-  String get reorderList => '목록 순서 변경';
 
   @override
   String get pinnedList => '고정된 목록';
@@ -321,9 +321,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
 
   @override
-  String get exportCalendar => '캘린더 내보내기';
-
-  @override
   String get exportCsv => 'CSV 내보내기';
 
   @override
@@ -445,13 +442,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dueDate => '마감일';
 
   @override
-  String get dueTime => '마감 시간';
-
-  @override
   String get clearDueDate => '마감일 지우기';
-
-  @override
-  String get sortByDueDate => '마감일순 정렬';
 
   @override
   String get showArchived => '보관된 항목 표시';
@@ -506,13 +497,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      '시간이 있는 항목의 시간이 되면 Pandoo가 알려드립니다. 알림은 이 기기에만 저장됩니다.';
+      '시간이 있는 목록의 시간이 되면 Pandoo가 알려드립니다. 알림은 이 기기에만 저장됩니다.';
 
   @override
   String get notificationPermissionAction => '알림 켜기';
 
   @override
-  String get agendaTitle => '오늘 및 예정';
+  String get agendaTitle => '일정';
 
   @override
   String get todayTab => '오늘';
@@ -533,13 +524,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get customizeList => '목록 맞춤설정';
 
   @override
-  String get listIcon => '아이콘';
-
-  @override
   String get listColor => '색상';
 
   @override
   String get listDefault => '기본값';
+
+  @override
+  String get listColorRed => '빨간색';
+
+  @override
+  String get listColorTeal => '청록색';
+
+  @override
+  String get listColorAmber => '호박색';
+
+  @override
+  String get listColorPink => '분홍색';
+
+  @override
+  String get listColorIndigo => '남색';
 
   @override
   String get save => '저장';
@@ -575,68 +578,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get widgetSourceHint => '위젯은 Pandoo를 열거나 목록이 변경될 때 업데이트됩니다.';
-
-  @override
-  String get repeat => '반복';
-
-  @override
-  String get repeatEvery => '매';
-
-  @override
-  String get repeatDaily => '매일';
-
-  @override
-  String get repeatWeekly => '매주';
-
-  @override
-  String get repeatMonthly => '매월';
-
-  @override
-  String get repeatYearly => '매년';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count일마다',
-      one: '매일',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count주마다',
-      one: '매주',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개월마다',
-      one: '매월',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count년마다',
-      one: '매년',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => '새로운 기능';

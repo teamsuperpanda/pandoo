@@ -3,7 +3,6 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
-import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 
 import '../../helpers/widget_wrapper.dart';
 import '../helpers/mock_box.dart';
@@ -27,7 +26,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -53,7 +51,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -73,7 +70,9 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('shows pin icon when pinned', (tester) async {
+    testWidgets('shows pin icon when pinned with spacing before the title', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
@@ -83,7 +82,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: true,
             ),
           ),
@@ -92,9 +90,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.push_pin), findsOneWidget);
+      final pinRect = tester.getRect(find.byIcon(Icons.push_pin));
+      final titleRect = tester.getRect(find.text('Pinned List'));
+      expect(pinRect.right, lessThanOrEqualTo(titleRect.left));
+      expect(titleRect.left - pinRect.right, greaterThanOrEqualTo(8));
     });
 
-    testWidgets('shows drag indicator for all lists', (tester) async {
+    testWidgets('shows no visible drag indicator for an unpinned card', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
@@ -104,7 +108,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -112,10 +115,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
+      expect(find.byIcon(Icons.drag_indicator), findsNothing);
     });
 
-    testWidgets('exposes an operable reorder handle of at least 48dp', (
+    testWidgets('exposes reorder actions on the card semantics node', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -127,11 +130,10 @@ void main() {
           Material(
             child: ListCard(
               title: 'Shopping',
-              itemCount: 0,
+              itemCount: 1,
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 1,
               pinned: false,
               onMoveUp: () => movedUp++,
               onMoveDown: () => movedDown++,
@@ -141,14 +143,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final handleFinder = find.bySemanticsLabel('Reorder list');
-      expect(handleFinder, findsOneWidget);
-
-      final size = tester.getSize(handleFinder);
+      expect(find.bySemanticsLabel('Reorder list'), findsNothing);
+      final cardFinder = find.bySemanticsLabel('Shopping. 0 of 1 completed');
+      expect(cardFinder, findsOneWidget);
+      final size = tester.getSize(cardFinder);
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
 
-      final node = tester.getSemantics(handleFinder);
+      final node = tester.getSemantics(cardFinder);
       expect(
         node.getSemanticsData().hasAction(SemanticsAction.customAction),
         isTrue,
@@ -176,7 +178,7 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('hides the reorder handle when the list cannot move', (
+    testWidgets('omits the reorder actions when the list cannot move', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -186,11 +188,10 @@ void main() {
           Material(
             child: ListCard(
               title: 'Shopping',
-              itemCount: 0,
+              itemCount: 1,
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -199,11 +200,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.bySemanticsLabel('Reorder list'), findsNothing);
-      expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
+      final node = tester.getSemantics(
+        find.bySemanticsLabel('Shopping. 0 of 1 completed'),
+      );
+      expect(
+        node.getSemanticsData().hasAction(SemanticsAction.customAction),
+        isFalse,
+      );
       handle.dispose();
     });
 
-    testWidgets('rename is its own labelled target, separate from open', (
+    testWidgets('tapping the title opens the list instead of renaming', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -218,7 +225,6 @@ void main() {
               onTap: () => opened = true,
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -226,12 +232,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final renameFinder = find.bySemanticsLabel('Rename List');
-      expect(renameFinder, findsOneWidget);
-      expect(
-        tester.getSemantics(renameFinder).hasFlag(SemanticsFlag.isButton),
-        isTrue,
-      );
+      expect(find.bySemanticsLabel('Rename List'), findsNothing);
+      expect(find.bySemanticsLabel('Rename List: Shopping'), findsNothing);
       final openFinder = find.bySemanticsLabel('Shopping. 0 of 3 completed');
       expect(openFinder, findsOneWidget);
       expect(
@@ -241,14 +243,51 @@ void main() {
             .hasAction(SemanticsAction.tap),
         isTrue,
       );
-      expect(find.bySemanticsLabel('Rename List: Shopping'), findsNothing);
 
-      await tester.tap(renameFinder);
+      await tester.tap(find.text('Shopping'));
+      await tester.pumpAndSettle();
+
+      expect(opened, isTrue);
+      expect(find.text('Rename List'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('the menu renames the list through the dialog', (tester) async {
+      String? renamed;
+      var opened = false;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () => opened = true,
+              onDelete: () {},
+              onRename: (String newName) => renamed = newName,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rename'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rename List'), findsOneWidget);
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'Groceries',
+      );
+      await tester.tap(find.widgetWithText(TextButton, 'Rename'));
       await tester.pumpAndSettle();
 
       expect(opened, isFalse);
-      expect(find.text('Rename List'), findsOneWidget);
-      handle.dispose();
+      expect(renamed, 'Groceries');
     });
 
     testWidgets('the more options menu keeps its semantic label', (
@@ -265,7 +304,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -292,7 +330,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: true,
             ),
           ),
@@ -301,6 +338,96 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.drag_indicator), findsNothing);
+    });
+
+    testWidgets('shows the due date label and semantics suffix when dated', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 1,
+              dueDate: DateTime(2026, 12, 9, 14, 30),
+              hasDueTime: true,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (String newName) {},
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('listDueDate-Shopping')), findsOneWidget);
+      final dueLabel = tester.widget<Text>(
+        find.byKey(const Key('listDueDate-Shopping')),
+      );
+      expect(dueLabel.data, contains('Dec 9, 2026'));
+      expect(
+        find.bySemanticsLabel(
+          RegExp(r'^Shopping\. 0 of 1 completed, Due date Dec 9, 2026 '),
+        ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('the menu opens the due date sheet when the callback is set', (
+      tester,
+    ) async {
+      var dueTapped = 0;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              onDueDate: () => dueTapped++,
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Due date'));
+      await tester.pumpAndSettle();
+
+      expect(dueTapped, 1);
+    });
+
+    testWidgets('the menu leaves out due date without a callback', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Due date'), findsNothing);
     });
 
     testWidgets('shows popup menu with pin and delete options', (tester) async {
@@ -313,7 +440,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -339,7 +465,7 @@ void main() {
               onDelete: () {},
               onRename: (String newName) {},
               onCustomize: () {},
-              index: 0,
+              onDueDate: () {},
               pinned: false,
             ),
           ),
@@ -362,7 +488,12 @@ void main() {
         menuIcon('Customize list', Icons.palette_outlined),
         findsOneWidget,
       );
+      expect(
+        menuIcon('Due date', Icons.calendar_today_outlined),
+        findsOneWidget,
+      );
       expect(menuIcon('Pin', Icons.push_pin), findsOneWidget);
+      expect(menuIcon('Rename', Icons.edit_outlined), findsOneWidget);
       expect(menuIcon('Delete', Icons.delete_outline), findsOneWidget);
     });
 
@@ -377,7 +508,6 @@ void main() {
               onDelete: () {},
               onRename: (String newName) {},
               onCustomize: () {},
-              index: 0,
               pinned: true,
             ),
           ),
@@ -399,21 +529,17 @@ void main() {
       expect(menuIcon('Unpin', Icons.push_pin_outlined), findsOneWidget);
     });
 
-    testWidgets('renders the chosen icon and colour as a badge', (
-      tester,
-    ) async {
+    testWidgets('fills the card with the chosen colour', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
             child: ListCard(
               title: 'Shopping',
               itemCount: 0,
-              icon: 'star',
               color: 0xFF2196F3,
               onTap: () {},
               onDelete: () {},
               onRename: (_) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -421,67 +547,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.star_outline), findsOneWidget);
-      final badge = tester.widget<Container>(
-        find
-            .ancestor(
-              of: find.byIcon(Icons.star_outline),
-              matching: find.byType(Container),
-            )
-            .first,
-      );
-      expect(badge.decoration, isA<BoxDecoration>());
-      expect(
-        (badge.decoration! as BoxDecoration).color,
-        const Color(0xFF2196F3),
-      );
+      final card = tester.widget<Card>(find.byType(Card));
+      expect(card.color, const Color(0xFF2196F3));
     });
 
-    testWidgets(
-      'an emoji badge renders the character, an unknown key a label',
-      (tester) async {
-        await tester.pumpWidget(
-          wrapWithMaterialApp(
-            Material(
-              child: ListCard(
-                title: 'Emoji',
-                itemCount: 0,
-                icon: '🍎',
-                onTap: () {},
-                onDelete: () {},
-                onRename: (_) {},
-                index: 0,
-                pinned: false,
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('🍎'), findsOneWidget);
-
-        await tester.pumpWidget(
-          wrapWithMaterialApp(
-            Material(
-              child: ListCard(
-                title: 'Unknown',
-                itemCount: 0,
-                icon: 'bogus',
-                onTap: () {},
-                onDelete: () {},
-                onRename: (_) {},
-                index: 0,
-                pinned: false,
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('bogus'), findsNothing);
-        expect(find.byIcon(Icons.label_outline), findsOneWidget);
-      },
-    );
-
-    testWidgets('an unstyled list renders no badge', (tester) async {
+    testWidgets('leaves the card untinted without a colour', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(
           Material(
@@ -491,7 +561,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (_) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -499,7 +568,35 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(ListIconBadge), findsNothing);
+      final theme = Theme.of(tester.element(find.byType(Card)));
+      final base =
+          theme.cardTheme.color ?? theme.colorScheme.surfaceContainerLow;
+      final card = tester.widget<Card>(find.byType(Card));
+      expect(card.color, base);
+    });
+
+    testWidgets('a colour-only list renders no colour dot or icon badge', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              color: 0xFF2196F3,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+              pinned: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Icon), findsOneWidget);
+      expect(find.byIcon(Icons.more_vert), findsOneWidget);
     });
 
     testWidgets('the menu customizes the list when the callback is set', (
@@ -516,7 +613,6 @@ void main() {
               onDelete: () {},
               onRename: (_) {},
               onCustomize: () => customized++,
-              index: 0,
               pinned: false,
             ),
           ),
@@ -544,7 +640,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (_) {},
-              index: 0,
               pinned: false,
             ),
           ),
@@ -570,7 +665,6 @@ void main() {
               onTap: () {},
               onDelete: () {},
               onRename: (String newName) {},
-              index: 0,
               pinned: true,
             ),
           ),
@@ -591,7 +685,6 @@ void main() {
           ListCard(
             title: 'Empty',
             itemCount: 0,
-            index: 0,
             pinned: false,
             onTap: () {},
             onDelete: () {},
@@ -624,7 +717,6 @@ void main() {
                 onTap: () {},
                 onDelete: () {},
                 onRename: (_) {},
-                index: 0,
                 pinned: false,
               ),
               ListCard(
@@ -634,7 +726,6 @@ void main() {
                 onTap: () {},
                 onDelete: () {},
                 onRename: (_) {},
-                index: 1,
                 pinned: false,
               ),
             ],
@@ -662,7 +753,6 @@ void main() {
             body: ListCard(
               title: 'Shopping',
               itemCount: 0,
-              index: 0,
               pinned: false,
               onTap: () {},
               onDelete: () {},
@@ -692,7 +782,6 @@ void main() {
             body: ListCard(
               title: 'Shopping',
               itemCount: 1,
-              index: 0,
               pinned: false,
               onTap: () {},
               onDelete: () {},
@@ -727,7 +816,6 @@ void main() {
             body: ListCard(
               title: 'Shopping',
               itemCount: 0,
-              index: 0,
               pinned: false,
               onTap: () {},
               onDelete: () => deleted = true,

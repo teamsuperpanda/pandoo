@@ -21,6 +21,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
+  String get edit => 'Ubah';
+
+  @override
   String get rename => 'Ubah Nama';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arsipkan Item Selesai';
+  String get cleanCompleted => 'Bersihkan Item';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsId extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Belum selesai: $title';
   }
-
-  @override
-  String get reorderList => 'Urutkan ulang daftar';
 
   @override
   String get pinnedList => 'Daftar disematkan';
@@ -326,9 +326,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Impor gagal dan daftar sebelumnya tidak dapat dipulihkan. Impor backup yang disimpan Pandoo sebelum impor ini.';
 
   @override
-  String get exportCalendar => 'Ekspor kalender';
-
-  @override
   String get exportCsv => 'Ekspor CSV';
 
   @override
@@ -453,13 +450,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dueDate => 'Tenggat waktu';
 
   @override
-  String get dueTime => 'Waktu tenggat';
-
-  @override
   String get clearDueDate => 'Hapus tenggat waktu';
-
-  @override
-  String get sortByDueDate => 'Urutkan menurut tenggat waktu';
 
   @override
   String get showArchived => 'Tampilkan yang diarsipkan';
@@ -514,13 +505,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo dapat mengingatkan Anda saat waktu item dengan jam tiba. Pengingat tetap di perangkat ini.';
+      'Pandoo dapat mengingatkan Anda saat waktu daftar dengan jam tiba. Pengingat tetap di perangkat ini.';
 
   @override
   String get notificationPermissionAction => 'Aktifkan notifikasi';
 
   @override
-  String get agendaTitle => 'Hari ini dan mendatang';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hari ini';
@@ -541,13 +532,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get customizeList => 'Sesuaikan daftar';
 
   @override
-  String get listIcon => 'Ikon';
-
-  @override
   String get listColor => 'Warna';
 
   @override
   String get listDefault => 'Default';
+
+  @override
+  String get listColorRed => 'Merah';
+
+  @override
+  String get listColorTeal => 'Hijau kebiruan';
+
+  @override
+  String get listColorAmber => 'Kuning tua';
+
+  @override
+  String get listColorPink => 'Merah muda';
+
+  @override
+  String get listColorIndigo => 'Biru nila';
 
   @override
   String get save => 'Simpan';
@@ -584,68 +587,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widget diperbarui saat Pandoo dibuka atau daftar Anda berubah.';
-
-  @override
-  String get repeat => 'Ulangi';
-
-  @override
-  String get repeatEvery => 'Setiap';
-
-  @override
-  String get repeatDaily => 'Harian';
-
-  @override
-  String get repeatWeekly => 'Mingguan';
-
-  @override
-  String get repeatMonthly => 'Bulanan';
-
-  @override
-  String get repeatYearly => 'Tahunan';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Setiap $count hari',
-      one: 'Setiap hari',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Setiap $count minggu',
-      one: 'Setiap minggu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Setiap $count bulan',
-      one: 'Setiap bulan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Setiap $count tahun',
-      one: 'Setiap tahun',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Apa yang baru';

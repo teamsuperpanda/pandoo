@@ -3,6 +3,7 @@
     "renameList": "Rename List",
     "listName": "List Name",
     "cancel": "Cancel",
+    "edit": "Edit",
     "rename": "Rename",
     "delete": "Delete",
     "deleteList": "Delete List",
@@ -12,7 +13,7 @@
             "listTitle": {}
         }
     },
-    "cleanCompleted": "Archive Completed Items",
+    "cleanCompleted": "Clean Items",
     "cleanConfirmation": "Archive all completed items from this list?",
     "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
     "@itemsCount": {
@@ -59,7 +60,6 @@
             "title": {}
         }
     },
-    "reorderList": "Reorder list",
     "pinnedList": "Pinned list",
     "moreOptions": "More options",
     "pinnedBoundaryMessage": "Pinned lists stay at the top. Use the menu to pin or unpin.",
@@ -165,7 +165,6 @@
     "importFailedTitle": "Import failed",
     "importFailedMessage": "The backup could not be imported. Your lists were not changed. Try again.",
     "importRestoreFailedMessage": "The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.",
-    "exportCalendar": "Export calendar",
     "exportCsv": "Export CSV",
     "csvFailedMessage": "The file could not be written. Try again.",
     "csvShareFailedMessage": "The file could not be shared. Try again.",
@@ -224,9 +223,7 @@
     },
     "clearSearch": "Clear search",
     "dueDate": "Due date",
-    "dueTime": "Due time",
     "clearDueDate": "Clear due date",
-    "sortByDueDate": "Sort by due date",
     "showArchived": "Show archived",
     "accentGreen": "Green",
     "accentBlue": "Blue",
@@ -244,18 +241,22 @@
     "addTagsHint": "Add tags, separated by commas",
     "noTagsYet": "No tags yet",
     "notificationPermissionTitle": "Turn on due date reminders",
-    "notificationPermissionMessage": "Pandoo can remind you when an item with a due time is due. Reminders stay on this device.",
+    "notificationPermissionMessage": "Pandoo can remind you when a list with a due time is due. Reminders stay on this device.",
     "notificationPermissionAction": "Turn on notifications",
-    "agendaTitle": "Today and upcoming",
+    "agendaTitle": "Agenda",
     "todayTab": "Today",
     "upcomingTab": "Upcoming",
     "nothingDueToday": "Nothing due today",
     "noUpcomingItems": "No upcoming items",
     "add": "Add",
     "customizeList": "Customize list",
-    "listIcon": "Icon",
     "listColor": "Color",
     "listDefault": "Default",
+    "listColorRed": "Red",
+    "listColorTeal": "Teal",
+    "listColorAmber": "Amber",
+    "listColorPink": "Pink",
+    "listColorIndigo": "Indigo",
     "save": "Save",
     "addSubtask": "Add subtask",
     "completeSubtasksTitle": "Complete subtasks?",
@@ -272,44 +273,6 @@
     "widgetSectionTitle": "Home-screen widget",
     "widgetSourceLabel": "Widget shows",
     "widgetSourceHint": "The widget updates when Pandoo opens or your lists change.",
-    "repeat": "Repeat",
-    "repeatEvery": "Every",
-    "repeatDaily": "Daily",
-    "repeatWeekly": "Weekly",
-    "repeatMonthly": "Monthly",
-    "repeatYearly": "Yearly",
-    "repeatEveryDays": "{count, plural, =1{Every day} other{Every {count} days}}",
-    "@repeatEveryDays": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "repeatEveryWeeks": "{count, plural, =1{Every week} other{Every {count} weeks}}",
-    "@repeatEveryWeeks": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "repeatEveryMonths": "{count, plural, =1{Every month} other{Every {count} months}}",
-    "@repeatEveryMonths": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "repeatEveryYears": "{count, plural, =1{Every year} other{Every {count} years}}",
-    "@repeatEveryYears": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "whatsNew": "What's new",
     "copyLink": "Copy link",
     "linkCopied": "Link copied",

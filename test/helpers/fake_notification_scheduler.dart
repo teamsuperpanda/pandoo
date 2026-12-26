@@ -4,7 +4,7 @@ import 'package:pandoo/services/notifications/notification_scheduler.dart';
 
 /// In-memory [NotificationScheduler]: no device or platform channel needed.
 class FakeNotificationScheduler implements NotificationScheduler {
-  final List<ItemDueNotification> scheduled = [];
+  final List<DueNotification> scheduled = [];
   final List<bool> scheduledExact = [];
   final List<int> cancelled = [];
   final StreamController<String> _taps = StreamController<String>.broadcast();
@@ -44,7 +44,7 @@ class FakeNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<void> schedule(
-    ItemDueNotification notification, {
+    DueNotification notification, {
     required bool exact,
   }) async {
     scheduled.add(notification);

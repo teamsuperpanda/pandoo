@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -16,16 +15,18 @@ void main() {
     late MockBox mockBox;
     late FakeNotificationScheduler scheduler;
     late NotificationService service;
-    late TodoItem item;
+    late ListModel list;
 
-    setUp(() {
+    setUp(() async {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      await StorageService().markLegacyItemRemindersSwept();
       scheduler = FakeNotificationScheduler();
       service = NotificationService.withScheduler(scheduler);
-      item = TodoItem(
-        id: 'soon',
-        text: 'Milk',
+      list = MockBox.createMockList(
+        'Shopping',
+        0,
+        items: [TodoItem(id: 'milk', text: 'Milk')],
         dueDate: DateTime.now().add(const Duration(hours: 2)),
         hasDueTime: true,
       );
@@ -43,9 +44,7 @@ void main() {
     testWidgets('returning to the foreground re-arms the window', (
       tester,
     ) async {
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
-      );
+      await mockBox.putList(list);
       await tester.pumpWidget(harness());
       expect(scheduler.scheduled, isEmpty);
 
@@ -56,41 +55,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
 
-      expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
-    });
-
-    testWidgets('a failed rollover is logged and the window still re-arms', (
-      tester,
-    ) async {
-      final lapsed = TodoItem(
-        id: 'lapsed',
-        text: 'Pay rent',
-        dueDate: DateTime(2020, 1, 1, 7),
-        hasDueTime: true,
-        recurrenceIndex: RecurrenceFrequency.daily.index,
-      );
-      await mockBox.putList(
-        MockBox.createMockList('Chores', 0, items: [lapsed, item]),
-      );
-      mockBox.putError = StateError('disk full');
-      final logs = <String>[];
-      debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
-      try {
-        await tester.pumpWidget(harness());
-
-        tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.resumed,
-        );
-        await tester.pump();
-
-        expect(
-          logs.any((line) => line.contains('Recurring rollover failed')),
-          isTrue,
-        );
-        expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
-      } finally {
-        debugPrint = debugPrintSynchronously;
-      }
+      expect(scheduler.scheduled.single.id, notificationIdForList(list.id));
     });
   });
 }

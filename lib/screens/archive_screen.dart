@@ -5,6 +5,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/services/haptics.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
@@ -24,7 +25,11 @@ class ArchiveScreen extends StatelessWidget {
       item.id,
       archived: false,
     );
-    if (result is StorageFailure && context.mounted) _showStorageError(context);
+    if (result is StorageFailure) {
+      if (context.mounted) _showStorageError(context);
+      return;
+    }
+    await NotificationService().syncWindow();
   }
 
   Future<void> _delete(BuildContext context, TodoItem item) async {
@@ -60,6 +65,7 @@ class ArchiveScreen extends StatelessWidget {
       if (context.mounted) _showStorageError(context);
       return;
     }
+    await NotificationService().syncWindow();
     lightHaptic();
   }
 

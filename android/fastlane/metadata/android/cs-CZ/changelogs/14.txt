@@ -1,7 +1,7 @@
 Novinky v Pandoo 3.0.0:
-• Termíny s volitelným časem, připomínky a pravidla opakování.
+• Termíny seznamů s volitelným časem a připomínkami.
 • Podúkoly, priority, štítky a poznámky, plus pohledy Dnes a Nadcházející.
-• Rychlé přidání offline, widgety na domovské obrazovce, přímé odkazy a zkratky Siri.
-• Export a import šifrovaných záloh, export do CSV a kalendáře.
-• Archiv, světlý a tmavý motiv, barvy zvýraznění a 75 jazyků.
+• Widgety na domovské obrazovce, přímé odkazy a zkratky Siri.
+• Export a import šifrovaných záloh a export do CSV.
+• Devět barev seznamů, archiv, světlý a tmavý motiv, barvy zvýraznění a 75 jazyků.
 Pandoo je zdarma a open source pod licencí MIT.

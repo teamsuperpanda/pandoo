@@ -251,6 +251,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
   /// No description provided for @rename.
   ///
   /// In en, this message translates to:
@@ -278,7 +284,7 @@ abstract class AppLocalizations {
   /// No description provided for @cleanCompleted.
   ///
   /// In en, this message translates to:
-  /// **'Archive Completed Items'**
+  /// **'Clean Items'**
   String get cleanCompleted;
 
   /// No description provided for @cleanConfirmation.
@@ -412,12 +418,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Incomplete: {title}'**
   String incompleteItemLabel(Object title);
-
-  /// No description provided for @reorderList.
-  ///
-  /// In en, this message translates to:
-  /// **'Reorder list'**
-  String get reorderList;
 
   /// No description provided for @pinnedList.
   ///
@@ -756,12 +756,6 @@ abstract class AppLocalizations {
   /// **'The import failed and your previous lists could not be restored. Import the backup Pandoo saved before this import.'**
   String get importRestoreFailedMessage;
 
-  /// No description provided for @exportCalendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Export calendar'**
-  String get exportCalendar;
-
   /// No description provided for @exportCsv.
   ///
   /// In en, this message translates to:
@@ -990,23 +984,11 @@ abstract class AppLocalizations {
   /// **'Due date'**
   String get dueDate;
 
-  /// No description provided for @dueTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Due time'**
-  String get dueTime;
-
   /// No description provided for @clearDueDate.
   ///
   /// In en, this message translates to:
   /// **'Clear due date'**
   String get clearDueDate;
-
-  /// No description provided for @sortByDueDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by due date'**
-  String get sortByDueDate;
 
   /// No description provided for @showArchived.
   ///
@@ -1113,7 +1095,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPermissionMessage.
   ///
   /// In en, this message translates to:
-  /// **'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.'**
+  /// **'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.'**
   String get notificationPermissionMessage;
 
   /// No description provided for @notificationPermissionAction.
@@ -1125,7 +1107,7 @@ abstract class AppLocalizations {
   /// No description provided for @agendaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today and upcoming'**
+  /// **'Agenda'**
   String get agendaTitle;
 
   /// No description provided for @todayTab.
@@ -1164,12 +1146,6 @@ abstract class AppLocalizations {
   /// **'Customize list'**
   String get customizeList;
 
-  /// No description provided for @listIcon.
-  ///
-  /// In en, this message translates to:
-  /// **'Icon'**
-  String get listIcon;
-
   /// No description provided for @listColor.
   ///
   /// In en, this message translates to:
@@ -1181,6 +1157,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default'**
   String get listDefault;
+
+  /// No description provided for @listColorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get listColorRed;
+
+  /// No description provided for @listColorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get listColorTeal;
+
+  /// No description provided for @listColorAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get listColorAmber;
+
+  /// No description provided for @listColorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get listColorPink;
+
+  /// No description provided for @listColorIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get listColorIndigo;
 
   /// No description provided for @save.
   ///
@@ -1235,66 +1241,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The widget updates when Pandoo opens or your lists change.'**
   String get widgetSourceHint;
-
-  /// No description provided for @repeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat'**
-  String get repeat;
-
-  /// No description provided for @repeatEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'Every'**
-  String get repeatEvery;
-
-  /// No description provided for @repeatDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily'**
-  String get repeatDaily;
-
-  /// No description provided for @repeatWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly'**
-  String get repeatWeekly;
-
-  /// No description provided for @repeatMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly'**
-  String get repeatMonthly;
-
-  /// No description provided for @repeatYearly.
-  ///
-  /// In en, this message translates to:
-  /// **'Yearly'**
-  String get repeatYearly;
-
-  /// No description provided for @repeatEveryDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
-  String repeatEveryDays(int count);
-
-  /// No description provided for @repeatEveryWeeks.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Every week} other{Every {count} weeks}}'**
-  String repeatEveryWeeks(int count);
-
-  /// No description provided for @repeatEveryMonths.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Every month} other{Every {count} months}}'**
-  String repeatEveryMonths(int count);
-
-  /// No description provided for @repeatEveryYears.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Every year} other{Every {count} years}}'**
-  String repeatEveryYears(int count);
 
   /// No description provided for @whatsNew.
   ///

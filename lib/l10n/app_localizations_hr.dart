@@ -21,6 +21,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get cancel => 'Odustani';
 
   @override
+  String get edit => 'Uredi';
+
+  @override
   String get rename => 'Preimenuj';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhiviraj Završene Stavke';
+  String get cleanCompleted => 'Počisti Stavke';
 
   @override
   String get cleanConfirmation => 'Arhivirati sve završene stavke s ove liste?';
@@ -117,9 +120,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nezavršeno: $title';
   }
-
-  @override
-  String get reorderList => 'Promijeni redoslijed popisa';
 
   @override
   String get pinnedList => 'Prikvačeni popis';
@@ -327,9 +327,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Uvoz nije uspio i prethodne popise nije bilo moguće vratiti. Uvezi sigurnosnu kopiju koju je Pandoo spremio prije ovog uvoza.';
 
   @override
-  String get exportCalendar => 'Izvezi kalendar';
-
-  @override
   String get exportCsv => 'Izvezi CSV';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get dueDate => 'Rok dospijeća';
 
   @override
-  String get dueTime => 'Vrijeme dospijeća';
-
-  @override
   String get clearDueDate => 'Očisti rok dospijeća';
-
-  @override
-  String get sortByDueDate => 'Sortiraj po roku dospijeća';
 
   @override
   String get showArchived => 'Prikaži arhivirane';
@@ -517,13 +508,13 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo vas može podsjetiti kada dođe vrijeme stavke s vremenom. Podsjetnici ostaju na ovom uređaju.';
+      'Pandoo vas može podsjetiti kada dođe vrijeme liste s vremenom. Podsjetnici ostaju na ovom uređaju.';
 
   @override
   String get notificationPermissionAction => 'Uključi obavijesti';
 
   @override
-  String get agendaTitle => 'Danas i nadolazeće';
+  String get agendaTitle => 'Dnevni red';
 
   @override
   String get todayTab => 'Danas';
@@ -544,13 +535,25 @@ class AppLocalizationsHr extends AppLocalizations {
   String get customizeList => 'Prilagodi popis';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Boja';
 
   @override
   String get listDefault => 'Zadano';
+
+  @override
+  String get listColorRed => 'Crvena';
+
+  @override
+  String get listColorTeal => 'Plavo-zelena';
+
+  @override
+  String get listColorAmber => 'Jantarna';
+
+  @override
+  String get listColorPink => 'Ružičasta';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Spremi';
@@ -587,68 +590,6 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widget se ažurira kada se Pandoo otvori ili kada se vaši popisi promijene.';
-
-  @override
-  String get repeat => 'Ponavljanje';
-
-  @override
-  String get repeatEvery => 'Svakih';
-
-  @override
-  String get repeatDaily => 'Dnevno';
-
-  @override
-  String get repeatWeekly => 'Tjedno';
-
-  @override
-  String get repeatMonthly => 'Mjesečno';
-
-  @override
-  String get repeatYearly => 'Godišnje';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Svakih $count dana',
-      one: 'Svaki dan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Svakih $count tjedana',
-      one: 'Svaki tjedan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Svakih $count mjeseci',
-      one: 'Svaki mjesec',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Svakih $count godina',
-      one: 'Svaku godinu',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Što je novo';

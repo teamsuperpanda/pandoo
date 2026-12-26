@@ -111,8 +111,17 @@ class MockBox extends Fake implements Box<ListModel> {
     int order, {
     List<TodoItem>? items,
     bool pinned = false,
+    DateTime? dueDate,
+    bool hasDueTime = false,
   }) {
-    return ListModel(name: name, order: order, items: items, pinned: pinned);
+    return ListModel(
+      name: name,
+      order: order,
+      items: items,
+      pinned: pinned,
+      dueDate: dueDate,
+      hasDueTime: hasDueTime,
+    );
   }
 }
 

@@ -21,6 +21,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cancel => 'Kanselahin';
 
   @override
+  String get edit => 'I-edit';
+
+  @override
   String get rename => 'Palitan ang Pangalan';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'I-archive ang mga Nakumpletong Item';
+  String get cleanCompleted => 'Linisin ang mga Item';
 
   @override
   String get cleanConfirmation =>
@@ -119,9 +122,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Hindi nakumpleto: $title';
   }
-
-  @override
-  String get reorderList => 'Muling ayusin ang listahan';
 
   @override
   String get pinnedList => 'Naka-pin na listahan';
@@ -326,9 +326,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Nabigo ang pag-import at hindi naibalik ang iyong dating mga listahan. I-import ang backup na iniligtas ng Pandoo bago ang pag-import na ito.';
 
   @override
-  String get exportCalendar => 'I-export ang kalendaryo';
-
-  @override
   String get exportCsv => 'I-export ang CSV';
 
   @override
@@ -454,13 +451,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get dueDate => 'Petsa ng takdang araw';
 
   @override
-  String get dueTime => 'Oras ng takdang araw';
-
-  @override
   String get clearDueDate => 'Alisin ang takdang araw';
-
-  @override
-  String get sortByDueDate => 'Ayusin ayon sa takdang araw';
 
   @override
   String get showArchived => 'Ipakita ang naka-archive';
@@ -516,13 +507,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Maaaring paalalahanan ka ng Pandoo kapag oras na ng isang item na may takdang oras. Nananatili sa device na ito ang mga paalala.';
+      'Maaaring paalalahanan ka ng Pandoo kapag oras na ng isang listahan na may takdang oras. Nananatili sa device na ito ang mga paalala.';
 
   @override
   String get notificationPermissionAction => 'I-on ang mga notification';
 
   @override
-  String get agendaTitle => 'Ngayon at paparating';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Ngayon';
@@ -543,13 +534,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String get customizeList => 'I-customize ang listahan';
 
   @override
-  String get listIcon => 'Icon';
-
-  @override
   String get listColor => 'Kulay';
 
   @override
   String get listDefault => 'Default';
+
+  @override
+  String get listColorRed => 'Pula';
+
+  @override
+  String get listColorTeal => 'Berde-asul';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Rosas';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'I-save';
@@ -586,68 +589,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Nag-a-update ang widget kapag binuksan ang Pandoo o nagbago ang iyong mga listahan.';
-
-  @override
-  String get repeat => 'Ulitin';
-
-  @override
-  String get repeatEvery => 'Bawat';
-
-  @override
-  String get repeatDaily => 'Araw-araw';
-
-  @override
-  String get repeatWeekly => 'Linggo-linggo';
-
-  @override
-  String get repeatMonthly => 'Buwan-buwan';
-
-  @override
-  String get repeatYearly => 'Taun-taon';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Bawat $count araw',
-      one: 'Bawat araw',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Bawat $count linggo',
-      one: 'Bawat linggo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Bawat $count buwan',
-      one: 'Bawat buwan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Bawat $count taon',
-      one: 'Bawat taon',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Ano ang bago';

@@ -21,6 +21,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get cancel => 'Չեղարկել';
 
   @override
+  String get edit => 'Խմբագրել';
+
+  @override
   String get rename => 'Վերանվանել';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Արխիվացնել Ավարտված Տարրերը';
+  String get cleanCompleted => 'Մաքրել Տարրերը';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsHy extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Ավարտված չէ՝ $title';
   }
-
-  @override
-  String get reorderList => 'Վերադասավորել ցուցակը';
 
   @override
   String get pinnedList => 'Ամրացված ցուցակ';
@@ -328,9 +328,6 @@ class AppLocalizationsHy extends AppLocalizations {
       'Ներմուծումը ձախողվեց, և նախորդ ցանկերը չհաջողվեց վերականգնել։ Ներմուծեք Pandoo-ի կողմից այս ներմուծումից առաջ պահված պահուստային պատճենը։';
 
   @override
-  String get exportCalendar => 'Արտահանել օրացույցը';
-
-  @override
   String get exportCsv => 'Արտահանել CSV';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get dueDate => 'Վերջնաժամկետ';
 
   @override
-  String get dueTime => 'Վերջնաժամկետի ժամ';
-
-  @override
   String get clearDueDate => 'Մաքրել վերջնաժամկետը';
-
-  @override
-  String get sortByDueDate => 'Դասավորել ըստ վերջնաժամկետի';
 
   @override
   String get showArchived => 'Ցուցադրել արխիվացվածները';
@@ -517,13 +508,13 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo-ն կարող է հիշեցնել, երբ ժամ ունեցող տարրի ժամը հասնում է։ Հիշեցումները մնում են այս սարքում։';
+      'Pandoo-ն կարող է հիշեցնել, երբ ժամ ունեցող ցուցակի ժամը հասնում է։ Հիշեցումները մնում են այս սարքում։';
 
   @override
   String get notificationPermissionAction => 'Միացնել ծանուցումները';
 
   @override
-  String get agendaTitle => 'Այսօր և առաջիկա';
+  String get agendaTitle => 'Օրակարգ';
 
   @override
   String get todayTab => 'Այսօր';
@@ -544,13 +535,25 @@ class AppLocalizationsHy extends AppLocalizations {
   String get customizeList => 'Հարմարեցնել ցանկը';
 
   @override
-  String get listIcon => 'Պատկերակ';
-
-  @override
   String get listColor => 'Գույն';
 
   @override
   String get listDefault => 'Լռելյայն';
+
+  @override
+  String get listColorRed => 'Կարմիր';
+
+  @override
+  String get listColorTeal => 'Կապտականաչ';
+
+  @override
+  String get listColorAmber => 'Սաթագույն';
+
+  @override
+  String get listColorPink => 'Վարդագույն';
+
+  @override
+  String get listColorIndigo => 'Ինդիգո';
 
   @override
   String get save => 'Պահել';
@@ -587,68 +590,6 @@ class AppLocalizationsHy extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Վիդջեթը թարմացվում է, երբ Pandoo-ն բացվում է կամ ձեր ցուցակները փոխվում են։';
-
-  @override
-  String get repeat => 'Կրկնել';
-
-  @override
-  String get repeatEvery => 'Ամեն';
-
-  @override
-  String get repeatDaily => 'Օրական';
-
-  @override
-  String get repeatWeekly => 'Շաբաթական';
-
-  @override
-  String get repeatMonthly => 'Ամսական';
-
-  @override
-  String get repeatYearly => 'Տարեկան';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ամեն $count օրը',
-      one: 'Ամեն օր',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ամեն $count շաբաթը',
-      one: 'Ամեն շաբաթ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ամեն $count ամիսը',
-      one: 'Ամեն ամիս',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ամեն $count տարին',
-      one: 'Ամեն տարի',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Ինչ նոր կա';

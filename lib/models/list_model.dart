@@ -14,16 +14,14 @@ class ListModel {
     List<TodoItem>? items,
     this.pinned = false,
     String? id,
-    this.icon,
     this.color,
+    this.dueDate,
+    this.hasDueTime = false,
   }) : id = id ?? newListId(),
        items = items ?? [];
 
   /// Maximum length of a list name after trimming.
   static const int maxNameLength = 80;
-
-  /// Longest stored icon value: a Material icon key or a few emoji.
-  static const int maxIconLength = 16;
 
   /// The `lists` box key. Names are not unique identifiers: renaming a list
   /// must not move it, so every record carries a stable id instead.
@@ -42,20 +40,20 @@ class ListModel {
   @HiveField(3)
   final bool pinned;
 
-  /// A Material icon key from `core/list_style.dart`, an emoji, or null for
-  /// the default look. A record written before lists had icons (no field 5)
-  /// decodes as null.
-  @HiveField(5)
-  final String? icon;
-
-  /// The list accent as an ARGB int, or null for the theme primary. A record
-  /// written before lists had colours (no field 6) decodes as null.
+  /// The list card accent as an ARGB int, or null for the theme surface. A
+  /// record written before lists had colours (no field 6) decodes as null. A
+  /// record still carrying the retired icon field (field 5) ignores it on read
+  /// and drops it on its next write.
   @HiveField(6)
   final int? color;
 
-  /// Whether the list carries a custom look, so an unstyled list renders
-  /// exactly as it did before this existed.
-  bool get hasStyle => icon != null || color != null;
+  /// The calendar day the list is due on, in local time. Null when undated.
+  @HiveField(7)
+  final DateTime? dueDate;
+
+  /// Whether [dueDate] carries a meaningful time of day.
+  @HiveField(8)
+  final bool hasDueTime;
 
   ListModel copyWith({
     String? id,
@@ -63,10 +61,11 @@ class ListModel {
     List<TodoItem>? items,
     int? order,
     bool? pinned,
-    String? icon,
-    bool clearIcon = false,
     int? color,
     bool clearColor = false,
+    DateTime? dueDate,
+    bool clearDueDate = false,
+    bool? hasDueTime,
   }) {
     return ListModel(
       id: id ?? this.id,
@@ -74,8 +73,9 @@ class ListModel {
       order: order ?? this.order,
       items: items ?? this.items,
       pinned: pinned ?? this.pinned,
-      icon: clearIcon ? null : icon ?? this.icon,
       color: clearColor ? null : color ?? this.color,
+      dueDate: clearDueDate ? null : dueDate ?? this.dueDate,
+      hasDueTime: !clearDueDate && (hasDueTime ?? this.hasDueTime),
     );
   }
 }
@@ -112,13 +112,6 @@ int _listIdCounter = 0;
 /// puts the most urgent first and undated work last.
 enum ItemPriority { none, low, medium, high }
 
-/// How often a repeating item comes back. Stored as its index, and ordered so
-/// a record with an unknown index falls back to [none].
-///
-/// A custom interval ("every 3 weeks") is one of these plus
-/// [TodoItem.recurrenceInterval], so it needs no extra value.
-enum RecurrenceFrequency { none, daily, weekly, monthly, yearly }
-
 @HiveType(typeId: 1)
 class TodoItem {
   TodoItem({
@@ -127,15 +120,11 @@ class TodoItem {
     String? id,
     this.completedAt,
     this.isArchived = false,
-    this.dueDate,
-    this.hasDueTime = false,
     this.priorityIndex = 0,
     this.note = '',
     this.order = 0,
     this.tags = const [],
     this.parentId,
-    this.recurrenceIndex = 0,
-    this.recurrenceInterval = 1,
   }) : id = id ?? newItemId();
 
   /// Maximum length of todo item text after trimming.
@@ -160,14 +149,6 @@ class TodoItem {
   /// Archived items leave the list and its counts but stay on disk.
   @HiveField(4)
   final bool isArchived;
-
-  /// The calendar day the item is due on, in local time. Null when undated.
-  @HiveField(5)
-  final DateTime? dueDate;
-
-  /// Whether [dueDate] carries a meaningful time of day.
-  @HiveField(6)
-  final bool hasDueTime;
 
   /// [ItemPriority] as its index, so a record written before priorities existed
   /// (no field 7) decodes as [ItemPriority.none].
@@ -206,29 +187,6 @@ class TodoItem {
 
   bool get isSubtask => parentId != null;
 
-  /// [RecurrenceFrequency] as its index, so a record written before repeats
-  /// existed (no field 12) decodes as [RecurrenceFrequency.none].
-  @HiveField(12)
-  final int recurrenceIndex;
-
-  /// The gap between occurrences in [recurrenceIndex] units: 1 is every day,
-  /// week, month or year, 3 is a custom "every 3" rule. A record written before
-  /// repeats existed (no field 13) decodes as 1.
-  @HiveField(13)
-  final int recurrenceInterval;
-
-  RecurrenceFrequency get recurrence {
-    if (recurrenceIndex < 0 ||
-        recurrenceIndex >= RecurrenceFrequency.values.length) {
-      return RecurrenceFrequency.none;
-    }
-    return RecurrenceFrequency.values[recurrenceIndex];
-  }
-
-  /// Whether completing this item, or its due date passing, produces the next
-  /// occurrence.
-  bool get isRecurring => recurrence != RecurrenceFrequency.none;
-
   TodoItem copyWith({
     String? text,
     bool? isCompleted,
@@ -236,17 +194,12 @@ class TodoItem {
     DateTime? completedAt,
     bool clearCompletedAt = false,
     bool? isArchived,
-    DateTime? dueDate,
-    bool clearDueDate = false,
-    bool? hasDueTime,
     ItemPriority? priority,
     String? note,
     int? order,
     List<String>? tags,
     String? parentId,
     bool clearParentId = false,
-    RecurrenceFrequency? recurrence,
-    int? recurrenceInterval,
   }) {
     return TodoItem(
       text: text ?? this.text,
@@ -254,8 +207,6 @@ class TodoItem {
       id: id ?? this.id,
       completedAt: clearCompletedAt ? null : completedAt ?? this.completedAt,
       isArchived: isArchived ?? this.isArchived,
-      dueDate: clearDueDate ? null : dueDate ?? this.dueDate,
-      hasDueTime: hasDueTime ?? this.hasDueTime,
       // None is the cleared state, so omitting the argument keeps it.
       priorityIndex: (priority ?? this.priority).index,
       // An empty string is the cleared state; omitting the argument keeps it.
@@ -264,9 +215,6 @@ class TodoItem {
       // An empty list is the cleared state; omitting the argument keeps it.
       tags: tags ?? this.tags,
       parentId: clearParentId ? null : parentId ?? this.parentId,
-      // None is the cleared state, so omitting the argument keeps it.
-      recurrenceIndex: (recurrence ?? this.recurrence).index,
-      recurrenceInterval: recurrenceInterval ?? this.recurrenceInterval,
     );
   }
 
@@ -280,14 +228,10 @@ class TodoItem {
           id == other.id &&
           completedAt == other.completedAt &&
           isArchived == other.isArchived &&
-          dueDate == other.dueDate &&
-          hasDueTime == other.hasDueTime &&
           priorityIndex == other.priorityIndex &&
           note == other.note &&
           order == other.order &&
           parentId == other.parentId &&
-          recurrenceIndex == other.recurrenceIndex &&
-          recurrenceInterval == other.recurrenceInterval &&
           _sameTags(tags, other.tags);
 
   @override
@@ -297,14 +241,10 @@ class TodoItem {
       id.hashCode ^
       completedAt.hashCode ^
       isArchived.hashCode ^
-      dueDate.hashCode ^
-      hasDueTime.hashCode ^
       priorityIndex.hashCode ^
       note.hashCode ^
       order.hashCode ^
       parentId.hashCode ^
-      recurrenceIndex.hashCode ^
-      recurrenceInterval.hashCode ^
       Object.hashAll(tags);
 }
 

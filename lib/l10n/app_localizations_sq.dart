@@ -21,6 +21,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get cancel => 'Anulo';
 
   @override
+  String get edit => 'Redakto';
+
+  @override
   String get rename => 'Riemërto';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arkivo Artikujt e Përfunduar';
+  String get cleanCompleted => 'Pastro Artikujt';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'E papërfunduar: $title';
   }
-
-  @override
-  String get reorderList => 'Rirendit listën';
 
   @override
   String get pinnedList => 'Listë e fiksuar';
@@ -327,9 +327,6 @@ class AppLocalizationsSq extends AppLocalizations {
       'Importimi dështoi dhe listat e mëparshme nuk mundën të rikthehen. Importo rezervimin që Pandoo ruajti përpara këtij importimi.';
 
   @override
-  String get exportCalendar => 'Eksporto kalendarin';
-
-  @override
   String get exportCsv => 'Eksporto CSV';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get dueDate => 'Data e afatit';
 
   @override
-  String get dueTime => 'Ora e afatit';
-
-  @override
   String get clearDueDate => 'Pastro datën e afatit';
-
-  @override
-  String get sortByDueDate => 'Rendit sipas datës së afatit';
 
   @override
   String get showArchived => 'Shfaq të arkivuara';
@@ -516,13 +507,13 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo mund t\'ju kujtojë kur vjen koha e një elementi me orë. Kujtuesat qëndrojnë në këtë pajisje.';
+      'Pandoo mund t\'ju kujtojë kur vjen koha e një liste me orë. Kujtuesat qëndrojnë në këtë pajisje.';
 
   @override
   String get notificationPermissionAction => 'Aktivizo njoftimet';
 
   @override
-  String get agendaTitle => 'Sot dhe në vijim';
+  String get agendaTitle => 'Agjenda';
 
   @override
   String get todayTab => 'Sot';
@@ -543,13 +534,25 @@ class AppLocalizationsSq extends AppLocalizations {
   String get customizeList => 'Personalizo listën';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Ngjyra';
 
   @override
   String get listDefault => 'Parazgjedhur';
+
+  @override
+  String get listColorRed => 'Kuqe';
+
+  @override
+  String get listColorTeal => 'Blu-jeshile';
+
+  @override
+  String get listColorAmber => 'Qelibar';
+
+  @override
+  String get listColorPink => 'Rozë';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Ruaj';
@@ -586,68 +589,6 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Miniaplikacioni përditësohet kur hapet Pandoo ose kur ndryshojnë listat e tua.';
-
-  @override
-  String get repeat => 'Përsërit';
-
-  @override
-  String get repeatEvery => 'Çdo';
-
-  @override
-  String get repeatDaily => 'Ditor';
-
-  @override
-  String get repeatWeekly => 'Javor';
-
-  @override
-  String get repeatMonthly => 'Mujor';
-
-  @override
-  String get repeatYearly => 'Vjetor';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Çdo $count ditë',
-      one: 'Çdo ditë',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Çdo $count javë',
-      one: 'Çdo javë',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Çdo $count muaj',
-      one: 'Çdo muaj',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Çdo $count vjet',
-      one: 'Çdo vit',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Çfarë ka të re';

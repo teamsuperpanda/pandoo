@@ -21,6 +21,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cancel => 'ပယ်ဖျက်ရန်';
 
   @override
+  String get edit => 'တည်းဖြတ်ရန်';
+
+  @override
   String get rename => 'အမည်ပြောင်းရန်';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'ပြီးဆုံးသွားသောအရာများကို မော်ကွန်းတင်ရန်';
+  String get cleanCompleted => 'အရာများကို ရှင်းလင်းရန်';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'မပြီးစီး: $title';
   }
-
-  @override
-  String get reorderList => 'စာရင်းကို အစီအစဉ်ပြန်ချိန်ရန်';
 
   @override
   String get pinnedList => 'ပင်ထိုးထားသော စာရင်း';
@@ -328,9 +328,6 @@ class AppLocalizationsMy extends AppLocalizations {
       'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
 
   @override
-  String get exportCalendar => 'ပြက္ခဒိန် တင်ပို့ရန်';
-
-  @override
   String get exportCsv => 'CSV တင်ပို့ရန်';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get dueDate => 'သတ်မှတ်ရက်';
 
   @override
-  String get dueTime => 'သတ်မှတ်ချိန်';
-
-  @override
   String get clearDueDate => 'သတ်မှတ်ရက် ရှင်းလင်းရန်';
-
-  @override
-  String get sortByDueDate => 'သတ်မှတ်ရက်အလိုက် စီရန်';
 
   @override
   String get showArchived => 'သိမ်းဆည်းထားသည်များကို ပြရန်';
@@ -518,13 +509,13 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'အချိန်ပါသော အကြောင်းအရာတစ်ခု၏ အချိန်ရောက်သောအခါ Pandoo က သင့်ကို သတိပေးနိုင်သည်။ သတိပေးချက်များသည် ဤစက်ပစ္စည်းပေါ်တွင်သာ ရှိသည်။';
+      'အချိန်ပါသော စာရင်းတစ်ခု၏ အချိန်ရောက်သောအခါ Pandoo က သင့်ကို သတိပေးနိုင်သည်။ သတိပေးချက်များသည် ဤစက်ပစ္စည်းပေါ်တွင်သာ ရှိသည်။';
 
   @override
   String get notificationPermissionAction => 'အသိပေးချက်များကို ဖွင့်ပါ';
 
   @override
-  String get agendaTitle => 'ယနေ့နှင့် လာမည့်';
+  String get agendaTitle => 'အစီအစဉ်';
 
   @override
   String get todayTab => 'ယနေ့';
@@ -545,13 +536,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get customizeList => 'စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်';
 
   @override
-  String get listIcon => 'အိုင်ကွန်';
-
-  @override
   String get listColor => 'အရောင်';
 
   @override
   String get listDefault => 'မူလ';
+
+  @override
+  String get listColorRed => 'အနီ';
+
+  @override
+  String get listColorTeal => 'အပြာစိမ်း';
+
+  @override
+  String get listColorAmber => 'ပယင်းရောင်';
+
+  @override
+  String get listColorPink => 'ပန်းရောင်';
+
+  @override
+  String get listColorIndigo => 'အင်ဒီဂို';
 
   @override
   String get save => 'သိမ်းရန်';
@@ -588,68 +591,6 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo ဖွင့်သည့်အခါ သို့မဟုတ် သင့်စာရင်းများ ပြောင်းလဲသည့်အခါ ဝစ်ဂျက် အပ်ဒိတ်ဖြစ်သည်။';
-
-  @override
-  String get repeat => 'ထပ်ကျော့ရန်';
-
-  @override
-  String get repeatEvery => 'တိုင်း';
-
-  @override
-  String get repeatDaily => 'နေ့စဉ်';
-
-  @override
-  String get repeatWeekly => 'အပတ်စဉ်';
-
-  @override
-  String get repeatMonthly => 'လစဉ်';
-
-  @override
-  String get repeatYearly => 'နှစ်စဉ်';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ရက်တိုင်း',
-      one: 'နေ့တိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ပတ်တိုင်း',
-      one: 'အပတ်တိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count လတိုင်း',
-      one: 'လတိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count နှစ်တိုင်း',
-      one: 'နှစ်တိုင်း',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'အသစ်များ';

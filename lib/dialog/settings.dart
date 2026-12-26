@@ -331,7 +331,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _backupStatusIsError = false;
         _storageBytes = (widget.storageUsage ?? readStorageUsage)();
       });
-      // Imported items may carry a due time, so give them their reminders now.
+      // Imported lists may carry a due time, so give them their reminders now.
       unawaited(NotificationService().syncWindow());
     } on LibraryRestoreException catch (error) {
       debugPrint('SettingsSheet import rollback failed: $error');

@@ -1,7 +1,7 @@
 Pandoo 3.0.0 yenilikleri:
-• İsteğe bağlı saatli son tarihler, hatırlatıcılar ve yineleme kuralları.
+• Listeler için isteğe bağlı saatli son tarihler ve hatırlatıcılar.
 • Alt görevler, öncelikler, etiketler ve notlar, ayrıca Bugün ve Yaklaşan görünümleri.
-• Çevrimdışı hızlı ekleme, ana ekran bileşenleri, doğrudan bağlantılar ve Siri kısayolları.
-• Şifreli yedek dışa/içe aktarma, CSV ve takvim dışa aktarma.
-• Arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.
+• Ana ekran bileşenleri, doğrudan bağlantılar ve Siri kısayolları.
+• Şifreli yedek dışa/içe aktarma ve CSV dışa aktarma.
+• Dokuz liste rengi, arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.
 Pandoo ücretsizdir ve MIT lisansıyla açık kaynaktır.

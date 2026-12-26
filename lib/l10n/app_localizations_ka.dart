@@ -21,6 +21,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get cancel => 'გაუქმება';
 
   @override
+  String get edit => 'რედაქტირება';
+
+  @override
   String get rename => 'გადარქმევა';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'დასრულებული ელემენტების დაარქივება';
+  String get cleanCompleted => 'ელემენტების გასუფთავება';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsKa extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'არ არის დასრულებული: $title';
   }
-
-  @override
-  String get reorderList => 'სიის გადალაგება';
 
   @override
   String get pinnedList => 'დამაგრებული სია';
@@ -327,9 +327,6 @@ class AppLocalizationsKa extends AppLocalizations {
       'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
 
   @override
-  String get exportCalendar => 'კალენდრის ექსპორტი';
-
-  @override
   String get exportCsv => 'CSV-ის ექსპორტი';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get dueDate => 'ვადა';
 
   @override
-  String get dueTime => 'ვადის დრო';
-
-  @override
   String get clearDueDate => 'ვადის გასუფთავება';
-
-  @override
-  String get sortByDueDate => 'ვადის მიხედვით დალაგება';
 
   @override
   String get showArchived => 'დაარქივებულების ჩვენება';
@@ -516,13 +507,13 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo შეგახსენებთ, როცა დროის მქონე ელემენტის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.';
+      'Pandoo შეგახსენებთ, როცა დროის მქონე სიის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.';
 
   @override
   String get notificationPermissionAction => 'შეტყობინებების ჩართვა';
 
   @override
-  String get agendaTitle => 'დღეს და მომავალი';
+  String get agendaTitle => 'დღის წესრიგი';
 
   @override
   String get todayTab => 'დღეს';
@@ -543,13 +534,25 @@ class AppLocalizationsKa extends AppLocalizations {
   String get customizeList => 'სიის მორგება';
 
   @override
-  String get listIcon => 'ხატულა';
-
-  @override
   String get listColor => 'ფერი';
 
   @override
   String get listDefault => 'ნაგულისხმევი';
+
+  @override
+  String get listColorRed => 'წითელი';
+
+  @override
+  String get listColorTeal => 'მოლურჯო-მწვანე';
+
+  @override
+  String get listColorAmber => 'ქარვისფერი';
+
+  @override
+  String get listColorPink => 'ვარდისფერი';
+
+  @override
+  String get listColorIndigo => 'ინდიგო';
 
   @override
   String get save => 'შენახვა';
@@ -586,68 +589,6 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება.';
-
-  @override
-  String get repeat => 'გამეორება';
-
-  @override
-  String get repeatEvery => 'ყოველ';
-
-  @override
-  String get repeatDaily => 'ყოველდღიური';
-
-  @override
-  String get repeatWeekly => 'ყოველკვირეული';
-
-  @override
-  String get repeatMonthly => 'ყოველთვიური';
-
-  @override
-  String get repeatYearly => 'ყოველწლიური';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count დღეში',
-      one: 'ყოველ დღეს',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count კვირაში',
-      one: 'ყოველ კვირას',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count თვეში',
-      one: 'ყოველ თვეს',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count წელში',
-      one: 'ყოველ წელს',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'რა არის ახალი';

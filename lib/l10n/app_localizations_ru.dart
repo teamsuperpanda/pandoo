@@ -21,6 +21,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancel => 'Отмена';
 
   @override
+  String get edit => 'Редактировать';
+
+  @override
   String get rename => 'Переименовать';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Архивировать Завершённые Элементы';
+  String get cleanCompleted => 'Очистить Элементы';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Не завершено: $title';
   }
-
-  @override
-  String get reorderList => 'Изменить порядок';
 
   @override
   String get pinnedList => 'Закреплённый список';
@@ -327,9 +327,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Импорт не удался, и предыдущие списки не удалось восстановить. Импортируйте резервную копию, которую Pandoo сохранил перед этим импортом.';
 
   @override
-  String get exportCalendar => 'Экспорт календаря';
-
-  @override
   String get exportCsv => 'Экспорт CSV';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dueDate => 'Срок';
 
   @override
-  String get dueTime => 'Время срока';
-
-  @override
   String get clearDueDate => 'Очистить срок';
-
-  @override
-  String get sortByDueDate => 'Сортировать по сроку';
 
   @override
   String get showArchived => 'Показать архивные';
@@ -517,13 +508,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo может напомнить, когда наступит время элемента с указанным временем. Напоминания остаются на этом устройстве.';
+      'Pandoo может напомнить, когда наступит время списка с указанным временем. Напоминания остаются на этом устройстве.';
 
   @override
   String get notificationPermissionAction => 'Включить уведомления';
 
   @override
-  String get agendaTitle => 'Сегодня и предстоящие';
+  String get agendaTitle => 'План';
 
   @override
   String get todayTab => 'Сегодня';
@@ -544,13 +535,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get customizeList => 'Настроить список';
 
   @override
-  String get listIcon => 'Значок';
-
-  @override
   String get listColor => 'Цвет';
 
   @override
   String get listDefault => 'По умолчанию';
+
+  @override
+  String get listColorRed => 'Красный';
+
+  @override
+  String get listColorTeal => 'Сине-зелёный';
+
+  @override
+  String get listColorAmber => 'Янтарный';
+
+  @override
+  String get listColorPink => 'Розовый';
+
+  @override
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Сохранить';
@@ -587,76 +590,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Виджет обновляется, когда открывается Pandoo или меняются ваши списки.';
-
-  @override
-  String get repeat => 'Повторять';
-
-  @override
-  String get repeatEvery => 'Каждые';
-
-  @override
-  String get repeatDaily => 'Ежедневно';
-
-  @override
-  String get repeatWeekly => 'Еженедельно';
-
-  @override
-  String get repeatMonthly => 'Ежемесячно';
-
-  @override
-  String get repeatYearly => 'Ежегодно';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Каждые $count дня',
-      many: 'Каждые $count дней',
-      few: 'Каждые $count дня',
-      one: 'Каждый день',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Каждые $count недели',
-      many: 'Каждые $count недель',
-      few: 'Каждые $count недели',
-      one: 'Каждую неделю',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Каждые $count месяца',
-      many: 'Каждые $count месяцев',
-      few: 'Каждые $count месяца',
-      one: 'Каждый месяц',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Каждые $count года',
-      many: 'Каждые $count лет',
-      few: 'Каждые $count года',
-      one: 'Каждый год',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Что нового';

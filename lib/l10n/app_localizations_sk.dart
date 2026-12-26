@@ -21,6 +21,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cancel => 'Zrušiť';
 
   @override
+  String get edit => 'Upraviť';
+
+  @override
   String get rename => 'Premenovať';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archivovať Dokončené Položky';
+  String get cleanCompleted => 'Vyčistiť Položky';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nedokončené: $title';
   }
-
-  @override
-  String get reorderList => 'Zmeniť poradie zoznamu';
 
   @override
   String get pinnedList => 'Pripnutý zoznam';
@@ -327,9 +327,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Import zlyhal a predchádzajúce zoznamy nebolo možné obnoviť. Importujte zálohu, ktorú Pandoo uložil pred týmto importom.';
 
   @override
-  String get exportCalendar => 'Exportovať kalendár';
-
-  @override
   String get exportCsv => 'Exportovať CSV';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get dueDate => 'Termín';
 
   @override
-  String get dueTime => 'Čas termínu';
-
-  @override
   String get clearDueDate => 'Vymazať termín';
-
-  @override
-  String get sortByDueDate => 'Zoradiť podľa termínu';
 
   @override
   String get showArchived => 'Zobraziť archivované';
@@ -517,13 +508,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo vám môže pripomenúť, keď nastane čas položky s časom. Pripomienky zostávajú v tomto zariadení.';
+      'Pandoo vám môže pripomenúť, keď nastane čas zoznamu s časom. Pripomienky zostávajú v tomto zariadení.';
 
   @override
   String get notificationPermissionAction => 'Zapnúť oznámenia';
 
   @override
-  String get agendaTitle => 'Dnes a nadchádzajúce';
+  String get agendaTitle => 'Prehľad';
 
   @override
   String get todayTab => 'Dnes';
@@ -544,13 +535,25 @@ class AppLocalizationsSk extends AppLocalizations {
   String get customizeList => 'Prispôsobiť zoznam';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Farba';
 
   @override
   String get listDefault => 'Predvolené';
+
+  @override
+  String get listColorRed => 'Červená';
+
+  @override
+  String get listColorTeal => 'Modrozelená';
+
+  @override
+  String get listColorAmber => 'Jantárová';
+
+  @override
+  String get listColorPink => 'Ružová';
+
+  @override
+  String get listColorIndigo => 'Indigová';
 
   @override
   String get save => 'Uložiť';
@@ -587,72 +590,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Miniaplikácia sa aktualizuje, keď sa otvorí Pandoo alebo sa zmenia vaše zoznamy.';
-
-  @override
-  String get repeat => 'Opakovať';
-
-  @override
-  String get repeatEvery => 'Každé';
-
-  @override
-  String get repeatDaily => 'Denne';
-
-  @override
-  String get repeatWeekly => 'Týždenne';
-
-  @override
-  String get repeatMonthly => 'Mesačne';
-
-  @override
-  String get repeatYearly => 'Ročne';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count dní',
-      few: 'Každé $count dni',
-      one: 'Každý deň',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count týždňov',
-      few: 'Každé $count týždne',
-      one: 'Každý týždeň',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count mesiacov',
-      few: 'Každé $count mesiace',
-      one: 'Každý mesiac',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Každých $count rokov',
-      few: 'Každé $count roky',
-      one: 'Každý rok',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Čo je nové';

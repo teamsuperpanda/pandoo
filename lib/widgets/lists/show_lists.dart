@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:pandoo/dialog/list_due_date.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -39,15 +42,10 @@ class ShowListsState extends State<ShowLists> {
   Future<void> _customize(ListModel list) async {
     final selection = await showDialog<ListStyleSelection>(
       context: context,
-      builder: (context) =>
-          ListStyleDialog(initialIcon: list.icon, initialColor: list.color),
+      builder: (context) => ListStyleDialog(initialColor: list.color),
     );
     if (selection == null) return;
-    final result = await _storage.setListStyle(
-      list.name,
-      icon: selection.icon,
-      color: selection.color,
-    );
+    final result = await _storage.setListColor(list.name, selection.color);
     if (result is StorageFailure && mounted) {
       showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
     }
@@ -83,95 +81,100 @@ class ShowListsState extends State<ShowLists> {
             // only while the card above it is unpinned too.
             final canMoveUp = !list.pinned && index > pinnedCount;
             final canMoveDown = !list.pinned && index < lists.length - 1;
-            return ListCard(
+            return ReorderableDelayedDragStartListener(
               key: ValueKey(list.name),
-              title: list.name,
-              heroTag: list.id,
-              icon: list.icon,
-              color: list.color,
-              onCustomize: () => _customize(list),
-              itemCount: totalItems,
-              completedCount: completedItems,
-              archivedCount: archivedCount,
               index: index,
-              pinned: list.pinned,
-              onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
-              onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,
-              onTap: () {
-                final onOpenList = widget.onOpenList;
-                if (onOpenList != null) {
-                  onOpenList(list.name);
-                  return;
-                }
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<DetailScreen>(
-                    builder: (context) =>
-                        DetailScreen(listTitle: list.name, heroTag: list.id),
-                    settings: RouteSettings(name: '/detail/${list.name}'),
-                  ),
-                );
-              },
-              onDelete: () async {
-                final removed = _storage.getList(list.name);
-                final deleteResult = await _storage.deleteList(list.name);
-                if (deleteResult is StorageFailure) {
-                  if (!mounted) return;
-                  showErrorSnackBar(
-                    this.context,
-                    message: this.context.l10n.storageErrorMessage,
-                  );
-                  return;
-                }
-                if (removed != null) {
-                  final notifications = NotificationService();
-                  for (final item in removed.items) {
-                    await notifications.cancelItem(item.id);
+              enabled: !list.pinned,
+              child: ListCard(
+                title: list.name,
+                heroTag: list.id,
+                color: list.color,
+                dueDate: list.dueDate,
+                hasDueTime: list.hasDueTime,
+                onCustomize: () => _customize(list),
+                onDueDate: () => unawaited(editListDueDate(context, list)),
+                itemCount: totalItems,
+                completedCount: completedItems,
+                archivedCount: archivedCount,
+                pinned: list.pinned,
+                onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
+                onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,
+                onTap: () {
+                  final onOpenList = widget.onOpenList;
+                  if (onOpenList != null) {
+                    onOpenList(list.name);
+                    return;
                   }
-                }
-                lightHaptic();
-                if (!mounted || removed == null) return;
-                setState(() {});
-                final l10n = this.context.l10n;
-                showAppSnackBar(
-                  this.context,
-                  message: l10n.listDeleted,
-                  action: SnackBarAction(
-                    label: l10n.undo,
-                    onPressed: () async {
-                      final restoreResult = await _storage.restoreList(removed);
-                      if (restoreResult is StorageFailure) {
-                        if (!mounted) return;
-                        showErrorSnackBar(
-                          this.context,
-                          message: this.context.l10n.storageErrorMessage,
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<DetailScreen>(
+                      builder: (context) =>
+                          DetailScreen(listTitle: list.name, heroTag: list.id),
+                      settings: RouteSettings(name: '/detail/${list.name}'),
+                    ),
+                  );
+                },
+                onDelete: () async {
+                  final removed = _storage.getList(list.name);
+                  final deleteResult = await _storage.deleteList(list.name);
+                  if (deleteResult is StorageFailure) {
+                    if (!mounted) return;
+                    showErrorSnackBar(
+                      this.context,
+                      message: this.context.l10n.storageErrorMessage,
+                    );
+                    return;
+                  }
+                  if (removed != null) {
+                    await NotificationService().cancelList(removed.id);
+                  }
+                  lightHaptic();
+                  if (!mounted || removed == null) return;
+                  setState(() {});
+                  final l10n = this.context.l10n;
+                  showAppSnackBar(
+                    this.context,
+                    message: l10n.listDeleted,
+                    action: SnackBarAction(
+                      label: l10n.undo,
+                      onPressed: () async {
+                        final restoreResult = await _storage.restoreList(
+                          removed,
                         );
-                        return;
-                      }
-                      if (mounted) setState(() {});
-                    },
-                  ),
-                );
-              },
-              onRename: (newName) async {
-                final l10n = context.l10n;
-                final result = await _storage.renameList(list.name, newName);
-                if (!mounted) return;
-                switch (result) {
-                  case StorageFailure():
-                    showErrorSnackBar(
-                      this.context,
-                      message: l10n.storageErrorMessage,
-                    );
-                  case StorageRejected():
-                    showErrorSnackBar(
-                      this.context,
-                      message: l10n.listExistsMessage(newName),
-                    );
-                  case StorageSuccess():
-                    await NotificationService().syncWindow();
-                }
-              },
+                        if (restoreResult is StorageFailure) {
+                          if (!mounted) return;
+                          showErrorSnackBar(
+                            this.context,
+                            message: this.context.l10n.storageErrorMessage,
+                          );
+                          return;
+                        }
+                        await NotificationService().syncWindow();
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  );
+                },
+                onRename: (newName) async {
+                  final l10n = context.l10n;
+                  final result = await _storage.renameList(list.name, newName);
+                  if (!mounted) return;
+                  switch (result) {
+                    case StorageFailure():
+                      showErrorSnackBar(
+                        this.context,
+                        message: l10n.storageErrorMessage,
+                      );
+                    case StorageRejected():
+                      showErrorSnackBar(
+                        this.context,
+                        message: l10n.listExistsMessage(newName),
+                      );
+                    case StorageSuccess():
+                      await NotificationService().syncWindow();
+                  }
+                },
+              ),
             );
           },
         );

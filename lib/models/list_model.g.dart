@@ -22,15 +22,16 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       order: fields[2] as int,
       pinned: fields[3] as bool,
       id: fields[4] as String?,
-      icon: fields[5] as String?,
       color: fields[6] as int?,
+      dueDate: fields[7] as DateTime?,
+      hasDueTime: fields[8] as bool? ?? false,
     );
   }
 
   @override
   void write(BinaryWriter writer, ListModel obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
@@ -41,10 +42,12 @@ class ListModelAdapter extends TypeAdapter<ListModel> {
       ..write(obj.pinned)
       ..writeByte(4)
       ..write(obj.id)
-      ..writeByte(5)
-      ..write(obj.icon)
       ..writeByte(6)
-      ..write(obj.color);
+      ..write(obj.color)
+      ..writeByte(7)
+      ..write(obj.dueDate)
+      ..writeByte(8)
+      ..write(obj.hasDueTime);
   }
 
   @override
@@ -74,22 +77,18 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       id: fields[2] as String?,
       completedAt: fields[3] as DateTime?,
       isArchived: fields[4] as bool? ?? false,
-      dueDate: fields[5] as DateTime?,
-      hasDueTime: fields[6] as bool? ?? false,
       priorityIndex: fields[7] as int? ?? 0,
       note: fields[8] as String? ?? '',
       order: fields[9] as int? ?? 0,
       tags: (fields[10] as List?)?.cast<String>() ?? const [],
       parentId: fields[11] as String?,
-      recurrenceIndex: fields[12] as int? ?? 0,
-      recurrenceInterval: fields[13] as int? ?? 1,
     );
   }
 
   @override
   void write(BinaryWriter writer, TodoItem obj) {
     writer
-      ..writeByte(14)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -100,10 +99,6 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..write(obj.completedAt)
       ..writeByte(4)
       ..write(obj.isArchived)
-      ..writeByte(5)
-      ..write(obj.dueDate)
-      ..writeByte(6)
-      ..write(obj.hasDueTime)
       ..writeByte(7)
       ..write(obj.priorityIndex)
       ..writeByte(8)
@@ -113,11 +108,7 @@ class TodoItemAdapter extends TypeAdapter<TodoItem> {
       ..writeByte(10)
       ..write(obj.tags)
       ..writeByte(11)
-      ..write(obj.parentId)
-      ..writeByte(12)
-      ..write(obj.recurrenceIndex)
-      ..writeByte(13)
-      ..write(obj.recurrenceInterval);
+      ..write(obj.parentId);
   }
 
   @override

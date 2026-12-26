@@ -21,6 +21,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get cancel => 'Utzi';
 
   @override
+  String get edit => 'Editatu';
+
+  @override
   String get rename => 'Berrizendatu';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Artxibatu Osatutako Elementuak';
+  String get cleanCompleted => 'Garbitu Elementuak';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Osatu gabe: $title';
   }
-
-  @override
-  String get reorderList => 'Berrantolatu zerrenda';
 
   @override
   String get pinnedList => 'Finkatutako zerrenda';
@@ -327,9 +327,6 @@ class AppLocalizationsEu extends AppLocalizations {
       'Inportazioak huts egin du eta ezin izan dira aurreko zerrendak berreskuratu. Inportatu Pandoo-k inportazio honen aurretik gordetako segurtasun-kopia.';
 
   @override
-  String get exportCalendar => 'Esportatu egutegia';
-
-  @override
   String get exportCsv => 'Esportatu CSV';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get dueDate => 'Epemuga';
 
   @override
-  String get dueTime => 'Epemugaren ordua';
-
-  @override
   String get clearDueDate => 'Garbitu epemuga';
-
-  @override
-  String get sortByDueDate => 'Ordenatu epemugaren arabera';
 
   @override
   String get showArchived => 'Erakutsi artxibatuak';
@@ -518,13 +509,13 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo-k gogorarazi diezazuke ordua duen elementu bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.';
+      'Pandoo-k gogorarazi diezazuke ordua duen zerrenda bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.';
 
   @override
   String get notificationPermissionAction => 'Aktibatu jakinarazpenak';
 
   @override
-  String get agendaTitle => 'Gaur eta hurrengoak';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Gaur';
@@ -545,13 +536,25 @@ class AppLocalizationsEu extends AppLocalizations {
   String get customizeList => 'Pertsonalizatu zerrenda';
 
   @override
-  String get listIcon => 'Ikonoa';
-
-  @override
   String get listColor => 'Kolorea';
 
   @override
   String get listDefault => 'Lehenetsia';
+
+  @override
+  String get listColorRed => 'Gorria';
+
+  @override
+  String get listColorTeal => 'Berde-urdina';
+
+  @override
+  String get listColorAmber => 'Anbar';
+
+  @override
+  String get listColorPink => 'Arrosa';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Gorde';
@@ -588,68 +591,6 @@ class AppLocalizationsEu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widgeta Pandoo irekitzen denean edo zure zerrendak aldatzen direnean eguneratzen da.';
-
-  @override
-  String get repeat => 'Errepikatu';
-
-  @override
-  String get repeatEvery => 'Bakoitz';
-
-  @override
-  String get repeatDaily => 'Eguneroko';
-
-  @override
-  String get repeatWeekly => 'Asteroko';
-
-  @override
-  String get repeatMonthly => 'Hileroko';
-
-  @override
-  String get repeatYearly => 'Urteroko';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count egunetik behin',
-      one: 'Egun bakoitzean',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count astetik behin',
-      one: 'Aste bakoitzean',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count hilabetetik behin',
-      one: 'Hilabete bakoitzean',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count urtetik behin',
-      one: 'Urte bakoitzean',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Berrikuntzak';

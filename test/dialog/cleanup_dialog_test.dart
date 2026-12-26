@@ -10,7 +10,7 @@ void main() {
       await tester.pumpWidget(wrapWithMaterialApp(const CleanDialog()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Archive Completed Items'), findsOneWidget);
+      expect(find.text('Clean Items'), findsOneWidget);
       expect(
         find.text('Archive all completed items from this list?'),
         findsOneWidget,

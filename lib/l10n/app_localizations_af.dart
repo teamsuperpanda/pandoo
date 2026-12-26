@@ -21,6 +21,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get cancel => 'Kanselleer';
 
   @override
+  String get edit => 'Wysig';
+
+  @override
   String get rename => 'Hernoem';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsAf extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Argiveer Voltooide Items';
+  String get cleanCompleted => 'Ruim Items Op';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsAf extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nie voltooi nie: $title';
   }
-
-  @override
-  String get reorderList => 'Herrangskik lys';
 
   @override
   String get pinnedList => 'Vasgepende lys';
@@ -328,9 +328,6 @@ class AppLocalizationsAf extends AppLocalizations {
       'Die invoer het misluk en jou vorige lyste kon nie herstel word nie. Voer die rugsteunkopie in wat Pandoo voor hierdie invoer gestoor het.';
 
   @override
-  String get exportCalendar => 'Voer kalender uit';
-
-  @override
   String get exportCsv => 'Voer CSV uit';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get dueDate => 'Sperdatum';
 
   @override
-  String get dueTime => 'Spertyd';
-
-  @override
   String get clearDueDate => 'Vee sperdatum uit';
-
-  @override
-  String get sortByDueDate => 'Sorteer volgens sperdatum';
 
   @override
   String get showArchived => 'Wys geargiveerde';
@@ -519,13 +510,13 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan jou herinner wanneer \'n item met \'n spertyd op die sperdatum is. Herinneringe bly op hierdie toestel.';
+      'Pandoo kan jou herinner wanneer die spertyd van \'n lys bereik word. Herinneringe bly op hierdie toestel.';
 
   @override
   String get notificationPermissionAction => 'Skakel kennisgewings aan';
 
   @override
-  String get agendaTitle => 'Vandag en binnekort';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Vandag';
@@ -546,13 +537,25 @@ class AppLocalizationsAf extends AppLocalizations {
   String get customizeList => 'Pas lys aan';
 
   @override
-  String get listIcon => 'Ikoon';
-
-  @override
   String get listColor => 'Kleur';
 
   @override
   String get listDefault => 'Verstek';
+
+  @override
+  String get listColorRed => 'Rooi';
+
+  @override
+  String get listColorTeal => 'Blougroen';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pienk';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Stoor';
@@ -589,68 +592,6 @@ class AppLocalizationsAf extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Die widget word opgedateer wanneer Pandoo oopmaak of jou lyste verander.';
-
-  @override
-  String get repeat => 'Herhaal';
-
-  @override
-  String get repeatEvery => 'Elke';
-
-  @override
-  String get repeatDaily => 'Daagliks';
-
-  @override
-  String get repeatWeekly => 'Weekliks';
-
-  @override
-  String get repeatMonthly => 'Maandeliks';
-
-  @override
-  String get repeatYearly => 'Jaarliks';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count dae',
-      one: 'Elke dag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count weke',
-      one: 'Elke week',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count maande',
-      one: 'Elke maand',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Elke $count jare',
-      one: 'Elke jaar',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Wat\'s nuut';

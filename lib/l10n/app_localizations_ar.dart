@@ -21,6 +21,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
+  String get edit => 'تعديل';
+
+  @override
   String get rename => 'إعادة تسمية';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'أرشفة العناصر المكتملة';
+  String get cleanCompleted => 'تنظيف العناصر';
 
   @override
   String get cleanConfirmation => 'أرشفة جميع العناصر المكتملة من هذه القائمة؟';
@@ -117,9 +120,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'غير مكتمل: $title';
   }
-
-  @override
-  String get reorderList => 'إعادة ترتيب القائمة';
 
   @override
   String get pinnedList => 'قائمة مثبّتة';
@@ -324,9 +324,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'فشل الاستيراد وتعذّرت استعادة قوائمك السابقة. استورد النسخة الاحتياطية التي حفظها Pandoo قبل هذا الاستيراد.';
 
   @override
-  String get exportCalendar => 'تصدير التقويم';
-
-  @override
   String get exportCsv => 'تصدير CSV';
 
   @override
@@ -451,13 +448,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dueDate => 'تاريخ الاستحقاق';
 
   @override
-  String get dueTime => 'وقت الاستحقاق';
-
-  @override
   String get clearDueDate => 'مسح تاريخ الاستحقاق';
-
-  @override
-  String get sortByDueDate => 'الترتيب حسب تاريخ الاستحقاق';
 
   @override
   String get showArchived => 'إظهار المؤرشفة';
@@ -512,13 +503,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'يمكن أن يذكّرك Pandoo عند حلول موعد عنصر له وقت استحقاق. تبقى التذكيرات على هذا الجهاز.';
+      'يمكن أن يذكّرك Pandoo عند حلول موعد قائمة لها وقت استحقاق. تبقى التذكيرات على هذا الجهاز.';
 
   @override
   String get notificationPermissionAction => 'تشغيل الإشعارات';
 
   @override
-  String get agendaTitle => 'اليوم والقادم';
+  String get agendaTitle => 'الأجندة';
 
   @override
   String get todayTab => 'اليوم';
@@ -539,13 +530,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get customizeList => 'تخصيص القائمة';
 
   @override
-  String get listIcon => 'أيقونة';
-
-  @override
   String get listColor => 'لون';
 
   @override
   String get listDefault => 'افتراضي';
+
+  @override
+  String get listColorRed => 'أحمر';
+
+  @override
+  String get listColorTeal => 'أزرق مخضر';
+
+  @override
+  String get listColorAmber => 'كهرماني';
+
+  @override
+  String get listColorPink => 'وردي';
+
+  @override
+  String get listColorIndigo => 'نيلي';
 
   @override
   String get save => 'حفظ';
@@ -582,68 +585,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'تتحدّث الأداة عند فتح Pandoo أو عند تغيير قوائمك.';
-
-  @override
-  String get repeat => 'تكرار';
-
-  @override
-  String get repeatEvery => 'كل';
-
-  @override
-  String get repeatDaily => 'يومي';
-
-  @override
-  String get repeatWeekly => 'أسبوعي';
-
-  @override
-  String get repeatMonthly => 'شهري';
-
-  @override
-  String get repeatYearly => 'سنوي';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'كل $count أيام',
-      one: 'كل يوم',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'كل $count أسابيع',
-      one: 'كل أسبوع',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'كل $count أشهر',
-      one: 'كل شهر',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'كل $count سنوات',
-      one: 'كل سنة',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'ما الجديد';

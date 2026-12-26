@@ -21,6 +21,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancel => 'Mégse';
 
   @override
+  String get edit => 'Szerkesztés';
+
+  @override
   String get rename => 'Átnevezés';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Befejezett Elemek Archiválása';
+  String get cleanCompleted => 'Elemek Tisztítása';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Nincs kész: $title';
   }
-
-  @override
-  String get reorderList => 'Lista átrendezése';
 
   @override
   String get pinnedList => 'Rögzített lista';
@@ -328,9 +328,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
 
   @override
-  String get exportCalendar => 'Naptár exportálása';
-
-  @override
   String get exportCsv => 'CSV exportálása';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dueDate => 'Határidő';
 
   @override
-  String get dueTime => 'Határidő időpontja';
-
-  @override
   String get clearDueDate => 'Határidő törlése';
-
-  @override
-  String get sortByDueDate => 'Rendezés határidő szerint';
 
   @override
   String get showArchived => 'Az archiváltak megjelenítése';
@@ -517,13 +508,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'A Pandoo emlékeztethet, amikor egy időponttal rendelkező elem ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.';
+      'A Pandoo emlékeztethet, amikor egy időponttal rendelkező lista ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.';
 
   @override
   String get notificationPermissionAction => 'Értesítések bekapcsolása';
 
   @override
-  String get agendaTitle => 'Ma és közelgő';
+  String get agendaTitle => 'Napirend';
 
   @override
   String get todayTab => 'Ma';
@@ -544,13 +535,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String get customizeList => 'Lista testreszabása';
 
   @override
-  String get listIcon => 'Ikon';
-
-  @override
   String get listColor => 'Szín';
 
   @override
   String get listDefault => 'Alapértelmezett';
+
+  @override
+  String get listColorRed => 'Piros';
+
+  @override
+  String get listColorTeal => 'Kékeszöld';
+
+  @override
+  String get listColorAmber => 'Borostyánsárga';
+
+  @override
+  String get listColorPink => 'Rózsaszín';
+
+  @override
+  String get listColorIndigo => 'Indigó';
 
   @override
   String get save => 'Mentés';
@@ -587,68 +590,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'A widget akkor frissül, amikor a Pandoo megnyílik vagy a listái változnak.';
-
-  @override
-  String get repeat => 'Ismétlés';
-
-  @override
-  String get repeatEvery => 'Minden';
-
-  @override
-  String get repeatDaily => 'Naponta';
-
-  @override
-  String get repeatWeekly => 'Hetente';
-
-  @override
-  String get repeatMonthly => 'Havonta';
-
-  @override
-  String get repeatYearly => 'Évente';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count nap',
-      one: 'Minden nap',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count hét',
-      one: 'Minden héten',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count hónap',
-      one: 'Minden hónapban',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count év',
-      one: 'Minden évben',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Újdonságok';

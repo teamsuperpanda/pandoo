@@ -6,17 +6,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
-import 'package:intl/intl.dart';
 import 'package:pandoo/core/action_icons.dart';
-import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/core/item_order.dart';
 import 'package:pandoo/core/priority.dart';
 import 'package:pandoo/core/subtasks.dart';
 import 'package:pandoo/core/tags.dart';
 import 'package:pandoo/dialog/clean_dialog.dart';
+import 'package:pandoo/dialog/list_due_date.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
-import 'package:pandoo/dialog/notification_permission_dialog.dart';
-import 'package:pandoo/dialog/recurrence_dialog.dart';
 import 'package:pandoo/dialog/subtask_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -30,16 +27,9 @@ import 'package:pandoo/widgets/empty/empty_states.dart';
 import 'package:pandoo/widgets/shared/add_input_bar.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 import 'package:pandoo/widgets/shared/content_width.dart';
+import 'package:pandoo/widgets/shared/due_date_text.dart';
 import 'package:pandoo/widgets/shared/hero_title.dart';
-import 'package:pandoo/widgets/shared/list_icon_badge.dart';
 import 'package:pandoo/widgets/shared/popup_menu_label.dart';
-
-/// `DateFormat.yMMMd` for a locale, built once and reused by every due-date
-/// label rather than per row per frame.
-final _dateFormats = <String, DateFormat>{};
-
-DateFormat _dateFormatFor(String locale) =>
-    _dateFormats.putIfAbsent(locale, () => DateFormat.yMMMd(locale));
 
 String _priorityLabel(BuildContext context, ItemPriority priority) =>
     switch (priority) {
@@ -48,6 +38,25 @@ String _priorityLabel(BuildContext context, ItemPriority priority) =>
       ItemPriority.medium => context.l10n.priorityMedium,
       ItemPriority.high => context.l10n.priorityHigh,
     };
+
+/// High is a filled flag and everything else an outline, so the top level is
+/// not told apart from medium by colour alone.
+IconData _priorityIconFor(ItemPriority priority) =>
+    priority == ItemPriority.high ? Icons.flag : Icons.flag_outlined;
+
+/// A dynamic ramp from the theme accent: light for low, the accent itself for
+/// medium and a deeper mix for high. Mixing toward onSurface flips the ramp in
+/// dark mode, where the strongest step reads lighter instead of darker.
+Color _priorityColorFor(ItemPriority priority, ColorScheme colors) {
+  return switch (priority) {
+    ItemPriority.none => colors.onSurfaceVariant,
+    ItemPriority.low =>
+      Color.lerp(colors.primary, colors.surface, 0.45) ?? colors.primary,
+    ItemPriority.medium => colors.primary,
+    ItemPriority.high =>
+      Color.lerp(colors.primary, colors.onSurface, 0.45) ?? colors.onSurface,
+  };
+}
 
 /// The priorities a list holds, so a chip only appears when selecting it can
 /// show something and a filter never outlives the items it matched.
@@ -108,7 +117,6 @@ class _DetailScreenState extends State<DetailScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
-  bool _sortByDueDate = false;
   bool _sortByPriority = false;
 
   /// Replaced rather than mutated so the list view can tell a filter change
@@ -171,12 +179,14 @@ class _DetailScreenState extends State<DetailScreen> {
     setState(() => _searchQuery = '');
   }
 
-  void _toggleSortByDueDate() {
-    setState(() => _sortByDueDate = !_sortByDueDate);
-  }
-
   void _toggleSortByPriority() {
     setState(() => _sortByPriority = !_sortByPriority);
+  }
+
+  Future<void> _openListDueDate() async {
+    final list = _storage.getList(_currentListTitle);
+    if (list == null) return;
+    await editListDueDate(context, list);
   }
 
   void _toggleTagFilter(String tag) {
@@ -205,43 +215,27 @@ class _DetailScreenState extends State<DetailScreen> {
       foregroundColor: theme.appBarTheme.foregroundColor,
       elevation: theme.appBarTheme.elevation,
       centerTitle: theme.appBarTheme.centerTitle,
-      title: ValueListenableBuilder<Box<ListModel>>(
-        valueListenable: _boxNotifier,
-        builder: (context, box, _) {
-          final list = _storage.getList(_currentListTitle);
-          final heroTag = widget.heroTag;
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (list != null && list.hasStyle) ...[
-                ListIconBadge(
-                  icon: list.icon,
-                  color: list.color,
-                  heroTag: heroTag == null ? null : '$heroTag-icon',
-                  size: 32,
-                ),
-                const SizedBox(width: 12),
-              ],
-              Flexible(
-                child: Semantics(
-                  button: true,
-                  header: true,
-                  label: '${context.l10n.renameList}: $_currentListTitle',
-                  excludeSemantics: true,
-                  onTap: () => _showRenameDialog(context),
-                  child: GestureDetector(
-                    onTap: () => _showRenameDialog(context),
-                    child: HeroTitle(
-                      tag: heroTag,
-                      text: _currentListTitle,
-                      style: theme.appBarTheme.titleTextStyle,
-                    ),
-                  ),
+      title: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Semantics(
+              button: true,
+              header: true,
+              label: '${context.l10n.renameList}: $_currentListTitle',
+              excludeSemantics: true,
+              onTap: () => _showRenameDialog(context),
+              child: GestureDetector(
+                onTap: () => _showRenameDialog(context),
+                child: HeroTitle(
+                  tag: widget.heroTag,
+                  text: _currentListTitle,
+                  style: theme.appBarTheme.titleTextStyle,
                 ),
               ),
-            ],
-          );
-        },
+            ),
+          ),
+        ],
       ),
       leading: widget.embedded
           ? null
@@ -258,21 +252,15 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
       actions: [
         PopupMenuButton<void>(
+          key: const Key('detailOverflowButton'),
           icon: Icon(Icons.more_vert, color: theme.appBarTheme.foregroundColor),
           tooltip: context.l10n.moreOptions,
           itemBuilder: (_) => [
             PopupMenuItem<void>(
-              onTap: _toggleSortByDueDate,
+              onTap: () => unawaited(_openListDueDate()),
               child: PopupMenuLabel(
-                icon: Icons.event_outlined,
-                label: context.l10n.sortByDueDate,
-                trailing: _sortByDueDate
-                    ? Icon(
-                        Icons.check,
-                        size: 18,
-                        color: theme.colorScheme.primary,
-                      )
-                    : null,
+                icon: ActionIcons.date,
+                label: context.l10n.dueDate,
               ),
             ),
             PopupMenuItem<void>(
@@ -327,6 +315,52 @@ class _DetailScreenState extends State<DetailScreen> {
       child: ContentWidth(
         child: Column(
           children: [
+            ValueListenableBuilder<Box<ListModel>>(
+              valueListenable: _boxNotifier,
+              builder: (context, _, _) {
+                final list = _storage.getList(_currentListTitle);
+                final due = list?.dueDate;
+                if (due == null || list == null) {
+                  return const SizedBox.shrink();
+                }
+                final theme = Theme.of(context);
+                return DueDateDayBuilder(
+                  dueDate: due,
+                  hasTime: list.hasDueTime,
+                  builder: (context, now) {
+                    final color = dueDateColor(
+                      theme.colorScheme,
+                      due,
+                      hasTime: list.hasDueTime,
+                      now: now,
+                    );
+                    return Padding(
+                      key: const Key('detailListDueDate'),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Row(
+                        children: [
+                          Icon(ActionIcons.date, size: 18, color: color),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              formatDueDate(
+                                context,
+                                due,
+                                hasTime: list.hasDueTime,
+                              ),
+                              style: TextStyle(
+                                color: color,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: TextField(
@@ -357,7 +391,6 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
-                  sortByDueDate: _sortByDueDate,
                   sortByPriority: _sortByPriority,
                   priorityFilter: _priorityFilter,
                   onTogglePriorityFilter: _togglePriorityFilter,
@@ -416,6 +449,7 @@ class _DetailScreenState extends State<DetailScreen> {
       return false;
     }
     lightHaptic();
+    if (result is StorageSuccess) await NotificationService().syncWindow();
     return result is StorageSuccess;
   }
 
@@ -585,7 +619,6 @@ class _TodoListView extends StatefulWidget {
     required this.listTitle,
     required this.storage,
     required this.searchQuery,
-    required this.sortByDueDate,
     required this.sortByPriority,
     required this.priorityFilter,
     required this.onTogglePriorityFilter,
@@ -600,7 +633,6 @@ class _TodoListView extends StatefulWidget {
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
-  final bool sortByDueDate;
   final bool sortByPriority;
   final Set<ItemPriority> priorityFilter;
   final void Function(ItemPriority) onTogglePriorityFilter;
@@ -650,7 +682,6 @@ class _TodoListViewState extends State<_TodoListView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listTitle != widget.listTitle ||
         oldWidget.searchQuery != widget.searchQuery ||
-        oldWidget.sortByDueDate != widget.sortByDueDate ||
         oldWidget.sortByPriority != widget.sortByPriority ||
         !setEquals(oldWidget.priorityFilter, widget.priorityFilter) ||
         !setEquals(oldWidget.tagFilter, widget.tagFilter)) {
@@ -768,13 +799,8 @@ class _TodoListViewState extends State<_TodoListView> {
   }
 
   Iterable<TodoItem> _sortGroup(Iterable<TodoItem> items) {
-    if (!widget.sortByPriority && !widget.sortByDueDate) {
-      return sortedByOrder(items);
-    }
-    var ordered = items;
-    if (widget.sortByPriority) ordered = sortedByPriority(ordered);
-    if (widget.sortByDueDate) ordered = sortedByDueDate(ordered);
-    return ordered;
+    if (!widget.sortByPriority) return sortedByOrder(items);
+    return sortedByPriority(items);
   }
 
   void _reset(List<TodoItem> items) {
@@ -902,25 +928,45 @@ class _TodoListViewState extends State<_TodoListView> {
     // when its parent is filtered out and it renders as a top-level row.
     final hasParent = item.parentId != null;
     final counts = _progress[item.id];
+    final reorderable = _canReorder && !hasParent;
+    final topLevel = [
+      for (final candidate in _items)
+        if (candidate.parentId == null) candidate,
+    ];
+    final siblings = [
+      for (final candidate in topLevel)
+        if (candidate.isCompleted == item.isCompleted) candidate,
+    ];
+    final position = siblings.indexWhere(
+      (candidate) => candidate.id == item.id,
+    );
+    final previousId = position > 0 ? siblings[position - 1].id : null;
+    final nextId = position >= 0 && position < siblings.length - 1
+        ? siblings[position + 1].id
+        : null;
     final tile = _TodoItemTile(
       key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
       title: item.text,
       isCompleted: item.isCompleted,
-      dueDate: item.dueDate,
-      hasDueTime: item.hasDueTime,
       priority: item.priority,
       tags: item.tags,
       note: item.note,
-      recurrence: item.recurrence,
-      recurrenceInterval: item.recurrenceInterval,
       isSubtask: isSubtask,
       progressLabel: counts == null
           ? null
           : context.l10n.listProgress(counts.completed, counts.total),
       isNoteExpanded: _expandedNotes.contains(item.id),
       onToggleNote: () => _toggleNote(item.id),
-      dragHandle: _canReorder && !hasParent ? _buildDragHandle(item) : null,
       onAddSubtask: hasParent ? null : () => unawaited(_addSubtask(item)),
+      onMoveUp: reorderable && previousId != null
+          ? () => unawaited(_moveItem(item.id, previousId))
+          : null,
+      onMoveDown: reorderable && nextId != null
+          ? () => unawaited(_moveItem(item.id, nextId))
+          : null,
+      dragHandle: reorderable
+          ? _buildDragHandle(context, item, previousId, nextId)
+          : null,
       itemId: item.id,
       listTitle: widget.listTitle,
       storage: widget.storage,
@@ -929,63 +975,114 @@ class _TodoListViewState extends State<_TodoListView> {
       onSaveNote: (note) => _saveItemNote(item, note),
       onSaveTags: (tags) => _saveItemTags(item, tags),
       onToggle: () => _toggleItem(item),
-      onSetDueDate: (dueDate, {required hasTime}) =>
-          _setDueDate(item, dueDate, hasTime: hasTime),
       onSetPriority: (priority) => _setPriority(item, priority),
-      onSetRecurrence: (recurrence, {required interval}) =>
-          _setRecurrence(item, recurrence, interval: interval),
     );
-    if (!_canReorder || hasParent) return tile;
+    if (!reorderable) return tile;
+    final draggable = LongPressDraggable<String>(
+      data: item.id,
+      feedback: _dragFeedback(context, item.text),
+      childWhenDragging: Opacity(opacity: 0.3, child: tile),
+      child: tile,
+    );
+    return _buildReorderTarget(context, item, topLevel, draggable);
+  }
+
+  Widget _buildReorderTarget(
+    BuildContext context,
+    TodoItem item,
+    List<TodoItem> topLevel,
+    Widget child,
+  ) {
+    final position = topLevel.indexWhere(
+      (candidate) => candidate.id == item.id,
+    );
     return DragTarget<String>(
       onWillAcceptWithDetails: (details) => _canDropOn(details.data, item.id),
       onAcceptWithDetails: (details) =>
           unawaited(_moveItem(details.data, item.id)),
-      builder: (context, candidate, rejected) => tile,
+      builder: (context, candidate, rejected) {
+        final draggedId = candidate.isEmpty ? null : candidate.first;
+        final active = draggedId != null && _canDropOn(draggedId, item.id);
+        final draggedIndex = active
+            ? topLevel.indexWhere((entry) => entry.id == draggedId)
+            : -1;
+        return _DropHighlight(
+          insertAfter: draggedIndex >= 0 && draggedIndex < position,
+          active: active,
+          child: child,
+        );
+      },
     );
   }
 
-  /// Manual drag order only applies while the list shows it. A due-date or
-  /// priority sort, or a search result, has no single insertion point.
-  bool get _canReorder =>
-      !widget.sortByDueDate &&
-      !widget.sortByPriority &&
-      widget.searchQuery.trim().isEmpty;
-
-  Widget _buildDragHandle(TodoItem item) {
-    final handle = Tooltip(
-      message: context.l10n.dragToReorder,
-      child: Icon(
-        Icons.drag_handle,
-        key: Key('dragHandle-${item.id}'),
-        size: 20,
-      ),
-    );
-    return Draggable<String>(
-      data: item.id,
-      feedback: Material(
-        elevation: 4,
-        borderRadius: BorderRadius.circular(8),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 240),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Text(item.text, maxLines: 1),
+  /// The lifted card that follows the finger, matching the Fox note drag.
+  Widget _dragFeedback(BuildContext context, String title) {
+    final theme = Theme.of(context);
+    return Material(
+      elevation: 4,
+      borderRadius: BorderRadius.circular(12),
+      color: theme.colorScheme.surfaceContainerHighest,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 240),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleSmall,
           ),
         ),
       ),
-      childWhenDragging: Opacity(opacity: 0.3, child: handle),
-      // Swallows the tap so it does not fall through to the row's editor.
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _absorbDragHandleTap,
+    );
+  }
+
+  Widget _buildDragHandle(
+    BuildContext context,
+    TodoItem item,
+    String? previousId,
+    String? nextId,
+  ) {
+    final theme = Theme.of(context);
+    final localizations = WidgetsLocalizations.of(context);
+    final up = previousId == null
+        ? null
+        : () => unawaited(_moveItem(item.id, previousId));
+    final down = nextId == null
+        ? null
+        : () => unawaited(_moveItem(item.id, nextId));
+    final handle = SizedBox(
+      width: 32,
+      height: 48,
+      child: Center(
+        child: Icon(
+          Icons.drag_indicator,
+          key: Key('dragHandle-${item.id}'),
+          size: 20,
+          color: theme.colorScheme.onSurface.withAlpha(128),
+        ),
+      ),
+    );
+    return Semantics(
+      container: true,
+      label: context.l10n.dragToReorder,
+      customSemanticsActions: {
+        CustomSemanticsAction(label: localizations.reorderItemUp): ?up,
+        CustomSemanticsAction(label: localizations.reorderItemDown): ?down,
+      },
+      child: Draggable<String>(
+        data: item.id,
+        feedback: _dragFeedback(context, item.text),
+        childWhenDragging: Opacity(opacity: 0.3, child: handle),
         child: handle,
       ),
     );
   }
 
-  void _absorbDragHandleTap() {
-    return;
-  }
+  /// Manual drag order only applies while the list shows it. A priority sort
+  /// or a search result has no single insertion point.
+  bool get _canReorder =>
+      !widget.sortByPriority && widget.searchQuery.trim().isEmpty;
 
   bool _canDropOn(String draggedId, String targetId) {
     if (draggedId == targetId) return false;
@@ -1029,6 +1126,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return;
     }
     lightHaptic();
+    await _syncNotification();
   }
 
   Future<bool> _setPriority(TodoItem item, ItemPriority priority) async {
@@ -1044,55 +1142,9 @@ class _TodoListViewState extends State<_TodoListView> {
     return true;
   }
 
-  /// Saves a repeat rule; the next occurrence is created when the item is
-  /// completed or when its due date lapses on the next launch or resume.
-  Future<bool> _setRecurrence(
-    TodoItem item,
-    RecurrenceFrequency recurrence, {
-    required int interval,
-  }) async {
-    final result = await widget.storage.setItemRecurrence(
-      widget.listTitle,
-      item.id,
-      recurrence,
-      interval: interval,
-    );
-    if (result is! StorageSuccess) {
-      _showStorageError();
-      return false;
-    }
-    return true;
-  }
-
-  Future<bool> _setDueDate(
-    TodoItem item,
-    DateTime? dueDate, {
-    required bool hasTime,
-  }) async {
-    final result = await widget.storage.setItemDueDate(
-      widget.listTitle,
-      item.id,
-      dueDate,
-      hasTime: hasTime,
-    );
-    if (result is! StorageSuccess) {
-      _showStorageError();
-      return false;
-    }
-    await _syncNotification();
-    if (hasTime && dueDate != null) await _promptForNotifications();
-    return true;
-  }
-
   /// Re-arms the whole window: an edit adds or drops one reminder, and the
   /// sweep is the one place the 64 cap is applied.
   Future<void> _syncNotification() => NotificationService().syncWindow();
-
-  /// Asks once a timed item is saved, unless the user has already declined.
-  Future<void> _promptForNotifications() async {
-    if (NotificationService().permissionDeclined) return;
-    await promptForNotificationPermission(context);
-  }
 
   Widget _buildState() {
     final query = widget.searchQuery.trim();
@@ -1120,33 +1172,44 @@ class _TodoListViewState extends State<_TodoListView> {
   /// The tags the list currently holds, alphabetically.
   List<String> _tagChips() => _presentTags.toList()..sort();
 
+  Widget _buildPriorityChip(ItemPriority priority) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: FilterChip(
+        key: Key('priorityFilter-${priority.name}'),
+        avatar: Icon(
+          _priorityIconFor(priority),
+          size: 18,
+          color: _priorityColorFor(priority, Theme.of(context).colorScheme),
+        ),
+        label: Text(_priorityLabel(context, priority)),
+        selected: widget.priorityFilter.contains(priority),
+        onSelected: (_) => widget.onTogglePriorityFilter(priority),
+      ),
+    );
+  }
+
+  Widget _buildTagChip(String tag) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: FilterChip(
+        key: Key('tagFilter-$tag'),
+        avatar: const Icon(Icons.sell_outlined, size: 18),
+        label: Text(tag),
+        selected: widget.tagFilter.contains(tag),
+        onSelected: (_) => widget.onToggleTagFilter(tag),
+      ),
+    );
+  }
+
   Widget _buildFilterChips(List<ItemPriority> priorities, List<String> tags) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         children: [
-          for (final priority in priorities)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: FilterChip(
-                key: Key('priorityFilter-${priority.name}'),
-                label: Text(_priorityLabel(context, priority)),
-                selected: widget.priorityFilter.contains(priority),
-                onSelected: (_) => widget.onTogglePriorityFilter(priority),
-              ),
-            ),
-          for (final tag in tags)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: FilterChip(
-                key: Key('tagFilter-$tag'),
-                avatar: const Icon(Icons.sell_outlined, size: 18),
-                label: Text(tag),
-                selected: widget.tagFilter.contains(tag),
-                onSelected: (_) => widget.onToggleTagFilter(tag),
-              ),
-            ),
+          for (final priority in priorities) _buildPriorityChip(priority),
+          for (final tag in tags) _buildTagChip(tag),
         ],
       ),
     );
@@ -1235,10 +1298,7 @@ class _TodoListViewState extends State<_TodoListView> {
       completed: true,
       includeChildren: includeChildren,
     );
-    return (
-      saved: saved,
-      replayQueued: saved && openChildren.isEmpty && !item.isRecurring,
-    );
+    return (saved: saved, replayQueued: saved && openChildren.isEmpty);
   }
 
   /// Asks how far a completion reaches. Null means the user cancelled.
@@ -1304,6 +1364,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return;
     }
     lightHaptic();
+    await _syncNotification();
   }
 
   Future<bool> _deleteItem(TodoItem item) async {
@@ -1330,11 +1391,8 @@ class _TodoListViewState extends State<_TodoListView> {
       }
       return false;
     }
-    await NotificationService().cancelItem(item.id);
-    for (final child in children) {
-      await NotificationService().cancelItem(child.id);
-    }
     lightHaptic();
+    await _syncNotification();
     if (!mounted) return false;
     final l10n = context.l10n;
     showAppSnackBar(
@@ -1423,6 +1481,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     lightHaptic();
+    await _syncNotification();
     if (!mounted) return false;
     setState(() {});
     final l10n = context.l10n;
@@ -1441,6 +1500,7 @@ class _TodoListViewState extends State<_TodoListView> {
             _showStorageError();
             return;
           }
+          await _syncNotification();
           if (mounted) setState(() {});
         },
       ),
@@ -1538,37 +1598,29 @@ class _TodoItemTile extends StatefulWidget {
     required this.onSaveNote,
     required this.onSaveTags,
     required this.onToggleNote,
-    required this.onSetDueDate,
     required this.onSetPriority,
-    required this.onSetRecurrence,
-    this.dragHandle,
     this.onAddSubtask,
+    this.onMoveUp,
+    this.onMoveDown,
+    this.dragHandle,
     this.progressLabel,
     this.isSubtask = false,
-    this.dueDate,
-    this.hasDueTime = false,
     this.priority = ItemPriority.none,
     this.tags = const [],
     this.note = '',
-    this.recurrence = RecurrenceFrequency.none,
-    this.recurrenceInterval = 1,
     this.isNoteExpanded = false,
     super.key,
   });
 
   final String title;
   final bool isCompleted;
-  final DateTime? dueDate;
-  final bool hasDueTime;
   final ItemPriority priority;
   final List<String> tags;
   final String note;
-  final RecurrenceFrequency recurrence;
-  final int recurrenceInterval;
   final bool isNoteExpanded;
 
   /// Rendered indented under its parent. A subtask never offers a subtask of
-  /// its own, and it keeps its stored order, so it has no drag handle.
+  /// its own, and it keeps its stored order.
   final bool isSubtask;
 
   /// How many children are complete, shown on a parent row.
@@ -1577,8 +1629,13 @@ class _TodoItemTile extends StatefulWidget {
   /// Adds a subtask to this row. Null on a row that is already a subtask.
   final VoidCallback? onAddSubtask;
 
-  /// The manual-order drag handle, shown only while the list is in manual
-  /// order.
+  /// Moves this item one slot up or down in manual order. Null at the ends and
+  /// while a sort or search hides the manual order.
+  final VoidCallback? onMoveUp;
+  final VoidCallback? onMoveDown;
+
+  /// The drag handle on a reorderable top-level row. Null on subtasks and when
+  /// a sort or search hides the manual order.
   final Widget? dragHandle;
   final String itemId;
   final String listTitle;
@@ -1589,15 +1646,7 @@ class _TodoItemTile extends StatefulWidget {
   final Future<bool> Function(String note) onSaveNote;
   final Future<bool> Function(List<String> tags) onSaveTags;
   final VoidCallback onToggleNote;
-  final Future<bool> Function(DateTime? dueDate, {required bool hasTime})
-  onSetDueDate;
   final Future<bool> Function(ItemPriority priority) onSetPriority;
-
-  final Future<bool> Function(
-    RecurrenceFrequency recurrence, {
-    required int interval,
-  })
-  onSetRecurrence;
 
   @override
   State<_TodoItemTile> createState() => _TodoItemTileState();
@@ -1615,7 +1664,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
   /// chips remove them, and the whole set is written on save.
   List<String> _draftTags = const [];
   late final FocusNode _editFocusNode;
-  Timer? _dayChangeTimer;
 
   @override
   void initState() {
@@ -1624,36 +1672,10 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     _noteController = TextEditingController(text: widget.note);
     _tagsController = TextEditingController();
     _editFocusNode = FocusNode();
-    _scheduleDayChange();
-  }
-
-  @override
-  void didUpdateWidget(covariant _TodoItemTile oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.dueDate != widget.dueDate ||
-        oldWidget.hasDueTime != widget.hasDueTime) {
-      _scheduleDayChange();
-    }
-  }
-
-  /// The due-date colour is judged against today, so a row left open past
-  /// midnight has to repaint itself rather than wait for a rebuild.
-  void _scheduleDayChange() {
-    _dayChangeTimer?.cancel();
-    if (widget.dueDate == null) return;
-    final now = DateTime.now();
-    _dayChangeTimer = Timer(
-      DateTime(now.year, now.month, now.day + 1).difference(now),
-      () {
-        if (mounted) setState(() {});
-        _scheduleDayChange();
-      },
-    );
   }
 
   @override
   void dispose() {
-    _dayChangeTimer?.cancel();
     _controller.dispose();
     _noteController.dispose();
     _tagsController.dispose();
@@ -1714,45 +1736,10 @@ class _TodoItemTileState extends State<_TodoItemTile> {
   bool _isValid(String text) =>
       text.isNotEmpty && text.length <= TodoItem.maxTextLength;
 
-  String _formatDueDate(BuildContext context) {
-    final local = widget.dueDate!.toLocal();
-    final date = _dateFormatFor(
-      Localizations.localeOf(context).toString(),
-    ).format(local);
-    if (!widget.hasDueTime) return date;
-    final time = MaterialLocalizations.of(
-      context,
-    ).formatTimeOfDay(TimeOfDay.fromDateTime(local));
-    return '$date $time';
-  }
+  Color _priorityColor(ColorScheme colors) =>
+      _priorityColorFor(widget.priority, colors);
 
-  Color _dueDateColor(ColorScheme colors) {
-    return switch (dueDateStatus(
-      widget.dueDate!,
-      DateTime.now(),
-      hasTime: widget.hasDueTime,
-    )) {
-      DueDateStatus.overdue => colors.error,
-      DueDateStatus.today => colors.primary,
-      DueDateStatus.upcoming => colors.onSurfaceVariant,
-    };
-  }
-
-  Color _priorityColor(ColorScheme colors) {
-    return switch (widget.priority) {
-      ItemPriority.none => colors.onSurfaceVariant,
-      ItemPriority.low => colors.onSurfaceVariant,
-      ItemPriority.medium => colors.tertiary,
-      ItemPriority.high => colors.error,
-    };
-  }
-
-  /// High is a filled flag and everything else an outline, so the top level is
-  /// not told apart from medium by colour alone.
-  IconData get _priorityIcon => switch (widget.priority) {
-    ItemPriority.high => Icons.flag,
-    _ => Icons.flag_outlined,
-  };
+  IconData get _priorityIcon => _priorityIconFor(widget.priority);
 
   Widget _buildPriorityPicker(BuildContext context) {
     final l10n = context.l10n;
@@ -1793,73 +1780,14 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     );
   }
 
-  Future<void> _pickDueDate() async {
-    final now = DateTime.now();
-    final current = widget.dueDate?.toLocal();
-    final firstDate = DateTime(now.year - 5);
-    final lastDate = DateTime(now.year + 20);
-    // An item can hold a date outside the picker window; the picker asserts on
-    // an initial date it would not let the user scroll to.
-    final initialDate = current == null
-        ? now
-        : current.isBefore(firstDate)
-        ? firstDate
-        : current.isAfter(lastDate)
-        ? lastDate
-        : current;
-    final picked = await showDatePicker(
+  Future<void> _pickPriority() async {
+    final picked = await showModalBottomSheet<ItemPriority>(
       context: context,
-      initialDate: initialDate,
-      firstDate: firstDate,
-      lastDate: lastDate,
+      showDragHandle: true,
+      builder: (context) => _PrioritySheet(current: widget.priority),
     );
-    if (picked == null || !mounted) return;
-    // A due date earns a reminder only with a time, so the picker asks for one
-    // next and drops the edit when either step is cancelled.
-    final time = await showTimePicker(
-      context: context,
-      initialTime: widget.hasDueTime && current != null
-          ? TimeOfDay.fromDateTime(current)
-          : const TimeOfDay(hour: 9, minute: 0),
-    );
-    if (time == null || !mounted) return;
-    await widget.onSetDueDate(
-      DateTime(picked.year, picked.month, picked.day, time.hour, time.minute),
-      hasTime: true,
-    );
-  }
-
-  Future<void> _pickDueTime() async {
-    final current = widget.dueDate!.toLocal();
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(current),
-    );
-    if (picked == null || !mounted) return;
-    await widget.onSetDueDate(
-      DateTime(
-        current.year,
-        current.month,
-        current.day,
-        picked.hour,
-        picked.minute,
-      ),
-      hasTime: true,
-    );
-  }
-
-  Future<void> _clearDueDate() => widget.onSetDueDate(null, hasTime: false);
-
-  Future<void> _pickRecurrence() async {
-    final picked = await showDialog<(RecurrenceFrequency, int)>(
-      context: context,
-      builder: (context) => RecurrenceDialog(
-        frequency: widget.recurrence,
-        interval: widget.recurrenceInterval,
-      ),
-    );
-    if (picked == null || !mounted) return;
-    await widget.onSetRecurrence(picked.$1, interval: picked.$2);
+    if (picked == null || !mounted || picked == widget.priority) return;
+    await widget.onSetPriority(picked);
   }
 
   Future<void> _confirmDelete() async {
@@ -1980,67 +1908,10 @@ class _TodoItemTileState extends State<_TodoItemTile> {
                 ),
               ],
             ),
-            Row(
-              children: [
-                Flexible(
-                  child: TextButton.icon(
-                    key: Key('dueDateButton-${widget.itemId}'),
-                    onPressed: () => unawaited(_pickDueDate()),
-                    icon: const Icon(ActionIcons.date),
-                    label: Text(
-                      widget.dueDate == null
-                          ? l10n.dueDate
-                          : _formatDueDate(context),
-                      // Shrinks and wraps beside the two buttons instead of
-                      // overflowing at a large text scale.
-                      softWrap: true,
-                      style: widget.dueDate == null
-                          ? null
-                          : TextStyle(
-                              color: _dueDateColor(
-                                Theme.of(context).colorScheme,
-                              ),
-                            ),
-                    ),
-                  ),
-                ),
-                if (widget.dueDate != null) ...[
-                  IconButton(
-                    key: Key('dueTimeButton-${widget.itemId}'),
-                    icon: const Icon(ActionIcons.time),
-                    tooltip: l10n.dueTime,
-                    onPressed: () => unawaited(_pickDueTime()),
-                  ),
-                  IconButton(
-                    key: Key('clearDueDateButton-${widget.itemId}'),
-                    icon: const Icon(Icons.clear),
-                    tooltip: l10n.clearDueDate,
-                    onPressed: () => unawaited(_clearDueDate()),
-                  ),
-                ],
-              ],
-            ),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: _buildPriorityPicker(context),
             ),
-            if (!widget.isCompleted && !widget.isSubtask)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: Key('repeatButton-${widget.itemId}'),
-                  onPressed: () => unawaited(_pickRecurrence()),
-                  icon: const Icon(Icons.repeat),
-                  label: Text(
-                    recurrenceLabel(
-                      l10n,
-                      widget.recurrence,
-                      widget.recurrenceInterval,
-                    ),
-                    softWrap: true,
-                  ),
-                ),
-              ),
             TextField(
               key: Key('editNoteField-${widget.itemId}'),
               controller: _noteController,
@@ -2064,7 +1935,7 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     );
   }
 
-  /// The due date and, while the note is expanded, the note itself.
+  /// The subtask progress and, while the note is expanded, the note itself.
   Widget? _buildSubtitle(
     BuildContext context,
     bool completed,
@@ -2075,28 +1946,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
         Text(
           widget.progressLabel!,
           key: Key('subtaskProgress-${widget.itemId}'),
-          style: TextStyle(
-            color: theme.colorScheme.onSurfaceVariant,
-            decoration: completed ? TextDecoration.lineThrough : null,
-          ),
-        ),
-      if (widget.dueDate != null)
-        Text(
-          _formatDueDate(context),
-          key: Key('dueDateLabel-${widget.itemId}'),
-          style: TextStyle(
-            color: _dueDateColor(theme.colorScheme),
-            decoration: completed ? TextDecoration.lineThrough : null,
-          ),
-        ),
-      if (widget.recurrence != RecurrenceFrequency.none)
-        Text(
-          recurrenceLabel(
-            context.l10n,
-            widget.recurrence,
-            widget.recurrenceInterval,
-          ),
-          key: Key('repeatLabel-${widget.itemId}'),
           style: TextStyle(
             color: theme.colorScheme.onSurfaceVariant,
             decoration: completed ? TextDecoration.lineThrough : null,
@@ -2140,6 +1989,76 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     );
   }
 
+  Widget _buildItemMenu(BuildContext context) {
+    final l10n = context.l10n;
+    final localizations = WidgetsLocalizations.of(context);
+    final theme = Theme.of(context);
+    return PopupMenuButton<String>(
+      key: Key('itemMenu-${widget.itemId}'),
+      icon: const Icon(Icons.more_vert, size: 20),
+      tooltip: l10n.moreOptions,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      itemBuilder: (context) => [
+        PopupMenuItem<String>(
+          value: 'edit',
+          child: PopupMenuLabel(icon: Icons.edit_outlined, label: l10n.edit),
+        ),
+        PopupMenuItem<String>(
+          value: 'priority',
+          child: PopupMenuLabel(icon: _priorityIcon, label: l10n.priority),
+        ),
+        if (widget.onAddSubtask != null)
+          PopupMenuItem<String>(
+            value: 'subtask',
+            child: PopupMenuLabel(
+              icon: Icons.subdirectory_arrow_right,
+              label: l10n.addSubtask,
+            ),
+          ),
+        if (widget.onMoveUp != null)
+          PopupMenuItem<String>(
+            value: 'moveUp',
+            child: PopupMenuLabel(
+              icon: Icons.arrow_upward,
+              label: localizations.reorderItemUp,
+            ),
+          ),
+        if (widget.onMoveDown != null)
+          PopupMenuItem<String>(
+            value: 'moveDown',
+            child: PopupMenuLabel(
+              icon: Icons.arrow_downward,
+              label: localizations.reorderItemDown,
+            ),
+          ),
+        PopupMenuItem<String>(
+          value: 'delete',
+          child: PopupMenuLabel(
+            icon: Icons.delete_outline,
+            label: l10n.delete,
+            color: theme.colorScheme.error,
+          ),
+        ),
+      ],
+      onSelected: (value) {
+        switch (value) {
+          case 'edit':
+            _startEditing();
+          case 'priority':
+            unawaited(_pickPriority());
+          case 'subtask':
+            widget.onAddSubtask?.call();
+          case 'moveUp':
+            widget.onMoveUp?.call();
+          case 'moveDown':
+            widget.onMoveDown?.call();
+          case 'delete':
+            unawaited(widget.onDelete());
+        }
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isEditing) return _buildEditor(context);
@@ -2153,6 +2072,8 @@ class _TodoItemTileState extends State<_TodoItemTile> {
     final localizations = MaterialLocalizations.of(context);
     final showNote = widget.isNoteExpanded;
     final subtitle = _buildSubtitle(context, completed, theme);
+    final onMoveUp = widget.onMoveUp;
+    final onMoveDown = widget.onMoveDown;
     return Dismissible(
       key: ValueKey(widget.itemId),
       direction: DismissDirection.endToStart,
@@ -2175,10 +2096,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
           else
             l10n.incompleteItemLabel(widget.title),
           if (widget.progressLabel != null) widget.progressLabel!,
-          if (widget.dueDate != null)
-            '${l10n.dueDate} ${_formatDueDate(context)}',
-          if (widget.recurrence != RecurrenceFrequency.none)
-            recurrenceLabel(l10n, widget.recurrence, widget.recurrenceInterval),
           if (widget.priority != ItemPriority.none)
             '${l10n.priority} ${_priorityLabel(context, widget.priority)}',
           if (widget.tags.isNotEmpty) '${l10n.tags} ${widget.tags.join(', ')}',
@@ -2192,6 +2109,12 @@ class _TodoItemTileState extends State<_TodoItemTile> {
               label:
                   '${showNote ? localizations.expandedIconTapHint : localizations.collapsedIconTapHint} ${l10n.note}: ${widget.note}',
             ): widget.onToggleNote,
+          CustomSemanticsAction(
+            label: WidgetsLocalizations.of(context).reorderItemUp,
+          ): ?onMoveUp,
+          CustomSemanticsAction(
+            label: WidgetsLocalizations.of(context).reorderItemDown,
+          ): ?onMoveDown,
           CustomSemanticsAction(label: l10n.delete): () =>
               unawaited(_confirmDelete()),
         },
@@ -2199,16 +2122,21 @@ class _TodoItemTileState extends State<_TodoItemTile> {
           type: MaterialType.transparency,
           child: Padding(
             padding: widget.isSubtask
-                ? const EdgeInsetsDirectional.only(start: 32)
+                ? const EdgeInsetsDirectional.only(start: 48)
                 : EdgeInsets.zero,
             child: ListTile(
-              onTap: _startEditing,
-              leading: Checkbox(
-                value: completed,
-                semanticLabel: completed
-                    ? l10n.completedItemLabel(widget.title)
-                    : l10n.incompleteItemLabel(widget.title),
-                onChanged: (_) => unawaited(_toggle()),
+              leading: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ?widget.dragHandle,
+                  Checkbox(
+                    value: completed,
+                    semanticLabel: completed
+                        ? l10n.completedItemLabel(widget.title)
+                        : l10n.incompleteItemLabel(widget.title),
+                    onChanged: (_) => unawaited(_toggle()),
+                  ),
+                ],
               ),
               title: ExcludeSemantics(
                 child: Builder(
@@ -2228,51 +2156,98 @@ class _TodoItemTileState extends State<_TodoItemTile> {
               subtitle: subtitle == null
                   ? null
                   : ExcludeSemantics(child: subtitle),
-              trailing:
-                  widget.dragHandle == null &&
-                      widget.note.isEmpty &&
-                      widget.priority == ItemPriority.none &&
-                      widget.onAddSubtask == null
-                  ? null
-                  : ExcludeSemantics(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ?widget.dragHandle,
-                          if (widget.note.isNotEmpty)
-                            IconButton(
-                              key: Key('noteToggle-${widget.itemId}'),
-                              icon: Icon(
-                                showNote ? Icons.expand_less : Icons.notes,
-                              ),
-                              tooltip: l10n.note,
-                              onPressed: widget.onToggleNote,
-                            ),
-                          if (widget.priority != ItemPriority.none)
-                            Icon(
-                              _priorityIcon,
-                              key: Key('priorityMarker-${widget.itemId}'),
-                              size: 20,
-                              color: _priorityColor(
-                                theme.colorScheme,
-                              ).withValues(alpha: completed ? 0.5 : 1),
-                            ),
-                          if (widget.onAddSubtask != null)
-                            IconButton(
-                              key: Key('itemMenu-${widget.itemId}'),
-                              icon: const Icon(
-                                Icons.subdirectory_arrow_right,
-                                size: 20,
-                              ),
-                              tooltip: l10n.addSubtask,
-                              onPressed: widget.onAddSubtask,
-                            ),
-                        ],
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.note.isNotEmpty)
+                    ExcludeSemantics(
+                      child: IconButton(
+                        key: Key('noteToggle-${widget.itemId}'),
+                        icon: Icon(showNote ? Icons.expand_less : Icons.notes),
+                        tooltip: l10n.note,
+                        onPressed: widget.onToggleNote,
                       ),
                     ),
+                  if (widget.priority != ItemPriority.none)
+                    ExcludeSemantics(
+                      child: Icon(
+                        _priorityIcon,
+                        key: Key('priorityMarker-${widget.itemId}'),
+                        size: 20,
+                        color: _priorityColor(
+                          theme.colorScheme,
+                        ).withValues(alpha: completed ? 0.5 : 1),
+                      ),
+                    ),
+                  _buildItemMenu(context),
+                ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The row adjacent to the drop target gets a line on the insertion edge.
+class _DropHighlight extends StatelessWidget {
+  const _DropHighlight({
+    required this.active,
+    required this.insertAfter,
+    required this.child,
+  });
+
+  final bool active;
+  final bool insertAfter;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final line = BorderSide(color: theme.colorScheme.primary, width: 3);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 120),
+      decoration: !active
+          ? const BoxDecoration()
+          : BoxDecoration(
+              color: theme.colorScheme.primary.withAlpha(18),
+              border: Border(
+                top: insertAfter ? BorderSide.none : line,
+                bottom: insertAfter ? line : BorderSide.none,
+              ),
+            ),
+      child: child,
+    );
+  }
+}
+
+class _PrioritySheet extends StatelessWidget {
+  const _PrioritySheet({required this.current});
+
+  final ItemPriority current;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final priority in ItemPriority.values)
+            ListTile(
+              key: Key('priorityOption-${priority.name}'),
+              leading: Icon(
+                _priorityIconFor(priority),
+                color: _priorityColorFor(priority, theme.colorScheme),
+              ),
+              title: Text(_priorityLabel(context, priority)),
+              trailing: current == priority
+                  ? Icon(Icons.check, color: theme.colorScheme.primary)
+                  : null,
+              onTap: () => Navigator.of(context).pop(priority),
+            ),
+        ],
       ),
     );
   }

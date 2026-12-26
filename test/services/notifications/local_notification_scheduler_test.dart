@@ -143,8 +143,8 @@ void main() {
     scheduler = LocalNotificationScheduler(plugin: plugin);
   });
 
-  ItemDueNotification notification() => ItemDueNotification(
-    itemId: 'item_1',
+  DueNotification notification() => DueNotification(
+    listId: 'list_1',
     listName: 'Groceries',
     title: 'Groceries',
     body: 'Milk',
@@ -156,7 +156,7 @@ void main() {
       await scheduler.schedule(notification(), exact: false);
 
       final scheduled = plugin.scheduled.single;
-      expect(scheduled.id, notificationIdForItem('item_1'));
+      expect(scheduled.id, notificationIdForList('list_1'));
       expect(scheduled.title, 'Groceries');
       expect(scheduled.body, 'Milk');
       expect(scheduled.payload, 'pandoo://list/Groceries');
@@ -213,10 +213,10 @@ void main() {
       },
     );
 
-    test('cancels the id derived from the item id', () async {
-      await scheduler.cancel(notificationIdForItem('item_1'));
+    test('cancels the id derived from the list id', () async {
+      await scheduler.cancel(notificationIdForList('list_1'));
 
-      expect(plugin.cancelled, [notificationIdForItem('item_1')]);
+      expect(plugin.cancelled, [notificationIdForList('list_1')]);
     });
   });
 

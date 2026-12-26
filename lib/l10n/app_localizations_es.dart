@@ -21,6 +21,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
+  String get edit => 'Editar';
+
+  @override
   String get rename => 'Renombrar';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archivar elementos completados';
+  String get cleanCompleted => 'Limpiar elementos';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Incompleto: $title';
   }
-
-  @override
-  String get reorderList => 'Reordenar lista';
 
   @override
   String get pinnedList => 'Lista fijada';
@@ -328,9 +328,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 
   @override
-  String get exportCalendar => 'Exportar calendario';
-
-  @override
   String get exportCsv => 'Exportar CSV';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dueDate => 'Fecha de vencimiento';
 
   @override
-  String get dueTime => 'Hora de vencimiento';
-
-  @override
   String get clearDueDate => 'Borrar fecha de vencimiento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 
   @override
   String get showArchived => 'Mostrar archivados';
@@ -519,13 +510,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios permanecen en este dispositivo.';
+      'Pandoo puede recordarte cuándo vence una lista con hora. Los recordatorios permanecen en este dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Activar notificaciones';
 
   @override
-  String get agendaTitle => 'Hoy y próximos';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hoy';
@@ -546,13 +537,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get customizeList => 'Personalizar lista';
 
   @override
-  String get listIcon => 'Icono';
-
-  @override
   String get listColor => 'Color';
 
   @override
   String get listDefault => 'Predeterminado';
+
+  @override
+  String get listColorRed => 'Rojo';
+
+  @override
+  String get listColorTeal => 'Verde azulado';
+
+  @override
+  String get listColorAmber => 'Ámbar';
+
+  @override
+  String get listColorPink => 'Rosa';
+
+  @override
+  String get listColorIndigo => 'Índigo';
 
   @override
   String get save => 'Guardar';
@@ -591,68 +594,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'El widget se actualiza cuando se abre Pandoo o cambian tus listas.';
 
   @override
-  String get repeat => 'Repetir';
-
-  @override
-  String get repeatEvery => 'Cada';
-
-  @override
-  String get repeatDaily => 'Diario';
-
-  @override
-  String get repeatWeekly => 'Semanal';
-
-  @override
-  String get repeatMonthly => 'Mensual';
-
-  @override
-  String get repeatYearly => 'Anual';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count días',
-      one: 'Cada día',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count semanas',
-      one: 'Cada semana',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count meses',
-      one: 'Cada mes',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count años',
-      one: 'Cada año',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => 'Novedades';
 
   @override
@@ -688,6 +629,9 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get cancel => 'Cancelar';
 
   @override
+  String get edit => 'Editar';
+
+  @override
   String get rename => 'Renombrar';
 
   @override
@@ -702,7 +646,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   }
 
   @override
-  String get cleanCompleted => 'Archivar Elementos Completados';
+  String get cleanCompleted => 'Limpiar elementos';
 
   @override
   String get cleanConfirmation =>
@@ -785,9 +729,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String incompleteItemLabel(Object title) {
     return 'Incompleto: $title';
   }
-
-  @override
-  String get reorderList => 'Reordenar lista';
 
   @override
   String get pinnedList => 'Lista fijada';
@@ -995,9 +936,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'La importación falló y no se pudieron restaurar tus listas anteriores. Importa la copia de seguridad que Pandoo guardó antes de esta importación.';
 
   @override
-  String get exportCalendar => 'Exportar calendario';
-
-  @override
   String get exportCsv => 'Exportar CSV';
 
   @override
@@ -1124,13 +1062,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get dueDate => 'Fecha de vencimiento';
 
   @override
-  String get dueTime => 'Hora de vencimiento';
-
-  @override
   String get clearDueDate => 'Borrar fecha de vencimiento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 
   @override
   String get showArchived => 'Mostrar archivados';
@@ -1186,13 +1118,13 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo puede recordarte cuándo vence un elemento con hora. Los recordatorios se quedan en este dispositivo.';
+      'Pandoo puede recordarte cuándo vence una lista con hora. Los recordatorios se quedan en este dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Activar notificaciones';
 
   @override
-  String get agendaTitle => 'Hoy y próximos';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hoy';
@@ -1213,13 +1145,25 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get customizeList => 'Personalizar lista';
 
   @override
-  String get listIcon => 'Icono';
-
-  @override
   String get listColor => 'Color';
 
   @override
   String get listDefault => 'Predeterminado';
+
+  @override
+  String get listColorRed => 'Rojo';
+
+  @override
+  String get listColorTeal => 'Verde azulado';
+
+  @override
+  String get listColorAmber => 'Ámbar';
+
+  @override
+  String get listColorPink => 'Rosa';
+
+  @override
+  String get listColorIndigo => 'Índigo';
 
   @override
   String get save => 'Guardar';
@@ -1256,68 +1200,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get widgetSourceHint =>
       'El widget se actualiza cuando se abre Pandoo o cambian tus listas.';
-
-  @override
-  String get repeat => 'Repetir';
-
-  @override
-  String get repeatEvery => 'Cada';
-
-  @override
-  String get repeatDaily => 'Diario';
-
-  @override
-  String get repeatWeekly => 'Semanal';
-
-  @override
-  String get repeatMonthly => 'Mensual';
-
-  @override
-  String get repeatYearly => 'Anual';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count días',
-      one: 'Cada día',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count semanas',
-      one: 'Cada semana',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count meses',
-      one: 'Cada mes',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cada $count años',
-      one: 'Cada año',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Novedades';

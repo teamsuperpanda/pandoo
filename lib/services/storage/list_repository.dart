@@ -16,10 +16,11 @@ abstract interface class ListRepository {
   Future<StorageResult> deleteList(String name);
   Future<StorageResult> reorderLists(int oldIndex, int newIndex);
   Future<StorageResult> togglePin(String listName);
-  Future<StorageResult> setListStyle(
-    String listName, {
-    String? icon,
-    int? color,
+  Future<StorageResult> setListColor(String listName, int? color);
+  Future<StorageResult> setListDueDate(
+    String listName,
+    DateTime? dueDate, {
+    required bool hasTime,
   });
   Future<StorageResult> restoreList(ListModel list);
   Future<StorageResult> importLists(
@@ -151,29 +152,38 @@ class HiveListRepository implements ListRepository {
     });
   }
 
-  /// Sets a list's icon and colour; a null argument clears that half, so
-  /// choosing nothing restores the default look.
+  /// Sets a list's colour; null clears it and restores the default card.
   @override
-  Future<StorageResult> setListStyle(
-    String listName, {
-    String? icon,
-    int? color,
+  Future<StorageResult> setListColor(String listName, int? color) {
+    return _store.synchronized(() async {
+      final list = getByName(listName);
+      if (list == null) return const StorageRejected();
+      return await _store.guard(() async {
+        await _box.put(
+          list.id,
+          list.copyWith(color: color, clearColor: color == null),
+        );
+      });
+    });
+  }
+
+  /// Sets a list's due date; a null date clears it and its time flag.
+  @override
+  Future<StorageResult> setListDueDate(
+    String listName,
+    DateTime? dueDate, {
+    required bool hasTime,
   }) {
     return _store.synchronized(() async {
       final list = getByName(listName);
       if (list == null) return const StorageRejected();
-      if (icon != null &&
-          (icon.isEmpty || icon.length > ListModel.maxIconLength)) {
-        return const StorageRejected();
-      }
       return await _store.guard(() async {
         await _box.put(
           list.id,
           list.copyWith(
-            icon: icon,
-            clearIcon: icon == null,
-            color: color,
-            clearColor: color == null,
+            dueDate: dueDate,
+            clearDueDate: dueDate == null,
+            hasDueTime: dueDate != null && hasTime,
           ),
         );
       });
@@ -232,10 +242,13 @@ class HiveListRepository implements ListRepository {
             } else {
               merged[existing.key] = existing.value.copyWith(
                 items: _mergeItems(existing.value.items, incoming.items),
-                // A backup that carries a look wins; one that does not keeps
-                // the style the existing list already had.
-                icon: incoming.icon,
+                // A backup that carries a colour wins; one that does not keeps
+                // the colour the existing list already had.
                 color: incoming.color,
+                dueDate: incoming.dueDate ?? existing.value.dueDate,
+                hasDueTime: incoming.dueDate != null
+                    ? incoming.hasDueTime
+                    : existing.value.hasDueTime,
               );
             }
           }

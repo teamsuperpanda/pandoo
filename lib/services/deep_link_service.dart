@@ -8,6 +8,7 @@ import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
@@ -79,6 +80,7 @@ class DeepLinkService {
           _showMessage(l10n.storageErrorMessage);
           return;
         }
+        await NotificationService().syncWindow();
         _openList(navigator, list.name);
       case AddItemLink(:final listName, :final text):
         final list = findListByName(lists, listName);
@@ -91,6 +93,7 @@ class DeepLinkService {
           _showMessage(l10n.storageErrorMessage);
           return;
         }
+        await NotificationService().syncWindow();
         _openList(navigator, list.name);
       case OpenTodayLink():
         navigator

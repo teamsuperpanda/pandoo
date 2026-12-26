@@ -122,6 +122,21 @@ void main() {
       expect(wasCalled, isFalse);
     });
 
+    testWidgets('add icon uses onPrimary on the filled button', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          const AddInputBar(hintText: 'Add new item', onSubmit: _noop),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final colors = Theme.of(
+        tester.element(find.byType(AddInputBar)),
+      ).colorScheme;
+      final icon = tester.widget<Icon>(find.byIcon(Icons.add));
+      expect(icon.color, colors.onPrimary);
+    });
+
     testWidgets('clears the text field after submit', (tester) async {
       await tester.pumpWidget(
         wrapWithMaterialApp(

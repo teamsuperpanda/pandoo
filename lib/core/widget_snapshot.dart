@@ -32,7 +32,7 @@ class WidgetSnapshotItem {
   final String id;
   final String text;
 
-  /// ISO-8601 UTC instant, or null when the item has no due date.
+  /// ISO-8601 UTC instant of the list's due date, or null when undated.
   final String? due;
 
   /// The link a widget opens to complete this item.
@@ -104,9 +104,9 @@ class WidgetSnapshot {
 /// Builds the snapshot for [listName], or for Today when it is null. [title] is
 /// the localized label the widget header shows.
 ///
-/// Today is the same set the Today tab lists: open items due on [now]'s local
-/// day. A list shows its open items in manual order. Only open items appear,
-/// so a widget check-off always completes rather than reopens.
+/// Today is the same set the Today tab lists: open items of lists due on
+/// [now]'s local day. A list shows its open items in manual order. Only open
+/// items appear, so a widget check-off always completes rather than reopens.
 WidgetSnapshot buildWidgetSnapshot({
   required List<ListModel> lists,
   required String? listName,
@@ -122,7 +122,7 @@ WidgetSnapshot buildWidgetSnapshot({
           WidgetSnapshotItem(
             id: entry.item.id,
             text: entry.item.text,
-            due: entry.item.dueDate?.toUtc().toIso8601String(),
+            due: entry.list.dueDate?.toUtc().toIso8601String(),
             completeUri: buildCompleteItemLink(
               listName: entry.list.name,
               itemId: entry.item.id,
@@ -156,7 +156,7 @@ WidgetSnapshot buildWidgetSnapshot({
         WidgetSnapshotItem(
           id: item.id,
           text: item.text,
-          due: item.dueDate?.toUtc().toIso8601String(),
+          due: list?.dueDate?.toUtc().toIso8601String(),
           completeUri: buildCompleteItemLink(
             listName: listName,
             itemId: item.id,

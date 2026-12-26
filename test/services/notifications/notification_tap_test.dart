@@ -11,14 +11,14 @@ import '../../helpers/fake_notification_scheduler.dart';
 import '../../widgets/helpers/mock_box.dart';
 
 void main() {
-  group('notificationIdForItem', () {
+  group('notificationIdForList', () {
     test('is stable for the same id and differs between ids', () {
-      expect(notificationIdForItem('item_a'), notificationIdForItem('item_a'));
+      expect(notificationIdForList('list_a'), notificationIdForList('list_a'));
       expect(
-        notificationIdForItem('item_a'),
-        isNot(notificationIdForItem('item_b')),
+        notificationIdForList('list_a'),
+        isNot(notificationIdForList('list_b')),
       );
-      expect(notificationIdForItem('item_a'), isNonNegative);
+      expect(notificationIdForList('list_a'), isNonNegative);
     });
   });
 

@@ -1,64 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/list_style.dart';
-import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 
 import '../helpers/widget_wrapper.dart';
 
 void main() {
-  group('list icons', () {
-    test('a known key resolves to its Material icon', () {
-      expect(listIconData('star'), Icons.star_outline);
-      expect(listIconData('home'), Icons.home_outlined);
-    });
-
-    test('an emoji and an unset value have no Material icon', () {
-      expect(listIconData('🍎'), isNull);
-      expect(listIconData(null), isNull);
-    });
-
-    test('every picker key resolves to an icon', () {
-      for (final key in listIconChoices.keys) {
-        expect(listIconData(key), isNotNull, reason: key);
-      }
-    });
-  });
+  Future<BuildContext> contextFor(WidgetTester tester, ThemeData theme) async {
+    late BuildContext captured;
+    await tester.pumpWidget(
+      wrapWithMaterialApp(
+        Builder(
+          builder: (context) {
+            captured = context;
+            return const SizedBox.shrink();
+          },
+        ),
+        theme: theme,
+      ),
+    );
+    await tester.pumpAndSettle();
+    return captured;
+  }
 
   group('list colours', () {
-    test('an accent seed maps back to its accent', () {
-      for (final accent in listColorChoices) {
-        expect(listAccentFor(accent.seed.toARGB32()), accent);
+    test('a colour seed maps back to its choice', () {
+      for (final choice in listColorChoices) {
+        expect(listColorChoiceFor(choice.seed.toARGB32()), choice);
       }
     });
 
-    test('an unset or custom colour has no accent', () {
-      expect(listAccentFor(null), isNull);
-      expect(listAccentFor(0xFF123456), isNull);
+    test('the original four saved colours still map to their choice', () {
+      expect(listColorChoiceFor(0xFF4CAF50), ListColorChoice.green);
+      expect(listColorChoiceFor(0xFF2196F3), ListColorChoice.blue);
+      expect(listColorChoiceFor(0xFF9C27B0), ListColorChoice.purple);
+      expect(listColorChoiceFor(0xFFE65100), ListColorChoice.orange);
+    });
+
+    test('an unset or custom colour has no choice', () {
+      expect(listColorChoiceFor(null), isNull);
+      expect(listColorChoiceFor(0xFF123456), isNull);
     });
   });
 
   group('contrast', () {
-    Future<BuildContext> contextFor(
-      WidgetTester tester,
-      ThemeData theme,
-    ) async {
-      late BuildContext captured;
-      await tester.pumpWidget(
-        wrapWithMaterialApp(
-          Builder(
-            builder: (context) {
-              captured = context;
-              return const SizedBox.shrink();
-            },
-          ),
-          theme: theme,
-        ),
-      );
-      await tester.pumpAndSettle();
-      return captured;
-    }
-
     for (final brightness in Brightness.values) {
       testWidgets('picks a readable foreground in ${brightness.name} theme', (
         tester,
@@ -78,37 +63,95 @@ void main() {
     ) async {
       final context = await contextFor(tester, AppTheme.light());
 
-      for (final accent in listColorChoices) {
-        final color = accent.seed.toARGB32();
+      for (final choice in listColorChoices) {
+        final color = choice.seed.toARGB32();
         expect(
           _contrastRatio(Color(color), listBadgeForeground(context, color)),
           greaterThanOrEqualTo(4.5),
-          reason: accent.name,
+          reason: choice.key,
         );
       }
     });
 
-    testWidgets('keeps the theme pairing when no colour is chosen', (
+    testWidgets('keeps the theme foreground when no colour is chosen', (
       tester,
     ) async {
       for (final theme in [AppTheme.light(), AppTheme.dark()]) {
         final context = await contextFor(tester, theme);
         expect(listBadgeForeground(context, null), theme.colorScheme.onPrimary);
-        expect(listBadgeColor(context, null), theme.colorScheme.primary);
       }
-    });
-
-    testWidgets('uses the chosen colour as the badge background', (
-      tester,
-    ) async {
-      final context = await contextFor(tester, AppTheme.light());
-
-      expect(listBadgeColor(context, 0xFF2196F3), const Color(0xFF2196F3));
     });
   });
 
-  test('the picker offers the accent palette', () {
-    expect(listColorChoices, AppAccent.values);
+  group('card fill', () {
+    for (final brightness in Brightness.values) {
+      testWidgets('returns the card surface without a colour in '
+          '${brightness.name} theme', (tester) async {
+        final theme = brightness == Brightness.light
+            ? AppTheme.light()
+            : AppTheme.dark();
+        final context = await contextFor(tester, theme);
+        final base =
+            theme.cardTheme.color ?? theme.colorScheme.surfaceContainerLow;
+
+        expect(listCardColor(context, null), base);
+      });
+
+      testWidgets('fills the card solidly with a colour in '
+          '${brightness.name} theme', (tester) async {
+        final theme = brightness == Brightness.light
+            ? AppTheme.light()
+            : AppTheme.dark();
+        final context = await contextFor(tester, theme);
+
+        final filled = listCardColor(context, 0xFF2196F3);
+
+        expect(filled, const Color(0xFF2196F3));
+        expect(filled, isNot(listCardColor(context, 0xFF4CAF50)));
+      });
+    }
+
+    testWidgets('keeps the card text readable on every colour fill', (
+      tester,
+    ) async {
+      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+        final context = await contextFor(tester, theme);
+        for (final choice in listColorChoices) {
+          final color = choice.seed.toARGB32();
+          final filled = listCardColor(context, color);
+          expect(
+            _contrastRatio(filled, listBadgeForeground(context, color)),
+            greaterThanOrEqualTo(4.5),
+            reason: choice.key,
+          );
+        }
+      }
+    });
+  });
+
+  test('the picker offers default plus nine list colours', () {
+    expect(listColorChoices.map((choice) => choice.key), [
+      'green',
+      'blue',
+      'purple',
+      'orange',
+      'red',
+      'teal',
+      'amber',
+      'pink',
+      'indigo',
+    ]);
+    expect(listColorChoices.map((choice) => choice.seed.toARGB32()), [
+      0xFF4CAF50,
+      0xFF2196F3,
+      0xFF9C27B0,
+      0xFFE65100,
+      0xFFE53935,
+      0xFF00897B,
+      0xFFFFB300,
+      0xFFEC407A,
+      0xFF3949AB,
+    ]);
   });
 }
 

@@ -21,6 +21,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cancel => 'বাতিল';
 
   @override
+  String get edit => 'সম্পাদনা করুন';
+
+  @override
   String get rename => 'নাম পরিবর্তন';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'সম্পন্ন আইটেমগুলি আর্কাইভ করুন';
+  String get cleanCompleted => 'আইটেমগুলি পরিষ্কার করুন';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'অসম্পন্ন: $title';
   }
-
-  @override
-  String get reorderList => 'তালিকার ক্রম পরিবর্তন করুন';
 
   @override
   String get pinnedList => 'পিন করা তালিকা';
@@ -327,9 +327,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'আমদানি ব্যর্থ হয়েছে এবং আপনার আগের তালিকাগুলি পুনরুদ্ধার করা যায়নি। এই আমদানির আগে Pandoo যে ব্যাকআপ সংরক্ষণ করেছিল তা আমদানি করুন।';
 
   @override
-  String get exportCalendar => 'ক্যালেন্ডার রপ্তানি করুন';
-
-  @override
   String get exportCsv => 'CSV এক্সপোর্ট করুন';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dueDate => 'সময়সীমা';
 
   @override
-  String get dueTime => 'সময়সীমার সময়';
-
-  @override
   String get clearDueDate => 'সময়সীমা মুছুন';
-
-  @override
-  String get sortByDueDate => 'সময়সীমা অনুযায়ী সাজান';
 
   @override
   String get showArchived => 'সংরক্ষণাগারভুক্ত দেখান';
@@ -516,13 +507,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'সময়সহ কোনো আইটেমের সময় এলে Pandoo আপনাকে মনে করিয়ে দিতে পারে। রিমাইন্ডারগুলো এই ডিভাইসেই থাকে।';
+      'সময়সহ কোনো তালিকার সময় এলে Pandoo আপনাকে মনে করিয়ে দিতে পারে। রিমাইন্ডারগুলো এই ডিভাইসেই থাকে।';
 
   @override
   String get notificationPermissionAction => 'বিজ্ঞপ্তি চালু করুন';
 
   @override
-  String get agendaTitle => 'আজ এবং আসন্ন';
+  String get agendaTitle => 'এজেন্ডা';
 
   @override
   String get todayTab => 'আজ';
@@ -543,13 +534,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get customizeList => 'তালিকা কাস্টমাইজ করুন';
 
   @override
-  String get listIcon => 'আইকন';
-
-  @override
   String get listColor => 'রং';
 
   @override
   String get listDefault => 'ডিফল্ট';
+
+  @override
+  String get listColorRed => 'লাল';
+
+  @override
+  String get listColorTeal => 'নীল-সবুজ';
+
+  @override
+  String get listColorAmber => 'অ্যাম্বার';
+
+  @override
+  String get listColorPink => 'গোলাপি';
+
+  @override
+  String get listColorIndigo => 'ইন্ডিগো';
 
   @override
   String get save => 'সংরক্ষণ';
@@ -586,68 +589,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo খুললে বা আপনার তালিকা বদলালে উইজেট হালনাগাদ হয়।';
-
-  @override
-  String get repeat => 'পুনরাবৃত্তি';
-
-  @override
-  String get repeatEvery => 'প্রতি';
-
-  @override
-  String get repeatDaily => 'দৈনিক';
-
-  @override
-  String get repeatWeekly => 'সাপ্তাহিক';
-
-  @override
-  String get repeatMonthly => 'মাসিক';
-
-  @override
-  String get repeatYearly => 'বার্ষিক';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'প্রতি $count দিনে',
-      one: 'প্রতিদিন',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'প্রতি $count সপ্তাহে',
-      one: 'প্রতি সপ্তাহে',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'প্রতি $count মাসে',
-      one: 'প্রতি মাসে',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'প্রতি $count বছরে',
-      one: 'প্রতি বছরে',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'নতুন কী';

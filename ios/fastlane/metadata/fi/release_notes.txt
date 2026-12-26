@@ -1,7 +1,7 @@
 Uutta Pandoossa 3.0.0:
-• Eräpäivät valinnaisella ajalla, muistutukset ja toistosäännöt.
+• Listojen eräpäivät valinnaisella ajalla ja muistutukset.
 • Alatehtävät, prioriteetit, tunnisteet ja muistiinpanot sekä Tänään- ja Tulevat-näkymät.
-• Pikalisi offline, kotinäytön widgetit, syvälinkit ja Siri-pikakomennot.
-• Salattujen varmuuskopioiden vienti/tuonti, CSV- ja kalenterivienti.
-• Arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.
+• Kotinäytön widgetit, syvälinkit ja Siri-pikakomennot.
+• Salattujen varmuuskopioiden vienti/tuonti ja CSV-vienti.
+• Yhdeksän listaväriä, arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.
 Pandoo on ilmainen ja avointa lähdekoodia MIT-lisenssillä.

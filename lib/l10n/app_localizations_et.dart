@@ -21,6 +21,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cancel => 'Tühista';
 
   @override
+  String get edit => 'Muuda';
+
+  @override
   String get rename => 'Nimeta Ümber';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhiveeri Lõpetatud Üksused';
+  String get cleanCompleted => 'Puhasta Üksused';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Lõpetamata: $title';
   }
-
-  @override
-  String get reorderList => 'Järjesta loend ümber';
 
   @override
   String get pinnedList => 'Kinnitatud loend';
@@ -328,9 +328,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Importimine ebaõnnestus ja varasemaid loendeid ei saanud taastada. Impordi varukoopia, mille Pandoo enne seda importimist salvestas.';
 
   @override
-  String get exportCalendar => 'Ekspordi kalender';
-
-  @override
   String get exportCsv => 'Ekspordi CSV';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get dueDate => 'Tähtaeg';
 
   @override
-  String get dueTime => 'Tähtaja kellaaeg';
-
-  @override
   String get clearDueDate => 'Eemalda tähtaeg';
-
-  @override
-  String get sortByDueDate => 'Sorteeri tähtaja järgi';
 
   @override
   String get showArchived => 'Näita arhiveerituid';
@@ -519,13 +510,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo saab teile meelde tuletada, kui kellaajaga üksuse tähtaeg saabub. Meeldetuletused jäävad sellesse seadmesse.';
+      'Pandoo saab teile meelde tuletada, kui kellaajaga loendi tähtaeg saabub. Meeldetuletused jäävad sellesse seadmesse.';
 
   @override
   String get notificationPermissionAction => 'Lülita teatised sisse';
 
   @override
-  String get agendaTitle => 'Täna ja tulemas';
+  String get agendaTitle => 'Päevakava';
 
   @override
   String get todayTab => 'Täna';
@@ -546,13 +537,25 @@ class AppLocalizationsEt extends AppLocalizations {
   String get customizeList => 'Kohanda nimekirja';
 
   @override
-  String get listIcon => 'Ikoon';
-
-  @override
   String get listColor => 'Värv';
 
   @override
   String get listDefault => 'Vaikeväärtus';
+
+  @override
+  String get listColorRed => 'Punane';
+
+  @override
+  String get listColorTeal => 'Sinakasroheline';
+
+  @override
+  String get listColorAmber => 'Merevaigukollane';
+
+  @override
+  String get listColorPink => 'Roosa';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Salvesta';
@@ -589,68 +592,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Vidin värskendub, kui Pandoo avatakse või sinu loendid muutuvad.';
-
-  @override
-  String get repeat => 'Kordamine';
-
-  @override
-  String get repeatEvery => 'Iga';
-
-  @override
-  String get repeatDaily => 'Igapäevane';
-
-  @override
-  String get repeatWeekly => 'Iganädalane';
-
-  @override
-  String get repeatMonthly => 'Igakuine';
-
-  @override
-  String get repeatYearly => 'Iga-aastane';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Iga $count päeva',
-      one: 'Iga päev',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Iga $count nädalat',
-      one: 'Iga nädal',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Iga $count kuud',
-      one: 'Iga kuu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Iga $count aastat',
-      one: 'Iga aasta',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Mis on uus';

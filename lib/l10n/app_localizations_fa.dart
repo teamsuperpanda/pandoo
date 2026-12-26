@@ -21,6 +21,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get cancel => 'لغو';
 
   @override
+  String get edit => 'ویرایش';
+
+  @override
   String get rename => 'تغییر نام';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'بایگانی کردن موارد تکمیل شده';
+  String get cleanCompleted => 'پاک کردن موارد';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'تکمیل‌نشده: $title';
   }
-
-  @override
-  String get reorderList => 'تغییر ترتیب فهرست';
 
   @override
   String get pinnedList => 'فهرست سنجاق‌شده';
@@ -326,9 +326,6 @@ class AppLocalizationsFa extends AppLocalizations {
       'وارد کردن ناموفق بود و فهرستهای قبلی شما بازیابی نشدند. پشتیبانی را که Pandoo پیش از این وارد کردن ذخیره کرده بود وارد کنید.';
 
   @override
-  String get exportCalendar => 'خروجی تقویم';
-
-  @override
   String get exportCsv => 'خروجی CSV';
 
   @override
@@ -454,13 +451,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dueDate => 'تاریخ سررسید';
 
   @override
-  String get dueTime => 'زمان سررسید';
-
-  @override
   String get clearDueDate => 'پاک کردن تاریخ سررسید';
-
-  @override
-  String get sortByDueDate => 'مرتب‌سازی بر اساس تاریخ سررسید';
 
   @override
   String get showArchived => 'نمایش بایگانیشدهها';
@@ -515,13 +506,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo می‌تواند وقتی زمان یک مورد با ساعت فرامی‌رسد به شما یادآوری کند. یادآورها روی این دستگاه می‌مانند.';
+      'Pandoo می‌تواند وقتی زمان یک فهرست با ساعت فرامی‌رسد به شما یادآوری کند. یادآورها روی این دستگاه می‌مانند.';
 
   @override
   String get notificationPermissionAction => 'روشن کردن اعلان‌ها';
 
   @override
-  String get agendaTitle => 'امروز و آینده';
+  String get agendaTitle => 'برنامه';
 
   @override
   String get todayTab => 'امروز';
@@ -542,13 +533,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get customizeList => 'سفارشی‌سازی فهرست';
 
   @override
-  String get listIcon => 'نماد';
-
-  @override
   String get listColor => 'رنگ';
 
   @override
   String get listDefault => 'پیش‌فرض';
+
+  @override
+  String get listColorRed => 'قرمز';
+
+  @override
+  String get listColorTeal => 'آبی‌سبز';
+
+  @override
+  String get listColorAmber => 'کهربایی';
+
+  @override
+  String get listColorPink => 'صورتی';
+
+  @override
+  String get listColorIndigo => 'نیلی';
 
   @override
   String get save => 'ذخیره';
@@ -585,68 +588,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'ویجت هنگام باز شدن Pandoo یا تغییر فهرست‌های شما به‌روزرسانی می‌شود.';
-
-  @override
-  String get repeat => 'تکرار';
-
-  @override
-  String get repeatEvery => 'هر';
-
-  @override
-  String get repeatDaily => 'روزانه';
-
-  @override
-  String get repeatWeekly => 'هفتگی';
-
-  @override
-  String get repeatMonthly => 'ماهانه';
-
-  @override
-  String get repeatYearly => 'سالانه';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'هر $count روز',
-      one: 'هر روز',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'هر $count هفته',
-      one: 'هر هفته',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'هر $count ماه',
-      one: 'هر ماه',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'هر $count سال',
-      one: 'هر سال',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'تازه‌ها';

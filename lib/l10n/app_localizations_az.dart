@@ -21,6 +21,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get cancel => 'Ləğv et';
 
   @override
+  String get edit => 'Redaktə et';
+
+  @override
   String get rename => 'Yenidən Adlandır';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Tamamlanmış Elementləri Arxivləşdir';
+  String get cleanCompleted => 'Elementləri Təmizlə';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Tamamlanmadı: $title';
   }
-
-  @override
-  String get reorderList => 'Siyahının sırasını dəyiş';
 
   @override
   String get pinnedList => 'Bərkidilmiş siyahı';
@@ -328,9 +328,6 @@ class AppLocalizationsAz extends AppLocalizations {
       'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
 
   @override
-  String get exportCalendar => 'Təqvimi ixrac et';
-
-  @override
   String get exportCsv => 'CSV ixrac et';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dueDate => 'Son tarix';
 
   @override
-  String get dueTime => 'Son vaxt';
-
-  @override
   String get clearDueDate => 'Son tarixi sil';
-
-  @override
-  String get sortByDueDate => 'Son tarixə görə çeşidlə';
 
   @override
   String get showArchived => 'Arxivlənmişləri göstər';
@@ -517,13 +508,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo vaxtı olan elementin vaxtı çatanda sizə xatırlada bilər. Xatırlatmalar bu cihazda qalır.';
+      'Pandoo vaxtı olan siyahının vaxtı çatanda sizə xatırlada bilər. Xatırlatmalar bu cihazda qalır.';
 
   @override
   String get notificationPermissionAction => 'Bildirişləri yandır';
 
   @override
-  String get agendaTitle => 'Bugün və yaxınlaşan';
+  String get agendaTitle => 'Gündəm';
 
   @override
   String get todayTab => 'Bugün';
@@ -544,13 +535,25 @@ class AppLocalizationsAz extends AppLocalizations {
   String get customizeList => 'Siyahını fərdiləşdir';
 
   @override
-  String get listIcon => 'İkon';
-
-  @override
   String get listColor => 'Rəng';
 
   @override
   String get listDefault => 'Standart';
+
+  @override
+  String get listColorRed => 'Qırmızı';
+
+  @override
+  String get listColorTeal => 'Mavi-yaşıl';
+
+  @override
+  String get listColorAmber => 'Kəhrəba';
+
+  @override
+  String get listColorPink => 'Çəhrayı';
+
+  @override
+  String get listColorIndigo => 'İndiqo';
 
   @override
   String get save => 'Yadda saxla';
@@ -587,68 +590,6 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Vidjet Pandoo açıldıqda və ya siyahılarınız dəyişdikdə yenilənir.';
-
-  @override
-  String get repeat => 'Təkrarla';
-
-  @override
-  String get repeatEvery => 'Hər';
-
-  @override
-  String get repeatDaily => 'Gündəlik';
-
-  @override
-  String get repeatWeekly => 'Həftəlik';
-
-  @override
-  String get repeatMonthly => 'Aylıq';
-
-  @override
-  String get repeatYearly => 'İllik';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count gün',
-      one: 'Hər gün',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count həftə',
-      one: 'Hər həftə',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count ay',
-      one: 'Hər ay',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count il',
-      one: 'Hər il',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Yeniliklər';

@@ -21,6 +21,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cancel => '取消';
 
   @override
+  String get edit => '编辑';
+
+  @override
   String get rename => '重命名';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '归档已完成项目';
+  String get cleanCompleted => '清理项目';
 
   @override
   String get cleanConfirmation => '归档此列表中的所有已完成项目？';
@@ -119,9 +122,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reorderList => '重新排序列表';
-
-  @override
   String get pinnedList => '已置顶列表';
 
   @override
@@ -320,9 +320,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 
   @override
-  String get exportCalendar => '导出日历';
-
-  @override
   String get exportCsv => '导出 CSV';
 
   @override
@@ -443,13 +440,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止时间';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '显示已归档';
@@ -504,13 +495,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+      '当带有时间的列表到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
 
   @override
   String get notificationPermissionAction => '开启通知';
 
   @override
-  String get agendaTitle => '今天和即将到来';
+  String get agendaTitle => '日程';
 
   @override
   String get todayTab => '今天';
@@ -531,13 +522,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get customizeList => '自定义列表';
 
   @override
-  String get listIcon => '图标';
-
-  @override
   String get listColor => '颜色';
 
   @override
   String get listDefault => '默认';
+
+  @override
+  String get listColorRed => '红色';
+
+  @override
+  String get listColorTeal => '蓝绿色';
+
+  @override
+  String get listColorAmber => '琥珀色';
+
+  @override
+  String get listColorPink => '粉色';
+
+  @override
+  String get listColorIndigo => '靛蓝色';
 
   @override
   String get save => '保存';
@@ -575,68 +578,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get widgetSourceHint => '小组件会在打开 Pandoo 或列表发生变化时更新。';
 
   @override
-  String get repeat => '重复';
-
-  @override
-  String get repeatEvery => '每';
-
-  @override
-  String get repeatDaily => '每天';
-
-  @override
-  String get repeatWeekly => '每周';
-
-  @override
-  String get repeatMonthly => '每月';
-
-  @override
-  String get repeatYearly => '每年';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 天',
-      one: '每天',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 周',
-      one: '每周',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 个月',
-      one: '每月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 年',
-      one: '每年',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => '有什么新内容';
 
   @override
@@ -672,6 +613,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get cancel => '取消';
 
   @override
+  String get edit => '编辑';
+
+  @override
   String get rename => '重命名';
 
   @override
@@ -686,7 +630,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '归档已完成项目';
+  String get cleanCompleted => '清理项目';
 
   @override
   String get cleanConfirmation => '从此列表中归档所有已完成的项目？';
@@ -770,9 +714,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get reorderList => '重新排序列表';
-
-  @override
   String get pinnedList => '已置顶列表';
 
   @override
@@ -971,9 +912,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       '导入失败，之前的列表无法恢复。请导入 Pandoo 在本次导入前保存的备份。';
 
   @override
-  String get exportCalendar => '导出日历';
-
-  @override
   String get exportCsv => '导出 CSV';
 
   @override
@@ -1094,13 +1032,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止时间';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '显示已归档';
@@ -1155,13 +1087,13 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get notificationPermissionMessage =>
-      '当带有时间的项目到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
+      '当带有时间的列表到期时，Pandoo 可以提醒您。提醒仅保存在此设备上。';
 
   @override
   String get notificationPermissionAction => '开启通知';
 
   @override
-  String get agendaTitle => '今天和即将到来';
+  String get agendaTitle => '日程';
 
   @override
   String get todayTab => '今天';
@@ -1182,13 +1114,25 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get customizeList => '自定义列表';
 
   @override
-  String get listIcon => '图标';
-
-  @override
   String get listColor => '颜色';
 
   @override
   String get listDefault => '默认';
+
+  @override
+  String get listColorRed => '红色';
+
+  @override
+  String get listColorTeal => '蓝绿色';
+
+  @override
+  String get listColorAmber => '琥珀色';
+
+  @override
+  String get listColorPink => '粉色';
+
+  @override
+  String get listColorIndigo => '靛蓝色';
 
   @override
   String get save => '保存';
@@ -1226,68 +1170,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get widgetSourceHint => '小组件会在打开 Pandoo 或列表发生变化时更新。';
 
   @override
-  String get repeat => '重复';
-
-  @override
-  String get repeatEvery => '每';
-
-  @override
-  String get repeatDaily => '每天';
-
-  @override
-  String get repeatWeekly => '每周';
-
-  @override
-  String get repeatMonthly => '每月';
-
-  @override
-  String get repeatYearly => '每年';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 天',
-      one: '每天',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 周',
-      one: '每周',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 个月',
-      one: '每月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 年',
-      one: '每年',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => '有什么新内容';
 
   @override
@@ -1323,6 +1205,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get cancel => '取消';
 
   @override
+  String get edit => '編輯';
+
+  @override
   String get rename => '重命名';
 
   @override
@@ -1337,7 +1222,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '封存已完成項目';
+  String get cleanCompleted => '清理項目';
 
   @override
   String get cleanConfirmation => '從此清單中封存所有已完成的項目？';
@@ -1419,9 +1304,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return '未完成：$title';
   }
-
-  @override
-  String get reorderList => '重新排序清單';
 
   @override
   String get pinnedList => '已置頂清單';
@@ -1622,9 +1504,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 
   @override
-  String get exportCalendar => '匯出日曆';
-
-  @override
   String get exportCsv => '匯出 CSV';
 
   @override
@@ -1745,13 +1624,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止時間';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '顯示已封存';
@@ -1806,13 +1679,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get notificationPermissionMessage =>
-      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+      '當有時間的清單到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
 
   @override
   String get notificationPermissionAction => '開啟通知';
 
   @override
-  String get agendaTitle => '今天和即將到來';
+  String get agendaTitle => '行程';
 
   @override
   String get todayTab => '今天';
@@ -1833,13 +1706,25 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get customizeList => '自訂列表';
 
   @override
-  String get listIcon => '圖示';
-
-  @override
   String get listColor => '顏色';
 
   @override
   String get listDefault => '預設';
+
+  @override
+  String get listColorRed => '紅色';
+
+  @override
+  String get listColorTeal => '藍綠色';
+
+  @override
+  String get listColorAmber => '琥珀色';
+
+  @override
+  String get listColorPink => '粉紅色';
+
+  @override
+  String get listColorIndigo => '靛藍色';
 
   @override
   String get save => '儲存';
@@ -1877,68 +1762,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get widgetSourceHint => '小工具會在開啟 Pandoo 或清單變更時更新。';
 
   @override
-  String get repeat => '重複';
-
-  @override
-  String get repeatEvery => '每';
-
-  @override
-  String get repeatDaily => '每日';
-
-  @override
-  String get repeatWeekly => '每週';
-
-  @override
-  String get repeatMonthly => '每月';
-
-  @override
-  String get repeatYearly => '每年';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 天',
-      one: '每日',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 週',
-      one: '每週',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 個月',
-      one: '每月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 年',
-      one: '每年',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => '有什麼新內容';
 
   @override
@@ -1974,6 +1797,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get cancel => '取消';
 
   @override
+  String get edit => '編輯';
+
+  @override
   String get rename => '重新命名';
 
   @override
@@ -1988,7 +1814,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get cleanCompleted => '封存已完成項目';
+  String get cleanCompleted => '清理項目';
 
   @override
   String get cleanConfirmation => '從此清單中封存所有已完成的項目？';
@@ -2070,9 +1896,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return '未完成：$title';
   }
-
-  @override
-  String get reorderList => '重新排序清單';
 
   @override
   String get pinnedList => '已置頂清單';
@@ -2273,9 +2096,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '匯入失敗，先前的清單無法復原。請匯入 Pandoo 在本次匯入前儲存的備份。';
 
   @override
-  String get exportCalendar => '匯出日曆';
-
-  @override
   String get exportCsv => '匯出 CSV';
 
   @override
@@ -2396,13 +2216,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止時間';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '依截止日期排序';
 
   @override
   String get showArchived => '顯示已封存';
@@ -2457,13 +2271,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get notificationPermissionMessage =>
-      '當有時間的項目到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
+      '當有時間的清單到期時，Pandoo 可以提醒你。提醒只會保留在此裝置上。';
 
   @override
   String get notificationPermissionAction => '開啟通知';
 
   @override
-  String get agendaTitle => '今天和即將到來';
+  String get agendaTitle => '行程';
 
   @override
   String get todayTab => '今天';
@@ -2484,13 +2298,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get customizeList => '自訂清單';
 
   @override
-  String get listIcon => '圖示';
-
-  @override
   String get listColor => '顏色';
 
   @override
   String get listDefault => '預設';
+
+  @override
+  String get listColorRed => '紅色';
+
+  @override
+  String get listColorTeal => '藍綠色';
+
+  @override
+  String get listColorAmber => '琥珀色';
+
+  @override
+  String get listColorPink => '粉紅色';
+
+  @override
+  String get listColorIndigo => '靛藍色';
 
   @override
   String get save => '儲存';
@@ -2526,68 +2352,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get widgetSourceHint => '小工具會在開啟 Pandoo 或清單變更時更新。';
-
-  @override
-  String get repeat => '重複';
-
-  @override
-  String get repeatEvery => '每';
-
-  @override
-  String get repeatDaily => '每日';
-
-  @override
-  String get repeatWeekly => '每週';
-
-  @override
-  String get repeatMonthly => '每月';
-
-  @override
-  String get repeatYearly => '每年';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 天',
-      one: '每日',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 週',
-      one: '每週',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 個月',
-      one: '每月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每 $count 年',
-      one: '每年',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => '有什麼新內容';

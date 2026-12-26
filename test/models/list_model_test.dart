@@ -12,6 +12,16 @@ class _MockBinaryReader extends Mock implements BinaryReader {
           as int;
 }
 
+class _RecordingWriter extends Fake implements BinaryWriter {
+  final List<dynamic> calls = [];
+
+  @override
+  void writeByte(int value) => calls.add(value);
+
+  @override
+  void write<T>(T value, {bool withTypeId = true}) => calls.add(value);
+}
+
 void main() {
   test('TodoItemAdapter reads a record saved before the archive fields', () {
     final reader = _MockBinaryReader();
@@ -25,8 +35,6 @@ void main() {
     expect(item.id, 'legacy-id');
     expect(item.completedAt, isNull);
     expect(item.isArchived, isFalse);
-    expect(item.dueDate, isNull);
-    expect(item.hasDueTime, isFalse);
     expect(item.priority, ItemPriority.none);
   });
 
@@ -127,47 +135,25 @@ void main() {
     expect(item.note, 'note');
   });
 
-  test('TodoItemAdapter reads a record saved before repeats existed', () {
+  test('TodoItemAdapter ignores the retired due date fields', () {
     final reader = _MockBinaryReader();
-    when(reader.readByte()).thenReturnInOrder([9, 0, 1, 2, 4, 7, 8, 9, 10, 11]);
+    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 5, 6]);
     when(reader.read()).thenReturnInOrder([
-      'Older item',
+      'Legacy item',
       false,
-      'older-id',
-      false,
-      2,
-      'note',
-      4,
-      <String>['work'],
-      null,
+      'legacy-id',
+      DateTime(2026, 12, 9),
+      true,
     ]);
 
     final item = TodoItemAdapter().read(reader);
 
-    expect(item.recurrence, RecurrenceFrequency.none);
-    expect(item.recurrenceInterval, 1);
-    expect(item.isRecurring, isFalse);
+    expect(item.text, 'Legacy item');
+    expect(item.id, 'legacy-id');
+    expect(item.priority, ItemPriority.none);
   });
 
-  test('TodoItemAdapter reads and writes the stored repeat rule', () {
-    final reader = _MockBinaryReader();
-    when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 12, 13]);
-    when(reader.read()).thenReturnInOrder([
-      'Rent',
-      false,
-      'rent-id',
-      RecurrenceFrequency.monthly.index,
-      3,
-    ]);
-
-    final item = TodoItemAdapter().read(reader);
-
-    expect(item.recurrence, RecurrenceFrequency.monthly);
-    expect(item.recurrenceInterval, 3);
-    expect(item.isRecurring, isTrue);
-  });
-
-  test('ListModelAdapter reads a record saved before icons and colours', () {
+  test('ListModelAdapter reads a record saved before colours', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([5, 0, 1, 2, 3, 4]);
     when(
@@ -177,12 +163,36 @@ void main() {
     final list = ListModelAdapter().read(reader);
 
     expect(list.name, 'Older list');
-    expect(list.icon, isNull);
     expect(list.color, isNull);
-    expect(list.hasStyle, isFalse);
+    expect(list.dueDate, isNull);
+    expect(list.hasDueTime, isFalse);
   });
 
-  test('ListModelAdapter reads the stored icon and colour', () {
+  test('ListModelAdapter reads the stored due date and ignores a legacy icon '
+      'field', () {
+    final reader = _MockBinaryReader();
+    final due = DateTime(2026, 12, 9, 14, 30);
+    when(reader.readByte()).thenReturnInOrder([9, 0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    when(reader.read()).thenReturnInOrder([
+      'Dated list',
+      <TodoItem>[],
+      0,
+      false,
+      'list_dated',
+      'star',
+      null,
+      due,
+      true,
+    ]);
+
+    final list = ListModelAdapter().read(reader);
+
+    expect(list.dueDate, due);
+    expect(list.hasDueTime, isTrue);
+    expect(list.color, isNull);
+  });
+
+  test('ListModelAdapter reads the stored colour', () {
     final reader = _MockBinaryReader();
     when(reader.readByte()).thenReturnInOrder([7, 0, 1, 2, 3, 4, 5, 6]);
     when(reader.read()).thenReturnInOrder([
@@ -197,9 +207,28 @@ void main() {
 
     final list = ListModelAdapter().read(reader);
 
-    expect(list.icon, 'star');
     expect(list.color, 0xFF2196F3);
-    expect(list.hasStyle, isTrue);
+  });
+
+  test('ListModelAdapter writes the eight current fields without the retired '
+      'icon field', () {
+    final writer = _RecordingWriter();
+    final list = ListModel(
+      name: 'Styled',
+      order: 2,
+      pinned: true,
+      color: 0xFF2196F3,
+      dueDate: DateTime(2026, 12, 9),
+      hasDueTime: true,
+    );
+
+    ListModelAdapter().write(writer, list);
+
+    expect(writer.calls.first, 8);
+    final fieldIds = <dynamic>[
+      for (var i = 1; i < writer.calls.length; i += 2) writer.calls[i],
+    ];
+    expect(fieldIds, [0, 1, 2, 3, 4, 6, 7, 8]);
   });
 
   group('ListModel', () {
@@ -239,44 +268,52 @@ void main() {
       expect(list.pinned, isTrue);
     });
 
-    test('copyWith sets an icon and a colour', () {
+    test('copyWith sets a colour', () {
       final list = ListModel(name: 'Plain', order: 0);
 
-      final styled = list.copyWith(icon: 'work', color: 0xFF9C27B0);
+      final styled = list.copyWith(color: 0xFF9C27B0);
 
-      expect(styled.icon, 'work');
       expect(styled.color, 0xFF9C27B0);
-      expect(styled.hasStyle, isTrue);
-      expect(list.hasStyle, isFalse);
+      expect(list.color, isNull);
     });
 
-    test('copyWith keeps the style when the arguments are omitted', () {
-      final list = ListModel(
-        name: 'Styled',
-        order: 0,
-        icon: 'star',
-        color: 0xFF2196F3,
+    test('starts undated and copyWith sets, keeps and clears the due date', () {
+      final list = ListModel(name: 'Plain', order: 0);
+      expect(list.dueDate, isNull);
+      expect(list.hasDueTime, isFalse);
+
+      final scheduled = list.copyWith(
+        dueDate: DateTime(2026, 12, 9, 14, 30),
+        hasDueTime: true,
       );
+      expect(scheduled.dueDate, DateTime(2026, 12, 9, 14, 30));
+      expect(scheduled.hasDueTime, isTrue);
+      expect(scheduled.copyWith(name: 'Renamed').dueDate, scheduled.dueDate);
+      expect(scheduled.copyWith(name: 'Renamed').hasDueTime, isTrue);
+
+      final dateOnly = scheduled.copyWith(hasDueTime: false);
+      expect(dateOnly.dueDate, scheduled.dueDate);
+      expect(dateOnly.hasDueTime, isFalse);
+
+      final cleared = scheduled.copyWith(clearDueDate: true, hasDueTime: true);
+      expect(cleared.dueDate, isNull);
+      expect(cleared.hasDueTime, isFalse);
+    });
+
+    test('copyWith keeps the colour when the argument is omitted', () {
+      final list = ListModel(name: 'Styled', order: 0, color: 0xFF2196F3);
 
       final renamed = list.copyWith(name: 'Renamed');
 
-      expect(renamed.icon, 'star');
       expect(renamed.color, 0xFF2196F3);
     });
 
-    test('copyWith clears the icon and the colour on request', () {
-      final list = ListModel(
-        name: 'Styled',
-        order: 0,
-        icon: 'star',
-        color: 0xFF2196F3,
-      );
+    test('copyWith clears the colour on request', () {
+      final list = ListModel(name: 'Styled', order: 0, color: 0xFF2196F3);
 
-      final cleared = list.copyWith(clearIcon: true, clearColor: true);
+      final cleared = list.copyWith(clearColor: true);
 
-      expect(cleared.icon, isNull);
       expect(cleared.color, isNull);
-      expect(cleared.hasStyle, isFalse);
     });
   });
 
@@ -360,35 +397,6 @@ void main() {
       final item = TodoItem(text: 'Test');
       expect(item.isArchived, isFalse);
       expect(item.copyWith(isArchived: true).isArchived, isTrue);
-    });
-
-    test('starts undated and copyWith sets, keeps and clears the due date', () {
-      final item = TodoItem(text: 'Test');
-      expect(item.dueDate, isNull);
-      expect(item.hasDueTime, isFalse);
-
-      final scheduled = item.copyWith(
-        dueDate: DateTime(2026, 12, 9, 14, 30),
-        hasDueTime: true,
-      );
-      expect(scheduled.dueDate, DateTime(2026, 12, 9, 14, 30));
-      expect(scheduled.hasDueTime, isTrue);
-      expect(scheduled.copyWith(text: 'Renamed').dueDate, scheduled.dueDate);
-
-      final cleared = scheduled.copyWith(clearDueDate: true, hasDueTime: false);
-      expect(cleared.dueDate, isNull);
-      expect(cleared.hasDueTime, isFalse);
-    });
-
-    test('a due date takes part in equality', () {
-      final dated = TodoItem(
-        text: 'Test',
-        id: 'same',
-        dueDate: DateTime(2026, 12, 9),
-      );
-      final undated = TodoItem(text: 'Test', id: 'same');
-
-      expect(dated, isNot(equals(undated)));
     });
 
     test('starts at none and copyWith sets, keeps and clears the priority', () {
@@ -639,19 +647,5 @@ void main() {
 
     expect(read.items[0].parentId, isNull);
     expect(read.items[1].parentId, 'parent');
-  });
-
-  test('an out-of-range repeat index falls back to none', () {
-    expect(
-      TodoItem(
-        text: 'Older',
-        recurrenceIndex: RecurrenceFrequency.values.length,
-      ).recurrence,
-      RecurrenceFrequency.none,
-    );
-    expect(
-      TodoItem(text: 'Older', recurrenceIndex: -1).recurrence,
-      RecurrenceFrequency.none,
-    );
   });
 }

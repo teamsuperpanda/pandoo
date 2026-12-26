@@ -21,6 +21,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get cancel => 'Адмяніць';
 
   @override
+  String get edit => 'Рэдагаваць';
+
+  @override
   String get rename => 'Перайменаваць';
 
   @override
@@ -35,7 +38,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Архіваваць Выкананыя Элементы';
+  String get cleanCompleted => 'Ачысціць Элементы';
 
   @override
   String get cleanConfirmation =>
@@ -118,9 +121,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String incompleteItemLabel(Object title) {
     return 'Не выканана: $title';
   }
-
-  @override
-  String get reorderList => 'Змяніць парадак спіса';
 
   @override
   String get pinnedList => 'Замацаваны спіс';
@@ -328,9 +328,6 @@ class AppLocalizationsBe extends AppLocalizations {
       'Імпарт не ўдаўся, і папярэднія спісы не ўдалося аднавіць. Імпартуйце рэзервовую копію, якую Pandoo захаваў перад гэтым імпартам.';
 
   @override
-  String get exportCalendar => 'Экспартаваць каляндар';
-
-  @override
   String get exportCsv => 'Экспарт CSV';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get dueDate => 'Тэрмін';
 
   @override
-  String get dueTime => 'Час тэрміну';
-
-  @override
   String get clearDueDate => 'Ачысціць тэрмін';
-
-  @override
-  String get sortByDueDate => 'Сартаваць па тэрміне';
 
   @override
   String get showArchived => 'Паказваць архіўныя';
@@ -518,13 +509,13 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo можа нагадаць, калі надыходзіць час элемента з тэрмінам. Напаміны застаюцца на гэтай прыладзе.';
+      'Pandoo можа нагадаць, калі надыходзіць час спіса з тэрмінам. Напаміны застаюцца на гэтай прыладзе.';
 
   @override
   String get notificationPermissionAction => 'Уключыць апавяшчэнні';
 
   @override
-  String get agendaTitle => 'Сёння і хутка';
+  String get agendaTitle => 'Парадак дня';
 
   @override
   String get todayTab => 'Сёння';
@@ -545,13 +536,25 @@ class AppLocalizationsBe extends AppLocalizations {
   String get customizeList => 'Наладзіць спіс';
 
   @override
-  String get listIcon => 'Значок';
-
-  @override
   String get listColor => 'Колер';
 
   @override
   String get listDefault => 'Прадвызначана';
+
+  @override
+  String get listColorRed => 'Чырвоны';
+
+  @override
+  String get listColorTeal => 'Сіне-зялёны';
+
+  @override
+  String get listColorAmber => 'Бурштынавы';
+
+  @override
+  String get listColorPink => 'Ружовы';
+
+  @override
+  String get listColorIndigo => 'Індыга';
 
   @override
   String get save => 'Захаваць';
@@ -588,68 +591,6 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Віджэт абнаўляецца, калі Pandoo адкрываецца або калі змяняюцца вашыя спісы.';
-
-  @override
-  String get repeat => 'Паўтарэнне';
-
-  @override
-  String get repeatEvery => 'Кожны';
-
-  @override
-  String get repeatDaily => 'Штодзённа';
-
-  @override
-  String get repeatWeekly => 'Штотыдзень';
-
-  @override
-  String get repeatMonthly => 'Штомесяц';
-
-  @override
-  String get repeatYearly => 'Штогод';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Кожныя $count дзён',
-      one: 'Кожны дзень',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Кожныя $count тыдняў',
-      one: 'Кожны тыдзень',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Кожныя $count месяцаў',
-      one: 'Кожны месяц',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Кожныя $count гадоў',
-      one: 'Кожны год',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Што новага';
