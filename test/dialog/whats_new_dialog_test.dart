@@ -59,7 +59,7 @@ void main() {
       expect(find.text('Lists and tasks'), findsOneWidget);
       expect(
         find.text(
-          'Multiple lists with pinning, drag reordering, rename and delete.',
+          'Multiple lists with pinning, long-press drag reordering, rename and delete.',
         ),
         findsOneWidget,
       );

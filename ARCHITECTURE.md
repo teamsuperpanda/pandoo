@@ -10,12 +10,11 @@ pandoo/
 ├── lib/                    # Application source
 │   ├── main.dart           # Entry point, service init, splash screen, MaterialApp
 │   ├── core/
-│   │   ├── due_date.dart           # Due date status and due date ordering
+│   │   ├── due_date.dart           # Due date status and stored date text
 │   │   ├── priority.dart           # Item priority ordering
-│   │   ├── recurrence.dart         # Repeat rules and their next occurrence
 │   │   ├── tags.dart               # Tag normalisation, parsing and counting
 │   │   ├── subtasks.dart           # Child lookup, parent progress and block reorder
-│   │   ├── agenda.dart             # Today and upcoming selection by due day
+│   │   ├── agenda.dart             # Today and next-days selection by due day
 │   │   ├── list_order.dart        # List ordering normalization
 │   │   ├── item_order.dart        # Manual item ordering and normalization
 │   │   ├── layout/
@@ -30,9 +29,9 @@ pandoo/
 │   │       ├── app_accent.dart    # Accent seed colors and their stored names
 │   │       └── app_spacing.dart   # Spacing, gap and radius tokens
 │   ├── dialog/             # Modal dialogs
-│   │   ├── recurrence_dialog.dart  # Repeat rule picker and its row label
 │   │   ├── clean_dialog.dart        # "Archive completed items" confirmation
 │   │   ├── delete_list_dialog.dart  # "Delete list" confirmation
+│   │   ├── list_due_date.dart       # List due-date sheet, save and reminder prompt
 │   │   ├── list_name_dialog.dart    # New / rename list with validation
 │   │   ├── notification_permission_dialog.dart # Due reminder permission explanation
 │   │   ├── settings.dart            # Settings screen: state, persistence, sections
@@ -60,8 +59,8 @@ pandoo/
 │   │   └── changelog_entry.dart     # In-app changelog group and entry model
 │   ├── screens/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
-│   │   ├── detail.dart              # Todo items for one list, search, add
-│   │   │                            # item, due dates,
+│   │   ├── detail.dart              # Todo items for one list, list due date,
+│   │   │                            # search, add item,
 │   │   │                            # priorities, notes, tags, subtasks,
 │   │   │                            # drag-to-reorder, sorting and priority and
 │   │   │                            # tag filter chips
@@ -84,21 +83,20 @@ pandoo/
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
 │   │   │   ├── local_notification_scheduler.dart # flutter_local_notifications backend, permission and settings
-│   │   │   ├── notification_window_keeper.dart # Rolls lapsed repeats and re-arms the window on resume
-│   │   │   └── notification_service.dart  # Which items get a reminder, and tap to list routing
+│   │   │   ├── notification_window_keeper.dart # Re-arms the reminder window on resume
+│   │   │   └── notification_service.dart  # Which lists get a reminder, and tap to list routing
 │   │   ├── widget/
 │   │   │   ├── widget_service.dart  # Renders and pushes the widget snapshot
 │   │   │   └── widget_snapshot_sink.dart # Platform channel sink and file sink
 │   │   ├── backup_service.dart      # Versioned JSON backup export, parser and optional AES-GCM encryption
 │   │   ├── storage_usage.dart       # On-disk box size and byte formatting for the backup section
 │   │   ├── csv_export.dart          # RFC 4180 CSV export of a single list
-│   │   ├── ics_export.dart          # Calendar export of task due dates
 │   │   ├── changelog_data.dart      # Generated in-app changelog from CHANGELOG.md
 │   │   └── schema_migration.dart    # Ordered Hive schema migrations
 │   └── widgets/
 │       ├── lists/
-│       │   ├── show_lists.dart     # ReorderableListView of ListCards
-│       │   └── list_card.dart      # List card: drag handle, pin, menu, swipe actions
+│       │   ├── show_lists.dart     # ReorderableListView of ListCards, long-press reorder
+│       │   └── list_card.dart      # List card: colour fill, due date, pin, menu, swipe actions
 │       ├── onboarding/
 │       │   └── onboarding_welcome.dart # Three-card welcome dialog and sample list
 │       └── shared/
@@ -166,11 +164,9 @@ items; a manual per-item order that a drag handle rewrites while the list is
 unsorted, with open rows always above completed ones; one level of subtasks, a
 child rendered indented under its parent with a `2 of 5 completed` progress
 line, a parent completion that offers to complete its children and a parent
-delete that removes them after naming how many; per-item due dates with an
-optional time and overdue, today and upcoming
-styling; an optional repeat rule (daily, weekly, monthly, yearly or every N of
-one of them) that produces the next occurrence on completion or when a due date
-lapses; none, low, medium and high priorities with a marker, an optional sort
+delete that removes them after naming how many; a list due date with an
+optional time and overdue, today and upcoming styling; none, low, medium and
+high priorities with a marker, an optional sort
 and filter chips; an optional multi-line note per item, hinted on the row and
 expandable in place, which the search can include; light and dark themes; 75
 locales; an optional FAB animation.
@@ -208,14 +204,15 @@ adapters are committed, so `build_runner` is not part of the build.
 
 **Schemas:**
 - `ListModel` - `id` (the box key), `name`, `items` (`List<TodoItem>`),
-  `order`, `pinned`, `icon` (a Material icon key from `core/list_style.dart`, an
-  emoji, or null), `color` (an ARGB int, or null)
+  `order`, `pinned`, `color` (an ARGB int that fills the card, or null),
+  `dueDate` (the local due day, or null) and `hasDueTime` (whether `dueDate`
+  carries a time of day). Legacy records may still carry the retired `icon`
+  field (Hive field 5), which decodes as ignored and is dropped on the next
+  write.
 - `TodoItem` - `text`, `isCompleted`, `id`, `completedAt`, `isArchived`,
-  `dueDate`, `hasDueTime`, `priorityIndex` (the `ItemPriority` index), `note`,
+  `priorityIndex` (the `ItemPriority` index), `note`,
   `order`, `tags`, `parentId` (the id of the item this one is a subtask of, or
-  null at the top level; one level only), `recurrenceIndex` (the
-  `RecurrenceFrequency` index; 0 is no repeat) and `recurrenceInterval` (every
-  N days, weeks, months or years, so a custom interval needs no extra value)
+  null at the top level; one level only)
 
 **Tags:** `core/tags.dart` owns the canonical form. A tag is trimmed, its inner
 whitespace collapsed to one space and lower-cased, so `Work`, ` work ` and
@@ -228,8 +225,8 @@ Item rows render in ascending `order` within the open block, then within the
 completed block, so the manual order survives a completion toggle. A drag from
 the row handle rewrites the whole list's order to 0..n-1 in one write through
 `ItemRepository.reorderItems`; a row cannot cross the completed boundary, and
-the handle is hidden while a due-date or priority sort or a search is active,
-because neither has a single insertion point. New items take one past the
+the handle is hidden while a priority sort or a search is active, because
+neither has a single insertion point. New items take one past the
 highest order, and the undo path renumbers on restore.
 - `Settings` - `locale`, `legacyTheme` (the pre-3.0 light/dark choice,
   honored at launch until the user changes the theme, then cleared back to the
@@ -240,9 +237,10 @@ highest order, and the undo path renumbers on restore.
 
 **Backups:** `services/backup_service.dart` builds a versioned JSON document
 (`schemaVersion`, `hiveSchemaVersion`, `exportedAt`, `settings`, and every list
-with `name`, `order`, `pinned`, `icon`, `color` and its items' `id`, `text`, `isCompleted`,
-`isArchived`, `completedAt`, `dueDate`, `hasDueTime`, `priority`, `note`,
-`order` and `tags`) and encodes it with `compute`, so both mapping and `jsonEncode` run
+with `name`, `order`, `pinned`, `color`, `dueDate`, `hasDueTime` and its
+items' `id`, `text`, `isCompleted`,
+`isArchived`, `completedAt`, `priority`, `note`, `order`, `tags` and
+`parentId`) and encodes it with `compute`, so both mapping and `jsonEncode` run
 off the UI thread. `hiveSchemaVersion` records the storage schema version the
 data was written under, so an import can run migrations from there instead of
 from 0.
@@ -258,26 +256,26 @@ box files. An "Encrypt export" switch wraps the document in an AES-256-GCM
 wrapper (key from PBKDF2-HMAC-SHA256, salt and nonce stored beside it, never
 the passphrase) before writing; import detects the wrapper and asks for the
 passphrase, failing cleanly on a wrong one. `parseBackup` accepts
-`schemaVersion` 1 to 11 (the current `backupSchemaVersion` is 11, which drops
-`settings.theme`; a legacy `theme` key is ignored whatever its value. It adds the
-item archive fields, the accent, the item priority, the item note, the item
-order, the item tags, the list icon and colour, the item `parentId` and then the
-item repeat rule (`repeat` and `repeatInterval`, an unknown name is refused); an
-item
-without a `priority` reads as none, one without a `note` as no note, one
-without an `order` takes its position in the document, one without `tags` as no
-tags, one without a `parentId` as top level, and a list without an `icon` or
-`color` as the default look) and reads the document back; it
+`schemaVersion` 1 to 13 (the current `backupSchemaVersion` is 13, which removes
+the retired list `icon` field; a legacy `icon` key is ignored whatever its
+value, and a legacy `theme` key is ignored too.
+It also adds the item archive fields, the accent, the item priority, the item
+note, the item order, the item tags, the list colour and the item
+`parentId`; legacy `repeat`, `repeatInterval`, item `dueDate` and item
+`hasDueTime` keys are ignored; an item without a `priority` reads as none, one
+without a `note` as no note, one without an `order` takes its position in the
+document, one without `tags` as no tags, one without a `parentId` as top level,
+and a list without a `color` or `dueDate` as the default card or undated) and
+reads the document back; it
 powers the round-trip test and is the base for import. Imported tags go
 through `normalizeTags`, so a hand-edited file cannot store duplicates or an
 over-long tag.
 
 **CSV export:** `services/csv_export.dart` writes one list as RFC 4180 CSV
-(`text`, `completed`, `dueDate`, `priority`, `note`, `order`, `tags`, CRLF line ends,
+(`text`, `completed`, `priority`, `note`, `order`, `tags`, CRLF line ends,
 fields
 quoted when they hold a comma, quote or line break) as UTF-8 with a BOM so Excel
-picks the right encoding. `dueDate` is the due date as an ISO 8601 UTC instant, empty when
-the item has none. `priority` is the `ItemPriority` name, `none` for an
+picks the right encoding. `priority` is the `ItemPriority` name, `none` for an
 unprioritised item, `note` is the item's note, empty when it has none, and
 `order` is the item's manual position and `tags` is the item's tags joined by
 commas. The
@@ -314,12 +312,19 @@ No routing package. Navigation is `Navigator.push` with `MaterialPageRoute`
 from the home list to the detail screen. Pushing a list card flies its title
 into the detail app bar through matching `Hero` widgets tagged with the list
 id, and the flight is skipped when the platform asks for reduced motion. A
-list with a custom icon or colour also shows a round badge on its card and in
-the detail app bar, flown between them by a second Hero tagged `<id>-icon`; an
-unstyled list renders no badge, so the default look is unchanged. The card menu
-opens `ListStyleDialog` to pick an icon, an emoji or one of
-the app accent colours, and the foreground of the badge is chosen from the
-colour's luminance so it stays readable in both themes.
+list with a chosen colour fills its dashboard card solidly with that colour,
+switching the title, icons, progress pill and due label to the black or white
+foreground that keeps them readable; the detail app bar carries only the title,
+with no icon or colour badge, and an uncoloured list renders the default card.
+The card menu opens `ListStyleDialog` to pick one of the nine list colours
+(green, blue, purple, orange, red, teal, amber, pink or indigo) or Default, and
+the check mark on the selected swatch is chosen from the colour's luminance so
+it stays readable in both themes. A list card carries no
+visible drag handle: a long press anywhere on an unpinned card starts its
+reorder, a tap opens the list and the 3-dot menu opens customize, due date,
+pin, rename and delete. A dated list shows the formatted due date with the same
+overdue, today and upcoming styling on its card and at the top of its detail
+view, and the detail overflow menu opens the due-date sheet for the list.
 Settings open as a full-screen page pushed with `MaterialPageRoute`. The page
 groups its controls into rounded, titled section cards; the accent picker is a
 swatch grid and the language row opens a separate searchable picker dialog.
@@ -335,9 +340,10 @@ set. On a single-pane screen a wide layout still caps a column of content at
 its safe area. Both layouts resize with the on-screen keyboard.
 
 The home screen app bar opens the agenda: a Today tab listing every open item
-due today and an Upcoming tab grouping the open items due in the next seven
-days by day, each with its list name. Tapping an item opens its list. Items due
-on an earlier day stay on their list, and undated ones stay there too.
+of a list due today and an Upcoming tab grouping the open items of lists due in
+the next seven days by day, each with its list name. Tapping an item opens its
+list. Lists due on an earlier day stay on their card, and undated lists stay
+out of the agenda.
 
 `pandoo://` links are the one navigation entry point for notifications,
 widgets, shortcuts and intents. A widget checkbox sends
@@ -419,7 +425,8 @@ One Dart contract feeds both widgets. `core/widget_snapshot.dart` renders a
 `WidgetSnapshot` for either Today or one list: the header title (the list name,
 or the localized "Today"), the link that opens it, and up to `widgetMaxItems`
 open items, each with its due instant and a `pandoo://list/<name>/item/<id>/complete`
-link. Today is exactly the Today tab's set. `services/widget/widget_service.dart`
+link (the due instant is the list's due date). Today is exactly the Today
+tab's set. `services/widget/widget_service.dart`
 builds the document and writes it through an injectable `WidgetSnapshotSink`:
 `PlatformWidgetSnapshotSink` over the `pandoo/widget` channel in the app, and
 `FileWidgetSnapshotSink` in tests. Nothing in the native code selects, sorts or
@@ -495,11 +502,13 @@ No state management package. Widgets subscribe to Hive through
 
 ### 3.7. Due Reminders
 
-`NotificationService` owns which items get a reminder. An item earns one when
-it has a due time, is open, its due instant is still ahead, and it falls inside
-a rolling 14-day window (`reminderWindow`). Nothing further out is ever
+`NotificationService` owns which lists get a reminder. A list earns one when
+it has a due time, its due instant is still ahead, and it falls inside a
+rolling 14-day window (`reminderWindow`). Nothing further out is ever
 scheduled: a due date can move, and a pending alarm for a date months away
-would only waste one of the platform's limited slots.
+would only waste one of the platform's limited slots. The notification is
+keyed by the list id, shows the list name as its title and the open item texts
+joined by commas as its body, and taps route to `pandoo://list/<name>`.
 
 The window is re-armed, not merely topped up. `syncWindow` gathers every
 earned reminder, sorts by due instant, keeps the soonest
@@ -507,7 +516,8 @@ earned reminder, sorts by due instant, keeps the soonest
 only reminder path, so the cap has one owner: it runs on app start (`main`), on
 every return to the foreground (`NotificationWindowKeeper` observing
 `AppLifecycleState.resumed`), after a backup import, and after any edit that
-changes a reminder (a due time, a completion, a delete undo or a list rename).
+changes a reminder (a list due time, a list rename or delete undo, or an item
+change that alters the summary).
 The soonest-first order is what makes the cap safe on iOS: the
 OS drops pending notifications past 64, so the ones that survive are the ones
 due first.
@@ -538,38 +548,6 @@ app never reschedules behind the user's back; delivery can drift by seconds to
 minutes because the system coalesces alarms, which inexact mode widens. A
 timezone change does not move a reminder because due instants are scheduled in
 UTC.
-
-### 3.7 Repeating items
-
-An item carries one rule: none, daily, weekly, monthly, yearly, plus an
-interval, so "every 3 weeks" is one weekly rule at interval 3. The rule lives
-on the open occurrence only. `core/recurrence.dart` is the single copy of the
-arithmetic: `nextOccurrence` builds the next date from the local calendar
-fields, so the wall-clock time survives a DST change (09:00 stays 09:00 and the
-UTC instant moves by the hour the zone shifted) and a day the target month does
-not have is clamped (31 January plus one month is 28 or 29 February).
-`nextOccurrenceOnOrAfter` jumps straight to the first occurrence at or after a
-given instant, so a task missed for years lands on the right day without
-stepping one interval at a time.
-
-Two paths create the next occurrence, and both leave the previous one where it
-is:
-
-- **Completion.** `ItemRepository.setCompletion` (and `toggleCompletion`)
-  appends a fresh open copy on the next occurrence and clears the rule on the
-  finished one, so the rule always sits on the active occurrence and one
-  completion can never produce two successors. The finished copy stays as
-  history in the list.
-- **A lapsed due date.** `rollOverdueRecurring` runs at app start and on every
-  resume, from the same two points that re-arm the reminder window. An open
-  recurring item whose due date has passed keeps its place as an overdue row
-  without its rule, and a new open copy appears on the next occurrence.
-
-The limitation is honest: the app runs no background work, so a repeat that
-lapses while the app is closed is only rolled forward the next time it opens or
-resumes, not at the moment the due date passes. The reminder sweep runs after
-the roll in `main` and in `NotificationWindowKeeper`, so the new occurrence's
-reminder is armed in the same pass.
 
 ## 4. Module Boundary Convention
 
@@ -605,28 +583,35 @@ The `meta` box stores an integer `schema_version`. `StorageService.init` opens
 the quarantine-safe `lists` box and `meta`, then runs the ordered migrations in
 `lib/services/schema_migration.dart` before anything reads the data. Version 3
 rewrites the `lists` box from list-name keys to list-id keys. Version 4 added
-the item due date fields, version 5 the item priority field and version 6 the
-item note field; all of them decode as empty when absent, so none has anything
-to rewrite. Version 7 fills in the item `order` field, rewriting each list's
+the item due date fields (retired in version 16), version 5 the item priority
+field and version 6 the item note field; all of them decode as empty when
+absent, so none has anything to rewrite. Version 7 fills in the item `order` field, rewriting each list's
 items with their current insertion index so an existing list keeps its order.
 Version 8 added the item `tags` field, which decodes as an empty list when
-absent, so it has nothing to rewrite. Version 9 added the list `icon` and
-`color` fields, which decode as null (the default look) when absent, so it has
+absent, so it has nothing to rewrite. Version 9 added the list `color` field
+(and the retired `icon` field), which decode as null when absent, so it has
 nothing to rewrite either. Version 10 added the item `parentId` field, which
 decodes as null (top level) when absent, so it has nothing to rewrite. Version
 11 added `Settings.widgetListName`, which decodes as null (Today) when absent,
-so it has nothing to rewrite either. Version 12 added the repeat rule fields,
-which decode as no repeat when absent, so it has nothing to rewrite. Version 13
+so it has nothing to rewrite either. Version 12 added the item repeat rule
+fields, since removed: a record that still carries them decodes with them
+ignored and drops them on its next write, so it has nothing to rewrite. Version 13
 retired `Settings.theme`: the adapter still reads legacy field 1 so the saved
 light/dark choice is honored at launch until the user changes it, and writes
-keep a `ThemeMode.system` placeholder, so it has nothing to rewrite. Version 14
-nothing to rewrite. Version 14 sets `Settings.onboardingDismissed` for an
+keep a `ThemeMode.system` placeholder, so it has nothing to rewrite. Version
+14 sets `Settings.onboardingDismissed` for an
 existing install (one whose settings box already holds a record) so an upgraded
 user with no lists skips the first-run screen, while a fresh install keeps the
 default false. It opens the settings box through `SettingsService.openBox`,
 which registers the settings adapters before `SettingsService.init` runs.
 Version 15 added `Settings.hapticsEnabled`, which decodes as enabled when
-absent, so it has nothing to rewrite either.
+absent, so it has nothing to rewrite either. Version 16 moved the due date from
+items to lists: `ListModel.dueDate` and `ListModel.hasDueTime` decode as null
+and false when absent, and retired `TodoItem.dueDate` and
+`TodoItem.hasDueTime` fields are ignored on read and dropped on the next write,
+so it has nothing to rewrite. Version 17 retired `ListModel.icon`: the adapter
+ignores Hive field 5 on read and drops it on the next write, and the list
+colour now fills the dashboard card, so it has nothing to rewrite.
 
 Rules for changing a model:
 

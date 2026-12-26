@@ -83,11 +83,14 @@ class StorageService {
   Future<StorageResult> togglePin(String listName) =>
       _lists.togglePin(listName);
 
-  Future<StorageResult> setListStyle(
-    String listName, {
-    String? icon,
-    int? color,
-  }) => _lists.setListStyle(listName, icon: icon, color: color);
+  Future<StorageResult> setListColor(String listName, int? color) =>
+      _lists.setListColor(listName, color);
+
+  Future<StorageResult> setListDueDate(
+    String listName,
+    DateTime? dueDate, {
+    required bool hasTime,
+  }) => _lists.setListDueDate(listName, dueDate, hasTime: hasTime);
 
   Future<StorageResult> restoreList(ListModel list) => _lists.restoreList(list);
 
@@ -96,13 +99,8 @@ class StorageService {
     required bool replace,
   }) => _lists.importLists(lists, replace: replace);
 
-  Future<StorageResult> addItemToList(
-    String listName,
-    String item, {
-    DateTime? dueDate,
-    bool hasDueTime = false,
-  }) =>
-      _items.addItem(listName, item, dueDate: dueDate, hasDueTime: hasDueTime);
+  Future<StorageResult> addItemToList(String listName, String item) =>
+      _items.addItem(listName, item);
 
   Future<StorageResult> addSubtask(
     String listName,
@@ -149,13 +147,6 @@ class StorageService {
     required bool archived,
   }) => _items.setArchived(listName, itemId, archived: archived);
 
-  Future<StorageResult> setItemDueDate(
-    String listName,
-    String itemId,
-    DateTime? dueDate, {
-    required bool hasTime,
-  }) => _items.setDueDate(listName, itemId, dueDate, hasTime: hasTime);
-
   Future<StorageResult> setItemPriority(
     String listName,
     String itemId,
@@ -178,18 +169,6 @@ class StorageService {
     String listName,
     List<String> orderedItemIds,
   ) => _items.reorderItems(listName, orderedItemIds);
-
-  Future<StorageResult> setItemRecurrence(
-    String listName,
-    String itemId,
-    RecurrenceFrequency recurrence, {
-    int interval = 1,
-  }) => _items.setRecurrence(listName, itemId, recurrence, interval: interval);
-
-  /// Creates the next occurrence of every lapsed repeat; the app has no
-  /// background execution, so app start and each resume call it.
-  Future<StorageResult> rollOverdueRecurringItems({DateTime? now}) =>
-      _items.rollOverdueRecurring(now: now ?? DateTime.now());
 
   Future<void> close() => _store.close();
 

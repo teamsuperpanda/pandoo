@@ -1,7 +1,7 @@
 Co nowego w Pandoo 3.0.0:
-• Terminy z opcjonalną godziną, przypomnienia i zasady powtarzania.
+• Terminy list z opcjonalną godziną i przypomnieniami.
 • Podzadania, priorytety, tagi i notatki oraz widoki Dzisiaj i Nadchodzące.
-• Szybkie dodawanie offline, widżety ekranu głównego, linki bezpośrednie i skróty Siri.
-• Eksport i import zaszyfrowanych kopii zapasowych, CSV i kalendarza.
-• Archiwum, jasny i ciemny motyw, kolory akcentu i 75 języków.
+• Widżety ekranu głównego, linki bezpośrednie i skróty Siri.
+• Eksport i import zaszyfrowanych kopii zapasowych oraz eksport CSV.
+• Dziesięć kolorów list, archiwum, jasny i ciemny motyw, kolory akcentu i 75 języków.
 Pandoo jest darmowe i open source na licencji MIT.

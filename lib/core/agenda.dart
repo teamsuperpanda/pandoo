@@ -4,10 +4,10 @@
 import 'package:pandoo/models/list_model.dart';
 
 /// How many days after today the Upcoming view looks. Today has its own view,
-/// and past-due items stay on their list, so neither appears here.
+/// and past-due lists stay on the dashboard, so neither appears here.
 const int upcomingWindowDays = 7;
 
-/// One open item due on a day, with the list that holds it.
+/// One open item of a list due on a day, with the list that holds it.
 class AgendaEntry {
   const AgendaEntry({required this.list, required this.item});
 
@@ -30,17 +30,19 @@ DateTime localDay(DateTime moment) {
   return DateTime(local.year, local.month, local.day);
 }
 
-/// Every open item due on [now]'s calendar day, earliest due time first.
+/// Every open item of a list due on [now]'s calendar day, earliest due time
+/// first.
 List<AgendaEntry> dueToday(Iterable<ListModel> lists, DateTime now) {
   final today = localDay(now);
   return _sorted([
     for (final entry in _openEntries(lists))
-      if (localDay(entry.item.dueDate!).isAtSameMomentAs(today)) entry,
+      if (localDay(entry.list.dueDate!).isAtSameMomentAs(today)) entry,
   ]);
 }
 
-/// Open items due in the [days] days after [now]'s day, grouped by local day,
-/// earliest day first. Undated, past-due and today's items are excluded.
+/// Open items of lists due in the [days] days after [now]'s day, grouped by
+/// local day, earliest day first. Undated, past-due and today's lists are
+/// excluded.
 List<AgendaDay> upcomingDays(
   Iterable<ListModel> lists,
   DateTime now, {
@@ -49,7 +51,7 @@ List<AgendaDay> upcomingDays(
   final today = localDay(now);
   final byDay = <DateTime, List<AgendaEntry>>{};
   for (final entry in _openEntries(lists)) {
-    final day = localDay(entry.item.dueDate!);
+    final day = localDay(entry.list.dueDate!);
     final offset = _daysBetween(today, day);
     if (offset < 1 || offset > days) continue;
     (byDay[day] ??= []).add(entry);
@@ -71,8 +73,9 @@ int _daysBetween(DateTime from, DateTime to) => DateTime.utc(
 
 Iterable<AgendaEntry> _openEntries(Iterable<ListModel> lists) sync* {
   for (final list in lists) {
+    if (list.dueDate == null) continue;
     for (final item in list.items) {
-      if (item.isArchived || item.isCompleted || item.dueDate == null) continue;
+      if (item.isArchived || item.isCompleted) continue;
       yield AgendaEntry(list: list, item: item);
     }
   }
@@ -80,7 +83,7 @@ Iterable<AgendaEntry> _openEntries(Iterable<ListModel> lists) sync* {
 
 List<AgendaEntry> _sorted(List<AgendaEntry> entries) =>
     [...entries]..sort((a, b) {
-      final byTime = a.item.dueDate!.compareTo(b.item.dueDate!);
+      final byTime = a.list.dueDate!.compareTo(b.list.dueDate!);
       if (byTime != 0) return byTime;
       final byList = a.list.name.compareTo(b.list.name);
       if (byList != 0) return byList;

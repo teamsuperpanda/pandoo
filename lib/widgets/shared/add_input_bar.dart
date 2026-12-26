@@ -90,7 +90,7 @@ class _AddInputBarState extends State<AddInputBar> {
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
             ),
             child: IconButton(
-              icon: const Icon(Icons.add),
+              icon: Icon(Icons.add, color: theme.colorScheme.onPrimary),
               tooltip: widget.hintText,
               onPressed: _handleSubmit,
             ),

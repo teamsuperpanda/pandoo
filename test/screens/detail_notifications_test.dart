@@ -10,6 +10,23 @@ import '../helpers/fake_notification_scheduler.dart';
 import '../helpers/widget_wrapper.dart';
 import '../widgets/helpers/mock_box.dart';
 
+/// Opens the inline editor through the row's 3-dot menu.
+Future<void> openItemEditor(WidgetTester tester, String title) async {
+  final tile = find
+      .ancestor(of: find.text(title), matching: find.byType(ListTile))
+      .first;
+  final menu = find.descendant(
+    of: tile,
+    matching: find.byWidgetPredicate(
+      (widget) => widget is PopupMenuButton<String>,
+    ),
+  );
+  await tester.tap(menu.first);
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(PopupMenuItem<String>, 'Edit'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   group('DetailScreen reminders', () {
     late MockBox mockBox;
@@ -36,63 +53,92 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    /// A couple of minutes ahead, so the reminder survives the picker's default.
-    DateTime soonDueDate() {
-      final now = DateTime.now().add(const Duration(minutes: 2));
-      return DateTime(now.year, now.month, now.day, now.hour, now.minute);
-    }
-
-    TodoItem futureTimedItem() {
+    ListModel timedList({List<TodoItem>? items}) {
       final due = DateTime.now().add(const Duration(hours: 2));
-      return TodoItem(text: 'Milk', dueDate: due, hasDueTime: true);
+      return MockBox.createMockList(
+        'Shopping',
+        0,
+        items: items ?? [TodoItem(text: 'Milk')],
+        dueDate: due,
+        hasDueTime: true,
+      );
     }
 
-    testWidgets('completing an item cancels its reminder', (tester) async {
-      final item = futureTimedItem();
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
+    Future<void> saveListWithTime(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('detailOverflowButton')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PopupMenuItem<void>, 'Due date'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('dueSheetPickTime')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('dueSheetPickTime')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('completing an item updates the list reminder body', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(text: 'Milk'),
+          TodoItem(text: 'Bread'),
+        ],
       );
+      await mockBox.putList(list);
       await pumpDetail(tester);
 
-      await tester.tap(find.byType(Checkbox));
+      final milkRow = find.widgetWithText(ListTile, 'Milk');
+      await tester.tap(
+        find.descendant(of: milkRow, matching: find.byType(Checkbox)),
+      );
       await tester.pumpAndSettle();
 
-      expect(scheduler.cancelled, contains(notificationIdForItem(item.id)));
-      expect(scheduler.scheduled, isEmpty);
+      final notification = scheduler.scheduled.single;
+      expect(notification.id, notificationIdForList(list.id));
+      expect(notification.title, 'Shopping');
+      expect(notification.body, 'Bread');
     });
 
-    testWidgets('deleting an item cancels its reminder', (tester) async {
-      final item = futureTimedItem();
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
+    testWidgets('deleting an item leaves the list reminder alone', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(text: 'Milk'),
+          TodoItem(text: 'Bread'),
+        ],
       );
+      await mockBox.putList(list);
+      await service.syncWindow();
+      expect(scheduler.scheduled, hasLength(1));
+      scheduler.cancelled.clear();
       await pumpDetail(tester);
 
       await tester.drag(find.text('Milk'), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
-      expect(scheduler.cancelled, contains(notificationIdForItem(item.id)));
+      expect(scheduler.cancelled, isEmpty);
     });
 
-    testWidgets('giving an item a due time schedules its reminder', (
+    testWidgets('giving a list a due time schedules its reminder', (
       tester,
     ) async {
-      final due = soonDueDate();
-      final item = TodoItem(text: 'Milk', dueDate: due);
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Milk'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      await saveListWithTime(tester);
 
-      expect(scheduler.scheduled, hasLength(1));
-      expect(scheduler.scheduled.single.listName, 'Shopping');
+      final notification = scheduler.scheduled.single;
+      final list = StorageService().getList('Shopping')!;
+      expect(notification.id, notificationIdForList(list.id));
+      expect(notification.title, 'Shopping');
+      expect(notification.body, 'Milk');
+      expect(list.dueDate, isNotNull);
+      expect(list.hasDueTime, isTrue);
     });
 
     testWidgets('a denied permission offers the settings deep link', (
@@ -101,19 +147,12 @@ void main() {
       scheduler
         ..enabled = false
         ..permissionGranted = false;
-      final due = soonDueDate();
-      final item = TodoItem(text: 'Milk', dueDate: due);
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Milk'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      await saveListWithTime(tester);
 
       expect(find.text('Turn on due date reminders'), findsOneWidget);
       await tester.tap(find.text('Turn on notifications'));
@@ -125,19 +164,12 @@ void main() {
     testWidgets('an already granted permission skips the explanation', (
       tester,
     ) async {
-      final due = soonDueDate();
-      final item = TodoItem(text: 'Milk', dueDate: due);
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await pumpDetail(tester);
 
-      await tester.tap(find.text('Milk'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(Key('dueTimeButton-${item.id}')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      await saveListWithTime(tester);
 
       expect(find.text('Turn on due date reminders'), findsNothing);
       expect(scheduler.settingsOpened, isFalse);
@@ -149,56 +181,42 @@ void main() {
       scheduler
         ..enabled = false
         ..permissionGranted = false;
-      final due = soonDueDate();
-      final item = TodoItem(text: 'Milk', dueDate: due);
-      final second = TodoItem(text: 'Bread', dueDate: due);
       await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item, second]),
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
       );
       await pumpDetail(tester);
 
-      Future<void> giveTime(TodoItem target) async {
-        await tester.tap(find.text(target.text));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byKey(Key('dueTimeButton-${target.id}')));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('OK'));
-        await tester.pumpAndSettle();
-      }
-
-      await giveTime(item);
+      await saveListWithTime(tester);
       expect(find.text('Turn on due date reminders'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 
-      await giveTime(second);
+      await saveListWithTime(tester);
 
       expect(find.text('Turn on due date reminders'), findsNothing);
       expect(scheduler.settingsOpened, isFalse);
     });
 
-    testWidgets('undoing a delete restores the reminder', (tester) async {
-      final item = futureTimedItem();
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
-      );
+    testWidgets('undoing a delete restores the list reminder', (tester) async {
+      final list = timedList();
+      await mockBox.putList(list);
       await pumpDetail(tester);
 
       await tester.drag(find.text('Milk'), const Offset(-500, 0));
       await tester.pumpAndSettle();
+      expect(scheduler.scheduled, isEmpty);
       await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
 
-      expect(scheduler.cancelled, contains(notificationIdForItem(item.id)));
-      expect(scheduler.scheduled.single.id, notificationIdForItem(item.id));
-      expect(scheduler.scheduled.single.listName, 'Shopping');
+      final notification = scheduler.scheduled.single;
+      expect(notification.id, notificationIdForList(list.id));
+      expect(notification.title, 'Shopping');
+      expect(notification.body, 'Milk');
     });
 
-    testWidgets('renaming the list moves its reminders', (tester) async {
-      final item = futureTimedItem();
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [item]),
-      );
+    testWidgets('renaming the list moves its reminder', (tester) async {
+      final list = timedList();
+      await mockBox.putList(list);
       await pumpDetail(tester);
 
       await tester.tap(find.text('Shopping'));
@@ -213,8 +231,24 @@ void main() {
       await tester.tap(find.text('Rename'));
       await tester.pumpAndSettle();
 
-      expect(scheduler.scheduled.single.listName, 'Groceries');
+      expect(scheduler.scheduled.single.title, 'Groceries');
       expect(scheduler.scheduled.last.payload, 'pandoo://list/Groceries');
+    });
+
+    testWidgets('an item edit does not schedule anything', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+      await pumpDetail(tester);
+
+      await openItemEditor(tester, 'Milk');
+      final id = StorageService().getList('Shopping')!.items.single.id;
+      await tester.enterText(find.byKey(Key('editItemField-$id')), 'Bread');
+      await tester.tap(find.byTooltip('Save'));
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(scheduler.cancelled, isEmpty);
     });
   });
 }

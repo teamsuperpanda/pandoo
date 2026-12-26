@@ -21,8 +21,8 @@ class LocalNotificationScheduler implements NotificationScheduler {
   static const AndroidNotificationDetails _androidDetails =
       AndroidNotificationDetails(
         'pandoo_due_items',
-        'Due item reminders',
-        channelDescription: 'Reminders for items with a due time',
+        'Due list reminders',
+        channelDescription: 'Reminders for lists with a due time',
         importance: Importance.high,
         priority: Priority.high,
       );
@@ -105,7 +105,7 @@ class LocalNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<void> schedule(
-    ItemDueNotification notification, {
+    DueNotification notification, {
     required bool exact,
   }) async {
     await initialize();

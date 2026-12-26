@@ -7,34 +7,57 @@ TodoItem item(
   String text, {
   bool completed = false,
   bool archived = false,
-  DateTime? due,
   int order = 0,
 }) {
   return TodoItem(
     text: text,
     isCompleted: completed,
     isArchived: archived,
-    dueDate: due,
     order: order,
   );
 }
 
-ListModel list(String name, List<TodoItem> items) =>
-    ListModel(name: name, order: 0, items: items);
+ListModel list(
+  String name,
+  List<TodoItem> items, {
+  DateTime? dueDate,
+  bool hasDueTime = false,
+}) => ListModel(
+  name: name,
+  order: 0,
+  items: items,
+  dueDate: dueDate,
+  hasDueTime: hasDueTime,
+);
 
 void main() {
   group('buildWidgetSnapshot', () {
     test('Today keeps only open items due today, earliest first', () {
       final now = DateTime(2026, 12, 11, 12);
       final lists = [
-        list('Shopping', [
-          item('Evening', due: DateTime(2026, 12, 11, 18)),
-          item('Done', completed: true, due: DateTime(2026, 12, 11, 8)),
-          item('Archived', archived: true, due: DateTime(2026, 12, 11, 8)),
-          item('Undated'),
-          item('Tomorrow', due: DateTime(2026, 12, 12, 9)),
-        ]),
-        list('Work', [item('Morning', due: DateTime(2026, 12, 11, 9))]),
+        list(
+          'Shopping',
+          [
+            item('Evening'),
+            item('Done', completed: true),
+            item('Archived', archived: true),
+          ],
+          dueDate: DateTime(2026, 12, 11, 18),
+          hasDueTime: true,
+        ),
+        list(
+          'Work',
+          [item('Morning')],
+          dueDate: DateTime(2026, 12, 11, 9),
+          hasDueTime: true,
+        ),
+        list(
+          'Tomorrow',
+          [item('Later')],
+          dueDate: DateTime(2026, 12, 12, 9),
+          hasDueTime: true,
+        ),
+        list('Someday', [item('Undated')]),
       ];
 
       final snapshot = buildWidgetSnapshot(
@@ -47,16 +70,25 @@ void main() {
       expect(snapshot.title, 'Today');
       expect(snapshot.openUri, Uri.parse('pandoo://today'));
       expect(snapshot.items.map((entry) => entry.text), ['Morning', 'Evening']);
+      expect(
+        snapshot.items.first.due,
+        DateTime(2026, 12, 11, 9).toUtc().toIso8601String(),
+      );
     });
 
     test('a list keeps its open items in manual order and caps the count', () {
       final lists = [
-        list('Shopping', [
-          for (var order = 0; order < widgetMaxItems + 2; order++)
-            item('Item $order', order: order),
-          item('Done', completed: true, order: -1),
-          item('Archived', archived: true, order: -1),
-        ]),
+        list(
+          'Shopping',
+          [
+            for (var order = 0; order < widgetMaxItems + 2; order++)
+              item('Item $order', order: order),
+            item('Done', completed: true, order: -1),
+            item('Archived', archived: true, order: -1),
+          ],
+          dueDate: DateTime(2026, 12, 11, 9),
+          hasDueTime: true,
+        ),
       ];
 
       final snapshot = buildWidgetSnapshot(
@@ -70,12 +102,17 @@ void main() {
       expect(snapshot.items.map((entry) => entry.text), [
         for (var order = 0; order < widgetMaxItems; order++) 'Item $order',
       ]);
+      expect(
+        snapshot.items.first.due,
+        DateTime(2026, 12, 11, 9).toUtc().toIso8601String(),
+      );
     });
 
     test('percent-encodes a list name and keeps its links parseable', () {
-      final entry = item('Milk', due: DateTime.utc(2026, 12, 11, 9, 30));
+      final due = DateTime.utc(2026, 12, 11, 9, 30);
+      final entry = item('Milk');
       final lists = [
-        list('Shopping List', [entry]),
+        list('Shopping List', [entry], dueDate: due, hasDueTime: true),
       ];
 
       final snapshot = buildWidgetSnapshot(

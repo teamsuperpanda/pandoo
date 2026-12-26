@@ -21,6 +21,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get cancel => 'ரத்து செய்';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'மறுபெயரிடு';
 
   @override
@@ -329,9 +332,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'இறக்குமதி தோல்வியடைந்தது, முந்தைய பட்டியல்களை மீட்டெடுக்க முடியவில்லை. இந்த இறக்குமதிக்கு முன் Pandoo சேமித்த காப்புப்பிரதியை இறக்குமதி செய்யவும்.';
 
   @override
-  String get exportCalendar => 'நாட்காட்டியை ஏற்றுமதி செய்';
-
-  @override
   String get exportCsv => 'CSV ஏற்றுமதி செய்';
 
   @override
@@ -549,13 +549,25 @@ class AppLocalizationsTa extends AppLocalizations {
   String get customizeList => 'பட்டியலைத் தனிப்பயனாக்கு';
 
   @override
-  String get listIcon => 'ஐகான்';
-
-  @override
   String get listColor => 'நிறம்';
 
   @override
   String get listDefault => 'இயல்புநிலை';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'சேமி';
@@ -592,68 +604,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo திறக்கும்போதோ உங்கள் பட்டியல்கள் மாறும்போதோ விட்ஜெட் புதுப்பிக்கப்படும்.';
-
-  @override
-  String get repeat => 'மீண்டும் செய்';
-
-  @override
-  String get repeatEvery => 'ஒவ்வொரு';
-
-  @override
-  String get repeatDaily => 'தினசரி';
-
-  @override
-  String get repeatWeekly => 'வாராந்திர';
-
-  @override
-  String get repeatMonthly => 'மாதாந்திர';
-
-  @override
-  String get repeatYearly => 'வருடாந்திர';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ஒவ்வொரு $count நாட்களும்',
-      one: 'ஒவ்வொரு நாளும்',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ஒவ்வொரு $count வாரங்களும்',
-      one: 'ஒவ்வொரு வாரமும்',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ஒவ்வொரு $count மாதங்களும்',
-      one: 'ஒவ்வொரு மாதமும்',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ஒவ்வொரு $count ஆண்டுகளும்',
-      one: 'ஒவ்வொரு ஆண்டும்',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'புதிதாக என்ன';

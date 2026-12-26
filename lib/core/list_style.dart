@@ -1,57 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:pandoo/core/theme/app_accent.dart';
 
-/// Material icons a list can carry, keyed by the stable string a list stores in
-/// its icon field. The keys never change, so a renamed glyph or a reordered
-/// picker keeps every saved list on its own icon.
-const Map<String, IconData> listIconChoices = {
-  'list': Icons.format_list_bulleted,
-  'check': Icons.check_circle_outline,
-  'star': Icons.star_outline,
-  'home': Icons.home_outlined,
-  'work': Icons.work_outline,
-  'shopping': Icons.shopping_cart_outlined,
-  'book': Icons.menu_book_outlined,
-  'fitness': Icons.fitness_center,
-  'travel': Icons.flight_takeoff,
-  'music': Icons.music_note,
-  'code': Icons.code,
-  'heart': Icons.favorite_outline,
-};
+/// List appearance helpers: the colour palette, a readable foreground for a
+/// colour and the card fill.
 
-/// Emoji a list can carry. Stored as the character itself, so any emoji a user
-/// pastes later still renders without a new key.
-const List<String> listEmojiChoices = [
-  '🍎',
-  '🛒',
-  '🏠',
-  '💼',
-  '📚',
-  '🎵',
-  '✈️',
-  '💪',
-];
+/// One colour offered for a list card: its stored key and seed colour.
+enum ListColorChoice {
+  green('green', Color(0xFF4CAF50)),
+  blue('blue', Color(0xFF2196F3)),
+  purple('purple', Color(0xFF9C27B0)),
+  orange('orange', Color(0xFFE65100)),
+  red('red', Color(0xFFE53935)),
+  teal('teal', Color(0xFF00897B)),
+  amber('amber', Color(0xFFFFB300)),
+  pink('pink', Color(0xFFEC407A)),
+  indigo('indigo', Color(0xFF3949AB));
 
-/// The icon for a stored [icon] string, or null when it is an emoji or unset.
-IconData? listIconData(String? icon) =>
-    icon == null ? null : listIconChoices[icon];
+  const ListColorChoice(this.key, this.seed);
 
-/// The colours offered for a list, reusing the app accent seeds.
-List<AppAccent> get listColorChoices => AppAccent.values;
+  final String key;
+  final Color seed;
+}
 
-/// The stored colour as one of the app accents, or null when it is unset or
-/// custom.
-AppAccent? listAccentFor(int? color) {
+/// The colours offered for a list, in display order.
+List<ListColorChoice> get listColorChoices => ListColorChoice.values;
+
+/// The stored colour as one of the list colour choices, or null when it is
+/// unset or custom.
+ListColorChoice? listColorChoiceFor(int? color) {
   if (color == null) return null;
-  for (final accent in AppAccent.values) {
-    if (accent.seed.toARGB32() == color) return accent;
+  for (final choice in ListColorChoice.values) {
+    if (choice.seed.toARGB32() == color) return choice;
   }
   return null;
 }
-
-/// The badge background for a list: its own colour, else the theme primary.
-Color listBadgeColor(BuildContext context, int? color) =>
-    color == null ? Theme.of(context).colorScheme.primary : Color(color);
 
 /// The foreground that stays readable on any list colour in both themes. Without
 /// a chosen colour the theme's own `onPrimary` pairing is kept.
@@ -61,4 +42,12 @@ Color listBadgeForeground(BuildContext context, int? color) {
   final onBlack = (luminance + 0.05) / 0.05;
   final onWhite = 1.05 / (luminance + 0.05);
   return onBlack >= onWhite ? Colors.black : Colors.white;
+}
+
+/// The card background for a list: its chosen colour as a solid fill, or the
+/// unmodified theme card surface when it has no colour.
+Color listCardColor(BuildContext context, int? color) {
+  if (color != null) return Color(color);
+  final theme = Theme.of(context);
+  return theme.cardTheme.color ?? theme.colorScheme.surfaceContainerLow;
 }

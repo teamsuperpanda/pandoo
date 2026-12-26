@@ -61,7 +61,9 @@ void main() {
       MockBox.createMockList(
         'Shopping',
         0,
-        items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 11, 9))],
+        items: [TodoItem(text: 'Milk')],
+        dueDate: DateTime(2026, 12, 11, 9),
+        hasDueTime: true,
       ),
     );
     final sink = FileWidgetSnapshotSink(snapshotDir);
@@ -128,7 +130,8 @@ void main() {
 
     await mockBox.putList(
       shopping.copyWith(
-        items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 11, 9))],
+        dueDate: DateTime(2026, 12, 11, 9),
+        items: [TodoItem(text: 'Milk')],
       ),
     );
     expect(await _settle(() => sink.documents.length >= 2), isTrue);

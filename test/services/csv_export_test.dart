@@ -21,18 +21,18 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        '"buy milk, bread",false,,none,,0,\r\n'
-        '"say ""hi""",true,,none,,0,\r\n'
-        '"line one\nline two",false,,none,,0,\r\n'
-        'plain,false,,none,,0,\r\n',
+        'text,completed,priority,note,order,tags\r\n'
+        '"buy milk, bread",false,none,,0,\r\n'
+        '"say ""hi""",true,none,,0,\r\n'
+        '"line one\nline two",false,none,,0,\r\n'
+        'plain,false,none,,0,\r\n',
       );
     });
 
     test('writes only the header for an empty list', () {
       expect(
         buildListCsv(ListModel(name: 'Empty', order: 0)),
-        'text,completed,dueDate,priority,note,order,tags\r\n',
+        'text,completed,priority,note,order,tags\r\n',
       );
     });
 
@@ -48,7 +48,7 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\nlive,false,,none,,0,\r\n',
+        'text,completed,priority,note,order,tags\r\nlive,false,none,,0,\r\n',
       );
     });
 
@@ -64,9 +64,9 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'call,false,,high,,0,\r\n'
-        'email,false,,low,,0,\r\n',
+        'text,completed,priority,note,order,tags\r\n'
+        'call,false,high,,0,\r\n'
+        'email,false,low,,0,\r\n',
       );
     });
 
@@ -82,42 +82,9 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'call,false,,none,"ask about\nMonday",0,\r\n'
-        'email,false,,none,,0,\r\n',
-      );
-    });
-
-    test('writes a date-only due date as its calendar date', () {
-      final list = ListModel(
-        name: 'Dated',
-        order: 0,
-        items: [
-          TodoItem(text: 'today', dueDate: DateTime(2026, 12, 9)),
-          TodoItem(text: 'undated'),
-        ],
-      );
-
-      expect(
-        buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'today,false,2026-12-09,none,,0,\r\n'
-        'undated,false,,none,,0,\r\n',
-      );
-    });
-
-    test('writes a timed due date as an ISO 8601 UTC instant', () {
-      final due = DateTime(2026, 12, 9, 14, 30);
-      final list = ListModel(
-        name: 'Dated',
-        order: 0,
-        items: [TodoItem(text: 'later', dueDate: due, hasDueTime: true)],
-      );
-
-      expect(
-        buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'later,false,${due.toUtc().toIso8601String()},none,,0,\r\n',
+        'text,completed,priority,note,order,tags\r\n'
+        'call,false,none,"ask about\nMonday",0,\r\n'
+        'email,false,none,,0,\r\n',
       );
     });
 
@@ -133,9 +100,9 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'second,false,,none,,2,\r\n'
-        'first,false,,none,,1,\r\n',
+        'text,completed,priority,note,order,tags\r\n'
+        'second,false,none,,2,\r\n'
+        'first,false,none,,1,\r\n',
       );
     });
 
@@ -152,22 +119,11 @@ void main() {
 
       expect(
         buildListCsv(list),
-        'text,completed,dueDate,priority,note,order,tags\r\n'
-        'call,false,,none,,0,"work,urgent"\r\n'
-        'email,false,,none,,0,\r\n'
-        'file,false,,none,,0,"needs,quotes"\r\n',
+        'text,completed,priority,note,order,tags\r\n'
+        'call,false,none,,0,"work,urgent"\r\n'
+        'email,false,none,,0,\r\n'
+        'file,false,none,,0,"needs,quotes"\r\n',
       );
-    });
-
-    test('a date-only due date survives a reader in another timezone', () {
-      final list = ListModel(
-        name: 'Dated',
-        order: 0,
-        items: [TodoItem(text: 'kept', dueDate: DateTime(2026))],
-      );
-
-      // Date alone, so a spreadsheet in any zone shows the day that was picked.
-      expect(buildListCsv(list), contains(',2026-01-01,none,,0,\r\n'));
     });
   });
 
@@ -191,7 +147,7 @@ void main() {
       expect(bytes.sublist(0, 3), [0xEF, 0xBB, 0xBF]);
       expect(
         utf8.decode(bytes.sublist(3)),
-        'text,completed,dueDate,priority,note,order,tags\r\n"Milk, eggs",false,,none,,0,\r\n',
+        'text,completed,priority,note,order,tags\r\n"Milk, eggs",false,none,,0,\r\n',
       );
     });
 

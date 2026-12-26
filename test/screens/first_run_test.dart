@@ -252,8 +252,7 @@ void main() {
       expect(find.byType(ListStyleDialog), findsNothing);
       final list = StorageService().getList('Mine');
       expect(list, isNotNull);
-      expect(list!.icon, isNull);
-      expect(list.color, isNull);
+      expect(list!.color, isNull);
     });
 
     testWidgets('skip dismisses the welcome and persists the flag', (

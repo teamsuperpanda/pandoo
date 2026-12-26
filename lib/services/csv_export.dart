@@ -3,7 +3,6 @@
 
 import 'dart:io';
 
-import 'package:pandoo/core/due_date.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -14,13 +13,10 @@ import 'package:share_plus/share_plus.dart';
 /// carries no ids, no completion times and skips archived items.
 
 /// Columns written by [buildListCsv]: the text, whether it is completed, the
-/// due date (a calendar date when it has no time, an ISO 8601 UTC instant when
-/// it does, empty when there is none), the priority name, the note, the manual
-/// order and the tags joined by commas.
+/// priority name, the note, the manual order and the tags joined by commas.
 const List<String> csvHeader = [
   'text',
   'completed',
-  'dueDate',
   'priority',
   'note',
   'order',
@@ -39,7 +35,6 @@ String buildListCsv(ListModel list) {
         [
           item.text,
           '${item.isCompleted}',
-          serializeDueDate(item.dueDate, hasTime: item.hasDueTime) ?? '',
           item.priority.name,
           item.note,
           '${item.order}',

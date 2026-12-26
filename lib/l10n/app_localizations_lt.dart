@@ -21,6 +21,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancel => 'Atšaukti';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Pervadinti';
 
   @override
@@ -329,9 +332,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Importuoti nepavyko, o ankstesnių sąrašų atkurti nepavyko. Importuokite atsarginę kopiją, kurią Pandoo išsaugojo prieš šį importavimą.';
 
   @override
-  String get exportCalendar => 'Eksportuoti kalendorių';
-
-  @override
   String get exportCsv => 'Eksportuoti CSV';
 
   @override
@@ -545,13 +545,25 @@ class AppLocalizationsLt extends AppLocalizations {
   String get customizeList => 'Tinkinti sąrašą';
 
   @override
-  String get listIcon => 'Piktograma';
-
-  @override
   String get listColor => 'Spalva';
 
   @override
   String get listDefault => 'Numatytasis';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Išsaugoti';
@@ -588,68 +600,6 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Valdiklis atnaujinamas, kai atidaromas Pandoo arba pasikeičia jūsų sąrašai.';
-
-  @override
-  String get repeat => 'Kartoti';
-
-  @override
-  String get repeatEvery => 'Kas';
-
-  @override
-  String get repeatDaily => 'Kasdien';
-
-  @override
-  String get repeatWeekly => 'Kas savaitę';
-
-  @override
-  String get repeatMonthly => 'Kas mėnesį';
-
-  @override
-  String get repeatYearly => 'Kasmet';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kas $count dienas',
-      one: 'Kas dieną',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kas $count savaites',
-      one: 'Kas savaitę',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kas $count mėnesius',
-      one: 'Kas mėnesį',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kas $count metus',
-      one: 'Kas metus',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Kas naujo';

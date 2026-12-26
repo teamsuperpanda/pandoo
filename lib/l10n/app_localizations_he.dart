@@ -21,6 +21,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cancel => 'ביטול';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'שנה שם';
 
   @override
@@ -325,9 +328,6 @@ class AppLocalizationsHe extends AppLocalizations {
       'הייבוא נכשל ולא ניתן היה לשחזר את הרשימות הקודמות. ייבא את הגיבוי שפנדו שמר לפני הייבוא הזה.';
 
   @override
-  String get exportCalendar => 'ייצוא יומן';
-
-  @override
   String get exportCsv => 'ייצוא CSV';
 
   @override
@@ -539,13 +539,25 @@ class AppLocalizationsHe extends AppLocalizations {
   String get customizeList => 'התאמת רשימה';
 
   @override
-  String get listIcon => 'סמל';
-
-  @override
   String get listColor => 'צבע';
 
   @override
   String get listDefault => 'ברירת מחדל';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'שמור';
@@ -582,68 +594,6 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'הווידג\'ט מתעדכן כשפותחים את Pandoo או כשהרשימות משתנות.';
-
-  @override
-  String get repeat => 'חזרה';
-
-  @override
-  String get repeatEvery => 'כל';
-
-  @override
-  String get repeatDaily => 'יומי';
-
-  @override
-  String get repeatWeekly => 'שבועי';
-
-  @override
-  String get repeatMonthly => 'חודשי';
-
-  @override
-  String get repeatYearly => 'שנתי';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count ימים',
-      one: 'כל יום',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count שבועות',
-      one: 'כל שבוע',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count חודשים',
-      one: 'כל חודש',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'כל $count שנים',
-      one: 'כל שנה',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'מה חדש';

@@ -21,6 +21,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cancel => '취소';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => '이름 바꾸기';
 
   @override
@@ -321,9 +324,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '가져오기에 실패했고 이전 목록을 복원할 수 없습니다. 이 가져오기 전에 Pandoo가 저장한 백업을 가져오세요.';
 
   @override
-  String get exportCalendar => '캘린더 내보내기';
-
-  @override
   String get exportCsv => 'CSV 내보내기';
 
   @override
@@ -533,13 +533,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get customizeList => '목록 맞춤설정';
 
   @override
-  String get listIcon => '아이콘';
-
-  @override
   String get listColor => '색상';
 
   @override
   String get listDefault => '기본값';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => '저장';
@@ -575,68 +587,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get widgetSourceHint => '위젯은 Pandoo를 열거나 목록이 변경될 때 업데이트됩니다.';
-
-  @override
-  String get repeat => '반복';
-
-  @override
-  String get repeatEvery => '매';
-
-  @override
-  String get repeatDaily => '매일';
-
-  @override
-  String get repeatWeekly => '매주';
-
-  @override
-  String get repeatMonthly => '매월';
-
-  @override
-  String get repeatYearly => '매년';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count일마다',
-      one: '매일',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count주마다',
-      one: '매주',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개월마다',
-      one: '매월',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count년마다',
-      one: '매년',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => '새로운 기능';

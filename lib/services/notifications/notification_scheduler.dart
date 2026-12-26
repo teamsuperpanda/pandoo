@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:pandoo/core/deep_link.dart';
 
-/// A reminder to show when one item's due time arrives.
-class ItemDueNotification {
-  const ItemDueNotification({
-    required this.itemId,
+/// A reminder to show when a list's due time arrives.
+class DueNotification {
+  const DueNotification({
+    required this.listId,
     required this.listName,
     required this.title,
     required this.body,
     required this.dueAt,
   });
 
-  final String itemId;
+  final String listId;
   final String listName;
 
   final String title;
@@ -21,7 +21,7 @@ class ItemDueNotification {
 
   /// The platform id, stable across restarts so a stale reminder can be
   /// cancelled after the app relaunches.
-  int get id => notificationIdForItem(itemId);
+  int get id => notificationIdForList(listId);
 
   /// `pandoo://list/<name>`, so a tap reuses the deep link routing.
   String get payload => Uri(
@@ -31,13 +31,13 @@ class ItemDueNotification {
   ).toString();
 }
 
-/// A stable 31-bit notification id for [itemId].
+/// A stable 31-bit notification id for [listId].
 ///
 /// `String.hashCode` is not stable between process runs, so a cancel after a
 /// restart would miss the reminder it scheduled. FNV-1a is.
-int notificationIdForItem(String itemId) {
+int notificationIdForList(String listId) {
   var hash = 0x811c9dc5;
-  for (final unit in itemId.codeUnits) {
+  for (final unit in listId.codeUnits) {
     hash ^= unit;
     hash = (hash * 0x01000193) & 0xFFFFFFFF;
   }
@@ -49,7 +49,7 @@ int notificationIdForItem(String itemId) {
 const int maxPendingNotifications = 64;
 
 /// Reminders are only scheduled this far ahead. The window is re-armed on each
-/// open, so an item due later still gets a reminder once it comes into range.
+/// open, so a list due later still gets a reminder once it comes into range.
 const Duration reminderWindow = Duration(days: 14);
 
 /// Everything the app needs from the notification backend.
@@ -70,10 +70,7 @@ abstract class NotificationScheduler {
 
   /// [exact] is [canScheduleExact]'s answer for the sweep this reminder
   /// belongs to, so a batch costs one platform read rather than one each.
-  Future<void> schedule(
-    ItemDueNotification notification, {
-    required bool exact,
-  });
+  Future<void> schedule(DueNotification notification, {required bool exact});
 
   Future<void> cancel(int id);
 

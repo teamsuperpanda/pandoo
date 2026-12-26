@@ -21,6 +21,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cancel => 'Hủy';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Đổi Tên';
 
   @override
@@ -324,9 +327,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhập thất bại và không thể khôi phục danh sách trước đó. Hãy nhập bản sao lưu mà Pandoo đã lưu trước lần nhập này.';
 
   @override
-  String get exportCalendar => 'Xuất lịch';
-
-  @override
   String get exportCsv => 'Xuất CSV';
 
   @override
@@ -539,13 +539,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get customizeList => 'Tùy chỉnh danh sách';
 
   @override
-  String get listIcon => 'Biểu tượng';
-
-  @override
   String get listColor => 'Màu';
 
   @override
   String get listDefault => 'Mặc định';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Lưu';
@@ -582,68 +594,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Tiện ích cập nhật khi Pandoo mở hoặc danh sách của bạn thay đổi.';
-
-  @override
-  String get repeat => 'Lặp lại';
-
-  @override
-  String get repeatEvery => 'Mỗi';
-
-  @override
-  String get repeatDaily => 'Hàng ngày';
-
-  @override
-  String get repeatWeekly => 'Hàng tuần';
-
-  @override
-  String get repeatMonthly => 'Hàng tháng';
-
-  @override
-  String get repeatYearly => 'Hàng năm';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count ngày',
-      one: 'Hàng ngày',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count tuần',
-      one: 'Hàng tuần',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count tháng',
-      one: 'Hàng tháng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Mỗi $count năm',
-      one: 'Hàng năm',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Có gì mới';

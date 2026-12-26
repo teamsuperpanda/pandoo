@@ -1,7 +1,7 @@
 Újdonságok a Pandoo 3.0.0-ban:
-• Határidők választható idővel, emlékeztetők és ismétlési szabályok.
+• Listák határidői választható idővel és emlékeztetőkkel.
 • Alfeladatok, prioritások, címkék és jegyzetek, valamint Mai és Közelgő nézetek.
-• Offline gyors hozzáadás, kezdőképernyő-widgetek, mélylinkek és Siri-parancsok.
-• Titkosított mentések exportja és importja, CSV- és naptárexport.
-• Archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.
+• Kezdőképernyő-widgetek, mélylinkek és Siri-parancsok.
+• Titkosított mentések exportja és importja, valamint CSV-export.
+• Tíz listaszín, archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.
 A Pandoo ingyenes és nyílt forráskódú, MIT-licenccel.

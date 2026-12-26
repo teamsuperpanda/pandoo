@@ -30,30 +30,75 @@ void main() {
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
 
-  test('a due date survives a reopen and the schema advances from 3', () async {
-    final storage = StorageService();
-    await storage.addList('Dated');
-    await storage.addItemToList('Dated', 'Milk');
-    final id = storage.getList('Dated')!.items.single.id;
-    await storage.setItemDueDate(
-      'Dated',
-      id,
-      DateTime(2026, 12, 9, 14, 30),
-      hasTime: true,
-    );
-    await storage.close();
+  test(
+    'a list due date survives a reopen and the schema advances from 3',
+    () async {
+      final storage = StorageService();
+      await storage.addList('Dated');
+      await storage.setListDueDate(
+        'Dated',
+        DateTime(2026, 12, 9, 14, 30),
+        hasTime: true,
+      );
+      await storage.close();
 
-    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
-    await meta.put('schema_version', 3);
-    await meta.close();
+      final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+      await meta.put('schema_version', 3);
+      await meta.close();
 
-    await StorageService().init(testPath: hiveDir!.path);
+      await StorageService().init(testPath: hiveDir!.path);
 
-    final item = StorageService().getList('Dated')!.items.single;
-    expect(item.dueDate, DateTime(2026, 12, 9, 14, 30));
-    expect(item.hasDueTime, isTrue);
-    expect(StorageService().schemaVersion, currentSchemaVersion);
-  });
+      final list = StorageService().getList('Dated')!;
+      expect(list.dueDate, DateTime(2026, 12, 9, 14, 30));
+      expect(list.hasDueTime, isTrue);
+      expect(StorageService().schemaVersion, currentSchemaVersion);
+    },
+  );
+
+  test(
+    'a list due date survives a reopen and the schema advances from 15',
+    () async {
+      final storage = StorageService();
+      await storage.addList('Dated later');
+      await storage.setListDueDate(
+        'Dated later',
+        DateTime(2026, 12, 10, 8, 15),
+        hasTime: true,
+      );
+      await storage.close();
+
+      final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+      await meta.put('schema_version', 15);
+      await meta.close();
+
+      await StorageService().init(testPath: hiveDir!.path);
+
+      final list = StorageService().getList('Dated later')!;
+      expect(list.dueDate, DateTime(2026, 12, 10, 8, 15));
+      expect(list.hasDueTime, isTrue);
+      expect(StorageService().schemaVersion, currentSchemaVersion);
+    },
+  );
+
+  test(
+    'a list colour survives a reopen and the schema advances from 16',
+    () async {
+      final storage = StorageService();
+      await storage.addList('Coloured');
+      await storage.setListColor('Coloured', 0xFF2196F3);
+      await storage.close();
+
+      final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
+      await meta.put('schema_version', 16);
+      await meta.close();
+
+      await StorageService().init(testPath: hiveDir!.path);
+
+      final list = StorageService().getList('Coloured')!;
+      expect(list.color, 0xFF2196F3);
+      expect(StorageService().schemaVersion, currentSchemaVersion);
+    },
+  );
 
   test('a priority survives a reopen and the schema advances from 4', () async {
     final storage = StorageService();
@@ -90,31 +135,6 @@ void main() {
 
     final item = StorageService().getList('Noted')!.items.single;
     expect(item.note, 'two\nlines');
-    expect(StorageService().schemaVersion, currentSchemaVersion);
-  });
-
-  test('a repeat survives a reopen and the schema advances from 11', () async {
-    final storage = StorageService();
-    await storage.addList('Chores');
-    await storage.addItemToList('Chores', 'Water the plants');
-    final id = storage.getList('Chores')!.items.single.id;
-    await storage.setItemRecurrence(
-      'Chores',
-      id,
-      RecurrenceFrequency.weekly,
-      interval: 2,
-    );
-    await storage.close();
-
-    final meta = await Hive.openBox<dynamic>(StorageService.metaBoxName);
-    await meta.put('schema_version', 11);
-    await meta.close();
-
-    await StorageService().init(testPath: hiveDir!.path);
-
-    final item = StorageService().getList('Chores')!.items.single;
-    expect(item.recurrence, RecurrenceFrequency.weekly);
-    expect(item.recurrenceInterval, 2);
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
 }

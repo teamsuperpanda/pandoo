@@ -21,6 +21,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cancel => 'Annuler';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Renommer';
 
   @override
@@ -329,9 +332,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
 
   @override
-  String get exportCalendar => 'Exporter le calendrier';
-
-  @override
   String get exportCsv => 'Exporter en CSV';
 
   @override
@@ -546,13 +546,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customizeList => 'Personnaliser la liste';
 
   @override
-  String get listIcon => 'Icône';
-
-  @override
   String get listColor => 'Couleur';
 
   @override
   String get listDefault => 'Par défaut';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Enregistrer';
@@ -591,68 +603,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le widget se met à jour à l\'ouverture de Pandoo ou lorsque vos listes changent.';
 
   @override
-  String get repeat => 'Répéter';
-
-  @override
-  String get repeatEvery => 'Chaque';
-
-  @override
-  String get repeatDaily => 'Quotidien';
-
-  @override
-  String get repeatWeekly => 'Hebdomadaire';
-
-  @override
-  String get repeatMonthly => 'Mensuel';
-
-  @override
-  String get repeatYearly => 'Annuel';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count jours',
-      one: 'Chaque jour',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Toutes les $count semaines',
-      one: 'Chaque semaine',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count mois',
-      one: 'Chaque mois',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count ans',
-      one: 'Chaque année',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => 'Nouveautés';
 
   @override
@@ -686,6 +636,9 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get edit => 'Edit';
 
   @override
   String get rename => 'Renommer';
@@ -994,9 +947,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   @override
   String get importRestoreFailedMessage =>
       'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
-
-  @override
-  String get exportCalendar => 'Exporter le calendrier';
 
   @override
   String get exportCsv => 'Exporter en CSV';
@@ -1213,13 +1163,25 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get customizeList => 'Personnaliser la liste';
 
   @override
-  String get listIcon => 'Icône';
-
-  @override
   String get listColor => 'Couleur';
 
   @override
   String get listDefault => 'Par défaut';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Enregistrer';
@@ -1258,68 +1220,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
       'Le widget se met à jour lorsque Pandoo s\'ouvre ou que vos listes changent.';
 
   @override
-  String get repeat => 'Répéter';
-
-  @override
-  String get repeatEvery => 'Chaque';
-
-  @override
-  String get repeatDaily => 'Quotidien';
-
-  @override
-  String get repeatWeekly => 'Hebdomadaire';
-
-  @override
-  String get repeatMonthly => 'Mensuel';
-
-  @override
-  String get repeatYearly => 'Annuel';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count jours',
-      one: 'Chaque jour',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Toutes les $count semaines',
-      one: 'Chaque semaine',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count mois',
-      one: 'Chaque mois',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count ans',
-      one: 'Chaque année',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get whatsNew => 'Nouveautés';
 
   @override
@@ -1353,6 +1253,9 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get edit => 'Edit';
 
   @override
   String get rename => 'Renommer';
@@ -1663,9 +1566,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
       'L\'importation a échoué et vos listes précédentes n\'ont pas pu être restaurées. Importez la sauvegarde que Pandoo a enregistrée avant cette importation.';
 
   @override
-  String get exportCalendar => 'Exporter le calendrier';
-
-  @override
   String get exportCsv => 'Exporter en CSV';
 
   @override
@@ -1880,13 +1780,25 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get customizeList => 'Personnaliser la liste';
 
   @override
-  String get listIcon => 'Icône';
-
-  @override
   String get listColor => 'Couleur';
 
   @override
   String get listDefault => 'Par défaut';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Enregistrer';
@@ -1923,68 +1835,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   @override
   String get widgetSourceHint =>
       'Le widget se met à jour à l\'ouverture de Pandoo ou lorsque vos listes changent.';
-
-  @override
-  String get repeat => 'Répéter';
-
-  @override
-  String get repeatEvery => 'Chaque';
-
-  @override
-  String get repeatDaily => 'Quotidien';
-
-  @override
-  String get repeatWeekly => 'Hebdomadaire';
-
-  @override
-  String get repeatMonthly => 'Mensuel';
-
-  @override
-  String get repeatYearly => 'Annuel';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count jours',
-      one: 'Chaque jour',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Toutes les $count semaines',
-      one: 'Chaque semaine',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count mois',
-      one: 'Chaque mois',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Tous les $count ans',
-      one: 'Chaque année',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Nouveautés';

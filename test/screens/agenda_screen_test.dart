@@ -1,11 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
-import 'package:pandoo/services/ics_export.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/empty/empty_states.dart';
 
@@ -34,6 +31,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('the app bar title reads Agenda', (tester) async {
+      await pumpAgenda(tester);
+
+      expect(find.text('Agenda'), findsOneWidget);
+    });
+
     testWidgets('the Today tab lists every open item due today with its list', (
       tester,
     ) async {
@@ -41,19 +44,11 @@ void main() {
         MockBox.createMockList(
           'Groceries',
           0,
+          dueDate: DateTime(2026, 12, 10),
           items: [
-            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
-            TodoItem(
-              text: 'Bread',
-              dueDate: DateTime(2026, 12, 10),
-              isCompleted: true,
-            ),
-            TodoItem(
-              text: 'Eggs',
-              dueDate: DateTime(2026, 12, 10),
-              isArchived: true,
-            ),
-            TodoItem(text: 'Butter', dueDate: DateTime(2026, 12, 11)),
+            TodoItem(id: 'milk', text: 'Milk'),
+            TodoItem(text: 'Bread', isCompleted: true),
+            TodoItem(text: 'Eggs', isArchived: true),
           ],
         ),
       );
@@ -61,13 +56,16 @@ void main() {
         MockBox.createMockList(
           'Chores',
           1,
-          items: [
-            TodoItem(
-              id: 'milk',
-              text: 'Vacuum',
-              dueDate: DateTime(2026, 12, 10),
-            ),
-          ],
+          dueDate: DateTime(2026, 12, 10),
+          items: [TodoItem(id: 'vacuum', text: 'Vacuum')],
+        ),
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Later',
+          2,
+          dueDate: DateTime(2026, 12, 11),
+          items: [TodoItem(text: 'Butter')],
         ),
       );
 
@@ -88,20 +86,14 @@ void main() {
       final groceries = MockBox.createMockList(
         'Groceries',
         0,
-        items: [
-          TodoItem(id: 'shared', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
-        ],
+        dueDate: DateTime(2026, 12, 10),
+        items: [TodoItem(id: 'shared', text: 'Milk')],
       );
       final chores = MockBox.createMockList(
         'Chores',
         1,
-        items: [
-          TodoItem(
-            id: 'shared',
-            text: 'Vacuum',
-            dueDate: DateTime(2026, 12, 10),
-          ),
-        ],
+        dueDate: DateTime(2026, 12, 10),
+        items: [TodoItem(id: 'shared', text: 'Vacuum')],
       );
       await mockBox.putList(groceries);
       await mockBox.putList(chores);
@@ -115,6 +107,22 @@ void main() {
       expect(find.byKey(Key('agendaItem-${chores.id}-shared')), findsOneWidget);
     });
 
+    testWidgets('shows the list due time when it has one', (tester) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Groceries',
+          0,
+          dueDate: DateTime(2026, 12, 10, 14, 30),
+          hasDueTime: true,
+          items: [TodoItem(text: 'Milk')],
+        ),
+      );
+
+      await pumpAgenda(tester);
+
+      expect(find.text('2:30 PM'), findsOneWidget);
+    });
+
     testWidgets('a resume after midnight rebuilds on the new day', (
       tester,
     ) async {
@@ -123,7 +131,8 @@ void main() {
         MockBox.createMockList(
           'Groceries',
           0,
-          items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10))],
+          dueDate: DateTime(2026, 12, 10),
+          items: [TodoItem(text: 'Milk')],
         ),
       );
 
@@ -148,7 +157,8 @@ void main() {
         MockBox.createMockList(
           'Groceries',
           0,
-          items: [TodoItem(text: 'Butter', dueDate: DateTime(2026, 12, 11))],
+          dueDate: DateTime(2026, 12, 11),
+          items: [TodoItem(text: 'Butter')],
         ),
       );
 
@@ -167,16 +177,32 @@ void main() {
         MockBox.createMockList(
           'Groceries',
           0,
-          items: [
-            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 11)),
-            TodoItem(
-              id: 'bread',
-              text: 'Bread',
-              dueDate: DateTime(2026, 12, 13),
-            ),
-            TodoItem(id: 'eggs', text: 'Eggs', dueDate: DateTime(2026, 12, 10)),
-            TodoItem(id: 'jam', text: 'Jam', dueDate: DateTime(2026, 12, 18)),
-          ],
+          dueDate: DateTime(2026, 12, 11),
+          items: [TodoItem(id: 'milk', text: 'Milk')],
+        ),
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Bakery',
+          1,
+          dueDate: DateTime(2026, 12, 13),
+          items: [TodoItem(id: 'bread', text: 'Bread')],
+        ),
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Today',
+          2,
+          dueDate: DateTime(2026, 12, 10),
+          items: [TodoItem(id: 'eggs', text: 'Eggs')],
+        ),
+      );
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Far',
+          3,
+          dueDate: DateTime(2026, 12, 18),
+          items: [TodoItem(id: 'jam', text: 'Jam')],
         ),
       );
 
@@ -198,7 +224,8 @@ void main() {
         MockBox.createMockList(
           'Groceries',
           0,
-          items: [TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10))],
+          dueDate: DateTime(2026, 12, 10),
+          items: [TodoItem(text: 'Milk')],
         ),
       );
 
@@ -214,9 +241,8 @@ void main() {
       final groceries = MockBox.createMockList(
         'Groceries',
         0,
-        items: [
-          TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
-        ],
+        dueDate: DateTime(2026, 12, 10),
+        items: [TodoItem(id: 'milk', text: 'Milk')],
       );
       await mockBox.putList(groceries);
 
@@ -225,74 +251,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DetailScreen), findsOneWidget);
-    });
-
-    testWidgets('the export action shares a calendar of every dated item', (
-      tester,
-    ) async {
-      await mockBox.putList(
-        MockBox.createMockList(
-          'Groceries',
-          0,
-          items: [
-            TodoItem(id: 'milk', text: 'Milk', dueDate: DateTime(2026, 12, 10)),
-            TodoItem(id: 'eggs', text: 'Eggs', dueDate: DateTime(2026, 12, 12)),
-          ],
-        ),
-      );
-      final directory = Directory.systemTemp.createTempSync('pandoo_agenda_');
-      addTearDown(() => directory.deleteSync(recursive: true));
-      final file = File('${directory.path}/pandoo-calendar-2026-12-10.ics');
-      final exported = <Iterable<ListModel>>[];
-      final shared = <File>[];
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(
-          AgendaScreen(
-            clock: () => now,
-            exportIcs: (lists) async {
-              exported.add(lists);
-              file.writeAsStringSync(buildIcsCalendar(lists, now: now));
-              return file;
-            },
-            shareIcs: (file) async => shared.add(file),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('exportCalendar')));
-      await tester.pumpAndSettle();
-
-      expect(exported.single.map((list) => list.name), ['Groceries']);
-      expect(shared, [file]);
-      expect(file.readAsStringSync(), contains('UID:milk@pandoo'));
-      expect(file.readAsStringSync(), contains('UID:eggs@pandoo'));
-      expect(find.text('Saved to ${file.path}'), findsOneWidget);
-    });
-
-    testWidgets('a failed export reports it instead of sharing', (
-      tester,
-    ) async {
-      final shared = <File>[];
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(
-          AgendaScreen(
-            clock: () => now,
-            exportIcs: (lists) => throw StateError('write failed'),
-            shareIcs: (file) async => shared.add(file),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('exportCalendar')));
-      await tester.pumpAndSettle();
-
-      expect(shared, isEmpty);
-      expect(
-        find.text('The file could not be written. Try again.'),
-        findsOneWidget,
-      );
     });
   });
 }

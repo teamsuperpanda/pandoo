@@ -138,18 +138,16 @@ void main() {
     },
   );
 
-  test(
-    'the repeat migration needs no box, because the fields decode empty',
-    () async {
-      final migrations = buildSchemaMigrations(
-        listsBox: () =>
-            throw UnimplementedError('the fields decode as no repeat'),
-        settingsBox: _unusedSettingsBox,
-      );
+  test('the repeat retirement migration needs no box, because the fields are '
+      'ignored', () async {
+    final migrations = buildSchemaMigrations(
+      listsBox: () =>
+          throw UnimplementedError('the retired fields are ignored'),
+      settingsBox: _unusedSettingsBox,
+    );
 
-      await migrations[12]!();
-    },
-  );
+    await migrations[12]!();
+  });
 
   test('the theme retirement migration needs no box, because the adapter keeps '
       'the field', () async {
@@ -172,6 +170,33 @@ void main() {
       );
 
       await migrations[15]!();
+    },
+  );
+
+  test(
+    'the list due date migration needs no box, because the fields decode empty',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () => throw UnimplementedError(
+          'the list due date fields decode as null and false',
+        ),
+        settingsBox: _unusedSettingsBox,
+      );
+
+      await migrations[16]!();
+    },
+  );
+
+  test(
+    'the icon retirement migration needs no box, because the field is ignored',
+    () async {
+      final migrations = buildSchemaMigrations(
+        listsBox: () =>
+            throw UnimplementedError('the retired icon field is ignored'),
+        settingsBox: _unusedSettingsBox,
+      );
+
+      await migrations[17]!();
     },
   );
 
@@ -232,7 +257,7 @@ void main() {
     expect(read.items[1].parentId, 'parent');
   });
 
-  test('walks 8 to 9 over a real box and keeps the list style', () async {
+  test('walks 8 to 9 over a real box and keeps the list colour', () async {
     final hiveDir = Directory.systemTemp.createTempSync('pandoo_schema_style_');
     addTearDown(() async {
       await Hive.close();
@@ -251,7 +276,6 @@ void main() {
       id: 'list_styled',
       name: 'Styled',
       order: 0,
-      icon: 'star',
       color: 0xFF2196F3,
     );
     await box.put(list.id, list);
@@ -270,7 +294,49 @@ void main() {
     expect(reached, 9);
     expect(persisted, [9]);
     final read = box.values.single;
-    expect(read.icon, 'star');
+    expect(read.color, 0xFF2196F3);
+  });
+
+  test('walks 16 to 17 over a real box and keeps the list colour', () async {
+    final hiveDir = Directory.systemTemp.createTempSync(
+      'pandoo_schema_colour_',
+    );
+    addTearDown(() async {
+      await Hive.close();
+      hiveDir.deleteSync(recursive: true);
+    });
+    Hive.init(hiveDir.path);
+    if (!Hive.isAdapterRegistered(0)) {
+      Hive.registerAdapter(ListModelAdapter());
+    }
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(TodoItemAdapter());
+    }
+
+    final box = await Hive.openBox<ListModel>('lists');
+    final list = ListModel(
+      id: 'list_coloured',
+      name: 'Coloured',
+      order: 0,
+      color: 0xFF2196F3,
+    );
+    await box.put(list.id, list);
+
+    final persisted = <int>[];
+    final reached = await runSchemaMigrations(
+      fromVersion: 16,
+      targetVersion: 17,
+      migrations: buildSchemaMigrations(
+        listsBox: () => box,
+        settingsBox: _unusedSettingsBox,
+      ),
+      persistVersion: (version) async => persisted.add(version),
+    );
+
+    expect(reached, 17);
+    expect(persisted, [17]);
+    await box.close();
+    final read = (await Hive.openBox<ListModel>('lists')).values.single;
     expect(read.color, 0xFF2196F3);
   });
 

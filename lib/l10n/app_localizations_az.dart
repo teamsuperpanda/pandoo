@@ -21,6 +21,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get cancel => 'Ləğv et';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Yenidən Adlandır';
 
   @override
@@ -328,9 +331,6 @@ class AppLocalizationsAz extends AppLocalizations {
       'İdxal alınmadı və əvvəlki siyahılarınız bərpa oluna bilmədi. Pandoo-nun bu idxaldan əvvəl saxladığı ehtiyat nüsxəni idxal edin.';
 
   @override
-  String get exportCalendar => 'Təqvimi ixrac et';
-
-  @override
   String get exportCsv => 'CSV ixrac et';
 
   @override
@@ -544,13 +544,25 @@ class AppLocalizationsAz extends AppLocalizations {
   String get customizeList => 'Siyahını fərdiləşdir';
 
   @override
-  String get listIcon => 'İkon';
-
-  @override
   String get listColor => 'Rəng';
 
   @override
   String get listDefault => 'Standart';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Yadda saxla';
@@ -587,68 +599,6 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Vidjet Pandoo açıldıqda və ya siyahılarınız dəyişdikdə yenilənir.';
-
-  @override
-  String get repeat => 'Təkrarla';
-
-  @override
-  String get repeatEvery => 'Hər';
-
-  @override
-  String get repeatDaily => 'Gündəlik';
-
-  @override
-  String get repeatWeekly => 'Həftəlik';
-
-  @override
-  String get repeatMonthly => 'Aylıq';
-
-  @override
-  String get repeatYearly => 'İllik';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count gün',
-      one: 'Hər gün',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count həftə',
-      one: 'Hər həftə',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count ay',
-      one: 'Hər ay',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hər $count il',
-      one: 'Hər il',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Yeniliklər';

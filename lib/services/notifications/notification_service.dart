@@ -7,8 +7,8 @@ import 'package:pandoo/services/notifications/local_notification_scheduler.dart'
 import 'package:pandoo/services/notifications/notification_scheduler.dart';
 import 'package:pandoo/services/storage_service.dart';
 
-/// Owns the app's due-date reminders: which items get one, and routing a tap
-/// back to its list. A failed backend call never breaks the edit it follows.
+/// Owns the app's due-date reminders: which lists get one, and routing a tap
+/// back to the list. A failed backend call never breaks the edit it follows.
 class NotificationService {
   factory NotificationService() => _instance;
 
@@ -89,64 +89,60 @@ class NotificationService {
     }
   }
 
-  bool shouldNotify(TodoItem item) {
-    final dueAt = item.dueDate;
+  bool shouldNotify(ListModel list) {
+    final dueAt = list.dueDate;
     final now = _now();
-    return item.hasDueTime &&
-        !item.isCompleted &&
-        !item.isArchived &&
+    return list.hasDueTime &&
         dueAt != null &&
         dueAt.isAfter(now) &&
         !dueAt.isAfter(now.add(reminderWindow));
   }
 
-  ItemDueNotification _notificationFor(String listName, TodoItem item) =>
-      ItemDueNotification(
-        itemId: item.id,
-        listName: listName,
-        title: listName,
-        body: item.text,
-        dueAt: item.dueDate!,
-      );
+  DueNotification _notificationFor(ListModel list) {
+    final open = [
+      for (final item in list.items)
+        if (!item.isCompleted && !item.isArchived) item.text,
+    ];
+    return DueNotification(
+      listId: list.id,
+      listName: list.name,
+      title: list.name,
+      body: open.join(', '),
+      dueAt: list.dueDate!,
+    );
+  }
 
-  /// Re-arms the rolling window: the soonest [maxPendingNotifications] items
+  /// Re-arms the rolling window: the soonest [maxPendingNotifications] lists
   /// due within [reminderWindow], soonest first, and cancels reminders for
   /// anything that fell out of it. Every reminder path - app start, resume, an
-  /// import, an item edit or a list rename - lands here, so the 64 cap has one
-  /// owner. iOS silently drops pending notifications past that cap.
+  /// import, or a list edit - lands here, so the 64 cap has one owner. iOS
+  /// silently drops pending notifications past that cap.
   Future<void> syncWindow() async {
     try {
-      final due = <({String listName, TodoItem item})>[];
-      // Not earned: an earlier edit may have armed a reminder that the item no
-      // longer deserves (completed, archived, past, out of range, or its due
-      // date cleared), so everything not kept below is cancelled.
+      final due = <ListModel>[];
+      // Not earned: an earlier edit may have armed a reminder that the list no
+      // longer deserves (past, out of range, or its due date cleared), so
+      // everything not kept below is cancelled.
       final notEligible = <String>[];
       for (final list in StorageService().getAllLists()) {
-        for (final item in list.items) {
-          if (shouldNotify(item)) {
-            due.add((listName: list.name, item: item));
-          } else {
-            notEligible.add(item.id);
-          }
+        if (shouldNotify(list)) {
+          due.add(list);
+        } else {
+          notEligible.add(list.id);
         }
       }
-      due.sort((a, b) => a.item.dueDate!.compareTo(b.item.dueDate!));
+      due.sort((a, b) => a.dueDate!.compareTo(b.dueDate!));
       final kept = due.take(maxPendingNotifications).toList();
       // Past the cap: the OS would evict these itself, and not necessarily the
       // ones kept above, so drop them here to keep the armed set in step.
-      final overCap = due
-          .skip(maxPendingNotifications)
-          .map((entry) => entry.item.id);
+      final overCap = due.skip(maxPendingNotifications).map((list) => list.id);
       for (final id in [...notEligible, ...overCap]) {
-        await _cancelQuietly(notificationIdForItem(id));
+        await _cancelQuietly(notificationIdForList(id));
       }
       // One platform read for the whole sweep instead of one per reminder.
       final exact = await canScheduleExact();
-      for (final entry in kept) {
-        await _scheduleQuietly(
-          _notificationFor(entry.listName, entry.item),
-          exact: exact,
-        );
+      for (final list in kept) {
+        await _scheduleQuietly(_notificationFor(list), exact: exact);
       }
     } on Object catch (error) {
       debugPrint('NotificationService syncWindow failed: $error');
@@ -163,7 +159,7 @@ class NotificationService {
   }
 
   Future<void> _scheduleQuietly(
-    ItemDueNotification notification, {
+    DueNotification notification, {
     required bool exact,
   }) async {
     try {
@@ -173,8 +169,8 @@ class NotificationService {
     }
   }
 
-  Future<void> cancelItem(String itemId) =>
-      _cancelQuietly(notificationIdForItem(itemId));
+  Future<void> cancelList(String listId) =>
+      _cancelQuietly(notificationIdForList(listId));
 
   /// Routes tapped notifications through the same handler as `pandoo://` links.
   void attach(DeepLinkService links) {

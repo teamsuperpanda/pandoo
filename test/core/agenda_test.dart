@@ -4,24 +4,30 @@ import 'package:pandoo/models/list_model.dart';
 
 TodoItem _item(
   String text, {
-  DateTime? dueDate,
   bool isCompleted = false,
   bool isArchived = false,
-  bool hasDueTime = false,
   int order = 0,
 }) {
   return TodoItem(
     text: text,
-    dueDate: dueDate,
     isCompleted: isCompleted,
     isArchived: isArchived,
-    hasDueTime: hasDueTime,
     order: order,
   );
 }
 
-ListModel _list(String name, List<TodoItem> items) =>
-    ListModel(name: name, order: 0, items: items);
+ListModel _list(
+  String name,
+  List<TodoItem> items, {
+  DateTime? dueDate,
+  bool hasDueTime = false,
+}) => ListModel(
+  name: name,
+  order: 0,
+  items: items,
+  dueDate: dueDate,
+  hasDueTime: hasDueTime,
+);
 
 void main() {
   final now = DateTime(2026, 12, 10, 9, 30);
@@ -34,29 +40,30 @@ void main() {
         'other days out', () {
       final lists = [
         _list('Groceries', [
-          _item('Milk', dueDate: today),
-          _item('Bread', dueDate: today, isCompleted: true),
-          _item('Eggs', dueDate: today, isArchived: true),
-          _item('Butter', dueDate: tomorrow),
-          _item('Undated'),
-        ]),
-        _list('Chores', [_item('Vacuum', dueDate: today)]),
+          _item('Milk'),
+          _item('Bread', isCompleted: true),
+          _item('Eggs', isArchived: true),
+          _item('Butter'),
+        ], dueDate: today),
+        _list('Chores', [_item('Vacuum')], dueDate: today),
+        _list('Later', [_item('Plan')], dueDate: tomorrow),
+        _list('Undated', [_item('Someday')]),
       ];
 
       final entries = dueToday(lists, now);
 
       expect([
         for (final entry in entries) entry.item.text,
-      ], unorderedEquals(['Milk', 'Vacuum']));
+      ], unorderedEquals(['Milk', 'Butter', 'Vacuum']));
       expect(
         {for (final entry in entries) entry.item.text: entry.list.name},
-        {'Milk': 'Groceries', 'Vacuum': 'Chores'},
+        {'Milk': 'Groceries', 'Butter': 'Groceries', 'Vacuum': 'Chores'},
       );
     });
 
     test('treats a day past midnight as the same day', () {
       final entries = dueToday([
-        _list('Groceries', [_item('Milk', dueDate: today)]),
+        _list('Groceries', [_item('Milk')], dueDate: today),
       ], DateTime(2026, 12, 10, 23, 59));
 
       expect(entries, hasLength(1));
@@ -64,31 +71,34 @@ void main() {
 
     test('orders by due time, then list name, then manual order', () {
       final entries = dueToday([
-        _list('Zoo', [
-          _item(
-            'Evening',
-            dueDate: DateTime(2026, 12, 10, 18),
-            hasDueTime: true,
-          ),
-          _item(
-            'Morning',
-            dueDate: DateTime(2026, 12, 10, 8),
-            hasDueTime: true,
-          ),
-        ]),
-        _list('Alpha', [_item('Anytime', dueDate: today)]),
+        _list(
+          'Zoo',
+          [_item('Evening'), _item('Evening later', order: 1)],
+          dueDate: DateTime(2026, 12, 10, 18),
+          hasDueTime: true,
+        ),
+        _list('Alpha', [
+          _item('Anytime second', order: 1),
+          _item('Anytime'),
+        ], dueDate: today),
+        _list(
+          'Morning',
+          [_item('Dawn')],
+          dueDate: DateTime(2026, 12, 10, 8),
+          hasDueTime: true,
+        ),
       ], now);
 
       expect(
         [for (final entry in entries) entry.item.text],
-        ['Anytime', 'Morning', 'Evening'],
+        ['Anytime', 'Anytime second', 'Dawn', 'Evening', 'Evening later'],
       );
     });
 
     test('is empty when nothing is due today', () {
       expect(
         dueToday([
-          _list('Groceries', [_item('Milk', dueDate: tomorrow)]),
+          _list('Groceries', [_item('Milk')], dueDate: tomorrow),
         ], now),
         isEmpty,
       );
@@ -98,17 +108,13 @@ void main() {
   group('upcomingDays', () {
     test('groups the next 7 days by day and drops today, past and undated', () {
       final lists = [
-        _list('Groceries', [
-          _item('Milk', dueDate: tomorrow),
-          _item('Bread', dueDate: dayAfter),
-          _item('Eggs', dueDate: today),
-          _item('Butter', dueDate: DateTime(2026, 12, 9)),
-          _item('Undated'),
-        ]),
-        _list('Chores', [
-          _item('Vacuum', dueDate: tomorrow),
-          _item('Dust', dueDate: DateTime(2026, 12, 18)),
-        ]),
+        _list('Groceries', [_item('Milk')], dueDate: tomorrow),
+        _list('Bakery', [_item('Bread')], dueDate: dayAfter),
+        _list('Today', [_item('Eggs')], dueDate: today),
+        _list('Past', [_item('Butter')], dueDate: DateTime(2026, 12, 9)),
+        _list('Undated', [_item('Someday')]),
+        _list('Chores', [_item('Vacuum')], dueDate: tomorrow),
+        _list('Far', [_item('Dust')], dueDate: DateTime(2026, 12, 18)),
       ];
 
       final days = upcomingDays(lists, now);
@@ -126,10 +132,8 @@ void main() {
 
     test('the window is exclusive of the day after it', () {
       final lists = [
-        _list('Groceries', [
-          _item('Last day', dueDate: DateTime(2026, 12, 17)),
-          _item('One past', dueDate: DateTime(2026, 12, 18)),
-        ]),
+        _list('Last day', [_item('Due')], dueDate: DateTime(2026, 12, 17)),
+        _list('One past', [_item('Due')], dueDate: DateTime(2026, 12, 18)),
       ];
 
       expect(
@@ -140,7 +144,7 @@ void main() {
 
     test('a custom window widens the range', () {
       final lists = [
-        _list('Groceries', [_item('Later', dueDate: DateTime(2026, 12, 20))]),
+        _list('Later', [_item('Due')], dueDate: DateTime(2026, 12, 20)),
       ];
 
       expect(upcomingDays(lists, now), isEmpty);
@@ -150,11 +154,9 @@ void main() {
     test('crosses a month boundary', () {
       final monthEnd = DateTime(2026, 12, 30, 12);
       final lists = [
-        _list('Groceries', [
-          _item('New year', dueDate: DateTime(2027)),
-          _item('Epiphany', dueDate: DateTime(2027, 1, 6)),
-          _item('Too far', dueDate: DateTime(2027, 1, 7)),
-        ]),
+        _list('New year', [_item('Due')], dueDate: DateTime(2027)),
+        _list('Epiphany', [_item('Due')], dueDate: DateTime(2027, 1, 6)),
+        _list('Too far', [_item('Due')], dueDate: DateTime(2027, 1, 7)),
       ];
 
       final days = upcomingDays(lists, monthEnd);
@@ -169,10 +171,8 @@ void main() {
     test('each calendar day across a daylight-saving change is one day', () {
       final beforeChange = DateTime(2026, 3, 28, 12);
       final lists = [
-        _list('Groceries', [
-          _item('First', dueDate: DateTime(2026, 3, 29)),
-          _item('Second', dueDate: DateTime(2026, 3, 30)),
-        ]),
+        _list('First', [_item('Due')], dueDate: DateTime(2026, 3, 29)),
+        _list('Second', [_item('Due')], dueDate: DateTime(2026, 3, 30)),
       ];
 
       final days = upcomingDays(lists, beforeChange);

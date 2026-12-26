@@ -40,7 +40,6 @@ dev_dependencies:
   dart_code_linter: ^4.4.5
   mockito: ^5.9.1
   flutter_launcher_icons: ^0.14.4
-  icalendar_parser: ^2.1.0
 
 flutter:
   generate: true

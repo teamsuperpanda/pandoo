@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/due_date.dart';
-import 'package:pandoo/models/list_model.dart';
 
 void main() {
   group('dueDateStatus', () {
@@ -102,43 +101,6 @@ void main() {
       final instant = DateTime.utc(2026, 12, 9, 14, 30);
 
       expect(DateTime.parse(instant.toIso8601String()), instant);
-    });
-  });
-
-  group('sortedByDueDate', () {
-    test('puts dated items first, earliest first, and keeps undated order', () {
-      final items = [
-        TodoItem(text: 'no date A'),
-        TodoItem(text: 'later', dueDate: DateTime(2026, 12, 20)),
-        TodoItem(text: 'no date B'),
-        TodoItem(text: 'sooner', dueDate: DateTime(2026, 12, 10)),
-      ];
-
-      expect(sortedByDueDate(items).map((item) => item.text), [
-        'sooner',
-        'later',
-        'no date A',
-        'no date B',
-      ]);
-    });
-
-    test('keeps the incoming order for equal due dates', () {
-      final items = [
-        TodoItem(text: 'b', dueDate: DateTime(2026, 12, 10)),
-        TodoItem(text: 'a', dueDate: DateTime(2026, 12, 10)),
-        TodoItem(text: 'c', dueDate: DateTime(2026, 12, 10)),
-      ];
-
-      expect(sortedByDueDate(items).map((item) => item.text), ['b', 'a', 'c']);
-    });
-
-    test('leaves an already ordered list unchanged', () {
-      final items = [
-        TodoItem(text: 'a', dueDate: DateTime(2026, 12, 10)),
-        TodoItem(text: 'b', dueDate: DateTime(2026, 12, 10)),
-      ];
-
-      expect(sortedByDueDate(items).map((item) => item.text), ['a', 'b']);
     });
   });
 }

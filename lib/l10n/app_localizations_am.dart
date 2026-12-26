@@ -21,6 +21,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cancel => 'ሰርዝ';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'እንደገና ሰይም';
 
   @override
@@ -323,9 +326,6 @@ class AppLocalizationsAm extends AppLocalizations {
       'ማስገባቱ አልተሳካም እና የቀድሞ ዝርዝሮችዎ ሊመለሱ አልቻሉም። ፓንዱ ከዚህ ማስገባት በፊት ያስቀመጠውን ምትኬ ያስገቡ።';
 
   @override
-  String get exportCalendar => 'የቀን መቁጠሪያ ላክ';
-
-  @override
   String get exportCsv => 'CSV ላክ';
 
   @override
@@ -536,13 +536,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get customizeList => 'ዝርዝሩን አብጅ';
 
   @override
-  String get listIcon => 'አዶ';
-
-  @override
   String get listColor => 'ቀለም';
 
   @override
   String get listDefault => 'ነባሪ';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'አስቀምጥ';
@@ -578,68 +590,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get widgetSourceHint => 'ዊጄቱ Pandoo ሲከፈት ወይም ዝርዝሮችዎ ሲቀየሩ ይዘምናል።';
-
-  @override
-  String get repeat => 'ድገም';
-
-  @override
-  String get repeatEvery => 'በየ';
-
-  @override
-  String get repeatDaily => 'ዕለታዊ';
-
-  @override
-  String get repeatWeekly => 'ሳምንታዊ';
-
-  @override
-  String get repeatMonthly => 'ወርሃዊ';
-
-  @override
-  String get repeatYearly => 'ዓመታዊ';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ቀናት',
-      one: 'በየቀኑ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ሳምንታት',
-      one: 'በየሳምንቱ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ወራት',
-      one: 'በየወሩ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'በየ $count ዓመታት',
-      one: 'በየዓመቱ',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'ምን አዲስ ነው';

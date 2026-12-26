@@ -21,6 +21,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get cancel => 'Avbryt';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Byt Namn';
 
   @override
@@ -325,9 +328,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Importen misslyckades och dina tidigare listor kunde inte återställas. Importera säkerhetskopian som Pandoo sparade före den här importen.';
 
   @override
-  String get exportCalendar => 'Exportera kalender';
-
-  @override
   String get exportCsv => 'Exportera CSV';
 
   @override
@@ -541,13 +541,25 @@ class AppLocalizationsSv extends AppLocalizations {
   String get customizeList => 'Anpassa lista';
 
   @override
-  String get listIcon => 'Ikon';
-
-  @override
   String get listColor => 'Färg';
 
   @override
   String get listDefault => 'Standard';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Spara';
@@ -584,68 +596,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widgeten uppdateras när Pandoo öppnas eller dina listor ändras.';
-
-  @override
-  String get repeat => 'Upprepa';
-
-  @override
-  String get repeatEvery => 'Var';
-
-  @override
-  String get repeatDaily => 'Dagligen';
-
-  @override
-  String get repeatWeekly => 'Veckovis';
-
-  @override
-  String get repeatMonthly => 'Månadsvis';
-
-  @override
-  String get repeatYearly => 'Årligen';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Var $count dagar',
-      one: 'Varje dag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Var $count veckor',
-      one: 'Varje vecka',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Var $count månader',
-      one: 'Varje månad',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Var $count år',
-      one: 'Varje år',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Nyheter';

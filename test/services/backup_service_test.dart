@@ -178,69 +178,92 @@ void main() {
       expect(lists, hasLength(3));
       for (final entry in lists) {
         final list = entry! as Map<String, Object?>;
-        expect(list.keys, containsAll(['name', 'order', 'pinned', 'items']));
+        expect(
+          list.keys,
+          containsAll([
+            'name',
+            'order',
+            'pinned',
+            'color',
+            'dueDate',
+            'hasDueTime',
+            'items',
+          ]),
+        );
+        expect(list.containsKey('icon'), isFalse);
         for (final itemEntry in list['items']! as List<Object?>) {
           final item = itemEntry! as Map<String, Object?>;
           expect(item.keys, containsAll(['id', 'text', 'isCompleted']));
+          expect(item.containsKey('dueDate'), isFalse);
+          expect(item.containsKey('hasDueTime'), isFalse);
         }
       }
     }, timeout: const Timeout(Duration(seconds: 30)));
 
-    test('round-trips a timed due date as a UTC instant', () {
+    test('round-trips a timed list due date as a UTC instant', () {
       final due = DateTime(2026, 12, 9, 14, 30);
       final document = buildBackupDocument(
         lists: [
           ListModel(
             name: 'Dated',
             order: 0,
-            items: [
-              TodoItem(text: 'Milk', dueDate: due, hasDueTime: true),
-              TodoItem(text: 'Bread'),
-            ],
+            dueDate: due,
+            hasDueTime: true,
+            items: [TodoItem(text: 'Milk')],
           ),
         ],
         settings: Settings(),
         exportedAt: DateTime.utc(2026, 12, 6),
-        hiveSchemaVersion: 4,
+        hiveSchemaVersion: currentSchemaVersion,
       );
 
-      final exported =
-          ((document['lists']! as List).single as Map)['items'] as List;
-      expect((exported.first as Map)['dueDate'], due.toUtc().toIso8601String());
-      expect((exported.first as Map)['hasDueTime'], isTrue);
+      final exported = (document['lists']! as List).single as Map;
+      expect(exported['dueDate'], due.toUtc().toIso8601String());
+      expect(exported['hasDueTime'], isTrue);
 
-      final parsed = parseBackup(jsonEncode(document));
-      final items = parsed.lists.single.items;
-      expect(items.first.dueDate, due.toUtc());
-      expect(items.first.dueDate!.toLocal(), due);
-      expect(items.first.hasDueTime, isTrue);
-      expect(items.last.dueDate, isNull);
-      expect(items.last.hasDueTime, isFalse);
+      final parsed = parseBackup(jsonEncode(document)).lists.single;
+      expect(parsed.dueDate, due.toUtc());
+      expect(parsed.dueDate!.toLocal(), due);
+      expect(parsed.hasDueTime, isTrue);
     });
 
-    test('round-trips a date-only due date as a calendar date', () {
+    test('round-trips a date-only list due date as a calendar date', () {
       final due = DateTime(2026);
       final document = buildBackupDocument(
         lists: [
           ListModel(
             name: 'Dated',
             order: 0,
-            items: [TodoItem(text: 'Milk', dueDate: due)],
+            dueDate: due,
+            items: [TodoItem(text: 'Milk')],
           ),
         ],
         settings: Settings(),
         exportedAt: DateTime.utc(2026, 12, 6),
-        hiveSchemaVersion: 4,
+        hiveSchemaVersion: currentSchemaVersion,
       );
 
-      final exported =
-          ((document['lists']! as List).single as Map)['items'] as List;
-      expect((exported.single as Map)['dueDate'], '2026-01-01');
+      final exported = (document['lists']! as List).single as Map;
+      expect(exported['dueDate'], '2026-01-01');
+      expect(exported['hasDueTime'], isFalse);
 
       // A restore in another timezone still lands on 1 January.
-      final restored = parseBackup(jsonEncode(document)).lists.single.items;
-      expect(restored.single.dueDate, due);
-      expect(restored.single.hasDueTime, isFalse);
+      final restored = parseBackup(jsonEncode(document)).lists.single;
+      expect(restored.dueDate, due);
+      expect(restored.hasDueTime, isFalse);
+    });
+
+    test('writes an undated list without a due date or time', () {
+      final document = buildBackupDocument(
+        lists: [ListModel(name: 'Plain', order: 0)],
+        settings: Settings(),
+        exportedAt: DateTime.utc(2026, 12, 6),
+        hiveSchemaVersion: currentSchemaVersion,
+      );
+
+      final exported = (document['lists']! as List).single as Map;
+      expect(exported['dueDate'], isNull);
+      expect(exported['hasDueTime'], isFalse);
     });
 
     test('round-trips the priority as its name', () {
@@ -534,126 +557,6 @@ void main() {
       expect(items.last.parentId, 'parent');
     });
 
-    test('round-trips the repeat rule and interval', () {
-      final document = buildBackupDocument(
-        lists: [
-          ListModel(
-            name: 'Chores',
-            order: 0,
-            items: [
-              TodoItem(
-                text: 'Pay rent',
-                recurrenceIndex: RecurrenceFrequency.monthly.index,
-              ),
-              TodoItem(
-                text: 'Water the plants',
-                recurrenceIndex: RecurrenceFrequency.weekly.index,
-                recurrenceInterval: 2,
-              ),
-              TodoItem(text: 'Post the letter'),
-            ],
-          ),
-        ],
-        settings: Settings(),
-        exportedAt: DateTime.utc(2026, 12, 6),
-        hiveSchemaVersion: currentSchemaVersion,
-      );
-
-      final exported =
-          ((document['lists']! as List).single as Map)['items'] as List;
-      expect((exported.first as Map)['repeat'], 'monthly');
-      expect((exported.first as Map)['repeatInterval'], 1);
-      expect((exported.last as Map)['repeat'], 'none');
-
-      final items = parseBackup(jsonEncode(document)).lists.single.items;
-      expect(items.first.recurrence, RecurrenceFrequency.monthly);
-      expect(items.first.recurrenceInterval, 1);
-      expect(items[1].recurrence, RecurrenceFrequency.weekly);
-      expect(items[1].recurrenceInterval, 2);
-      expect(items.last.isRecurring, isFalse);
-    });
-
-    test('imports a completed item without its repeat rule', () {
-      final document = buildBackupDocument(
-        lists: [
-          ListModel(
-            name: 'Chores',
-            order: 0,
-            items: [
-              TodoItem(
-                text: 'Pay rent',
-                isCompleted: true,
-                recurrenceIndex: RecurrenceFrequency.monthly.index,
-              ),
-            ],
-          ),
-        ],
-        settings: Settings(),
-        exportedAt: DateTime.utc(2026, 12, 6),
-        hiveSchemaVersion: currentSchemaVersion,
-      );
-
-      final item = parseBackup(jsonEncode(document)).lists.single.items.single;
-
-      expect(item.isCompleted, isTrue);
-      expect(item.recurrence, RecurrenceFrequency.none);
-      expect(item.isRecurring, isFalse);
-    });
-
-    test('imports a backup written before repeats as no repeat', () {
-      final document = {
-        'schemaVersion': 9,
-        'hiveSchemaVersion': 10,
-        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
-        'settings': {
-          'locale': null,
-          'theme': 'system',
-          'fabAnimation': true,
-          'accent': 'green',
-        },
-        'lists': [
-          {
-            'name': 'Older',
-            'order': 0,
-            'pinned': false,
-            'items': [
-              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
-            ],
-          },
-        ],
-      };
-
-      final item = parseBackup(jsonEncode(document)).lists.single.items.single;
-
-      expect(item.recurrence, RecurrenceFrequency.none);
-      expect(item.recurrenceInterval, 1);
-    });
-
-    test('rejects an unknown repeat name', () {
-      final document = {
-        'schemaVersion': backupSchemaVersion,
-        'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
-        'settings': {'locale': null, 'theme': 'system', 'fabAnimation': true},
-        'lists': [
-          {
-            'name': 'Chores',
-            'order': 0,
-            'pinned': false,
-            'items': [
-              {
-                'id': 'item-milk',
-                'text': 'Milk',
-                'isCompleted': false,
-                'repeat': 'fortnightly',
-              },
-            ],
-          },
-        ],
-      };
-
-      expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
-    });
-
     test('imports a backup written before subtasks as top level', () {
       final document = {
         'schemaVersion': 8,
@@ -707,10 +610,10 @@ void main() {
       expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
     });
 
-    test('round-trips a list icon and colour', () {
+    test('round-trips a list colour', () {
       final document = buildBackupDocument(
         lists: [
-          ListModel(name: 'Styled', order: 0, icon: 'star', color: 0xFF2196F3),
+          ListModel(name: 'Styled', order: 0, color: 0xFF2196F3),
           ListModel(name: 'Plain', order: 1),
         ],
         settings: Settings(),
@@ -719,22 +622,52 @@ void main() {
       );
 
       final exported = document['lists']! as List;
-      expect((exported.first as Map)['icon'], 'star');
       expect((exported.first as Map)['color'], 0xFF2196F3);
-      expect((exported.last as Map)['icon'], isNull);
       expect((exported.last as Map)['color'], isNull);
+      expect((exported.first as Map).containsKey('icon'), isFalse);
       expect(document['schemaVersion'], backupSchemaVersion);
+      expect(document['schemaVersion'], 13);
 
       final lists = parseBackup(jsonEncode(document)).lists;
-      expect(lists.first.icon, 'star');
       expect(lists.first.color, 0xFF2196F3);
-      expect(lists.last.hasStyle, isFalse);
+      expect(lists.last.color, isNull);
     });
 
-    test('imports a backup written before list styles as the default look', () {
+    test(
+      'imports a backup written before list colours as the default card',
+      () {
+        final document = {
+          'schemaVersion': 7,
+          'hiveSchemaVersion': 8,
+          'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
+          'settings': {
+            'locale': null,
+            'theme': 'system',
+            'fabAnimation': true,
+            'accent': 'green',
+          },
+          'lists': [
+            {
+              'name': 'Older',
+              'order': 0,
+              'pinned': false,
+              'items': [
+                {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
+              ],
+            },
+          ],
+        };
+
+        final parsed = parseBackup(jsonEncode(document));
+
+        expect(parsed.lists.single.color, isNull);
+      },
+    );
+
+    test('ignores a legacy list icon key on import', () {
       final document = {
-        'schemaVersion': 7,
-        'hiveSchemaVersion': 8,
+        'schemaVersion': 12,
+        'hiveSchemaVersion': 16,
         'exportedAt': DateTime.utc(2026, 12, 6).toIso8601String(),
         'settings': {
           'locale': null,
@@ -744,21 +677,19 @@ void main() {
         },
         'lists': [
           {
-            'name': 'Older',
+            'name': 'Styled',
             'order': 0,
             'pinned': false,
-            'items': [
-              {'id': 'item-milk', 'text': 'Milk', 'isCompleted': false},
-            ],
+            'icon': 'star',
+            'color': 0xFF2196F3,
+            'items': <Object>[],
           },
         ],
       };
 
-      final parsed = parseBackup(jsonEncode(document));
+      final list = parseBackup(jsonEncode(document)).lists.single;
 
-      expect(parsed.lists.single.hasStyle, isFalse);
-      expect(parsed.lists.single.icon, isNull);
-      expect(parsed.lists.single.color, isNull);
+      expect(list.color, 0xFF2196F3);
     });
 
     test('rejects a colour that is not an ARGB value', () {
@@ -911,7 +842,8 @@ void main() {
       expect(() => parseBackup(jsonEncode(document)), throwsFormatException);
     });
 
-    test('still imports a date-only due date saved as an instant', () {
+    test('imports a list due date saved as an instant and ignores retired '
+        'item due and repeat keys', () {
       final due = DateTime(2026, 12, 9, 14, 30);
       final document = <String, Object?>{
         'schemaVersion': backupSchemaVersion,
@@ -928,6 +860,8 @@ void main() {
             'name': 'Dated',
             'order': 0,
             'pinned': false,
+            'dueDate': due.toUtc().toIso8601String(),
+            'hasDueTime': true,
             'items': [
               {
                 'id': 'item-1',
@@ -937,15 +871,18 @@ void main() {
                 'completedAt': null,
                 'dueDate': due.toUtc().toIso8601String(),
                 'hasDueTime': true,
+                'recurrenceIndex': 2,
+                'recurrenceInterval': 3,
               },
             ],
           },
         ],
       };
 
-      final restored = parseBackup(jsonEncode(document)).lists.single.items;
-      expect(restored.single.dueDate, due.toUtc());
-      expect(restored.single.hasDueTime, isTrue);
+      final restored = parseBackup(jsonEncode(document)).lists.single;
+      expect(restored.dueDate, due.toUtc());
+      expect(restored.hasDueTime, isTrue);
+      expect(restored.items.single.text, 'Milk');
     });
 
     test(
@@ -1411,12 +1348,12 @@ void main() {
       expect(lists['Work']!.items, hasLength(1));
     });
 
-    test('importBackup merge applies the style the backup carries', () async {
+    test('importBackup merge applies the colour the backup carries', () async {
       final storage = StorageService();
       await storage.init(testPath: hiveDir.path);
       final document = documentWith([
-        ListModel(name: 'Groceries', order: 1, icon: 'star', color: 0xFF2196F3),
-        ListModel(name: 'Errands', order: 2, icon: '🏠'),
+        ListModel(name: 'Groceries', order: 1, color: 0xFF2196F3),
+        ListModel(name: 'Errands', order: 2),
       ]);
 
       await importBackup(
@@ -1426,9 +1363,8 @@ void main() {
       );
 
       final lists = {for (final list in storage.getAllLists()) list.name: list};
-      expect(lists['Groceries']!.icon, 'star');
       expect(lists['Groceries']!.color, 0xFF2196F3);
-      expect(lists['Errands']!.icon, '🏠');
+      expect(lists['Errands']!.color, isNull);
     });
 
     test(

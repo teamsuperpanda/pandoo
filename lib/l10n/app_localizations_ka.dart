@@ -21,6 +21,9 @@ class AppLocalizationsKa extends AppLocalizations {
   String get cancel => 'გაუქმება';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'გადარქმევა';
 
   @override
@@ -327,9 +330,6 @@ class AppLocalizationsKa extends AppLocalizations {
       'იმპორტი ვერ შესრულდა და წინა სიების აღდგენა ვერ მოხერხდა. იმპორტი გაუკეთეთ სარეზერვო ასლს, რომელიც Pandoo-მ ამ იმპორტამდე შეინახა.';
 
   @override
-  String get exportCalendar => 'კალენდრის ექსპორტი';
-
-  @override
   String get exportCsv => 'CSV-ის ექსპორტი';
 
   @override
@@ -543,13 +543,25 @@ class AppLocalizationsKa extends AppLocalizations {
   String get customizeList => 'სიის მორგება';
 
   @override
-  String get listIcon => 'ხატულა';
-
-  @override
   String get listColor => 'ფერი';
 
   @override
   String get listDefault => 'ნაგულისხმევი';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'შენახვა';
@@ -586,68 +598,6 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'ვიჯეტი განახლდება, როცა Pandoo იხსნება ან თქვენი სიები იცვლება.';
-
-  @override
-  String get repeat => 'გამეორება';
-
-  @override
-  String get repeatEvery => 'ყოველ';
-
-  @override
-  String get repeatDaily => 'ყოველდღიური';
-
-  @override
-  String get repeatWeekly => 'ყოველკვირეული';
-
-  @override
-  String get repeatMonthly => 'ყოველთვიური';
-
-  @override
-  String get repeatYearly => 'ყოველწლიური';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count დღეში',
-      one: 'ყოველ დღეს',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count კვირაში',
-      one: 'ყოველ კვირას',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count თვეში',
-      one: 'ყოველ თვეს',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ყოველ $count წელში',
-      one: 'ყოველ წელს',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'რა არის ახალი';

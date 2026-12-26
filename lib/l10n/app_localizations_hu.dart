@@ -21,6 +21,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancel => 'Mégse';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Átnevezés';
 
   @override
@@ -328,9 +331,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az importálás sikertelen volt, és a korábbi listákat nem sikerült visszaállítani. Importáld a Pandoo által az importálás előtt mentett biztonsági mentést.';
 
   @override
-  String get exportCalendar => 'Naptár exportálása';
-
-  @override
   String get exportCsv => 'CSV exportálása';
 
   @override
@@ -544,13 +544,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String get customizeList => 'Lista testreszabása';
 
   @override
-  String get listIcon => 'Ikon';
-
-  @override
   String get listColor => 'Szín';
 
   @override
   String get listDefault => 'Alapértelmezett';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Mentés';
@@ -587,68 +599,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'A widget akkor frissül, amikor a Pandoo megnyílik vagy a listái változnak.';
-
-  @override
-  String get repeat => 'Ismétlés';
-
-  @override
-  String get repeatEvery => 'Minden';
-
-  @override
-  String get repeatDaily => 'Naponta';
-
-  @override
-  String get repeatWeekly => 'Hetente';
-
-  @override
-  String get repeatMonthly => 'Havonta';
-
-  @override
-  String get repeatYearly => 'Évente';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count nap',
-      one: 'Minden nap',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count hét',
-      one: 'Minden héten',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count hónap',
-      one: 'Minden hónapban',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Minden $count év',
-      one: 'Minden évben',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Újdonságok';

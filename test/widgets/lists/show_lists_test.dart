@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/models/list_model.dart';
+import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/notifications/notification_scheduler.dart';
 import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/storage_service.dart';
@@ -111,7 +112,36 @@ void main() {
       expect(find.text('No items'), findsNothing);
     });
 
-    testWidgets('the reorder handle moves an unpinned list', (tester) async {
+    testWidgets('wraps each card in a delayed drag listener by pin state', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Pinned', 0, pinned: true));
+      await mockBox.putList(MockBox.createMockList('One', 0));
+      await mockBox.putList(MockBox.createMockList('Two', 1));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      final listeners = tester
+          .widgetList<ReorderableDelayedDragStartListener>(
+            find.byType(ReorderableDelayedDragStartListener),
+          )
+          .toList();
+      expect(listeners, hasLength(3));
+      expect(listeners.map((listener) => listener.enabled), [
+        false,
+        true,
+        true,
+      ]);
+      expect(listeners.map((listener) => listener.index), [0, 1, 2]);
+      expect(find.byIcon(Icons.drag_indicator), findsNothing);
+    });
+
+    testWidgets('the card reorder actions move an unpinned list', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await mockBox.putList(MockBox.createMockList('One', 0));
       await mockBox.putList(MockBox.createMockList('Two', 1));
@@ -122,11 +152,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final handles = find.bySemanticsLabel('Reorder list');
-      expect(handles, findsNWidgets(3));
-
+      expect(find.bySemanticsLabel('Reorder list'), findsNothing);
       tester.binding.pipelineOwner.semanticsOwner!.performAction(
-        tester.getSemantics(handles.first).id,
+        tester.getSemantics(find.bySemanticsLabel('One. No items')).id,
         SemanticsAction.customAction,
         CustomSemanticsAction.getIdentifier(
           const CustomSemanticsAction(label: 'Move down'),
@@ -140,6 +168,70 @@ void main() {
         'Three',
       ]);
       handle.dispose();
+    });
+
+    testWidgets('tapping a card title opens the list', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Shopping'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetailScreen), findsOneWidget);
+    });
+
+    testWidgets('the card menu renames the list', (tester) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rename'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'Groceries',
+      );
+      await tester.tap(find.widgetWithText(TextButton, 'Rename'));
+      await tester.pumpAndSettle();
+
+      expect(StorageService().getList('Groceries'), isNotNull);
+      expect(find.text('Groceries'), findsOneWidget);
+    });
+
+    testWidgets('the card menu sets the list due date from the sheet', (
+      tester,
+    ) async {
+      await mockBox.putList(MockBox.createMockList('Shopping', 0));
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Due date'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('dueSheetToday')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('dueSheetToday')));
+      await tester.pumpAndSettle();
+
+      final today = DateTime.now();
+      final list = StorageService().getList('Shopping')!;
+      expect(list.dueDate, DateTime(today.year, today.month, today.day));
+      expect(find.byKey(const Key('listDueDate-Shopping')), findsOneWidget);
     });
 
     testWidgets('reorders unpinned lists from a drag callback', (tester) async {
@@ -245,21 +337,15 @@ void main() {
       expect(find.text('Shopping'), findsOneWidget);
     });
 
-    testWidgets("deleting a list cancels its items' reminders", (tester) async {
-      await mockBox.putList(
-        MockBox.createMockList(
-          'Shopping',
-          0,
-          items: [
-            TodoItem(text: 'Milk', dueDate: DateTime(2026, 12, 10, 10)),
-            TodoItem(text: 'Bread', dueDate: DateTime(2026, 12, 10, 11)),
-          ],
-        ),
+    testWidgets('deleting a list cancels its reminder', (tester) async {
+      final list = MockBox.createMockList(
+        'Shopping',
+        0,
+        items: [TodoItem(text: 'Milk')],
+        dueDate: DateTime(2026, 12, 10, 10),
+        hasDueTime: true,
       );
-      final ids = StorageService()
-          .getList('Shopping')!
-          .items
-          .map((item) => notificationIdForItem(item.id));
+      await mockBox.putList(list);
 
       await tester.pumpWidget(
         wrapWithMaterialApp(const Scaffold(body: ShowLists())),
@@ -269,7 +355,7 @@ void main() {
       tester.widget<ListCard>(find.byType(ListCard)).onDelete();
       await tester.pumpAndSettle();
 
-      expect(scheduler.cancelled, unorderedEquals(ids));
+      expect(scheduler.cancelled, [notificationIdForList(list.id)]);
     });
 
     testWidgets('first launch with an empty box renders no cards', (
@@ -398,9 +484,7 @@ void main() {
       expect(find.byType(Hero), findsNothing);
     });
 
-    testWidgets('customizing a card stores the icon and colour', (
-      tester,
-    ) async {
+    testWidgets('customizing a card stores the colour', (tester) async {
       await mockBox.putList(MockBox.createMockList('Shopping', 0));
 
       await tester.pumpWidget(
@@ -413,32 +497,12 @@ void main() {
       await tester.tap(find.text('Customize list'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('listStyleColor-purple')));
-      await tester.tap(find.byKey(const Key('listStyleIcon-book')));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'Save'));
       await tester.pumpAndSettle();
 
       final list = StorageService().getList('Shopping')!;
-      expect(list.icon, 'book');
       expect(list.color, const Color(0xFF9C27B0).toARGB32());
-      expect(find.byIcon(Icons.menu_book_outlined), findsOneWidget);
-    });
-
-    testWidgets('a card with an icon carries an icon Hero', (tester) async {
-      await mockBox.putList(
-        ListModel(name: 'Shopping', order: 0, icon: 'star'),
-      );
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(const Scaffold(body: ShowLists())),
-      );
-      await tester.pumpAndSettle();
-
-      final heros = tester.widgetList<Hero>(find.byType(Hero));
-      expect(
-        heros.map((hero) => hero.tag),
-        contains('${StorageService().getList('Shopping')!.id}-icon'),
-      );
     });
 
     testWidgets('skips the title Hero under iOS reduce motion', (tester) async {

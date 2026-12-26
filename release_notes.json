@@ -1,130 +1,130 @@
 [
   {
     "language": "ar",
-    "text": "الجديد في Pandoo 3.0.0:\n• تواريخ الاستحقاق مع وقت اختياري، وتذكيرات، وقواعد تكرار.\n• مهام فرعية وأولويات ووسوم وملاحظات، مع عرضي اليوم والقادم.\n• إضافة سريعة دون اتصال، وويدجت الشاشة الرئيسية، وروابط مباشرة، واختصارات Siri.\n• تصدير واستيراد نسخ احتياطية مشفرة، وCSV والتقويم.\n• الأرشيف، والسمات الفاتحة والداكنة، وألوان التمييز، و75 لغة.\nPandoo مجاني ومفتوح المصدر بموجب ترخيص MIT."
+    "text": "الجديد في Pandoo 3.0.0:\n• تواريخ استحقاق للقوائم مع وقت اختياري وتذكيرات.\n• مهام فرعية وأولويات ووسوم وملاحظات، مع عرضي اليوم والقادم.\n• ويدجت الشاشة الرئيسية، وروابط مباشرة، واختصارات Siri.\n• تصدير واستيراد نسخ احتياطية مشفرة، وتصدير CSV.\n• عشر ألوان للقوائم، والأرشيف، والسمات الفاتحة والداكنة، وألوان التمييز، و75 لغة.\nPandoo مجاني ومفتوح المصدر بموجب ترخيص MIT."
   },
   {
     "language": "cs-CZ",
-    "text": "Novinky v Pandoo 3.0.0:\n• Termíny s volitelným časem, připomínky a pravidla opakování.\n• Podúkoly, priority, štítky a poznámky, plus pohledy Dnes a Nadcházející.\n• Rychlé přidání offline, widgety na domovské obrazovce, přímé odkazy a zkratky Siri.\n• Export a import šifrovaných záloh, export do CSV a kalendáře.\n• Archiv, světlý a tmavý motiv, barvy zvýraznění a 75 jazyků.\nPandoo je zdarma a open source pod licencí MIT."
+    "text": "Novinky v Pandoo 3.0.0:\n• Termíny seznamů s volitelným časem a připomínkami.\n• Podúkoly, priority, štítky a poznámky, plus pohledy Dnes a Nadcházející.\n• Widgety na domovské obrazovce, přímé odkazy a zkratky Siri.\n• Export a import šifrovaných záloh a export do CSV.\n• Deset barev seznamů, archiv, světlý a tmavý motiv, barvy zvýraznění a 75 jazyků.\nPandoo je zdarma a open source pod licencí MIT."
   },
   {
     "language": "da-DK",
-    "text": "Nyheder i Pandoo 3.0.0:\n• Forfaldsdatoer med valgfri tid, påmindelser og gentagelsesregler.\n• Underopgaver, prioriteter, etiketter og noter, plus visningerne I dag og Kommende.\n• Hurtig tilføjelse offline, widgets på hjemmeskærmen, deeplinks og Siri-genveje.\n• Eksport og import af krypterede backups, CSV- og kalendereksport.\n• Arkiv, lyse og mørke temaer, accentfarver og 75 sprog.\nPandoo er gratis og open source under MIT-licensen."
+    "text": "Nyheder i Pandoo 3.0.0:\n• Forfaldsdatoer på lister med valgfri tid og påmindelser.\n• Underopgaver, prioriteter, etiketter og noter, plus visningerne I dag og Kommende.\n• Widgets på hjemmeskærmen, deeplinks og Siri-genveje.\n• Eksport og import af krypterede backups samt CSV-eksport.\n• Ti farver til lister, arkiv, lyse og mørke temaer, accentfarver og 75 sprog.\nPandoo er gratis og open source under MIT-licensen."
   },
   {
     "language": "de-DE",
-    "text": "Neu in Pandoo 3.0.0:\n• Fälligkeitsdaten mit optionaler Uhrzeit, Erinnerungen und Wiederholungsregeln.\n• Unteraufgaben, Prioritäten, Tags und Notizen sowie die Ansichten Heute und Anstehend.\n• Schnell hinzufügen offline, Startbildschirm-Widgets, direkte Links und Siri-Kurzbefehle.\n• Verschlüsselte Backups exportieren und importieren, CSV- und Kalenderexport.\n• Archiv, helles und dunkles Design, Akzentfarben und 75 Sprachen.\nPandoo ist kostenlos und Open Source unter der MIT-Lizenz."
+    "text": "Neu in Pandoo 3.0.0:\n• Fälligkeitsdaten für Listen mit optionaler Uhrzeit und Erinnerungen.\n• Unteraufgaben, Prioritäten, Tags und Notizen sowie die Ansichten Heute und Anstehend.\n• Startbildschirm-Widgets, direkte Links und Siri-Kurzbefehle.\n• Verschlüsselte Backups exportieren und importieren sowie CSV-Export.\n• Zehn Listenfarben, Archiv, helles und dunkles Design, Akzentfarben und 75 Sprachen.\nPandoo ist kostenlos und Open Source unter der MIT-Lizenz."
   },
   {
     "language": "en-GB",
-    "text": "What's new in Pandoo 3.0.0:\n• Due dates, optional times, reminders and repeat rules.\n• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.\n• Offline quick add, home-screen widgets, deep links and Siri Shortcuts.\n• Encrypted backup export and import, CSV and calendar export.\n• Archive, light and dark themes, accent colours and 75 languages.\nPandoo is free and open source under the MIT license."
+    "text": "What's new in Pandoo 3.0.0:\n• List due dates with optional times and reminders.\n• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.\n• Home-screen widgets, deep links and Siri Shortcuts.\n• Encrypted backup export and import, and CSV export.\n• Ten list colours, archive, light and dark themes, accent colours and 75 languages.\nPandoo is free and open source under the MIT license."
   },
   {
     "language": "en-US",
-    "text": "What's new in Pandoo 3.0.0:\n• Due dates, optional times, reminders and repeat rules.\n• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.\n• Offline quick add, home-screen widgets, deep links and Siri Shortcuts.\n• Encrypted backup export and import, CSV and calendar export.\n• Archive, light and dark themes, accent colours and 75 languages.\nPandoo is free and open source under the MIT license."
+    "text": "What's new in Pandoo 3.0.0:\n• List due dates with optional times and reminders.\n• Subtasks, priorities, tags and item notes, plus Today and Upcoming views.\n• Home-screen widgets, deep links and Siri Shortcuts.\n• Encrypted backup export and import, and CSV export.\n• Ten list colours, archive, light and dark themes, accent colours and 75 languages.\nPandoo is free and open source under the MIT license."
   },
   {
     "language": "es-419",
-    "text": "Novedades de Pandoo 3.0.0:\n• Fechas de vencimiento, horas opcionales, recordatorios y reglas de repetición.\n• Subtareas, prioridades, etiquetas y notas, más vistas Hoy y Próximos.\n• Agregado rápido sin conexión, widgets de inicio, enlaces directos y atajos de Siri.\n• Copias de seguridad cifradas, exportación a CSV y al calendario.\n• Archivo, temas claro y oscuro, colores de acento y 75 idiomas.\nPandoo es gratis y de código abierto con licencia MIT."
+    "text": "Novedades de Pandoo 3.0.0:\n• Fechas de vencimiento en listas con horas opcionales y recordatorios.\n• Subtareas, prioridades, etiquetas y notas, más vistas Hoy y Próximos.\n• Widgets de inicio, enlaces directos y atajos de Siri.\n• Copias de seguridad cifradas y exportación a CSV.\n• Diez colores de lista, archivo, temas claro y oscuro, colores de acento y 75 idiomas.\nPandoo es gratis y de código abierto con licencia MIT."
   },
   {
     "language": "es-ES",
-    "text": "Novedades de Pandoo 3.0.0:\n• Fechas de vencimiento, horas opcionales, recordatorios y reglas de repetición.\n• Subtareas, prioridades, etiquetas y notas, además de vistas Hoy y Próximos.\n• Alta rápida sin conexión, widgets de inicio, enlaces directos y Atajos de Siri.\n• Copias de seguridad cifradas, exportación CSV y al calendario.\n• Archivo, temas claro y oscuro, colores de acento y 75 idiomas.\nPandoo es gratuito y de código abierto con licencia MIT."
+    "text": "Novedades de Pandoo 3.0.0:\n• Fechas de vencimiento en listas con horas opcionales y recordatorios.\n• Subtareas, prioridades, etiquetas y notas, además de vistas Hoy y Próximos.\n• Widgets de inicio, enlaces directos y Atajos de Siri.\n• Copias de seguridad cifradas y exportación CSV.\n• Diez colores de lista, archivo, temas claro y oscuro, colores de acento y 75 idiomas.\nPandoo es gratuito y de código abierto con licencia MIT."
   },
   {
     "language": "fi-FI",
-    "text": "Uutta Pandoossa 3.0.0:\n• Eräpäivät valinnaisella ajalla, muistutukset ja toistosäännöt.\n• Alatehtävät, prioriteetit, tunnisteet ja muistiinpanot sekä Tänään- ja Tulevat-näkymät.\n• Pikalisi offline, kotinäytön widgetit, syvälinkit ja Siri-pikakomennot.\n• Salattujen varmuuskopioiden vienti/tuonti, CSV- ja kalenterivienti.\n• Arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.\nPandoo on ilmainen ja avointa lähdekoodia MIT-lisenssillä."
+    "text": "Uutta Pandoossa 3.0.0:\n• Listojen eräpäivät valinnaisella ajalla ja muistutukset.\n• Alatehtävät, prioriteetit, tunnisteet ja muistiinpanot sekä Tänään- ja Tulevat-näkymät.\n• Kotinäytön widgetit, syvälinkit ja Siri-pikakomennot.\n• Salattujen varmuuskopioiden vienti/tuonti ja CSV-vienti.\n• Kymmenen listaväriä, arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.\nPandoo on ilmainen ja avointa lähdekoodia MIT-lisenssillä."
   },
   {
     "language": "fr-FR",
-    "text": "Nouveautés de Pandoo 3.0.0 :\n• Échéances avec heure facultative, rappels et règles de répétition.\n• Sous-tâches, priorités, étiquettes et notes, plus les vues Aujourd'hui et À venir.\n• Ajout rapide hors ligne, widgets d'écran d'accueil, liens directs et raccourcis Siri.\n• Sauvegardes chiffrées, export CSV et vers le calendrier.\n• Archives, thèmes clair et sombre, couleurs d'accent et 75 langues.\nPandoo est gratuit et open source sous licence MIT."
+    "text": "Nouveautés de Pandoo 3.0.0 :\n• Échéances des listes avec heure facultative et rappels.\n• Sous-tâches, priorités, étiquettes et notes, plus les vues Aujourd'hui et À venir.\n• Widgets d'écran d'accueil, liens directs et raccourcis Siri.\n• Sauvegardes chiffrées et export CSV.\n• Dix couleurs de liste, archives, thèmes clair et sombre, couleurs d'accent et 75 langues.\nPandoo est gratuit et open source sous licence MIT."
   },
   {
     "language": "hi-IN",
-    "text": "Pandoo 3.0.0 में नया:\n• वैकल्पिक समय के साथ देय तिथियाँ, रिमाइंडर और दोहराव नियम।\n• उप-कार्य, प्राथमिकताएँ, टैग और नोट्स, साथ में आज और आने वाले दृश्य।\n• ऑफ़लाइन त्वरित जोड़, होम-स्क्रीन विजेट, डीप लिंक और Siri शॉर्टकट।\n• एन्क्रिप्टेड बैकअप निर्यात और आयात, CSV और कैलेंडर निर्यात।\n• आर्काइव, लाइट और डार्क थीम, एक्सेंट रंग और 75 भाषाएँ।\nPandoo MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स है।"
+    "text": "Pandoo 3.0.0 में नया:\n• वैकल्पिक समय और रिमाइंडर के साथ सूची की देय तिथियाँ।\n• उप-कार्य, प्राथमिकताएँ, टैग और नोट्स, साथ में आज और आने वाले दृश्य।\n• होम-स्क्रीन विजेट, डीप लिंक और Siri शॉर्टकट।\n• एन्क्रिप्टेड बैकअप निर्यात और आयात, और CSV निर्यात।\n• सूचियों के दस रंग, आर्काइव, लाइट और डार्क थीम, एक्सेंट रंग और 75 भाषाएँ।\nPandoo MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स है।"
   },
   {
     "language": "hu-HU",
-    "text": "Újdonságok a Pandoo 3.0.0-ban:\n• Határidők választható idővel, emlékeztetők és ismétlési szabályok.\n• Alfeladatok, prioritások, címkék és jegyzetek, valamint Mai és Közelgő nézetek.\n• Offline gyors hozzáadás, kezdőképernyő-widgetek, mélylinkek és Siri-parancsok.\n• Titkosított mentések exportja és importja, CSV- és naptárexport.\n• Archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.\nA Pandoo ingyenes és nyílt forráskódú, MIT-licenccel."
+    "text": "Újdonságok a Pandoo 3.0.0-ban:\n• Listák határidői választható idővel és emlékeztetőkkel.\n• Alfeladatok, prioritások, címkék és jegyzetek, valamint Mai és Közelgő nézetek.\n• Kezdőképernyő-widgetek, mélylinkek és Siri-parancsok.\n• Titkosított mentések exportja és importja, valamint CSV-export.\n• Tíz listaszín, archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.\nA Pandoo ingyenes és nyílt forráskódú, MIT-licenccel."
   },
   {
     "language": "id",
-    "text": "Yang baru di Pandoo 3.0.0:\n• Tanggal jatuh tempo dengan waktu opsional, pengingat, dan aturan pengulangan.\n• Sub tugas, prioritas, tag, dan catatan, serta tampilan Hari ini dan Mendatang.\n• Tambah cepat offline, widget layar utama, tautan langsung, dan pintasan Siri.\n• Ekspor dan impor cadangan terenkripsi, CSV, dan kalender.\n• Arsip, tema terang dan gelap, warna aksen, dan 75 bahasa.\nPandoo gratis dan sumber terbuka di bawah lisensi MIT."
+    "text": "Yang baru di Pandoo 3.0.0:\n• Tanggal jatuh tempo daftar dengan waktu opsional dan pengingat.\n• Sub tugas, prioritas, tag, dan catatan, serta tampilan Hari ini dan Mendatang.\n• Widget layar utama, tautan langsung, dan pintasan Siri.\n• Ekspor dan impor cadangan terenkripsi, serta ekspor CSV.\n• Sepuluh warna daftar, arsip, tema terang dan gelap, warna aksen, dan 75 bahasa.\nPandoo gratis dan sumber terbuka di bawah lisensi MIT."
   },
   {
     "language": "it-IT",
-    "text": "Novità in Pandoo 3.0.0:\n• Scadenze con orario facoltativo, promemoria e regole di ripetizione.\n• Sottotask, priorità, tag e note, più le viste Oggi e In arrivo.\n• Aggiunta rapida offline, widget della schermata home, link diretti e scorciatoie Siri.\n• Esporta e importa backup cifrati, CSV e calendario.\n• Archivio, temi chiaro e scuro, colori d'accento e 75 lingue.\nPandoo è gratuito e open source con licenza MIT."
+    "text": "Novità in Pandoo 3.0.0:\n• Scadenze delle liste con orario facoltativo e promemoria.\n• Sottotask, priorità, tag e note, più le viste Oggi e In arrivo.\n• Widget della schermata home, link diretti e scorciatoie Siri.\n• Esporta e importa backup cifrati ed esportazione CSV.\n• Dieci colori per le liste, archivio, temi chiaro e scuro, colori d'accento e 75 lingue.\nPandoo è gratuito e open source con licenza MIT."
   },
   {
     "language": "iw-IL",
-    "text": "מה חדש ב-Pandoo 3.0.0:\n• תאריכי יעד עם שעות אופציונליות, תזכורות וכללי חזרה.\n• משימות משנה, עדיפויות, תגיות והערות, בנוסף לתצוגות היום והקרובות.\n• הוספה מהירה בלי חיבור לאינטרנט, ווידג'טים של מסך הבית, קישורים ישירים וקיצורי Siri.\n• ייצוא וייבוא גיבויים מוצפנים, ייצוא ל-CSV וליומן.\n• ארכיון, ערכות נושא בהירות וכהות, צבעי הדגשה ו-75 שפות.\nPandoo חינמית וקוד פתוח תחת רישיון MIT."
+    "text": "מה חדש ב-Pandoo 3.0.0:\n• תאריכי יעד לרשימות עם שעות אופציונליות ותזכורות.\n• משימות משנה, עדיפויות, תגיות והערות, בנוסף לתצוגות היום והקרובות.\n• ווידג'טים של מסך הבית, קישורים ישירים וקיצורי Siri.\n• ייצוא וייבוא גיבויים מוצפנים וייצוא CSV.\n• עשרה צבעי רשימות, ארכיון, ערכות נושא בהירות וכהות, צבעי הדגשה ו-75 שפות.\nPandoo חינמית וקוד פתוח תחת רישיון MIT."
   },
   {
     "language": "ja-JP",
-    "text": "Pandoo 3.0.0 の新機能:\n• 期限日、任意の時刻、リマインダー、繰り返しルール。\n• サブタスク、優先度、タグ、メモ、今日と予定のビュー。\n• オフラインのクイック追加、ホーム画面ウィジェット、ディープリンク、Siriショートカット。\n• 暗号化されたバックアップの書き出しと読み込み、CSVとカレンダーの書き出し。\n• アーカイブ、ライト/ダークテーマ、アクセントカラー、75言語。\nPandooはMITライセンスの無料オープンソースです。"
+    "text": "Pandoo 3.0.0 の新機能:\n• リストの期限日、任意の時刻、リマインダー。\n• サブタスク、優先度、タグ、メモ、今日と予定のビュー。\n• ホーム画面ウィジェット、ディープリンク、Siriショートカット。\n• 暗号化されたバックアップの書き出しと読み込み、CSVの書き出し。\n• 10色のリストカラー、アーカイブ、ライト/ダークテーマ、アクセントカラー、75言語。\nPandooはMITライセンスの無料オープンソースです。"
   },
   {
     "language": "ko-KR",
-    "text": "Pandoo 3.0.0의 새로운 기능:\n• 마감일, 선택적 시간, 알림, 반복 규칙.\n• 하위 작업, 우선순위, 태그, 메모, 오늘 및 예정 보기.\n• 오프라인 빠른 추가, 홈 화면 위젯, 딥 링크, Siri 단축어.\n• 암호화된 백업 내보내기 및 가져오기, CSV 및 캘린더 내보내기.\n• 보관함, 라이트/다크 테마, 강조 색상, 75개 언어.\nPandoo는 MIT 라이선스의 무료 오픈 소스입니다."
+    "text": "Pandoo 3.0.0의 새로운 기능:\n• 목록 마감일, 선택적 시간, 알림.\n• 하위 작업, 우선순위, 태그, 메모, 오늘 및 예정 보기.\n• 홈 화면 위젯, 딥 링크, Siri 단축어.\n• 암호화된 백업 내보내기 및 가져오기, CSV 내보내기.\n• 목록 색상 10가지, 보관함, 라이트/다크 테마, 강조 색상, 75개 언어.\nPandoo는 MIT 라이선스의 무료 오픈 소스입니다."
   },
   {
     "language": "nl-NL",
-    "text": "Nieuw in Pandoo 3.0.0:\n• Vervaldata met optionele tijd, herinneringen en herhaalregels.\n• Subtaken, prioriteiten, tags en notities, plus de weergaven Vandaag en Binnenkort.\n• Offline snel toevoegen, startschermwidgets, directe links en Siri-opdrachten.\n• Versleutelde back-ups exporteren en importeren, CSV- en kalenderexport.\n• Archief, lichte en donkere thema's, accentkleuren en 75 talen.\nPandoo is gratis en open source onder de MIT-licentie."
+    "text": "Nieuw in Pandoo 3.0.0:\n• Vervaldata voor lijsten met optionele tijd en herinneringen.\n• Subtaken, prioriteiten, tags en notities, plus de weergaven Vandaag en Binnenkort.\n• Startschermwidgets, directe links en Siri-opdrachten.\n• Versleutelde back-ups exporteren en importeren en CSV-export.\n• Tien lijstkleuren, archief, lichte en donkere thema's, accentkleuren en 75 talen.\nPandoo is gratis en open source onder de MIT-licentie."
   },
   {
     "language": "no-NO",
-    "text": "Nytt i Pandoo 3.0.0:\n• Forfallsdatoer med valgfri tid, påminnelser og gjentakelsesregler.\n• Deloppgaver, prioriteter, etiketter og notater, pluss visningene I dag og Kommende.\n• Hurtigtillegg offline, widgets på hjemmeskjermen, dype lenker og Siri-snarveier.\n• Eksport og import av krypterte sikkerhetskopier, CSV- og kalendereksport.\n• Arkiv, lyse og mørke temaer, aksentfarger og 75 språk.\nPandoo er gratis og åpen kildekode under MIT-lisensen."
+    "text": "Nytt i Pandoo 3.0.0:\n• Forfallsdatoer for lister med valgfri tid og påminnelser.\n• Deloppgaver, prioriteter, etiketter og notater, pluss visningene I dag og Kommende.\n• Widgets på hjemmeskjermen, dype lenker og Siri-snarveier.\n• Eksport og import av krypterte sikkerhetskopier og CSV-eksport.\n• Ti listefarger, arkiv, lyse og mørke temaer, aksentfarger og 75 språk.\nPandoo er gratis og åpen kildekode under MIT-lisensen."
   },
   {
     "language": "pl-PL",
-    "text": "Co nowego w Pandoo 3.0.0:\n• Terminy z opcjonalną godziną, przypomnienia i zasady powtarzania.\n• Podzadania, priorytety, tagi i notatki oraz widoki Dzisiaj i Nadchodzące.\n• Szybkie dodawanie offline, widżety ekranu głównego, linki bezpośrednie i skróty Siri.\n• Eksport i import zaszyfrowanych kopii zapasowych, CSV i kalendarza.\n• Archiwum, jasny i ciemny motyw, kolory akcentu i 75 języków.\nPandoo jest darmowe i open source na licencji MIT."
+    "text": "Co nowego w Pandoo 3.0.0:\n• Terminy list z opcjonalną godziną i przypomnieniami.\n• Podzadania, priorytety, tagi i notatki oraz widoki Dzisiaj i Nadchodzące.\n• Widżety ekranu głównego, linki bezpośrednie i skróty Siri.\n• Eksport i import zaszyfrowanych kopii zapasowych oraz eksport CSV.\n• Dziesięć kolorów list, archiwum, jasny i ciemny motyw, kolory akcentu i 75 języków.\nPandoo jest darmowe i open source na licencji MIT."
   },
   {
     "language": "pt-BR",
-    "text": "Novidades do Pandoo 3.0.0:\n• Datas de vencimento com hora opcional, lembretes e regras de repetição.\n• Subtarefas, prioridades, tags e notas, além das visões Hoje e Próximos.\n• Adição rápida offline, widgets da tela inicial, links diretos e atalhos da Siri.\n• Exporte e importe backups criptografados, CSV e calendário.\n• Arquivo, temas claro e escuro, cores de destaque e 75 idiomas.\nO Pandoo é gratuito e de código aberto sob a licença MIT."
+    "text": "Novidades do Pandoo 3.0.0:\n• Datas de vencimento das listas com hora opcional e lembretes.\n• Subtarefas, prioridades, tags e notas, além das visões Hoje e Próximos.\n• Widgets da tela inicial, links diretos e atalhos da Siri.\n• Exporte e importe backups criptografados e exporte CSV.\n• Dez cores de lista, arquivo, temas claro e escuro, cores de destaque e 75 idiomas.\nO Pandoo é gratuito e de código aberto sob a licença MIT."
   },
   {
     "language": "pt-PT",
-    "text": "Novidades do Pandoo 3.0.0:\n• Datas de vencimento com hora opcional, lembretes e regras de repetição.\n• Subtarefas, prioridades, etiquetas e notas, além das vistas Hoje e Próximos.\n• Adição rápida offline, widgets do ecrã principal, ligações diretas e atalhos da Siri.\n• Exporte e importe cópias de segurança encriptadas, CSV e calendário.\n• Arquivo, temas claro e escuro, cores de destaque e 75 idiomas.\nO Pandoo é gratuito e de código aberto sob a licença MIT."
+    "text": "Novidades do Pandoo 3.0.0:\n• Datas de vencimento das listas com hora opcional e lembretes.\n• Subtarefas, prioridades, etiquetas e notas, além das vistas Hoje e Próximos.\n• Widgets do ecrã principal, ligações diretas e atalhos da Siri.\n• Exporte e importe cópias de segurança encriptadas e exporte CSV.\n• Dez cores de lista, arquivo, temas claro e escuro, cores de destaque e 75 idiomas.\nO Pandoo é gratuito e de código aberto sob a licença MIT."
   },
   {
     "language": "ro",
-    "text": "Noutăți în Pandoo 3.0.0:\n• Termene cu oră opțională, memento-uri și reguli de repetare.\n• Subsarcini, priorități, etichete și notițe, plus Azi și Următoare.\n• Adăugare rapidă offline, widgeturi pe ecran principal, linkuri directe și comenzi rapide Siri.\n• Export și import copii de siguranță criptate, export CSV și calendar.\n• Arhivă, teme deschise și întunecate, culori de accent și 75 limbi.\nPandoo este gratuită și open source sub licența MIT."
+    "text": "Noutăți în Pandoo 3.0.0:\n• Termene pentru liste cu oră opțională și memento-uri.\n• Subsarcini, priorități, etichete și notițe, plus Azi și Următoare.\n• Widgeturi pe ecran principal, linkuri directe și comenzi rapide Siri.\n• Export și import copii de siguranță criptate și export CSV.\n• Zece culori de listă, arhivă, teme deschise și întunecate, culori de accent și 75 limbi.\nPandoo este gratuită și open source sub licența MIT."
   },
   {
     "language": "ru-RU",
-    "text": "Что нового в Pandoo 3.0.0:\n• Сроки с необязательным временем, напоминания и правила повторения.\n• Подзадачи, приоритеты, теги и заметки, а также разделы «Сегодня» и «Скоро».\n• Быстрое добавление офлайн, виджеты главного экрана, прямые ссылки и команды Siri.\n• Экспорт и импорт зашифрованных резервных копий, CSV и календарь.\n• Архив, светлая и темная темы, акцентные цвета и 75 языков.\nPandoo бесплатен и распространяется с открытым кодом по лицензии MIT."
+    "text": "Что нового в Pandoo 3.0.0:\n• Сроки списков с необязательным временем и напоминаниями.\n• Подзадачи, приоритеты, теги и заметки, а также разделы «Сегодня» и «Скоро».\n• Виджеты главного экрана, прямые ссылки и команды Siri.\n• Экспорт и импорт зашифрованных резервных копий и экспорт CSV.\n• Десять цветов списков, архив, светлая и темная темы, акцентные цвета и 75 языков.\nPandoo бесплатен и распространяется с открытым кодом по лицензии MIT."
   },
   {
     "language": "sk",
-    "text": "Novinky v Pandoo 3.0.0:\n• Termíny s voliteľným časom, pripomienky a pravidlá opakovania.\n• Podúlohy, priority, štítky a poznámky, navyše pohľady Dnes a Nadchádzajúce.\n• Rýchle pridanie offline, widgety na domovskej obrazovke, priame odkazy a skratky Siri.\n• Export a import šifrovaných záloh, export do CSV a kalendára.\n• Archív, svetlý a tmavý motív, farby zvýraznenia a 75 jazykov.\nPandoo je zadarmo a open source pod licenciou MIT."
+    "text": "Novinky v Pandoo 3.0.0:\n• Termíny zoznamov s voliteľným časom a pripomienkami.\n• Podúlohy, priority, štítky a poznámky, navyše pohľady Dnes a Nadchádzajúce.\n• Widgety na domovskej obrazovke, priame odkazy a skratky Siri.\n• Export a import šifrovaných záloh a export do CSV.\n• Desať farieb zoznamov, archív, svetlý a tmavý motív, farby zvýraznenia a 75 jazykov.\nPandoo je zadarmo a open source pod licenciou MIT."
   },
   {
     "language": "sv-SE",
-    "text": "Nyheter i Pandoo 3.0.0:\n• Förfallodatum med valfri tid, påminnelser och upprepningsregler.\n• Underuppgifter, prioriteter, taggar och anteckningar, plus vyerna Idag och Kommande.\n• Snabbtillägg offline, hemskärmswidgetar, direktlänkar och Siri-kommandon.\n• Exportera och importera krypterade säkerhetskopior, CSV och kalender.\n• Arkiv, ljust och mörkt tema, accentfärger och 75 språk.\nPandoo är gratis och öppen källkod under MIT-licensen."
+    "text": "Nyheter i Pandoo 3.0.0:\n• Förfallodatum för listor med valfri tid och påminnelser.\n• Underuppgifter, prioriteter, taggar och anteckningar, plus vyerna Idag och Kommande.\n• Hemskärmswidgetar, direktlänkar och Siri-kommandon.\n• Exportera och importera krypterade säkerhetskopior samt CSV-export.\n• Tio listfärger, arkiv, ljust och mörkt tema, accentfärger och 75 språk.\nPandoo är gratis och öppen källkod under MIT-licensen."
   },
   {
     "language": "th",
-    "text": "มีอะไรใหม่ใน Pandoo 3.0.0:\n• วันครบกำหนดพร้อมเวลาแบบเลือกได้ เตือนความจำ และกฎการทำซ้ำ\n• งานย่อย ลำดับความสำคัญ แท็ก และบันทึก พร้อมมุมมองวันนี้และกำลังจะมาถึง\n• เพิ่มด่วนแบบออฟไลน์ วิดเจ็ตหน้าจอหลัก ลิงก์โดยตรง และทางลัด Siri\n• ส่งออกและนำเข้าข้อมูลสำรองที่เข้ารหัส ส่งออก CSV และปฏิทิน\n• คลังเก็บ ธีมสว่างและมืด สีเน้น และ 75 ภาษา\nPandoo ฟรีและโอเพนซอร์สภายใต้สัญญาอนุญาต MIT"
+    "text": "มีอะไรใหม่ใน Pandoo 3.0.0:\n• วันครบกำหนดของรายการพร้อมเวลาแบบเลือกได้และการเตือนความจำ\n• งานย่อย ลำดับความสำคัญ แท็ก และบันทึก พร้อมมุมมองวันนี้และกำลังจะมาถึง\n• วิดเจ็ตหน้าจอหลัก ลิงก์โดยตรง และทางลัด Siri\n• ส่งออกและนำเข้าข้อมูลสำรองที่เข้ารหัส และส่งออก CSV\n• สีรายการสิบสี คลังเก็บ ธีมสว่างและมืด สีเน้น และ 75 ภาษา\nPandoo ฟรีและโอเพนซอร์สภายใต้สัญญาอนุญาต MIT"
   },
   {
     "language": "tr-TR",
-    "text": "Pandoo 3.0.0 yenilikleri:\n• İsteğe bağlı saatli son tarihler, hatırlatıcılar ve yineleme kuralları.\n• Alt görevler, öncelikler, etiketler ve notlar, ayrıca Bugün ve Yaklaşan görünümleri.\n• Çevrimdışı hızlı ekleme, ana ekran bileşenleri, doğrudan bağlantılar ve Siri kısayolları.\n• Şifreli yedek dışa/içe aktarma, CSV ve takvim dışa aktarma.\n• Arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.\nPandoo ücretsizdir ve MIT lisansıyla açık kaynaktır."
+    "text": "Pandoo 3.0.0 yenilikleri:\n• Listeler için isteğe bağlı saatli son tarihler ve hatırlatıcılar.\n• Alt görevler, öncelikler, etiketler ve notlar, ayrıca Bugün ve Yaklaşan görünümleri.\n• Ana ekran bileşenleri, doğrudan bağlantılar ve Siri kısayolları.\n• Şifreli yedek dışa/içe aktarma ve CSV dışa aktarma.\n• On liste rengi, arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.\nPandoo ücretsizdir ve MIT lisansıyla açık kaynaktır."
   },
   {
     "language": "uk",
-    "text": "Що нового в Pandoo 3.0.0:\n• Терміни з необов'язковим часом, нагадування та правила повторення.\n• Підзавдання, пріоритети, теги й нотатки, а також подання Сьогодні та Найближчі.\n• Швидке додавання офлайн, віджети головного екрана, прямі посилання та команди Siri.\n• Експорт та імпорт зашифрованих резервних копій, експорт у CSV й календар.\n• Архів, світла й темна теми, акцентні кольори та 75 мов.\nPandoo безкоштовний і відкритий за ліцензією MIT."
+    "text": "Що нового в Pandoo 3.0.0:\n• Терміни списків з необов'язковим часом і нагадуваннями.\n• Підзавдання, пріоритети, теги й нотатки, а також подання Сьогодні та Найближчі.\n• Віджети головного екрана, прямі посилання та команди Siri.\n• Експорт та імпорт зашифрованих резервних копій і експорт CSV.\n• Десять кольорів списків, архів, світла й темна теми, акцентні кольори та 75 мов.\nPandoo безкоштовний і відкритий за ліцензією MIT."
   },
   {
     "language": "vi",
-    "text": "Có gì mới trong Pandoo 3.0.0:\n• Ngày đến hạn với giờ tùy chọn, nhắc nhở và quy tắc lặp lại.\n• Việc con, mức ưu tiên, thẻ và ghi chú, cùng chế độ xem Hôm nay và Sắp tới.\n• Thêm nhanh ngoại tuyến, tiện ích màn hình chính, liên kết sâu và Phím tắt Siri.\n• Xuất và nhập bản sao lưu mã hóa, CSV và lịch.\n• Lưu trữ, giao diện sáng và tối, màu nhấn và 75 ngôn ngữ.\nPandoo miễn phí và mã nguồn mở theo giấy phép MIT."
+    "text": "Có gì mới trong Pandoo 3.0.0:\n• Ngày đến hạn của danh sách với giờ tùy chọn và nhắc nhở.\n• Việc con, mức ưu tiên, thẻ và ghi chú, cùng chế độ xem Hôm nay và Sắp tới.\n• Tiện ích màn hình chính, liên kết sâu và Phím tắt Siri.\n• Xuất và nhập bản sao lưu mã hóa, và xuất CSV.\n• Mười màu danh sách, lưu trữ, giao diện sáng và tối, màu nhấn và 75 ngôn ngữ.\nPandoo miễn phí và mã nguồn mở theo giấy phép MIT."
   },
   {
     "language": "zh-CN",
-    "text": "Pandoo 3.0.0 更新内容：\n• 到期日期、可选时间、提醒和重复规则。\n• 子任务、优先级、标签和笔记，以及“今天”和“即将到来”视图。\n• 离线快速添加、主屏幕小组件、深度链接和 Siri 快捷指令。\n• 加密备份导出和导入，CSV 和日历导出。\n• 归档、浅色和深色主题、强调色以及 75 种语言。\nPandoo 是 MIT 许可证下的免费开源软件。"
+    "text": "Pandoo 3.0.0 更新内容：\n• 列表到期日期、可选时间和提醒。\n• 子任务、优先级、标签和笔记，以及“今天”和“即将到来”视图。\n• 主屏幕小组件、深度链接和 Siri 快捷指令。\n• 加密备份导出和导入，以及 CSV 导出。\n• 十种列表颜色、归档、浅色和深色主题、强调色以及 75 种语言。\nPandoo 是 MIT 许可证下的免费开源软件。"
   },
   {
     "language": "zh-TW",
-    "text": "Pandoo 3.0.0 更新內容：\n• 到期日、可選時間、提醒與重複規則。\n• 子任務、優先順序、標籤與筆記，以及「今天」和「即將到來」檢視。\n• 離線快速新增、主畫面小工具、深層連結與 Siri 捷徑。\n• 加密備份匯出與匯入，CSV 與行事曆匯出。\n• 封存、淺色與深色主題、強調色以及 75 種語言。\nPandoo 是 MIT 授權的免費開源軟體。"
+    "text": "Pandoo 3.0.0 更新內容：\n• 清單到期日、可選時間與提醒。\n• 子任務、優先順序、標籤與筆記，以及「今天」和「即將到來」檢視。\n• 主畫面小工具、深層連結與 Siri 捷徑。\n• 加密備份匯出與匯入，以及 CSV 匯出。\n• 十種清單顏色、封存、淺色與深色主題、強調色以及 75 種語言。\nPandoo 是 MIT 授權的免費開源軟體。"
   }
 ]

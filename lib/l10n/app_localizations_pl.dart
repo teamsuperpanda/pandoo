@@ -21,6 +21,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cancel => 'Anuluj';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Zmień Nazwę';
 
   @override
@@ -328,9 +331,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Import nie powiódł się i nie udało się przywrócić poprzednich list. Zaimportuj kopię zapasową zapisaną przez Pandoo przed tym importem.';
 
   @override
-  String get exportCalendar => 'Eksportuj kalendarz';
-
-  @override
   String get exportCsv => 'Eksportuj CSV';
 
   @override
@@ -545,13 +545,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get customizeList => 'Dostosuj listę';
 
   @override
-  String get listIcon => 'Ikona';
-
-  @override
   String get listColor => 'Kolor';
 
   @override
   String get listDefault => 'Domyślny';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Zapisz';
@@ -588,76 +600,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widget aktualizuje się, gdy Pandoo zostanie otwarte lub gdy zmienią się Twoje listy.';
-
-  @override
-  String get repeat => 'Powtarzaj';
-
-  @override
-  String get repeatEvery => 'Co';
-
-  @override
-  String get repeatDaily => 'Codziennie';
-
-  @override
-  String get repeatWeekly => 'Co tydzień';
-
-  @override
-  String get repeatMonthly => 'Co miesiąc';
-
-  @override
-  String get repeatYearly => 'Co rok';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Co $count dnia',
-      many: 'Co $count dni',
-      few: 'Co $count dni',
-      one: 'Co dzień',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Co $count tygodnia',
-      many: 'Co $count tygodni',
-      few: 'Co $count tygodnie',
-      one: 'Co tydzień',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Co $count miesiąca',
-      many: 'Co $count miesięcy',
-      few: 'Co $count miesiące',
-      one: 'Co miesiąc',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Co $count roku',
-      many: 'Co $count lat',
-      few: 'Co $count lata',
-      one: 'Co rok',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Co nowego';

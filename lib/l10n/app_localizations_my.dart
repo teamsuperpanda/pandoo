@@ -21,6 +21,9 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cancel => 'ပယ်ဖျက်ရန်';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'အမည်ပြောင်းရန်';
 
   @override
@@ -328,9 +331,6 @@ class AppLocalizationsMy extends AppLocalizations {
       'တင်သွင်းမှု မအောင်မြင်ဘဲ ယခင်စာရင်းများကို ပြန်လည်မရယူနိုင်ပါ။ ဤတင်သွင်းမှုမတိုင်မီ Pandoo သိမ်းဆည်းထားသော အရန်ကူးချက်ကို တင်သွင်းပါ။';
 
   @override
-  String get exportCalendar => 'ပြက္ခဒိန် တင်ပို့ရန်';
-
-  @override
   String get exportCsv => 'CSV တင်ပို့ရန်';
 
   @override
@@ -545,13 +545,25 @@ class AppLocalizationsMy extends AppLocalizations {
   String get customizeList => 'စာရင်းကို စိတ်ကြိုက်ပြင်ဆင်ရန်';
 
   @override
-  String get listIcon => 'အိုင်ကွန်';
-
-  @override
   String get listColor => 'အရောင်';
 
   @override
   String get listDefault => 'မူလ';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'သိမ်းရန်';
@@ -588,68 +600,6 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo ဖွင့်သည့်အခါ သို့မဟုတ် သင့်စာရင်းများ ပြောင်းလဲသည့်အခါ ဝစ်ဂျက် အပ်ဒိတ်ဖြစ်သည်။';
-
-  @override
-  String get repeat => 'ထပ်ကျော့ရန်';
-
-  @override
-  String get repeatEvery => 'တိုင်း';
-
-  @override
-  String get repeatDaily => 'နေ့စဉ်';
-
-  @override
-  String get repeatWeekly => 'အပတ်စဉ်';
-
-  @override
-  String get repeatMonthly => 'လစဉ်';
-
-  @override
-  String get repeatYearly => 'နှစ်စဉ်';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ရက်တိုင်း',
-      one: 'နေ့တိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ပတ်တိုင်း',
-      one: 'အပတ်တိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count လတိုင်း',
-      one: 'လတိုင်း',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count နှစ်တိုင်း',
-      one: 'နှစ်တိုင်း',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'အသစ်များ';

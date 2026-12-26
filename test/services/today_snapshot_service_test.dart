@@ -41,15 +41,14 @@ void main() {
     snapshotDir.deleteSync(recursive: true);
   });
 
-  TodoItem dueItem(String text, DateTime due) =>
-      TodoItem(text: text, dueDate: due);
-
   test('writes the stamped Today summary through the sink', () async {
     await mockBox.putList(
       MockBox.createMockList(
         'Shopping',
         0,
-        items: [dueItem('Milk', DateTime(2026, 12, 11, 9))],
+        items: [TodoItem(text: 'Milk')],
+        dueDate: DateTime(2026, 12, 11, 9),
+        hasDueTime: true,
       ),
     );
     final sink = RecordingTodaySink();
@@ -81,7 +80,9 @@ void main() {
       MockBox.createMockList(
         'Shopping',
         0,
-        items: [dueItem('Milk', DateTime(2026, 12, 11, 9))],
+        items: [TodoItem(text: 'Milk')],
+        dueDate: DateTime(2026, 12, 11, 9),
+        hasDueTime: true,
       ),
     );
     var now = DateTime(2026, 12, 11, 12);
@@ -116,7 +117,10 @@ void main() {
     expect(await _settle(() => sink.documents.isNotEmpty), isTrue);
 
     await mockBox.putList(
-      shopping.copyWith(items: [dueItem('Milk', DateTime(2026, 12, 11))]),
+      shopping.copyWith(
+        dueDate: DateTime(2026, 12, 11),
+        items: [TodoItem(text: 'Milk')],
+      ),
     );
     expect(await _settle(() => sink.documents.length >= 2), isTrue);
 
@@ -139,7 +143,8 @@ void main() {
       MockBox.createMockList(
         'Shopping',
         0,
-        items: [dueItem('Milk', DateTime(2026, 12, 11))],
+        items: [TodoItem(text: 'Milk')],
+        dueDate: DateTime(2026, 12, 11),
       ),
     );
     await _drain();

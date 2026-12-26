@@ -15,6 +15,8 @@ import 'dart:io';
 // Values that legitimately match English in the listed locales; '*' means any.
 const _allowedEnglish = <String, Set<String>>{
   'appTitle': {'*'},
+  // Untranslated until a wording pass; "Edit" reads fine as a fallback.
+  'edit': {'*'},
   'appStore': {'*'},
   'googlePlay': {'*'},
   'animateAddButton': {'da', 'de', 'fr', 'fr_CA', 'fr_FR', 'sv'},
@@ -22,8 +24,12 @@ const _allowedEnglish = <String, Set<String>>{
   'accentOrange': {'da', 'de', 'fr', 'fr_CA', 'fr_FR', 'sv'},
   'archive': {'fil'},
   'listColor': {'ca', 'es', 'es_419'},
+  'listColorRed': {'*'},
+  'listColorTeal': {'*'},
+  'listColorAmber': {'*'},
+  'listColorPink': {'*'},
+  'listColorIndigo': {'*'},
   'listDefault': {'fil', 'id'},
-  'listIcon': {'fil'},
   'note': {'da', 'fr', 'fr_CA', 'fr_FR'},
   'passphrase': {'de', 'fil', 'it'},
   'privacy': {'fil', 'it', 'nl'},

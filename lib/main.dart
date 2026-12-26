@@ -46,12 +46,6 @@ void main() async {
 
 Future<void> _startApp() async {
   await NotificationService().init();
-  // The next occurrence of a lapsed repeat is created here, at launch, so the
-  // sweep below arms its reminder in the same pass.
-  final rollResult = await StorageService().rollOverdueRecurringItems();
-  if (rollResult case StorageFailure(:final error)) {
-    debugPrint('Recurring rollover failed: $error');
-  }
   unawaited(NotificationService().syncWindow());
   _widgetService.start();
   ThemeController().adoptLegacyTheme(SettingsService().getLegacyTheme());

@@ -21,6 +21,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get cancel => 'Anulează';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'Redenumește';
 
   @override
@@ -328,9 +331,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'Importul a eșuat și listele anterioare nu au putut fi restaurate. Importă copia de siguranță pe care Pandoo a salvat-o înainte de acest import.';
 
   @override
-  String get exportCalendar => 'Exportă calendarul';
-
-  @override
   String get exportCsv => 'Exportă CSV';
 
   @override
@@ -546,13 +546,25 @@ class AppLocalizationsRo extends AppLocalizations {
   String get customizeList => 'Personalizează lista';
 
   @override
-  String get listIcon => 'Pictogramă';
-
-  @override
   String get listColor => 'Culoare';
 
   @override
   String get listDefault => 'Implicit';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'Salvează';
@@ -589,72 +601,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Widgetul se actualizează când deschizi Pandoo sau când se schimbă listele tale.';
-
-  @override
-  String get repeat => 'Repetă';
-
-  @override
-  String get repeatEvery => 'La fiecare';
-
-  @override
-  String get repeatDaily => 'Zilnic';
-
-  @override
-  String get repeatWeekly => 'Săptămânal';
-
-  @override
-  String get repeatMonthly => 'Lunar';
-
-  @override
-  String get repeatYearly => 'Anual';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'La fiecare $count de zile',
-      few: 'La fiecare $count zile',
-      one: 'În fiecare zi',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'La fiecare $count de săptămâni',
-      few: 'La fiecare $count săptămâni',
-      one: 'În fiecare săptămână',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'La fiecare $count de luni',
-      few: 'La fiecare $count luni',
-      one: 'În fiecare lună',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'La fiecare $count de ani',
-      few: 'La fiecare $count ani',
-      one: 'În fiecare an',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'Ce este nou';

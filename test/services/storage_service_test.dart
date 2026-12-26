@@ -53,51 +53,32 @@ void main() {
     expect(lists.map((e) => e.order), equals([0, 1, 2]));
   });
 
-  test('setListStyle stores an icon and a colour', () async {
+  test('setListColor stores a colour', () async {
     await storage.addList('Groceries');
 
-    final result = await storage.setListStyle(
-      'Groceries',
-      icon: 'star',
-      color: 0xFF2196F3,
-    );
+    final result = await storage.setListColor('Groceries', 0xFF2196F3);
 
     expect(result, isA<StorageSuccess>());
     final list = storage.getList('Groceries')!;
-    expect(list.icon, 'star');
     expect(list.color, 0xFF2196F3);
     expect(list.name, 'Groceries');
     expect(list.id, mockBox.keys.single);
   });
 
-  test('setListStyle with nulls restores the default look', () async {
+  test('setListColor with null restores the default card', () async {
     await storage.addList('Groceries');
-    await storage.setListStyle('Groceries', icon: 'star', color: 0xFF2196F3);
+    await storage.setListColor('Groceries', 0xFF2196F3);
 
-    await storage.setListStyle('Groceries');
+    await storage.setListColor('Groceries', null);
 
     final list = storage.getList('Groceries')!;
-    expect(list.icon, isNull);
     expect(list.color, isNull);
-    expect(list.hasStyle, isFalse);
   });
 
-  test('setListStyle rejects an unknown list', () async {
-    final result = await storage.setListStyle('Missing', icon: 'star');
+  test('setListColor rejects an unknown list', () async {
+    final result = await storage.setListColor('Missing', 0xFF2196F3);
 
     expect(result, isA<StorageRejected>());
-  });
-
-  test('setListStyle rejects an over-long icon', () async {
-    await storage.addList('Groceries');
-
-    final result = await storage.setListStyle(
-      'Groceries',
-      icon: 'x' * (ListModel.maxIconLength + 1),
-    );
-
-    expect(result, isA<StorageRejected>());
-    expect(storage.getList('Groceries')!.icon, isNull);
   });
 
   test('Pinned lists sorted alphabetically', () async {
@@ -575,80 +556,87 @@ void main() {
     ]);
   });
 
-  group('setItemDueDate', () {
+  group('setListDueDate', () {
     test('sets the date and time and keeps every other field', () async {
-      final original = TodoItem(
-        text: 'Milk',
-        isCompleted: true,
-        completedAt: DateTime(2026, 12, 2),
+      final original = ListModel(
+        name: 'Test',
+        order: 0,
+        color: 0xFF2196F3,
+        items: [
+          TodoItem(
+            text: 'Milk',
+            isCompleted: true,
+            completedAt: DateTime(2026, 12, 2),
+          ),
+        ],
       );
-      await mockBox.putList(
-        ListModel(name: 'Test', order: 0, items: [original]),
-      );
+      await mockBox.putList(original);
 
-      final result = await storage.setItemDueDate(
+      final result = await storage.setListDueDate(
         'Test',
-        original.id,
         DateTime(2026, 12, 9, 14, 30),
         hasTime: true,
       );
 
       expect(result, isA<StorageSuccess>());
-      final updated = storage.getList('Test')!.items.single;
+      final updated = storage.getList('Test')!;
       expect(updated.dueDate, DateTime(2026, 12, 9, 14, 30));
       expect(updated.hasDueTime, isTrue);
-      expect(updated.text, 'Milk');
-      expect(updated.isCompleted, isTrue);
-      expect(updated.completedAt, DateTime(2026, 12, 2));
+      expect(updated.name, 'Test');
       expect(updated.id, original.id);
+      expect(updated.color, 0xFF2196F3);
+      expect(updated.items.single.text, 'Milk');
+      expect(updated.items.single.isCompleted, isTrue);
+      expect(updated.items.single.completedAt, DateTime(2026, 12, 2));
     });
 
-    test('a date without a time drops a time the item already had', () async {
-      final item = TodoItem(
-        text: 'Milk',
+    test('a date without a time drops a time the list already had', () async {
+      final list = ListModel(
+        name: 'Test',
+        order: 0,
         dueDate: DateTime(2026, 12, 9, 14, 30),
         hasDueTime: true,
       );
-      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+      await mockBox.putList(list);
 
-      await storage.setItemDueDate(
+      await storage.setListDueDate(
         'Test',
-        item.id,
         DateTime(2026, 12, 10),
         hasTime: false,
       );
 
-      final updated = storage.getList('Test')!.items.single;
+      final updated = storage.getList('Test')!;
       expect(updated.dueDate, DateTime(2026, 12, 10));
       expect(updated.hasDueTime, isFalse);
     });
 
     test('clearing the date clears the time flag too', () async {
-      final item = TodoItem(
-        text: 'Milk',
+      final list = ListModel(
+        name: 'Test',
+        order: 0,
         dueDate: DateTime(2026, 12, 9, 14, 30),
         hasDueTime: true,
       );
-      await mockBox.putList(ListModel(name: 'Test', order: 0, items: [item]));
+      await mockBox.putList(list);
 
-      await storage.setItemDueDate('Test', item.id, null, hasTime: false);
+      await storage.setListDueDate('Test', null, hasTime: true);
 
-      final updated = storage.getList('Test')!.items.single;
+      final updated = storage.getList('Test')!;
       expect(updated.dueDate, isNull);
       expect(updated.hasDueTime, isFalse);
     });
 
-    test('rejects a missing item without rewriting the list', () async {
+    test('rejects a missing list without rewriting anything', () async {
       await storage.addList('Test');
 
-      final result = await storage.setItemDueDate(
-        'Test',
-        'missing',
+      final result = await storage.setListDueDate(
+        'Missing',
         DateTime(2026, 12, 9),
         hasTime: false,
       );
 
       expect(result, isA<StorageRejected>());
+      expect(storage.getList('Test')!.dueDate, isNull);
     });
   });
 
@@ -658,7 +646,6 @@ void main() {
         text: 'Milk',
         isCompleted: true,
         completedAt: DateTime(2026, 12, 2),
-        dueDate: DateTime(2026, 12, 9),
       );
       await mockBox.putList(
         ListModel(name: 'Test', order: 0, items: [original]),
@@ -676,7 +663,6 @@ void main() {
       expect(updated.text, 'Milk');
       expect(updated.isCompleted, isTrue);
       expect(updated.completedAt, DateTime(2026, 12, 2));
-      expect(updated.dueDate, DateTime(2026, 12, 9));
       expect(updated.id, original.id);
     });
 
@@ -708,7 +694,6 @@ void main() {
         text: 'Milk',
         isCompleted: true,
         completedAt: DateTime(2026, 12, 2),
-        dueDate: DateTime(2026, 12, 9),
         priorityIndex: ItemPriority.high.index,
       );
       await mockBox.putList(
@@ -727,7 +712,6 @@ void main() {
       expect(updated.text, 'Milk');
       expect(updated.isCompleted, isTrue);
       expect(updated.completedAt, DateTime(2026, 12, 2));
-      expect(updated.dueDate, DateTime(2026, 12, 9));
       expect(updated.priority, ItemPriority.high);
       expect(updated.id, original.id);
     });
@@ -1048,282 +1032,6 @@ void main() {
       expect(items.first.completedAt, isNull);
       expect(items.last.isCompleted, isTrue);
       expect(items.last.completedAt, isNotNull);
-    });
-  });
-
-  group('recurring items', () {
-    test('setItemRecurrence stores the rule and clamps the interval', () async {
-      await storage.addList('Test', items: ['Water the plants']);
-      final item = storage.getList('Test')!.items.single;
-
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.weekly,
-        interval: 0,
-      );
-
-      final saved = storage.getList('Test')!.items.single;
-      expect(saved.recurrence, RecurrenceFrequency.weekly);
-      expect(saved.recurrenceInterval, 1);
-      expect(saved.isRecurring, isTrue);
-    });
-
-    test('a subtask cannot take a repeat rule but its parent can', () async {
-      await storage.addList('Test', items: ['Clean the flat']);
-      final parent = storage.getList('Test')!.items.single;
-      await storage.addSubtask('Test', parent.id, 'Kitchen');
-      final child = storage.getList('Test')!.items.last;
-
-      final rejected = await storage.setItemRecurrence(
-        'Test',
-        child.id,
-        RecurrenceFrequency.daily,
-      );
-
-      expect(rejected, isA<StorageRejected>());
-      expect(storage.getList('Test')!.items.last.isRecurring, isFalse);
-
-      final accepted = await storage.setItemRecurrence(
-        'Test',
-        parent.id,
-        RecurrenceFrequency.daily,
-      );
-
-      expect(accepted, isA<StorageSuccess>());
-      expect(
-        storage.getList('Test')!.items.first.recurrence,
-        RecurrenceFrequency.daily,
-      );
-    });
-
-    test('completing a recurring item adds its next occurrence', () async {
-      await storage.addList('Test', items: ['Pay rent']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2030, 1, 31, 9),
-        hasTime: true,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.monthly,
-      );
-
-      await storage.toggleItemCompletion('Test', item.id);
-
-      final items = storage.getList('Test')!.items;
-      expect(items, hasLength(2));
-      final finished = items.firstWhere((entry) => entry.id == item.id);
-      expect(finished.isCompleted, isTrue);
-      // The rule moves to the open copy, so one completion cannot repeat twice.
-      expect(finished.isRecurring, isFalse);
-      final next = items.firstWhere((entry) => entry.id != item.id);
-      expect(next.isCompleted, isFalse);
-      expect(next.text, 'Pay rent');
-      expect(next.dueDate, DateTime(2030, 2, 28, 9));
-      expect(next.hasDueTime, isTrue);
-      expect(next.recurrence, RecurrenceFrequency.monthly);
-    });
-
-    test(
-      'completing an overdue repeat starts its successor on or after now',
-      () async {
-        await storage.addList('Test', items: ['Take the bins out']);
-        final item = storage.getList('Test')!.items.single;
-        await storage.setItemDueDate(
-          'Test',
-          item.id,
-          DateTime(2020, 1, 1, 7),
-          hasTime: true,
-        );
-        await storage.setItemRecurrence(
-          'Test',
-          item.id,
-          RecurrenceFrequency.daily,
-        );
-
-        final before = DateTime.now();
-        await storage.toggleItemCompletion('Test', item.id);
-
-        final next = storage
-            .getList('Test')!
-            .items
-            .firstWhere((entry) => entry.id != item.id);
-        expect(next.isRecurring, isTrue);
-        expect(next.dueDate!.isBefore(before), isFalse);
-        expect(next.dueDate!.hour, 7);
-        expect(next.dueDate!.minute, 0);
-      },
-    );
-
-    test('completing a one-off item adds nothing', () async {
-      await storage.addList('Test', items: ['Post the letter']);
-      final item = storage.getList('Test')!.items.single;
-
-      await storage.toggleItemCompletion('Test', item.id);
-
-      expect(storage.getList('Test')!.items, hasLength(1));
-    });
-
-    test('reopening a completed recurring item does not add another', () async {
-      await storage.addList('Test', items: ['Water the plants']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2026, 12, 9),
-        hasTime: false,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.daily,
-      );
-
-      await storage.toggleItemCompletion('Test', item.id);
-      await storage.toggleItemCompletion('Test', item.id);
-
-      expect(storage.getList('Test')!.items, hasLength(2));
-    });
-
-    test('a date-only repeat due today is not rolled on its due day', () async {
-      await storage.addList('Test', items: ['Pay rent']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2026, 12, 9),
-        hasTime: false,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.daily,
-      );
-
-      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 10));
-
-      final items = storage.getList('Test')!.items;
-      expect(items, hasLength(1));
-      expect(items.single.recurrence, RecurrenceFrequency.daily);
-    });
-
-    test('a completed item cannot take a repeat rule', () async {
-      await storage.addList('Test', items: ['Water the plants']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.toggleItemCompletion('Test', item.id);
-
-      final result = await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.daily,
-      );
-
-      expect(result, isA<StorageRejected>());
-      expect(storage.getList('Test')!.items.single.isRecurring, isFalse);
-    });
-
-    test('completing another item leaves a completed repeat alone', () async {
-      await storage.addList('Test', items: ['Write report']);
-      final open = storage.getList('Test')!.items.single;
-      await storage.restoreItem(
-        'Test',
-        TodoItem(
-          id: 'legacy',
-          text: 'Old chore',
-          isCompleted: true,
-          recurrenceIndex: RecurrenceFrequency.daily.index,
-        ),
-        0,
-      );
-
-      await storage.toggleItemCompletion('Test', open.id);
-
-      final items = storage.getList('Test')!.items;
-      expect(items, hasLength(2));
-      expect(items.any((item) => item.id == 'legacy'), isTrue);
-      expect(
-        items.where((item) => item.id != open.id && item.id != 'legacy'),
-        isEmpty,
-      );
-    });
-
-    test('a lapsed repeat is rolled forward and stays overdue once', () async {
-      await storage.addList('Test', items: ['Take the bins out']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2026, 12, 1, 7),
-        hasTime: true,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.weekly,
-      );
-
-      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 8));
-
-      final items = storage.getList('Test')!.items;
-      expect(items, hasLength(2));
-      final lapsed = items.firstWhere((entry) => entry.id == item.id);
-      expect(lapsed.dueDate, DateTime(2026, 12, 1, 7));
-      expect(lapsed.isRecurring, isFalse);
-      final next = items.firstWhere((entry) => entry.id != item.id);
-      expect(next.isRecurring, isTrue);
-      expect(next.dueDate, DateTime(2026, 12, 15, 7));
-
-      // A second resume finds nothing left to roll.
-      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 9));
-      expect(storage.getList('Test')!.items, hasLength(2));
-    });
-
-    test('a repeat that is not yet due is left alone', () async {
-      await storage.addList('Test', items: ['Water the plants']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2026, 12, 20),
-        hasTime: false,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.weekly,
-      );
-
-      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9));
-
-      expect(storage.getList('Test')!.items, hasLength(1));
-    });
-
-    test('a long-lapsed daily repeat lands on the day it is rolled', () async {
-      await storage.addList('Test', items: ['Stretch']);
-      final item = storage.getList('Test')!.items.single;
-      await storage.setItemDueDate(
-        'Test',
-        item.id,
-        DateTime(2020),
-        hasTime: false,
-      );
-      await storage.setItemRecurrence(
-        'Test',
-        item.id,
-        RecurrenceFrequency.daily,
-      );
-
-      await storage.rollOverdueRecurringItems(now: DateTime(2026, 12, 9, 12));
-
-      final next = storage
-          .getList('Test')!
-          .items
-          .firstWhere((entry) => entry.id != item.id);
-      expect(next.dueDate, DateTime(2026, 12, 9));
     });
   });
 }

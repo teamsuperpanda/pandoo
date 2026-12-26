@@ -9,32 +9,29 @@ const List<ChangelogEntry> changelogEntries = [
       ChangelogGroup(
         title: 'Lists and tasks',
         items: [
-          'Multiple lists with pinning, drag reordering, rename and delete.',
-          'Custom list icons, emoji and colours to tell lists apart at a glance.',
-          'Todo items with check-off, swipe to delete and a manual drag order.',
-          'Per-list search, clean completed items and sort by due date or priority.',
+          'Multiple lists with pinning, long-press drag reordering, rename and delete.',
+          'Ten list colours that fill the list card, picked from the card menu.',
+          'Todo items with check-off, swipe to delete and a manual drag order from a drag handle or long press.',
+          'Row menus for edit, priority, subtasks, move and delete, with search and clean completed items.',
           'Two-pane tablet layout, landscape support and an optional FAB animation.',
         ],
       ),
       ChangelogGroup(
-        title: 'Plan and repeat',
+        title: 'Plan and focus',
         items: [
-          'Due dates with optional times and overdue, today and upcoming styling.',
-          'Local reminders for items with a due time, kept on the device.',
-          'Repeat rules for daily, weekly, monthly, yearly or every N days, weeks, months or years.',
-          'Priorities, tags with filter chips, item notes and one level of subtasks.',
-          'Today and Upcoming agenda views across every list.',
+          'List due dates with optional times, reminders and overdue, today and upcoming styling.',
+          'Priorities with theme-aware colours, tags with filter chips, item notes and one level of subtasks.',
+          'Agenda views for today and the next seven days across every list.',
           'Archive with restore and permanent delete.',
         ],
       ),
       ChangelogGroup(
         title: 'Capture and connect',
         items: [
-          'Offline quick add that reads English dates and times, with a preview before saving.',
           'Home-screen widgets for Today or a list you choose.',
           'Android share sheet, text selection, launcher shortcuts and quick settings tile.',
           'Siri and Shortcuts intents for adding an item, opening a list and reading Today.',
-          'pandoo:// deep links for lists, items, quick add and Today; Tasker friendly.',
+          'pandoo:// deep links for lists, items and Today; Tasker friendly.',
         ],
       ),
       ChangelogGroup(
@@ -42,7 +39,7 @@ const List<ChangelogEntry> changelogEntries = [
         items: [
           'Versioned JSON backup export and import with merge or replace.',
           'Optional passphrase encryption for backups using AES-256-GCM.',
-          'Export one list to CSV, export tasks to your calendar, and export raw data.',
+          'Export one list to CSV and export raw data.',
           'Import preview, automatic safety backup and recovery for unreadable records.',
         ],
       ),

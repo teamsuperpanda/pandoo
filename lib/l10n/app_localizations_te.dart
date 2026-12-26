@@ -21,6 +21,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get cancel => 'రద్దు చేయి';
 
   @override
+  String get edit => 'Edit';
+
+  @override
   String get rename => 'పేరు మార్చు';
 
   @override
@@ -327,9 +330,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'దిగుమతి విఫలమైంది మరియు మీ మునుపటి జాబితాలను పునరుద్ధరించలేకపోయాము. ఈ దిగుమతికి ముందు Pandoo సేవ్ చేసిన బ్యాకప్ను దిగుమతి చేయండి.';
 
   @override
-  String get exportCalendar => 'క్యాలెండర్ ఎగుమతి చేయండి';
-
-  @override
   String get exportCsv => 'CSV ఎగుమతి చేయి';
 
   @override
@@ -543,13 +543,25 @@ class AppLocalizationsTe extends AppLocalizations {
   String get customizeList => 'జాబితాను అనుకూలీకరించండి';
 
   @override
-  String get listIcon => 'ఐకాన్';
-
-  @override
   String get listColor => 'రంగు';
 
   @override
   String get listDefault => 'డిఫాల్ట్';
+
+  @override
+  String get listColorRed => 'Red';
+
+  @override
+  String get listColorTeal => 'Teal';
+
+  @override
+  String get listColorAmber => 'Amber';
+
+  @override
+  String get listColorPink => 'Pink';
+
+  @override
+  String get listColorIndigo => 'Indigo';
 
   @override
   String get save => 'సేవ్ చేయి';
@@ -586,68 +598,6 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get widgetSourceHint =>
       'Pandoo తెరిచినప్పుడు లేదా మీ జాబితాలు మారినప్పుడు విడ్జెట్ అప్‌డేట్ అవుతుంది.';
-
-  @override
-  String get repeat => 'పునరావృతం చేయి';
-
-  @override
-  String get repeatEvery => 'ప్రతి';
-
-  @override
-  String get repeatDaily => 'రోజువారీ';
-
-  @override
-  String get repeatWeekly => 'వారపు';
-
-  @override
-  String get repeatMonthly => 'నెలవారీ';
-
-  @override
-  String get repeatYearly => 'వార్షిక';
-
-  @override
-  String repeatEveryDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ప్రతి $count రోజులకు',
-      one: 'ప్రతిరోజూ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ప్రతి $count వారాలకు',
-      one: 'ప్రతి వారం',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ప్రతి $count నెలలకు',
-      one: 'ప్రతి నెల',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String repeatEveryYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ప్రతి $count సంవత్సరాలకు',
-      one: 'ప్రతి సంవత్సరం',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get whatsNew => 'కొత్తగా ఏమి ఉంది';

@@ -1,10 +1,9 @@
 What's new in 3.0.0:
 Lists and tasks:
-• Multiple lists with pinning, drag reordering, rename and delete.
-• Custom list icons, emoji and colours to tell lists apart at a glance.
-• Todo items with check-off, swipe to delete and a manual drag order.
-• Per-list search, clean completed items and sort by due date or priority.
+• Multiple lists with pinning, long-press drag reordering, rename and delete.
+• Ten list colours that fill the list card, picked from the card menu.
+• Todo items with check-off, swipe to delete and a manual drag order from a drag handle or long press.
+• Row menus for edit, priority, subtasks, move and delete, with search and clean completed items.
 • Two-pane tablet layout, landscape support and an optional FAB animation.
 
-Plan and repeat:
-• Due dates with optional times and overdue, today and upcoming styling.…
+Plan and focus:…

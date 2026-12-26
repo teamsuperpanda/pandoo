@@ -1,7 +1,7 @@
 Nyheter i Pandoo 3.0.0:
-• Förfallodatum med valfri tid, påminnelser och upprepningsregler.
+• Förfallodatum för listor med valfri tid och påminnelser.
 • Underuppgifter, prioriteter, taggar och anteckningar, plus vyerna Idag och Kommande.
-• Snabbtillägg offline, hemskärmswidgetar, direktlänkar och Siri-kommandon.
-• Exportera och importera krypterade säkerhetskopior, CSV och kalender.
-• Arkiv, ljust och mörkt tema, accentfärger och 75 språk.
+• Hemskärmswidgetar, direktlänkar och Siri-kommandon.
+• Exportera och importera krypterade säkerhetskopior samt CSV-export.
+• Tio listfärger, arkiv, ljust och mörkt tema, accentfärger och 75 språk.
 Pandoo är gratis och öppen källkod under MIT-licensen.
