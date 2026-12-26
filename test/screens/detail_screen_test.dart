@@ -615,10 +615,7 @@ void main() {
       await tester.tap(find.byKey(const Key('detailOverflowButton')));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(
-          PopupMenuItem<void>,
-          'Erledigte Einträge Archivieren',
-        ),
+        find.widgetWithText(PopupMenuItem<void>, 'Einträge Bereinigen'),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

@@ -21,7 +21,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cancel => 'Atcelt';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Rediģēt';
 
   @override
   String get rename => 'Pārdēvēt';
@@ -38,7 +38,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhivēt Pabeigtos Vienumus';
+  String get cleanCompleted => 'Notīrīt Vienumus';
 
   @override
   String get cleanConfirmation =>
@@ -516,13 +516,13 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo var atgādināt, kad pienācis laiks vienumam ar laiku. Atgādinājumi paliek šajā ierīcē.';
+      'Pandoo var atgādināt, kad pienācis laiks sarakstam ar laiku. Atgādinājumi paliek šajā ierīcē.';
 
   @override
   String get notificationPermissionAction => 'Ieslēgt paziņojumus';
 
   @override
-  String get agendaTitle => 'Šodien un gaidāmie';
+  String get agendaTitle => 'Darba kārtība';
 
   @override
   String get todayTab => 'Šodien';
@@ -549,16 +549,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get listDefault => 'Noklusējums';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Sarkana';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Zilganzaļa';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Dzintara';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rozā';
 
   @override
   String get listColorIndigo => 'Indigo';

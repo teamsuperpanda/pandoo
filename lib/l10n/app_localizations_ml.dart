@@ -21,7 +21,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get cancel => 'റദ്ദാക്കുക';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'തിരുത്തുക';
 
   @override
   String get rename => 'പേര് മാറ്റുക';
@@ -38,7 +38,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'പൂർത്തിയായ ഇനങ്ങൾ ആർക്കൈവ് ചെയ്യുക';
+  String get cleanCompleted => 'ഇനങ്ങൾ വൃത്തിയാക്കുക';
 
   @override
   String get cleanConfirmation =>
@@ -517,13 +517,13 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'സമയമുള്ള ഒരു ഇനത്തിന്റെ സമയം വരുമ്പോൾ Pandoo നിങ്ങളെ ഓർമ്മിപ്പിക്കും. ഓർമ്മപ്പെടുത്തലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിലനിൽക്കും.';
+      'സമയമുള്ള ഒരു ലിസ്റ്റിന്റെ സമയം വരുമ്പോൾ Pandoo നിങ്ങളെ ഓർമ്മിപ്പിക്കും. ഓർമ്മപ്പെടുത്തലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ നിലനിൽക്കും.';
 
   @override
   String get notificationPermissionAction => 'അറിയിപ്പുകൾ ഓണാക്കുക';
 
   @override
-  String get agendaTitle => 'ഇന്നും വരാനിരിക്കുന്നതും';
+  String get agendaTitle => 'അജണ്ട';
 
   @override
   String get todayTab => 'ഇന്ന്';
@@ -550,19 +550,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get listDefault => 'സ്ഥിരസ്ഥിതി';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'ചുവപ്പ്';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'നീല-പച്ച';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'ആമ്പർ';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'പിങ്ക്';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'ഇൻഡിഗോ';
 
   @override
   String get save => 'സംരക്ഷിക്കുക';

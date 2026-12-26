@@ -21,7 +21,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get cancel => 'Anulo';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Redakto';
 
   @override
   String get rename => 'Riemërto';
@@ -38,7 +38,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arkivo Artikujt e Përfunduar';
+  String get cleanCompleted => 'Pastro Artikujt';
 
   @override
   String get cleanConfirmation =>
@@ -516,13 +516,13 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo mund t\'ju kujtojë kur vjen koha e një elementi me orë. Kujtuesat qëndrojnë në këtë pajisje.';
+      'Pandoo mund t\'ju kujtojë kur vjen koha e një liste me orë. Kujtuesat qëndrojnë në këtë pajisje.';
 
   @override
   String get notificationPermissionAction => 'Aktivizo njoftimet';
 
   @override
-  String get agendaTitle => 'Sot dhe në vijim';
+  String get agendaTitle => 'Agjenda';
 
   @override
   String get todayTab => 'Sot';
@@ -549,16 +549,16 @@ class AppLocalizationsSq extends AppLocalizations {
   String get listDefault => 'Parazgjedhur';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Kuqe';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blu-jeshile';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Qelibar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rozë';
 
   @override
   String get listColorIndigo => 'Indigo';

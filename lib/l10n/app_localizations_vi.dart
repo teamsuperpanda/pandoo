@@ -21,7 +21,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cancel => 'Hủy';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Chỉnh sửa';
 
   @override
   String get rename => 'Đổi Tên';
@@ -38,7 +38,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Lưu trữ Mục Đã Hoàn Thành';
+  String get cleanCompleted => 'Làm sạch Mục';
 
   @override
   String get cleanConfirmation =>
@@ -512,13 +512,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo có thể nhắc bạn khi đến giờ của một mục có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.';
+      'Pandoo có thể nhắc bạn khi đến giờ của một danh sách có giờ cụ thể. Nhắc nhở chỉ lưu trên thiết bị này.';
 
   @override
   String get notificationPermissionAction => 'Bật thông báo';
 
   @override
-  String get agendaTitle => 'Hôm nay và sắp tới';
+  String get agendaTitle => 'Lịch';
 
   @override
   String get todayTab => 'Hôm nay';
@@ -545,19 +545,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get listDefault => 'Mặc định';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Đỏ';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Xanh lam lục';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Hổ phách';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Hồng';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Chàm';
 
   @override
   String get save => 'Lưu';

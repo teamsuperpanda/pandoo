@@ -1113,7 +1113,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPermissionMessage.
   ///
   /// In en, this message translates to:
-  /// **'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.'**
+  /// **'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.'**
   String get notificationPermissionMessage;
 
   /// No description provided for @notificationPermissionAction.

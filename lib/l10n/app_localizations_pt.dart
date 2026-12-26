@@ -21,7 +21,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Editar';
 
   @override
   String get rename => 'Renomear';
@@ -38,7 +38,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arquivar Itens Concluídos';
+  String get cleanCompleted => 'Limpar Itens';
 
   @override
   String get cleanConfirmation =>
@@ -520,13 +520,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'O Pandoo pode lembrá-lo quando chegar a hora de um item com hora definida. Os lembretes ficam neste dispositivo.';
+      'O Pandoo pode lembrá-lo quando chegar a hora de uma lista com hora definida. Os lembretes ficam neste dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
 
   @override
-  String get agendaTitle => 'Hoje e próximos';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hoje';
@@ -553,19 +553,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get listDefault => 'Padrão';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Vermelho';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Verde-azulado';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Âmbar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Índigo';
 
   @override
   String get save => 'Guardar';
@@ -639,7 +639,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get cancel => 'Cancelar';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Editar';
 
   @override
   String get rename => 'Renomear';
@@ -656,7 +656,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get cleanCompleted => 'Arquivar Itens Concluídos';
+  String get cleanCompleted => 'Limpar Itens';
 
   @override
   String get cleanConfirmation =>
@@ -1137,13 +1137,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionMessage =>
-      'O Pandoo pode lembrar você quando chegar a hora de um item com horário. Os lembretes ficam neste dispositivo.';
+      'O Pandoo pode lembrar você quando chegar a hora de uma lista com horário. Os lembretes ficam neste dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
 
   @override
-  String get agendaTitle => 'Hoje e próximos';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hoje';
@@ -1170,19 +1170,19 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get listDefault => 'Padrão';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Vermelho';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Verde-azulado';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Âmbar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Índigo';
 
   @override
   String get save => 'Salvar';
@@ -1256,7 +1256,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get cancel => 'Cancelar';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Editar';
 
   @override
   String get rename => 'Renomear';
@@ -1273,7 +1273,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get cleanCompleted => 'Arquivar Itens Concluídos';
+  String get cleanCompleted => 'Limpar Itens';
 
   @override
   String get cleanConfirmation =>
@@ -1755,13 +1755,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionMessage =>
-      'O Pandoo pode lembrá-lo quando chegar a hora de um item com hora definida. Os lembretes ficam neste dispositivo.';
+      'O Pandoo pode lembrá-lo quando chegar a hora de uma lista com hora definida. Os lembretes ficam neste dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Ativar notificações';
 
   @override
-  String get agendaTitle => 'Hoje e próximos';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Hoje';
@@ -1788,19 +1788,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get listDefault => 'Padrão';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Vermelho';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Verde-azulado';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Âmbar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Índigo';
 
   @override
   String get save => 'Guardar';

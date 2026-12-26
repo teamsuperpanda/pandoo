@@ -21,7 +21,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get cancel => 'Цуцлах';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Засах';
 
   @override
   String get rename => 'Нэр Өөрчлөх';
@@ -38,7 +38,7 @@ class AppLocalizationsMn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Дууссан Зүйлсийг Архивлах';
+  String get cleanCompleted => 'Зүйлсийг Цэвэрлэх';
 
   @override
   String get cleanConfirmation =>
@@ -516,13 +516,13 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Цагтай зүйлийн цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.';
+      'Цагтай жагсаалтын цаг болоход Pandoo танд сануулж чадна. Сануулгууд энэ төхөөрөмж дээр үлдэнэ.';
 
   @override
   String get notificationPermissionAction => 'Мэдэгдэл асаах';
 
   @override
-  String get agendaTitle => 'Өнөөдөр ба дараагийн';
+  String get agendaTitle => 'Хөтөлбөр';
 
   @override
   String get todayTab => 'Өнөөдөр';
@@ -549,19 +549,19 @@ class AppLocalizationsMn extends AppLocalizations {
   String get listDefault => 'Өгөгдмөл';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Улаан';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Хөх-ногоон';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Хув';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Ягаан';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Хадгалах';

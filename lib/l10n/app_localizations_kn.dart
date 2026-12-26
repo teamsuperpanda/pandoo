@@ -21,7 +21,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get cancel => 'ರದ್ದುಮಾಡಿ';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'ಸಂಪಾದಿಸಿ';
 
   @override
   String get rename => 'ಮರುಹೆಸರಿಸಿ';
@@ -38,7 +38,7 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ';
+  String get cleanCompleted => 'ಐಟಂಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ';
 
   @override
   String get cleanConfirmation =>
@@ -518,13 +518,13 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'ಸಮಯವಿರುವ ಐಟಂನ ಸಮಯ ಬಂದಾಗ Pandoo ನಿಮಗೆ ಜ್ಞಾಪಿಸಬಹುದು. ಜ್ಞಾಪನೆಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.';
+      'ಸಮಯವಿರುವ ಪಟ್ಟಿಯ ಸಮಯ ಬಂದಾಗ Pandoo ನಿಮಗೆ ಜ್ಞಾಪಿಸಬಹುದು. ಜ್ಞಾಪನೆಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.';
 
   @override
   String get notificationPermissionAction => 'ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ';
 
   @override
-  String get agendaTitle => 'ಇಂದು ಮತ್ತು ಮುಂಬರುವ';
+  String get agendaTitle => 'ಅಜೆಂಡಾ';
 
   @override
   String get todayTab => 'ಇಂದು';
@@ -551,19 +551,19 @@ class AppLocalizationsKn extends AppLocalizations {
   String get listDefault => 'ಡೀಫಾಲ್ಟ್';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'ಕೆಂಪು';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'ನೀಲಿ-ಹಸಿರು';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'ಅಂಬರ್';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ಗುಲಾಬಿ';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'ಇಂಡಿಗೋ';
 
   @override
   String get save => 'ಉಳಿಸಿ';

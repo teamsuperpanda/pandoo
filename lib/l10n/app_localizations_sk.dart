@@ -21,7 +21,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cancel => 'Zrušiť';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Upraviť';
 
   @override
   String get rename => 'Premenovať';
@@ -38,7 +38,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archivovať Dokončené Položky';
+  String get cleanCompleted => 'Vyčistiť Položky';
 
   @override
   String get cleanConfirmation =>
@@ -517,13 +517,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo vám môže pripomenúť, keď nastane čas položky s časom. Pripomienky zostávajú v tomto zariadení.';
+      'Pandoo vám môže pripomenúť, keď nastane čas zoznamu s časom. Pripomienky zostávajú v tomto zariadení.';
 
   @override
   String get notificationPermissionAction => 'Zapnúť oznámenia';
 
   @override
-  String get agendaTitle => 'Dnes a nadchádzajúce';
+  String get agendaTitle => 'Prehľad';
 
   @override
   String get todayTab => 'Dnes';
@@ -550,19 +550,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String get listDefault => 'Predvolené';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Červená';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Modrozelená';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Jantárová';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Ružová';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Indigová';
 
   @override
   String get save => 'Uložiť';

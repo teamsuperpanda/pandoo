@@ -21,7 +21,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cancel => 'ሰርዝ';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'አርትዕ';
 
   @override
   String get rename => 'እንደገና ሰይም';
@@ -38,7 +38,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'የተጠናቀቁ ንጥሎችን አስቀምጥ';
+  String get cleanCompleted => 'ንጥሎችን አጽዳ';
 
   @override
   String get cleanConfirmation => 'ከዚህ ዝርዝር ሁሉንም የተጠናቀቁ ንጥሎችን አስቀምጥ?';
@@ -509,13 +509,13 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo የመጨረሻ ሰዓት ያለው ንጥል ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።';
+      'Pandoo የመጨረሻ ሰዓት ያለው ዝርዝር ሲደርስ ሊያስታውስዎት ይችላል። ማስታወሻዎች በዚህ መሣሪያ ላይ ይቆያሉ።';
 
   @override
   String get notificationPermissionAction => 'ማሳወቂያዎችን አብራ';
 
   @override
-  String get agendaTitle => 'ዛሬ እና መጪ';
+  String get agendaTitle => 'አጀንዳ';
 
   @override
   String get todayTab => 'ዛሬ';
@@ -542,19 +542,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get listDefault => 'ነባሪ';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'ቀይ';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'ሰማያዊ አረንጓዴ';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'አምበር';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ሮዝ';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'ኢንዲጎ';
 
   @override
   String get save => 'አስቀምጥ';

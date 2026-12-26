@@ -21,7 +21,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cancel => 'Tühista';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Muuda';
 
   @override
   String get rename => 'Nimeta Ümber';
@@ -38,7 +38,7 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhiveeri Lõpetatud Üksused';
+  String get cleanCompleted => 'Puhasta Üksused';
 
   @override
   String get cleanConfirmation =>
@@ -519,13 +519,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo saab teile meelde tuletada, kui kellaajaga üksuse tähtaeg saabub. Meeldetuletused jäävad sellesse seadmesse.';
+      'Pandoo saab teile meelde tuletada, kui kellaajaga loendi tähtaeg saabub. Meeldetuletused jäävad sellesse seadmesse.';
 
   @override
   String get notificationPermissionAction => 'Lülita teatised sisse';
 
   @override
-  String get agendaTitle => 'Täna ja tulemas';
+  String get agendaTitle => 'Päevakava';
 
   @override
   String get todayTab => 'Täna';
@@ -552,16 +552,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get listDefault => 'Vaikeväärtus';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Punane';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Sinakasroheline';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Merevaigukollane';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Roosa';
 
   @override
   String get listColorIndigo => 'Indigo';

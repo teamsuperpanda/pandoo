@@ -152,25 +152,32 @@ class NotificationService {
   }
 
   /// One failing platform call must not abandon the rest of the sweep.
-  Future<void> _cancelQuietly(int id) async {
+  Future<bool> _cancelQuietly(int id) async {
     try {
       await _scheduler.cancel(id);
+      return true;
     } on Object catch (error) {
       debugPrint('NotificationService cancel failed: $error');
+      return false;
     }
   }
 
   /// A pre-3.0 reminder was scheduled per item, so an upgrade must drop those
-  /// ids once before list reminders take over.
+  /// ids once before list reminders take over. Any failure leaves the flag
+  /// unset so a later sync retries.
   Future<void> _cancelLegacyItemReminders() async {
     final storage = StorageService();
     if (storage.legacyItemRemindersSwept) return;
-    try {
-      for (final list in storage.getAllLists()) {
-        for (final item in list.items) {
-          await _cancelQuietly(notificationIdForItem(item.id));
+    var allCancelled = true;
+    for (final list in storage.getAllLists()) {
+      for (final item in list.items) {
+        if (!await _cancelQuietly(notificationIdForItem(item.id))) {
+          allCancelled = false;
         }
       }
+    }
+    if (!allCancelled) return;
+    try {
       await storage.markLegacyItemRemindersSwept();
     } on Object catch (error) {
       debugPrint('NotificationService legacy sweep failed: $error');
@@ -188,8 +195,9 @@ class NotificationService {
     }
   }
 
-  Future<void> cancelList(String listId) =>
-      _cancelQuietly(notificationIdForList(listId));
+  Future<void> cancelList(String listId) async {
+    await _cancelQuietly(notificationIdForList(listId));
+  }
 
   /// Routes tapped notifications through the same handler as `pandoo://` links.
   void attach(DeepLinkService links) {

@@ -21,7 +21,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'تعديل';
 
   @override
   String get rename => 'إعادة تسمية';
@@ -38,7 +38,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'أرشفة العناصر المكتملة';
+  String get cleanCompleted => 'تنظيف العناصر';
 
   @override
   String get cleanConfirmation => 'أرشفة جميع العناصر المكتملة من هذه القائمة؟';
@@ -512,13 +512,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'يمكن أن يذكّرك Pandoo عند حلول موعد عنصر له وقت استحقاق. تبقى التذكيرات على هذا الجهاز.';
+      'يمكن أن يذكّرك Pandoo عند حلول موعد قائمة لها وقت استحقاق. تبقى التذكيرات على هذا الجهاز.';
 
   @override
   String get notificationPermissionAction => 'تشغيل الإشعارات';
 
   @override
-  String get agendaTitle => 'اليوم والقادم';
+  String get agendaTitle => 'الأجندة';
 
   @override
   String get todayTab => 'اليوم';
@@ -545,19 +545,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get listDefault => 'افتراضي';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'أحمر';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'أزرق مخضر';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'كهرماني';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'وردي';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'نيلي';
 
   @override
   String get save => 'حفظ';

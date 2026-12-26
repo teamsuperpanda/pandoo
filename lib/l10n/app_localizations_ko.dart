@@ -21,7 +21,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cancel => '취소';
 
   @override
-  String get edit => 'Edit';
+  String get edit => '편집';
 
   @override
   String get rename => '이름 바꾸기';
@@ -38,7 +38,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '완료된 항목 보관';
+  String get cleanCompleted => '항목 정리';
 
   @override
   String get cleanConfirmation => '이 목록에서 모든 완료된 항목을 보관하시겠습니까?';
@@ -506,13 +506,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      '시간이 있는 항목의 시간이 되면 Pandoo가 알려드립니다. 알림은 이 기기에만 저장됩니다.';
+      '시간이 있는 목록의 시간이 되면 Pandoo가 알려드립니다. 알림은 이 기기에만 저장됩니다.';
 
   @override
   String get notificationPermissionAction => '알림 켜기';
 
   @override
-  String get agendaTitle => '오늘 및 예정';
+  String get agendaTitle => '일정';
 
   @override
   String get todayTab => '오늘';
@@ -539,19 +539,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get listDefault => '기본값';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => '빨간색';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => '청록색';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => '호박색';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => '분홍색';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => '남색';
 
   @override
   String get save => '저장';

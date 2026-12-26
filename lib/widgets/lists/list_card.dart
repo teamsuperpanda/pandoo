@@ -175,8 +175,26 @@ class ListCard extends StatelessWidget {
   Widget? _buildDueLabel(BuildContext context, ThemeData theme) {
     final due = dueDate;
     if (due == null) return null;
+    return DueDateDayBuilder(
+      dueDate: due,
+      hasTime: hasDueTime,
+      builder: (context, now) => _buildDueLabelFor(context, theme, due, now),
+    );
+  }
+
+  Widget _buildDueLabelFor(
+    BuildContext context,
+    ThemeData theme,
+    DateTime due,
+    DateTime now,
+  ) {
     final label = formatDueDate(context, due, hasTime: hasDueTime);
-    final color = dueDateColor(theme.colorScheme, due, hasTime: hasDueTime);
+    final color = dueDateColor(
+      theme.colorScheme,
+      due,
+      hasTime: hasDueTime,
+      now: now,
+    );
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: ExcludeSemantics(

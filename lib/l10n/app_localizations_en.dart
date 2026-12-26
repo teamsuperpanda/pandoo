@@ -513,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -1124,7 +1124,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -1735,7 +1735,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -2346,7 +2346,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -2957,7 +2957,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -3568,7 +3568,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';
@@ -4179,7 +4179,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo can remind you when an item with a due time is due. Reminders stay on this device.';
+      'Pandoo can remind you when a list with a due time is due. Reminders stay on this device.';
 
   @override
   String get notificationPermissionAction => 'Turn on notifications';

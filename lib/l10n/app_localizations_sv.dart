@@ -21,7 +21,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get cancel => 'Avbryt';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Redigera';
 
   @override
   String get rename => 'Byt Namn';
@@ -38,7 +38,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arkivera Färdiga Objekt';
+  String get cleanCompleted => 'Rensa Objekt';
 
   @override
   String get cleanConfirmation =>
@@ -514,13 +514,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan påminna dig när tiden för ett objekt med klockslag är inne. Påminnelser stannar på den här enheten.';
+      'Pandoo kan påminna dig när tiden för en lista med klockslag är inne. Påminnelser stannar på den här enheten.';
 
   @override
   String get notificationPermissionAction => 'Slå på aviseringar';
 
   @override
-  String get agendaTitle => 'Idag och kommande';
+  String get agendaTitle => 'Schema';
 
   @override
   String get todayTab => 'Idag';
@@ -547,16 +547,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get listDefault => 'Standard';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Röd';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blågrön';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Bärnstensgul';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
   String get listColorIndigo => 'Indigo';

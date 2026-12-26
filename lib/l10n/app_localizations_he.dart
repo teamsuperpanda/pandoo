@@ -21,7 +21,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cancel => 'ביטול';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'עריכה';
 
   @override
   String get rename => 'שנה שם';
@@ -38,7 +38,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'העבר פריטים שהושלמו לארכיון';
+  String get cleanCompleted => 'נקה פריטים';
 
   @override
   String get cleanConfirmation =>
@@ -512,13 +512,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo יכול להזכיר לך כשמגיע הזמן של פריט עם שעה. התזכורות נשארות במכשיר הזה.';
+      'Pandoo יכול להזכיר לך כשמגיע הזמן של רשימה עם שעה. התזכורות נשארות במכשיר הזה.';
 
   @override
   String get notificationPermissionAction => 'הפעל התראות';
 
   @override
-  String get agendaTitle => 'היום ובהמשך';
+  String get agendaTitle => 'סדר יום';
 
   @override
   String get todayTab => 'היום';
@@ -545,19 +545,19 @@ class AppLocalizationsHe extends AppLocalizations {
   String get listDefault => 'ברירת מחדל';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'אדום';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'ירוק-כחול';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'ענבר';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ורוד';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'אינדיגו';
 
   @override
   String get save => 'שמור';

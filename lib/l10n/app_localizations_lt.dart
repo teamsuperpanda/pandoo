@@ -21,7 +21,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancel => 'Atšaukti';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Redaguoti';
 
   @override
   String get rename => 'Pervadinti';
@@ -38,7 +38,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archyvuoti Baigtus Elementus';
+  String get cleanCompleted => 'Valyti Elementus';
 
   @override
   String get cleanConfirmation =>
@@ -518,13 +518,13 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo gali priminti, kai ateina laiką turinčio elemento laikas. Priminimai lieka šiame įrenginyje.';
+      'Pandoo gali priminti, kai ateina laiką turinčio sąrašo laikas. Priminimai lieka šiame įrenginyje.';
 
   @override
   String get notificationPermissionAction => 'Įjungti pranešimus';
 
   @override
-  String get agendaTitle => 'Šiandien ir artėjantys';
+  String get agendaTitle => 'Darbotvarkė';
 
   @override
   String get todayTab => 'Šiandien';
@@ -551,16 +551,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get listDefault => 'Numatytasis';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Raudona';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Melsvai žalia';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Gintarinė';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rožinė';
 
   @override
   String get listColorIndigo => 'Indigo';

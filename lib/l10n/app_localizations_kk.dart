@@ -21,7 +21,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get cancel => 'Бас Тарту';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Өңдеу';
 
   @override
   String get rename => 'Атын Өзгерту';
@@ -38,7 +38,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Аяқталған Элементтерді Мұрағаттау';
+  String get cleanCompleted => 'Элементтерді Тазалау';
 
   @override
   String get cleanConfirmation =>
@@ -517,13 +517,13 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo уақыты бар элементтің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.';
+      'Pandoo уақыты бар тізімнің уақыты келгенде еске сала алады. Еске салғыштар осы құрылғыда қалады.';
 
   @override
   String get notificationPermissionAction => 'Хабарламаларды қосу';
 
   @override
-  String get agendaTitle => 'Бүгін және алдағы';
+  String get agendaTitle => 'Күн тәртібі';
 
   @override
   String get todayTab => 'Бүгін';
@@ -550,19 +550,19 @@ class AppLocalizationsKk extends AppLocalizations {
   String get listDefault => 'Әдепкі';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Қызыл';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Көкшіл-жасыл';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Кәріптас';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Қызғылт';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Сақтау';

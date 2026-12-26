@@ -21,7 +21,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancel => 'Mégse';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Szerkesztés';
 
   @override
   String get rename => 'Átnevezés';
@@ -38,7 +38,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Befejezett Elemek Archiválása';
+  String get cleanCompleted => 'Elemek Tisztítása';
 
   @override
   String get cleanConfirmation =>
@@ -517,13 +517,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'A Pandoo emlékeztethet, amikor egy időponttal rendelkező elem ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.';
+      'A Pandoo emlékeztethet, amikor egy időponttal rendelkező lista ideje elérkezik. Az emlékeztetők ezen az eszközön maradnak.';
 
   @override
   String get notificationPermissionAction => 'Értesítések bekapcsolása';
 
   @override
-  String get agendaTitle => 'Ma és közelgő';
+  String get agendaTitle => 'Napirend';
 
   @override
   String get todayTab => 'Ma';
@@ -550,19 +550,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get listDefault => 'Alapértelmezett';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Piros';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Kékeszöld';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Borostyánsárga';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rózsaszín';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Indigó';
 
   @override
   String get save => 'Mentés';

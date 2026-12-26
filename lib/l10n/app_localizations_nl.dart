@@ -21,7 +21,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cancel => 'Annuleren';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Bewerken';
 
   @override
   String get rename => 'Hernoemen';
@@ -38,7 +38,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Voltooide Items Archiveren';
+  String get cleanCompleted => 'Items Opruimen';
 
   @override
   String get cleanConfirmation =>
@@ -520,13 +520,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan je eraan herinneren wanneer een item met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.';
+      'Pandoo kan je eraan herinneren wanneer een lijst met een tijd aan de beurt is. Herinneringen blijven op dit apparaat.';
 
   @override
   String get notificationPermissionAction => 'Meldingen inschakelen';
 
   @override
-  String get agendaTitle => 'Vandaag en binnenkort';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Vandaag';
@@ -553,16 +553,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get listDefault => 'Standaard';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Rood';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blauwgroen';
 
   @override
   String get listColorAmber => 'Amber';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Roze';
 
   @override
   String get listColorIndigo => 'Indigo';

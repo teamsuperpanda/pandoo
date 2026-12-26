@@ -21,7 +21,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cancel => 'Annulla';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Modifica';
 
   @override
   String get rename => 'Rinomina';
@@ -38,7 +38,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Archivia Elementi Completati';
+  String get cleanCompleted => 'Pulisci Elementi';
 
   @override
   String get cleanConfirmation =>
@@ -515,13 +515,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo può ricordarti quando arriva l\'ora di un elemento con un orario. I promemoria restano su questo dispositivo.';
+      'Pandoo può ricordarti quando arriva l\'ora di una lista con un orario. I promemoria restano su questo dispositivo.';
 
   @override
   String get notificationPermissionAction => 'Attiva le notifiche';
 
   @override
-  String get agendaTitle => 'Oggi e prossimi';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Oggi';
@@ -548,19 +548,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get listDefault => 'Predefinito';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Rosso';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blu verde';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Ambra';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Indaco';
 
   @override
   String get save => 'Salva';

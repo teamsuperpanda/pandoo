@@ -21,7 +21,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get cancel => 'Utzi';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Editatu';
 
   @override
   String get rename => 'Berrizendatu';
@@ -38,7 +38,7 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Artxibatu Osatutako Elementuak';
+  String get cleanCompleted => 'Garbitu Elementuak';
 
   @override
   String get cleanConfirmation =>
@@ -518,13 +518,13 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo-k gogorarazi diezazuke ordua duen elementu bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.';
+      'Pandoo-k gogorarazi diezazuke ordua duen zerrenda bat iristen denean. Gogorarazpenak gailu honetan geratzen dira.';
 
   @override
   String get notificationPermissionAction => 'Aktibatu jakinarazpenak';
 
   @override
-  String get agendaTitle => 'Gaur eta hurrengoak';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Gaur';
@@ -551,16 +551,16 @@ class AppLocalizationsEu extends AppLocalizations {
   String get listDefault => 'Lehenetsia';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Gorria';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Berde-urdina';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Anbar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Arrosa';
 
   @override
   String get listColorIndigo => 'Indigo';

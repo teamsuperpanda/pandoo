@@ -244,7 +244,7 @@
     "addTagsHint": "Add tags, separated by commas",
     "noTagsYet": "No tags yet",
     "notificationPermissionTitle": "Turn on due date reminders",
-    "notificationPermissionMessage": "Pandoo can remind you when an item with a due time is due. Reminders stay on this device.",
+    "notificationPermissionMessage": "Pandoo can remind you when a list with a due time is due. Reminders stay on this device.",
     "notificationPermissionAction": "Turn on notifications",
     "agendaTitle": "Agenda",
     "todayTab": "Today",

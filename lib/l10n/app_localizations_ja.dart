@@ -21,7 +21,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cancel => 'キャンセル';
 
   @override
-  String get edit => 'Edit';
+  String get edit => '編集';
 
   @override
   String get rename => '名前を変更';
@@ -38,7 +38,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => '完了したアイテムをアーカイブ';
+  String get cleanCompleted => 'アイテムを整理';
 
   @override
   String get cleanConfirmation => 'このリストから完了したアイテムをすべてアーカイブしますか？';
@@ -507,13 +507,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      '時刻付きの項目の時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。';
+      '時刻付きのリストの時間になると、Pandoo がお知らせします。リマインダーはこの端末にのみ保存されます。';
 
   @override
   String get notificationPermissionAction => '通知をオンにする';
 
   @override
-  String get agendaTitle => '今日と今後';
+  String get agendaTitle => '予定表';
 
   @override
   String get todayTab => '今日';
@@ -540,19 +540,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get listDefault => 'デフォルト';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => '赤';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => '青緑';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => '琥珀色';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ピンク';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => '藍色';
 
   @override
   String get save => '保存';

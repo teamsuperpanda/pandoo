@@ -21,7 +21,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get cancel => 'Anulează';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Editează';
 
   @override
   String get rename => 'Redenumește';
@@ -38,7 +38,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arhivează Elementele Completate';
+  String get cleanCompleted => 'Curăță Elementele';
 
   @override
   String get cleanConfirmation =>
@@ -519,13 +519,13 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo te poate anunța când sosește ora unui element cu oră. Memento-urile rămân pe acest dispozitiv.';
+      'Pandoo te poate anunța când sosește ora unei liste cu oră. Memento-urile rămân pe acest dispozitiv.';
 
   @override
   String get notificationPermissionAction => 'Activează notificările';
 
   @override
-  String get agendaTitle => 'Astăzi și următoare';
+  String get agendaTitle => 'Agendă';
 
   @override
   String get todayTab => 'Astăzi';
@@ -552,16 +552,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get listDefault => 'Implicit';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Roșu';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Verde-albăstrui';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Chihlimbar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Roz';
 
   @override
   String get listColorIndigo => 'Indigo';

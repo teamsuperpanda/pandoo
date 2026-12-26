@@ -21,7 +21,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cancel => 'منسوخ کریں';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'ترمیم کریں';
 
   @override
   String get rename => 'نام تبدیل کریں';
@@ -38,7 +38,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'مکمل شدہ آئٹمز محفوظ کریں';
+  String get cleanCompleted => 'آئٹمز صاف کریں';
 
   @override
   String get cleanConfirmation => 'اس فہرست سے تمام مکمل شدہ آئٹمز محفوظ کریں؟';
@@ -515,13 +515,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo آپ کو یاد دلا سکتا ہے جب وقت والے کسی آئٹم کا وقت آ جائے۔ یاد دہانیاں اسی ڈیوائس پر رہتی ہیں۔';
+      'Pandoo آپ کو یاد دلا سکتا ہے جب وقت والی کسی فہرست کا وقت آ جائے۔ یاد دہانیاں اسی ڈیوائس پر رہتی ہیں۔';
 
   @override
   String get notificationPermissionAction => 'اطلاعات آن کریں';
 
   @override
-  String get agendaTitle => 'آج اور آنے والے';
+  String get agendaTitle => 'ایجنڈا';
 
   @override
   String get todayTab => 'آج';
@@ -548,19 +548,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get listDefault => 'ڈیفالٹ';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'سرخ';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'نیلگون سبز';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'عنبری';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'گلابی';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'نیل';
 
   @override
   String get save => 'محفوظ کریں';

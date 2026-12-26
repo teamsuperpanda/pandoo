@@ -19,7 +19,7 @@ void main() {
       expect(find.text('Turn on due date reminders'), findsOneWidget);
       expect(
         find.text(
-          'Pandoo can remind you when an item with a due time is due. '
+          'Pandoo can remind you when a list with a due time is due. '
           'Reminders stay on this device.',
         ),
         findsOneWidget,

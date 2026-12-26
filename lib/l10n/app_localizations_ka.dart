@@ -21,7 +21,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get cancel => 'გაუქმება';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'რედაქტირება';
 
   @override
   String get rename => 'გადარქმევა';
@@ -38,7 +38,7 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'დასრულებული ელემენტების დაარქივება';
+  String get cleanCompleted => 'ელემენტების გასუფთავება';
 
   @override
   String get cleanConfirmation =>
@@ -516,13 +516,13 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo შეგახსენებთ, როცა დროის მქონე ელემენტის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.';
+      'Pandoo შეგახსენებთ, როცა დროის მქონე სიის დრო დადგება. შეხსენებები ამ მოწყობილობაზე რჩება.';
 
   @override
   String get notificationPermissionAction => 'შეტყობინებების ჩართვა';
 
   @override
-  String get agendaTitle => 'დღეს და მომავალი';
+  String get agendaTitle => 'დღის წესრიგი';
 
   @override
   String get todayTab => 'დღეს';
@@ -549,19 +549,19 @@ class AppLocalizationsKa extends AppLocalizations {
   String get listDefault => 'ნაგულისხმევი';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'წითელი';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'მოლურჯო-მწვანე';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'ქარვისფერი';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ვარდისფერი';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'ინდიგო';
 
   @override
   String get save => 'შენახვა';

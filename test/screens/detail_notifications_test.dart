@@ -253,10 +253,91 @@ void main() {
       expect(scheduler.scheduled.last.payload, 'pandoo://list/Groceries');
     });
 
-    testWidgets('an item edit does not schedule anything', (tester) async {
-      await mockBox.putList(
-        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+    testWidgets('editing an item updates the list reminder body', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(id: 'milk', text: 'Milk'),
+          TodoItem(id: 'bread', text: 'Bread', order: 1),
+        ],
       );
+      await mockBox.putList(list);
+      await pumpDetail(tester);
+
+      await openItemEditor(tester, 'Milk');
+      await tester.enterText(
+        find.byKey(const Key('editItemField-milk')),
+        'Oat milk',
+      );
+      await tester.tap(find.byTooltip('Save'));
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.last.body, 'Oat milk, Bread');
+    });
+
+    testWidgets('undoing an item edit restores the list reminder body', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(id: 'milk', text: 'Milk'),
+          TodoItem(id: 'bread', text: 'Bread', order: 1),
+        ],
+      );
+      await mockBox.putList(list);
+      await pumpDetail(tester);
+
+      await openItemEditor(tester, 'Milk');
+      await tester.enterText(
+        find.byKey(const Key('editItemField-milk')),
+        'Oat milk',
+      );
+      await tester.tap(find.byTooltip('Save'));
+      await tester.pumpAndSettle();
+      expect(scheduler.scheduled.last.body, 'Oat milk, Bread');
+
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.last.body, 'Milk, Bread');
+    });
+
+    testWidgets('adding a subtask to a timed list arms the reminder', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(id: 'parent', text: 'Clean the flat', isCompleted: true),
+        ],
+      );
+      await mockBox.putList(list);
+      await pumpDetail(tester);
+
+      await tester.tap(find.byKey(const Key('itemMenu-parent')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(PopupMenuItem<String>, 'Add subtask'),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('subtaskField')), 'Kitchen');
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+
+      final notification = scheduler.scheduled.single;
+      expect(notification.id, notificationIdForList(list.id));
+      expect(notification.body, 'Kitchen');
+    });
+
+    testWidgets('an item edit on an undated list schedules nothing', (
+      tester,
+    ) async {
+      final list = MockBox.createMockList(
+        'Shopping',
+        0,
+        items: [TodoItem(text: 'Milk')],
+      );
+      await mockBox.putList(list);
       await pumpDetail(tester);
 
       await openItemEditor(tester, 'Milk');
@@ -266,7 +347,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(scheduler.scheduled, isEmpty);
-      expect(scheduler.cancelled, isEmpty);
+      expect(scheduler.cancelled, [notificationIdForList(list.id)]);
     });
   });
 }

@@ -21,7 +21,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get cancel => 'Ακύρωση';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Επεξεργασία';
 
   @override
   String get rename => 'Μετονομασία';
@@ -38,7 +38,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Αρχειοθέτηση Ολοκληρωμένων Στοιχείων';
+  String get cleanCompleted => 'Καθαρισμός Στοιχείων';
 
   @override
   String get cleanConfirmation =>
@@ -523,13 +523,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Το Pandoo μπορεί να σας υπενθυμίσει όταν φτάνει η ώρα ενός στοιχείου με ώρα. Οι υπενθυμίσεις παραμένουν σε αυτή τη συσκευή.';
+      'Το Pandoo μπορεί να σας υπενθυμίσει όταν φτάνει η προθεσμία μιας λίστας με ώρα. Οι υπενθυμίσεις παραμένουν σε αυτή τη συσκευή.';
 
   @override
   String get notificationPermissionAction => 'Ενεργοποίηση ειδοποιήσεων';
 
   @override
-  String get agendaTitle => 'Σήμερα και επερχόμενα';
+  String get agendaTitle => 'Ατζέντα';
 
   @override
   String get todayTab => 'Σήμερα';
@@ -556,19 +556,19 @@ class AppLocalizationsEl extends AppLocalizations {
   String get listDefault => 'Προεπιλογή';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Κόκκινο';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Πρασινομπλέ';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Κεχριμπαρένιο';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Ροζ';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Ινδικό';
 
   @override
   String get save => 'Αποθήκευση';

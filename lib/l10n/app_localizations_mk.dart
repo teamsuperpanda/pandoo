@@ -21,7 +21,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get cancel => 'Откажи';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Уреди';
 
   @override
   String get rename => 'Преименувај';
@@ -38,7 +38,7 @@ class AppLocalizationsMk extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Архивирај Завршени Ставки';
+  String get cleanCompleted => 'Исчисти Ставки';
 
   @override
   String get cleanConfirmation =>
@@ -519,13 +519,13 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo може да ве потсети кога доаѓа времето на ставка со време. Потсетниците остануваат на овој уред.';
+      'Pandoo може да ве потсети кога доаѓа времето на листа со време. Потсетниците остануваат на овој уред.';
 
   @override
   String get notificationPermissionAction => 'Вклучи известувања';
 
   @override
-  String get agendaTitle => 'Денес и претстојни';
+  String get agendaTitle => 'Дневен ред';
 
   @override
   String get todayTab => 'Денес';
@@ -552,19 +552,19 @@ class AppLocalizationsMk extends AppLocalizations {
   String get listDefault => 'Стандардно';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Црвена';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Синозелена';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Килибарна';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Розова';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Индиго';
 
   @override
   String get save => 'Зачувај';

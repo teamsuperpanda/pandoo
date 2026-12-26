@@ -21,7 +21,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cancel => 'İptal';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Düzenle';
 
   @override
   String get rename => 'Yeniden Adlandır';
@@ -38,7 +38,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Tamamlananları Arşivle';
+  String get cleanCompleted => 'Öğeleri Temizle';
 
   @override
   String get cleanConfirmation =>
@@ -513,13 +513,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo, saati olan bir öğenin zamanı geldiğinde size hatırlatabilir. Hatırlatıcılar bu cihazda kalır.';
+      'Pandoo, saati olan bir listenin zamanı geldiğinde size hatırlatabilir. Hatırlatıcılar bu cihazda kalır.';
 
   @override
   String get notificationPermissionAction => 'Bildirimleri aç';
 
   @override
-  String get agendaTitle => 'Bugün ve yaklaşan';
+  String get agendaTitle => 'Gündem';
 
   @override
   String get todayTab => 'Bugün';
@@ -546,19 +546,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listDefault => 'Varsayılan';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Kırmızı';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Deniz yeşili';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Kehribar';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Pembe';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Çivit mavisi';
 
   @override
   String get save => 'Kaydet';

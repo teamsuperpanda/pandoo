@@ -21,7 +21,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get cancel => 'Annuller';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Rediger';
 
   @override
   String get rename => 'Omdøb';
@@ -38,7 +38,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arkiver Færdige Elementer';
+  String get cleanCompleted => 'Ryd Elementer';
 
   @override
   String get cleanConfirmation =>
@@ -515,13 +515,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo kan minde dig om, når tiden for et element med et klokkeslæt kommer. Påmindelser bliver på denne enhed.';
+      'Pandoo kan minde dig om, når tiden for en liste med et klokkeslæt kommer. Påmindelser bliver på denne enhed.';
 
   @override
   String get notificationPermissionAction => 'Slå notifikationer til';
 
   @override
-  String get agendaTitle => 'I dag og kommende';
+  String get agendaTitle => 'Dagsorden';
 
   @override
   String get todayTab => 'I dag';
@@ -548,16 +548,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get listDefault => 'Standard';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Rød';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blågrøn';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Ravgul';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Lyserød';
 
   @override
   String get listColorIndigo => 'Indigo';

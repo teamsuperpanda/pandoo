@@ -21,7 +21,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get cancel => 'Cancel·lar';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Edita';
 
   @override
   String get rename => 'Canviar Nom';
@@ -38,7 +38,7 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'Arxivar Elements Completats';
+  String get cleanCompleted => 'Netejar elements';
 
   @override
   String get cleanConfirmation =>
@@ -521,13 +521,13 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo et pot recordar quan arriba l\'hora d\'un element amb hora de venciment. Els recordatoris es queden en aquest dispositiu.';
+      'Pandoo et pot recordar quan arriba l\'hora de venciment d\'una llista amb hora. Els recordatoris es queden en aquest dispositiu.';
 
   @override
   String get notificationPermissionAction => 'Activa les notificacions';
 
   @override
-  String get agendaTitle => 'Avui i properes';
+  String get agendaTitle => 'Agenda';
 
   @override
   String get todayTab => 'Avui';
@@ -554,19 +554,19 @@ class AppLocalizationsCa extends AppLocalizations {
   String get listDefault => 'Predeterminat';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'Vermell';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'Blau verd';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'Ambre';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'Rosa';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'Indi';
 
   @override
   String get save => 'Desa';

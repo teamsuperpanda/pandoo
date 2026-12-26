@@ -21,7 +21,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cancel => 'ยกเลิก';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'แก้ไข';
 
   @override
   String get rename => 'เปลี่ยนชื่อ';
@@ -38,7 +38,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get cleanCompleted => 'เก็บถาวรรายการที่เสร็จสิ้น';
+  String get cleanCompleted => 'ทำความสะอาดรายการ';
 
   @override
   String get cleanConfirmation =>
@@ -513,13 +513,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get notificationPermissionMessage =>
-      'Pandoo สามารถเตือนคุณเมื่อถึงเวลาของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
+      'Pandoo สามารถเตือนคุณเมื่อถึงเวลาครบกำหนดของรายการที่มีเวลา การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
 
   @override
   String get notificationPermissionAction => 'เปิดการแจ้งเตือน';
 
   @override
-  String get agendaTitle => 'วันนี้และกำลังจะมาถึง';
+  String get agendaTitle => 'กำหนดการ';
 
   @override
   String get todayTab => 'วันนี้';
@@ -546,19 +546,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get listDefault => 'ค่าเริ่มต้น';
 
   @override
-  String get listColorRed => 'Red';
+  String get listColorRed => 'แดง';
 
   @override
-  String get listColorTeal => 'Teal';
+  String get listColorTeal => 'เขียวน้ำเงิน';
 
   @override
-  String get listColorAmber => 'Amber';
+  String get listColorAmber => 'อำพัน';
 
   @override
-  String get listColorPink => 'Pink';
+  String get listColorPink => 'ชมพู';
 
   @override
-  String get listColorIndigo => 'Indigo';
+  String get listColorIndigo => 'คราม';
 
   @override
   String get save => 'บันทึก';

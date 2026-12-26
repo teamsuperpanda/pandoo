@@ -324,29 +324,40 @@ class _DetailScreenState extends State<DetailScreen> {
                   return const SizedBox.shrink();
                 }
                 final theme = Theme.of(context);
-                final color = dueDateColor(
-                  theme.colorScheme,
-                  due,
+                return DueDateDayBuilder(
+                  dueDate: due,
                   hasTime: list.hasDueTime,
-                );
-                return Padding(
-                  key: const Key('detailListDueDate'),
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Row(
-                    children: [
-                      Icon(ActionIcons.date, size: 18, color: color),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          formatDueDate(context, due, hasTime: list.hasDueTime),
-                          style: TextStyle(
-                            color: color,
-                            fontWeight: FontWeight.w600,
+                  builder: (context, now) {
+                    final color = dueDateColor(
+                      theme.colorScheme,
+                      due,
+                      hasTime: list.hasDueTime,
+                      now: now,
+                    );
+                    return Padding(
+                      key: const Key('detailListDueDate'),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Row(
+                        children: [
+                          Icon(ActionIcons.date, size: 18, color: color),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              formatDueDate(
+                                context,
+                                due,
+                                hasTime: list.hasDueTime,
+                              ),
+                              style: TextStyle(
+                                color: color,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 );
               },
             ),
@@ -1352,6 +1363,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return;
     }
     lightHaptic();
+    await _syncNotification();
   }
 
   Future<bool> _deleteItem(TodoItem item) async {
@@ -1468,6 +1480,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     lightHaptic();
+    await _syncNotification();
     if (!mounted) return false;
     setState(() {});
     final l10n = context.l10n;
@@ -1486,6 +1499,7 @@ class _TodoListViewState extends State<_TodoListView> {
             _showStorageError();
             return;
           }
+          await _syncNotification();
           if (mounted) setState(() {});
         },
       ),

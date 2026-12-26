@@ -597,10 +597,10 @@ class ListsStore {
       (_metaBoxReady && _metaBox.get(_legacyItemRemindersSweepKey) == true);
 
   Future<void> markLegacyItemRemindersSwept() async {
-    _legacyItemRemindersSwept = true;
     if (_metaBoxReady) {
       await _metaBox.put(_legacyItemRemindersSweepKey, true);
     }
+    _legacyItemRemindersSwept = true;
   }
 
   /// Serializes mutations across both repositories, so a list reorder and an
