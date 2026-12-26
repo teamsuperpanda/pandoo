@@ -1126,6 +1126,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return;
     }
     lightHaptic();
+    await _syncNotification();
   }
 
   Future<bool> _setPriority(TodoItem item, ItemPriority priority) async {

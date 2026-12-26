@@ -67,5 +67,83 @@ void main() {
       expect(result?.date, DateTime(2026, 12, 15, 9));
       expect(result?.hasTime, isTrue);
     });
+
+    Future<DueDateSelection?> pickQuickDay(
+      WidgetTester tester, {
+      required String optionKey,
+      required DateTime? dueDate,
+      required bool hasDueTime,
+      required DateTime clock,
+    }) async {
+      DueDateSelection? selection;
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                selection = await showDueDateSheet(
+                  context: context,
+                  dueDate: dueDate,
+                  hasDueTime: hasDueTime,
+                  clock: () => clock,
+                );
+              },
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(Key(optionKey)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key(optionKey)));
+      await tester.pumpAndSettle();
+      return selection;
+    }
+
+    testWidgets('Today with a passed time rolls it to tomorrow', (
+      tester,
+    ) async {
+      final result = await pickQuickDay(
+        tester,
+        optionKey: 'dueSheetToday',
+        dueDate: DateTime(2026, 12, 15, 9),
+        hasDueTime: true,
+        clock: DateTime(2026, 12, 15, 15),
+      );
+
+      expect(result?.date, DateTime(2026, 12, 16, 9));
+      expect(result?.hasTime, isTrue);
+    });
+
+    testWidgets('Today with a future time keeps it', (tester) async {
+      final result = await pickQuickDay(
+        tester,
+        optionKey: 'dueSheetToday',
+        dueDate: DateTime(2026, 12, 15, 9),
+        hasDueTime: true,
+        clock: DateTime(2026, 12, 15, 8),
+      );
+
+      expect(result?.date, DateTime(2026, 12, 15, 9));
+      expect(result?.hasTime, isTrue);
+    });
+
+    testWidgets('a passed time on another day stays on that day', (
+      tester,
+    ) async {
+      final result = await pickQuickDay(
+        tester,
+        optionKey: 'dueSheetTomorrow',
+        dueDate: DateTime(2026, 12, 15, 9),
+        hasDueTime: true,
+        clock: DateTime(2026, 12, 15, 15),
+      );
+
+      expect(result?.date, DateTime(2026, 12, 16, 9));
+      expect(result?.hasTime, isTrue);
+    });
   });
 }

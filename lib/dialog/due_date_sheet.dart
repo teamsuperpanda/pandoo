@@ -55,13 +55,26 @@ class _DueDateSheetState extends State<_DueDateSheet> {
   DateTime _withExistingTime(DateTime day) {
     final current = widget.dueDate?.toLocal();
     if (widget.hasDueTime && current != null) {
-      return DateTime(
+      var candidate = DateTime(
         day.year,
         day.month,
         day.day,
         current.hour,
         current.minute,
       );
+      final now = widget.clock();
+      // A kept time of day can already be past on the chosen day, so roll it
+      // to the next day instead of saving a reminder that can never fire.
+      while (!candidate.isAfter(now)) {
+        candidate = DateTime(
+          candidate.year,
+          candidate.month,
+          candidate.day + 1,
+          current.hour,
+          current.minute,
+        );
+      }
+      return candidate;
     }
     return DateTime(day.year, day.month, day.day);
   }

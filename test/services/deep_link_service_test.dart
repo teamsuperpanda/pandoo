@@ -15,9 +15,11 @@ import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/services/deep_link_service.dart';
+import 'package:pandoo/services/notifications/notification_service.dart';
 import 'package:pandoo/services/settings_service.dart';
 import 'package:pandoo/services/storage_service.dart';
 
+import '../helpers/fake_notification_scheduler.dart';
 import '../helpers/test_helpers.dart';
 import '../widgets/helpers/mock_box.dart';
 
@@ -266,6 +268,70 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('That is not a Pandoo link'), findsOneWidget);
+    });
+
+    testWidgets('completing an item updates a timed list reminder', (
+      tester,
+    ) async {
+      final scheduler = FakeNotificationScheduler();
+      final previous = NotificationService.overrideInstance;
+      NotificationService.overrideInstance = NotificationService.withScheduler(
+        scheduler,
+      );
+      addTearDown(() async {
+        NotificationService.overrideInstance = previous;
+        await scheduler.dispose();
+      });
+      final item = TodoItem(text: 'Milk');
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            item,
+            TodoItem(text: 'Bread'),
+          ],
+          dueDate: DateTime.now().add(const Duration(hours: 2)),
+          hasDueTime: true,
+        ),
+      );
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(
+        buildCompleteItemLink(listName: 'Shopping', itemId: item.id),
+      );
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.single.body, 'Bread');
+    });
+
+    testWidgets('adding an item updates a timed list reminder', (tester) async {
+      final scheduler = FakeNotificationScheduler();
+      final previous = NotificationService.overrideInstance;
+      NotificationService.overrideInstance = NotificationService.withScheduler(
+        scheduler,
+      );
+      addTearDown(() async {
+        NotificationService.overrideInstance = previous;
+        await scheduler.dispose();
+      });
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [TodoItem(text: 'Milk')],
+          dueDate: DateTime.now().add(const Duration(hours: 2)),
+          hasDueTime: true,
+        ),
+      );
+      await tester.pumpWidget(harness());
+
+      await deepLinks.handleUri(
+        Uri.parse('pandoo://list/Shopping/add?text=Eggs'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.single.body, 'Milk, Eggs');
     });
   });
 

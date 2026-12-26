@@ -329,6 +329,34 @@ void main() {
       expect(notification.body, 'Kitchen');
     });
 
+    testWidgets('reordering items updates the reminder body order', (
+      tester,
+    ) async {
+      final list = timedList(
+        items: [
+          TodoItem(id: 'milk', text: 'Milk'),
+          TodoItem(id: 'bread', text: 'Bread', order: 1),
+        ],
+      );
+      await mockBox.putList(list);
+      await service.syncWindow();
+      expect(scheduler.scheduled.single.body, 'Milk, Bread');
+      await pumpDetail(tester);
+
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byKey(const ValueKey('milk')).first),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await gesture.moveBy(const Offset(0, 8));
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.text('Bread')));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.last.body, 'Bread, Milk');
+    });
+
     testWidgets('an item edit on an undated list schedules nothing', (
       tester,
     ) async {
