@@ -30,6 +30,15 @@ void main() {
     expect(StorageService().schemaVersion, currentSchemaVersion);
   });
 
+  test('remembers the legacy item reminder sweep across a reopen', () async {
+    expect(StorageService().legacyItemRemindersSwept, isFalse);
+    await StorageService().markLegacyItemRemindersSwept();
+    await StorageService().close();
+    await StorageService().init(testPath: hiveDir!.path);
+
+    expect(StorageService().legacyItemRemindersSwept, isTrue);
+  });
+
   test(
     'a list due date survives a reopen and the schema advances from 3',
     () async {

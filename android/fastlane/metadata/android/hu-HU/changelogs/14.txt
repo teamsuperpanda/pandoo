@@ -3,5 +3,5 @@
 • Alfeladatok, prioritások, címkék és jegyzetek, valamint Mai és Közelgő nézetek.
 • Kezdőképernyő-widgetek, mélylinkek és Siri-parancsok.
 • Titkosított mentések exportja és importja, valamint CSV-export.
-• Tíz listaszín, archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.
+• Kilenc listaszín, archívum, világos és sötét témák, kiemelőszínek és 75 nyelv.
 A Pandoo ingyenes és nyílt forráskódú, MIT-licenccel.

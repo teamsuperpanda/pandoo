@@ -3,5 +3,5 @@ Yang baru di Pandoo 3.0.0:
 • Sub tugas, prioritas, tag, dan catatan, serta tampilan Hari ini dan Mendatang.
 • Widget layar utama, tautan langsung, dan pintasan Siri.
 • Ekspor dan impor cadangan terenkripsi, serta ekspor CSV.
-• Sepuluh warna daftar, arsip, tema terang dan gelap, warna aksen, dan 75 bahasa.
+• Sembilan warna daftar, arsip, tema terang dan gelap, warna aksen, dan 75 bahasa.
 Pandoo gratis dan sumber terbuka di bawah lisensi MIT.

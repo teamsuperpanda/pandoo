@@ -3,5 +3,5 @@ Novità in Pandoo 3.0.0:
 • Sottotask, priorità, tag e note, più le viste Oggi e In arrivo.
 • Widget della schermata home, link diretti e scorciatoie Siri.
 • Esporta e importa backup cifrati ed esportazione CSV.
-• Dieci colori per le liste, archivio, temi chiaro e scuro, colori d'accento e 75 lingue.
+• Nove colori per le liste, archivio, temi chiaro e scuro, colori d'accento e 75 lingue.
 Pandoo è gratuito e open source con licenza MIT.

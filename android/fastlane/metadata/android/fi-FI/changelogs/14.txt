@@ -3,5 +3,5 @@ Uutta Pandoossa 3.0.0:
 • Alatehtävät, prioriteetit, tunnisteet ja muistiinpanot sekä Tänään- ja Tulevat-näkymät.
 • Kotinäytön widgetit, syvälinkit ja Siri-pikakomennot.
 • Salattujen varmuuskopioiden vienti/tuonti ja CSV-vienti.
-• Kymmenen listaväriä, arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.
+• Yhdeksän listaväriä, arkisto, vaalea ja tumma teema, korostusvärit ja 75 kieltä.
 Pandoo on ilmainen ja avointa lähdekoodia MIT-lisenssillä.

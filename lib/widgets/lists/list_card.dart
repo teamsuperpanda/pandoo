@@ -24,7 +24,6 @@ class ListCard extends StatelessWidget {
     required this.onTap,
     required this.onDelete,
     required this.onRename,
-    required this.index,
     required this.pinned,
     this.completedCount = 0,
     this.archivedCount = 0,
@@ -66,7 +65,6 @@ class ListCard extends StatelessWidget {
 
   /// Opens the list's due-date sheet. Null leaves the menu entry out.
   final VoidCallback? onDueDate;
-  final int index;
   final bool pinned;
 
   /// Reorders this list one slot up or down in the unpinned block. Null when

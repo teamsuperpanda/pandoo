@@ -128,7 +128,6 @@ void main() {
             body: ListCard(
               title: 'Shopping',
               itemCount: 0,
-              index: 0,
               pinned: false,
               onTap: () {},
               onDelete: () {},

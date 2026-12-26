@@ -3,5 +3,5 @@ Noutăți în Pandoo 3.0.0:
 • Subsarcini, priorități, etichete și notițe, plus Azi și Următoare.
 • Widgeturi pe ecran principal, linkuri directe și comenzi rapide Siri.
 • Export și import copii de siguranță criptate și export CSV.
-• Zece culori de listă, arhivă, teme deschise și întunecate, culori de accent și 75 limbi.
+• Nouă culori de listă, arhivă, teme deschise și întunecate, culori de accent și 75 limbi.
 Pandoo este gratuită și open source sub licența MIT.

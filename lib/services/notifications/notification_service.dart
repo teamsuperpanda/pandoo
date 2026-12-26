@@ -94,6 +94,7 @@ class NotificationService {
     final now = _now();
     return list.hasDueTime &&
         dueAt != null &&
+        list.items.any((item) => !item.isCompleted && !item.isArchived) &&
         dueAt.isAfter(now) &&
         !dueAt.isAfter(now.add(reminderWindow));
   }
@@ -119,6 +120,7 @@ class NotificationService {
   /// silently drops pending notifications past that cap.
   Future<void> syncWindow() async {
     try {
+      await _cancelLegacyItemReminders();
       final due = <ListModel>[];
       // Not earned: an earlier edit may have armed a reminder that the list no
       // longer deserves (past, out of range, or its due date cleared), so
@@ -155,6 +157,23 @@ class NotificationService {
       await _scheduler.cancel(id);
     } on Object catch (error) {
       debugPrint('NotificationService cancel failed: $error');
+    }
+  }
+
+  /// A pre-3.0 reminder was scheduled per item, so an upgrade must drop those
+  /// ids once before list reminders take over.
+  Future<void> _cancelLegacyItemReminders() async {
+    final storage = StorageService();
+    if (storage.legacyItemRemindersSwept) return;
+    try {
+      for (final list in storage.getAllLists()) {
+        for (final item in list.items) {
+          await _cancelQuietly(notificationIdForItem(item.id));
+        }
+      }
+      await storage.markLegacyItemRemindersSwept();
+    } on Object catch (error) {
+      debugPrint('NotificationService legacy sweep failed: $error');
     }
   }
 

@@ -2317,6 +2317,63 @@ void main() {
       expect(titles(tester), ['Milk', 'Done']);
     });
 
+    testWidgets('move actions stay inside the completed boundary', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList(
+          'Shopping',
+          0,
+          items: [
+            TodoItem(id: 'open_first', text: 'Open first'),
+            TodoItem(id: 'open_last', text: 'Open last', order: 1),
+            TodoItem(
+              id: 'done_first',
+              text: 'Done first',
+              order: 2,
+              isCompleted: true,
+            ),
+          ],
+        ),
+      );
+      await pumpDetail(tester);
+
+      Semantics handleFor(String id) => tester.widget<Semantics>(
+        find
+            .ancestor(
+              of: find.byKey(Key('dragHandle-$id')),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is Semantics &&
+                    widget.properties.label == 'Drag to reorder',
+              ),
+            )
+            .first,
+      );
+      Set<String?> moveLabels(String id) => {
+        for (final action
+            in handleFor(id).properties.customSemanticsActions?.keys ??
+                const Iterable<CustomSemanticsAction>.empty())
+          action.label,
+      };
+
+      expect(moveLabels('open_first'), {'Move down'});
+      expect(moveLabels('open_last'), {'Move up'});
+      expect(moveLabels('done_first'), isEmpty);
+
+      await tester.tap(find.byKey(const Key('itemMenu-open_last')));
+      await tester.pumpAndSettle();
+      expect(find.text('Move up'), findsOneWidget);
+      expect(find.text('Move down'), findsNothing);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('itemMenu-done_first')));
+      await tester.pumpAndSettle();
+      expect(find.text('Move up'), findsNothing);
+      expect(find.text('Move down'), findsNothing);
+    });
+
     testWidgets('completing a row keeps every manual order', (tester) async {
       await mockBox.putList(
         MockBox.createMockList(

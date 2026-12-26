@@ -15,20 +15,31 @@ Future<DueDateSelection?> showDueDateSheet({
   required BuildContext context,
   required DateTime? dueDate,
   required bool hasDueTime,
+  DateTime Function()? clock,
 }) {
   return showModalBottomSheet<DueDateSelection>(
     context: context,
     showDragHandle: true,
-    builder: (context) =>
-        _DueDateSheet(dueDate: dueDate, hasDueTime: hasDueTime),
+    builder: (context) => _DueDateSheet(
+      dueDate: dueDate,
+      hasDueTime: hasDueTime,
+      clock: clock ?? DateTime.now,
+    ),
   );
 }
 
 class _DueDateSheet extends StatefulWidget {
-  const _DueDateSheet({required this.dueDate, required this.hasDueTime});
+  const _DueDateSheet({
+    required this.dueDate,
+    required this.hasDueTime,
+    required this.clock,
+  });
 
   final DateTime? dueDate;
   final bool hasDueTime;
+
+  /// The clock to read today from; tests pin it, the app uses now.
+  final DateTime Function() clock;
 
   @override
   State<_DueDateSheet> createState() => _DueDateSheetState();
@@ -60,7 +71,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
   }
 
   Future<void> _pickDate() async {
-    final now = DateTime.now();
+    final now = widget.clock();
     final current = widget.dueDate?.toLocal();
     final firstDate = DateTime(now.year - 5);
     final lastDate = DateTime(now.year + 20);
@@ -82,7 +93,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
   }
 
   TimeOfDay _initialTime() {
-    final now = DateTime.now();
+    final now = widget.clock();
     final current = widget.dueDate?.toLocal();
     if (widget.hasDueTime && current != null) {
       return TimeOfDay.fromDateTime(current);
@@ -98,13 +109,32 @@ class _DueDateSheetState extends State<_DueDateSheet> {
     return const TimeOfDay(hour: 9, minute: 0);
   }
 
+  /// The day a picked time lands on. An undated list follows the same
+  /// `now + 1 hour` default as [_initialTime], so a pick after 23:00 lands on
+  /// the next day instead of in the past.
+  DateTime _pickedDay() {
+    final now = widget.clock();
+    final seed = now.add(const Duration(hours: 1));
+    final current = widget.dueDate?.toLocal();
+    final sameDayWithoutTime =
+        !widget.hasDueTime &&
+        current != null &&
+        current.year == now.year &&
+        current.month == now.month &&
+        current.day == now.day;
+    if (current == null || sameDayWithoutTime) {
+      return DateTime(seed.year, seed.month, seed.day);
+    }
+    return DateTime(current.year, current.month, current.day);
+  }
+
   Future<void> _pickTime() async {
     final picked = await showTimePicker(
       context: context,
       initialTime: _initialTime(),
     );
     if (!mounted || picked == null) return;
-    final day = widget.dueDate?.toLocal() ?? DateTime.now();
+    final day = _pickedDay();
     _close(
       DateTime(day.year, day.month, day.day, picked.hour, picked.minute),
       hasTime: true,
@@ -127,7 +157,7 @@ class _DueDateSheetState extends State<_DueDateSheet> {
   }
 
   List<Widget> _quickOptions(MaterialLocalizations material) {
-    final now = DateTime.now();
+    final now = widget.clock();
     final today = DateTime(now.year, now.month, now.day);
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
     final nextWeek = DateTime(now.year, now.month, now.day + 7);

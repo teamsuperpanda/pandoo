@@ -56,12 +56,16 @@ class ListsStore {
   static const String metaBoxName = 'meta';
   static const String _quarantinePathKey = 'quarantine_path';
   static const String _quarantineCountKey = 'quarantine_count';
+  static const String _legacyItemRemindersSweepKey =
+      'legacy_item_reminders_swept';
   static const String _exportFilePrefix = 'pandoo-unreadable';
   late Box<ListModel> listsBox;
   late Box<dynamic> _metaBox;
+  bool _metaBoxReady = false;
   // Set before any box opens, so a reset can find the files after a failed init.
   String? _hivePath;
   final _lock = _AsyncLock();
+  bool _legacyItemRemindersSwept = false;
   int _unreadableRecordCount = 0;
   bool _entireBoxUnreadable = false;
   // Every unexported quarantine copy, oldest first. More than one builds up when
@@ -157,6 +161,8 @@ class ListsStore {
   }) async {
     _unreadableRecordCount = 0;
     _entireBoxUnreadable = false;
+    _legacyItemRemindersSwept = false;
+    _metaBoxReady = false;
     _quarantinePaths.clear();
     _publishUnreadable();
     try {
@@ -177,6 +183,7 @@ class ListsStore {
         await failOpen();
       }
       _metaBox = await Hive.openBox<dynamic>(metaBoxName);
+      _metaBoxReady = true;
       _loadQuarantineState();
       listsBox = await _openListsBox(
         failProbe: failProbe,
@@ -582,6 +589,19 @@ class ListsStore {
   /// The schema version persisted in the meta box, or null before the first
   /// launch has run the migrations.
   int? get schemaVersion => _metaBox.get('schema_version') as int?;
+
+  /// Whether the pre-3.0 per-item reminder ids have been swept from the
+  /// notification backend.
+  bool get legacyItemRemindersSwept =>
+      _legacyItemRemindersSwept ||
+      (_metaBoxReady && _metaBox.get(_legacyItemRemindersSweepKey) == true);
+
+  Future<void> markLegacyItemRemindersSwept() async {
+    _legacyItemRemindersSwept = true;
+    if (_metaBoxReady) {
+      await _metaBox.put(_legacyItemRemindersSweepKey, true);
+    }
+  }
 
   /// Serializes mutations across both repositories, so a list reorder and an
   /// item edit never interleave on the same box.

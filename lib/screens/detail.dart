@@ -438,6 +438,7 @@ class _DetailScreenState extends State<DetailScreen> {
       return false;
     }
     lightHaptic();
+    if (result is StorageSuccess) await NotificationService().syncWindow();
     return result is StorageSuccess;
   }
 
@@ -921,12 +922,16 @@ class _TodoListViewState extends State<_TodoListView> {
       for (final candidate in _items)
         if (candidate.parentId == null) candidate,
     ];
-    final position = topLevel.indexWhere(
+    final siblings = [
+      for (final candidate in topLevel)
+        if (candidate.isCompleted == item.isCompleted) candidate,
+    ];
+    final position = siblings.indexWhere(
       (candidate) => candidate.id == item.id,
     );
-    final previousId = position > 0 ? topLevel[position - 1].id : null;
-    final nextId = position >= 0 && position < topLevel.length - 1
-        ? topLevel[position + 1].id
+    final previousId = position > 0 ? siblings[position - 1].id : null;
+    final nextId = position >= 0 && position < siblings.length - 1
+        ? siblings[position + 1].id
         : null;
     final tile = _TodoItemTile(
       key: item.id == widget.focusItemId ? _focusKey : ValueKey(item.id),
@@ -1374,6 +1379,7 @@ class _TodoListViewState extends State<_TodoListView> {
       return false;
     }
     lightHaptic();
+    await _syncNotification();
     if (!mounted) return false;
     final l10n = context.l10n;
     showAppSnackBar(

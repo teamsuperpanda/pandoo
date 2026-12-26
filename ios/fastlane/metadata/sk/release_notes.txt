@@ -3,5 +3,5 @@ Novinky v Pandoo 3.0.0:
 • Podúlohy, priority, štítky a poznámky, navyše pohľady Dnes a Nadchádzajúce.
 • Widgety na domovskej obrazovke, priame odkazy a skratky Siri.
 • Export a import šifrovaných záloh a export do CSV.
-• Desať farieb zoznamov, archív, svetlý a tmavý motív, farby zvýraznenia a 75 jazykov.
+• Deväť farieb zoznamov, archív, svetlý a tmavý motív, farby zvýraznenia a 75 jazykov.
 Pandoo je zadarmo a open source pod licenciou MIT.

@@ -33,9 +33,10 @@ void main() {
     late FakeNotificationScheduler scheduler;
     late NotificationService service;
 
-    setUp(() {
+    setUp(() async {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      await StorageService().markLegacyItemRemindersSwept();
       scheduler = FakeNotificationScheduler();
       service = NotificationService.withScheduler(scheduler);
       NotificationService.overrideInstance = service;
@@ -101,7 +102,7 @@ void main() {
       expect(notification.body, 'Bread');
     });
 
-    testWidgets('deleting an item leaves the list reminder alone', (
+    testWidgets('deleting an item updates the list reminder body', (
       tester,
     ) async {
       final list = timedList(
@@ -119,7 +120,24 @@ void main() {
       await tester.drag(find.text('Milk'), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
+      expect(scheduler.scheduled.last.body, 'Bread');
       expect(scheduler.cancelled, isEmpty);
+    });
+
+    testWidgets('adding an item updates the list reminder body', (
+      tester,
+    ) async {
+      final list = timedList();
+      await mockBox.putList(list);
+      await service.syncWindow();
+      expect(scheduler.scheduled.single.body, 'Milk');
+      await pumpDetail(tester);
+
+      await tester.enterText(find.byKey(const Key('addItemField')), 'Bread');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(scheduler.scheduled.last.body, 'Milk, Bread');
     });
 
     testWidgets('giving a list a due time schedules its reminder', (

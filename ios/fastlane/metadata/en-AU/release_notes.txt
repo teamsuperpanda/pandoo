@@ -1,7 +1,7 @@
 What's new in 3.0.0:
 Lists and tasks:
 • Multiple lists with pinning, long-press drag reordering, rename and delete.
-• Ten list colours that fill the list card, picked from the card menu.
+• Nine list colours that fill the list card, picked from the card menu.
 • Todo items with check-off, swipe to delete and a manual drag order from a drag handle or long press.
 • Row menus for edit, priority, subtasks, move and delete, with search and clean completed items.
 • Two-pane tablet layout, landscape support and an optional FAB animation.

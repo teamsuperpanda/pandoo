@@ -96,7 +96,6 @@ class ShowListsState extends State<ShowLists> {
                 itemCount: totalItems,
                 completedCount: completedItems,
                 archivedCount: archivedCount,
-                index: index,
                 pinned: list.pinned,
                 onMoveUp: canMoveUp ? () => _move(index, index - 1) : null,
                 onMoveDown: canMoveDown ? () => _move(index, index + 2) : null,

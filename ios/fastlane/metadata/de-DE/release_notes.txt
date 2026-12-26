@@ -3,5 +3,5 @@ Neu in Pandoo 3.0.0:
 • Unteraufgaben, Prioritäten, Tags und Notizen sowie die Ansichten Heute und Anstehend.
 • Startbildschirm-Widgets, direkte Links und Siri-Kurzbefehle.
 • Verschlüsselte Backups exportieren und importieren sowie CSV-Export.
-• Zehn Listenfarben, Archiv, helles und dunkles Design, Akzentfarben und 75 Sprachen.
+• Neun Listenfarben, Archiv, helles und dunkles Design, Akzentfarben und 75 Sprachen.
 Pandoo ist kostenlos und Open Source unter der MIT-Lizenz.

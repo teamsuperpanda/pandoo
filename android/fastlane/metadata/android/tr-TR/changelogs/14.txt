@@ -3,5 +3,5 @@ Pandoo 3.0.0 yenilikleri:
 • Alt görevler, öncelikler, etiketler ve notlar, ayrıca Bugün ve Yaklaşan görünümleri.
 • Ana ekran bileşenleri, doğrudan bağlantılar ve Siri kısayolları.
 • Şifreli yedek dışa/içe aktarma ve CSV dışa aktarma.
-• On liste rengi, arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.
+• Dokuz liste rengi, arşiv, açık ve koyu temalar, vurgu renkleri ve 75 dil.
 Pandoo ücretsizdir ve MIT lisansıyla açık kaynaktır.

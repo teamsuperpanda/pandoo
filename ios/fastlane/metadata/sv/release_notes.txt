@@ -3,5 +3,5 @@ Nyheter i Pandoo 3.0.0:
 • Underuppgifter, prioriteter, taggar och anteckningar, plus vyerna Idag och Kommande.
 • Hemskärmswidgetar, direktlänkar och Siri-kommandon.
 • Exportera och importera krypterade säkerhetskopior samt CSV-export.
-• Tio listfärger, arkiv, ljust och mörkt tema, accentfärger och 75 språk.
+• Nio listfärger, arkiv, ljust och mörkt tema, accentfärger och 75 språk.
 Pandoo är gratis och öppen källkod under MIT-licensen.

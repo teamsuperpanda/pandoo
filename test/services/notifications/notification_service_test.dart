@@ -101,9 +101,10 @@ void main() {
   group('syncWindow', () {
     late MockBox mockBox;
 
-    setUp(() {
+    setUp(() async {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      await StorageService().markLegacyItemRemindersSwept();
     });
 
     ListModel dueAt(String name, DateTime due) => ListModel(
@@ -156,6 +157,30 @@ void main() {
       await service.syncWindow();
 
       expect(scheduler.scheduled.single.body, 'Milk, Jam');
+    });
+
+    test('a timed list with no open items gets no reminder', () async {
+      final empty = timedList(name: 'Empty', items: []);
+      final finished = timedList(
+        name: 'Finished',
+        items: [
+          TodoItem(text: 'Done', isCompleted: true),
+          TodoItem(text: 'Old', isArchived: true),
+        ],
+      );
+      await mockBox.putList(empty);
+      await mockBox.putList(finished);
+
+      await service.syncWindow();
+
+      expect(scheduler.scheduled, isEmpty);
+      expect(
+        scheduler.cancelled,
+        unorderedEquals([
+          notificationIdForList(empty.id),
+          notificationIdForList(finished.id),
+        ]),
+      );
     });
 
     test('a list with only a date and no time gets no reminder', () async {
@@ -332,6 +357,27 @@ void main() {
       expect(scheduler.exactChecks, 1);
       expect(scheduler.scheduledExact, [true, true, true]);
     });
+
+    test(
+      'a pre-3.0 item reminder is cancelled once before list reminders',
+      () async {
+        final item = TodoItem(id: 'legacy_item', text: 'Milk');
+        final list = timedList(items: [item]);
+        final freshBox = MockBox();
+        StorageService.setTestInstance(freshBox);
+        await freshBox.putList(list);
+
+        await service.syncWindow();
+
+        expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+        expect(scheduler.scheduled.single.id, notificationIdForList(list.id));
+        scheduler.cancelled.clear();
+
+        await service.syncWindow();
+
+        expect(scheduler.cancelled, isEmpty);
+      },
+    );
 
     test('a list that predates reminders gets one on the sweep', () async {
       final list = timedList();

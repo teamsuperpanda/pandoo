@@ -39,6 +39,11 @@ class StorageService {
 
   int? get schemaVersion => _store.schemaVersion;
 
+  bool get legacyItemRemindersSwept => _store.legacyItemRemindersSwept;
+
+  Future<void> markLegacyItemRemindersSwept() =>
+      _store.markLegacyItemRemindersSwept();
+
   Future<String?> exportUnreadableRawData() => _store.exportUnreadableRawData();
 
   Future<void> markUnreadableExported() => _store.markUnreadableExported();

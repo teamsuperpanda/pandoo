@@ -35,9 +35,15 @@ class DueNotification {
 ///
 /// `String.hashCode` is not stable between process runs, so a cancel after a
 /// restart would miss the reminder it scheduled. FNV-1a is.
-int notificationIdForList(String listId) {
+int notificationIdForList(String listId) => _notificationId(listId);
+
+/// The id a pre-3.0 install used for an item reminder. Kept so an upgrade can
+/// cancel reminders that are still pending under the old id.
+int notificationIdForItem(String itemId) => _notificationId(itemId);
+
+int _notificationId(String id) {
   var hash = 0x811c9dc5;
-  for (final unit in listId.codeUnits) {
+  for (final unit in id.codeUnits) {
     hash ^= unit;
     hash = (hash * 0x01000193) & 0xFFFFFFFF;
   }

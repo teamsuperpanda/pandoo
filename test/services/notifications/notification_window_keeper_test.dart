@@ -17,9 +17,10 @@ void main() {
     late NotificationService service;
     late ListModel list;
 
-    setUp(() {
+    setUp(() async {
       mockBox = MockBox();
       StorageService.setTestInstance(mockBox);
+      await StorageService().markLegacyItemRemindersSwept();
       scheduler = FakeNotificationScheduler();
       service = NotificationService.withScheduler(scheduler);
       list = MockBox.createMockList(
