@@ -200,7 +200,7 @@
     "backupSavedTitle": "نسخه پشتیبان ذخیره شد",
     "backupSavedMessage": "در {path} ذخیره شد",
     "backupFailedMessage": "نوشتن نسخه پشتیبان ممکن نشد. دوباره تلاش کنید.",
-    "emptyHomeTitle": "هنوز فهرستی وجود ندارد",
+    "emptyHomeTitle": "هنوز فهرستی وجود ندارد...",
     "emptyHomeBody": "برای شروع یک فهرست بسازید.",
     "emptyListTitle": "هنوز چیزی اینجا نیست",
     "emptyListCta": "افزودن مورد",

@@ -200,7 +200,7 @@
     "backupSavedTitle": "Còpia de seguretat desada",
     "backupSavedMessage": "Desat a {path}",
     "backupFailedMessage": "No s'ha pogut escriure la còpia de seguretat. Torna-ho a provar.",
-    "emptyHomeTitle": "Encara no hi ha llistes",
+    "emptyHomeTitle": "Encara no hi ha llistes...",
     "emptyHomeBody": "Crea una llista per començar.",
     "emptyListTitle": "Encara no hi ha res",
     "emptyListCta": "Afegeix un element",

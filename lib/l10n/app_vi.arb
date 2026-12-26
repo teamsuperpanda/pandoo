@@ -200,7 +200,7 @@
     "backupSavedTitle": "Đã lưu bản sao lưu",
     "backupSavedMessage": "Đã lưu vào {path}",
     "backupFailedMessage": "Không thể ghi bản sao lưu. Thử lại.",
-    "emptyHomeTitle": "Chưa có danh sách nào",
+    "emptyHomeTitle": "Chưa có danh sách nào...",
     "emptyHomeBody": "Tạo một danh sách để bắt đầu.",
     "emptyListTitle": "Chưa có gì ở đây",
     "emptyListCta": "Thêm mục",

@@ -200,7 +200,7 @@
     "backupSavedTitle": "Сақтық көшірме сақталды",
     "backupSavedMessage": "{path} жеріне сақталды",
     "backupFailedMessage": "Сақтық көшірмені жазу мүмкін болмады. Қайталап көріңіз.",
-    "emptyHomeTitle": "Әзірге тізімдер жоқ",
+    "emptyHomeTitle": "Әзірге тізімдер жоқ...",
     "emptyHomeBody": "Бастау үшін тізім жасаңыз.",
     "emptyListTitle": "Мұнда әзірге ештеңе жоқ",
     "emptyListCta": "Элемент қосу",

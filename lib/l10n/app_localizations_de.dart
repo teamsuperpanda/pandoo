@@ -437,7 +437,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sampleListAdded => 'Beispielliste hinzugefügt';
 
   @override
-  String get emptyHomeTitle => 'Noch keine Listen';
+  String get emptyHomeTitle => 'Noch keine Listen...';
 
   @override
   String get emptyHomeBody => 'Erstelle eine Liste, um loszulegen.';

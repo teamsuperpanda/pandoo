@@ -432,7 +432,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sampleListAdded => 'नमूना सूची जोड़ी गई';
 
   @override
-  String get emptyHomeTitle => 'अभी कोई सूची नहीं';
+  String get emptyHomeTitle => 'अभी कोई सूची नहीं...';
 
   @override
   String get emptyHomeBody => 'शुरू करने के लिए एक सूची बनाएं।';

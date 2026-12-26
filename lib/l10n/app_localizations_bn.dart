@@ -432,7 +432,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get sampleListAdded => 'নমুনা তালিকা যোগ করা হয়েছে';
 
   @override
-  String get emptyHomeTitle => 'এখনও কোনো তালিকা নেই';
+  String get emptyHomeTitle => 'এখনও কোনো তালিকা নেই...';
 
   @override
   String get emptyHomeBody => 'শুরু করতে একটি তালিকা তৈরি করুন।';

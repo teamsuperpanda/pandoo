@@ -433,7 +433,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get sampleListAdded => 'နမူနာစာရင်း ထည့်ပြီးပါပြီ';
 
   @override
-  String get emptyHomeTitle => 'စာရင်း မရှိသေးပါ';
+  String get emptyHomeTitle => 'စာရင်း မရှိသေးပါ...';
 
   @override
   String get emptyHomeBody => 'စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။';

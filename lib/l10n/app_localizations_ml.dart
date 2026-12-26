@@ -432,7 +432,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get sampleListAdded => 'മാതൃകാ ലിസ്റ്റ് ചേർത്തു';
 
   @override
-  String get emptyHomeTitle => 'ഇതുവരെ ലിസ്റ്റുകളില്ല';
+  String get emptyHomeTitle => 'ഇതുവരെ ലിസ്റ്റുകളില്ല...';
 
   @override
   String get emptyHomeBody => 'ആരംഭിക്കാൻ ഒരു ലിസ്റ്റ് സൃഷ്ടിക്കുക.';

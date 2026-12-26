@@ -428,7 +428,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sampleListAdded => 'تمت إضافة القائمة النموذجية';
 
   @override
-  String get emptyHomeTitle => 'لا توجد قوائم بعد';
+  String get emptyHomeTitle => 'لا توجد قوائم بعد...';
 
   @override
   String get emptyHomeBody => 'أنشئ قائمة للبدء.';

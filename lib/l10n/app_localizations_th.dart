@@ -429,7 +429,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sampleListAdded => 'เพิ่มรายการตัวอย่างแล้ว';
 
   @override
-  String get emptyHomeTitle => 'ยังไม่มีรายการ';
+  String get emptyHomeTitle => 'ยังไม่มีรายการ...';
 
   @override
   String get emptyHomeBody => 'สร้างรายการเพื่อเริ่มต้น';

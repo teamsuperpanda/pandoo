@@ -200,7 +200,7 @@
     "backupSavedTitle": "Back-up opgeslagen",
     "backupSavedMessage": "Opgeslagen in {path}",
     "backupFailedMessage": "De back-up kon niet worden geschreven. Probeer het opnieuw.",
-    "emptyHomeTitle": "Nog geen lijsten",
+    "emptyHomeTitle": "Nog geen lijsten...",
     "emptyHomeBody": "Maak een lijst om te beginnen.",
     "emptyListTitle": "Nog niets hier",
     "emptyListCta": "Item toevoegen",

@@ -432,7 +432,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get sampleListAdded => 'Жишээ жагсаалт нэмэгдлээ';
 
   @override
-  String get emptyHomeTitle => 'Одоогоор жагсаалт байхгүй';
+  String get emptyHomeTitle => 'Одоогоор жагсаалт байхгүй...';
 
   @override
   String get emptyHomeBody => 'Эхлэхийн тулд жагсаалт үүсгэнэ үү.';

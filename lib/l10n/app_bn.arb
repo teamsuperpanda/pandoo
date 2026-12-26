@@ -200,7 +200,7 @@
     "backupSavedTitle": "ব্যাকআপ সংরক্ষিত হয়েছে",
     "backupSavedMessage": "{path}-এ সংরক্ষণ করা হয়েছে",
     "backupFailedMessage": "ব্যাকআপ লেখা যায়নি। আবার চেষ্টা করুন।",
-    "emptyHomeTitle": "এখনও কোনো তালিকা নেই",
+    "emptyHomeTitle": "এখনও কোনো তালিকা নেই...",
     "emptyHomeBody": "শুরু করতে একটি তালিকা তৈরি করুন।",
     "emptyListTitle": "এখানে এখনও কিছু নেই",
     "emptyListCta": "আইটেম যোগ করুন",

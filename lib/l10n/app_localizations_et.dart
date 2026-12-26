@@ -434,7 +434,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sampleListAdded => 'Näidisloend lisatud';
 
   @override
-  String get emptyHomeTitle => 'Loendeid veel pole';
+  String get emptyHomeTitle => 'Loendeid veel pole...';
 
   @override
   String get emptyHomeBody => 'Alustamiseks loo loend.';

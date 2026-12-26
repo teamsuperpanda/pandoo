@@ -432,7 +432,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sampleListAdded => 'Mintalista hozzáadva';
 
   @override
-  String get emptyHomeTitle => 'Még nincsenek listák';
+  String get emptyHomeTitle => 'Még nincsenek listák...';
 
   @override
   String get emptyHomeBody => 'Kezdéshez hozz létre egy listát.';

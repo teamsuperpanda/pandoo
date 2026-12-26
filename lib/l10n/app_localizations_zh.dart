@@ -420,7 +420,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sampleListAdded => '已添加示例列表';
 
   @override
-  String get emptyHomeTitle => '还没有列表';
+  String get emptyHomeTitle => '还没有列表...';
 
   @override
   String get emptyHomeBody => '创建一个列表即可开始。';
@@ -1089,7 +1089,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get sampleListAdded => '已添加示例列表';
 
   @override
-  String get emptyHomeTitle => '还没有列表';
+  String get emptyHomeTitle => '还没有列表...';
 
   @override
   String get emptyHomeBody => '创建一个列表即可开始。';
@@ -1758,7 +1758,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get sampleListAdded => '已新增範例清單';
 
   @override
-  String get emptyHomeTitle => '還沒有清單';
+  String get emptyHomeTitle => '還沒有清單...';
 
   @override
   String get emptyHomeBody => '建立清單即可開始。';
@@ -2427,7 +2427,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get sampleListAdded => '已新增範例清單';
 
   @override
-  String get emptyHomeTitle => '還沒有清單';
+  String get emptyHomeTitle => '還沒有清單...';
 
   @override
   String get emptyHomeBody => '建立清單即可開始。';

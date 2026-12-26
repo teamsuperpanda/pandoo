@@ -200,7 +200,7 @@
     "backupSavedTitle": "Kopja rezervë u ruajt",
     "backupSavedMessage": "U ruajt në {path}",
     "backupFailedMessage": "Kopja rezervë nuk u shkrua. Provo përsëri.",
-    "emptyHomeTitle": "Ende nuk ka lista",
+    "emptyHomeTitle": "Ende nuk ka lista...",
     "emptyHomeBody": "Krijo një listë për të filluar.",
     "emptyListTitle": "Ende nuk ka asgjë këtu",
     "emptyListCta": "Shto një artikull",

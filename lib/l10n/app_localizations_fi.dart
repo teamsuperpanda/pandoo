@@ -433,7 +433,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sampleListAdded => 'Esimerkkilista lisätty';
 
   @override
-  String get emptyHomeTitle => 'Ei vielä listoja';
+  String get emptyHomeTitle => 'Ei vielä listoja...';
 
   @override
   String get emptyHomeBody => 'Aloita luomalla lista.';

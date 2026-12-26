@@ -431,7 +431,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sampleListAdded => 'نمونہ فہرست شامل کر دی گئی';
 
   @override
-  String get emptyHomeTitle => 'ابھی کوئی فہرست نہیں';
+  String get emptyHomeTitle => 'ابھی کوئی فہرست نہیں...';
 
   @override
   String get emptyHomeBody => 'شروع کرنے کے لیے ایک فہرست بنائیں۔';

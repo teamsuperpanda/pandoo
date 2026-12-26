@@ -200,7 +200,7 @@
     "backupSavedTitle": "Biztonsági másolat mentve",
     "backupSavedMessage": "Mentve: {path}",
     "backupFailedMessage": "Nem sikerült írni a biztonsági másolatot. Próbáld újra.",
-    "emptyHomeTitle": "Még nincsenek listák",
+    "emptyHomeTitle": "Még nincsenek listák...",
     "emptyHomeBody": "Kezdéshez hozz létre egy listát.",
     "emptyListTitle": "Itt még nincs semmi",
     "emptyListCta": "Elem hozzáadása",

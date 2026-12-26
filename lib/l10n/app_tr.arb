@@ -200,7 +200,7 @@
     "backupSavedTitle": "Yedek kaydedildi",
     "backupSavedMessage": "{path} konumuna kaydedildi",
     "backupFailedMessage": "Yedek yazılamadı. Tekrar deneyin.",
-    "emptyHomeTitle": "Henüz liste yok",
+    "emptyHomeTitle": "Henüz liste yok...",
     "emptyHomeBody": "Başlamak için bir liste oluşturun.",
     "emptyListTitle": "Burada henüz bir şey yok",
     "emptyListCta": "Öğe ekle",

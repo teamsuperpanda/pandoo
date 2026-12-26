@@ -435,7 +435,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sampleListAdded => 'Voorbeeldlijst toegevoegd';
 
   @override
-  String get emptyHomeTitle => 'Nog geen lijsten';
+  String get emptyHomeTitle => 'Nog geen lijsten...';
 
   @override
   String get emptyHomeBody => 'Maak een lijst om te beginnen.';

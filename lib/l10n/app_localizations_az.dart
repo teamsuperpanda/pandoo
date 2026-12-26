@@ -433,7 +433,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sampleListAdded => 'Nümunə siyahı əlavə olundu';
 
   @override
-  String get emptyHomeTitle => 'Hələ siyahı yoxdur';
+  String get emptyHomeTitle => 'Hələ siyahı yoxdur...';
 
   @override
   String get emptyHomeBody => 'Başlamaq üçün bir siyahı yaradın.';

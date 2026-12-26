@@ -200,7 +200,7 @@
     "backupSavedTitle": "Na-save ang backup",
     "backupSavedMessage": "Na-save sa {path}",
     "backupFailedMessage": "Hindi maisulat ang backup. Subukan muli.",
-    "emptyHomeTitle": "Wala pang listahan",
+    "emptyHomeTitle": "Wala pang listahan...",
     "emptyHomeBody": "Gumawa ng listahan para makapagsimula.",
     "emptyListTitle": "Wala pa rito",
     "emptyListCta": "Magdagdag ng item",

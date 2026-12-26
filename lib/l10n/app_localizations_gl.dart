@@ -433,7 +433,7 @@ class AppLocalizationsGl extends AppLocalizations {
   String get sampleListAdded => 'Lista de exemplo engadida';
 
   @override
-  String get emptyHomeTitle => 'Aínda non hai listas';
+  String get emptyHomeTitle => 'Aínda non hai listas...';
 
   @override
   String get emptyHomeBody => 'Crea unha lista para comezar.';

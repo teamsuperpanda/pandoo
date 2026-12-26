@@ -200,7 +200,7 @@
     "backupSavedTitle": "სარეზერვო ასლი შენახულია",
     "backupSavedMessage": "შენახულია: {path}",
     "backupFailedMessage": "სარეზერვო ასლის ჩაწერა ვერ მოხერხდა. სცადეთ ხელახლა.",
-    "emptyHomeTitle": "სიები ჯერ არ არის",
+    "emptyHomeTitle": "სიები ჯერ არ არის...",
     "emptyHomeBody": "დასაწყებად შექმენით სია.",
     "emptyListTitle": "აქ ჯერ არაფერია",
     "emptyListCta": "ელემენტის დამატება",

@@ -433,7 +433,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get sampleListAdded => 'Pridaný ukážkový zoznam';
 
   @override
-  String get emptyHomeTitle => 'Zatiaľ žiadne zoznamy';
+  String get emptyHomeTitle => 'Zatiaľ žiadne zoznamy...';
 
   @override
   String get emptyHomeBody => 'Začnite vytvorením zoznamu.';

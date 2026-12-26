@@ -434,7 +434,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get sampleListAdded => 'Прыкладны спіс дададзены';
 
   @override
-  String get emptyHomeTitle => 'Спісаў пакуль няма';
+  String get emptyHomeTitle => 'Спісаў пакуль няма...';
 
   @override
   String get emptyHomeBody => 'Стварыце спіс, каб пачаць.';

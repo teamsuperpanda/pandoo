@@ -438,7 +438,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get sampleListAdded => 'Προστέθηκε λίστα δείγμα';
 
   @override
-  String get emptyHomeTitle => 'Δεν υπάρχουν λίστες ακόμη';
+  String get emptyHomeTitle => 'Δεν υπάρχουν λίστες ακόμη...';
 
   @override
   String get emptyHomeBody => 'Δημιουργήστε μια λίστα για να ξεκινήσετε.';

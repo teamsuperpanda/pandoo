@@ -200,7 +200,7 @@
     "backupSavedTitle": "Backup salvato",
     "backupSavedMessage": "Salvato in {path}",
     "backupFailedMessage": "Impossibile scrivere il backup. Riprova.",
-    "emptyHomeTitle": "Ancora nessuna lista",
+    "emptyHomeTitle": "Ancora nessuna lista...",
     "emptyHomeBody": "Crea una lista per iniziare.",
     "emptyListTitle": "Ancora niente qui",
     "emptyListCta": "Aggiungi un elemento",

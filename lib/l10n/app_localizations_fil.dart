@@ -431,7 +431,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get sampleListAdded => 'Naidagdag ang halimbawang listahan';
 
   @override
-  String get emptyHomeTitle => 'Wala pang listahan';
+  String get emptyHomeTitle => 'Wala pang listahan...';
 
   @override
   String get emptyHomeBody => 'Gumawa ng listahan para makapagsimula.';

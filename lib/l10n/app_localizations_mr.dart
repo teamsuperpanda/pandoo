@@ -432,7 +432,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get sampleListAdded => 'नमुना यादी जोडली';
 
   @override
-  String get emptyHomeTitle => 'अजून याद्या नाहीत';
+  String get emptyHomeTitle => 'अजून याद्या नाहीत...';
 
   @override
   String get emptyHomeBody => 'सुरुवात करण्यासाठी एक यादी तयार करा.';

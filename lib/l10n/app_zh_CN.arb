@@ -200,7 +200,7 @@
     "backupSavedTitle": "备份已保存",
     "backupSavedMessage": "已保存至 {path}",
     "backupFailedMessage": "无法写入备份。请重试。",
-    "emptyHomeTitle": "还没有列表",
+    "emptyHomeTitle": "还没有列表...",
     "emptyHomeBody": "创建一个列表即可开始。",
     "emptyListTitle": "这里还没有内容",
     "emptyListCta": "添加项目",

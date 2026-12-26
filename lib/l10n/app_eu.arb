@@ -200,7 +200,7 @@
     "backupSavedTitle": "Babeskopia gorde da",
     "backupSavedMessage": "Hona gorde da: {path}",
     "backupFailedMessage": "Ezin izan da babeskopia idatzi. Saiatu berriro.",
-    "emptyHomeTitle": "Oraindik ez dago zerrendarik",
+    "emptyHomeTitle": "Oraindik ez dago zerrendarik...",
     "emptyHomeBody": "Sortu zerrenda bat hasteko.",
     "emptyListTitle": "Oraindik ez dago ezer hemen",
     "emptyListCta": "Gehitu elementu bat",

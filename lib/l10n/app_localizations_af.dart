@@ -434,7 +434,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get sampleListAdded => 'Voorbeeldlys bygevoeg';
 
   @override
-  String get emptyHomeTitle => 'Nog geen lyste nie';
+  String get emptyHomeTitle => 'Nog geen lyste nie...';
 
   @override
   String get emptyHomeBody => 'Skep \'n lys om te begin.';

@@ -200,7 +200,7 @@
     "backupSavedTitle": "बॅकअप जतन केला",
     "backupSavedMessage": "{path} मध्ये जतन केले",
     "backupFailedMessage": "बॅकअप लिहिता आला नाही. पुन्हा प्रयत्न करा.",
-    "emptyHomeTitle": "अजून याद्या नाहीत",
+    "emptyHomeTitle": "अजून याद्या नाहीत...",
     "emptyHomeBody": "सुरुवात करण्यासाठी एक यादी तयार करा.",
     "emptyListTitle": "अजून येथे काहीही नाही",
     "emptyListCta": "आयटम जोडा",

@@ -434,7 +434,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sampleListAdded => 'Lista exemplu a fost adăugată';
 
   @override
-  String get emptyHomeTitle => 'Încă nu există liste';
+  String get emptyHomeTitle => 'Încă nu există liste...';
 
   @override
   String get emptyHomeBody => 'Creează o listă pentru a începe.';

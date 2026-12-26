@@ -127,7 +127,7 @@ void main() {
 
       await _pumpPhone(tester, const HomeScreen());
 
-      expect(find.text('No lists yet'), findsOneWidget);
+      expect(find.text('No lists yet...'), findsOneWidget);
       _expectNoOverflow(tester, 'home empty');
     });
 

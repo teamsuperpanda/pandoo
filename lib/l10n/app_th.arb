@@ -200,7 +200,7 @@
     "backupSavedTitle": "บันทึกข้อมูลสำรองแล้ว",
     "backupSavedMessage": "บันทึกไปที่ {path} แล้ว",
     "backupFailedMessage": "ไม่สามารถเขียนข้อมูลสำรองได้ ลองอีกครั้ง",
-    "emptyHomeTitle": "ยังไม่มีรายการ",
+    "emptyHomeTitle": "ยังไม่มีรายการ...",
     "emptyHomeBody": "สร้างรายการเพื่อเริ่มต้น",
     "emptyListTitle": "ยังไม่มีรายการย่อยที่นี่",
     "emptyListCta": "เพิ่มรายการย่อย",

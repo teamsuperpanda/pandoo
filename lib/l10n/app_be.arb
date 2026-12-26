@@ -200,7 +200,7 @@
     "backupSavedTitle": "Рэзервовая копія захавана",
     "backupSavedMessage": "Захавана ў {path}",
     "backupFailedMessage": "Не ўдалося запісаць рэзервовую копію. Паспрабуйце яшчэ раз.",
-    "emptyHomeTitle": "Спісаў пакуль няма",
+    "emptyHomeTitle": "Спісаў пакуль няма...",
     "emptyHomeBody": "Стварыце спіс, каб пачаць.",
     "emptyListTitle": "Тут пакуль нічога няма",
     "emptyListCta": "Дадаць элемент",

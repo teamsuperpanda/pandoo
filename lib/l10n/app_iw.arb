@@ -199,7 +199,7 @@
     "backupSavedTitle": "הגיבוי נשמר",
     "backupSavedMessage": "נשמר אל {path}",
     "backupFailedMessage": "לא ניתן היה לכתוב את הגיבוי. נסה שוב.",
-    "emptyHomeTitle": "אין עדיין רשימות",
+    "emptyHomeTitle": "אין עדיין רשימות...",
     "emptyHomeBody": "צור רשימה כדי להתחיל.",
     "emptyListTitle": "אין כאן כלום עדיין",
     "emptyListCta": "הוסף פריט",

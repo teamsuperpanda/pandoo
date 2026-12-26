@@ -200,7 +200,7 @@
     "backupSavedTitle": "Резервната копија е зачувана",
     "backupSavedMessage": "Зачувано во {path}",
     "backupFailedMessage": "Резервната копија не можеше да се запише. Обидете се повторно.",
-    "emptyHomeTitle": "Сè уште нема листи",
+    "emptyHomeTitle": "Сè уште нема листи...",
     "emptyHomeBody": "Создајте листа за да започнете.",
     "emptyListTitle": "Овде сè уште нема ништо",
     "emptyListCta": "Додај ставка",

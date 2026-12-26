@@ -200,7 +200,7 @@
     "backupSavedTitle": "Copie de siguranță salvată",
     "backupSavedMessage": "Salvat în {path}",
     "backupFailedMessage": "Copia de siguranță nu a putut fi scrisă. Încearcă din nou.",
-    "emptyHomeTitle": "Încă nu există liste",
+    "emptyHomeTitle": "Încă nu există liste...",
     "emptyHomeBody": "Creează o listă pentru a începe.",
     "emptyListTitle": "Încă nu e nimic aici",
     "emptyListCta": "Adaugă un element",

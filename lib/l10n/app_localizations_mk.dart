@@ -435,7 +435,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get sampleListAdded => 'Додадена е пример-листа';
 
   @override
-  String get emptyHomeTitle => 'Сè уште нема листи';
+  String get emptyHomeTitle => 'Сè уште нема листи...';
 
   @override
   String get emptyHomeBody => 'Создајте листа за да започнете.';

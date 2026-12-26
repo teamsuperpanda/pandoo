@@ -430,7 +430,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get sampleListAdded => 'Eksempelliste tilføjet';
 
   @override
-  String get emptyHomeTitle => 'Ingen lister endnu';
+  String get emptyHomeTitle => 'Ingen lister endnu...';
 
   @override
   String get emptyHomeBody => 'Opret en liste for at komme i gang.';

@@ -200,7 +200,7 @@
     "backupSavedTitle": "Dublējums saglabāts",
     "backupSavedMessage": "Saglabāts: {path}",
     "backupFailedMessage": "Neizdevās ierakstīt dublējumu. Mēģiniet vēlreiz.",
-    "emptyHomeTitle": "Sarakstu vēl nav",
+    "emptyHomeTitle": "Sarakstu vēl nav...",
     "emptyHomeBody": "Sāciet, izveidojot sarakstu.",
     "emptyListTitle": "Šeit vēl nekas nav",
     "emptyListCta": "Pievienot vienumu",

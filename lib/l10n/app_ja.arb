@@ -200,7 +200,7 @@
     "backupSavedTitle": "バックアップを保存しました",
     "backupSavedMessage": "{path} に保存しました",
     "backupFailedMessage": "バックアップを書き込めませんでした。もう一度お試しください。",
-    "emptyHomeTitle": "リストはまだありません",
+    "emptyHomeTitle": "リストはまだありません...",
     "emptyHomeBody": "リストを作成して始めましょう。",
     "emptyListTitle": "まだ何もありません",
     "emptyListCta": "アイテムを追加",

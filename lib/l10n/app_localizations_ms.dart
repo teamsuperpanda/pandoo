@@ -430,7 +430,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get sampleListAdded => 'Senarai contoh ditambah';
 
   @override
-  String get emptyHomeTitle => 'Belum ada senarai';
+  String get emptyHomeTitle => 'Belum ada senarai...';
 
   @override
   String get emptyHomeBody => 'Cipta senarai untuk bermula.';

@@ -200,7 +200,7 @@
     "backupSavedTitle": "Պահուստային պատճենը պահվեց",
     "backupSavedMessage": "Պահվեց {path}-ում",
     "backupFailedMessage": "Չհաջողվեց գրել պահուստային պատճենը։ Փորձեք կրկին։",
-    "emptyHomeTitle": "Դեռ ցուցակներ չկան",
+    "emptyHomeTitle": "Դեռ ցուցակներ չկան...",
     "emptyHomeBody": "Սկսելու համար ստեղծեք ցուցակ։",
     "emptyListTitle": "Այստեղ դեռ ոչինչ չկա",
     "emptyListCta": "Ավելացնել տարր",

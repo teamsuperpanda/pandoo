@@ -432,7 +432,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get sampleListAdded => 'Додано приклад списку';
 
   @override
-  String get emptyHomeTitle => 'Списків ще немає';
+  String get emptyHomeTitle => 'Списків ще немає...';
 
   @override
   String get emptyHomeBody => 'Створіть список, щоб почати.';

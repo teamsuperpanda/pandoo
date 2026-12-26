@@ -200,7 +200,7 @@
     "backupSavedTitle": "Ehtiyat nüsxə saxlandı",
     "backupSavedMessage": "{path} ünvanına saxlandı",
     "backupFailedMessage": "Ehtiyat nüsxə yazıla bilmədi. Yenidən cəhd edin.",
-    "emptyHomeTitle": "Hələ siyahı yoxdur",
+    "emptyHomeTitle": "Hələ siyahı yoxdur...",
     "emptyHomeBody": "Başlamaq üçün bir siyahı yaradın.",
     "emptyListTitle": "Hələ burada heç nə yoxdur",
     "emptyListCta": "Element əlavə et",

@@ -435,7 +435,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sampleListAdded => 'Liste d\'exemple ajoutée';
 
   @override
-  String get emptyHomeTitle => 'Aucune liste pour l\'instant';
+  String get emptyHomeTitle => 'Aucune liste pour l\'instant...';
 
   @override
   String get emptyHomeBody => 'Créez une liste pour commencer.';
@@ -1120,7 +1120,7 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get sampleListAdded => 'Liste d\'exemple ajoutée';
 
   @override
-  String get emptyHomeTitle => 'Aucune liste pour le moment';
+  String get emptyHomeTitle => 'Aucune liste pour le moment...';
 
   @override
   String get emptyHomeBody => 'Créez une liste pour commencer.';
@@ -1805,7 +1805,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get sampleListAdded => 'Liste d\'exemple ajoutée';
 
   @override
-  String get emptyHomeTitle => 'Aucune liste pour l\'instant';
+  String get emptyHomeTitle => 'Aucune liste pour l\'instant...';
 
   @override
   String get emptyHomeBody => 'Créez une liste pour commencer.';

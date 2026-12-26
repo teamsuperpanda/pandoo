@@ -200,7 +200,7 @@
     "backupSavedTitle": "Säkerhetskopia sparad",
     "backupSavedMessage": "Sparad i {path}",
     "backupFailedMessage": "Säkerhetskopian kunde inte skrivas. Försök igen.",
-    "emptyHomeTitle": "Inga listor ännu",
+    "emptyHomeTitle": "Inga listor ännu...",
     "emptyHomeBody": "Skapa en lista för att komma igång.",
     "emptyListTitle": "Inget här ännu",
     "emptyListCta": "Lägg till ett objekt",

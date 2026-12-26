@@ -200,7 +200,7 @@
     "backupSavedTitle": "Sicherung gespeichert",
     "backupSavedMessage": "Gespeichert in {path}",
     "backupFailedMessage": "Die Sicherung konnte nicht geschrieben werden. Versuche es erneut.",
-    "emptyHomeTitle": "Noch keine Listen",
+    "emptyHomeTitle": "Noch keine Listen...",
     "emptyHomeBody": "Erstelle eine Liste, um loszulegen.",
     "emptyListTitle": "Hier ist noch nichts",
     "emptyListCta": "Eintrag hinzufügen",

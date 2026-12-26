@@ -200,7 +200,7 @@
     "backupSavedTitle": "Sandaran disimpan",
     "backupSavedMessage": "Disimpan ke {path}",
     "backupFailedMessage": "Sandaran tidak dapat ditulis. Cuba lagi.",
-    "emptyHomeTitle": "Belum ada senarai",
+    "emptyHomeTitle": "Belum ada senarai...",
     "emptyHomeBody": "Cipta senarai untuk bermula.",
     "emptyListTitle": "Belum ada apa-apa di sini",
     "emptyListCta": "Tambah item",

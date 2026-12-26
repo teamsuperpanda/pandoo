@@ -146,7 +146,7 @@ void main() {
 
       expect(find.byType(OnboardingWelcome), findsNothing);
       expect(find.byType(HomeEmptyState), findsOneWidget);
-      expect(find.text('No lists yet'), findsOneWidget);
+      expect(find.text('No lists yet...'), findsOneWidget);
     });
 
     testWidgets('the home FAB opens the new list dialog', (tester) async {

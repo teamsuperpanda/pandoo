@@ -200,7 +200,7 @@
     "backupSavedTitle": "Záloha uložená",
     "backupSavedMessage": "Uložené do {path}",
     "backupFailedMessage": "Zálohu sa nepodarilo zapísať. Skúste to znova.",
-    "emptyHomeTitle": "Zatiaľ žiadne zoznamy",
+    "emptyHomeTitle": "Zatiaľ žiadne zoznamy...",
     "emptyHomeBody": "Začnite vytvorením zoznamu.",
     "emptyListTitle": "Zatiaľ tu nič nie je",
     "emptyListCta": "Pridať položku",

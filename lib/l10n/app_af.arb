@@ -200,7 +200,7 @@
     "backupSavedTitle": "Rugsteun gestoor",
     "backupSavedMessage": "Gestoor in {path}",
     "backupFailedMessage": "Die rugsteun kon nie geskryf word nie. Probeer weer.",
-    "emptyHomeTitle": "Nog geen lyste nie",
+    "emptyHomeTitle": "Nog geen lyste nie...",
     "emptyHomeBody": "Skep 'n lys om te begin.",
     "emptyListTitle": "Nog niks hier nie",
     "emptyListCta": "Voeg 'n item by",

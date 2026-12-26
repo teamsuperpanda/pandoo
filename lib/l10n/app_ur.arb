@@ -200,7 +200,7 @@
     "backupSavedTitle": "بیک اپ محفوظ ہو گیا",
     "backupSavedMessage": "{path} میں محفوظ کیا گیا",
     "backupFailedMessage": "بیک اپ نہیں لکھا جا سکا۔ دوبارہ کوشش کریں۔",
-    "emptyHomeTitle": "ابھی کوئی فہرست نہیں",
+    "emptyHomeTitle": "ابھی کوئی فہرست نہیں...",
     "emptyHomeBody": "شروع کرنے کے لیے ایک فہرست بنائیں۔",
     "emptyListTitle": "ابھی یہاں کچھ نہیں",
     "emptyListCta": "آئٹم شامل کریں",

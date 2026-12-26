@@ -436,7 +436,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get sampleListAdded => 'மாதிரி பட்டியல் சேர்க்கப்பட்டது';
 
   @override
-  String get emptyHomeTitle => 'இன்னும் பட்டியல்கள் இல்லை';
+  String get emptyHomeTitle => 'இன்னும் பட்டியல்கள் இல்லை...';
 
   @override
   String get emptyHomeBody => 'தொடங்க ஒரு பட்டியலை உருவாக்கு.';

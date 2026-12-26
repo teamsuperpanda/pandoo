@@ -430,7 +430,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get sampleListAdded => 'Daftar contoh ditambahkan';
 
   @override
-  String get emptyHomeTitle => 'Belum ada daftar';
+  String get emptyHomeTitle => 'Belum ada daftar...';
 
   @override
   String get emptyHomeBody => 'Buat daftar untuk memulai.';

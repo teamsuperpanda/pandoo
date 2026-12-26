@@ -200,7 +200,7 @@
     "backupSavedTitle": "Нөөц хуулбар хадгалагдлаа",
     "backupSavedMessage": "{path} дээр хадгалагдлаа",
     "backupFailedMessage": "Нөөц хуулбарыг бичиж чадсангүй. Дахин оролдоно уу.",
-    "emptyHomeTitle": "Одоогоор жагсаалт байхгүй",
+    "emptyHomeTitle": "Одоогоор жагсаалт байхгүй...",
     "emptyHomeBody": "Эхлэхийн тулд жагсаалт үүсгэнэ үү.",
     "emptyListTitle": "Энд одоогоор юу ч байхгүй",
     "emptyListCta": "Зүйл нэмэх",

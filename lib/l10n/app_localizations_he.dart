@@ -428,7 +428,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get sampleListAdded => 'רשימת הדוגמה נוספה';
 
   @override
-  String get emptyHomeTitle => 'אין עדיין רשימות';
+  String get emptyHomeTitle => 'אין עדיין רשימות...';
 
   @override
   String get emptyHomeBody => 'צור רשימה כדי להתחיל.';

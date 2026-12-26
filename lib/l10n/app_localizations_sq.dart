@@ -432,7 +432,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get sampleListAdded => 'U shtua lista shembull';
 
   @override
-  String get emptyHomeTitle => 'Ende nuk ka lista';
+  String get emptyHomeTitle => 'Ende nuk ka lista...';
 
   @override
   String get emptyHomeBody => 'Krijo një listë për të filluar.';

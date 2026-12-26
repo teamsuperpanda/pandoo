@@ -200,7 +200,7 @@
     "backupSavedTitle": "బ్యాకప్ సేవ్ అయింది",
     "backupSavedMessage": "{path} లో సేవ్ అయింది",
     "backupFailedMessage": "బ్యాకప్ రాయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
-    "emptyHomeTitle": "ఇంకా జాబితాలు లేవు",
+    "emptyHomeTitle": "ఇంకా జాబితాలు లేవు...",
     "emptyHomeBody": "ప్రారంభించడానికి ఒక జాబితా సృష్టించండి.",
     "emptyListTitle": "ఇక్కడ ఇంకా ఏమీ లేదు",
     "emptyListCta": "అంశం జోడించు",

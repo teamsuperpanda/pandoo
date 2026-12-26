@@ -200,7 +200,7 @@
     "backupSavedTitle": "Varukoopia salvestatud",
     "backupSavedMessage": "Salvestatud asukohta {path}",
     "backupFailedMessage": "Varukoopiat ei õnnestunud kirjutada. Proovi uuesti.",
-    "emptyHomeTitle": "Loendeid veel pole",
+    "emptyHomeTitle": "Loendeid veel pole...",
     "emptyHomeBody": "Alustamiseks loo loend.",
     "emptyListTitle": "Siin pole veel midagi",
     "emptyListCta": "Lisa üksus",

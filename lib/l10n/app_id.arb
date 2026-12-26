@@ -200,7 +200,7 @@
     "backupSavedTitle": "Cadangan disimpan",
     "backupSavedMessage": "Disimpan ke {path}",
     "backupFailedMessage": "Cadangan tidak dapat ditulis. Coba lagi.",
-    "emptyHomeTitle": "Belum ada daftar",
+    "emptyHomeTitle": "Belum ada daftar...",
     "emptyHomeBody": "Buat daftar untuk memulai.",
     "emptyListTitle": "Belum ada apa pun di sini",
     "emptyListCta": "Tambah item",

@@ -431,7 +431,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get sampleListAdded => 'فهرست نمونه اضافه شد';
 
   @override
-  String get emptyHomeTitle => 'هنوز فهرستی وجود ندارد';
+  String get emptyHomeTitle => 'هنوز فهرستی وجود ندارد...';
 
   @override
   String get emptyHomeBody => 'برای شروع یک فهرست بسازید.';

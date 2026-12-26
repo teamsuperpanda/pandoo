@@ -429,7 +429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -1108,7 +1108,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -1787,7 +1787,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -2466,7 +2466,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -3145,7 +3145,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -3824,7 +3824,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';
@@ -4503,7 +4503,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get sampleListAdded => 'Sample list added';
 
   @override
-  String get emptyHomeTitle => 'No lists yet';
+  String get emptyHomeTitle => 'No lists yet...';
 
   @override
   String get emptyHomeBody => 'Create a list to get started.';

@@ -433,7 +433,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sampleListAdded => 'Пример списка добавлен';
 
   @override
-  String get emptyHomeTitle => 'Списков пока нет';
+  String get emptyHomeTitle => 'Списков пока нет...';
 
   @override
   String get emptyHomeBody => 'Создайте список, чтобы начать.';

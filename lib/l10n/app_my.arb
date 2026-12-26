@@ -200,7 +200,7 @@
     "backupSavedTitle": "အရန်ကူးချက် သိမ်းဆည်းပြီးပါပြီ",
     "backupSavedMessage": "{path} သို့ သိမ်းဆည်းပြီးပါပြီ",
     "backupFailedMessage": "အရန်ကူးချက်ကို ရေး၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။",
-    "emptyHomeTitle": "စာရင်း မရှိသေးပါ",
+    "emptyHomeTitle": "စာရင်း မရှိသေးပါ...",
     "emptyHomeBody": "စတင်ရန် စာရင်းတစ်ခု ဖန်တီးပါ။",
     "emptyListTitle": "ဤနေရာတွင် ဘာမှမရှိသေးပါ",
     "emptyListCta": "အရာထည့်ရန်",

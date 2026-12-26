@@ -434,7 +434,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get sampleListAdded => 'Pridėtas pavyzdinis sąrašas';
 
   @override
-  String get emptyHomeTitle => 'Sąrašų dar nėra';
+  String get emptyHomeTitle => 'Sąrašų dar nėra...';
 
   @override
   String get emptyHomeBody => 'Pradėkite sukūrę sąrašą.';

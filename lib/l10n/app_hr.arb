@@ -200,7 +200,7 @@
     "backupSavedTitle": "Sigurnosna kopija spremljena",
     "backupSavedMessage": "Spremljeno u {path}",
     "backupFailedMessage": "Sigurnosnu kopiju nije bilo moguće zapisati. Pokušaj ponovno.",
-    "emptyHomeTitle": "Još nema popisa",
+    "emptyHomeTitle": "Još nema popisa...",
     "emptyHomeBody": "Izradite popis da biste počeli.",
     "emptyListTitle": "Ovdje još nema ničega",
     "emptyListCta": "Dodaj stavku",

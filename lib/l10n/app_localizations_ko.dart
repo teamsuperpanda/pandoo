@@ -422,7 +422,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sampleListAdded => '샘플 목록이 추가되었습니다';
 
   @override
-  String get emptyHomeTitle => '아직 목록이 없습니다';
+  String get emptyHomeTitle => '아직 목록이 없습니다...';
 
   @override
   String get emptyHomeBody => '목록을 만들어 시작하세요.';

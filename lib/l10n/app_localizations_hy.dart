@@ -432,7 +432,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get sampleListAdded => 'Ավելացվել է նմուշային ցուցակ';
 
   @override
-  String get emptyHomeTitle => 'Դեռ ցուցակներ չկան';
+  String get emptyHomeTitle => 'Դեռ ցուցակներ չկան...';
 
   @override
   String get emptyHomeBody => 'Սկսելու համար ստեղծեք ցուցակ։';

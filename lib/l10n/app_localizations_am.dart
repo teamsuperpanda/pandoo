@@ -425,7 +425,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get sampleListAdded => 'የናሙና ዝርዝር ተጨምሯል';
 
   @override
-  String get emptyHomeTitle => 'እስካሁን ምንም ዝርዝር የለም';
+  String get emptyHomeTitle => 'እስካሁን ምንም ዝርዝር የለም...';
 
   @override
   String get emptyHomeBody => 'ለመጀመር አንድ ዝርዝር ይፍጠሩ።';

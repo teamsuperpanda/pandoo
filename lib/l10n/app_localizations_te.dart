@@ -432,7 +432,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get sampleListAdded => 'నమూనా జాబితా జోడించబడింది';
 
   @override
-  String get emptyHomeTitle => 'ఇంకా జాబితాలు లేవు';
+  String get emptyHomeTitle => 'ఇంకా జాబితాలు లేవు...';
 
   @override
   String get emptyHomeBody => 'ప్రారంభించడానికి ఒక జాబితా సృష్టించండి.';

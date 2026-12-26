@@ -200,7 +200,7 @@
     "backupSavedTitle": "Varnostna kopija shranjena",
     "backupSavedMessage": "Shranjeno v {path}",
     "backupFailedMessage": "Varnostne kopije ni bilo mogoče zapisati. Poskusite znova.",
-    "emptyHomeTitle": "Ni še seznamov",
+    "emptyHomeTitle": "Ni še seznamov...",
     "emptyHomeBody": "Za začetek ustvarite seznam.",
     "emptyListTitle": "Tu še ni ničesar",
     "emptyListCta": "Dodaj element",

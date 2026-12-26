@@ -200,7 +200,7 @@
     "backupSavedTitle": "تم حفظ النسخة الاحتياطية",
     "backupSavedMessage": "تم الحفظ في {path}",
     "backupFailedMessage": "تعذّرت كتابة النسخة الاحتياطية. حاول مرة أخرى.",
-    "emptyHomeTitle": "لا توجد قوائم بعد",
+    "emptyHomeTitle": "لا توجد قوائم بعد...",
     "emptyHomeBody": "أنشئ قائمة للبدء.",
     "emptyListTitle": "لا يوجد شيء هنا بعد",
     "emptyListCta": "أضف عنصرًا",

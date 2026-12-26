@@ -434,7 +434,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get sampleListAdded => 'Ukázkový seznam přidán';
 
   @override
-  String get emptyHomeTitle => 'Zatím žádné seznamy';
+  String get emptyHomeTitle => 'Zatím žádné seznamy...';
 
   @override
   String get emptyHomeBody => 'Vytvořte seznam, abyste mohli začít.';

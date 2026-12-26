@@ -200,7 +200,7 @@
     "backupSavedTitle": "백업 저장됨",
     "backupSavedMessage": "{path}에 저장했습니다",
     "backupFailedMessage": "백업을 기록할 수 없습니다. 다시 시도하세요.",
-    "emptyHomeTitle": "아직 목록이 없습니다",
+    "emptyHomeTitle": "아직 목록이 없습니다...",
     "emptyHomeBody": "목록을 만들어 시작하세요.",
     "emptyListTitle": "아직 아무것도 없습니다",
     "emptyListCta": "항목 추가",

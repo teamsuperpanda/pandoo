@@ -433,7 +433,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get sampleListAdded => 'Adibide-zerrenda gehituta';
 
   @override
-  String get emptyHomeTitle => 'Oraindik ez dago zerrendarik';
+  String get emptyHomeTitle => 'Oraindik ez dago zerrendarik...';
 
   @override
   String get emptyHomeBody => 'Sortu zerrenda bat hasteko.';

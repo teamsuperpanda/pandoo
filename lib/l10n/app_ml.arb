@@ -200,7 +200,7 @@
     "backupSavedTitle": "ബാക്കപ്പ് സേവ് ചെയ്തു",
     "backupSavedMessage": "{path} എന്നിടത്ത് സേവ് ചെയ്തു",
     "backupFailedMessage": "ബാക്കപ്പ് എഴുതാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
-    "emptyHomeTitle": "ഇതുവരെ ലിസ്റ്റുകളില്ല",
+    "emptyHomeTitle": "ഇതുവരെ ലിസ്റ്റുകളില്ല...",
     "emptyHomeBody": "ആരംഭിക്കാൻ ഒരു ലിസ്റ്റ് സൃഷ്ടിക്കുക.",
     "emptyListTitle": "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല",
     "emptyListCta": "ഇനം ചേർക്കുക",

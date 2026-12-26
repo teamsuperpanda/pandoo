@@ -200,7 +200,7 @@
     "backupSavedTitle": "બેકઅપ સાચવ્યો",
     "backupSavedMessage": "{path} માં સાચવ્યું",
     "backupFailedMessage": "બેકઅપ લખી શકાયો નહીં. ફરી પ્રયાસ કરો.",
-    "emptyHomeTitle": "હજી કોઈ યાદી નથી",
+    "emptyHomeTitle": "હજી કોઈ યાદી નથી...",
     "emptyHomeBody": "શરૂ કરવા માટે એક યાદી બનાવો.",
     "emptyListTitle": "અહીં હજી કંઈ નથી",
     "emptyListCta": "આઇટમ ઉમેરો",

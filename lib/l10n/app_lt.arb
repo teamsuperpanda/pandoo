@@ -200,7 +200,7 @@
     "backupSavedTitle": "Atsarginė kopija išsaugota",
     "backupSavedMessage": "Išsaugota: {path}",
     "backupFailedMessage": "Nepavyko įrašyti atsarginės kopijos. Bandykite dar kartą.",
-    "emptyHomeTitle": "Sąrašų dar nėra",
+    "emptyHomeTitle": "Sąrašų dar nėra...",
     "emptyHomeBody": "Pradėkite sukūrę sąrašą.",
     "emptyListTitle": "Čia dar nieko nėra",
     "emptyListCta": "Pridėti elementą",

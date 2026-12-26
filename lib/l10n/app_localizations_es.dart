@@ -434,7 +434,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sampleListAdded => 'Lista de ejemplo añadida';
 
   @override
-  String get emptyHomeTitle => 'Aún no hay listas';
+  String get emptyHomeTitle => 'Aún no hay listas...';
 
   @override
   String get emptyHomeBody => 'Crea una lista para empezar.';
@@ -1119,7 +1119,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get sampleListAdded => 'Se agregó la lista de ejemplo';
 
   @override
-  String get emptyHomeTitle => 'Todavía no hay listas';
+  String get emptyHomeTitle => 'Todavía no hay listas...';
 
   @override
   String get emptyHomeBody => 'Agrega una lista para empezar.';

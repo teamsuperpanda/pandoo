@@ -200,7 +200,7 @@
     "backupSavedTitle": "Kopia zapasowa zapisana",
     "backupSavedMessage": "Zapisano w {path}",
     "backupFailedMessage": "Nie udało się zapisać kopii zapasowej. Spróbuj ponownie.",
-    "emptyHomeTitle": "Jeszcze brak list",
+    "emptyHomeTitle": "Jeszcze brak list...",
     "emptyHomeBody": "Utwórz listę, aby zacząć.",
     "emptyListTitle": "Jeszcze nic tu nie ma",
     "emptyListCta": "Dodaj element",

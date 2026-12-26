@@ -432,7 +432,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get sampleListAdded => 'ნიმუშის სია დაემატა';
 
   @override
-  String get emptyHomeTitle => 'სიები ჯერ არ არის';
+  String get emptyHomeTitle => 'სიები ჯერ არ არის...';
 
   @override
   String get emptyHomeBody => 'დასაწყებად შექმენით სია.';

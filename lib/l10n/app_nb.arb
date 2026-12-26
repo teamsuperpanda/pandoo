@@ -200,7 +200,7 @@
     "backupSavedTitle": "Sikkerhetskopi lagret",
     "backupSavedMessage": "Lagret i {path}",
     "backupFailedMessage": "Sikkerhetskopien kunne ikke skrives. Prøv igjen.",
-    "emptyHomeTitle": "Ingen lister ennå",
+    "emptyHomeTitle": "Ingen lister ennå...",
     "emptyHomeBody": "Opprett en liste for å komme i gang.",
     "emptyListTitle": "Ingenting her ennå",
     "emptyListCta": "Legg til et element",

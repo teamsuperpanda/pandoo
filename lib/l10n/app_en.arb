@@ -212,7 +212,7 @@
     "sampleItemEggs": "Eggs",
     "sampleItemBread": "Bread",
     "sampleListAdded": "Sample list added",
-    "emptyHomeTitle": "No lists yet",
+    "emptyHomeTitle": "No lists yet...",
     "emptyHomeBody": "Create a list to get started.",
     "emptyListTitle": "Nothing here yet",
     "emptyListCta": "Add an item",

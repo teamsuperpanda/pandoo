@@ -200,7 +200,7 @@
     "backupSavedTitle": "ምትኬ ተቀምጧል",
     "backupSavedMessage": "ወደ {path} ተቀምጧል",
     "backupFailedMessage": "ምትኬው ሊጻፍ አልቻለም። እንደገና ይሞክሩ።",
-    "emptyHomeTitle": "እስካሁን ምንም ዝርዝር የለም",
+    "emptyHomeTitle": "እስካሁን ምንም ዝርዝር የለም...",
     "emptyHomeBody": "ለመጀመር አንድ ዝርዝር ይፍጠሩ።",
     "emptyListTitle": "እስካሁን እዚህ ምንም ነገር የለም",
     "emptyListCta": "ንጥል ጨምር",

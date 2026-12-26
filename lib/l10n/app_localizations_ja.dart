@@ -423,7 +423,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sampleListAdded => 'サンプルリストを追加しました';
 
   @override
-  String get emptyHomeTitle => 'リストはまだありません';
+  String get emptyHomeTitle => 'リストはまだありません...';
 
   @override
   String get emptyHomeBody => 'リストを作成して始めましょう。';

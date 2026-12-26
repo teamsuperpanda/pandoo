@@ -429,7 +429,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get sampleListAdded => 'નમૂનાની યાદી ઉમેરાઈ';
 
   @override
-  String get emptyHomeTitle => 'હજી કોઈ યાદી નથી';
+  String get emptyHomeTitle => 'હજી કોઈ યાદી નથી...';
 
   @override
   String get emptyHomeBody => 'શરૂ કરવા માટે એક યાદી બનાવો.';

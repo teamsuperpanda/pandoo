@@ -200,7 +200,7 @@
     "backupSavedTitle": "காப்புப்பிரதி சேமிக்கப்பட்டது",
     "backupSavedMessage": "{path} இல் சேமிக்கப்பட்டது",
     "backupFailedMessage": "காப்புப்பிரதியை எழுத முடியவில்லை. மீண்டும் முயல்க.",
-    "emptyHomeTitle": "இன்னும் பட்டியல்கள் இல்லை",
+    "emptyHomeTitle": "இன்னும் பட்டியல்கள் இல்லை...",
     "emptyHomeBody": "தொடங்க ஒரு பட்டியலை உருவாக்கு.",
     "emptyListTitle": "இங்கே இன்னும் எதுவும் இல்லை",
     "emptyListCta": "உருப்படியைச் சேர்",

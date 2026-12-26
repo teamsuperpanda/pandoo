@@ -429,7 +429,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sampleListAdded => 'Örnek liste eklendi';
 
   @override
-  String get emptyHomeTitle => 'Henüz liste yok';
+  String get emptyHomeTitle => 'Henüz liste yok...';
 
   @override
   String get emptyHomeBody => 'Başlamak için bir liste oluşturun.';

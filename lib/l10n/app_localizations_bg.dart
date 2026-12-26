@@ -434,7 +434,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get sampleListAdded => 'Добавен е примерен списък';
 
   @override
-  String get emptyHomeTitle => 'Още няма списъци';
+  String get emptyHomeTitle => 'Още няма списъци...';
 
   @override
   String get emptyHomeBody => 'Създайте списък, за да започнете.';

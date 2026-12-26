@@ -200,7 +200,7 @@
     "backupSavedTitle": "बैकअप सहेजा गया",
     "backupSavedMessage": "{path} में सहेजा गया",
     "backupFailedMessage": "बैकअप लिखा नहीं जा सका। फिर से प्रयास करें।",
-    "emptyHomeTitle": "अभी कोई सूची नहीं",
+    "emptyHomeTitle": "अभी कोई सूची नहीं...",
     "emptyHomeBody": "शुरू करने के लिए एक सूची बनाएं।",
     "emptyListTitle": "अभी यहाँ कुछ नहीं",
     "emptyListCta": "आइटम जोड़ें",

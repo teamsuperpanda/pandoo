@@ -433,7 +433,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get sampleListAdded => 'Dodan je primjer popisa';
 
   @override
-  String get emptyHomeTitle => 'Još nema popisa';
+  String get emptyHomeTitle => 'Još nema popisa...';
 
   @override
   String get emptyHomeBody => 'Izradite popis da biste počeli.';

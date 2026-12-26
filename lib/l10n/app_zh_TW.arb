@@ -200,7 +200,7 @@
     "backupSavedTitle": "備份已儲存",
     "backupSavedMessage": "已儲存至 {path}",
     "backupFailedMessage": "無法寫入備份。請再試一次。",
-    "emptyHomeTitle": "還沒有清單",
+    "emptyHomeTitle": "還沒有清單...",
     "emptyHomeBody": "建立清單即可開始。",
     "emptyListTitle": "這裡還沒有內容",
     "emptyListCta": "新增項目",

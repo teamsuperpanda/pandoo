@@ -435,7 +435,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get sampleListAdded => 'Dodan je primer seznama';
 
   @override
-  String get emptyHomeTitle => 'Ni še seznamov';
+  String get emptyHomeTitle => 'Ni še seznamov...';
 
   @override
   String get emptyHomeBody => 'Za začetek ustvarite seznam.';

@@ -951,7 +951,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyHomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'No lists yet'**
+  /// **'No lists yet...'**
   String get emptyHomeTitle;
 
   /// No description provided for @emptyHomeBody.

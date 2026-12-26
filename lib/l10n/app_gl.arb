@@ -200,7 +200,7 @@
     "backupSavedTitle": "Copia de seguridade gardada",
     "backupSavedMessage": "Gardado en {path}",
     "backupFailedMessage": "Non se puido escribir a copia de seguridade. Téntao de novo.",
-    "emptyHomeTitle": "Aínda non hai listas",
+    "emptyHomeTitle": "Aínda non hai listas...",
     "emptyHomeBody": "Crea unha lista para comezar.",
     "emptyListTitle": "Aínda non hai nada aquí",
     "emptyListCta": "Engadir un elemento",

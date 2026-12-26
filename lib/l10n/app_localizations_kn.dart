@@ -433,7 +433,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get sampleListAdded => 'ಮಾದರಿ ಪಟ್ಟಿ ಸೇರಿಸಲಾಗಿದೆ';
 
   @override
-  String get emptyHomeTitle => 'ಇನ್ನೂ ಪಟ್ಟಿಗಳಿಲ್ಲ';
+  String get emptyHomeTitle => 'ಇನ್ನೂ ಪಟ್ಟಿಗಳಿಲ್ಲ...';
 
   @override
   String get emptyHomeBody => 'ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಪಟ್ಟಿ ರಚಿಸಿ.';

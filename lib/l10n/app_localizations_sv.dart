@@ -429,7 +429,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sampleListAdded => 'Exempellista tillagd';
 
   @override
-  String get emptyHomeTitle => 'Inga listor ännu';
+  String get emptyHomeTitle => 'Inga listor ännu...';
 
   @override
   String get emptyHomeBody => 'Skapa en lista för att komma igång.';

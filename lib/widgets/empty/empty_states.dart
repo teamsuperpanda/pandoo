@@ -2,37 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/l10n/l10n.dart';
 
-const _pandaAsset = 'assets/images/icon/icon.png';
 const _glyphSize = 64.0;
 
-/// Shared muted empty state: a quiet glyph, a muted title and an optional
-/// recovery action. [leading] replaces the glyph with an asset.
+/// Shared muted empty state: a quiet glyph, a muted message and an optional
+/// recovery action, matching Fox's empty state.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     required this.title,
-    this.icon,
-    this.leading,
+    required this.icon,
     this.message,
     this.action,
     super.key,
   });
 
   final String title;
-  final IconData? icon;
-  final Widget? leading;
+  final IconData icon;
   final String? message;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4);
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.gapLg),
+        padding: const EdgeInsets.all(AppSpacing.gapXl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _EmptyGlyph(icon: icon, leading: leading),
+            Icon(icon, size: _glyphSize, color: muted),
+            const SizedBox(height: AppSpacing.gapMd),
             Semantics(
               header: true,
               child: Text(
@@ -47,30 +46,6 @@ class EmptyState extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _EmptyGlyph extends StatelessWidget {
-  const _EmptyGlyph({this.icon, this.leading});
-
-  final IconData? icon;
-  final Widget? leading;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = this.icon;
-    final leading = this.leading;
-    if (icon == null && leading == null) return const SizedBox.shrink();
-    final muted = Theme.of(
-      context,
-    ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        leading ?? Icon(icon, size: _glyphSize, color: muted),
-        const SizedBox(height: AppSpacing.gapMd),
-      ],
     );
   }
 }
@@ -98,7 +73,7 @@ class _EmptyBody extends StatelessWidget {
           ),
         ],
         if (action != null) ...[
-          const SizedBox(height: AppSpacing.gapXl),
+          const SizedBox(height: AppSpacing.gapMd),
           action,
         ],
       ],
@@ -114,9 +89,8 @@ class HomeEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EmptyState(
-      leading: Image.asset(_pandaAsset, height: _glyphSize),
+      icon: Icons.checklist_rounded,
       title: context.l10n.emptyHomeTitle,
-      message: context.l10n.emptyHomeBody,
     );
   }
 }

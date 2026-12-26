@@ -433,7 +433,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get sampleListAdded => 'Үлгі тізім қосылды';
 
   @override
-  String get emptyHomeTitle => 'Әзірге тізімдер жоқ';
+  String get emptyHomeTitle => 'Әзірге тізімдер жоқ...';
 
   @override
   String get emptyHomeBody => 'Бастау үшін тізім жасаңыз.';
