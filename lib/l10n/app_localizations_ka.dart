@@ -441,9 +441,6 @@ class AppLocalizationsKa extends AppLocalizations {
   String get emptyListTitle => 'აქ ჯერ არაფერია';
 
   @override
-  String get emptyListCta => 'ელემენტის დამატება';
-
-  @override
   String get noResultsTitle => 'შედეგი არ არის';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get note => 'შენიშვნა';
-
-  @override
-  String get searchIncludeNotes => 'შენიშვნებში ძიება';
 
   @override
   String get dragToReorder => 'გადაათრიეთ გადასაწყობად';

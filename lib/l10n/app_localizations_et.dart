@@ -443,9 +443,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get emptyListTitle => 'Siin pole veel midagi';
 
   @override
-  String get emptyListCta => 'Lisa üksus';
-
-  @override
   String get noResultsTitle => 'Tulemusi ei ole';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get note => 'Märkus';
-
-  @override
-  String get searchIncludeNotes => 'Otsi märkmetest';
 
   @override
   String get dragToReorder => 'Järjestamiseks lohista';

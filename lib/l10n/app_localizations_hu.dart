@@ -441,9 +441,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get emptyListTitle => 'Itt még nincs semmi';
 
   @override
-  String get emptyListCta => 'Elem hozzáadása';
-
-  @override
   String get noResultsTitle => 'Nincs találat';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get note => 'Jegyzet';
-
-  @override
-  String get searchIncludeNotes => 'Keresés a jegyzetekben';
 
   @override
   String get dragToReorder => 'Húzza az átrendezéshez';

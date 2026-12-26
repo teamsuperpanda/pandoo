@@ -441,9 +441,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get emptyListTitle => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get emptyListCta => 'आइटम जोड़ें';
-
-  @override
   String get noResultsTitle => 'कोई परिणाम नहीं';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get note => 'नोट';
-
-  @override
-  String get searchIncludeNotes => 'नोट में खोजें';
 
   @override
   String get dragToReorder => 'क्रम बदलने के लिए खींचें';

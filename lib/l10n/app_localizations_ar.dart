@@ -437,9 +437,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyListTitle => 'لا يوجد شيء هنا بعد';
 
   @override
-  String get emptyListCta => 'أضف عنصرًا';
-
-  @override
   String get noResultsTitle => 'لا توجد نتائج';
 
   @override
@@ -497,9 +494,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get note => 'ملاحظة';
-
-  @override
-  String get searchIncludeNotes => 'البحث في الملاحظات';
 
   @override
   String get dragToReorder => 'اسحب لإعادة الترتيب';

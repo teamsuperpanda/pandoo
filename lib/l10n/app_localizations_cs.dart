@@ -443,9 +443,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get emptyListTitle => 'Zatím tu nic není';
 
   @override
-  String get emptyListCta => 'Přidat položku';
-
-  @override
   String get noResultsTitle => 'Žádné výsledky';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get note => 'Poznámka';
-
-  @override
-  String get searchIncludeNotes => 'Hledat v poznámkách';
 
   @override
   String get dragToReorder => 'Přetažením změníte pořadí';

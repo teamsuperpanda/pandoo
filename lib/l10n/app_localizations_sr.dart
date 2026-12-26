@@ -442,9 +442,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get emptyListTitle => 'Овде још нема ничега';
 
   @override
-  String get emptyListCta => 'Додај ставку';
-
-  @override
   String get noResultsTitle => 'Нема резултата';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get note => 'Белешка';
-
-  @override
-  String get searchIncludeNotes => 'Претражи белешке';
 
   @override
   String get dragToReorder => 'Prevucite da promenite redosled';

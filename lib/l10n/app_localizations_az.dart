@@ -442,9 +442,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get emptyListTitle => 'Hələ burada heç nə yoxdur';
 
   @override
-  String get emptyListCta => 'Element əlavə et';
-
-  @override
   String get noResultsTitle => 'Nəticə yoxdur';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get note => 'Qeyd';
-
-  @override
-  String get searchIncludeNotes => 'Qeydlərdə axtar';
 
   @override
   String get dragToReorder => 'Yenidən sıralamaq üçün sürükləyin';

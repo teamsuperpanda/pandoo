@@ -441,9 +441,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get emptyListTitle => 'Тут ще нічого немає';
 
   @override
-  String get emptyListCta => 'Додати елемент';
-
-  @override
   String get noResultsTitle => 'Немає результатів';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get note => 'Нотатка';
-
-  @override
-  String get searchIncludeNotes => 'Шукати в нотатках';
 
   @override
   String get dragToReorder => 'Перетягніть, щоб змінити порядок';

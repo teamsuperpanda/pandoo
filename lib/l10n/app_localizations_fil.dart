@@ -440,9 +440,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get emptyListTitle => 'Wala pa rito';
 
   @override
-  String get emptyListCta => 'Magdagdag ng item';
-
-  @override
   String get noResultsTitle => 'Walang resulta';
 
   @override
@@ -500,9 +497,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get note => 'Tala';
-
-  @override
-  String get searchIncludeNotes => 'Maghanap sa mga tala';
 
   @override
   String get dragToReorder => 'I-drag upang muling ayusin';

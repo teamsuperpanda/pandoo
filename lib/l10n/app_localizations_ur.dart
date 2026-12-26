@@ -440,9 +440,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get emptyListTitle => 'ابھی یہاں کچھ نہیں';
 
   @override
-  String get emptyListCta => 'آئٹم شامل کریں';
-
-  @override
   String get noResultsTitle => 'کوئی نتیجہ نہیں';
 
   @override
@@ -500,9 +497,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get note => 'نوٹ';
-
-  @override
-  String get searchIncludeNotes => 'نوٹس میں تلاش کریں';
 
   @override
   String get dragToReorder => 'ترتیب بدلنے کے لیے گھسیٹیں';

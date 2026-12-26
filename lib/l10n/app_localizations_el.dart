@@ -447,9 +447,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get emptyListTitle => 'Δεν υπάρχει τίποτα ακόμη';
 
   @override
-  String get emptyListCta => 'Προσθήκη στοιχείου';
-
-  @override
   String get noResultsTitle => 'Δεν υπάρχουν αποτελέσματα';
 
   @override
@@ -507,9 +504,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get note => 'Σημείωση';
-
-  @override
-  String get searchIncludeNotes => 'Αναζήτηση στις σημειώσεις';
 
   @override
   String get dragToReorder => 'Σύρετε για αναδιάταξη';

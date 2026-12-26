@@ -444,9 +444,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyListTitle => 'Rien ici pour l\'instant';
 
   @override
-  String get emptyListCta => 'Ajouter un élément';
-
-  @override
   String get noResultsTitle => 'Aucun résultat';
 
   @override
@@ -504,9 +501,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';
@@ -1117,9 +1111,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get emptyListTitle => 'Rien ici pour le moment';
 
   @override
-  String get emptyListCta => 'Ajouter un élément';
-
-  @override
   String get noResultsTitle => 'Aucun résultat';
 
   @override
@@ -1177,9 +1168,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';
@@ -1790,9 +1778,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get emptyListTitle => 'Rien ici pour l\'instant';
 
   @override
-  String get emptyListCta => 'Ajouter un élément';
-
-  @override
   String get noResultsTitle => 'Aucun résultat';
 
   @override
@@ -1850,9 +1835,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Rechercher dans les notes';
 
   @override
   String get dragToReorder => 'Faire glisser pour réorganiser';

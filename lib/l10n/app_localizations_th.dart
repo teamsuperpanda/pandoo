@@ -438,9 +438,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get emptyListTitle => 'ยังไม่มีรายการย่อยที่นี่';
 
   @override
-  String get emptyListCta => 'เพิ่มรายการย่อย';
-
-  @override
   String get noResultsTitle => 'ไม่พบผลลัพธ์';
 
   @override
@@ -498,9 +495,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get note => 'บันทึก';
-
-  @override
-  String get searchIncludeNotes => 'ค้นหาในบันทึก';
 
   @override
   String get dragToReorder => 'ลากเพื่อจัดลำดับใหม่';

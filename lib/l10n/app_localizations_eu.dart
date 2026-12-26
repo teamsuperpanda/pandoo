@@ -442,9 +442,6 @@ class AppLocalizationsEu extends AppLocalizations {
   String get emptyListTitle => 'Oraindik ez dago ezer hemen';
 
   @override
-  String get emptyListCta => 'Gehitu elementu bat';
-
-  @override
   String get noResultsTitle => 'Emaitzarik ez';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get note => 'Oharra';
-
-  @override
-  String get searchIncludeNotes => 'Bilatu oharretan';
 
   @override
   String get dragToReorder => 'Arrastatu berrantolatzeko';

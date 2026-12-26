@@ -445,9 +445,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get emptyListTitle => 'Encara no hi ha res';
 
   @override
-  String get emptyListCta => 'Afegeix un element';
-
-  @override
   String get noResultsTitle => 'Sense resultats';
 
   @override
@@ -505,9 +502,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Cerca a les notes';
 
   @override
   String get dragToReorder => 'Arrossega per reordenar';

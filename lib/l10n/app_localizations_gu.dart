@@ -438,9 +438,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get emptyListTitle => 'અહીં હજી કંઈ નથી';
 
   @override
-  String get emptyListCta => 'આઇટમ ઉમેરો';
-
-  @override
   String get noResultsTitle => 'કોઈ પરિણામ નથી';
 
   @override
@@ -498,9 +495,6 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get note => 'નોંધ';
-
-  @override
-  String get searchIncludeNotes => 'નોંધમાં શોધો';
 
   @override
   String get dragToReorder => 'ફરીથી ગોઠવવા માટે ખેંચો';

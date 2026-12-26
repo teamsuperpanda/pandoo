@@ -432,9 +432,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get emptyListTitle => 'まだ何もありません';
 
   @override
-  String get emptyListCta => 'アイテムを追加';
-
-  @override
   String get noResultsTitle => '結果なし';
 
   @override
@@ -492,9 +489,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get note => 'メモ';
-
-  @override
-  String get searchIncludeNotes => 'メモを検索';
 
   @override
   String get dragToReorder => 'ドラッグして並べ替え';

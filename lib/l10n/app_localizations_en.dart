@@ -438,9 +438,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -498,9 +495,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -1105,9 +1099,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -1165,9 +1156,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -1772,9 +1760,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -1832,9 +1817,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -2439,9 +2421,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -2499,9 +2478,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -3106,9 +3082,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -3166,9 +3139,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -3773,9 +3743,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -3833,9 +3800,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';
@@ -4440,9 +4404,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get emptyListTitle => 'Nothing here yet';
 
   @override
-  String get emptyListCta => 'Add an item';
-
-  @override
   String get noResultsTitle => 'No results';
 
   @override
@@ -4500,9 +4461,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
 
   @override
   String get note => 'Note';
-
-  @override
-  String get searchIncludeNotes => 'Search notes';
 
   @override
   String get dragToReorder => 'Drag to reorder';

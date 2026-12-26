@@ -446,9 +446,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emptyListTitle => 'Hier ist noch nichts';
 
   @override
-  String get emptyListCta => 'Eintrag hinzufügen';
-
-  @override
   String get noResultsTitle => 'Keine Ergebnisse';
 
   @override
@@ -506,9 +503,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get note => 'Notiz';
-
-  @override
-  String get searchIncludeNotes => 'In Notizen suchen';
 
   @override
   String get dragToReorder => 'Zum Neuanordnen ziehen';

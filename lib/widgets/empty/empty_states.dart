@@ -95,21 +95,16 @@ class HomeEmptyState extends StatelessWidget {
   }
 }
 
-/// Shown on a list screen that has no items yet.
+/// Shown on a list screen that has no items yet. The bottom add bar is the
+/// only add affordance, so there is no button here.
 class EmptyListState extends StatelessWidget {
-  const EmptyListState({required this.onAddItem, super.key});
-
-  final VoidCallback onAddItem;
+  const EmptyListState({super.key});
 
   @override
   Widget build(BuildContext context) {
     return EmptyState(
       icon: Icons.playlist_add,
       title: context.l10n.emptyListTitle,
-      action: FilledButton.tonal(
-        onPressed: onAddItem,
-        child: Text(context.l10n.emptyListCta),
-      ),
     );
   }
 }

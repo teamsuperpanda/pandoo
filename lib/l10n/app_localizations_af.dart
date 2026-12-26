@@ -443,9 +443,6 @@ class AppLocalizationsAf extends AppLocalizations {
   String get emptyListTitle => 'Nog niks hier nie';
 
   @override
-  String get emptyListCta => 'Voeg \'n item by';
-
-  @override
   String get noResultsTitle => 'Geen resultate';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Soek in notas';
 
   @override
   String get dragToReorder => 'Sleep om te herrangskik';

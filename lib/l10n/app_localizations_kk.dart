@@ -442,9 +442,6 @@ class AppLocalizationsKk extends AppLocalizations {
   String get emptyListTitle => 'Мұнда әзірге ештеңе жоқ';
 
   @override
-  String get emptyListCta => 'Элемент қосу';
-
-  @override
   String get noResultsTitle => 'Нәтиже жоқ';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get note => 'Жазба';
-
-  @override
-  String get searchIncludeNotes => 'Жазбалардан іздеу';
 
   @override
   String get dragToReorder => 'Ретін өзгерту үшін сүйреңіз';

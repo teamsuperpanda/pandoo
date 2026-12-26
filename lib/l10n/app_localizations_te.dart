@@ -441,9 +441,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get emptyListTitle => 'ఇక్కడ ఇంకా ఏమీ లేదు';
 
   @override
-  String get emptyListCta => 'అంశం జోడించు';
-
-  @override
   String get noResultsTitle => 'ఫలితాలు లేవు';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get note => 'గమనిక';
-
-  @override
-  String get searchIncludeNotes => 'గమనికల్లో వెతకండి';
 
   @override
   String get dragToReorder => 'క్రమాన్ని మార్చడానికి లాగండి';

@@ -108,7 +108,6 @@ class _DetailScreenState extends State<DetailScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _addFocusNode = FocusNode();
   String _searchQuery = '';
-  bool _searchIncludesNotes = false;
   bool _sortByDueDate = false;
   bool _sortByPriority = false;
 
@@ -178,10 +177,6 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _toggleSortByPriority() {
     setState(() => _sortByPriority = !_sortByPriority);
-  }
-
-  void _toggleSearchIncludesNotes() {
-    setState(() => _searchIncludesNotes = !_searchIncludesNotes);
   }
 
   void _toggleTagFilter(String tag) {
@@ -262,36 +257,10 @@ class _DetailScreenState extends State<DetailScreen> {
               onPressed: () => Navigator.pop(context),
             ),
       actions: [
-        ValueListenableBuilder<Box<ListModel>>(
-          valueListenable: _storage.getBoxNotifier(),
-          builder: (context, box, _) {
-            final list = _storage.getList(_currentListTitle);
-            final hasCompletedItems =
-                list?.items.any(
-                  (item) => item.isCompleted && !item.isArchived,
-                ) ??
-                false;
-
-            return IconButton(
-              icon: Icon(
-                Icons.cleaning_services_rounded,
-                color: hasCompletedItems
-                    ? theme.appBarTheme.foregroundColor
-                    : theme.appBarTheme.foregroundColor?.withAlpha(
-                        (255 * 0.38).round(),
-                      ),
-              ),
-              tooltip: context.l10n.cleanCompleted,
-              onPressed: hasCompletedItems
-                  ? () => _showCleanDialog(context, _storage)
-                  : null,
-            );
-          },
-        ),
         PopupMenuButton<void>(
           icon: Icon(Icons.more_vert, color: theme.appBarTheme.foregroundColor),
           tooltip: context.l10n.moreOptions,
-          itemBuilder: (context) => [
+          itemBuilder: (_) => [
             PopupMenuItem<void>(
               onTap: _toggleSortByDueDate,
               child: PopupMenuLabel(
@@ -335,6 +304,14 @@ class _DetailScreenState extends State<DetailScreen> {
               ),
             ),
             PopupMenuItem<void>(
+              enabled: _hasCompletedItems(),
+              onTap: () => unawaited(_showCleanDialog(context, _storage)),
+              child: PopupMenuLabel(
+                icon: Icons.cleaning_services_rounded,
+                label: context.l10n.cleanCompleted,
+              ),
+            ),
+            PopupMenuItem<void>(
               onTap: () => unawaited(_openArchive()),
               child: PopupMenuLabel(
                 icon: Icons.archive_outlined,
@@ -358,24 +335,12 @@ class _DetailScreenState extends State<DetailScreen> {
                 decoration: InputDecoration(
                   hintText: context.l10n.searchItems,
                   prefixIcon: const Icon(Icons.search),
-                  suffixIcon: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        key: const Key('searchNotesToggle'),
-                        tooltip: context.l10n.searchIncludeNotes,
-                        isSelected: _searchIncludesNotes,
-                        icon: const Icon(Icons.sticky_note_2_outlined),
-                        selectedIcon: const Icon(Icons.sticky_note_2),
-                        onPressed: _toggleSearchIncludesNotes,
-                      ),
-                      if (_searchQuery.isNotEmpty)
-                        IconButton(
+                  suffixIcon: _searchQuery.isEmpty
+                      ? null
+                      : IconButton(
                           icon: const Icon(Icons.clear),
                           onPressed: _searchController.clear,
                         ),
-                    ],
-                  ),
                 ),
               ),
             ),
@@ -392,7 +357,6 @@ class _DetailScreenState extends State<DetailScreen> {
                   listTitle: _currentListTitle,
                   storage: _storage,
                   searchQuery: _searchQuery,
-                  searchIncludesNotes: _searchIncludesNotes,
                   sortByDueDate: _sortByDueDate,
                   sortByPriority: _sortByPriority,
                   priorityFilter: _priorityFilter,
@@ -400,7 +364,6 @@ class _DetailScreenState extends State<DetailScreen> {
                   tagFilter: _tagFilter,
                   onToggleTagFilter: _toggleTagFilter,
                   focusItemId: widget.focusItemId,
-                  onAddItem: _addFocusNode.requestFocus,
                   onClearSearch: _clearSearch,
                   onClearView: _clearView,
                   onViewArchive: _openArchive,
@@ -503,6 +466,12 @@ class _DetailScreenState extends State<DetailScreen> {
 
   void _showCsvError(String message) {
     showErrorSnackBar(context, message: message);
+  }
+
+  bool _hasCompletedItems() {
+    final list = _storage.getList(_currentListTitle);
+    return list?.items.any((item) => item.isCompleted && !item.isArchived) ??
+        false;
   }
 
   Future<void> _showCleanDialog(
@@ -616,14 +585,12 @@ class _TodoListView extends StatefulWidget {
     required this.listTitle,
     required this.storage,
     required this.searchQuery,
-    required this.searchIncludesNotes,
     required this.sortByDueDate,
     required this.sortByPriority,
     required this.priorityFilter,
     required this.onTogglePriorityFilter,
     required this.tagFilter,
     required this.onToggleTagFilter,
-    required this.onAddItem,
     required this.onClearSearch,
     required this.onClearView,
     required this.onViewArchive,
@@ -633,7 +600,6 @@ class _TodoListView extends StatefulWidget {
   final String listTitle;
   final StorageService storage;
   final String searchQuery;
-  final bool searchIncludesNotes;
   final bool sortByDueDate;
   final bool sortByPriority;
   final Set<ItemPriority> priorityFilter;
@@ -641,7 +607,6 @@ class _TodoListView extends StatefulWidget {
   final Set<String> tagFilter;
   final void Function(String) onToggleTagFilter;
   final String? focusItemId;
-  final VoidCallback onAddItem;
   final VoidCallback onClearSearch;
   final VoidCallback onClearView;
   final VoidCallback onViewArchive;
@@ -685,7 +650,6 @@ class _TodoListViewState extends State<_TodoListView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listTitle != widget.listTitle ||
         oldWidget.searchQuery != widget.searchQuery ||
-        oldWidget.searchIncludesNotes != widget.searchIncludesNotes ||
         oldWidget.sortByDueDate != widget.sortByDueDate ||
         oldWidget.sortByPriority != widget.sortByPriority ||
         !setEquals(oldWidget.priorityFilter, widget.priorityFilter) ||
@@ -760,9 +724,7 @@ class _TodoListViewState extends State<_TodoListView> {
 
     final query = widget.searchQuery.trim().toLowerCase();
     bool matches(TodoItem item) =>
-        query.isEmpty ||
-        item.text.toLowerCase().contains(query) ||
-        (widget.searchIncludesNotes && item.note.toLowerCase().contains(query));
+        query.isEmpty || item.text.toLowerCase().contains(query);
 
     final childIds = <String>{};
     final shown = <String, List<TodoItem>>{};
@@ -1143,7 +1105,7 @@ class _TodoListViewState extends State<_TodoListView> {
         list.items.every((item) => item.isArchived)) {
       return AllArchivedState(onViewArchive: widget.onViewArchive);
     }
-    return EmptyListState(onAddItem: widget.onAddItem);
+    return const EmptyListState();
   }
 
   /// The priorities the list currently holds, so a chip only appears when

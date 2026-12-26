@@ -443,9 +443,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get emptyListTitle => 'Тук все още няма нищо';
 
   @override
-  String get emptyListCta => 'Добави елемент';
-
-  @override
   String get noResultsTitle => 'Няма резултати';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get note => 'Бележка';
-
-  @override
-  String get searchIncludeNotes => 'Търсене в бележките';
 
   @override
   String get dragToReorder => 'Плъзнете за пренареждане';

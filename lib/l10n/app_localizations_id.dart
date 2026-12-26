@@ -439,9 +439,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get emptyListTitle => 'Belum ada apa pun di sini';
 
   @override
-  String get emptyListCta => 'Tambah item';
-
-  @override
   String get noResultsTitle => 'Tidak ada hasil';
 
   @override
@@ -499,9 +496,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get note => 'Catatan';
-
-  @override
-  String get searchIncludeNotes => 'Cari di catatan';
 
   @override
   String get dragToReorder => 'Seret untuk mengurutkan ulang';

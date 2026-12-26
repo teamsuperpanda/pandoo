@@ -444,9 +444,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get emptyListTitle => 'Nog niets hier';
 
   @override
-  String get emptyListCta => 'Item toevoegen';
-
-  @override
   String get noResultsTitle => 'Geen resultaten';
 
   @override
@@ -504,9 +501,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get note => 'Notitie';
-
-  @override
-  String get searchIncludeNotes => 'Zoeken in notities';
 
   @override
   String get dragToReorder => 'Sleep om te herordenen';

@@ -442,9 +442,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get emptyListTitle => 'Täällä ei ole vielä mitään';
 
   @override
-  String get emptyListCta => 'Lisää kohde';
-
-  @override
   String get noResultsTitle => 'Ei tuloksia';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get note => 'Muistiinpano';
-
-  @override
-  String get searchIncludeNotes => 'Hae muistiinpanoista';
 
   @override
   String get dragToReorder => 'Järjestä uudelleen vetämällä';

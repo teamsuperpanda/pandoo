@@ -437,9 +437,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get emptyListTitle => 'אין כאן כלום עדיין';
 
   @override
-  String get emptyListCta => 'הוסף פריט';
-
-  @override
   String get noResultsTitle => 'אין תוצאות';
 
   @override
@@ -497,9 +494,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get note => 'הערה';
-
-  @override
-  String get searchIncludeNotes => 'חיפוש בהערות';
 
   @override
   String get dragToReorder => 'גרור כדי לסדר מחדש';

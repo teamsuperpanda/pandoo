@@ -60,8 +60,8 @@ pandoo/
 │   │   └── changelog_entry.dart     # In-app changelog group and entry model
 │   ├── screens/
 │   │   ├── home_screen.dart         # List overview, first-run onboarding, FAB
-│   │   ├── detail.dart              # Todo items for one list, search (with an
-│   │   │                            # optional note match), add item, due dates,
+│   │   ├── detail.dart              # Todo items for one list, search, add
+│   │   │                            # item, due dates,
 │   │   │                            # priorities, notes, tags, subtasks,
 │   │   │                            # drag-to-reorder, sorting and priority and
 │   │   │                            # tag filter chips

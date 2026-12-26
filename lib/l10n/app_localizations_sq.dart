@@ -441,9 +441,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get emptyListTitle => 'Ende nuk ka asgjë këtu';
 
   @override
-  String get emptyListCta => 'Shto një artikull';
-
-  @override
   String get noResultsTitle => 'Nuk ka rezultate';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get note => 'Shënim';
-
-  @override
-  String get searchIncludeNotes => 'Kërko në shënime';
 
   @override
   String get dragToReorder => 'Tërhiqni për të rirenditur';

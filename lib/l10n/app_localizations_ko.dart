@@ -431,9 +431,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get emptyListTitle => '아직 아무것도 없습니다';
 
   @override
-  String get emptyListCta => '항목 추가';
-
-  @override
   String get noResultsTitle => '결과 없음';
 
   @override
@@ -491,9 +488,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get note => '메모';
-
-  @override
-  String get searchIncludeNotes => '메모 검색';
 
   @override
   String get dragToReorder => '드래그하여 순서 변경';

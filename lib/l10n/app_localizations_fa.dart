@@ -440,9 +440,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get emptyListTitle => 'هنوز چیزی اینجا نیست';
 
   @override
-  String get emptyListCta => 'افزودن مورد';
-
-  @override
   String get noResultsTitle => 'نتیجهای یافت نشد';
 
   @override
@@ -500,9 +497,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get note => 'یادداشت';
-
-  @override
-  String get searchIncludeNotes => 'جستجو در یادداشت‌ها';
 
   @override
   String get dragToReorder => 'برای مرتب‌سازی بکشید';

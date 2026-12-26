@@ -437,9 +437,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get emptyListTitle => 'Chưa có gì ở đây';
 
   @override
-  String get emptyListCta => 'Thêm mục';
-
-  @override
   String get noResultsTitle => 'Không có kết quả';
 
   @override
@@ -497,9 +494,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get note => 'Ghi chú';
-
-  @override
-  String get searchIncludeNotes => 'Tìm trong ghi chú';
 
   @override
   String get dragToReorder => 'Kéo để sắp xếp lại';

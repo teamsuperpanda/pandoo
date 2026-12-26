@@ -442,9 +442,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get emptyListTitle => 'ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ';
 
   @override
-  String get emptyListCta => 'ಐಟಂ ಸೇರಿಸಿ';
-
-  @override
   String get noResultsTitle => 'ಫಲಿತಾಂಶಗಳಿಲ್ಲ';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get note => 'ಟಿಪ್ಪಣಿ';
-
-  @override
-  String get searchIncludeNotes => 'ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ';
 
   @override
   String get dragToReorder => 'ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ';

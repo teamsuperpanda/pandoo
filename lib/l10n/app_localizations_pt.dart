@@ -444,9 +444,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyListTitle => 'Ainda não há nada aqui';
 
   @override
-  String get emptyListCta => 'Adicionar um item';
-
-  @override
   String get noResultsTitle => 'Nenhum resultado';
 
   @override
@@ -504,9 +501,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
   String get dragToReorder => 'Arraste para reordenar';
@@ -1118,9 +1112,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get emptyListTitle => 'Nada por aqui ainda';
 
   @override
-  String get emptyListCta => 'Adicionar um item';
-
-  @override
   String get noResultsTitle => 'Nenhum resultado';
 
   @override
@@ -1178,9 +1169,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
   String get dragToReorder => 'Arraste para reordenar';
@@ -1791,9 +1779,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get emptyListTitle => 'Ainda não há nada aqui';
 
   @override
-  String get emptyListCta => 'Adicionar um item';
-
-  @override
   String get noResultsTitle => 'Nenhum resultado';
 
   @override
@@ -1851,9 +1836,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Pesquisar nas notas';
 
   @override
   String get dragToReorder => 'Arraste para reordenar';

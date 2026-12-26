@@ -439,9 +439,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get emptyListTitle => 'Belum ada apa-apa di sini';
 
   @override
-  String get emptyListCta => 'Tambah item';
-
-  @override
   String get noResultsTitle => 'Tiada hasil';
 
   @override
@@ -499,9 +496,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Cari dalam nota';
 
   @override
   String get dragToReorder => 'Seret untuk menyusun semula';

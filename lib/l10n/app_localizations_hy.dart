@@ -441,9 +441,6 @@ class AppLocalizationsHy extends AppLocalizations {
   String get emptyListTitle => 'Այստեղ դեռ ոչինչ չկա';
 
   @override
-  String get emptyListCta => 'Ավելացնել տարր';
-
-  @override
   String get noResultsTitle => 'Արդյունքներ չկան';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get note => 'Նշում';
-
-  @override
-  String get searchIncludeNotes => 'Փնտրել նշումներում';
 
   @override
   String get dragToReorder => 'Քաշեք՝ վերադասավորելու համար';

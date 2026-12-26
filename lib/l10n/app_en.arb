@@ -215,7 +215,6 @@
     "emptyHomeTitle": "No lists yet...",
     "emptyHomeBody": "Create a list to get started.",
     "emptyListTitle": "Nothing here yet",
-    "emptyListCta": "Add an item",
     "noResultsTitle": "No results",
     "noResultsMessage": "No items match \"{query}\"",
     "@noResultsMessage": {
@@ -240,7 +239,6 @@
     "priorityHigh": "High",
     "sortByPriority": "Sort by priority",
     "note": "Note",
-    "searchIncludeNotes": "Search notes",
     "dragToReorder": "Drag to reorder",
     "tags": "Tags",
     "addTagsHint": "Add tags, separated by commas",

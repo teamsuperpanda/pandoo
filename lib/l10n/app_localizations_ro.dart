@@ -443,9 +443,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get emptyListTitle => 'Încă nu e nimic aici';
 
   @override
-  String get emptyListCta => 'Adaugă un element';
-
-  @override
   String get noResultsTitle => 'Niciun rezultat';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get note => 'Notă';
-
-  @override
-  String get searchIncludeNotes => 'Caută în note';
 
   @override
   String get dragToReorder => 'Trageți pentru a reordona';

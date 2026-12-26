@@ -966,12 +966,6 @@ abstract class AppLocalizations {
   /// **'Nothing here yet'**
   String get emptyListTitle;
 
-  /// No description provided for @emptyListCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Add an item'**
-  String get emptyListCta;
-
   /// No description provided for @noResultsTitle.
   ///
   /// In en, this message translates to:
@@ -1085,12 +1079,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note'**
   String get note;
-
-  /// No description provided for @searchIncludeNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Search notes'**
-  String get searchIncludeNotes;
 
   /// No description provided for @dragToReorder.
   ///

@@ -443,9 +443,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get emptyListTitle => 'Čia dar nieko nėra';
 
   @override
-  String get emptyListCta => 'Pridėti elementą';
-
-  @override
   String get noResultsTitle => 'Rezultatų nėra';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get note => 'Pastaba';
-
-  @override
-  String get searchIncludeNotes => 'Ieškoti pastabose';
 
   @override
   String get dragToReorder => 'Vilkite, kad pakeistumėte tvarką';

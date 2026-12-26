@@ -21,18 +21,12 @@ void main() {
   });
 
   group('EmptyListState', () {
-    testWidgets('shows an empty message and an add action', (tester) async {
-      var added = 0;
-
-      await tester.pumpWidget(
-        wrapWithMaterialApp(EmptyListState(onAddItem: () => added++)),
-      );
+    testWidgets('shows an empty message without an add button', (tester) async {
+      await tester.pumpWidget(wrapWithMaterialApp(const EmptyListState()));
 
       expect(find.byType(EmptyState), findsOneWidget);
       expect(find.text('Nothing here yet'), findsOneWidget);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Add an item'));
-      expect(added, 1);
+      expect(find.byType(FilledButton), findsNothing);
     });
   });
 

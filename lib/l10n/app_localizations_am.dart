@@ -434,9 +434,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get emptyListTitle => 'እስካሁን እዚህ ምንም ነገር የለም';
 
   @override
-  String get emptyListCta => 'ንጥል ጨምር';
-
-  @override
   String get noResultsTitle => 'ምንም ውጤት አልተገኘም';
 
   @override
@@ -494,9 +491,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get note => 'ማስታወሻ';
-
-  @override
-  String get searchIncludeNotes => 'በማስታወሻዎች ውስጥ ፈልግ';
 
   @override
   String get dragToReorder => 'ለመደርደር ይጎትቱ';

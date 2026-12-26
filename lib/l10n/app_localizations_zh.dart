@@ -429,9 +429,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyListTitle => '这里还没有内容';
 
   @override
-  String get emptyListCta => '添加项目';
-
-  @override
   String get noResultsTitle => '无结果';
 
   @override
@@ -489,9 +486,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get note => '备注';
-
-  @override
-  String get searchIncludeNotes => '搜索备注';
 
   @override
   String get dragToReorder => '拖动以重新排序';
@@ -1086,9 +1080,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get emptyListTitle => '这里还没有内容';
 
   @override
-  String get emptyListCta => '添加项目';
-
-  @override
   String get noResultsTitle => '无结果';
 
   @override
@@ -1146,9 +1137,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get note => '备注';
-
-  @override
-  String get searchIncludeNotes => '搜索备注';
 
   @override
   String get dragToReorder => '拖动以重新排序';
@@ -1743,9 +1731,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get emptyListTitle => '這裡還沒有內容';
 
   @override
-  String get emptyListCta => '新增項目';
-
-  @override
   String get noResultsTitle => '沒有結果';
 
   @override
@@ -1803,9 +1788,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get note => '備註';
-
-  @override
-  String get searchIncludeNotes => '搜尋備註';
 
   @override
   String get dragToReorder => '拖曳以重新排序';
@@ -2400,9 +2382,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get emptyListTitle => '這裡還沒有內容';
 
   @override
-  String get emptyListCta => '新增項目';
-
-  @override
   String get noResultsTitle => '沒有結果';
 
   @override
@@ -2460,9 +2439,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get note => '備註';
-
-  @override
-  String get searchIncludeNotes => '搜尋備註';
 
   @override
   String get dragToReorder => '拖曳以重新排序';

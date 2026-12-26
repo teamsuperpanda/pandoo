@@ -441,9 +441,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get emptyListTitle => 'এখানে এখনও কিছু নেই';
 
   @override
-  String get emptyListCta => 'আইটেম যোগ করুন';
-
-  @override
   String get noResultsTitle => 'কোনো ফলাফল নেই';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get note => 'নোট';
-
-  @override
-  String get searchIncludeNotes => 'নোটে খুঁজুন';
 
   @override
   String get dragToReorder => 'পুনরায় সাজাতে টেনে নিন';

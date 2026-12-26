@@ -443,9 +443,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get emptyListTitle => 'Jeszcze nic tu nie ma';
 
   @override
-  String get emptyListCta => 'Dodaj element';
-
-  @override
   String get noResultsTitle => 'Brak wyników';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get note => 'Notatka';
-
-  @override
-  String get searchIncludeNotes => 'Szukaj w notatkach';
 
   @override
   String get dragToReorder => 'Przeciągnij, aby zmienić kolejność';

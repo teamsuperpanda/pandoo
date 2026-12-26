@@ -445,9 +445,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get emptyListTitle => 'இங்கே இன்னும் எதுவும் இல்லை';
 
   @override
-  String get emptyListCta => 'உருப்படியைச் சேர்';
-
-  @override
   String get noResultsTitle => 'முடிவுகள் இல்லை';
 
   @override
@@ -505,9 +502,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get note => 'குறிப்பு';
-
-  @override
-  String get searchIncludeNotes => 'குறிப்புகளில் தேடு';
 
   @override
   String get dragToReorder => 'மறுவரிசைப்படுத்த இழுக்கவும்';

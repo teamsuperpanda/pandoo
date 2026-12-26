@@ -442,9 +442,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get emptyListTitle => 'ဤနေရာတွင် ဘာမှမရှိသေးပါ';
 
   @override
-  String get emptyListCta => 'အရာထည့်ရန်';
-
-  @override
   String get noResultsTitle => 'ရလဒ်များ မရှိပါ';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get note => 'မှတ်စု';
-
-  @override
-  String get searchIncludeNotes => 'မှတ်စုများတွင် ရှာဖွေ';
 
   @override
   String get dragToReorder => 'အစီအစဉ်ပြန်ချိန်ရန် ဆွဲပါ';

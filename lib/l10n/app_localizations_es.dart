@@ -443,9 +443,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptyListTitle => 'Aún no hay nada aquí';
 
   @override
-  String get emptyListCta => 'Añadir un elemento';
-
-  @override
   String get noResultsTitle => 'Sin resultados';
 
   @override
@@ -503,9 +500,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Buscar en las notas';
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';
@@ -1116,9 +1110,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get emptyListTitle => 'Todavía no hay nada aquí';
 
   @override
-  String get emptyListCta => 'Agregar un elemento';
-
-  @override
   String get noResultsTitle => 'Sin resultados';
 
   @override
@@ -1176,9 +1167,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Buscar en las notas';
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';

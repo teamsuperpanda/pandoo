@@ -442,9 +442,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get emptyListTitle => 'Aínda non hai nada aquí';
 
   @override
-  String get emptyListCta => 'Engadir un elemento';
-
-  @override
   String get noResultsTitle => 'Sen resultados';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get note => 'Nota';
-
-  @override
-  String get searchIncludeNotes => 'Buscar nas notas';
 
   @override
   String get dragToReorder => 'Arrastra para reordenar';

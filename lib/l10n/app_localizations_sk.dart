@@ -442,9 +442,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get emptyListTitle => 'Zatiaľ tu nič nie je';
 
   @override
-  String get emptyListCta => 'Pridať položku';
-
-  @override
   String get noResultsTitle => 'Žiadne výsledky';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get note => 'Poznámka';
-
-  @override
-  String get searchIncludeNotes => 'Hľadať v poznámkach';
 
   @override
   String get dragToReorder => 'Potiahnutím zmeníte poradie';

@@ -199,9 +199,7 @@ void main() {
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
-    testWidgets('shows cleanup button when completed items exist', (
-      tester,
-    ) async {
+    testWidgets('offers clean completed in the overflow menu', (tester) async {
       await mockBox.putList(
         MockBox.createMockList(
           'Shopping',
@@ -218,7 +216,37 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byIcon(Icons.cleaning_services_rounded), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
       expect(find.byIcon(Icons.cleaning_services_rounded), findsOneWidget);
+      final item = tester.widget<PopupMenuItem<void>>(
+        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
+      );
+      expect(item.enabled, isTrue);
+    });
+
+    testWidgets('disables clean completed when nothing is completed', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Bread')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+
+      final item = tester.widget<PopupMenuItem<void>>(
+        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
+      );
+      expect(item.enabled, isFalse);
     });
 
     testWidgets('renders search field', (tester) async {
@@ -311,7 +339,7 @@ void main() {
       expect(find.text('Bread'), findsOneWidget);
     });
 
-    testWidgets('shows the empty list state and focuses the add bar', (
+    testWidgets('shows the empty list state without an add button', (
       tester,
     ) async {
       await mockBox.put('Shopping', MockBox.createMockList('Shopping', 0));
@@ -323,14 +351,8 @@ void main() {
 
       expect(find.byType(EmptyListState), findsOneWidget);
       expect(find.text('Nothing here yet'), findsOneWidget);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Add an item'));
-      await tester.pump();
-
-      final field = tester.widget<TextField>(
-        find.byKey(const Key('addItemField')),
-      );
-      expect(field.focusNode?.hasFocus, isTrue);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.byKey(const Key('addItemField')), findsOneWidget);
     });
 
     testWidgets('shows the all-archived state and opens the archive', (
@@ -480,7 +502,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
+      );
       await tester.pumpAndSettle();
       expect(
         find.text('Archive all completed items from this list?'),
@@ -499,10 +525,14 @@ void main() {
       ]);
       expect(find.text('Done one'), findsNothing);
 
-      final cleanButton = tester.widget<IconButton>(
-        find.widgetWithIcon(IconButton, Icons.cleaning_services_rounded),
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      final cleanItem = tester.widget<PopupMenuItem<void>>(
+        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
       );
-      expect(cleanButton.onPressed, isNull);
+      expect(cleanItem.enabled, isFalse);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
 
       tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
       await tester.pumpAndSettle();
@@ -529,7 +559,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'Archive'));
       await tester.pumpAndSettle();
@@ -582,7 +616,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(
+          PopupMenuItem<void>,
+          'Erledigte Einträge Archivieren',
+        ),
+      );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.tap(find.widgetWithText(TextButton, 'Archiv'));
@@ -633,7 +674,11 @@ void main() {
 
         await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
-        await tester.tap(find.byIcon(Icons.cleaning_services_rounded));
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(PopupMenuItem<void>, 'Archive Completed Items'),
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(TextButton, 'Archive'));
         await tester.pumpAndSettle();
@@ -1499,6 +1544,10 @@ void main() {
         findsOneWidget,
       );
       expect(menuIcon('Tags', Icons.sell_outlined), findsOneWidget);
+      expect(
+        menuIcon('Archive Completed Items', Icons.cleaning_services_rounded),
+        findsOneWidget,
+      );
       expect(menuIcon('Archive', Icons.archive_outlined), findsOneWidget);
     });
   });
@@ -2113,7 +2162,7 @@ void main() {
       expect(find.byKey(Key('noteToggle-${item.id}')), findsNothing);
     });
 
-    testWidgets('search reaches notes only when the toggle is on', (
+    testWidgets('search matches item text only and has no notes toggle', (
       tester,
     ) async {
       await mockBox.putList(
@@ -2125,22 +2174,13 @@ void main() {
       );
       await pumpDetail(tester);
 
+      expect(find.byKey(const Key('searchNotesToggle')), findsNothing);
+
       await tester.enterText(find.byKey(const Key('searchField')), 'oat');
       await tester.pumpAndSettle();
 
       expect(find.text('Milk'), findsNothing);
       expect(find.byType(NoResultsState), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('searchNotesToggle')));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Milk'), findsOneWidget);
-      expect(find.byType(NoResultsState), findsNothing);
-
-      await tester.tap(find.byKey(const Key('searchNotesToggle')));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Milk'), findsNothing);
     });
   });
 

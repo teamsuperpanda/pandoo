@@ -438,9 +438,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get emptyListTitle => 'Inget här ännu';
 
   @override
-  String get emptyListCta => 'Lägg till ett objekt';
-
-  @override
   String get noResultsTitle => 'Inga resultat';
 
   @override
@@ -498,9 +495,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get note => 'Anteckning';
-
-  @override
-  String get searchIncludeNotes => 'Sök i anteckningar';
 
   @override
   String get dragToReorder => 'Dra för att ändra ordning';

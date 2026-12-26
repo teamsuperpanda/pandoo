@@ -441,9 +441,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get emptyListTitle => 'ഇവിടെ ഇതുവരെ ഒന്നുമില്ല';
 
   @override
-  String get emptyListCta => 'ഇനം ചേർക്കുക';
-
-  @override
   String get noResultsTitle => 'ഫലങ്ങളില്ല';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get note => 'കുറിപ്പ്';
-
-  @override
-  String get searchIncludeNotes => 'കുറിപ്പുകളിൽ തിരയുക';
 
   @override
   String get dragToReorder => 'പുനഃക്രമീകരിക്കാൻ വലിച്ചിടുക';

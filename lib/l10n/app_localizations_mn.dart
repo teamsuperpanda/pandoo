@@ -441,9 +441,6 @@ class AppLocalizationsMn extends AppLocalizations {
   String get emptyListTitle => 'Энд одоогоор юу ч байхгүй';
 
   @override
-  String get emptyListCta => 'Зүйл нэмэх';
-
-  @override
   String get noResultsTitle => 'Үр дүн алга';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get note => 'Тэмдэглэл';
-
-  @override
-  String get searchIncludeNotes => 'Тэмдэглэлээс хайх';
 
   @override
   String get dragToReorder => 'Эрэмбэлэхийн тулд чирнэ үү';

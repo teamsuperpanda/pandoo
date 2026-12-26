@@ -441,9 +441,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get emptyListTitle => 'Šeit vēl nekas nav';
 
   @override
-  String get emptyListCta => 'Pievienot vienumu';
-
-  @override
   String get noResultsTitle => 'Nav rezultātu';
 
   @override
@@ -501,9 +498,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get note => 'Piezīme';
-
-  @override
-  String get searchIncludeNotes => 'Meklēt piezīmēs';
 
   @override
   String get dragToReorder => 'Velciet, lai pārkārtotu';

@@ -438,9 +438,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get emptyListTitle => 'Ingenting her ennå';
 
   @override
-  String get emptyListCta => 'Legg til et element';
-
-  @override
   String get noResultsTitle => 'Ingen resultater';
 
   @override
@@ -498,9 +495,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get note => 'Notat';
-
-  @override
-  String get searchIncludeNotes => 'Søk i notater';
 
   @override
   String get dragToReorder => 'Dra for å endre rekkefølge';

@@ -442,9 +442,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get emptyListTitle => 'Здесь пока пусто';
 
   @override
-  String get emptyListCta => 'Добавить элемент';
-
-  @override
   String get noResultsTitle => 'Нет результатов';
 
   @override
@@ -502,9 +499,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get note => 'Заметка';
-
-  @override
-  String get searchIncludeNotes => 'Искать в заметках';
 
   @override
   String get dragToReorder => 'Перетащите, чтобы изменить порядок';
