@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
 
 void main() {
@@ -36,6 +37,8 @@ void main() {
         );
 
         expect(popupMaterial.color, themeFactory().popupMenuTheme.color);
+        final shape = popupMaterial.shape! as RoundedRectangleBorder;
+        expect(shape.borderRadius, BorderRadius.circular(AppSpacing.radiusLg));
       },
     );
   }

@@ -27,50 +27,48 @@ class SettingsOtherSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_switchSection(context), _aboutSection(context)],
+    );
+  }
+
+  Widget _switchSection(BuildContext context) {
+    final l10n = context.l10n;
+    return SettingsSection(
       children: [
-        _switchSection(
-          context,
+        _switchTile(
           label: l10n.animateAddButton,
           value: fabAnimation,
           onChanged: onFabAnimationChanged,
         ),
-        _switchSection(
-          context,
+        settingsDivider(context),
+        _switchTile(
           label: l10n.hapticFeedback,
           value: hapticsEnabled,
           onChanged: onHapticsChanged,
         ),
-        _aboutSection(context),
       ],
     );
   }
 
-  Widget _switchSection(
-    BuildContext context, {
+  Widget _switchTile({
     required String label,
     required bool value,
     required ValueChanged<bool> onChanged,
   }) {
-    return SettingsSection(
-      title: label,
-      children: [
-        Semantics(
-          button: true,
-          label: label,
-          child: SwitchListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.gapMd,
-            ),
-            title: Text(label),
-            value: value,
-            onChanged: onChanged,
-          ),
+    return Semantics(
+      button: true,
+      label: label,
+      child: SwitchListTile(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.gapMd,
         ),
-      ],
+        title: Text(label),
+        value: value,
+        onChanged: onChanged,
+      ),
     );
   }
 

@@ -55,8 +55,7 @@ Future<void> testExecutable(Future<void> Function() testRunner) async {
   ];
   await _loadFont('Inter', [for (final name in inter) 'assets/fonts/$name']);
 
-  // The theme's TextTheme starts empty, so ThemeData fills it from Typography
-  // and every themed style asks for Roboto, not the Inter set in app_theme.
+  // Tests that do not pass AppTheme use the default Roboto text.
   const roboto = [
     'Roboto-Regular.ttf',
     'Roboto-Medium.ttf',

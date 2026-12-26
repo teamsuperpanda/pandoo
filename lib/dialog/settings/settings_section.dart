@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
 
-/// Rounded, titled card group used by every section of the settings screen.
+/// Rounded card group, optionally titled, used by every settings section.
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({
-    required this.title,
-    required this.children,
-    super.key,
-  });
+  const SettingsSection({required this.children, this.title, super.key});
 
-  final String title;
+  final String? title;
   final List<Widget> children;
 
   @override
@@ -19,20 +15,21 @@ class SettingsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.gapSm,
-              bottom: AppSpacing.gapSm,
+          if (title case final title?)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: AppSpacing.gapSm,
+                bottom: AppSpacing.gapSm,
+              ),
+              child: _header(context, title),
             ),
-            child: _header(context),
-          ),
           _card(context),
         ],
       ),
     );
   }
 
-  Widget _header(BuildContext context) {
+  Widget _header(BuildContext context, String title) {
     final theme = Theme.of(context);
     return Semantics(
       header: true,

@@ -1,9 +1,36 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
+
+Widget _pageTransitionApp() {
+  return MaterialApp(
+    theme: AppTheme.light().copyWith(platform: TargetPlatform.linux),
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: TextButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(body: Text('Second')),
+            ),
+          ),
+          child: const Text('Open'),
+        ),
+      ),
+    ),
+  );
+}
+
+class _UnmountedPageRoute extends MaterialPageRoute<void> {
+  _UnmountedPageRoute() : super(builder: (_) => const SizedBox());
+
+  @override
+  bool get popGestureInProgress => false;
+}
 
 double _luminance(Color color) {
   double channel(double value) {
@@ -124,6 +151,220 @@ void main() {
       expect(theme.appBarTheme.foregroundColor, theme.colorScheme.onSurface);
       expect(theme.appBarTheme.elevation, 0);
     }
+  });
+
+  test('the text theme is Material 3 Inter and derived styles resolve', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      expect(theme.textTheme.bodyMedium, isNotNull);
+      expect(theme.textTheme.bodyMedium!.fontFamily, 'Inter');
+      expect(theme.textTheme.titleMedium!.fontFamily, 'Inter');
+      expect(theme.textTheme.headlineMedium!.fontFamily, 'Inter');
+      expect(theme.appBarTheme.titleTextStyle!.fontFamily, 'Inter');
+      expect(theme.snackBarTheme.contentTextStyle!.fontFamily, 'Inter');
+      expect(theme.dialogTheme.titleTextStyle!.fontFamily, 'Inter');
+      expect(theme.textTheme.bodyMedium!.color, theme.colorScheme.onSurface);
+    }
+  });
+
+  test('cards are 16 dp with clipping and menus share one shape', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final cardShape = theme.cardTheme.shape! as RoundedRectangleBorder;
+      expect(
+        cardShape.borderRadius,
+        BorderRadius.circular(AppSpacing.radiusLg),
+      );
+      expect(theme.cardTheme.clipBehavior, Clip.antiAlias);
+      expect(theme.popupMenuTheme.shape, AppTheme.menuShape);
+      expect(
+        AppTheme.menuShape.borderRadius,
+        BorderRadius.circular(AppSpacing.radiusLg),
+      );
+    }
+  });
+
+  test('dialogs and menus use the raised surfaceContainerHigh colour', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final raised = theme.colorScheme.surfaceContainerHigh;
+      expect(raised, isNot(theme.colorScheme.surface));
+      expect(theme.dialogTheme.backgroundColor, raised);
+      expect(theme.popupMenuTheme.color, raised);
+      expect(theme.bottomSheetTheme.backgroundColor, raised);
+      expect(
+        theme.dropdownMenuTheme.menuStyle!.backgroundColor!.resolve({}),
+        raised,
+      );
+    }
+  });
+
+  test('mobile wraps native back gestures for reduced motion and other '
+      'platforms fade through', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final builders = theme.pageTransitionsTheme.builders;
+      expect(builders.keys, containsAll(TargetPlatform.values));
+      final ios = builders[TargetPlatform.iOS]!;
+      final macOs = builders[TargetPlatform.macOS]!;
+      final android = builders[TargetPlatform.android]!;
+      expect(ios.runtimeType, macOs.runtimeType);
+      expect(ios, isNot(isA<CupertinoPageTransitionsBuilder>()));
+      expect(macOs, isNot(isA<CupertinoPageTransitionsBuilder>()));
+      expect(android, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+      expect(
+        ios.transitionDuration,
+        const CupertinoPageTransitionsBuilder().transitionDuration,
+      );
+      expect(
+        macOs.transitionDuration,
+        const CupertinoPageTransitionsBuilder().transitionDuration,
+      );
+      expect(
+        android.transitionDuration,
+        const PredictiveBackPageTransitionsBuilder().transitionDuration,
+      );
+      final fadeThrough = builders[TargetPlatform.linux]!;
+      for (final platform in [
+        TargetPlatform.windows,
+        TargetPlatform.linux,
+        TargetPlatform.fuchsia,
+      ]) {
+        final builder = builders[platform]!;
+        expect(builder.runtimeType, fadeThrough.runtimeType);
+        expect(builder, isNot(isA<CupertinoPageTransitionsBuilder>()));
+        expect(builder, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+      }
+    }
+  });
+
+  testWidgets(
+    'reduced motion drops native transitions and animations delegate to them',
+    (tester) async {
+      const child = SizedBox(key: ValueKey('child'));
+      Future<Widget> build(
+        MediaQueryData data,
+        PageTransitionsBuilder which,
+      ) async {
+        late Widget result;
+        await tester.pumpWidget(
+          MediaQuery(
+            data: data,
+            child: Builder(
+              builder: (context) {
+                result = which.buildTransitions(
+                  _UnmountedPageRoute(),
+                  context,
+                  const AlwaysStoppedAnimation<double>(1),
+                  const AlwaysStoppedAnimation<double>(0),
+                  child,
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
+        );
+        return result;
+      }
+
+      for (final platform in const [
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+        TargetPlatform.android,
+      ]) {
+        final builder =
+            AppTheme.light().pageTransitionsTheme.builders[platform]!;
+        final native = platform == TargetPlatform.android
+            ? const PredictiveBackPageTransitionsBuilder()
+            : const CupertinoPageTransitionsBuilder();
+        expect(builder.delegatedTransition, native.delegatedTransition);
+
+        for (final data in const [
+          MediaQueryData(disableAnimations: true),
+          MediaQueryData(reduceMotion: true),
+        ]) {
+          expect(
+            await build(data, builder),
+            same(child),
+            reason: '$platform drops the transition under reduced motion',
+          );
+        }
+
+        final delegated = await build(const MediaQueryData(), builder);
+        final expected = await build(const MediaQueryData(), native);
+        expect(delegated, isNot(same(child)));
+        expect(delegated.runtimeType, expected.runtimeType);
+      }
+    },
+  );
+
+  testWidgets('pushed pages fade through with scale', (tester) async {
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsWidgets,
+    );
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsWidgets,
+    );
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('reduced motion pushes without the fade-through transition', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('reduceMotion pushes without the fade-through transition', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsNothing,
+    );
   });
 
   test('light theme icons contrast with light surfaces', () {

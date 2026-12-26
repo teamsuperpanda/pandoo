@@ -514,7 +514,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Completed items archived'), findsOneWidget);
-      expect(find.text('Show archived'), findsOneWidget);
       final archived = StorageService().getList('Shopping')!.items;
       expect(archived.map((i) => i.text), ['Done one', 'Keep', 'Done two']);
       expect(archived.where((i) => i.isArchived).map((i) => i.text), [
@@ -541,7 +540,7 @@ void main() {
       expect(find.text('Done two'), findsOneWidget);
     });
 
-    testWidgets('the archived snackbar opens the archive screen', (
+    testWidgets('the archived snackbar offers only the undo action', (
       tester,
     ) async {
       await mockBox.putList(
@@ -564,17 +563,16 @@ void main() {
       await tester.tap(find.widgetWithText(TextButton, 'Archive'));
       await tester.pumpAndSettle();
 
-      await tester.tap(
-        find.descendant(
-          of: find.byType(SnackBar),
-          matching: find.text('Show archived'),
-        ),
+      final snackBar = find.byType(SnackBar);
+      expect(snackBar, findsOneWidget);
+      expect(
+        find.descendant(of: snackBar, matching: find.byType(TextButton)),
+        findsOneWidget,
       );
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ArchiveScreen), findsOneWidget);
-      expect(find.text('Done one'), findsOneWidget);
-      expect(find.byType(SnackBar), findsNothing);
+      expect(
+        find.descendant(of: snackBar, matching: find.text('Show archived')),
+        findsNothing,
+      );
     });
 
     testWidgets('the archived snackbar fits at 320dp and a 2x text scale', (
@@ -624,14 +622,13 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Erledigte Einträge archiviert'), findsOneWidget);
-      expect(find.text('Archivierte anzeigen'), findsOneWidget);
       expect(find.text('Rückgängig'), findsOneWidget);
 
-      await tester.tap(find.text('Archivierte anzeigen'));
+      await tester.tap(find.text('Rückgängig'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(ArchiveScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets(
@@ -679,8 +676,8 @@ void main() {
         await tester.tap(find.byIcon(Icons.arrow_back));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show archived'), findsOneWidget);
-        await tester.tap(find.text('Show archived'));
+        expect(find.text('Undo'), findsOneWidget);
+        await tester.tap(find.text('Undo'));
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
@@ -1073,9 +1070,7 @@ void main() {
       );
     });
 
-    testWidgets('saving an edit offers undo that restores the previous text', (
-      tester,
-    ) async {
+    testWidgets('saving an edit shows no snackbar', (tester) async {
       final item = TodoItem(text: 'Milc', isCompleted: true);
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [item]),
@@ -1095,17 +1090,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(StorageService().getList('Shopping')!.items.single.text, 'Milk');
-
-      tester.widget<SnackBar>(find.byType(SnackBar)).action!.onPressed();
-      await tester.pumpAndSettle();
-
-      final restored = StorageService().getList('Shopping')!.items.single;
-      expect(restored.text, 'Milc');
-      expect(restored.isCompleted, isTrue);
-      expect(
-        find.descendant(of: find.byType(ListTile), matching: find.text('Milc')),
-        findsOneWidget,
-      );
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('exports the list as CSV from the overflow menu', (
@@ -2082,9 +2067,7 @@ void main() {
       expect(find.byKey(Key('noteToggle-${item.id}')), findsOneWidget);
     });
 
-    testWidgets('the editor offers an undo that restores the note', (
-      tester,
-    ) async {
+    testWidgets('saving a note shows no snackbar', (tester) async {
       final item = TodoItem(text: 'Milk', note: 'old note');
       await mockBox.putList(
         MockBox.createMockList('Shopping', 0, items: [item]),
@@ -2103,14 +2086,7 @@ void main() {
         StorageService().getList('Shopping')!.items.single.note,
         'new note',
       );
-
-      await tester.tap(find.text('Undo'));
-      await tester.pumpAndSettle();
-
-      expect(
-        StorageService().getList('Shopping')!.items.single.note,
-        'old note',
-      );
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('clearing the note in the editor removes it', (tester) async {
@@ -2502,6 +2478,7 @@ void main() {
         'home',
       ]);
       expect(find.byKey(Key('tagChip-${item.id}-work')), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('the editor removes a tag the item already has', (

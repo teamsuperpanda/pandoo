@@ -540,24 +540,7 @@ class _DetailScreenState extends State<DetailScreen> {
     final l10n = context.l10n;
     showAppSnackBar(
       context,
-      content: Row(
-        children: [
-          Expanded(child: Text(l10n.completedItemsArchived)),
-          Flexible(
-            child: TextButton(
-              onPressed: () {
-                if (!mounted) return;
-                ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                unawaited(_openArchive());
-              },
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.inversePrimary,
-              ),
-              child: Text(l10n.showArchived, textAlign: TextAlign.end),
-            ),
-          ),
-        ],
-      ),
+      message: l10n.completedItemsArchived,
       action: SnackBarAction(
         label: l10n.undo,
         onPressed: () async {
@@ -1468,9 +1451,8 @@ class _TodoListViewState extends State<_TodoListView> {
     showErrorSnackBar(context, message: context.l10n.storageErrorMessage);
   }
 
-  /// Saves an inline edit and offers an undo that restores the previous text.
+  /// Saves an inline edit.
   Future<bool> _saveItemText(TodoItem item, String newText) async {
-    final previousText = item.text;
     final result = await widget.storage.updateItemText(
       widget.listTitle,
       item.id,
@@ -1484,33 +1466,11 @@ class _TodoListViewState extends State<_TodoListView> {
     await _syncNotification();
     if (!mounted) return false;
     setState(() {});
-    final l10n = context.l10n;
-    showAppSnackBar(
-      context,
-      message: '${l10n.rename}: $newText',
-      action: SnackBarAction(
-        label: l10n.undo,
-        onPressed: () async {
-          final restored = await widget.storage.updateItemText(
-            widget.listTitle,
-            item.id,
-            previousText,
-          );
-          if (restored is! StorageSuccess) {
-            _showStorageError();
-            return;
-          }
-          await _syncNotification();
-          if (mounted) setState(() {});
-        },
-      ),
-    );
     return true;
   }
 
-  /// Saves an item's tags and offers an undo that restores the previous set.
+  /// Saves an item's tags.
   Future<bool> _saveItemTags(TodoItem item, List<String> tags) async {
-    final previousTags = item.tags;
     final result = await widget.storage.setItemTags(
       widget.listTitle,
       item.id,
@@ -1523,32 +1483,11 @@ class _TodoListViewState extends State<_TodoListView> {
     lightHaptic();
     if (!mounted) return false;
     setState(() {});
-    final l10n = context.l10n;
-    showAppSnackBar(
-      context,
-      message: '${l10n.tags}: ${tags.join(', ')}',
-      action: SnackBarAction(
-        label: l10n.undo,
-        onPressed: () async {
-          final restored = await widget.storage.setItemTags(
-            widget.listTitle,
-            item.id,
-            previousTags,
-          );
-          if (restored is! StorageSuccess) {
-            _showStorageError();
-            return;
-          }
-          if (mounted) setState(() {});
-        },
-      ),
-    );
     return true;
   }
 
-  /// Saves a note and offers an undo that restores the previous one.
+  /// Saves a note.
   Future<bool> _saveItemNote(TodoItem item, String note) async {
-    final previousNote = item.note;
     final result = await widget.storage.setItemNote(
       widget.listTitle,
       item.id,
@@ -1561,26 +1500,6 @@ class _TodoListViewState extends State<_TodoListView> {
     lightHaptic();
     if (!mounted) return false;
     setState(() {});
-    final l10n = context.l10n;
-    showAppSnackBar(
-      context,
-      message: '${l10n.note}: $note',
-      action: SnackBarAction(
-        label: l10n.undo,
-        onPressed: () async {
-          final restored = await widget.storage.setItemNote(
-            widget.listTitle,
-            item.id,
-            previousNote,
-          );
-          if (restored is! StorageSuccess) {
-            _showStorageError();
-            return;
-          }
-          if (mounted) setState(() {});
-        },
-      ),
-    );
     return true;
   }
 }
@@ -1997,7 +1916,6 @@ class _TodoItemTileState extends State<_TodoItemTile> {
       key: Key('itemMenu-${widget.itemId}'),
       icon: const Icon(Icons.more_vert, size: 20),
       tooltip: l10n.moreOptions,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       itemBuilder: (context) => [
         PopupMenuItem<String>(
           value: 'edit',

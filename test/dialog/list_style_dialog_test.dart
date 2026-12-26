@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/list_style.dart';
 import 'package:pandoo/dialog/list_style_dialog.dart';
 
 import '../helpers/widget_wrapper.dart';
@@ -107,5 +108,67 @@ void main() {
     );
     expect(node.getSemanticsData().hasFlag(SemanticsFlag.isSelected), isTrue);
     handle.dispose();
+  });
+
+  testWidgets('the default option is a neutral dot with a block glyph', (
+    tester,
+  ) async {
+    await openDialog(tester);
+
+    final defaultChoice = find.byKey(const Key('listStyleColorDefault'));
+    expect(
+      find.descendant(of: defaultChoice, matching: find.byIcon(Icons.block)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: defaultChoice, matching: find.byIcon(Icons.check)),
+      findsNothing,
+    );
+
+    final context = tester.element(find.byType(ListStyleDialog));
+    final scheme = Theme.of(context).colorScheme;
+    final container = tester.widget<Container>(
+      find.descendant(of: defaultChoice, matching: find.byType(Container)),
+    );
+    final decoration = container.decoration! as BoxDecoration;
+    expect(decoration.color, scheme.surfaceContainerHighest);
+    expect(decoration.border!.top.color, scheme.primary);
+
+    await tester.tap(find.byKey(const Key('listStyleColor-blue')));
+    await tester.pumpAndSettle();
+
+    final unselectedDefault = tester.widget<Container>(
+      find.descendant(of: defaultChoice, matching: find.byType(Container)),
+    );
+    expect(
+      (unselectedDefault.decoration! as BoxDecoration).border!.top.color,
+      Colors.transparent,
+    );
+  });
+
+  testWidgets('the selected colour swatch gets a primary ring and check', (
+    tester,
+  ) async {
+    await openDialog(tester, initialColor: const Color(0xFF2196F3).toARGB32());
+
+    final blue = find.byKey(const Key('listStyleColor-blue'));
+    final context = tester.element(find.byType(ListStyleDialog));
+    final scheme = Theme.of(context).colorScheme;
+    final decoration =
+        tester
+                .widget<Container>(
+                  find.descendant(of: blue, matching: find.byType(Container)),
+                )
+                .decoration!
+            as BoxDecoration;
+
+    expect(decoration.border!.top.color, scheme.primary);
+    final check = tester.widget<Icon>(
+      find.descendant(of: blue, matching: find.byIcon(Icons.check)),
+    );
+    expect(
+      check.color,
+      listBadgeForeground(context, const Color(0xFF2196F3).toARGB32()),
+    );
   });
 }

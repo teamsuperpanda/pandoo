@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
@@ -151,6 +152,41 @@ void main() {
       final rect = tester.getRect(tile);
       expect(rect.top, greaterThanOrEqualTo(screen.top));
       expect(rect.bottom, lessThanOrEqualTo(screen.bottom));
+    });
+
+    testWidgets('highlights matches with a soft tertiaryContainer wash', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Groceries', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          const GlobalSearchScreen(),
+          theme: AppTheme.light(),
+        ),
+      );
+      await _type(tester, 'milk');
+
+      final text = tester.widget<Text>(
+        find
+            .byWidgetPredicate(
+              (widget) =>
+                  widget is Text && widget.textSpan?.toPlainText() == 'Milk',
+            )
+            .first,
+      );
+      final spans = (text.textSpan! as TextSpan).children!.cast<TextSpan>();
+      final highlighted = spans.firstWhere((span) => span.text == 'Milk');
+      final scheme = AppTheme.light().colorScheme;
+
+      expect(
+        highlighted.style?.backgroundColor,
+        scheme.tertiaryContainer.withValues(alpha: 0.5),
+      );
+      expect(highlighted.style?.fontWeight, isNot(FontWeight.bold));
+      expect(highlighted.style?.color, isNull);
     });
   });
 }

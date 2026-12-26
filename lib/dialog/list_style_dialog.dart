@@ -51,7 +51,9 @@ class _ListStyleDialogState extends State<ListStyleDialog> {
                 _ColorChoice(
                   key: const Key('listStyleColorDefault'),
                   label: l10n.listDefault,
-                  color: theme.colorScheme.primary,
+                  color: theme.colorScheme.surfaceContainerHighest,
+                  glyph: Icons.block,
+                  glyphColor: theme.colorScheme.onSurfaceVariant,
                   selected: _color == null,
                   onTap: () => setState(() => _color = null),
                 ),
@@ -103,6 +105,8 @@ class _ColorChoice extends StatelessWidget {
     required this.color,
     required this.selected,
     required this.onTap,
+    this.glyph,
+    this.glyphColor,
     super.key,
   });
 
@@ -110,10 +114,13 @@ class _ColorChoice extends StatelessWidget {
   final Color color;
   final bool selected;
   final VoidCallback onTap;
+  final IconData? glyph;
+  final Color? glyphColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final glyph = this.glyph;
     return Semantics(
       button: true,
       selected: selected,
@@ -128,13 +135,13 @@ class _ColorChoice extends StatelessWidget {
             color: color,
             shape: BoxShape.circle,
             border: Border.all(
-              color: selected
-                  ? theme.colorScheme.onSurface
-                  : Colors.transparent,
+              color: selected ? theme.colorScheme.primary : Colors.transparent,
               width: 3,
             ),
           ),
-          child: selected
+          child: glyph != null
+              ? Icon(glyph, size: 20, color: glyphColor)
+              : selected
               ? Icon(
                   Icons.check,
                   color: listBadgeForeground(context, color.toARGB32()),
