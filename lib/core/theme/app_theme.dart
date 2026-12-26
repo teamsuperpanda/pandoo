@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
 import 'package:pandoo/core/theme/app_spacing.dart';
@@ -230,7 +231,16 @@ class AppTheme {
       ),
       pageTransitionsTheme: PageTransitionsTheme(
         builders: {
-          for (final platform in TargetPlatform.values)
+          // Native builders keep the iOS edge swipe and Android predictive
+          // back gestures.
+          TargetPlatform.iOS: const CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: const CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: const PredictiveBackPageTransitionsBuilder(),
+          for (final platform in const [
+            TargetPlatform.windows,
+            TargetPlatform.linux,
+            TargetPlatform.fuchsia,
+          ])
             platform: const _FadeThroughPageTransitionsBuilder(),
         },
       ),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
@@ -8,7 +9,7 @@ import 'package:pandoo/core/theme/app_theme.dart';
 
 Widget _pageTransitionApp() {
   return MaterialApp(
-    theme: AppTheme.light(),
+    theme: AppTheme.light().copyWith(platform: TargetPlatform.linux),
     home: Builder(
       builder: (context) => Scaffold(
         body: TextButton(
@@ -188,16 +189,38 @@ void main() {
     }
   });
 
-  test('every platform uses the same fade-through page transition', () {
-    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
-      final builders = theme.pageTransitionsTheme.builders;
-      expect(builders.keys, containsAll(TargetPlatform.values));
-      final androidBuilder = builders[TargetPlatform.android]!;
-      for (final platform in TargetPlatform.values) {
-        expect(builders[platform]!.runtimeType, androidBuilder.runtimeType);
+  test(
+    'mobile keeps native back gestures and other platforms fade through',
+    () {
+      for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+        final builders = theme.pageTransitionsTheme.builders;
+        expect(builders.keys, containsAll(TargetPlatform.values));
+        expect(
+          builders[TargetPlatform.iOS],
+          isA<CupertinoPageTransitionsBuilder>(),
+        );
+        expect(
+          builders[TargetPlatform.macOS],
+          isA<CupertinoPageTransitionsBuilder>(),
+        );
+        expect(
+          builders[TargetPlatform.android],
+          isA<PredictiveBackPageTransitionsBuilder>(),
+        );
+        final fadeThrough = builders[TargetPlatform.linux]!;
+        for (final platform in [
+          TargetPlatform.windows,
+          TargetPlatform.linux,
+          TargetPlatform.fuchsia,
+        ]) {
+          final builder = builders[platform]!;
+          expect(builder.runtimeType, fadeThrough.runtimeType);
+          expect(builder, isNot(isA<CupertinoPageTransitionsBuilder>()));
+          expect(builder, isNot(isA<PredictiveBackPageTransitionsBuilder>()));
+        }
       }
-    }
-  });
+    },
+  );
 
   testWidgets('pushed pages fade through with scale', (tester) async {
     await tester.pumpWidget(_pageTransitionApp());
