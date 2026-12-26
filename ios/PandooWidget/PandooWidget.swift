@@ -5,8 +5,7 @@ import WidgetKit
 /// and sends every tap through the `pandoo://` handler, so the app stays the
 /// only writer of list data.
 ///
-/// Not compiled in this change: there is no Xcode in the authoring container.
-/// The widget extension target has to be added in Xcode; see ARCHITECTURE.md,
+/// Compiled into the `PandooWidget` app extension target; see ARCHITECTURE.md,
 /// "Home-screen widgets".
 struct PandooWidgetEntry: TimelineEntry {
   let date: Date
@@ -38,7 +37,13 @@ struct PandooWidgetEntryView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       if let snapshot = entry.snapshot {
-        Link(destination: URL(string: snapshot.openUri)!) {
+        if let openUrl = URL(string: snapshot.openUri) {
+          Link(destination: openUrl) {
+            Text(snapshot.title)
+              .font(.headline)
+              .lineLimit(1)
+          }
+        } else {
           Text(snapshot.title)
             .font(.headline)
             .lineLimit(1)
@@ -49,10 +54,12 @@ struct PandooWidgetEntryView: View {
             .foregroundStyle(.secondary)
         }
         ForEach(snapshot.items) { item in
-          Link(destination: URL(string: item.completeUri)!) {
-            Label(label(for: item), systemImage: "circle")
-              .font(.caption)
-              .lineLimit(1)
+          if let completeUrl = URL(string: item.completeUri) {
+            Link(destination: completeUrl) {
+              itemRow(item)
+            }
+          } else {
+            itemRow(item)
           }
         }
       } else {
@@ -66,6 +73,12 @@ struct PandooWidgetEntryView: View {
     // A tapped row opens its own link; the rest of the widget opens the list.
     .widgetURL(entry.snapshot.flatMap { URL(string: $0.openUri) })
     .containerBackground(.fill.tertiary, for: .widget)
+  }
+
+  private func itemRow(_ item: WidgetSnapshot.Item) -> some View {
+    Label(label(for: item), systemImage: "circle")
+      .font(.caption)
+      .lineLimit(1)
   }
 
   private func label(for item: WidgetSnapshot.Item) -> String {

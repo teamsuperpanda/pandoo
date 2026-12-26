@@ -4,8 +4,8 @@ import Foundation
 ///
 /// Dart renders it (lib/core/widget_snapshot.dart) and hands it to the app
 /// target over the `pandoo/widget` channel; the app stores it in the App Group
-/// defaults this file reads. Add this file to both the Runner and the widget
-/// extension targets in Xcode.
+/// defaults this file reads. Compiled into both the Runner and the
+/// `PandooWidget` app extension targets.
 struct WidgetSnapshot: Decodable {
   struct Item: Decodable, Identifiable {
     let id: String

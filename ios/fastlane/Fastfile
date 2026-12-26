@@ -46,13 +46,11 @@ platform :ios do
       "-authenticationKeyIssuerID #{issuer_id.shellescape}"
     ].join(" ")
 
-    # PandooWidget is not an Xcode target yet; when its extension target is
-    # added, list it here so automatic cloud signing covers it too.
     update_code_signing_settings(
       path: "Runner.xcodeproj",
       use_automatic_signing: true,
       team_id: team_id,
-      targets: ["Runner"]
+      targets: ["Runner", "PandooWidget"]
     )
 
     # Archive unsigned, then let -exportArchive create the App Store profile

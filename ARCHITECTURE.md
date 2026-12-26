@@ -394,7 +394,7 @@ hold no list or item logic.
   the user to open Pandoo to refresh. `AppDelegate` calls
   `OsIntents.updateShortcuts()` on launch, and `project.pbxproj` lists
   `OsIntents.swift` in the Runner target. The deployment target stays at
-  13.0: the App Intents are `@available(iOS 16.0, *)` guarded and simply do
+  15.0: the App Intents are `@available(iOS 16.0, *)` guarded and simply do
   not appear before iOS 16.
 - Android: `res/xml/shortcuts.xml` declares the Today static shortcut,
   opening the shared route through `MainActivity`. The app's
@@ -412,7 +412,8 @@ compile and run on a device:
    No Info.plist key or App Group is needed while the intents live in the app
    target; moving them to an intent extension needs both, plus the App Group
    id in both targets.
-2. Confirm the deployment target can stay at iOS 13.0 (the intents are
+2. Confirm the deployment target stays at iOS 15.0 (matching
+   `IPHONEOS_DEPLOYMENT_TARGET` in `project.pbxproj`; the intents are
    availability-guarded for iOS 16+) and that `Read Today` returns the current
    day's lines after `TodaySnapshotService` writes a fresh `today.txt`.
 3. Android: build, confirm the Today launcher shortcut appears from
@@ -470,25 +471,30 @@ gone.
   the `widget_*` strings in `res/values/strings.xml`. Glance needs the Compose
   compiler plugin, declared in `app/build.gradle.kts` and
   `settings.gradle.kts`; the dependency is `androidx.glance:glance-appwidget`.
-- iOS: `ios/PandooWidget/` (bundle, timeline provider, shared snapshot reader,
-  `en.lproj/Localizable.strings`) plus the `pandoo/widget` handler in
-  `Runner/AppDelegate.swift` and `Runner/Runner.entitlements`.
+- iOS: `ios/PandooWidget/` (`PandooWidget.swift`, `PandooWidgetBundle.swift`,
+  the shared snapshot reader `WidgetSnapshot.swift`, `Info.plist`,
+  `PandooWidget.entitlements` and `en.lproj/Localizable.strings`) plus the
+  `pandoo/widget` handler in `Runner/AppDelegate.swift` and
+  `Runner/Runner.entitlements`.
 - The authoring container has no JDK, Android SDK or Xcode, so neither native
   target was compiled. `flutter analyze` and the Dart tests cover the contract,
   the snapshot writer, the check-off payload and the links only.
 
-**Maintainer setup (Xcode).** Create a Widget Extension target named
-`PandooWidget` with bundle id `com.teamsuperpanda.pandoo.PandooWidget` and iOS
-17 or newer (the view uses `containerBackground`), add the Swift files under
-`ios/PandooWidget/` to it, and add
-`WidgetSnapshot.swift` to the Runner target as well. Add the App Group
-`group.com.teamsuperpanda.pandoo` capability to both targets (the Runner
-entitlements file is committed; set `CODE_SIGN_ENTITLEMENTS` to it and enable
-the capability in the developer portal). Add `PandooWidget` to the Runner's
-"Embed App Extensions" (or "Embed Foundation Extensions") build phase. The
-Android receiver, metadata and Gradle wiring are committed; open the module in
-Android Studio once to let Gradle sync resolve Glance and the Compose compiler
-plugin.
+**Xcode project wiring.** `ios/Runner.xcodeproj/project.pbxproj` declares a
+Widget Extension target named `PandooWidget` with bundle id
+`com.teamsuperpanda.pandoo.PandooWidget` and an iOS 17 deployment target (the
+view uses `containerBackground`); the app target inherits iOS 15.0 from the
+project. It compiles `PandooWidget.swift`,
+`PandooWidgetBundle.swift` and `WidgetSnapshot.swift`; `WidgetSnapshot.swift`
+is compiled into the Runner target as well. Both targets set
+`CODE_SIGN_ENTITLEMENTS` to their entitlements file, which carries the App
+Group `group.com.teamsuperpanda.pandoo`; enable the App Group capability for
+both bundle ids in the developer portal. Runner's "Embed App Extensions" build
+phase embeds `PandooWidget.appex`, and `ios/fastlane/Fastfile` includes the
+target in automatic signing. The Android receiver, metadata and Gradle wiring
+are committed; open the module in Android Studio once to let Gradle sync
+resolve Glance and the Compose compiler plugin. Build the iOS targets in Xcode
+on macOS or CI to verify compilation and signing.
 
 **Native strings.** The header and item text come from Dart, already
 localized. The empty state lives in each platform's resources
