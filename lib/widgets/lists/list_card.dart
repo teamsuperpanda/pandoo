@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:pandoo/core/action_icons.dart';
 import 'package:pandoo/core/list_style.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/dialog/delete_list_dialog.dart';
 import 'package:pandoo/dialog/list_name_dialog.dart';
 import 'package:pandoo/l10n/l10n.dart';
@@ -275,7 +276,7 @@ class ListCard extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(start: 24),
         decoration: BoxDecoration(
           color: theme.colorScheme.primary.withAlpha(26),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),
         child: Icon(
           pinned ? Icons.push_pin_outlined : Icons.push_pin,
@@ -287,7 +288,7 @@ class ListCard extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(end: 24),
         decoration: BoxDecoration(
           color: theme.colorScheme.error.withAlpha(26),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),
         child: Icon(Icons.delete, color: theme.colorScheme.error),
       ),
@@ -301,12 +302,12 @@ class ListCard extends StatelessWidget {
           customSemanticsActions: reorderActions,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  if (pinned)
+                  if (pinned) ...[
                     Semantics(
                       label: context.l10n.pinnedList,
                       child: Icon(
@@ -314,7 +315,8 @@ class ListCard extends StatelessWidget {
                         color: cardTheme.colorScheme.primary,
                       ),
                     ),
-                  const SizedBox(width: 12),
+                    const SizedBox(width: 12),
+                  ],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -350,9 +352,6 @@ class ListCard extends StatelessWidget {
                             ),
                     ),
                     tooltip: context.l10n.moreOptions,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                     itemBuilder: (context) => [
                       if (onCustomize != null)
                         PopupMenuItem(

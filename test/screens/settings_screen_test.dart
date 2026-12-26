@@ -78,7 +78,7 @@ void main() {
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('System'), findsOneWidget);
       expect(find.byType(DropdownButtonFormField<ThemeMode>), findsNothing);
-      expect(find.text('Animation'), findsAtLeast(1));
+      expect(find.text('Animation'), findsOneWidget);
       expect(find.text('Close'), findsNothing);
       expect(find.text('Backup'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);

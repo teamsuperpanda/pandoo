@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
+import 'package:pandoo/core/theme/app_theme.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/lists/list_card.dart';
 
@@ -836,6 +838,108 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(deleted, isTrue);
+    });
+
+    testWidgets('an unpinned card title starts at the card content inset', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Unpinned List',
+              itemCount: 0,
+              pinned: false,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final cardRect = tester.getRect(find.byType(Card));
+      final titleRect = tester.getRect(find.text('Unpinned List'));
+      expect(titleRect.left - cardRect.left, 32);
+    });
+
+    testWidgets('a pinned card keeps the spacer between pin and title', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Pinned List',
+              itemCount: 0,
+              pinned: true,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final cardRect = tester.getRect(find.byType(Card));
+      final pinRect = tester.getRect(find.byIcon(Icons.push_pin));
+      final titleRect = tester.getRect(find.text('Pinned List'));
+      expect(pinRect.left - cardRect.left, 32);
+      expect(titleRect.left - pinRect.right, 12);
+    });
+
+    testWidgets('the card ink and swipe backgrounds share the 16 dp radius', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          Material(
+            child: ListCard(
+              title: 'Shopping',
+              itemCount: 0,
+              pinned: false,
+              onTap: () {},
+              onDelete: () {},
+              onRename: (_) {},
+            ),
+          ),
+          theme: AppTheme.light(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final ink = tester
+          .widgetList<InkWell>(
+            find.descendant(
+              of: find.byType(Card),
+              matching: find.byType(InkWell),
+            ),
+          )
+          .first;
+      expect(ink.borderRadius, BorderRadius.circular(AppSpacing.radiusLg));
+
+      final dismissible = tester.widget<Dismissible>(find.byType(Dismissible));
+      for (final background in [
+        dismissible.background! as Container,
+        dismissible.secondaryBackground! as Container,
+      ]) {
+        final decoration = background.decoration! as BoxDecoration;
+        expect(
+          decoration.borderRadius,
+          BorderRadius.circular(AppSpacing.radiusLg),
+        );
+      }
+
+      final cardMaterial = tester.widget<Material>(
+        find
+            .descendant(of: find.byType(Card), matching: find.byType(Material))
+            .first,
+      );
+      expect(cardMaterial.clipBehavior, Clip.antiAlias);
+      final shape = cardMaterial.shape! as RoundedRectangleBorder;
+      expect(shape.borderRadius, BorderRadius.circular(AppSpacing.radiusLg));
     });
   });
 }

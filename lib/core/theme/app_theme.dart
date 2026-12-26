@@ -5,6 +5,10 @@ import 'package:pandoo/core/theme/app_spacing.dart';
 class AppTheme {
   AppTheme._();
 
+  static const menuShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusLg)),
+  );
+
   static const _pandaBlack = Color(0xFF0D0D0D);
   static const _pandaWhite = Color(0xFFFAFAFA);
   static const _pandaDarkGrey = Color(0xFF1A1A1A);
@@ -85,7 +89,11 @@ class AppTheme {
     required Color scaffoldBackground,
     required Color iconColor,
   }) {
-    final textTheme = const TextTheme().apply(
+    final typography = Typography.material2021();
+    final baseText = colorScheme.brightness == Brightness.light
+        ? typography.black
+        : typography.white;
+    final textTheme = baseText.apply(
       fontFamily: 'Inter',
       bodyColor: colorScheme.onSurface,
       displayColor: colorScheme.onSurface,
@@ -95,6 +103,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBackground,
+      fontFamily: 'Inter',
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         elevation: 0,
@@ -113,8 +122,9 @@ class AppTheme {
         color: colorScheme.surfaceContainerHighest,
         elevation: 0,
         shadowColor: Colors.transparent,
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),
         margin: const EdgeInsets.symmetric(
           horizontal: AppSpacing.gapMd,
@@ -180,7 +190,7 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: colorScheme.surfaceContainerHigh,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSpacing.radiusLg),
@@ -189,7 +199,9 @@ class AppTheme {
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
         menuStyle: MenuStyle(
-          backgroundColor: WidgetStatePropertyAll(colorScheme.surface),
+          backgroundColor: WidgetStatePropertyAll(
+            colorScheme.surfaceContainerHigh,
+          ),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -207,12 +219,21 @@ class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: colorScheme.surfaceContainerHigh,
         titleTextStyle: textTheme.headlineMedium?.copyWith(
           color: colorScheme.onSurface,
         ),
       ),
-      popupMenuTheme: PopupMenuThemeData(color: colorScheme.surface),
+      popupMenuTheme: PopupMenuThemeData(
+        color: colorScheme.surfaceContainerHigh,
+        shape: menuShape,
+      ),
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final platform in TargetPlatform.values)
+            platform: const _FadeThroughPageTransitionsBuilder(),
+        },
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: colorScheme.primary,
@@ -221,6 +242,47 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: colorScheme.onSurface),
+      ),
+    );
+  }
+}
+
+class _FadeThroughPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _FadeThroughPageTransitionsBuilder();
+
+  static final Animatable<double> _incomingOpacity =
+      Tween<double>(begin: 0, end: 1).chain(
+        CurveTween(curve: const Interval(0.3, 1, curve: Curves.easeOutCubic)),
+      );
+  static final Animatable<double> _incomingScale =
+      Tween<double>(begin: 0.92, end: 1).chain(
+        CurveTween(curve: const Interval(0.3, 1, curve: Curves.easeOutCubic)),
+      );
+  static final Animatable<double> _outgoingOpacity = Tween<double>(
+    begin: 1,
+    end: 0,
+  ).chain(CurveTween(curve: const Interval(0, 0.3, curve: Curves.easeInCubic)));
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final reduceMotion =
+        (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ||
+        (MediaQuery.maybeReduceMotionOf(context) ?? false);
+    if (reduceMotion) return child;
+    return FadeTransition(
+      opacity: _outgoingOpacity.animate(secondaryAnimation),
+      child: FadeTransition(
+        opacity: _incomingOpacity.animate(animation),
+        child: ScaleTransition(
+          scale: _incomingScale.animate(animation),
+          child: child,
+        ),
       ),
     );
   }

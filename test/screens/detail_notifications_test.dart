@@ -276,9 +276,7 @@ void main() {
       expect(scheduler.scheduled.last.body, 'Oat milk, Bread');
     });
 
-    testWidgets('undoing an item edit restores the list reminder body', (
-      tester,
-    ) async {
+    testWidgets('an inline item edit shows no undo snackbar', (tester) async {
       final list = timedList(
         items: [
           TodoItem(id: 'milk', text: 'Milk'),
@@ -295,12 +293,9 @@ void main() {
       );
       await tester.tap(find.byTooltip('Save'));
       await tester.pumpAndSettle();
+
       expect(scheduler.scheduled.last.body, 'Oat milk, Bread');
-
-      await tester.tap(find.text('Undo'));
-      await tester.pumpAndSettle();
-
-      expect(scheduler.scheduled.last.body, 'Milk, Bread');
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('adding a subtask to a timed list arms the reminder', (

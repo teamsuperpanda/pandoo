@@ -24,7 +24,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Animation'), findsNWidgets(2));
+    expect(find.text('Animation'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(SwitchListTile, 'Animation'));
     await tester.pump();
@@ -51,7 +51,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Haptic feedback'), findsNWidgets(2));
+    expect(find.text('Haptic feedback'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(SwitchListTile, 'Haptic feedback'));
     await tester.pump();

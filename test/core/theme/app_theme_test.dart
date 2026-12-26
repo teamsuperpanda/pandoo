@@ -3,7 +3,26 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/theme/app_accent.dart';
+import 'package:pandoo/core/theme/app_spacing.dart';
 import 'package:pandoo/core/theme/app_theme.dart';
+
+Widget _pageTransitionApp() {
+  return MaterialApp(
+    theme: AppTheme.light(),
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: TextButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(body: Text('Second')),
+            ),
+          ),
+          child: const Text('Open'),
+        ),
+      ),
+    ),
+  );
+}
 
 double _luminance(Color color) {
   double channel(double value) {
@@ -124,6 +143,133 @@ void main() {
       expect(theme.appBarTheme.foregroundColor, theme.colorScheme.onSurface);
       expect(theme.appBarTheme.elevation, 0);
     }
+  });
+
+  test('the text theme is Material 3 Inter and derived styles resolve', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      expect(theme.textTheme.bodyMedium, isNotNull);
+      expect(theme.textTheme.bodyMedium!.fontFamily, 'Inter');
+      expect(theme.textTheme.titleMedium!.fontFamily, 'Inter');
+      expect(theme.textTheme.headlineMedium!.fontFamily, 'Inter');
+      expect(theme.appBarTheme.titleTextStyle!.fontFamily, 'Inter');
+      expect(theme.snackBarTheme.contentTextStyle!.fontFamily, 'Inter');
+      expect(theme.dialogTheme.titleTextStyle!.fontFamily, 'Inter');
+      expect(theme.textTheme.bodyMedium!.color, theme.colorScheme.onSurface);
+    }
+  });
+
+  test('cards are 16 dp with clipping and menus share one shape', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final cardShape = theme.cardTheme.shape! as RoundedRectangleBorder;
+      expect(
+        cardShape.borderRadius,
+        BorderRadius.circular(AppSpacing.radiusLg),
+      );
+      expect(theme.cardTheme.clipBehavior, Clip.antiAlias);
+      expect(theme.popupMenuTheme.shape, AppTheme.menuShape);
+      expect(
+        AppTheme.menuShape.borderRadius,
+        BorderRadius.circular(AppSpacing.radiusLg),
+      );
+    }
+  });
+
+  test('dialogs and menus use the raised surfaceContainerHigh colour', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final raised = theme.colorScheme.surfaceContainerHigh;
+      expect(raised, isNot(theme.colorScheme.surface));
+      expect(theme.dialogTheme.backgroundColor, raised);
+      expect(theme.popupMenuTheme.color, raised);
+      expect(theme.bottomSheetTheme.backgroundColor, raised);
+      expect(
+        theme.dropdownMenuTheme.menuStyle!.backgroundColor!.resolve({}),
+        raised,
+      );
+    }
+  });
+
+  test('every platform uses the same fade-through page transition', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      final builders = theme.pageTransitionsTheme.builders;
+      expect(builders.keys, containsAll(TargetPlatform.values));
+      final androidBuilder = builders[TargetPlatform.android]!;
+      for (final platform in TargetPlatform.values) {
+        expect(builders[platform]!.runtimeType, androidBuilder.runtimeType);
+      }
+    }
+  });
+
+  testWidgets('pushed pages fade through with scale', (tester) async {
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsWidgets,
+    );
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsWidgets,
+    );
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('reduced motion pushes without the fade-through transition', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('reduceMotion pushes without the fade-through transition', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    await tester.pumpWidget(_pageTransitionApp());
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('Second'),
+        matching: find.byType(FadeTransition),
+      ),
+      findsNothing,
+    );
   });
 
   test('light theme icons contrast with light surfaces', () {

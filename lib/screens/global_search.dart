@@ -178,7 +178,7 @@ class _ItemEntry extends _SearchEntry {
   final TodoItem item;
 }
 
-/// Draws [text] with the query tokens shown in the primary colour.
+/// Draws [text] with the query tokens on a soft tertiaryContainer wash.
 class _HighlightedText extends StatelessWidget {
   const _HighlightedText({required this.text, required this.query});
 
@@ -191,8 +191,9 @@ class _HighlightedText extends StatelessWidget {
     if (ranges.isEmpty) return Text(text);
 
     final highlight = TextStyle(
-      color: Theme.of(context).colorScheme.primary,
-      fontWeight: FontWeight.bold,
+      backgroundColor: Theme.of(
+        context,
+      ).colorScheme.tertiaryContainer.withValues(alpha: 0.5),
     );
     final spans = <TextSpan>[];
     var cursor = 0;
