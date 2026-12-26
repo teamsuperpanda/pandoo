@@ -124,7 +124,7 @@ pandoo/
 │   └── store_frame.dart         # Store screenshot frame
 ├── assets/
 │   ├── fonts/              # Inter Regular, Medium, SemiBold, Bold (bundled)
-│   └── images/             # Icons, launch screen art, GitHub banner
+│   └── images/             # Icons, launch screen art
 ├── android/                # Android platform files
 ├── ios/                    # iOS platform files
 ├── .github/                # CI and release workflows, templates, dependabot
