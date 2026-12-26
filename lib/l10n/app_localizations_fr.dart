@@ -123,9 +123,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Réorganiser la liste';
-
-  @override
   String get pinnedList => 'Liste épinglée';
 
   @override
@@ -458,13 +455,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dueDate => 'Date d\'échéance';
 
   @override
-  String get dueTime => 'Heure d\'échéance';
-
-  @override
   String get clearDueDate => 'Effacer la date d\'échéance';
-
-  @override
-  String get sortByDueDate => 'Trier par date d\'échéance';
 
   @override
   String get showArchived => 'Afficher les archivés';
@@ -738,9 +729,6 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Non terminé : $title';
   }
-
-  @override
-  String get reorderList => 'Réorganiser la liste';
 
   @override
   String get pinnedList => 'Liste épinglée';
@@ -1075,13 +1063,7 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
   String get dueDate => 'Date d\'échéance';
 
   @override
-  String get dueTime => 'Heure d\'échéance';
-
-  @override
   String get clearDueDate => 'Effacer la date d\'échéance';
-
-  @override
-  String get sortByDueDate => 'Trier par date d\'échéance';
 
   @override
   String get showArchived => 'Afficher les archivés';
@@ -1355,9 +1337,6 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String incompleteItemLabel(Object title) {
     return 'Non terminé : $title';
   }
-
-  @override
-  String get reorderList => 'Réorganiser la liste';
 
   @override
   String get pinnedList => 'Liste épinglée';
@@ -1692,13 +1671,7 @@ class AppLocalizationsFrFr extends AppLocalizationsFr {
   String get dueDate => 'Date d\'échéance';
 
   @override
-  String get dueTime => 'Heure d\'échéance';
-
-  @override
   String get clearDueDate => 'Effacer la date d\'échéance';
-
-  @override
-  String get sortByDueDate => 'Trier par date d\'échéance';
 
   @override
   String get showArchived => 'Afficher les archivés';

@@ -123,9 +123,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Endre rekkefølge på liste';
-
-  @override
   String get pinnedList => 'Festet liste';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get dueDate => 'Forfallsdato';
 
   @override
-  String get dueTime => 'Forfallstid';
-
-  @override
   String get clearDueDate => 'Fjern forfallsdato';
-
-  @override
-  String get sortByDueDate => 'Sorter etter forfallsdato';
 
   @override
   String get showArchived => 'Vis arkiverte';

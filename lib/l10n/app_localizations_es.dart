@@ -123,9 +123,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reordenar lista';
-
-  @override
   String get pinnedList => 'Lista fijada';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dueDate => 'Fecha de vencimiento';
 
   @override
-  String get dueTime => 'Hora de vencimiento';
-
-  @override
   String get clearDueDate => 'Borrar fecha de vencimiento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 
   @override
   String get showArchived => 'Mostrar archivados';
@@ -738,9 +729,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String incompleteItemLabel(Object title) {
     return 'Incompleto: $title';
   }
-
-  @override
-  String get reorderList => 'Reordenar lista';
 
   @override
   String get pinnedList => 'Lista fijada';
@@ -1074,13 +1062,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get dueDate => 'Fecha de vencimiento';
 
   @override
-  String get dueTime => 'Hora de vencimiento';
-
-  @override
   String get clearDueDate => 'Borrar fecha de vencimiento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por fecha de vencimiento';
 
   @override
   String get showArchived => 'Mostrar archivados';

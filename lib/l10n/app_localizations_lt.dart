@@ -123,9 +123,6 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Pertvarkyti sąrašą';
-
-  @override
   String get pinnedList => 'Prisegtas sąrašas';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get dueDate => 'Terminas';
 
   @override
-  String get dueTime => 'Termino laikas';
-
-  @override
   String get clearDueDate => 'Išvalyti terminą';
-
-  @override
-  String get sortByDueDate => 'Rikiuoti pagal terminą';
 
   @override
   String get showArchived => 'Rodyti archyvuotus';

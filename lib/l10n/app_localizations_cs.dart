@@ -123,9 +123,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Změnit pořadí seznamu';
-
-  @override
   String get pinnedList => 'Připnutý seznam';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dueDate => 'Termín';
 
   @override
-  String get dueTime => 'Čas termínu';
-
-  @override
   String get clearDueDate => 'Vymazat termín';
-
-  @override
-  String get sortByDueDate => 'Seřadit podle termínu';
 
   @override
   String get showArchived => 'Zobrazit archivované';

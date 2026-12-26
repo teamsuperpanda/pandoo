@@ -123,9 +123,6 @@ class AppLocalizationsGl extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reordenar lista';
-
-  @override
   String get pinnedList => 'Lista fixada';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsGl extends AppLocalizations {
   String get dueDate => 'Data de vencemento';
 
   @override
-  String get dueTime => 'Hora de vencemento';
-
-  @override
   String get clearDueDate => 'Borrar a data de vencemento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por data de vencemento';
 
   @override
   String get showArchived => 'Amosar os arquivados';

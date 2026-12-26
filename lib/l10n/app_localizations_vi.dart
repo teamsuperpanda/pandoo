@@ -123,9 +123,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Sắp xếp lại danh sách';
-
-  @override
   String get pinnedList => 'Danh sách đã ghim';
 
   @override
@@ -451,13 +448,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dueDate => 'Ngày đến hạn';
 
   @override
-  String get dueTime => 'Giờ đến hạn';
-
-  @override
   String get clearDueDate => 'Xóa ngày đến hạn';
-
-  @override
-  String get sortByDueDate => 'Sắp xếp theo ngày đến hạn';
 
   @override
   String get showArchived => 'Hiển thị mục đã lưu trữ';

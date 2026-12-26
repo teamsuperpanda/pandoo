@@ -123,9 +123,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Urutkan ulang daftar';
-
-  @override
   String get pinnedList => 'Daftar disematkan';
 
   @override
@@ -453,13 +450,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dueDate => 'Tenggat waktu';
 
   @override
-  String get dueTime => 'Waktu tenggat';
-
-  @override
   String get clearDueDate => 'Hapus tenggat waktu';
-
-  @override
-  String get sortByDueDate => 'Urutkan menurut tenggat waktu';
 
   @override
   String get showArchived => 'Tampilkan yang diarsipkan';

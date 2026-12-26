@@ -522,6 +522,14 @@ The soonest-first order is what makes the cap safe on iOS: the
 OS drops pending notifications past 64, so the ones that survive are the ones
 due first.
 
+Upgrading from before 3.0 needs one cleanup: those versions scheduled a
+reminder per item, keyed by item id, so `NotificationService.init` cancels
+every legacy item reminder once, after initialising the scheduler and before
+the first `syncWindow`. It sets the `legacy_item_reminders_swept` key in the
+`meta` box only when every cancel succeeds; a failure leaves the key unset so
+a later `init` retries. `syncWindow` never runs the sweep, so an import, list
+edit or resume does not write to the `meta` box.
+
 Android exact alarms are optional. `syncWindow` reads
 `NotificationService.canScheduleExact()` once per sweep and passes the answer to
 `LocalNotificationScheduler.schedule`, which uses `exactAllowWhileIdle` when
@@ -566,7 +574,9 @@ UTC.
 
 - `lists` - one `ListModel` per list, keyed by the list id.
 - `settings_db` - one `Settings` under `app_settings`.
-- `meta` - the integer `schema_version` used by the migrations in 5.2.
+- `meta` - the integer `schema_version` used by the migrations in 5.2, and
+  the boolean `legacy_item_reminders_swept` flag set once the pre-3.0
+  per-item reminders have been cancelled (see 3.7).
 
 All three live in the app documents directory via `path_provider` (through
 `hive_ce_flutter`). Data at rest is unencrypted.

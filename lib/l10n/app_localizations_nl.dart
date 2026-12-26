@@ -123,9 +123,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Lijst herordenen';
-
-  @override
   String get pinnedList => 'Vastgezette lijst';
 
   @override
@@ -458,13 +455,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dueDate => 'Vervaldatum';
 
   @override
-  String get dueTime => 'Vervaltijd';
-
-  @override
   String get clearDueDate => 'Vervaldatum wissen';
-
-  @override
-  String get sortByDueDate => 'Sorteren op vervaldatum';
 
   @override
   String get showArchived => 'Gearchiveerde tonen';

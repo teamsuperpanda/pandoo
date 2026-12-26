@@ -123,9 +123,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Listeyi yeniden sırala';
-
-  @override
   String get pinnedList => 'Sabitlenmiş liste';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dueDate => 'Bitiş tarihi';
 
   @override
-  String get dueTime => 'Bitiş saati';
-
-  @override
   String get clearDueDate => 'Bitiş tarihini temizle';
-
-  @override
-  String get sortByDueDate => 'Bitiş tarihine göre sırala';
 
   @override
   String get showArchived => 'Arşivlenenleri göster';

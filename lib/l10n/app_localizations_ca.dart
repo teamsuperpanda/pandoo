@@ -123,9 +123,6 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reordena la llista';
-
-  @override
   String get pinnedList => 'Llista fixada';
 
   @override
@@ -459,13 +456,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get dueDate => 'Data de venciment';
 
   @override
-  String get dueTime => 'Hora de venciment';
-
-  @override
   String get clearDueDate => 'Esborra la data de venciment';
-
-  @override
-  String get sortByDueDate => 'Ordena per data de venciment';
 
   @override
   String get showArchived => 'Mostra els arxivats';

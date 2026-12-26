@@ -123,9 +123,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Liste neu anordnen';
-
-  @override
   String get pinnedList => 'Angeheftete Liste';
 
   @override
@@ -460,13 +457,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dueDate => 'Fälligkeitsdatum';
 
   @override
-  String get dueTime => 'Fälligkeitszeit';
-
-  @override
   String get clearDueDate => 'Fälligkeitsdatum entfernen';
-
-  @override
-  String get sortByDueDate => 'Nach Fälligkeitsdatum sortieren';
 
   @override
   String get showArchived => 'Archivierte anzeigen';

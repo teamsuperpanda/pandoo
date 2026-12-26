@@ -122,9 +122,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reorderList => '重新排序列表';
-
-  @override
   String get pinnedList => '已置顶列表';
 
   @override
@@ -443,13 +440,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止时间';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '显示已归档';
@@ -723,9 +714,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get reorderList => '重新排序列表';
-
-  @override
   String get pinnedList => '已置顶列表';
 
   @override
@@ -1044,13 +1032,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止时间';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '显示已归档';
@@ -1322,9 +1304,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return '未完成：$title';
   }
-
-  @override
-  String get reorderList => '重新排序清單';
 
   @override
   String get pinnedList => '已置頂清單';
@@ -1645,13 +1624,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止時間';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '按截止日期排序';
 
   @override
   String get showArchived => '顯示已封存';
@@ -1923,9 +1896,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String incompleteItemLabel(Object title) {
     return '未完成：$title';
   }
-
-  @override
-  String get reorderList => '重新排序清單';
 
   @override
   String get pinnedList => '已置頂清單';
@@ -2246,13 +2216,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get dueDate => '截止日期';
 
   @override
-  String get dueTime => '截止時間';
-
-  @override
   String get clearDueDate => '清除截止日期';
-
-  @override
-  String get sortByDueDate => '依截止日期排序';
 
   @override
   String get showArchived => '顯示已封存';

@@ -123,9 +123,6 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Тізімнің ретін өзгерту';
-
-  @override
   String get pinnedList => 'Бекітілген тізім';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dueDate => 'Мерзімі';
 
   @override
-  String get dueTime => 'Мерзім уақыты';
-
-  @override
   String get clearDueDate => 'Мерзімді тазалау';
-
-  @override
-  String get sortByDueDate => 'Мерзімі бойынша сұрыптау';
 
   @override
   String get showArchived => 'Мұрағатталғандарды көрсету';

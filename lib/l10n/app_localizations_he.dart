@@ -123,9 +123,6 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'סדר מחדש את הרשימה';
-
-  @override
   String get pinnedList => 'רשימה מוצמדת';
 
   @override
@@ -451,13 +448,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dueDate => 'תאריך יעד';
 
   @override
-  String get dueTime => 'שעת יעד';
-
-  @override
   String get clearDueDate => 'נקה תאריך יעד';
-
-  @override
-  String get sortByDueDate => 'מיון לפי תאריך יעד';
 
   @override
   String get showArchived => 'הצג פריטים בארכיון';

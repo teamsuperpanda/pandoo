@@ -123,9 +123,6 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'ಪಟ್ಟಿಯ ಕ್ರಮವನ್ನು ಬದಲಾಯಿಸಿ';
-
-  @override
   String get pinnedList => 'ಪಿನ್ ಮಾಡಿದ ಪಟ್ಟಿ';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get dueDate => 'ಗಡುವು';
 
   @override
-  String get dueTime => 'ಗಡುವಿನ ಸಮಯ';
-
-  @override
   String get clearDueDate => 'ಗಡುವು ತೆರವುಗೊಳಿಸಿ';
-
-  @override
-  String get sortByDueDate => 'ಗಡುವಿನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ';
 
   @override
   String get showArchived => 'ಆರ್ಕೈವ್ ಮಾಡಿದವುಗಳನ್ನು ತೋರಿಸಿ';

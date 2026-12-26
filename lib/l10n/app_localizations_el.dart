@@ -123,9 +123,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Αναδιάταξη λίστας';
-
-  @override
   String get pinnedList => 'Καρφιτσωμένη λίστα';
 
   @override
@@ -461,13 +458,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get dueDate => 'Ημερομηνία λήξης';
 
   @override
-  String get dueTime => 'Ώρα λήξης';
-
-  @override
   String get clearDueDate => 'Εκκαθάριση ημερομηνίας λήξης';
-
-  @override
-  String get sortByDueDate => 'Ταξινόμηση κατά ημερομηνία λήξης';
 
   @override
   String get showArchived => 'Εμφάνιση αρχειοθετημένων';

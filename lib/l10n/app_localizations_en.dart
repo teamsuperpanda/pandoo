@@ -122,9 +122,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -733,9 +724,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -1063,13 +1051,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -1344,9 +1326,6 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -1674,13 +1653,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -1955,9 +1928,6 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -2285,13 +2255,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -2566,9 +2530,6 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -2896,13 +2857,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -3177,9 +3132,6 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -3507,13 +3459,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';
@@ -3788,9 +3734,6 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   }
 
   @override
-  String get reorderList => 'Reorder list';
-
-  @override
   String get pinnedList => 'Pinned list';
 
   @override
@@ -4118,13 +4061,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get dueDate => 'Due date';
 
   @override
-  String get dueTime => 'Due time';
-
-  @override
   String get clearDueDate => 'Clear due date';
-
-  @override
-  String get sortByDueDate => 'Sort by due date';
 
   @override
   String get showArchived => 'Show archived';

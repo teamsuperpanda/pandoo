@@ -123,9 +123,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'จัดลำดับรายการใหม่';
-
-  @override
   String get pinnedList => 'รายการที่ปักหมุด';
 
   @override
@@ -452,13 +449,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dueDate => 'กำหนดส่ง';
 
   @override
-  String get dueTime => 'เวลากำหนดส่ง';
-
-  @override
   String get clearDueDate => 'ล้างกำหนดส่ง';
-
-  @override
-  String get sortByDueDate => 'เรียงตามกำหนดส่ง';
 
   @override
   String get showArchived => 'แสดงรายการที่เก็บถาวร';

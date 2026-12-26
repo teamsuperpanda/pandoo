@@ -123,9 +123,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Змінити порядок списку';
-
-  @override
   String get pinnedList => 'Закріплений список';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dueDate => 'Термін';
 
   @override
-  String get dueTime => 'Час терміну';
-
-  @override
   String get clearDueDate => 'Очистити термін';
-
-  @override
-  String get sortByDueDate => 'Сортувати за терміном';
 
   @override
   String get showArchived => 'Показати архівовані';

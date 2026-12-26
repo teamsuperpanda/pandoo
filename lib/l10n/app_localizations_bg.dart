@@ -123,9 +123,6 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Пренареди списъка';
-
-  @override
   String get pinnedList => 'Закачен списък';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get dueDate => 'Срок';
 
   @override
-  String get dueTime => 'Час на срока';
-
-  @override
   String get clearDueDate => 'Изчистване на срока';
-
-  @override
-  String get sortByDueDate => 'Сортиране по срок';
 
   @override
   String get showArchived => 'Показване на архивираните';

@@ -123,9 +123,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Zmień kolejność listy';
-
-  @override
   String get pinnedList => 'Przypięta lista';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dueDate => 'Termin';
 
   @override
-  String get dueTime => 'Godzina terminu';
-
-  @override
   String get clearDueDate => 'Wyczyść termin';
-
-  @override
-  String get sortByDueDate => 'Sortuj według terminu';
 
   @override
   String get showArchived => 'Pokaż zarchiwizowane';

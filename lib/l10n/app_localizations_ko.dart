@@ -122,9 +122,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reorderList => '목록 순서 변경';
-
-  @override
   String get pinnedList => '고정된 목록';
 
   @override
@@ -445,13 +442,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dueDate => '마감일';
 
   @override
-  String get dueTime => '마감 시간';
-
-  @override
   String get clearDueDate => '마감일 지우기';
-
-  @override
-  String get sortByDueDate => '마감일순 정렬';
 
   @override
   String get showArchived => '보관된 항목 표시';

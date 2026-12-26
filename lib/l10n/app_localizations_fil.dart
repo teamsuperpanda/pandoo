@@ -124,9 +124,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Muling ayusin ang listahan';
-
-  @override
   String get pinnedList => 'Naka-pin na listahan';
 
   @override
@@ -454,13 +451,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get dueDate => 'Petsa ng takdang araw';
 
   @override
-  String get dueTime => 'Oras ng takdang araw';
-
-  @override
   String get clearDueDate => 'Alisin ang takdang araw';
-
-  @override
-  String get sortByDueDate => 'Ayusin ayon sa takdang araw';
 
   @override
   String get showArchived => 'Ipakita ang naka-archive';

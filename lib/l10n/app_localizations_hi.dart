@@ -122,9 +122,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'सूची का क्रम बदलें';
-
-  @override
   String get pinnedList => 'पिन की गई सूची';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dueDate => 'नियत तारीख';
 
   @override
-  String get dueTime => 'नियत समय';
-
-  @override
   String get clearDueDate => 'नियत तारीख हटाएं';
-
-  @override
-  String get sortByDueDate => 'नियत तारीख के अनुसार क्रमबद्ध करें';
 
   @override
   String get showArchived => 'संग्रहीत दिखाएं';

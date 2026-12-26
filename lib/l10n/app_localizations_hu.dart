@@ -123,9 +123,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Lista átrendezése';
-
-  @override
   String get pinnedList => 'Rögzített lista';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dueDate => 'Határidő';
 
   @override
-  String get dueTime => 'Határidő időpontja';
-
-  @override
   String get clearDueDate => 'Határidő törlése';
-
-  @override
-  String get sortByDueDate => 'Rendezés határidő szerint';
 
   @override
   String get showArchived => 'Az archiváltak megjelenítése';

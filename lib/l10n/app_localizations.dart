@@ -419,12 +419,6 @@ abstract class AppLocalizations {
   /// **'Incomplete: {title}'**
   String incompleteItemLabel(Object title);
 
-  /// No description provided for @reorderList.
-  ///
-  /// In en, this message translates to:
-  /// **'Reorder list'**
-  String get reorderList;
-
   /// No description provided for @pinnedList.
   ///
   /// In en, this message translates to:
@@ -990,23 +984,11 @@ abstract class AppLocalizations {
   /// **'Due date'**
   String get dueDate;
 
-  /// No description provided for @dueTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Due time'**
-  String get dueTime;
-
   /// No description provided for @clearDueDate.
   ///
   /// In en, this message translates to:
   /// **'Clear due date'**
   String get clearDueDate;
-
-  /// No description provided for @sortByDueDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by due date'**
-  String get sortByDueDate;
 
   /// No description provided for @showArchived.
   ///

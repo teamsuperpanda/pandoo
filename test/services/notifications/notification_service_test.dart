@@ -358,27 +358,6 @@ void main() {
       expect(scheduler.scheduledExact, [true, true, true]);
     });
 
-    test(
-      'a pre-3.0 item reminder is cancelled once before list reminders',
-      () async {
-        final item = TodoItem(id: 'legacy_item', text: 'Milk');
-        final list = timedList(items: [item]);
-        final freshBox = MockBox();
-        StorageService.setTestInstance(freshBox);
-        await freshBox.putList(list);
-
-        await service.syncWindow();
-
-        expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
-        expect(scheduler.scheduled.single.id, notificationIdForList(list.id));
-        scheduler.cancelled.clear();
-
-        await service.syncWindow();
-
-        expect(scheduler.cancelled, isEmpty);
-      },
-    );
-
     test('a list that predates reminders gets one on the sweep', () async {
       final list = timedList();
       await mockBox.putList(list);
@@ -386,43 +365,6 @@ void main() {
       await service.syncWindow();
 
       expect(scheduler.scheduled.single.id, notificationIdForList(list.id));
-    });
-
-    test('a failed legacy sweep is retried on the next sync', () async {
-      final item = TodoItem(id: 'legacy_item', text: 'Milk');
-      final list = timedList(items: [item]);
-      final freshBox = MockBox();
-      StorageService.setTestInstance(freshBox);
-      await freshBox.putList(list);
-      final failing = _OneCallFailsScheduler(
-        failCancelId: notificationIdForItem(item.id),
-      );
-      addTearDown(failing.dispose);
-      final failingService = NotificationService.withScheduler(
-        failing,
-        now: () => now,
-      );
-
-      await failingService.syncWindow();
-
-      expect(failing.scheduled.single.id, notificationIdForList(list.id));
-      expect(StorageService().legacyItemRemindersSwept, isFalse);
-
-      final retry = FakeNotificationScheduler();
-      addTearDown(retry.dispose);
-      final retryService = NotificationService.withScheduler(
-        retry,
-        now: () => now,
-      );
-      await retryService.syncWindow();
-
-      expect(retry.cancelled, [notificationIdForItem(item.id)]);
-      expect(StorageService().legacyItemRemindersSwept, isTrue);
-
-      retry.cancelled.clear();
-      await retryService.syncWindow();
-
-      expect(retry.cancelled, isEmpty);
     });
 
     test('one failing platform call does not abandon the sweep', () async {
@@ -496,6 +438,60 @@ void main() {
       await service.init();
 
       expect(scheduler.initialized, isTrue);
+    });
+
+    test('cancels a pre-3.0 item reminder once and marks the sweep', () async {
+      final item = TodoItem(id: 'legacy_item', text: 'Milk');
+      final list = timedList(items: [item]);
+      final freshBox = MockBox();
+      StorageService.setTestInstance(freshBox);
+      await freshBox.putList(list);
+
+      await service.init();
+
+      expect(scheduler.cancelled, [notificationIdForItem(item.id)]);
+      expect(StorageService().legacyItemRemindersSwept, isTrue);
+      scheduler.cancelled.clear();
+
+      await service.init();
+
+      expect(scheduler.cancelled, isEmpty);
+    });
+
+    test('a failed legacy sweep retries on the next init', () async {
+      final item = TodoItem(id: 'legacy_item', text: 'Milk');
+      final list = timedList(items: [item]);
+      final freshBox = MockBox();
+      StorageService.setTestInstance(freshBox);
+      await freshBox.putList(list);
+      final failing = _OneCallFailsScheduler(
+        failCancelId: notificationIdForItem(item.id),
+      );
+      addTearDown(failing.dispose);
+      final failingService = NotificationService.withScheduler(
+        failing,
+        now: () => now,
+      );
+
+      await failingService.init();
+
+      expect(StorageService().legacyItemRemindersSwept, isFalse);
+
+      final retry = FakeNotificationScheduler();
+      addTearDown(retry.dispose);
+      final retryService = NotificationService.withScheduler(
+        retry,
+        now: () => now,
+      );
+      await retryService.init();
+
+      expect(retry.cancelled, [notificationIdForItem(item.id)]);
+      expect(StorageService().legacyItemRemindersSwept, isTrue);
+
+      retry.cancelled.clear();
+      await retryService.init();
+
+      expect(retry.cancelled, isEmpty);
     });
 
     test('a failing backend never breaks the caller', () async {

@@ -122,9 +122,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'فہرست کی ترتیب بدلیں';
-
-  @override
   String get pinnedList => 'پن شدہ فہرست';
 
   @override
@@ -454,13 +451,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dueDate => 'آخری تاریخ';
 
   @override
-  String get dueTime => 'آخری وقت';
-
-  @override
   String get clearDueDate => 'آخری تاریخ صاف کریں';
-
-  @override
-  String get sortByDueDate => 'آخری تاریخ کے مطابق ترتیب دیں';
 
   @override
   String get showArchived => 'محفوظ شدہ دکھائیں';

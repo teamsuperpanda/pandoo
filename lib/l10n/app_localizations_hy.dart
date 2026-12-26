@@ -123,9 +123,6 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Վերադասավորել ցուցակը';
-
-  @override
   String get pinnedList => 'Ամրացված ցուցակ';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get dueDate => 'Վերջնաժամկետ';
 
   @override
-  String get dueTime => 'Վերջնաժամկետի ժամ';
-
-  @override
   String get clearDueDate => 'Մաքրել վերջնաժամկետը';
-
-  @override
-  String get sortByDueDate => 'Դասավորել ըստ վերջնաժամկետի';
 
   @override
   String get showArchived => 'Ցուցադրել արխիվացվածները';

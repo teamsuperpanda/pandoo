@@ -123,9 +123,6 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'பட்டியலின் வரிசையை மாற்று';
-
-  @override
   String get pinnedList => 'பின் செய்யப்பட்ட பட்டியல்';
 
   @override
@@ -459,13 +456,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get dueDate => 'காலக்கெடு';
 
   @override
-  String get dueTime => 'காலக்கெடு நேரம்';
-
-  @override
   String get clearDueDate => 'காலக்கெடுவை அழி';
-
-  @override
-  String get sortByDueDate => 'காலக்கெடு வரிசைப்படுத்து';
 
   @override
   String get showArchived => 'காப்பகப்படுத்தியவற்றைக் காட்டு';

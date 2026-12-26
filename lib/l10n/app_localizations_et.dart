@@ -123,9 +123,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Järjesta loend ümber';
-
-  @override
   String get pinnedList => 'Kinnitatud loend';
 
   @override
@@ -457,13 +454,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get dueDate => 'Tähtaeg';
 
   @override
-  String get dueTime => 'Tähtaja kellaaeg';
-
-  @override
   String get clearDueDate => 'Eemalda tähtaeg';
-
-  @override
-  String get sortByDueDate => 'Sorteeri tähtaja järgi';
 
   @override
   String get showArchived => 'Näita arhiveerituid';

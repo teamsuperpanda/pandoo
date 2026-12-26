@@ -123,9 +123,6 @@ class AppLocalizationsEu extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Berrantolatu zerrenda';
-
-  @override
   String get pinnedList => 'Finkatutako zerrenda';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get dueDate => 'Epemuga';
 
   @override
-  String get dueTime => 'Epemugaren ordua';
-
-  @override
   String get clearDueDate => 'Garbitu epemuga';
-
-  @override
-  String get sortByDueDate => 'Ordenatu epemugaren arabera';
 
   @override
   String get showArchived => 'Erakutsi artxibatuak';

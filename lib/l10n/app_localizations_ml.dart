@@ -123,9 +123,6 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'ലിസ്റ്റിന്റെ ക്രമം മാറ്റുക';
-
-  @override
   String get pinnedList => 'പിൻ ചെയ്ത ലിസ്റ്റ്';
 
   @override
@@ -455,13 +452,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get dueDate => 'അവസാന തീയതി';
 
   @override
-  String get dueTime => 'അവസാന സമയം';
-
-  @override
   String get clearDueDate => 'അവസാന തീയതി മായ്ക്കുക';
-
-  @override
-  String get sortByDueDate => 'അവസാന തീയതി അനുസരിച്ച് ക്രമീകരിക്കുക';
 
   @override
   String get showArchived => 'ആർക്കൈവ് ചെയ്തവ കാണിക്കുക';

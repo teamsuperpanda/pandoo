@@ -123,9 +123,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Reordenar lista';
-
-  @override
   String get pinnedList => 'Lista fixada';
 
   @override
@@ -458,13 +455,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dueDate => 'Data de vencimento';
 
   @override
-  String get dueTime => 'Hora de vencimento';
-
-  @override
   String get clearDueDate => 'Limpar data de vencimento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por data de vencimento';
 
   @override
   String get showArchived => 'Mostrar arquivados';
@@ -739,9 +730,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String incompleteItemLabel(Object title) {
     return 'Não concluído: $title';
   }
-
-  @override
-  String get reorderList => 'Reordenar lista';
 
   @override
   String get pinnedList => 'Lista fixada';
@@ -1076,13 +1064,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get dueDate => 'Data de vencimento';
 
   @override
-  String get dueTime => 'Hora de vencimento';
-
-  @override
   String get clearDueDate => 'Limpar data de vencimento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por data de vencimento';
 
   @override
   String get showArchived => 'Mostrar arquivados';
@@ -1356,9 +1338,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String incompleteItemLabel(Object title) {
     return 'Não concluído: $title';
   }
-
-  @override
-  String get reorderList => 'Reordenar lista';
 
   @override
   String get pinnedList => 'Lista fixada';
@@ -1693,13 +1672,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get dueDate => 'Data de vencimento';
 
   @override
-  String get dueTime => 'Hora de vencimento';
-
-  @override
   String get clearDueDate => 'Limpar data de vencimento';
-
-  @override
-  String get sortByDueDate => 'Ordenar por data de vencimento';
 
   @override
   String get showArchived => 'Mostrar arquivados';

@@ -122,9 +122,6 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Promijeni redoslijed popisa';
-
-  @override
   String get pinnedList => 'Prikvačeni popis';
 
   @override
@@ -456,13 +453,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get dueDate => 'Rok dospijeća';
 
   @override
-  String get dueTime => 'Vrijeme dospijeća';
-
-  @override
   String get clearDueDate => 'Očisti rok dospijeća';
-
-  @override
-  String get sortByDueDate => 'Sortiraj po roku dospijeća';
 
   @override
   String get showArchived => 'Prikaži arhivirane';

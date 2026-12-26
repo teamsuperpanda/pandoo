@@ -1367,6 +1367,40 @@ void main() {
       expect(lists['Errands']!.color, isNull);
     });
 
+    test('importBackup merge keeps a due date the backup lacks', () async {
+      final storage = StorageService();
+      await storage.init(testPath: hiveDir.path);
+      final existingDue = DateTime.utc(2026, 12, 20, 14, 30);
+      await storage.setListDueDate('Groceries', existingDue, hasTime: true);
+
+      await importBackup(
+        picked: pickedBackup(
+          documentWith([ListModel(name: 'Groceries', order: 1)]),
+        ),
+        storage: storage,
+        settings: Settings(),
+      );
+
+      var groceries = storage.getList('Groceries')!;
+      expect(groceries.dueDate, existingDue);
+      expect(groceries.hasDueTime, isTrue);
+
+      final backupDue = DateTime(2026, 12, 25);
+      await importBackup(
+        picked: pickedBackup(
+          documentWith([
+            ListModel(name: 'Groceries', order: 1, dueDate: backupDue),
+          ]),
+        ),
+        storage: storage,
+        settings: Settings(),
+      );
+
+      groceries = storage.getList('Groceries')!;
+      expect(groceries.dueDate, backupDue);
+      expect(groceries.hasDueTime, isFalse);
+    });
+
     test(
       'importBackup replace drops old lists and writes a backup first',
       () async {

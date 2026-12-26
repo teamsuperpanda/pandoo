@@ -122,9 +122,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'ዝርዝሩን እንደገና አስተካክል';
-
-  @override
   String get pinnedList => 'የተሰካ ዝርዝር';
 
   @override
@@ -448,13 +445,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dueDate => 'የመጨረሻ ቀን';
 
   @override
-  String get dueTime => 'የመጨረሻ ሰዓት';
-
-  @override
   String get clearDueDate => 'የመጨረሻ ቀን አጽዳ';
-
-  @override
-  String get sortByDueDate => 'በመጨረሻ ቀን ደርድር';
 
   @override
   String get showArchived => 'የተቀመጡ አሳይ';

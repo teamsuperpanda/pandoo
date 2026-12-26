@@ -123,9 +123,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get reorderList => 'Riordina lista';
-
-  @override
   String get pinnedList => 'Lista fissata';
 
   @override
@@ -453,13 +450,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dueDate => 'Data di scadenza';
 
   @override
-  String get dueTime => 'Ora di scadenza';
-
-  @override
   String get clearDueDate => 'Cancella data di scadenza';
-
-  @override
-  String get sortByDueDate => 'Ordina per data di scadenza';
 
   @override
   String get showArchived => 'Mostra gli archiviati';
