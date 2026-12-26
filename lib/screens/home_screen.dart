@@ -12,7 +12,6 @@ import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
 import 'package:pandoo/screens/global_search.dart';
-import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/backup_service.dart';
 import 'package:pandoo/services/haptics.dart';
 import 'package:pandoo/services/settings_service.dart';
@@ -147,16 +146,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     unawaited(showWhatsNew(context));
   }
 
-  void _openQuickAdd() {
-    Navigator.push(
-      context,
-      MaterialPageRoute<bool>(
-        builder: (context) => const QuickAddScreen(),
-        settings: const RouteSettings(name: '/quick-add'),
-      ),
-    );
-  }
-
   void _openAgenda() {
     Navigator.push(
       context,
@@ -232,13 +221,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   List<HomeMenuItem> _homeMenuItems(BuildContext context) {
     final l10n = context.l10n;
     return [
-      HomeMenuItem(
-        buttonKey: const Key('quickAddButton'),
-        menuKey: const Key('homeOverflowQuickAdd'),
-        icon: Icons.add_task,
-        label: l10n.quickAddTitle,
-        onSelected: _openQuickAdd,
-      ),
       HomeMenuItem(
         buttonKey: const Key('agendaButton'),
         menuKey: const Key('homeOverflowAgenda'),

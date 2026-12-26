@@ -23,7 +23,6 @@ pandoo/
 │   │   ├── deep_link.dart         # Parses pandoo:// links into routes
 │   │   ├── os_intent.dart         # OS intent links, list lookup by name and Today snapshot
 │   │   ├── widget_snapshot.dart   # Home-screen widget data contract and JSON
-│   │   ├── quick_add_parser.dart  # Offline English date/time reading for quick add
 │   │   ├── startup.dart           # Startup recovery result and helpers
 │   │   └── theme/
 │   │       ├── app_theme.dart     # Light and dark ThemeData (Material 3, bamboo green)
@@ -70,7 +69,6 @@ pandoo/
 │   │   │                            # items carrying one across all lists
 │   │   ├── agenda_screen.dart       # Today and Upcoming tabs across all lists
 │   │   ├── about_screen.dart        # Version, licenses and source links
-│   │   ├── quick_add_screen.dart    # Preview a typed or shared line before saving
 │   │   └── startup_error_screen.dart # Recovery screen when storage init fails
 │   ├── services/
 │   │   ├── storage_service.dart     # Thin facade over the lists-store repositories
@@ -82,7 +80,6 @@ pandoo/
 │   │   ├── settings_service.dart    # Settings box CRUD (queued mutations)
 │   │   ├── haptics.dart              # Shared light haptic, gated by the setting
 │   │   ├── deep_link_service.dart   # Single pandoo:// handler (cold and warm start)
-│   │   ├── quick_add_intent_service.dart # Android share and process-text text into quick add
 │   │   ├── today_snapshot_service.dart # Writes the dated today.txt for the Read Today intent
 │   │   ├── notifications/
 │   │   │   ├── notification_scheduler.dart # Due reminder model, stable ids, scheduler interface
@@ -354,22 +351,9 @@ target is gone. `pandoo://today` opens the agenda, because Today is a view of
 the due items rather than a list. The scheme is registered in
 `AndroidManifest.xml` and `Info.plist`; the routes are documented in the README.
 
-**Quick add.** The home app bar button (the overflow menu on a narrow screen),
-`pandoo://quick-add?text=<item>`, the Android launcher shortcut and the Android
-share sheet all open `QuickAddScreen`, which previews a line before saving it.
-`core/quick_add_parser.dart` is the only reading logic: pure Dart, no network,
-English words only, and a phrase it does not recognise stays in the title, so a
-failed parse saves the raw text with no due date. A bare time that has already
-passed means tomorrow. The field stops at `TodoItem.maxTextLength`, and a longer
-shared line is cut to it. Android delivers a share or a text selection through
-`MainActivity` on the `pandoo/quick_add_intent` channel
-(`services/quick_add_intent_service.dart`), which turns the text into the same
-`pandoo://quick-add` link. There is no iOS share extension; an extension target
-needs Xcode, so iOS uses the in-app button and the link.
-
 **OS integration contract.** `core/os_intent.dart` holds the contract native
-and Dart share. `buildIntentAddLink`, `buildIntentListLink` and
-`buildIntentTodayLink` build the same `pandoo://` routes that `parseDeepLink`
+and Dart share. `buildIntentListLink` and `buildIntentTodayLink` build the same
+`pandoo://` routes that `parseDeepLink`
 reads, with a slash in a list name percent-encoded so "Home/Work" stays one
 path segment. `findListByName` prefers an exact name before trimming and
 ignoring case, so a spoken name reaches a stored list while a typed link never
@@ -392,9 +376,9 @@ only.
 **Native shells.** The Swift and Kotlin targets only route and format; they
 hold no list or item logic.
 
-- iOS: `ios/Runner/OsIntents.swift` defines `AddItemIntent`,
-  `OpenListIntent`, `ReadTodayIntent`, the offline `PandooShortcuts` phrases,
-  `OsIntentsLink` and `TodaySnapshot`. Add and Open build a `pandoo://` link
+- iOS: `ios/Runner/OsIntents.swift` defines `OpenListIntent`,
+  `ReadTodayIntent`, the offline `PandooShortcuts` phrases,
+  `OsIntentsLink` and `TodaySnapshot`. Open builds a `pandoo://` link
   with the same percent-encoding as Dart (a slash, `?`, `#` or `%` in a list
   name stays inside one path segment) and open the app once from `perform`
   with `openAppWhenRun` off, so iOS cannot foreground the app without the
@@ -406,35 +390,28 @@ hold no list or item logic.
   `OsIntents.swift` in the Runner target. The deployment target stays at
   13.0: the App Intents are `@available(iOS 16.0, *)` guarded and simply do
   not appear before iOS 16.
-- Android: `res/xml/shortcuts.xml` declares the quick-add and Today static
-  shortcuts, both opening the shared routes through `MainActivity`.
-  `QuickAddTileService` is a stateless `TileService` that opens
-  `pandoo://quick-add` with `startActivityAndCollapse` (the `PendingIntent`
-  overload on API 34+). `AndroidManifest.xml` registers it with the
-  system-held `android.permission.BIND_QUICK_SETTINGS_TILE`; it adds no
-  `uses-permission`, so the app set stays `POST_NOTIFICATIONS`,
-  `RECEIVE_BOOT_COMPLETED` and `SCHEDULE_EXACT_ALARM` (no `INTERNET`).
-  `res/values/strings.xml` holds the English native labels and
-  `res/drawable/ic_quick_add_tile.xml` the tile glyph; ARB files cannot
-  localize launcher labels or intents.
+- Android: `res/xml/shortcuts.xml` declares the Today static shortcut,
+  opening the shared route through `MainActivity`. The app's
+  `uses-permission` set stays `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`
+  and `SCHEDULE_EXACT_ALARM` (no `INTERNET`). `res/values/strings.xml` holds
+  the English native labels; ARB files cannot localize launcher labels or
+  intents.
 
 **OS integration setup to confirm on a Mac.** The iOS shell needs Xcode to
 compile and run on a device:
 
 1. Confirm `OsIntents.swift` is in the Runner target (file group and Sources
    phase in `project.pbxproj`), build, and check Siri, Spotlight and the
-   Shortcuts app show Add item, Open list and Read Today and their phrases.
+   Shortcuts app show Open list and Read Today and their phrases.
    No Info.plist key or App Group is needed while the intents live in the app
    target; moving them to an intent extension needs both, plus the App Group
    id in both targets.
 2. Confirm the deployment target can stay at iOS 13.0 (the intents are
    availability-guarded for iOS 16+) and that `Read Today` returns the current
    day's lines after `TodaySnapshotService` writes a fresh `today.txt`.
-3. Android: build, confirm both launcher shortcuts appear from
-   `android.app.shortcuts` and add the tile from the quick settings edit
-   screen; the tile must open the quick-add preview and the Today shortcut
-   must open the Today and Upcoming agenda. The permission set stays as
-   listed above.
+3. Android: build, confirm the Today launcher shortcut appears from
+   `android.app.shortcuts` and opens the Today and Upcoming agenda. The
+   permission set stays as listed above.
 
 ### 3.5. Home-screen Widgets
 

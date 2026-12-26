@@ -545,19 +545,7 @@ class AppLocalizationsGl extends AppLocalizations {
   String get noUpcomingItems => 'Non hai elementos próximos';
 
   @override
-  String get quickAddTitle => 'Engadir rápido';
-
-  @override
-  String get quickAddHint => 'Tarefa, p. ex. mañá ás 17:00';
-
-  @override
-  String get quickAddList => 'Lista';
-
-  @override
-  String get quickAddNoDate => 'Sen data';
-
-  @override
-  String get quickAddSave => 'Engadir';
+  String get add => 'Engadir';
 
   @override
   String get customizeList => 'Personalizar lista';

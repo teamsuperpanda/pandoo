@@ -69,6 +69,38 @@ void main() {
       expect(submitted, equals('keyboard item'));
     });
 
+    testWidgets('keeps focus after the keyboard done action', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          const AddInputBar(hintText: 'Add new item', onSubmit: _noop),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final field = find.byType(TextField);
+      await tester.enterText(field, 'first');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(field).focusNode?.hasFocus, isTrue);
+    });
+
+    testWidgets('keeps focus after the add button is pressed', (tester) async {
+      await tester.pumpWidget(
+        wrapWithMaterialApp(
+          const AddInputBar(hintText: 'Add new item', onSubmit: _noop),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final field = find.byType(TextField);
+      await tester.enterText(field, 'first');
+      await tester.tap(find.byType(IconButton));
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(field).focusNode?.hasFocus, isTrue);
+    });
+
     testWidgets('does not submit when text is empty', (tester) async {
       var wasCalled = false;
       await tester.pumpWidget(

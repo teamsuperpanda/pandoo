@@ -4,7 +4,7 @@ import UIKit
 
 // App Intents for Siri, Spotlight and the Shortcuts app. Every intent routes
 // through the pandoo:// links that lib/core/deep_link.dart already parses, so
-// the add, list and Today logic stays in Dart. Only the Read Today dialog needs
+// the list and Today logic stays in Dart. Only the Read Today dialog needs
 // a value back from the app, and it reads the dated today.txt summary that
 // lib/services/today_snapshot_service.dart writes.
 //
@@ -21,25 +21,6 @@ enum OsIntentsLink {
     allowed.remove(charactersIn: "/?#%")
     return allowed
   }()
-
-  private static let queryValueAllowed = CharacterSet(
-    charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"
-  )
-
-  static func quickAdd(text: String) -> URL? {
-    guard
-      let encoded = text.addingPercentEncoding(
-        withAllowedCharacters: queryValueAllowed
-      )
-    else { return nil }
-    var components = URLComponents()
-    components.scheme = "pandoo"
-    components.host = "quick-add"
-    // URLComponents.queryItems leaves "+" unencoded, but Dart's Uri reads it
-    // as a space. Percent-encode the value instead so "+" round-trips as %2B.
-    components.percentEncodedQuery = "text=\(encoded)"
-    return components.url
-  }
 
   static func list(name: String) -> URL? {
     guard
@@ -104,40 +85,6 @@ enum TodaySnapshot {
 }
 
 @available(iOS 16.0, *)
-struct AddItemIntent: AppIntent {
-  static var title: LocalizedStringResource = "Add item"
-  static var description: IntentDescription? = IntentDescription(
-    "Previews a new item in Pandoo without sending anything off the device."
-  )
-
-  // Opening the link in perform launches the app with the quick-add preview.
-  // Leave openAppWhenRun off so iOS does not also foreground the app without
-  // the link and drop the preview.
-  static var openAppWhenRun: Bool = false
-
-  @Parameter(title: "Item")
-  var text: String
-
-  init() {}
-
-  init(text: String) {
-    self.text = text
-  }
-
-  static var parameterSummary: some ParameterSummary {
-    Summary("Add \(\.$text)")
-  }
-
-  @MainActor
-  func perform() async throws -> some IntentResult {
-    if let url = OsIntentsLink.quickAdd(text: text) {
-      _ = await UIApplication.shared.open(url)
-    }
-    return .result()
-  }
-}
-
-@available(iOS 16.0, *)
 struct OpenListIntent: AppIntent {
   static var title: LocalizedStringResource = "Open list"
   static var description: IntentDescription? = IntentDescription(
@@ -184,20 +131,11 @@ struct ReadTodayIntent: AppIntent {
 }
 
 /// The phrases Siri understands offline. Phrases cannot carry a String
-/// parameter, so the add and open intents ask for it instead.
+/// parameter, so the open intent asks for it instead.
 @available(iOS 16.0, *)
 struct PandooShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     return [
-      AppShortcut(
-        intent: AddItemIntent(),
-        phrases: [
-          "Add an item in \(.applicationName)",
-          "Add a task in \(.applicationName)",
-        ],
-        shortTitle: "Add item",
-        systemImageName: "plus.circle"
-      ),
       AppShortcut(
         intent: OpenListIntent(),
         phrases: [

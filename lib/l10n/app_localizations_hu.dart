@@ -544,19 +544,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noUpcomingItems => 'Nincsenek közelgő elemek';
 
   @override
-  String get quickAddTitle => 'Gyors hozzáadás';
-
-  @override
-  String get quickAddHint => 'Feladat, pl. holnap 17:00';
-
-  @override
-  String get quickAddList => 'Lista';
-
-  @override
-  String get quickAddNoDate => 'Nincs dátum';
-
-  @override
-  String get quickAddSave => 'Hozzáadás';
+  String get add => 'Hozzáadás';
 
   @override
   String get customizeList => 'Lista testreszabása';

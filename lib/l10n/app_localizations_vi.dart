@@ -539,19 +539,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noUpcomingItems => 'Không có mục sắp tới';
 
   @override
-  String get quickAddTitle => 'Thêm nhanh';
-
-  @override
-  String get quickAddHint => 'Nhiệm vụ, vd. mai 17:00';
-
-  @override
-  String get quickAddList => 'Danh sách';
-
-  @override
-  String get quickAddNoDate => 'Không có ngày';
-
-  @override
-  String get quickAddSave => 'Thêm';
+  String get add => 'Thêm';
 
   @override
   String get customizeList => 'Tùy chỉnh danh sách';

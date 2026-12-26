@@ -24,22 +24,25 @@ class AddInputBar extends StatefulWidget {
 
 class _AddInputBarState extends State<AddInputBar> {
   final TextEditingController _controller = TextEditingController();
+  final FocusNode _ownFocusNode = FocusNode();
+
+  FocusNode get _focusNode => widget.focusNode ?? _ownFocusNode;
 
   @override
   void dispose() {
     _controller.dispose();
+    _ownFocusNode.dispose();
     super.dispose();
   }
 
-  Future<void> _handleSubmit({bool clearFocus = false}) async {
+  Future<void> _handleSubmit() async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     final submitted = await widget.onSubmit(text);
     if (!mounted || !submitted) return;
     _controller.clear();
-    if (clearFocus) {
-      FocusScope.of(context).unfocus();
-    }
+    // Keep the keyboard up so the next item can be typed straight away.
+    _focusNode.requestFocus();
   }
 
   @override
@@ -64,7 +67,7 @@ class _AddInputBarState extends State<AddInputBar> {
             child: TextField(
               key: const Key('addItemField'),
               controller: _controller,
-              focusNode: widget.focusNode,
+              focusNode: _focusNode,
               maxLength: widget.maxLength,
               buildCounter:
                   (
@@ -74,7 +77,10 @@ class _AddInputBarState extends State<AddInputBar> {
                     required maxLength,
                   }) => null,
               decoration: InputDecoration(hintText: widget.hintText),
-              onSubmitted: (_) => _handleSubmit(clearFocus: true),
+              // Keep the field focused on the keyboard's done action so the
+              // next item can be typed straight away.
+              onEditingComplete: () => _focusNode.requestFocus(),
+              onSubmitted: (_) => _handleSubmit(),
             ),
           ),
           const SizedBox(width: AppSpacing.gapSm),

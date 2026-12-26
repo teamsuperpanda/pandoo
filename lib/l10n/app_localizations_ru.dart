@@ -544,19 +544,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noUpcomingItems => 'Нет предстоящих задач';
 
   @override
-  String get quickAddTitle => 'Быстрое добавление';
-
-  @override
-  String get quickAddHint => 'Задача, напр. завтра 17:00';
-
-  @override
-  String get quickAddList => 'Список';
-
-  @override
-  String get quickAddNoDate => 'Без даты';
-
-  @override
-  String get quickAddSave => 'Добавить';
+  String get add => 'Добавить';
 
   @override
   String get customizeList => 'Настроить список';

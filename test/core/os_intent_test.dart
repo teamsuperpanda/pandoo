@@ -25,15 +25,6 @@ ListModel _list(String name, List<TodoItem> items, {int order = 0}) =>
 
 void main() {
   group('intent links', () {
-    test('an add item intent opens the quick-add preview with the text', () {
-      final link = parseDeepLink(buildIntentAddLink('Buy milk & eggs'));
-
-      expect(
-        link,
-        isA<QuickAddLink>().having((l) => l.text, 'text', 'Buy milk & eggs'),
-      );
-    });
-
     test('an open list intent opens the list by name', () {
       final link = parseDeepLink(buildIntentListLink('Shopping List'));
 

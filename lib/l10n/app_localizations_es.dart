@@ -546,19 +546,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noUpcomingItems => 'No hay elementos próximos';
 
   @override
-  String get quickAddTitle => 'Añadir rápido';
-
-  @override
-  String get quickAddHint => 'Tarea, p. ej. mañana 17:00';
-
-  @override
-  String get quickAddList => 'Lista';
-
-  @override
-  String get quickAddNoDate => 'Sin fecha';
-
-  @override
-  String get quickAddSave => 'Añadir';
+  String get add => 'Añadir';
 
   @override
   String get customizeList => 'Personalizar lista';
@@ -1231,19 +1219,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get noUpcomingItems => 'No hay elementos próximos';
 
   @override
-  String get quickAddTitle => 'Agregar rápido';
-
-  @override
-  String get quickAddHint => 'Tarea, p. ej. mañana 17:00';
-
-  @override
-  String get quickAddList => 'Lista';
-
-  @override
-  String get quickAddNoDate => 'Sin fecha';
-
-  @override
-  String get quickAddSave => 'Agregar';
+  String get add => 'Agregar';
 
   @override
   String get customizeList => 'Personalizar lista';

@@ -292,20 +292,32 @@ class _DetailScreenState extends State<DetailScreen> {
           icon: Icon(Icons.more_vert, color: theme.appBarTheme.foregroundColor),
           tooltip: context.l10n.moreOptions,
           itemBuilder: (context) => [
-            CheckedPopupMenuItem<void>(
-              checked: _sortByDueDate,
+            PopupMenuItem<void>(
               onTap: _toggleSortByDueDate,
               child: PopupMenuLabel(
                 icon: Icons.event_outlined,
                 label: context.l10n.sortByDueDate,
+                trailing: _sortByDueDate
+                    ? Icon(
+                        Icons.check,
+                        size: 18,
+                        color: theme.colorScheme.primary,
+                      )
+                    : null,
               ),
             ),
-            CheckedPopupMenuItem<void>(
-              checked: _sortByPriority,
+            PopupMenuItem<void>(
               onTap: _toggleSortByPriority,
               child: PopupMenuLabel(
                 icon: Icons.flag_outlined,
                 label: context.l10n.sortByPriority,
+                trailing: _sortByPriority
+                    ? Icon(
+                        Icons.check,
+                        size: 18,
+                        color: theme.colorScheme.primary,
+                      )
+                    : null,
               ),
             ),
             PopupMenuItem<void>(

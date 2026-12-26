@@ -56,7 +56,7 @@ class _SubtaskDialogState extends State<SubtaskDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        TextButton(onPressed: _submit, child: Text(l10n.quickAddSave)),
+        TextButton(onPressed: _submit, child: Text(l10n.add)),
       ],
       actionsPadding: const EdgeInsets.all(16),
     );

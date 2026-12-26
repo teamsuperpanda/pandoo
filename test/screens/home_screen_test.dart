@@ -14,7 +14,6 @@ import 'package:pandoo/models/settings_model.dart';
 import 'package:pandoo/models/theme_mode_adapter.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/home_screen.dart';
-import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/settings_service.dart';
 
 import '../helpers/test_helpers.dart';
@@ -159,7 +158,6 @@ void main() {
 
         expect(find.text('Pandoo'), findsOneWidget);
         expect(find.byKey(const Key('searchButton')), findsOneWidget);
-        expect(find.byKey(const Key('quickAddButton')), findsOneWidget);
         expect(find.byKey(const Key('agendaButton')), findsOneWidget);
         expect(find.byKey(const Key('whatsNewButton')), findsOneWidget);
         expect(find.byKey(const Key('settingsButton')), findsOneWidget);
@@ -169,7 +167,6 @@ void main() {
         final centers = [
           for (final key in const [
             'searchButton',
-            'quickAddButton',
             'agendaButton',
             'whatsNewButton',
             'settingsButton',
@@ -194,7 +191,6 @@ void main() {
         expect(find.byKey(const Key('searchButton')), findsOneWidget);
         expect(find.byKey(const Key('themeToggleButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
         expect(find.byKey(const Key('whatsNewButton')), findsNothing);
         expect(find.byKey(const Key('settingsButton')), findsNothing);
@@ -213,7 +209,6 @@ void main() {
         expect(find.byKey(const Key('themeToggleButton')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
         expect(find.byKey(const Key('settingsButton')), findsNothing);
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
         expect(find.byKey(const Key('whatsNewButton')), findsNothing);
       });
@@ -262,7 +257,6 @@ void main() {
         await tester.pumpAndSettle();
 
         for (final (key, icon) in const [
-          ('homeOverflowQuickAdd', Icons.add_task),
           ('homeOverflowAgenda', Icons.event_note),
           ('homeOverflowWhatsNew', Icons.campaign_outlined),
           ('homeOverflowSettings', Icons.settings),
@@ -287,7 +281,6 @@ void main() {
 
         expect(find.text('Pandoo'), findsNothing);
         expect(find.byKey(const Key('whatsNewButton')), findsNothing);
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
         expect(find.byKey(const Key('settingsButton')), findsNothing);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
@@ -344,24 +337,6 @@ void main() {
         expect(find.byType(SettingsScreen), findsOneWidget);
       });
 
-      testWidgets('moves quick add into the overflow on a narrow screen', (
-        tester,
-      ) async {
-        usePhoneViewport(tester);
-
-        await tester.pumpWidget(wrapWithMaterialApp(const HomeScreen()));
-        await tester.pump();
-
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
-
-        await tester.tap(find.byKey(const Key('homeOverflowButton')));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('homeOverflowQuickAdd')));
-        await tester.pumpAndSettle();
-
-        expect(find.byType(QuickAddScreen), findsOneWidget);
-      });
-
       testWidgets('moves agenda into the overflow on a narrow phone', (
         tester,
       ) async {
@@ -373,7 +348,6 @@ void main() {
         await tester.tap(find.byKey(const Key('homeOverflowButton')));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('homeOverflowAgenda')), findsOneWidget);
-        expect(find.byKey(const Key('homeOverflowQuickAdd')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowWhatsNew')), findsOneWidget);
         expect(find.byKey(const Key('homeOverflowSettings')), findsOneWidget);
 
@@ -405,7 +379,6 @@ void main() {
         expect(find.text('Pandoo'), findsOneWidget);
         expect(find.byKey(const Key('settingsButton')), findsNothing);
         expect(find.byKey(const Key('agendaButton')), findsNothing);
-        expect(find.byKey(const Key('quickAddButton')), findsNothing);
         expect(find.byKey(const Key('homeOverflowButton')), findsOneWidget);
       });
     });

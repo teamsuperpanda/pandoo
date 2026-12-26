@@ -543,19 +543,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get noUpcomingItems => 'მომავალი ელემენტები არ არის';
 
   @override
-  String get quickAddTitle => 'სწრაფი დამატება';
-
-  @override
-  String get quickAddHint => 'დავალება, მაგ. ხვალ 17:00';
-
-  @override
-  String get quickAddList => 'სია';
-
-  @override
-  String get quickAddNoDate => 'თარიღის გარეშე';
-
-  @override
-  String get quickAddSave => 'დამატება';
+  String get add => 'დამატება';
 
   @override
   String get customizeList => 'სიის მორგება';

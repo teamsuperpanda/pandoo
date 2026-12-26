@@ -543,19 +543,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get noUpcomingItems => 'Дараагийн зүйл байхгүй';
 
   @override
-  String get quickAddTitle => 'Хурдан нэмэх';
-
-  @override
-  String get quickAddHint => 'Даалгавар, жишээ нь маргааш 17:00';
-
-  @override
-  String get quickAddList => 'Жагсаалт';
-
-  @override
-  String get quickAddNoDate => 'Огноогүй';
-
-  @override
-  String get quickAddSave => 'Нэмэх';
+  String get add => 'Нэмэх';
 
   @override
   String get customizeList => 'Жагсаалтыг тохируулах';

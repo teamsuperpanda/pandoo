@@ -540,19 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customize list';
@@ -1219,19 +1207,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customise list';
@@ -1898,19 +1874,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customize list';
@@ -2577,19 +2541,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customise list';
@@ -3256,19 +3208,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customise list';
@@ -3935,19 +3875,7 @@ class AppLocalizationsEnSg extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customise list';
@@ -4614,19 +4542,7 @@ class AppLocalizationsEnZa extends AppLocalizationsEn {
   String get noUpcomingItems => 'No upcoming items';
 
   @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
-  String get quickAddHint => 'Task, e.g. tomorrow 5pm';
-
-  @override
-  String get quickAddList => 'List';
-
-  @override
-  String get quickAddNoDate => 'No date';
-
-  @override
-  String get quickAddSave => 'Add';
+  String get add => 'Add';
 
   @override
   String get customizeList => 'Customise list';

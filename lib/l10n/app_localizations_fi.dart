@@ -544,19 +544,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noUpcomingItems => 'Ei tulevia kohteita';
 
   @override
-  String get quickAddTitle => 'Pikalisäys';
-
-  @override
-  String get quickAddHint => 'Tehtävä, esim. huomenna klo 17';
-
-  @override
-  String get quickAddList => 'Lista';
-
-  @override
-  String get quickAddNoDate => 'Ei päivämäärää';
-
-  @override
-  String get quickAddSave => 'Lisää';
+  String get add => 'Lisää';
 
   @override
   String get customizeList => 'Mukauta luetteloa';

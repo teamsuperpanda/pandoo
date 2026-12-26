@@ -8,7 +8,6 @@ import 'package:pandoo/l10n/app_localizations.dart';
 import 'package:pandoo/models/list_model.dart';
 import 'package:pandoo/screens/agenda_screen.dart';
 import 'package:pandoo/screens/detail.dart';
-import 'package:pandoo/screens/quick_add_screen.dart';
 import 'package:pandoo/services/storage_service.dart';
 import 'package:pandoo/widgets/shared/app_snackbar.dart';
 
@@ -93,13 +92,6 @@ class DeepLinkService {
           return;
         }
         _openList(navigator, list.name);
-      case QuickAddLink(:final text):
-        navigator.push(
-          MaterialPageRoute<bool>(
-            builder: (_) => QuickAddScreen(initialText: text),
-            settings: const RouteSettings(name: '/quick-add'),
-          ),
-        );
       case OpenTodayLink():
         navigator
           ..popUntil((route) => route.isFirst)

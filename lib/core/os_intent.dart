@@ -5,10 +5,6 @@ import 'package:pandoo/core/agenda.dart';
 import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/models/list_model.dart';
 
-/// The `pandoo://` link an OS add-item intent opens. It lands in the same
-/// quick-add preview as the in-app button and the Android shortcuts.
-Uri buildIntentAddLink(String text) => buildQuickAddLink(text);
-
 /// The link that opens [listName]. The handler resolves it with
 /// [findListByName], so a spoken name does not have to match the case, and
 /// [Uri] percent-encodes a slash so a name like "Home/Work" stays one segment.

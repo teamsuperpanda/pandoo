@@ -539,19 +539,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get noUpcomingItems => 'אין פריטים קרובים';
 
   @override
-  String get quickAddTitle => 'הוספה מהירה';
-
-  @override
-  String get quickAddHint => 'משימה, למשל מחר 17:00';
-
-  @override
-  String get quickAddList => 'רשימה';
-
-  @override
-  String get quickAddNoDate => 'ללא תאריך';
-
-  @override
-  String get quickAddSave => 'הוסף';
+  String get add => 'הוסף';
 
   @override
   String get customizeList => 'התאמת רשימה';

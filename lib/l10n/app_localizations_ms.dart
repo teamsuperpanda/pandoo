@@ -541,19 +541,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get noUpcomingItems => 'Tiada item akan datang';
 
   @override
-  String get quickAddTitle => 'Tambah pantas';
-
-  @override
-  String get quickAddHint => 'Tugasan, cth. esok 17:00';
-
-  @override
-  String get quickAddList => 'Senarai';
-
-  @override
-  String get quickAddNoDate => 'Tiada tarikh';
-
-  @override
-  String get quickAddSave => 'Tambah';
+  String get add => 'Tambah';
 
   @override
   String get customizeList => 'Sesuaikan senarai';

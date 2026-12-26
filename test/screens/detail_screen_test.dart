@@ -1358,6 +1358,34 @@ void main() {
       expect(_hasFadingRow(tester), isFalse);
     });
 
+    testWidgets('keeps the add field focused for quick consecutive adds', (
+      tester,
+    ) async {
+      await mockBox.putList(
+        MockBox.createMockList('Shopping', 0, items: [TodoItem(text: 'Milk')]),
+      );
+
+      await tester.pumpWidget(
+        wrapWithMaterialApp(const DetailScreen(listTitle: 'Shopping')),
+      );
+      await tester.pumpAndSettle();
+
+      final field = find.byKey(const Key('addItemField'));
+      await tester.enterText(field, 'Bread');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bread'), findsOneWidget);
+      expect(tester.widget<TextField>(field).focusNode?.hasFocus, isTrue);
+
+      await tester.enterText(field, 'Eggs');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Eggs'), findsOneWidget);
+      expect(tester.widget<TextField>(field).focusNode?.hasFocus, isTrue);
+    });
+
     testWidgets('deleting an item animates it out', (tester) async {
       await mockBox.putList(
         MockBox.createMockList(
@@ -1594,7 +1622,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.more_vert));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(CheckedPopupMenuItem<void>, 'Sort by due date'),
+        find.widgetWithText(PopupMenuItem<void>, 'Sort by due date'),
       );
       await tester.pumpAndSettle();
 
@@ -1739,7 +1767,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.more_vert));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(CheckedPopupMenuItem<void>, 'Sort by priority'),
+        find.widgetWithText(PopupMenuItem<void>, 'Sort by priority'),
       );
       await tester.pumpAndSettle();
 
@@ -1857,9 +1885,7 @@ void main() {
       for (final label in ['Sort by due date', 'Sort by priority']) {
         await tester.tap(find.byIcon(Icons.more_vert));
         await tester.pumpAndSettle();
-        await tester.tap(
-          find.widgetWithText(CheckedPopupMenuItem<void>, label),
-        );
+        await tester.tap(find.widgetWithText(PopupMenuItem<void>, label));
         await tester.pumpAndSettle();
       }
 
@@ -2312,7 +2338,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.more_vert));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(CheckedPopupMenuItem<void>, 'Sort by priority'),
+        find.widgetWithText(PopupMenuItem<void>, 'Sort by priority'),
       );
       await tester.pumpAndSettle();
 

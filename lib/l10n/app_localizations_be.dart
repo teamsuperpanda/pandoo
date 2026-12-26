@@ -545,19 +545,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noUpcomingItems => 'Няма будучых спраў';
 
   @override
-  String get quickAddTitle => 'Хуткае даданне';
-
-  @override
-  String get quickAddHint => 'Задача, напр. заўтра 17:00';
-
-  @override
-  String get quickAddList => 'Спіс';
-
-  @override
-  String get quickAddNoDate => 'Без даты';
-
-  @override
-  String get quickAddSave => 'Дадаць';
+  String get add => 'Дадаць';
 
   @override
   String get customizeList => 'Наладзіць спіс';

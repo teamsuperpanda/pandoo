@@ -7,6 +7,7 @@ class PopupMenuLabel extends StatelessWidget {
     required this.icon,
     required this.label,
     this.color,
+    this.trailing,
     super.key,
   });
 
@@ -14,8 +15,12 @@ class PopupMenuLabel extends StatelessWidget {
   final String label;
   final Color? color;
 
+  /// Optional widget after the label, such as a check mark for a toggle.
+  final Widget? trailing;
+
   @override
   Widget build(BuildContext context) {
+    final trailing = this.trailing;
     return Row(
       children: [
         Icon(icon, color: color),
@@ -28,6 +33,10 @@ class PopupMenuLabel extends StatelessWidget {
             style: color == null ? null : TextStyle(color: color),
           ),
         ),
+        if (trailing != null) ...[
+          const SizedBox(width: AppSpacing.gapSm),
+          trailing,
+        ],
       ],
     );
   }

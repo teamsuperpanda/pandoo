@@ -231,7 +231,6 @@ class ListCard extends StatelessWidget {
       ),
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        color: theme.colorScheme.surface,
         child: Semantics(
           container: true,
           header: true,

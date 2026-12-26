@@ -548,19 +548,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get noUpcomingItems => 'Cap element proper';
 
   @override
-  String get quickAddTitle => 'Afegeix ràpid';
-
-  @override
-  String get quickAddHint => 'Tasca, p. ex. demà a les 17:00';
-
-  @override
-  String get quickAddList => 'Llista';
-
-  @override
-  String get quickAddNoDate => 'Sense data';
-
-  @override
-  String get quickAddSave => 'Afegeix';
+  String get add => 'Afegeix';
 
   @override
   String get customizeList => 'Personalitza la llista';
