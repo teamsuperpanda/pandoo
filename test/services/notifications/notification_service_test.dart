@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pandoo/core/deep_link.dart';
 import 'package:pandoo/models/list_model.dart';
@@ -58,6 +60,29 @@ class _OneCallFailsScheduler extends FakeNotificationScheduler {
     }
     scheduled.add(notification);
     scheduledExact.add(exact);
+  }
+}
+
+/// Holds the first exact-alarm check until [release] is called, so a refresh
+/// can be paused between reading storage and scheduling.
+class _GatedExactScheduler extends FakeNotificationScheduler {
+  final Completer<void> _entered = Completer<void>();
+  final Completer<void> _gate = Completer<void>();
+  bool _blocked = false;
+
+  Future<void> get entered => _entered.future;
+
+  void release() => _gate.complete();
+
+  @override
+  Future<bool> canScheduleExact() async {
+    exactChecks++;
+    if (!_blocked) {
+      _blocked = true;
+      _entered.complete();
+      await _gate.future;
+    }
+    return exactAllowed;
   }
 }
 
@@ -229,6 +254,48 @@ void main() {
 
       expect(scheduler.scheduled, isEmpty);
       expect(scheduler.cancelled, [notificationIdForList(list.id)]);
+    });
+
+    test('an overlapping refresh cannot re-arm a cleared due date', () async {
+      final list = timedList();
+      await mockBox.putList(list);
+      final gated = _GatedExactScheduler();
+      addTearDown(gated.dispose);
+      final gatedService = NotificationService.withScheduler(
+        gated,
+        now: () => now,
+      );
+
+      final stale = gatedService.syncWindow();
+      await gated.entered;
+      await mockBox.putList(list.copyWith(clearDueDate: true));
+      final fresh = gatedService.syncWindow();
+      gated.release();
+      await Future.wait([stale, fresh]);
+
+      expect(gated.pending, isEmpty);
+      expect(gated.cancelled, contains(notificationIdForList(list.id)));
+    });
+
+    test('replacing the library cancels reminders for removed lists', () async {
+      final oldList = dueAt('Old', now.add(const Duration(hours: 1)));
+      await mockBox.putList(oldList);
+      await service.syncWindow();
+      expect(scheduler.pending, contains(notificationIdForList(oldList.id)));
+      scheduler.scheduled.clear();
+      scheduler.cancelled.clear();
+
+      final imported = dueAt('Imported', now.add(const Duration(hours: 2)));
+      final result = await StorageService().importLists([
+        imported,
+      ], replace: true);
+      expect(result, isA<StorageSuccess>());
+
+      await service.syncWindow();
+
+      expect(scheduler.cancelled, contains(notificationIdForList(oldList.id)));
+      expect(scheduler.scheduled.map((n) => n.title), ['Imported']);
+      expect(scheduler.pending, {notificationIdForList(imported.id)});
     });
 
     test('a list due beyond the 14-day window is cancelled', () async {

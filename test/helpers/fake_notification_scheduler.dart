@@ -7,6 +7,7 @@ class FakeNotificationScheduler implements NotificationScheduler {
   final List<DueNotification> scheduled = [];
   final List<bool> scheduledExact = [];
   final List<int> cancelled = [];
+  final Set<int> pending = <int>{};
   final StreamController<String> _taps = StreamController<String>.broadcast();
 
   bool initialized = false;
@@ -49,10 +50,17 @@ class FakeNotificationScheduler implements NotificationScheduler {
   }) async {
     scheduled.add(notification);
     scheduledExact.add(exact);
+    pending.add(notification.id);
   }
 
   @override
-  Future<void> cancel(int id) async => cancelled.add(id);
+  Future<void> cancel(int id) async {
+    cancelled.add(id);
+    pending.remove(id);
+  }
+
+  @override
+  Future<Set<int>> pendingNotificationIds() async => Set.of(pending);
 
   @override
   Future<void> openSettings() async => settingsOpened = true;

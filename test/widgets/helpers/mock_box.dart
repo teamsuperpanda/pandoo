@@ -65,6 +65,18 @@ class MockBox extends Fake implements Box<ListModel> {
   Iterable<dynamic> get keys => _store.keys;
 
   @override
+  Map<dynamic, ListModel> toMap() => Map.of(_store);
+
+  @override
+  Future<void> deleteAll(Iterable<dynamic> keys) async {
+    for (final key in keys.toList()) {
+      _store.remove(key);
+      _events.add(BoxEvent(key, null, true));
+    }
+    _listenable.notifyListeners();
+  }
+
+  @override
   Future<int> clear() async {
     final count = _store.length;
     final keys = _store.keys.toList();
