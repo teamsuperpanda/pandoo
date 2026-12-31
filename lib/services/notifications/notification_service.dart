@@ -30,6 +30,7 @@ class NotificationService {
   final DateTime Function() _now;
   StreamSubscription<String>? _taps;
   bool _permissionDeclined = false;
+  Future<void>? _tail;
 
   /// Declined this session, so a timed save does not ask again.
   bool get permissionDeclined => _permissionDeclined;
@@ -114,12 +115,33 @@ class NotificationService {
     );
   }
 
+  /// One refresh at a time, so each pass reads storage after the previous one
+  /// finished and the newest state is applied last. An idle pass starts
+  /// synchronously, as callers expect.
+  Future<void> _enqueue(Future<void> Function() action) async {
+    final previous = _tail;
+    final done = Completer<void>();
+    final next = done.future;
+    _tail = next;
+    try {
+      if (previous != null) await previous;
+      await action();
+    } on Object catch (error) {
+      debugPrint('NotificationService queued pass failed: $error');
+    } finally {
+      done.complete();
+      if (identical(_tail, next)) _tail = null;
+    }
+  }
+
   /// Re-arms the rolling window: the soonest [maxPendingNotifications] lists
   /// due within [reminderWindow], soonest first, and cancels reminders for
   /// anything that fell out of it. Every reminder path - app start, resume, an
   /// import, or a list edit - lands here, so the 64 cap has one owner. iOS
   /// silently drops pending notifications past that cap.
-  Future<void> syncWindow() async {
+  Future<void> syncWindow() => _enqueue(_syncWindowPass);
+
+  Future<void> _syncWindowPass() async {
     try {
       final due = <ListModel>[];
       // Not earned: an earlier edit may have armed a reminder that the list no
@@ -138,8 +160,17 @@ class NotificationService {
       // Past the cap: the OS would evict these itself, and not necessarily the
       // ones kept above, so drop them here to keep the armed set in step.
       final overCap = due.skip(maxPendingNotifications).map((list) => list.id);
-      for (final id in [...notEligible, ...overCap]) {
-        await _cancelQuietly(notificationIdForList(id));
+      final desired = {for (final list in kept) notificationIdForList(list.id)};
+      // A removed list is gone from storage, so its pending id is only visible
+      // through the platform.
+      final stale = (await _pendingIdsQuietly()).difference(desired);
+      final toCancel = <int>{
+        for (final id in [...notEligible, ...overCap])
+          notificationIdForList(id),
+        ...stale,
+      };
+      for (final id in toCancel) {
+        await _cancelQuietly(id);
       }
       // One platform read for the whole sweep instead of one per reminder.
       final exact = await canScheduleExact();
@@ -148,6 +179,15 @@ class NotificationService {
       }
     } on Object catch (error) {
       debugPrint('NotificationService syncWindow failed: $error');
+    }
+  }
+
+  Future<Set<int>> _pendingIdsQuietly() async {
+    try {
+      return await _scheduler.pendingNotificationIds();
+    } on Object catch (error) {
+      debugPrint('NotificationService pending query failed: $error');
+      return const {};
     }
   }
 
@@ -195,9 +235,9 @@ class NotificationService {
     }
   }
 
-  Future<void> cancelList(String listId) async {
+  Future<void> cancelList(String listId) => _enqueue(() async {
     await _cancelQuietly(notificationIdForList(listId));
-  }
+  });
 
   /// Routes tapped notifications through the same handler as `pandoo://` links.
   void attach(DeepLinkService links) {

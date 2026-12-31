@@ -80,6 +80,10 @@ abstract class NotificationScheduler {
 
   Future<void> cancel(int id);
 
+  /// Ids the platform still holds as pending, so a sweep can cancel reminders
+  /// whose list is no longer in storage.
+  Future<Set<int>> pendingNotificationIds();
+
   Future<void> openSettings();
 
   Stream<String> get taps;

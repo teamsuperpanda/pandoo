@@ -132,6 +132,13 @@ class LocalNotificationScheduler implements NotificationScheduler {
   }
 
   @override
+  Future<Set<int>> pendingNotificationIds() async {
+    await initialize();
+    final pending = await _plugin.pendingNotificationRequests();
+    return {for (final request in pending) request.id};
+  }
+
+  @override
   Future<void> openSettings() =>
       AppSettings.openAppSettings(type: AppSettingsType.notification);
 

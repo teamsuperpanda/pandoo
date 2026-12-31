@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License"></a>
-  <img src="https://img.shields.io/badge/Dart-3.12+-blue?logo=dart" alt="Dart">
-  <img src="https://img.shields.io/badge/Flutter-3.44+-blue?logo=flutter" alt="Flutter">
+  <img src="https://img.shields.io/badge/Dart-3.14+-blue?logo=dart" alt="Dart">
+  <img src="https://img.shields.io/badge/Flutter-3.50.3-blue?logo=flutter" alt="Flutter">
   <img src="https://img.shields.io/github/last-commit/teamsuperpanda/pandoo" alt="Last commit">
 </p>
 
@@ -31,8 +31,8 @@ Pandoo does the small number of things a todo list should do, and nothing else.
 - **Reorder lists** - drag unpinned lists into the order you want.
 - **Todo items** - add items, check them off, swipe to delete.
 - **Search within a list** - filter items as you type.
-- **Clean completed** - remove every completed item in one action.
-- **Light and dark themes** - follow the system or pin a theme.
+- **Clean completed** - archive every completed item in one action. Nothing is deleted; restore items from the list's archive.
+- **Light and dark themes** - follow the system, or switch for the current session.
 - **75 locales** - bundled ARB translations, choice of language in settings.
 - **Optional FAB animation** - turn the floating button animation off.
 
@@ -61,8 +61,8 @@ when Pandoo is closed (cold start) and when it is already running.
 | `pandoo://list/<name>/add?text=<item>` | Adds `<item>` to the list, then opens it |
 | `pandoo://today` | The Today and Upcoming agenda |
 
-Lists are keyed by name, so a link's id is the list name. Percent-encode
-anything that is not URL-safe: a space is `%20`.
+Links look up a list by its name, so renaming a list breaks links saved with
+the old name. Percent-encode anything that is not URL-safe: a space is `%20`.
 
 ```text
 pandoo://list/Shopping
@@ -101,7 +101,8 @@ No backend. No sync. No analytics. No app data leaves your device.
 
 ## Run it
 
-Requirements: Flutter 3.44 or newer with Dart 3.12.
+Requirements: the Flutter version pinned in `.fvmrc` (3.50.3, also used by CI)
+and the Dart SDK that comes with it.
 
 ```bash
 git clone https://github.com/teamsuperpanda/pandoo.git

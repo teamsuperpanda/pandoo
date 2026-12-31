@@ -171,7 +171,7 @@ and filter chips; an optional multi-line note per item, hinted on the row and
 expandable in place, which the search can include; light and dark themes; 75
 locales; an optional FAB animation.
 
-**Technologies:** Flutter 3.44+, Dart 3.12+, `hive_ce` (Hive 2 format),
+**Technologies:** Flutter 3.50.3 (pinned in `.fvmrc`) with its bundled Dart, `hive_ce` (Hive 2 format),
 Material 3, the bundled Inter font.
 
 ### 3.2. Data Layer
